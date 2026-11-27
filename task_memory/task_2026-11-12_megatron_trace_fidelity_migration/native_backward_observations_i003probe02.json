@@ -1,0 +1,5695 @@
+{
+  "scope": "One native first stage, one microbatch on one GPU; no PP or CP traffic.",
+  "plan_sha256": "57be6e81c56f789cbdbb5b08e38df6006d7577626f7cf7cab234f3fab87219a0",
+  "cells": [
+    {
+      "stage_case": "dense_te_cp2_s4096_pp4",
+      "sequence_case": "dense_te_cp2",
+      "sequence_length": 256,
+      "layers": 32,
+      "stage_layers": 8,
+      "hidden_size": 4096,
+      "ffn_hidden_size": 16384,
+      "heads": 32,
+      "batch": 1,
+      "vocab_size": 51200,
+      "positions": 4096,
+      "tp": 1,
+      "pp": 4,
+      "ep": 1,
+      "cp": 2,
+      "physical_world": 1,
+      "physical_cp": 1,
+      "stage_index": 0,
+      "policy": "default",
+      "env_value": null,
+      "seed": 1234,
+      "gpu": "NVIDIA H800",
+      "torch_version": "2.11.0+cu130",
+      "te_version": "2.20.2",
+      "torch_deterministic": false,
+      "attention": [
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          }
+        ],
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          }
+        ]
+      ],
+      "forward": {
+        "shape": [
+          256,
+          1,
+          4096
+        ],
+        "dtype": "torch.bfloat16",
+        "elements": 1048576,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "gradients": {
+        "embedding.word_embeddings.weight": {
+          "shape": [
+            51200,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 209715200,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "embedding.position_embeddings.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        }
+      },
+      "gradient_summary": {
+        "parameters": 98,
+        "elements": 1837531136,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "verdict": "gradients_bitwise_equal"
+    },
+    {
+      "stage_case": "dense_te_cp2_s4096_pp4",
+      "sequence_case": "dense_te_cp2",
+      "sequence_length": 256,
+      "layers": 32,
+      "stage_layers": 8,
+      "hidden_size": 4096,
+      "ffn_hidden_size": 16384,
+      "heads": 32,
+      "batch": 1,
+      "vocab_size": 51200,
+      "positions": 4096,
+      "tp": 1,
+      "pp": 4,
+      "ep": 1,
+      "cp": 2,
+      "physical_world": 1,
+      "physical_cp": 1,
+      "stage_index": 0,
+      "policy": "0",
+      "env_value": "0",
+      "seed": 1234,
+      "gpu": "NVIDIA H800",
+      "torch_version": "2.11.0+cu130",
+      "te_version": "2.20.2",
+      "torch_deterministic": false,
+      "attention": [
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          }
+        ],
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          }
+        ]
+      ],
+      "forward": {
+        "shape": [
+          256,
+          1,
+          4096
+        ],
+        "dtype": "torch.bfloat16",
+        "elements": 1048576,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "gradients": {
+        "embedding.word_embeddings.weight": {
+          "shape": [
+            51200,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 209715200,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "embedding.position_embeddings.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        }
+      },
+      "gradient_summary": {
+        "parameters": 98,
+        "elements": 1837531136,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "verdict": "gradients_bitwise_equal"
+    },
+    {
+      "stage_case": "dense_te_cp2_s4096_pp4",
+      "sequence_case": "dense_te_cp2_s4096_pp4",
+      "sequence_length": 4096,
+      "layers": 32,
+      "stage_layers": 8,
+      "hidden_size": 4096,
+      "ffn_hidden_size": 16384,
+      "heads": 32,
+      "batch": 1,
+      "vocab_size": 51200,
+      "positions": 4096,
+      "tp": 1,
+      "pp": 4,
+      "ep": 1,
+      "cp": 2,
+      "physical_world": 1,
+      "physical_cp": 1,
+      "stage_index": 0,
+      "policy": "default",
+      "env_value": null,
+      "seed": 1234,
+      "gpu": "NVIDIA H800",
+      "torch_version": "2.11.0+cu130",
+      "te_version": "2.20.2",
+      "torch_deterministic": false,
+      "attention": [
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          }
+        ],
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": false,
+            "backend_deterministic": false
+          }
+        ]
+      ],
+      "forward": {
+        "shape": [
+          4096,
+          1,
+          4096
+        ],
+        "dtype": "torch.bfloat16",
+        "elements": 16777216,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "gradients": {
+        "embedding.word_embeddings.weight": {
+          "shape": [
+            51200,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 209715200,
+          "differing_elements": 11007524,
+          "max_abs": 8.0,
+          "max_rel": "inf",
+          "example": {
+            "index": [
+              1,
+              0
+            ],
+            "actual": -51.75,
+            "reference": -51.5
+          }
+        },
+        "embedding.position_embeddings.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 11374646,
+          "max_abs": 8.0,
+          "max_rel": "inf",
+          "example": {
+            "index": [
+              0,
+              1
+            ],
+            "actual": -37.25,
+            "reference": -34.0
+          }
+        },
+        "decoder.layers.0.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16777157,
+          "max_abs": 9.8336181640625,
+          "max_rel": 213066.11363636365,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -429.7210388183594,
+            "reference": -428.9926452636719
+          }
+        },
+        "decoder.layers.0.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3189,
+          "max_abs": 48.0,
+          "max_rel": 14.26027397260274,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 1096.0,
+            "reference": 1088.0
+          }
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3380,
+          "max_abs": 2.75,
+          "max_rel": 1006.8740157480315,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 54.5,
+            "reference": 54.25
+          }
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3211,
+          "max_abs": 10.0,
+          "max_rel": 91.75132275132275,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 123.5,
+            "reference": 122.5
+          }
+        },
+        "decoder.layers.0.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331492,
+          "max_abs": 1.8426792621612549,
+          "max_rel": 592513.6429334283,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 7.624433517456055,
+            "reference": 7.32440185546875
+          }
+        },
+        "decoder.layers.0.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 10616,
+          "max_abs": 8.25,
+          "max_rel": 5761.0,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -18.875,
+            "reference": -19.0
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3194,
+          "max_abs": 1.625,
+          "max_rel": 792.6638655462185,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -22.125,
+            "reference": -21.375
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3100,
+          "max_abs": 2.0,
+          "max_rel": 326.9477124183006,
+          "example": {
+            "index": [
+              7
+            ],
+            "actual": -55.5,
+            "reference": -55.25
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108584,
+          "max_abs": 0.9443702697753906,
+          "max_rel": 563461.1428571428,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 16.109649658203125,
+            "reference": 15.979522705078125
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 12366,
+          "max_abs": 0.8125,
+          "max_rel": 975.7692307692307,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -12.8125,
+            "reference": -12.625
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108567,
+          "max_abs": 8.711517333984375,
+          "max_rel": 675152.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 44.33338928222656,
+            "reference": 46.253143310546875
+          }
+        },
+        "decoder.layers.0.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3018,
+          "max_abs": 7.0,
+          "max_rel": 24.806451612903224,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -2.265625,
+            "reference": -1.2265625
+          }
+        },
+        "decoder.layers.1.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16777122,
+          "max_abs": 9.518692016601562,
+          "max_rel": 111124.35294117648,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -92.53556060791016,
+            "reference": -92.59022521972656
+          }
+        },
+        "decoder.layers.1.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2937,
+          "max_abs": 6.0,
+          "max_rel": 2.154185022026432,
+          "example": {
+            "index": [
+              2
+            ],
+            "actual": 107.5,
+            "reference": 106.5
+          }
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3134,
+          "max_abs": 1.0,
+          "max_rel": 339.74747474747477,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 12.1875,
+            "reference": 12.0625
+          }
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3018,
+          "max_abs": 1.5,
+          "max_rel": 103.47567567567567,
+          "example": {
+            "index": [
+              3
+            ],
+            "actual": 28.25,
+            "reference": 28.125
+          }
+        },
+        "decoder.layers.1.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331476,
+          "max_abs": 1.1752586364746094,
+          "max_rel": 307796.6965944272,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -5.3491387367248535,
+            "reference": -5.345791339874268
+          }
+        },
+        "decoder.layers.1.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 10339,
+          "max_abs": 0.75,
+          "max_rel": 344.82481751824815,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -0.00836181640625,
+            "reference": 0.0191650390625
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3024,
+          "max_abs": 1.25,
+          "max_rel": 20.172995780590718,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 33.25,
+            "reference": 33.5
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 3021,
+          "max_abs": 1.0,
+          "max_rel": 616.9310344827586,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 49.75,
+            "reference": 50.0
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108508,
+          "max_abs": 1.1668472290039062,
+          "max_rel": 569828.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 6.086349010467529,
+            "reference": 6.147118091583252
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 11711,
+          "max_abs": 0.5,
+          "max_rel": 680.2533333333333,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -8.875,
+            "reference": -8.9375
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108469,
+          "max_abs": 8.27581787109375,
+          "max_rel": 309182.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 60.899959564208984,
+            "reference": 60.11951446533203
+          }
+        },
+        "decoder.layers.1.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2834,
+          "max_abs": 4.0,
+          "max_rel": 32.5609756097561,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 56.5,
+            "reference": 56.0
+          }
+        },
+        "decoder.layers.2.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16777110,
+          "max_abs": 5.81427001953125,
+          "max_rel": 48667.375,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 32.59370803833008,
+            "reference": 32.70270538330078
+          }
+        },
+        "decoder.layers.2.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2781,
+          "max_abs": 3.0,
+          "max_rel": 70.87755102040816,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -102.5,
+            "reference": -103.5
+          }
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2986,
+          "max_abs": 0.609375,
+          "max_rel": 3.967741935483871,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 2.625,
+            "reference": 2.671875
+          }
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2885,
+          "max_abs": 0.6015625,
+          "max_rel": 9.432,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 40.5,
+            "reference": 40.75
+          }
+        },
+        "decoder.layers.2.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331450,
+          "max_abs": 0.824981689453125,
+          "max_rel": 213042.06123571232,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -0.28329870104789734,
+            "reference": -0.3043892979621887
+          }
+        },
+        "decoder.layers.2.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 10000,
+          "max_abs": 0.5,
+          "max_rel": 288.6,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -0.2373046875,
+            "reference": -0.1982421875
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2819,
+          "max_abs": 1.0,
+          "max_rel": 21.857142857142858,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -0.1689453125,
+            "reference": -0.037841796875
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2821,
+          "max_abs": 1.0,
+          "max_rel": 255.51162790697674,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -12.75,
+            "reference": -12.875
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108418,
+          "max_abs": 0.71429443359375,
+          "max_rel": 577742.5,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -8.273524284362793,
+            "reference": -8.213495254516602
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 10829,
+          "max_abs": 0.265625,
+          "max_rel": 138.01408450704224,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 0.408203125,
+            "reference": 0.423828125
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108313,
+          "max_abs": 5.2831573486328125,
+          "max_rel": 610080.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -52.368133544921875,
+            "reference": -52.26926040649414
+          }
+        },
+        "decoder.layers.2.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2571,
+          "max_abs": 2.0,
+          "max_rel": 6.54074074074074,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -80.0,
+            "reference": -80.5
+          }
+        },
+        "decoder.layers.3.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16777072,
+          "max_abs": 4.4354248046875,
+          "max_rel": 27196.962962962964,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -40.40898132324219,
+            "reference": -40.53276824951172
+          }
+        },
+        "decoder.layers.3.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2516,
+          "max_abs": 2.0,
+          "max_rel": 13.025531914893618,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -99.0,
+            "reference": -99.5
+          }
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2768,
+          "max_abs": 0.5,
+          "max_rel": 186.3793103448276,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -10.0625,
+            "reference": -10.1875
+          }
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2674,
+          "max_abs": 0.5,
+          "max_rel": 151.13533834586465,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -14.0625,
+            "reference": -14.375
+          }
+        },
+        "decoder.layers.3.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331359,
+          "max_abs": 0.5377101898193359,
+          "max_rel": 7595111.5,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 2.6467185020446777,
+            "reference": 2.643378973007202
+          }
+        },
+        "decoder.layers.3.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 9679,
+          "max_abs": 0.25,
+          "max_rel": 2810.2035398230087,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 2.828125,
+            "reference": 2.84375
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2650,
+          "max_abs": 0.5,
+          "max_rel": 28.665338645418327,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -15.25,
+            "reference": -15.375
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2644,
+          "max_abs": 0.5,
+          "max_rel": 8.553648068669528,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": 3.703125,
+            "reference": 3.671875
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108295,
+          "max_abs": 0.4981727600097656,
+          "max_rel": 3723000.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -9.53812313079834,
+            "reference": -9.549059867858887
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 9736,
+          "max_abs": 0.25,
+          "max_rel": 14.882352941176471,
+          "example": {
+            "index": [
+              2
+            ],
+            "actual": 0.8515625,
+            "reference": 0.87109375
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67108011,
+          "max_abs": 4.0048980712890625,
+          "max_rel": 79737.5,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 15.963285446166992,
+            "reference": 16.031723022460938
+          }
+        },
+        "decoder.layers.3.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2150,
+          "max_abs": 2.0,
+          "max_rel": 92.86666666666666,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 36.25,
+            "reference": 36.5
+          }
+        },
+        "decoder.layers.4.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16776961,
+          "max_abs": 2.692962646484375,
+          "max_rel": 33989.53846153846,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -66.20024108886719,
+            "reference": -66.5473403930664
+          }
+        },
+        "decoder.layers.4.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2033,
+          "max_abs": 2.0,
+          "max_rel": 9.4,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -36.25,
+            "reference": -36.5
+          }
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2466,
+          "max_abs": 0.5,
+          "max_rel": 21.082758620689656,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 47.75,
+            "reference": 48.0
+          }
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2341,
+          "max_abs": 0.5,
+          "max_rel": 8.865168539325843,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 35.0,
+            "reference": 35.25
+          }
+        },
+        "decoder.layers.4.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331302,
+          "max_abs": 0.42529296875,
+          "max_rel": 229308.61904761905,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -2.342006206512451,
+            "reference": -2.3255090713500977
+          }
+        },
+        "decoder.layers.4.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 9221,
+          "max_abs": 0.25,
+          "max_rel": 755.3206106870228,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -0.248046875,
+            "reference": -0.2373046875
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2323,
+          "max_abs": 0.5,
+          "max_rel": 2.9015151515151514,
+          "example": {
+            "index": [
+              5
+            ],
+            "actual": -25.375,
+            "reference": -25.25
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2284,
+          "max_abs": 0.5,
+          "max_rel": 7.984615384615385,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": 3.578125,
+            "reference": 3.5625
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67107869,
+          "max_abs": 0.26967430114746094,
+          "max_rel": 206736.8,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 0.5043202638626099,
+            "reference": 0.49947258830070496
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 7980,
+          "max_abs": 0.25,
+          "max_rel": 13.4,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 0.0712890625,
+            "reference": 0.06689453125
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67107073,
+          "max_abs": 1.53521728515625,
+          "max_rel": 617420.0,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 0.5726976990699768,
+            "reference": 0.58132004737854
+          }
+        },
+        "decoder.layers.4.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 1495,
+          "max_abs": 2.0,
+          "max_rel": 2.82,
+          "example": {
+            "index": [
+              2
+            ],
+            "actual": 34.75,
+            "reference": 34.5
+          }
+        },
+        "decoder.layers.5.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 16776649,
+          "max_abs": 1.3931427001953125,
+          "max_rel": 69233.33333333333,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 38.284114837646484,
+            "reference": 38.4823112487793
+          }
+        },
+        "decoder.layers.5.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 1318,
+          "max_abs": 2.0,
+          "max_rel": 49.285714285714285,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": -31.875,
+            "reference": -32.0
+          }
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 2110,
+          "max_abs": 0.25,
+          "max_rel": 4.746478873239437,
+          "example": {
+            "index": [
+              5
+            ],
+            "actual": 1.015625,
+            "reference": 1.0234375
+          }
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 1914,
+          "max_abs": 0.5,
+          "max_rel": 3.7966101694915255,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -23.5,
+            "reference": -23.625
+          }
+        },
+        "decoder.layers.5.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 50331152,
+          "max_abs": 0.2386230230331421,
+          "max_rel": 47898.567901234564,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -2.6651856899261475,
+            "reference": -2.6597795486450195
+          }
+        },
+        "decoder.layers.5.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 8498,
+          "max_abs": 0.25,
+          "max_rel": 730.9459459459459,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": 0.3984375,
+            "reference": 0.39453125
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 1633,
+          "max_abs": 0.5,
+          "max_rel": 5.761904761904762,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 15.8125,
+            "reference": 15.875
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 1640,
+          "max_abs": 0.5,
+          "max_rel": 3.9617021276595743,
+          "example": {
+            "index": [
+              2
+            ],
+            "actual": 19.625,
+            "reference": 19.5
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67105516,
+          "max_abs": 0.08501052856445312,
+          "max_rel": 24449.14285714286,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -23.808622360229492,
+            "reference": -23.810522079467773
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 4031,
+          "max_abs": 0.125,
+          "max_rel": 12.538461538461538,
+          "example": {
+            "index": [
+              5
+            ],
+            "actual": 3.421875,
+            "reference": 3.40625
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 67075023,
+          "max_abs": 0.25255584716796875,
+          "max_rel": "inf",
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": -27.036418914794922,
+            "reference": -27.047832489013672
+          }
+        },
+        "decoder.layers.5.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 335,
+          "max_abs": 1.0,
+          "max_rel": 0.5833333333333334,
+          "example": {
+            "index": [
+              0
+            ],
+            "actual": 2.78125,
+            "reference": 2.765625
+          }
+        },
+        "decoder.layers.6.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 1805421,
+          "max_abs": 0.048095703125,
+          "max_rel": 129.6,
+          "example": {
+            "index": [
+              1,
+              0
+            ],
+            "actual": 44.74529266357422,
+            "reference": 44.746551513671875
+          }
+        },
+        "decoder.layers.6.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 14,
+          "max_abs": 0.125,
+          "max_rel": 0.009708737864077669,
+          "example": {
+            "index": [
+              1281
+            ],
+            "actual": -7.75,
+            "reference": -7.78125
+          }
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 515,
+          "max_abs": 0.125,
+          "max_rel": 1.1842105263157894,
+          "example": {
+            "index": [
+              3
+            ],
+            "actual": -0.36328125,
+            "reference": -0.361328125
+          }
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 292,
+          "max_abs": 0.25,
+          "max_rel": 0.21604938271604937,
+          "example": {
+            "index": [
+              40
+            ],
+            "actual": -5.40625,
+            "reference": -5.4375
+          }
+        },
+        "decoder.layers.6.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 43635154,
+          "max_abs": 0.017526626586914062,
+          "max_rel": 146083.58091286308,
+          "example": {
+            "index": [
+              0,
+              0
+            ],
+            "actual": 0.3440003991127014,
+            "reference": 0.3439929783344269
+          }
+        },
+        "decoder.layers.6.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 3575,
+          "max_abs": 0.125,
+          "max_rel": 10.141104294478527,
+          "example": {
+            "index": [
+              26
+            ],
+            "actual": 0.45703125,
+            "reference": 0.458984375
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 41,
+          "max_abs": 0.25,
+          "max_rel": 0.09036144578313253,
+          "example": {
+            "index": [
+              101
+            ],
+            "actual": 2.703125,
+            "reference": 2.71875
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 47,
+          "max_abs": 0.25,
+          "max_rel": 0.43891402714932126,
+          "example": {
+            "index": [
+              1
+            ],
+            "actual": -0.078125,
+            "reference": -0.07861328125
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 4604966,
+          "max_abs": 0.008544921875,
+          "max_rel": 198.36649214659687,
+          "example": {
+            "index": [
+              15,
+              0
+            ],
+            "actual": 6.652650356292725,
+            "reference": 6.652543544769287
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 18,
+          "max_abs": 0.0625,
+          "max_rel": 0.07111111111111111,
+          "example": {
+            "index": [
+              710
+            ],
+            "actual": 0.328125,
+            "reference": 0.326171875
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 188121,
+          "max_abs": 0.0186767578125,
+          "max_rel": 0.9730045804502485,
+          "example": {
+            "index": [
+              37,
+              0
+            ],
+            "actual": 209.62257385253906,
+            "reference": 209.6212615966797
+          }
+        },
+        "decoder.layers.6.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 36194,
+          "max_abs": 0.0002727508544921875,
+          "max_rel": 3.186182372364745,
+          "example": {
+            "index": [
+              1555,
+              11
+            ],
+            "actual": -0.10743440687656403,
+            "reference": -0.10743442177772522
+          }
+        },
+        "decoder.layers.7.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        }
+      },
+      "gradient_summary": {
+        "parameters": 98,
+        "elements": 1837531136,
+        "differing_elements": 1280775699,
+        "max_abs": 48.0,
+        "max_rel": "inf",
+        "example": {
+          "parameter": "embedding.word_embeddings.weight",
+          "shape": [
+            51200,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "index": [
+            1,
+            0
+          ],
+          "actual": -51.75,
+          "reference": -51.5
+        }
+      },
+      "verdict": "gradients_differ"
+    },
+    {
+      "stage_case": "dense_te_cp2_s4096_pp4",
+      "sequence_case": "dense_te_cp2_s4096_pp4",
+      "sequence_length": 4096,
+      "layers": 32,
+      "stage_layers": 8,
+      "hidden_size": 4096,
+      "ffn_hidden_size": 16384,
+      "heads": 32,
+      "batch": 1,
+      "vocab_size": 51200,
+      "positions": 4096,
+      "tp": 1,
+      "pp": 4,
+      "ep": 1,
+      "cp": 2,
+      "physical_world": 1,
+      "physical_cp": 1,
+      "stage_index": 0,
+      "policy": "0",
+      "env_value": "0",
+      "seed": 1234,
+      "gpu": "NVIDIA H800",
+      "torch_version": "2.11.0+cu130",
+      "te_version": "2.20.2",
+      "torch_deterministic": false,
+      "attention": [
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          }
+        ],
+        [
+          {
+            "layer": 0,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 1,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 2,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 3,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 4,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 5,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 6,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          },
+          {
+            "layer": 7,
+            "backend": "FusedAttention",
+            "sub_backend": "1",
+            "deterministic": true,
+            "backend_deterministic": true
+          }
+        ]
+      ],
+      "forward": {
+        "shape": [
+          4096,
+          1,
+          4096
+        ],
+        "dtype": "torch.bfloat16",
+        "elements": 16777216,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "gradients": {
+        "embedding.word_embeddings.weight": {
+          "shape": [
+            51200,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 209715200,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "embedding.position_embeddings.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.0.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.1.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.2.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.3.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.4.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.5.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.6.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.weight": {
+          "shape": [
+            4096,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 16777216,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_proj.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.weight": {
+          "shape": [
+            12288,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 50331648,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.self_attention.linear_qkv.bias": {
+          "shape": [
+            12288
+          ],
+          "dtype": "torch.float32",
+          "elements": 12288,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_weight": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.layer_norm_bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.weight": {
+          "shape": [
+            16384,
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc1.bias": {
+          "shape": [
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 16384,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.weight": {
+          "shape": [
+            4096,
+            16384
+          ],
+          "dtype": "torch.float32",
+          "elements": 67108864,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        },
+        "decoder.layers.7.mlp.linear_fc2.bias": {
+          "shape": [
+            4096
+          ],
+          "dtype": "torch.float32",
+          "elements": 4096,
+          "differing_elements": 0,
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "example": null
+        }
+      },
+      "gradient_summary": {
+        "parameters": 98,
+        "elements": 1837531136,
+        "differing_elements": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "example": null
+      },
+      "verdict": "gradients_bitwise_equal"
+    }
+  ],
+  "policy_comparison": {
+    "dense_te_cp2": "same observed repeatability with both settings",
+    "dense_te_cp2_s4096_pp4": "only 0 produced equal gradients in this pair"
+  },
+  "execution_completed": true
+}
