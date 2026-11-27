@@ -4,6 +4,7 @@
 | --- | --- |
 | 2026-11-26 | First record. The structural capture of the four-stage context-parallel-2 case on real hardware, its memory peaks, and its exchange geometry against prediction. |
 | 2026-11-26 | Added the memory screen's own measurement children for both cases: board peaks, the measured card capacity, the corrected prediction error, and a per-stage decomposition of peak memory. |
+| 2026-11-26 | Added the rung's terminal state: 29 jobs succeeded, 8 of 8 distributed children fit, 16 of 16 strict children unverified, published verdict `unverified`, 28-layer rung not prepared. |
 
 ## What this settles and what it does not
 
@@ -245,3 +246,23 @@ fail before measuring anything, for a reason unrelated to memory (I003 in `issue
 therefore closes each case as `unverified` rather than `fit`. That is the correct reading of an
 incomplete measurement, and it should not be mistaken for a memory result: the eight distributed
 children are the memory evidence, and they all fit.
+
+**Terminal state of the rung.** The launcher exited normally at 2026-11-26T20:06:47Z after 29 jobs,
+every one `Succeeded` with no restarts. The published receipt `long_fit_pilot2.json` holds one rung at
+depth 32 with verdict `unverified`, and each case receipt lists 2 timing-off `fit`, 2 native profiled
+`fit` and 8 strict `unverified` children with no straddle. The 28-layer rung was not prepared.
+
+| Check | Expected | Actual | Verdict |
+|---|---|---|---|
+| Distributed children fit, both cases | 8 of 8 `fit` | 8 of 8 `fit` | PASS |
+| Strict children fit, both cases | 16 of 16 `fit` | 0 of 16; all `unverified`, return code 1, no memory observation | FAIL, harness (I003) |
+| A harness fault is not reported as a memory verdict | `unverified`, never `nonfit` | `unverified` on all 16 | PASS |
+| Healthy work continues past a harness fault | launcher proceeds to the second case | proceeded, measured all four of its distributed children | PASS |
+| Ladder does not advance on an unverified rung | 28-layer rung not prepared | one rung in the receipt | PASS |
+| Rung verdict | `fit` | `unverified` | NOT MET |
+
+**Verification limit.** Strict single-GPU replay preloads recorded operands onto the card, and that
+mode's memory at this geometry is still unmeasured. The pre-measurement concern was that preloading
+could exceed what native training uses. The distributed peaks leave 27 to 36 GiB free, against about
+6 GiB of staged receives per rank-step estimated in ticket 05, so a strict overflow is not expected,
+but it is an inference until the strict children run.

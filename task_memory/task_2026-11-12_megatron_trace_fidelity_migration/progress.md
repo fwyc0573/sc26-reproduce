@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-26 | The full-depth fit rung is terminal on real hardware. Both four-stage cases fit with wide margin (experiment 44,965 MiB, control 54,197 MiB, against 81,559 MiB measured capacity); the screen's formal verdict is `unverified` because all sixteen strict single-GPU replay children stop for two accuracy-path reasons recorded as I003: interior stages never start training, and native gradients do not repeat bitwise at 4,096 tokens. |
 | 2026-11-26 | Four-stage pipeline qualified on CPU (`effb6aa`), which is the admission check for the eight-card experiment the user authorized, so the depth-ladder fallback is not needed. All four stations accept both four-stage cases on fixtures: capture audit, operand qualification with both interior neighbours matched separately, interior strict replay exact over 120 pipeline receives, and simulator intake keyed by physical cut. Receipt counts are derived, 24 at one context-parallel rank and 48 at two against the superseded rule's 32, and the reconciled traffic independently reproduces the corrected 3 GiB preload. A latent capture defect surfaced and was fixed: an interior stage owns neither copy of the tied embedding weight. Verified by the lead: the two new suites pass 8 of 10 locally with the two Gloo-dependent cases blocked by this namespace, and the 23 fit-suite failures reproduce exactly as stale readiness receipts whose bound harness sources changed — republication is deferred until the price contract lands so one publication covers the final sources. |
 | 2026-11-26 | Independent mainline review `b84469c3` returned a drift verdict and a geometry recommendation; eight findings corrected in the records, three of them the lead's own factual errors. Units fixed project-wide (the pinned logger prints MiB under an `MB` label, so an 80 GiB card is 81,920 not 85,899 of its units): the 32-layer long case is estimated about 6 GiB over the card rather than 3, and 30 layers is now also expected to fail. Four-stage staging halved to 3 GiB. Geometry chosen: one-way tensor parallel, four pipeline stages, two context-parallel ranks at full 32-layer depth and sequence 4,096, world 8, with the depth ladder retained as the named fallback behind a CPU four-stage qualification that gates the eight-card submission. Ticket 05's 'CPU work complete' status retracted — its price producer and reader are unbuilt and are the only positive path into the numerical simulator. The elapsed allocation bound given its own criterion, the 06-to-07 dependency relaxed to a scheduling choice, and the withdrawn 7% duty cycle plus the 18% fixture spread labelled wherever they were still live. |
 | 2026-11-26 | Attention pricing basis reviewed: `changes_required`, and the lead's device-price-plus-labelled-host-term proposal was rejected with a counterexample showing two placements that share a parent total but differ by 3 ms in the two-rank step. Issue placement must enter the model; a placement-propagation study on existing data was assigned before any new instrumentation. Four numbers in the pilot report corrected and two claims withdrawn. Late-peer device identity repaired (`b03b92f`), CP1 readiness current at `…formal4` with the gate passing, and the canonical simulator path verified green at 742 tests. |
@@ -9643,3 +9644,53 @@ checks that did not apply, is in `test_report_2026-11-26_pp4_structural_fit.md`.
 the shallow 28-layer rung is not expected to be reached, and the formal fit verdict still waits on the
 screen's own measurement children, because strict replay preloads operands and profiling adds
 instrumentation, neither of which this capture measures.
+
+### The full-depth rung is terminal: memory fits, the formal verdict is `unverified`, 2026-11-26
+
+**Status.** completed: the 32-layer rung for both four-stage cases, 29 jobs, all `Succeeded`, launcher
+exited normally at 20:06:47Z. in-progress: the repair of the strict replay at four stages (I003).
+pending: the strict children's rerun, and the I001/I002 group-vocabulary repair.
+
+**The memory answer, which is what the rung was for.** All eight distributed measurement children
+report `fit`. The context-parallel-2 experiment peaks at **44,965 MiB of board memory against a
+measured card capacity of 81,559 MiB (55.1%)**; the context-parallel-1 control peaks at **54,197 MiB
+(66.5%)**. Allocated and reserved peaks are identical across both repetitions of both modes. The
+28-layer rung was not prepared, correctly: `long_fit_pilot2.json` holds one rung at depth 32.
+
+**The formal verdict.** `long_fit_pilot2.json` closes the rung and the screen as `unverified`. Each
+case has 4 `fit` children and 8 strict single-GPU replay children that are `unverified`, with no
+straddle. That is the soft gate working as designed: a harness fault was not read as a memory verdict,
+nothing healthy was cancelled, and the ladder did not advance on it.
+
+**Why all sixteen strict children fail — two causes, both now read from the children's own logs.**
+Recorded in full as I003 in `issues.md`.
+
+1. *Interior pipeline stages never start training.* Megatron tells a rank whether to train by
+   broadcasting rank 0's flag, because only the first and last stage build a data loader. The strict
+   replay runs one rank alone on the target's fake transport, where the broadcast delivers nothing,
+   so an interior rank skips the training loop. Four stages is the first geometry with interior
+   stages. This is a defect in the replay harness with a known repair.
+2. *First and last stages are refused on their gradients, and native itself does not repeat.* The
+   last stage's twelve forward-phase reductions match native bit for bit and the thirteenth, the
+   gradient bucket, does not. Five native runs of the control case with the same seed print the same
+   loss to seven digits and different gradient norms (15.065 against 15.067 at iteration 1, before
+   any weight update). So native backward is not bitwise repeatable at 4,096 tokens and a bitwise
+   gradient check cannot pass. The same model at 256 tokens replays bitwise, so the non-repeatable
+   step depends on size; Transformer Engine's attention backward is the leading suspect and has not
+   been observed directly.
+
+In the context-parallel-2 case the same two causes surface under different guards, as the monitoring
+executor reported: interior ranks 2 and 4 stop with `CP rank unknown exchange step 0: incomplete run`,
+and boundary ranks 0 and 7 stop on a digest mismatch at the first backward key/value send, which is
+the first value the backward pass produces in attention.
+
+**Evidence routes.** Monitoring and launcher ownership: executor label `cp2-pp4-fit-1126a`. Log
+reads: read-only executor label `cp2-pp4-strictlog-1126b`, two turns, prompts
+`/data/ycfeng/tmp/ds4_runs/prompts/cp2-pp4-strictlog-1126b{,.2}.md`, copies of the three child logs
+and its findings in `/data/ycfeng/tmp/ds4_runs/cp2-pp4-strictlog-1126b/scratch`. Receipts committed
+as `38a9899`. Measurements and the per-stage memory decomposition are in
+`test_report_2026-11-26_pp4_structural_fit.md`.
+
+**Next.** (1) Review decides how a strict replay is to be judged when native gradients do not repeat.
+(2) Repair the interior-stage start and make the refusal report what it refused and by how much.
+(3) Rerun only the strict children, which are one-card jobs, to turn the rung's verdict into `fit`.

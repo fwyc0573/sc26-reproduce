@@ -250,6 +250,19 @@ seeing it:
       publish the verdict: strict replay preloads operands and the profiled mode adds
       instrumentation, and neither mode has been measured at this geometry.
       Evidence: `test_report_2026-11-26_pp4_structural_fit.md`.
+
+      **Measured 2026-11-26; memory is answered, the formal verdict is not.** The full-depth rung ran
+      to the end for both cases. All eight distributed children report `fit`: the context-parallel-2
+      experiment peaks at 44,965 MiB of board memory against a measured card capacity of 81,559 MiB
+      (55.1%), the control at 54,197 MiB (66.5%), identical across repetitions. The reduction branch
+      is not needed and the 28-layer rung was not prepared. The published receipt
+      `long_fit_pilot2.json` nevertheless reads `unverified`, because the declared threshold requires
+      every mode to fit and all sixteen strict single-GPU replay children stopped before measuring
+      anything. That is not a memory result. It has two causes, both in the accuracy path and recorded
+      as I003 in `issues.md`: interior pipeline stages never start training under single-rank replay,
+      and native gradients are not bitwise repeatable at 4,096 tokens, so the replay's bitwise
+      gradient check cannot pass. This box stays open until the strict children rerun and the rung
+      reads `fit`; the threshold is not relaxed to close it.
 - [ ] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
       named owner with its own evidence, separate from the memory screen. It covers every rank and
       every unit the long case will actually schedule, including the cold profiled replay and the

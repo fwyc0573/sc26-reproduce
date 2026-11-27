@@ -210,6 +210,15 @@ sufficient to explain the refusal, which is not the same as showing nothing else
 refusal reports no numbers, so the size of the difference is unknown. The repair therefore includes
 making the refusal say which reduction it refused and how far apart the two tensors are.
 
+**The context-parallel-2 case shows the same two causes under different guards.** Its interior ranks
+2 and 4 stop with `CP rank unknown exchange step 0: incomplete run`, which is the context-parallel
+operand reader noticing that no training step ran. Its boundary ranks 0 and 7 stop on a digest
+mismatch at the first backward key/value send between the context-parallel pair, groups `[0, 1]` and
+`[6, 7]`. That send carries the first value the backward pass produces inside attention, and it is
+checked before the gradient bucket is reached, so in this case the non-repeatable step is caught
+earlier and closer to its source. It narrows the suspect to the loss, the output layer and the top
+layer's attention backward.
+
 **The decision this raises.** Getting a bitwise strict replay at this length needs native and replay
 to run the same deterministic attention algorithm, which means the timing runs would measure that
 algorithm and not the default one. The alternatives are to compare gradients within a tolerance, or
