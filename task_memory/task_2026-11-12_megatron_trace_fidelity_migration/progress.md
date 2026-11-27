@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-27 | The one-card probe is terminal and decisive: at 4,096 tokens the default attention backward does not repeat, the deterministic setting does (`c9c923f`). Interior-stage start repaired and committed (`348c552`). The cloud volume was full and failed the first probe; about 2,542 GiB of this task's obsolete stores were removed, 1.5 TiB is available again. The memory pilot is implemented in worktree `cp2-memory-pilot` and under review `37f31df6`. |
 | 2026-11-27 | The judging rule for strict replay is decided and recorded; review `c08c7635` corrections applied (I002 withdrawn, I001 narrowed, tickets 06 and 07 moved to the real eight-rank geometry); the replay refusal now reports numbers; a one-card native backward probe is running as job `exp-1127-135521-500153`. |
 | 2026-11-26 | The full-depth fit rung is terminal on real hardware. Both four-stage cases fit with wide margin (experiment 44,965 MiB, control 54,197 MiB, against 81,559 MiB measured capacity); the screen's formal verdict is `unverified` because all sixteen strict single-GPU replay children stop for two accuracy-path reasons recorded as I003: interior stages never start training, and native gradients do not repeat bitwise at 4,096 tokens. |
 | 2026-11-26 | Four-stage pipeline qualified on CPU (`effb6aa`), which is the admission check for the eight-card experiment the user authorized, so the depth-ladder fallback is not needed. All four stations accept both four-stage cases on fixtures: capture audit, operand qualification with both interior neighbours matched separately, interior strict replay exact over 120 pipeline receives, and simulator intake keyed by physical cut. Receipt counts are derived, 24 at one context-parallel rank and 48 at two against the superseded rule's 32, and the reconciled traffic independently reproduces the corrected 3 GiB preload. A latent capture defect surfaced and was fixed: an interior stage owns neither copy of the tied embedding weight. Verified by the lead: the two new suites pass 8 of 10 locally with the two Gloo-dependent cases blocked by this namespace, and the 23 fit-suite failures reproduce exactly as stale readiness receipts whose bound harness sources changed — republication is deferred until the price contract lands so one publication covers the final sources. |
@@ -9755,3 +9756,102 @@ non-repeatability for that pair of passes; an equal pair does not prove determin
 3. Build the memory pilot's own purpose, comparison fields, reader and receipt version, then record
    again and rerun the strict children on one card each.
 4. In parallel, ticket 05's criteria that do not depend on a matched replay.
+
+### The probe names the non-repeatable step; the volume is usable again; two repairs are in, 2026-11-27
+
+**Status.** Completed: the probe, the interior-stage start repair, the cloud and local cleanup.
+In progress: review `37f31df6` of the memory pilot. Pending: the memory-pilot rung on real cards, the
+deterministic qualification case.
+
+**The first probe job failed on storage, not on the probe.** Job `exp-1127-135521-500153` (marker
+`i003probe01`) stopped at its first cloud write with `OSError: [Errno 28] No space left on device`
+(`probe_native_backward.py:242`). Receipts committed in `ab43595`. A read-only survey (executor label
+`cloud-space-1127a`) showed the shared volume at its quota: `df` reported size equal to used and zero
+available. Files removed from this volume stay in its trash until the trash entries are removed too.
+
+**Cleanup, on the user's instruction to clear this task's useless large artifacts.** Twelve
+directories of this task were removed, all direct children of
+`/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/`, and only their own trash
+entries were purged (matched by inode numbers inventoried before deletion; other users' entries were
+not listed or touched). Scripts: `/data/ycfeng/tmp/lead-verify-1127/cloud_clean_1127a.sh` and
+`cloud_clean_1127c.sh`; executor labels `cloud-clean-1127b` and `cloud-clean-1127c`.
+
+| Directory | GiB | Why it was obsolete |
+|---|---|---|
+| `target_dense_te_cp2_s4096_pp4_native_inputs_20261126cp2s4096pp4inputs_pilot2` | 236 | two-step pilot recording of the 2026-11-26 rung; refused by replay since `348c552` |
+| `target_dense_te_cp1_s4096_pp4_native_inputs_20261126cp1s4096pp4inputs_pilot2` | 95 | same |
+| `target_dense_te_cp2_native_inputs_20261125cp2inputs_pilot2` | 189 | two-stage short pilot; geometry retired |
+| `target_dense_te_cp2_native_inputs_20261125cp2inputs` | 915 | two-stage short recording; refused since `348c552` |
+| `target_dense_te_cp1_native_inputs_20261125cp1inputs` | 447 | same |
+| `old_dense_matched_inputs_1113a` | 409 | old-version calibration inputs, phase closed |
+| `old_qwen_native_work_1113a` | 108 | same |
+| `old_dense_reduction_inputs_1112a` | 56 | same |
+| `old_dense_state_1112a` | 52 | same |
+| `old_qwen_native_nvtx_controls_1113f` | 17 | same |
+| `old_qwen_native_compute_1113p` | 9 | same |
+| `old_dense_formal_fake_1113a` | 9 | same |
+
+Total about 2,542 GiB; 22,076 own trash entries removed; the task directory went from 370 to 358
+entries. `df` before: 0 available. After: `kataShared 180T 179T 1.5T 100% /mnt/ws-jfs`. The receipts
+and reports of every removed store remain in Git. Locally, the scratch of eleven finished
+`codex-implement` requests of this task was removed; this task's local footprint is about 3 GB.
+
+Kept on the cloud volume because later phases may still read them (overlap, B.4, Qwen overlap), for
+the user to decide: `target_dense_operands_1115fk` (485 GiB),
+`target_dense_overlap_native_inputs_20261121b3inputsb` (485), `target_qwen_native_work_1117l` (438),
+`target_qwen_tp_native_work_20261118r` (245), `qwen_tp2_native_operands_1114c` (41),
+`qwen_native_reduction_outputs_1113z` (36), `qwen_native_reduction_inputs_1113w` (22),
+`dense_formal_controls_1113al` (17), `target_qwen_native_work_1117c` (11), and two Qwen stores whose
+size measurement timed out (`qwen_native_formal_inputs_1114ew`, `target_qwen_native_work_20261117x`).
+
+**Consequence to carry.** The removed two-stage short recordings were the inputs of ticket 01's
+parked replay matrix and ticket 03's open criterion 4. Both would have needed new recordings anyway,
+because replay now refuses any recording without the dataloader flag record.
+
+**Interior-stage start (issue I003 cause A), accepted, commit `348c552`.** Report:
+`codex-implement-ed6a7d9b-f209-4a47-9025-4551f204efac/implementation.md`. The native recorder keeps
+rank 0's three dataloader flags and every rank's received and effective values; qualification checks
+all ranks against rank 0; the replay delivers the recorded values at the target's own broadcast call
+and rank 0 recomputes and is compared. The lead reran five suites with the pinned target first on the
+import path: expected all pass, actual **83 passed**. PASS. Not yet shown on a card: that interior
+stages now train in a single-rank replay; the memory-pilot rung is the first run that exercises it.
+
+**Probe rerun, marker `i003probe02`, job `exp-1127-151021-079347`, terminal `Succeeded`, commit
+`c9c923f`.** One H800, one first stage (8 of 32 layers), one microbatch, two passes per cell in one
+process. Executor label `i003-backward-probe-1127b`; logs `/data/ycfeng/tmp/i003-backward-probe-1127b/`;
+observations `native_backward_observations_i003probe02.json`.
+
+| Tokens | `NVTE_ALLOW_NONDETERMINISTIC_ALGO` | Attention reports deterministic | Forward elements differing | Gradient elements differing (of 1,837,531,136) | Verdict |
+|---|---|---|---|---|---|
+| 256 | unset | no | 0 | 0 | equal |
+| 256 | `0` | yes | 0 | 0 | equal |
+| 4,096 | unset | no | 0 | 1,280,775,699 | **differ** |
+| 4,096 | `0` | yes | 0 | 0 | equal |
+
+Observation: with the default setting, two backward passes over identical inputs and weights give
+different gradients at 4,096 tokens and identical ones at 256; the forward pass is identical in all
+cells; the deterministic setting gives identical gradients at 4,096. Inference: issue I003 cause B is
+the default attention backward of Transformer Engine at this sequence length, and it is inherent to
+that kernel, so no bitwise replay of a default-kernel recording can exist. Limits: both passes ran in
+one process on one card; equality across processes and across cards under the deterministic setting is
+not shown by this probe and will be shown or refuted by the first deterministic recording and replay.
+
+The condition of decision 2 in `requirements.md` (2026-11-27) is met: the numerical qualification
+case on the deterministic setting is worth building.
+
+**Memory pilot, implementation `8d951def`, under review.** Developed in worktree
+`.worktrees/cp2-memory-pilot` (branch `cp2-memory-pilot`, from `348c552`) so that the probe job's
+source binding in this worktree was not disturbed. 22 changed files and new `memory_pilot.py`. The
+lead reran the nine suites on both trees with the same command: base **309 passed, 8 failed, 17
+errors**; with the change **344 passed, 8 failed, 17 errors**; the 8 and 17 are the same tests on both
+trees (old fit-screen receipts). Review request `37f31df6`
+(`/data/ycfeng/tmp/codex_requests/review_memory_pilot.md`) asks whether any formal path changed
+behaviour, whether the hard checks stay hard, and whether the allocation path equals strict replay's.
+
+**Next.**
+
+1. Apply the review's findings to the memory pilot, commit, merge into this branch.
+2. Run the memory-pilot rung on H800: fresh two-step recordings of both four-stage cases (4 and 8
+   cards), qualification on CPU, one-card replays. This also tests the interior-stage repair on cards.
+3. Build the deterministic qualification case (recording and replay both with the setting `0`).
+4. Ticket 05's criteria that do not depend on a matched replay, then `06 ∥ 07 → 08 → 04`.

@@ -6,6 +6,7 @@
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
 | 2026-11-27 | Corrections from review `c08c7635`, each checked against the source by the lead. I001 is narrowed to an optional backend the registered path does not use. I002 is withdrawn: it misread the simulator's `ep` label, which means the embedding group. The shared repair proposal is withdrawn. I003 gains the decided repair for cause A, the decided judging rule for cause B, a corrected description of where the context-parallel-2 case is refused, and a clearer line between what was observed and what was inferred. |
+| 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the optional placement-aware cost backend does not have
 
@@ -92,12 +93,14 @@ degree above 1, not context parallelism.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
-**Status:** open, found 2026-11-26. Interior stages: the replay never starts training, a harness
-defect whose repair was decided on 2026-11-27 (see cause A). First and last stage: the replay's
-gradient differs from the recorded native one while native gradient norms themselves vary between
-runs; the judging rule was decided on 2026-11-27 (see "The decision" under cause B), and a one-card
-probe is measuring whether the suspected kernel is in fact the source. This is the one issue that
-must be handled before the strict children are run again.
+**Status:** open, found 2026-11-26; both causes are now identified. Cause A (interior stages never
+start training) is repaired and tested on CPU in commit `348c552`; it is not yet shown on a card.
+Cause B (first and last stage) is located by the one-card probe of 2026-11-27: the default attention
+backward of Transformer Engine does not repeat at 4,096 tokens, and the deterministic setting does
+(see "Probe result" under cause B). The judging rule decided on 2026-11-27 applies: memory evidence
+from the memory pilot on the default kernel, numerical qualification on the deterministic setting.
+The issue closes when the memory-pilot rung completes on cards and a deterministic recording replays
+exactly.
 
 **What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
 and the strict mode fails, in all eight of its children:
@@ -283,6 +286,18 @@ evidence is the monitoring executor's log summary.
 
 A tolerance on gradients was rejected: five printed norms are not an element-wise error bound, and a
 wrong tensor with the same norm would pass.
+
+**Probe result, 2026-11-27.** Job `exp-1127-151021-079347`, marker `i003probe02`, commit `c9c923f`,
+observations in `native_backward_observations_i003probe02.json`. One H800, the first pipeline stage
+(8 of 32 layers), one microbatch, two passes per cell in one process over identical inputs and
+weights. At 256 tokens the two gradients are bitwise equal with either setting. At 4,096 tokens with
+the default setting 1,280,775,699 of 1,837,531,136 gradient elements differ; with
+`NVTE_ALLOW_NONDETERMINISTIC_ALGO=0` none differ. Forward outputs are equal in all four cells. So
+the non-repeatable step is the default attention backward at this sequence length, it is a property
+of that kernel and not a harness defect, and a bitwise replay of a default-kernel recording cannot
+exist. The condition of point 2 of the decision is met. Not shown by the probe: equality across
+processes and across cards under the deterministic setting; the first deterministic recording and
+replay will show or refute it.
 
 **Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
 change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,
