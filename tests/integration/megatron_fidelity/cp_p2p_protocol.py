@@ -7,7 +7,16 @@ PAIRS = tuple((i, i + 1) for i in range(0, 8, 2))
 ELEMENTS = 16_777_216
 SIZE = ELEMENTS * 2
 A, B, C, D = REGIMES = ('one_pair_one_dir', 'four_pairs_one_dir', 'one_pair_bidir', 'four_pairs_bidir')
-SPREAD_NS = 50_000
+SPREAD_NS = 250_000
+MIN_SIMULTANEOUS_PER_CELL = 8
+MATCHED_SKEW_NS = 250_000  # across trials; SPREAD_NS applies within one B/D wave
+MATCHED_SKEW_RULE = 'joint_common_witness_v1'
+MATCHED_SKEW_REFERENCE_POOL = 'all_retained_admitted_same_pair_dir_direct_across_reps'
+MIN_MATCHED_SKEW_PER_CELL = 8
+LATE_RELEASE = 'late pair: latest post overlaps earliest release'
+LATE_SPREAD = 'late pair: effective post spread'
+NO_OVERLAP = 'no common device service in four-pair wave'
+SIMULTANEITY_REJECTIONS = frozenset((LATE_RELEASE, LATE_SPREAD, NO_OVERLAP))
 DRIFT_PPM = 500  # rate envelope; inconsistent anchors/held-out observations veto the block
 BASIS = 'both_posts_effective_to_usable_release'
 DIRECTED = 'one charge per matched directed transfer'
@@ -35,6 +44,61 @@ def interval(value, label):
         f'invalid {label} interval in ns',
     )
     return value
+
+
+def matched_skew_policy():
+    return dict(matched_skew_rule=MATCHED_SKEW_RULE, matched_skew_ns=MATCHED_SKEW_NS,
+                matched_skew_reference_pool=MATCHED_SKEW_REFERENCE_POOL,
+                min_matched_skew_per_cell=MIN_MATCHED_SKEW_PER_CELL)
+
+
+def signed_skew(posts):
+    """Both post intervals are in ascending member order, including for reverse trials."""
+    first, second = (interval(post, 'post') for post in posts)
+    return [second[0] - first[1], second[1] - first[0]]
+
+
+def compatible_skew(grouped, reference):
+    lo, hi = interval(grouped, 'grouped skew')
+    a, b = interval(reference, 'reference skew')
+    return max(lo, a) <= min(hi, b) and max(hi - a, b - lo) <= MATCHED_SKEW_NS
+
+
+def joint_prediction(grouped, references):
+    """Each direction supplies (wave ID, signed skew, service bounds) from its own direct pool."""
+    x, y = [[r for r in direction if compatible_skew(grouped, r[1])] for direction in references]
+    maxima = [(max(s[0], t[0]), max(s[1], t[1])) for _, a, s in x for _, b, t in y
+              if max(grouped[0], a[0], b[0]) <= min(grouped[1], a[1], b[1])]
+    ids = [[r[0] for r in direction] for direction in (x, y)]
+    return ids, len(maxima), [min(lo for lo, _ in maxima), max(hi for _, hi in maxima)] if maxima else None
+
+
+def matched_skew_cell(w):
+    cell = dict(stratum=w['stratum'], repetition=w['repetition'])
+    if w['stratum'] == C:
+        cell['pair'], = w['groups']
+    return cell
+
+
+def matched_group_wave(w, pairs):
+    return ('rows' in w and (w['stratum'] == C or 'common_device_ns' in w) and
+            [p['pair'] for p in pairs] == w['groups'] and all(p['joint_pair_count'] > 0 for p in pairs))
+
+
+def matched_skew_cells(waves):
+    """Only the registered schedule supplies cell membership and denominators."""
+    matched = {w['wave_id'] for w in waves if w['matched']}
+    cells = {}
+    for w in schedule():
+        if w['trial'] < 0 or w['stratum'] not in (C, D):
+            continue
+        cell = matched_skew_cell(w)
+        key = cell['stratum'], cell['repetition'], tuple(cell.get('pair', ()))
+        row = cells.setdefault(key, dict(cell=cell, matched=0, retained=0))
+        row['retained'] += 1
+        row['matched'] += w['wave_id'] in matched
+        row['passed'] = row['matched'] >= MIN_MATCHED_SKEW_PER_CELL
+    return list(cells.values())
 
 
 def schedule():
@@ -104,16 +168,16 @@ def simultaneous(rows, regime, spread_ns=SPREAD_NS):
     require(len(posts) == 2 * len(rows), 'missing endpoint post')
     last = max(b for _, b in posts)
     release = min(interval(r['release_bounds_ns'], 'release')[0] for r in rows)
-    require(last < release, 'late pair: latest post overlaps earliest release')
-    require(last - min(a for a, _ in posts) <= spread_ns, 'late pair: effective post spread')
-    overlap = [(last, release)]
+    require(last < release, LATE_RELEASE)
+    require(last - min(a for a, _ in posts) <= spread_ns, LATE_SPREAD)
+    overlap = [[last, release]]
     for row in rows:
         service = row['device_intervals_ns']
         require(len(service) == 2, 'missing endpoint device service')
         for endpoint in service:
             spans = [interval(x, 'kernel interior') for x in endpoint]
-            overlap = [(max(a, c), min(b, d)) for a, b in overlap for c, d in spans if max(a, c) < min(b, d)]
-            require(overlap, 'no common device service in four-pair wave')
+            overlap = [[max(a, c), min(b, d)] for a, b in overlap for c, d in spans if max(a, c) < min(b, d)]
+            require(overlap, NO_OVERLAP)
     return overlap
 
 

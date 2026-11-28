@@ -1,6 +1,7 @@
 """Ticket 05 spending screen only. Run the PP4 scheduler without opening a formal price slot."""
 
 import argparse
+from collections import defaultdict
 from dataclasses import replace
 from decimal import Decimal
 from itertools import product
@@ -16,6 +17,14 @@ from cp_p2p_protocol import (
     C,
     D,
     CASE,
+    SIMULTANEITY_REJECTIONS,
+    matched_skew_policy,
+    matched_skew_cells,
+    matched_skew_cell,
+    matched_group_wave,
+    joint_prediction,
+    signed_skew,
+    MIN_SIMULTANEOUS_PER_CELL,
     PAIRS,
     SIZE,
     SPREAD_NS,
@@ -23,7 +32,6 @@ from cp_p2p_protocol import (
     require,
     schedule,
     service_interval,
-    simultaneous,
 )
 from simulate_trace_step import _run_scheduler, nccl_comm
 from src.core.context_attention import ForwardLanes, matched_posts
@@ -77,7 +85,7 @@ def reopen_analysis(index_dir, ref, report):
 
 def check_acquisition(report):
     """An H800 price cannot come from the smaller CPU fixture or a cherry-picked wave."""
-    from analyze_cp_p2p_benchmark import wave_outcome
+    from analyze_cp_p2p_benchmark import completeness, wave_outcome
 
     needed(
         report.get('format') == 't05-p2p-analysis-v1'
@@ -85,6 +93,8 @@ def check_acquisition(report):
         and len(report.get('inventory_sha256', '')) == 64,
         'frozen hardware analysis',
     )
+    needed(all(type(report.get(k)) is type(v) and report[k] == v for k, v in matched_skew_policy().items()),
+           'registered matched-skew policy')
     actual = report.get('waves', [])
     expected = list(schedule())
     needed(len(actual) == len(expected), 'full preregistered hardware schedule')
@@ -103,99 +113,117 @@ def check_acquisition(report):
             return items
 
         outcome = wave_outcome(spec, endpoints('endpoints'), endpoints('minimal'))
-        needed(
-            'rows' in outcome and 'rejected' not in w and w.get('rows') == outcome['rows'],
-            'admitted interval evidence for every retained wave',
-        )
-        (directed if spec['stratum'] in (A, B) else grouped).extend(outcome['rows'])
+        for field in ('rejected', 'rows', 'common_device_ns'):
+            needed((field in w) == (field in outcome) and w.get(field) == outcome.get(field),
+                   'reproduced retained wave outcome')
+        if 'rows' in outcome:
+            (directed if spec['stratum'] in (A, B) else grouped).extend(outcome['rows'])
+    complete, cells = completeness(actual, MIN_SIMULTANEOUS_PER_CELL)
+    needed(complete and report.get('simultaneous_cells') == cells
+           and report.get('min_simultaneous_per_cell') == MIN_SIMULTANEOUS_PER_CELL
+           and report.get('max_post_spread_ns') == SPREAD_NS, 'registered four-pair simultaneity accounting')
     needed(
         report['directed']['trials'] == directed and report['grouped'] == grouped,
         'unmodified analysis trial export',
     )
 
 
+def skew_diagnostics(report):
+    """Compare every attempted C/D wave, even if spending inputs are unavailable."""
+    from analyze_cp_p2p_benchmark import assemble
+
+    pools = defaultdict(list)
+    for w in report['waves']:
+        if w['trial'] < 0 or w['stratum'] not in (A, B):
+            continue
+        for r in w.get('rows', ()):
+            # Match the uncertainty used by transport_statistics, including any larger declared error.
+            d, e = r['duration_ns'], r['error_ns']
+            bounds = [min(r['lower_ns'], d - e), max(r['upper_ns'], d + e)]
+            pools[w['stratum'], tuple(r['group']), r['src']].append((w['wave_id'], signed_skew(r['post_bounds_ns']), bounds))
+
+    waves = []
+    for w in report['waves']:
+        regime = w['stratum']
+        if regime not in (C, D):
+            continue
+        direct = A if regime == C else B
+        cell = matched_skew_cell(w)
+        eps = {int(rank): ep for rank, ep in w['endpoints'].items()}
+        rows = w.get('rows', [])
+        rejected = w.get('rejected')
+        if rejected in SIMULTANEITY_REJECTIONS:
+            # The acquisition kept the endpoints, but did not publish these as service trials.
+            rows = assemble(w, eps, {int(rank): c for rank, c in w['minimal'].items()})
+        by_dst = {r['dst']: r for r in rows}
+        pairs = []
+        for members in w['groups']:
+            skew = (signed_skew([eps[r]['post'] for r in members])
+                    if all('post' in eps[r] for r in members) else None)
+            ids, count, predicted = [[], []], 0, None
+            if skew is not None:
+                refs = [pools[direct, tuple(members), r] for r in members]
+                ids, count, predicted = joint_prediction(skew, refs)
+            if rejected:
+                predicted = None  # not an admitted sample of this traffic stratum
+            directions = [dict(src=src, reference_wave_ids=hits, count=len(hits)) for src, hits in zip(members, ids)]
+            reason = rejected
+            if reason is None and not count:
+                unsupported = [str(d['src']) for d in directions if not d['count']]
+                reason = ('no compatible ' + direct + ' reference for source ' + ', '.join(unsupported)
+                          if unsupported else 'directions have no common skew witness')
+            observations = []
+            for dst in members:
+                obs = dict(rank=dst, release_bounds_ns=eps[dst].get('release'))
+                if dst in by_dst:
+                    r = by_dst[dst]
+                    service = service_interval(r['post_bounds_ns'], r['release_bounds_ns'])
+                    lo, hi = service['lower_ns'], service['upper_ns']
+                    clean = interval(r['minimal_service_ns'], 'minimal grouped service')
+                    obs.update(observed_ns=[lo, hi], clean_envelope_ns=clean,
+                               comparison_resolved=r['minimal_comparison_resolved'])
+                    if predicted is not None:
+                        obs.update(consistent=max(lo, predicted[0]) <= min(hi, predicted[1]),
+                                   residual_ms=[(min(lo, clean[0]) - predicted[1]) / 1e6,
+                                                (max(hi, clean[1]) - predicted[0]) / 1e6])
+                observations.append(obs)
+            pairs.append(dict(pair=members, signed_skew_ns=skew, directions=directions, joint_pair_count=count,
+                              predicted_max_ns=predicted, observations=observations, reason=reason))
+        reasons = [p['reason'] for p in pairs if p['reason'] is not None]
+        waves.append(dict(wave_id=w['wave_id'], trial=w['trial'], cell=cell, pairs=pairs,
+                          matched=matched_group_wave(w, pairs), reason='; '.join(dict.fromkeys(reasons)) if reasons else None))
+    return dict(matched_skew_waves=waves, matched_skew_cells=matched_skew_cells(waves), **matched_skew_policy())
+
+
 def transport(report):
+    results, _ = _transport(report)
+    return results
+
+
+def _transport(report):
     wire = protocol(get_case(CASE))
     results = {}
-    needed(
-        report.get('case') == CASE and report.get('complete') is True, 'complete matched A/B/C/D acquisition'
-    )
+    needed(report.get('case') == CASE and report.get('complete') is True, 'complete matched A/B/C/D acquisition')
     if report.get('domain') == 'H800_SXM':
         check_acquisition(report)
+    diagnostics = skew_diagnostics(report)
     for direct, control in ((A, C), (B, D)):
         stats = transport_statistics(wire, report['directed'], stratum=direct)
-        by_src = {k[1]: v for k, v in stats.items()}
-        residual = {r: [] for r in range(8)}
+        residual = defaultdict(list)
         checks = []
-        waves = {}
-        for row in report['grouped']:
-            require(
-                row['stratum'] in (C, D)
-                and row['grouped_completion'] is True
-                and row['bytes'] == SIZE
-                and row['primitive'] == 'batch_isend_irecv'
-                and row['clock'] == 'common_aligned_ns'
-                and row['start'] == 'effective_posts'
-                and row['end'] == 'usable_release',
-                'wrong grouped release control',
-            )
-            if row['stratum'] != control:
+        waves = [w for w in diagnostics['matched_skew_waves'] if w['cell']['stratum'] == control]
+        cells = [c for c in diagnostics['matched_skew_cells'] if c['cell']['stratum'] == control]
+        for w in waves:
+            if w['trial'] < 0:
                 continue
-            waves.setdefault(row['wave_id'], []).append(row)
-        for wave in waves.values():
-            if control == D:
-                simultaneous(wave, D)
-            else:
-                require(
-                    len(wave) == 2
-                    and wave[0]['group'] == wave[1]['group']
-                    and tuple(wave[0]['group']) in PAIRS
-                    and {r['dst'] for r in wave} == set(wave[0]['group']),
-                    'incomplete isolated grouped wave',
-                )
-            for r in wave:
-                members = r['group']
-                dst = r['dst']
-                require(sorted([dst, r['src']]) == members, 'wrong grouped endpoints')
-                post = r['post_bounds_ns']
-                group = service_interval(post, r['release_bounds_ns'])
-
-                # Translate both measured post intervals to a common later-post origin. For a native
-                # batch the two directions share its two effective posts; retain signed skew by rank.
-                def skew(p):
-                    return [p[1][0] - p[0][1], p[1][1] - p[0][0]]
-
-                lo, hi = skew(post)
-                predictions = []
-                for src in members:
-                    samples = []
-                    for t in by_src[src]['trials']:
-                        a, b = skew(t['raw']['post_bounds_ns'])
-                        if max(lo, a) <= min(hi, b) and max(hi - a, b - lo) <= SPREAD_NS:
-                            samples.append((t['lower_ns'], t['upper_ns']))
-                    needed(samples, f'{control} wave {r["wave_id"]} matched post skew for {src}')
-                    predictions.append([min(s[0] for s in samples), max(s[1] for s in samples)])
-                predicted = list(map(max, zip(*predictions)))
-                observed = [group['lower_ns'], group['upper_ns']]
-                # Retain the *signed* difference even if the intervals intersect; consistency does not prove zero.
-                clean = interval(r['minimal_service_ns'], 'minimal grouped service')
-                low = min(observed[0], clean[0])
-                high = max(observed[1], clean[1])
-                residual[dst].append([(low - predicted[1]) / 1e6, (high - predicted[0]) / 1e6])
-                checks.append(
-                    dict(
-                        wave_id=r['wave_id'],
-                        rank=dst,
-                        post_skew_ns=[lo, hi],
-                        observed_ns=observed,
-                        predicted_max_ns=predicted,
-                        consistent=max(observed[0], predicted[0]) <= min(observed[1], predicted[1]),
-                        clean_envelope_ns=clean,
-                        comparison_resolved=r['minimal_comparison_resolved'],
-                        residual_ms=residual[dst][-1],
-                    )
-                )
-        needed(all(residual.values()), 'group release for every endpoint in ' + control)
+            for p in w['pairs']:
+                for obs in p['observations']:
+                    checks.append(dict(wave_id=w['wave_id'], post_skew_ns=p['signed_skew_ns'],
+                                       predicted_max_ns=p['predicted_max_ns'], **obs))
+                    # A supported pair in a partially matched D wave can widen the bound.
+                    # It still cannot qualify the whole wave for its cell's coverage floor.
+                    if 'residual_ms' in obs:
+                        residual[obs['rank']].append(obs['residual_ms'])
         prices = {point: {} for point in ('lower', 'median', 'upper')}
         for key, v in stats.items():
             clean = [
@@ -206,11 +234,11 @@ def transport(report):
             prices['upper'][key] = max(v['upper_ms'], max(b for _, b in clean) / 1e6)
         results[direct] = dict(
             prices=prices,
-            checks=checks,
+            checks=checks, matched_skew_waves=waves, matched_skew_cells=cells,
             residual={r: [min(a for a, _ in x), max(b for _, b in x)] for r, x in residual.items()},
             statistics=stats,
         )
-    return results
+    return results, diagnostics
 
 
 def alternatives(data):
@@ -454,6 +482,7 @@ class ScreenInputs:
         # artifact per axis, never a free-floating CLI price or an implicit zero.
         data = dict(case=CASE, purpose='t05-independent-bounds', domain=domain)
         inputs = {}
+        self._traffic_coverage = ()
         for axis in evidence.AXES:
             ref = index.get(axis)
             path = evidence.bound_path(directory, ref, axis)
@@ -469,7 +498,21 @@ class ScreenInputs:
             )
             if approval:
                 root, axes = approval
-                data[axis] = evidence.axis_values(root, axes[axis], axis, raw, path)
+                entry = axes[axis]
+                data[axis] = evidence.axis_values(root, entry, axis, raw, path)
+                if axis == 'traffic_residual_ms' and 'unmatched_skew_coverage' in entry:
+                    producer = evidence.document(root, entry['producer'], 'traffic residual producer')
+                    coverage = entry['unmatched_skew_coverage']
+                    needed(isinstance(coverage, list) and producer.get('unmatched_skew_coverage') == coverage,
+                           'reviewed producer coverage for unmatched skew')
+                    ranges = []
+                    for c in coverage:
+                        needed(isinstance(c, dict) and isinstance(c.get('registration'), str)
+                               and len(c['registration']) == 64 and c.get('stratum') in (C, D)
+                               and c.get('pair') in [list(p) for p in PAIRS], 'approved traffic residual scope')
+                        ranges.append((c['registration'], c['stratum'], tuple(c['pair']),
+                                       *interval(c.get('signed_skew_ns'), 'approved skew')))
+                    self._traffic_coverage = tuple(ranges)
             else:  # Synthetic CPU contract only.
                 sources = raw.get('evidence')
                 needed(isinstance(sources, list) and sources, axis + ' evidence')
@@ -485,26 +528,52 @@ class ScreenInputs:
         return json.loads(self._values)
 
 
+def skew_missing(diagnostics, registration, coverage):
+    missing = [f"matched skew below cell floor: {c['cell']} ({c['matched']}/{c['retained']})"
+               for c in diagnostics['matched_skew_cells'] if not c['passed']]
+    for w in diagnostics['matched_skew_waves']:
+        if w['trial'] < 0 or w['matched']:
+            continue
+        for p in w['pairs']:
+            if p['reason'] is None:
+                continue
+            skew = p['signed_skew_ns']
+            if skew is None or not any((reg, regime, pair) == (registration, w['cell']['stratum'], tuple(p['pair']))
+                                       and lo <= skew[0] <= skew[1] <= hi for reg, regime, pair, lo, hi in coverage):
+                missing.append(f"wave {w['wave_id']} pair {p['pair']}: no approved traffic residual covering skew {skew}")
+    return missing
+
+
 def evaluate(report, data, run, *, critical=True):
     if report.get('domain') == 'H800_SXM':
         needed(
             isinstance(data, ScreenInputs) and data.approval_sha256 in evidence.BOUNDS_APPROVALS,
             'independently reviewed hardware bounds',
         )
+    coverage = data._traffic_coverage if isinstance(data, ScreenInputs) else ()
     if isinstance(data, ScreenInputs):
         data = data.values()
     options = list(alternatives(data))
-    links = transport(report)
+    links, diagnostics = _transport(report)
     require(
         data['domain'] == report['domain'] and report['domain'] in ('cpu-contract', 'H800_SXM'),
         'mixed evidence domains',
     )
+    missing = skew_missing(diagnostics, report.get('registration'), coverage)
+    checks = {regime: v['checks'] for regime, v in links.items()}
+    for regime, v in links.items():
+        if any(not c.get('comparison_resolved') for c in v['checks']) or any(
+                not t['raw']['minimal_comparison_resolved'] for d in v['statistics'].values() for t in d['trials']):
+            missing.append(f'{regime} minimally instrumented concurrency comparison')
+        if any(c.get('clean_envelope_ns', [0])[0] <= 0 for c in v['checks']):
+            missing.append(f'{regime} positive minimally instrumented grouped release lower bound')
+        if min(v['prices']['lower'].values()) <= 0:
+            missing.append(f'{regime} positive minimally instrumented service lower bound')
     keys = links[A]['prices']['median']
     base = {k: nccl_comm.get_comm_op_exc_time(list(k[0]), SIZE, 'send_recv') for k in keys}
     require(all(math.isclose(v, 0.39) for v in base.values()), 'unexpected analytical 32 MiB baseline')
     scenarios = []
     extrema = []
-    checks = {}
     baseline = None
     analytical_steps = {}
 
@@ -587,14 +656,10 @@ def evaluate(report, data, run, *, critical=True):
 
     baseline = execute(0, 'analytical send_recv', 'median', base, None)
     analytical_steps[0] = baseline
-    missing = []
 
     def extreme(idx, regime, prices, residual, j):
         point = ('lower', 'upper')[j]
         limit = (min, max)[j]
-        if min(prices.values()) <= 0:
-            missing.append(f'{regime} positive minimally instrumented service lower bound')
-            return
         arb = point if options[idx][3]['policy'] == ForwardLanes.READY.value else None
         # Either the pure directed model or the observed grouped model can apply. Add
         # the independent traffic bound once, to their union, at this release.
@@ -605,18 +670,13 @@ def evaluate(report, data, run, *, critical=True):
         if idx:
             analytical_steps[idx] = execute(idx, 'analytical send_recv', 'median', base, None)
         for regime, v in links.items():
-            if any(not c['comparison_resolved'] for c in v['checks']) or any(
-                not t['raw']['minimal_comparison_resolved']
-                for d in v['statistics'].values()
-                for t in d['trials']
-            ):
-                missing.append(f'{regime} minimally instrumented concurrency comparison')
-            if any(row['clean_envelope_ns'][0] <= 0 for row in v['checks']):
-                missing.append(f'{regime} positive minimally instrumented grouped release lower bound')
-            checks[regime] = v['checks']
             execute(idx, regime, 'median', v['prices']['median'], None)
+            if missing:
+                continue
             for j, point in enumerate(('lower', 'upper')):
                 extreme(idx, regime, v['prices'][point], v['residual'], j)
+        if missing:
+            continue
         # Real traffic can change strata during a step. The fastest (or slowest)
         # direction need not come from the same stratum at every rank or drain.
         for j, point in enumerate(('lower', 'upper')):
@@ -663,6 +723,7 @@ def evaluate(report, data, run, *, critical=True):
         },
         scenarios=scenarios,
         group_checks=checks,
+        **diagnostics,
         alternatives=[dict(device_ms=d, issue_ms=i, post_lag_ms=p, lane_regime=l) for d, i, p, l in options],
         traffic_residual_ms=data['traffic_residual_ms'],
         **spending_width(extrema, missing, data['domain'], graph_case),
@@ -682,12 +743,14 @@ def main():
     )
     parser.add_argument('--output', type=Path, required=True)
     a = parser.parse_args()
+    authenticated_report = None
     try:
         index = json.loads(a.bounds.read_bytes())
         report = json.loads(a.analysis.read_bytes())
         needed(index.get('analysis_sha256') == sha256(a.analysis), 'analysis content binding')
         if report.get('domain') == 'H800_SXM':
             reopen_analysis(a.bounds.parent, index.get('acquisition'), report)
+        authenticated_report = report
         data = ScreenInputs(a.bounds.parent, index, report['domain'])
         if a.graph_index:
             needed(index.get('graph_sha256') == sha256(a.graph_index), 'deterministic graph content binding')
@@ -702,6 +765,8 @@ def main():
         result.update(inputs=data.inputs, analysis_sha256=index['analysis_sha256'])
     except (ValueError, KeyError, FileNotFoundError) as exc:
         result = dict(case=CASE, width=None, width_verdict='unknown', missing_bounds=[str(exc)])
+        if authenticated_report is not None and 'waves' in authenticated_report:
+            result.update(skew_diagnostics(authenticated_report))
     write_json(a.output, result, exclusive=True)
     return 2 if result['width'] is None else 0
 

@@ -18,7 +18,9 @@ from cp_p2p_protocol import (
     DIRECTED,
     PAIRS,
     SIZE,
+    SIMULTANEITY_REJECTIONS,
     SPREAD_NS,
+    matched_skew_policy,
     TARGET_TRANSPORT,
     interval,
     require,
@@ -65,11 +67,16 @@ def nvlink_pair(topology, rank):
     )
 
 
+class MalformedControl(ValueError):
+    """A scheduled rank record lacks usable control fields, including on warmups."""
+
+
 def validate_query(row, mode):
+    if not (isinstance(row, dict) and type(row['eligible']) is int and type(row['query']) is int
+            and type(row['completed']) is bool):
+        raise MalformedControl('invalid control query')
     a, b = interval(row['span_ns'], mode + ' wall span')
-    require(
-        a <= row['eligible'] <= row['query'] <= b and type(row['completed']) is bool, 'invalid control query'
-    )
+    require(a <= row['eligible'] <= row['query'] <= b, 'invalid control query')
 
 
 def assemble(wave, endpoints, controls):
@@ -148,6 +155,28 @@ def wave_outcome(wave, endpoints, controls):
     except (ValueError, KeyError) as exc:
         outcome['rejected'] = str(exc)
     return outcome
+
+
+def completeness(waves, floor):
+    """Count retained B/D waves once each, within their registered cells."""
+    complete = True
+    cells = {}
+    for w in waves:
+        if w['incomplete']:
+            complete = False  # includes warmups
+        if w['trial'] < 0:
+            continue
+        admitted = 'rows' in w
+        if w['stratum'] in (A, C):
+            complete &= admitted
+            continue
+        key = w['stratum'], w['repetition'], w['orientation']
+        counts = cells.setdefault(key, dict(stratum=key[0], repetition=key[1], orientation=key[2],
+                                            admitted=0, rejected=0))
+        counts['admitted' if admitted else 'rejected'] += 1
+        complete &= all('rejected' not in v for v in (*w['endpoints'].values(), *w['minimal'].values()))
+        complete &= admitted or w.get('rejected') in SIMULTANEITY_REJECTIONS
+    return complete and all(c['admitted'] >= floor for c in cells.values()), list(cells.values())
 
 
 def analyze(directory, plan_hash):
@@ -290,7 +319,7 @@ def analyze(directory, plan_hash):
                     reads = w['stratum'] in (C, D) or rank % 2 != w['orientation']
                     verify_tokens(row['token'], slot, (rank ^ 1) if reads else rank)
                     endpoints[slot, rank] = profile.endpoint(slot, row, w['stratum'], w['orientation'])
-                except ProfileSlotError as exc:
+                except (ProfileSlotError, MalformedControl) as exc:
                     endpoints[slot, rank] = dict(rejected=str(exc), incomplete=True)
                 except KeyError as exc:
                     endpoints[slot, rank] = dict(
@@ -313,11 +342,26 @@ def analyze(directory, plan_hash):
             r: minimal.get((slot, r), dict(rejected='missing minimal rank record', incomplete=True))
             for r in ranks
         }
+        for r, control in clean.items():
+            if isinstance(control, dict) and 'rejected' in control:
+                continue
+            try:
+                validate_query(control, 'minimal')
+                reads = wave['stratum'] in (C, D) or r % 2 != wave['orientation']
+                verify_tokens(control['token'], slot, (r ^ 1) if reads else r)
+            except KeyError as exc:
+                clean[r] = dict(control, rejected=f'missing minimal field: {exc}', incomplete=True)
+            except MalformedControl as exc:
+                clean[r] = dict(control if isinstance(control, dict) else {}, rejected=str(exc), incomplete=True)
+            except ValueError as exc:
+                clean[r] = dict(control, rejected=str(exc))
         outcome = wave_outcome(wave, eps, clean)
         outcome['incomplete'] = any(v.get('incomplete', False) for v in (*eps.values(), *clean.values()))
         outcomes.append(outcome)
         if wave['trial'] >= 0 and 'rows' in outcome:
             (directed['trials'] if wave['stratum'] in (A, B) else grouped).extend(outcome['rows'])
+    floor = p['min_simultaneous_per_cell']
+    complete, cells = completeness(outcomes, floor)
     return dict(
         format='t05-p2p-analysis-v1',
         case=CASE,
@@ -328,7 +372,11 @@ def analyze(directory, plan_hash):
         waves=outcomes,
         directed=directed,
         grouped=grouped,
-        complete=all(not w['incomplete'] and (w['trial'] < 0 or 'rows' in w) for w in outcomes),
+        min_simultaneous_per_cell=floor,
+        max_post_spread_ns=SPREAD_NS,
+        **{key: p[key] for key in matched_skew_policy()},
+        simultaneous_cells=cells,
+        complete=complete,
     )
 
 

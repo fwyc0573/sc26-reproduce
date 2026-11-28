@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from bisect import bisect_left
+from typing import NamedTuple
 
 from cp_p2p_protocol import A, ClockMap, operation_order, require
 from late_peer_profile import (
@@ -10,8 +11,14 @@ from late_peer_profile import (
     breakdown,
     calls,
     columns,
+    compatible_wait_times,
     contained,
     context_device,
+    cupti_times,
+    known_correlation,
+    known_id,
+    known_stream,
+    time_columns,
     event_chain,
     one,
     record_activities,
@@ -36,51 +43,88 @@ def call_key(api):
     return (api['tid'], api['corr'], api['start'], api['end'])
 
 
+class WaitSubmission(NamedTuple):
+    start: int | None
+    end: int | None
+    context: int | None
+    stream: int | None
+    submitter: tuple | None
+    ownable: bool
+
+
 def process_waits(conn, pid):
     """Join by process and correlation, including helper threads and missing submitters."""
-    def known_id(v):
-        return v if type(v) is int and v >= 0 and v != 0xffffffff else None
-
     table = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
     cols = columns(conn, table)
-    times = 'start,end' if {'start', 'end'} <= cols else 'null,null'
     kind = 'syncType' if 'syncType' in cols else 'null'
     syncs = defaultdict(list)
-    for corr, ctx, stream, a, b, typ in conn.execute(
-        f'select correlationId,contextId,streamId,{times},{kind} from {table} where globalPid=?', (pid,)
+    for corr, ctx, stream, event, a, b, typ in conn.execute(
+        f'select correlationId,contextId,streamId,eventId,{time_columns(cols)},{kind} from {table} where globalPid=?', (pid,)
     ):
-        syncs[corr].append((known_id(ctx), known_id(stream), a, b, typ))
-    joined = set()
+        syncs[corr if known_correlation(corr) else None].append(
+            (known_id(ctx), known_stream(stream), known_id(event), *cupti_times(a, b), typ))
+    apis = defaultdict(list)
     for api_table in ('CUPTI_ACTIVITY_KIND_RUNTIME', 'CUPTI_ACTIVITY_KIND_DRIVER'):
         api_cols = columns(conn, api_table)
         if not api_cols:
             continue
         destination = ','.join('r.' + c if c in api_cols else 'null' for c in ('contextId', 'streamId'))
-        for tid, corr, a, b, name, api_ctx, api_stream in conn.execute(
+        for tid, corr, a, b, name, ctx, stream in conn.execute(
             f'select r.globalTid,r.correlationId,r.start,r.end,s.value,{destination} from {api_table} r '
             'left join StringIds s on s.id=r.nameId where (r.globalTid & ?)=?',
             (~breakdown.GLOBAL_TID_LOCAL_MASK, pid),
         ):
-            event_wait = name and 'StreamWaitEvent' in name
-            memory_wait = name and any(op in name for op in ('StreamWaitValue32', 'StreamWaitValue64', 'StreamBatchMemOp'))
-            if event_wait or memory_wait:
-                # A memory wait/batch cannot be explained by owning an event wait.
-                api_ctx, api_stream = known_id(api_ctx), known_id(api_stream)
-                for ctx, stream, _, _, typ in syncs.get(corr, [(None,) * 5]):
-                    if ((ctx is not None and api_ctx not in (None, ctx)) or
-                            (stream is not None and api_stream not in (None, stream))):
-                        yield a, b, None, None, None  # conflicting destinations prove nothing
-                    else:
-                        key = (tid, corr, a, b) if event_wait and corr in syncs and typ in (None, 2) else None
-                        yield a, b, ctx if ctx is not None else api_ctx, stream if stream is not None else api_stream, key
-                joined.add(corr)
-            elif name and corr in syncs and ('Synchronize' in name or 'Query' in name):
-                if all(r[4] != 2 for r in syncs[corr]):
-                    joined.add(corr)  # a known non-wait synchronization API
-    for corr in syncs.keys() - joined:
-        for ctx, stream, a, b, typ in syncs[corr]:
-            if typ in (None, 0, 2):  # absent, UNKNOWN, or STREAM_WAIT_EVENT
-                yield a, b, ctx, stream, None
+            apis[corr if known_correlation(corr) else None].append(
+                ((tid, corr, a, b), name or '', known_id(ctx), known_stream(stream)))
+
+    blockers = ('StreamWaitValue32', 'StreamWaitValue64', 'StreamBatchMemOp', 'WaitExternalSemaphoresAsync',
+                'LaunchHostFunc', 'StreamAddCallback')
+    def classify(key, name, api_ctx, api_stream, activity, unique):
+        ctx, stream, event, a, b, typ = activity or (None,) * 6
+        conflict = ((ctx is not None and api_ctx not in (None, ctx)) or
+                    (stream is not None and api_stream not in (None, stream)))
+        event_wait = 'StreamWaitEvent' in name
+        wait_type = typ in (None, 0, 2) or (typ == 3 and stream is not None and event is not None)
+        if not event_wait and not any(op in name for op in blockers):
+            if not activity:
+                return
+            if 'Query' in name or 'Synchronize' in name:
+                # Nsight 2024.4.2 uses 2 for EventQuery and 3 for both
+                # StreamSynchronize and StreamWaitEvent. Check the operands.
+                if 'Event' in name:
+                    non_wait = (stream is None and event is not None and
+                                (typ in (None, 0, 1) or (typ == 2 and 'EventQuery' in name)))
+                elif 'Stream' in name:
+                    non_wait = stream is not None and event is None and typ in (None, 0, 3)
+                else:
+                    non_wait = stream is event is None and typ in (None, 0, 4)
+                if non_wait and not conflict:
+                    return
+            elif not (wait_type or (typ == 3 and event is not None)):
+                return
+        # Both observations must put the submission outside the scan to exclude it.
+        api_a, api_b = cupti_times(*key[2:]) if key else (None, None)
+        times = (min((t for t in (api_a, a) if t is not None), default=None),
+                 max((t for t in (api_b, b) if t is not None), default=None))
+        if conflict:
+            yield WaitSubmission(*times, None, None, key, False)
+        else:
+            yield WaitSubmission(*times, ctx if ctx is not None else api_ctx,
+                                 stream if stream is not None else api_stream, key,
+                                 bool(event_wait and unique and wait_type and compatible_wait_times(api_a, api_b, a, b)))
+
+    for corr in apis.keys() | syncs.keys():
+        submissions, activities = apis[corr], syncs[corr]
+        if known_correlation(corr) and len(submissions) == 1:
+            for activity in activities or [None]:
+                yield from classify(*submissions[0], activity, len(activities) == 1)
+        else:
+            # A missing/ambiguous submitter cannot explain an orphan observation,
+            # nor can that observation establish the destination of an API-only wait.
+            for submission in submissions:
+                yield from classify(*submission, None, False)
+            for activity in activities:
+                yield from classify(None, '', None, None, activity, False)
 
 
 class Profile:
@@ -132,9 +176,9 @@ class Profile:
         self.recordings = EventRecordings(conn, pid)
         self.waits = list(process_waits(conn, pid))
         self.wait_targets = defaultdict(set)
-        for _, _, ctx, stream, key in self.waits:
-            if key is not None:
-                self.wait_targets[key].add((ctx, stream))
+        for w in self.waits:
+            if w.submitter is not None:
+                self.wait_targets[w.submitter].add((w.context, w.stream))
         self.activities = defaultdict(list)
         self.streams = defaultdict(list)
         for kind, table in ACTIVITY_TABLES.items():
@@ -157,7 +201,8 @@ class Profile:
                     kernel=kernel,
                     kind=kind,
                 )
-                self.activities[corr].append(k)
+                if known_correlation(corr):
+                    self.activities[corr].append(k)
                 self.streams[ctx, dev, stream].append(k)
 
     def api(self, scope):
@@ -168,7 +213,7 @@ class Profile:
     def kernels(self, scope):
         result = []
         for api in self.api(scope):
-            activities = self.activities.get(api['corr'], [])
+            activities = self.activities.get(api['corr'], ()) if known_correlation(api['corr']) else ()
             if 'LaunchKernel' in api['name']:
                 require(activities, 'launch without CUDA activity')
             for k in activities:
@@ -212,21 +257,47 @@ class Profile:
             self.settings['resolution_ns'],
         )
 
+        ready = one(self.kernels(s['ready']), 'readiness marker not unique')
+
         def probe(n):
             k = one(self.kernels(s[n]), 'ambiguous calibration kernel')
+            apis = self.api(s[n])
             sync = one(
-                (a for a in self.api(s[n]) if 'DeviceSynchronize' in a['name'] and a['result'] == 0),
+                (a for a in apis if 'DeviceSynchronize' in a['name'] and a['result'] == 0),
                 'GPU calibration marker lacks proven completion',
             )
             require(
                 sync['start'] >= k['api_end'] and sync['end'] >= k['end_ns'], 'unordered GPU calibration sync'
             )
+            target = (ready['context'], ready['device'])
+            require((k['context'], k['device']) == target, 'calibration marker on foreign context/device')
+            table = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
+            device = 'deviceId' if 'deviceId' in columns(self.conn, table) else 'null'
+            rows = []
+            if known_correlation(sync['corr']):
+                rows = self.conn.execute(f'select contextId,{device} from {table} where globalPid=? and correlationId=? '
+                                         "and typeof(correlationId)='integer'", (self.pid, sync['corr'])).fetchall()
+            api_ctx = sync.get('context')
+            if api_ctx is not None:
+                require((api_ctx, context_device(self.conn, pid, api_ctx)) == target,
+                        'calibration fence on foreign context/device')
+            if rows:
+                require(all((ctx, context_device(self.conn, pid, ctx)) == target and reported in (None, 0, target[1])
+                            for ctx, reported in rows), 'calibration fence on foreign context/device')
+            elif api_ctx is None:
+                # Same-thread current-device marker immediately followed by its fence:
+                # no intervening CUDA call can have switched the current context.
+                adjacent = (any(known_correlation(a['corr']) and a['corr'] == k['corr'] and 'cudaLaunchKernel' in a['name'] for a in apis)
+                            and not any(k['api_start'] < a['start'] <= sync['start'] and a != sync for a in apis))
+                if not adjacent:
+                    contexts = set(self.conn.execute('select contextId,deviceId from TARGET_INFO_CUDA_CONTEXT_INFO '
+                                                     'where processId=?', (pid,)))
+                    require(contexts == {target}, 'ambiguous calibration fence context')
             return dict(gpu_ns=[k['start_ns'], k['end_ns']], raw_ns=raw['probes'][n],
                         fence_ns=[sync['start'], sync['end']])
 
         calibration = {name: probe(name) for name in ('cal0', 'held', 'cal1')}
         clock.calibrate([calibration['cal0'], calibration['cal1']], [calibration['held']])
-        ready = one(self.kernels(s['ready']), 'readiness marker not unique')
         use = one(self.kernels(s['consume']), 'consumer kernel not unique')
         require(
             'indexselect' in use['kernel'].lower() or 'index_select' in use['kernel'].lower(),
@@ -274,17 +345,13 @@ class Profile:
         owned_waits = set()
         endpoint_streams = {(ctx, st) for st in (pg, ready['stream'], use['stream'])}
 
+        def relevant_wait(api, streams):
+            targets = self.wait_targets.get(call_key(api))
+            return not targets or any(c in (None, ec) and st in (None, es)
+                                      for c, st in targets for ec, es in streams)
+
         def endpoint_apis(scope):
-            # Only the caller, PG and consumer can own a c10d or Work wait. An
-            # issuer-side wait on another known stream must not steal that scope.
-            result = []
-            for api in self.api(scope):
-                if 'StreamWaitEvent' in api['name']:
-                    targets = self.wait_targets.get(call_key(api))
-                    if targets and targets.isdisjoint(endpoint_streams) and all(None not in t for t in targets):
-                        continue
-                result.append(api)
-            return result
+            return [a for a in self.api(scope) if 'StreamWaitEvent' not in a['name'] or relevant_wait(a, endpoint_streams)]
 
         prev = s['post']['start']
         for op in order:
@@ -319,26 +386,35 @@ class Profile:
         finish = one((a for a in plain if a['start'] >= last), 'missing or ambiguous NCCL finish record')
         require(prepares and len(plain) == len(prepares) + 1, 'missing or unordered NCCL prepare record')
 
-        def plain_stream(rec, wait):
+        # Prepare records identify the internal streams before we classify group waits.
+        records = {}
+        for rec in plain:
             rc, rd, stream, eid = one(record_activities(self.conn, self.pid, rec), 'missing NCCL record activity')
+            require((rc, rd) == (ctx, dev), 'wrong NCCL record context/device')
+            records[call_key(rec)] = stream, eid
+        internal_streams = {records[call_key(rec)][0] for rec in prepares}
+        require(len(internal_streams) == len(prepares) and all(known_id(st) is not None for st in internal_streams)
+                and internal_streams.isdisjoint((pg, ready['stream'], use['stream'])), 'wrong NCCL prepare sequence')
+        group_streams = endpoint_streams | {(ctx, st) for st in internal_streams}
+
+        def plain_stream(rec, wait):
+            stream, eid = records[call_key(rec)]
             require(rec['result'] == wait['call']['result'] == 0 and rec['end'] <= wait['call']['start']
-                    and (rc, rd) == (ctx, dev) and (eid is None or eid == wait['event']),
+                    and (eid is None or eid == wait['event']),
                     'wrong NCCL record order, context or event')
             self.recordings.prove_source(rec, wait)
             return stream
 
         waits = [wait_activity(self.conn, pid, a, 'missing group wait activity') for a in group_apis
-                 if 'StreamWaitEvent' in a['name']]
+                 if 'StreamWaitEvent' in a['name'] and relevant_wait(a, group_streams)]
         pg_waits = [w for w in waits if (w['context'], w['stream']) == (ctx, pg)]
         require(len(prepares) == len(pg_waits), 'unexplained PG wait or missing NCCL prepare wait')
-        internal, internal_streams = [], set()
+        internal = []
         prev = group['start']
         for rec, dep in zip(prepares, pg_waits):
             wait = dep['call']
-            stream = plain_stream(rec, dep)
-            require(prev <= rec['start'] and wait['end'] <= first and stream not in internal_streams
-                    and stream not in (pg, ready['stream'], use['stream']), 'wrong NCCL prepare sequence')
-            internal_streams.add(stream)
+            plain_stream(rec, dep)
+            require(prev <= rec['start'] and wait['end'] <= first, 'wrong NCCL prepare sequence')
             owned_waits.add(call_key(wait))
             internal.append([rec, wait, dep])
             prev = wait['end']
@@ -358,10 +434,10 @@ class Profile:
         # cal0 drains the device. From that fence through consumer submission every
         # stream wait capable of delaying this batch needs an identified submitter.
         streams = internal_streams | {pg, ready['stream'], use['stream']}
-        for a, b, context, stream, key in self.waits:
+        for a, b, context, stream, key, ownable in self.waits:
             if (context is None or context == ctx) and (stream is None or stream in streams):
-                if (b is None or b >= calibration['cal0']['fence_ns'][0]) and (a is None or a < s['consume']['end']):
-                    require(key in owned_waits, 'unexplained wait on measured stream')
+                if (b is None or b >= calibration['cal0']['fence_ns'][0]) and (a is None or a <= use['api_end']):
+                    require(ownable and key in owned_waits, 'unexplained wait on measured stream')
         require(ready['end_ns'] <= min(k['start_ns'] for k in kernels), 'no ordered local PG prerequisite')
         # The producer and consumer streams are otherwise idle. Refuse foreign work,
         # including an unowned kernel on a helper thread or a second NCCL stream.
@@ -370,7 +446,7 @@ class Profile:
             if device == dev:
                 require(
                     not any(
-                        k['corr'] not in ids
+                        (not known_correlation(k['corr']) or k['corr'] not in ids)
                         and k['start_ns'] < use['end_ns']
                         and k['end_ns'] > s['ready']['start']
                         for k in activities

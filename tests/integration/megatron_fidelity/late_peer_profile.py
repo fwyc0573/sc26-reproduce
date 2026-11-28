@@ -56,19 +56,36 @@ def columns(conn, table):
     return {r[1] for r in conn.execute('pragma table_info('+table+')')}
 
 
+def known_id(v):
+    return v if type(v) is int and v >= 0 and v != 0xffffffff else None
+
+
+def known_stream(v):
+    return v if type(v) is int and 0 <= v < 0xffffffff else None
+
+
+def known_correlation(corr):
+    # CUPTI_CORRELATION_ID_UNKNOWN is zero, unlike a valid zero event or context ID.
+    return type(corr) is int and corr > 0
+
+
 def calls(conn, inv):
     apis = []
     for table in ('CUPTI_ACTIVITY_KIND_RUNTIME','CUPTI_ACTIVITY_KIND_DRIVER'):
-        if columns(conn,table):
-            apis.extend(dict(start=a,end=b,tid=tid,corr=corr,name=name,result=v) for a,b,tid,corr,name,v in conn.execute(
-                f'select r.start,r.end,r.globalTid,r.correlationId,s.value,r.returnValue from {table} r '
+        cols = columns(conn, table)
+        if cols:
+            target = ','.join('r.' + c if c in cols else 'null' for c in ('contextId','deviceId','streamId'))
+            apis.extend(dict(start=a,end=b,tid=tid,corr=corr,name=name,result=v,context=known_id(ctx),
+                             device=known_id(dev),stream=known_id(st))
+                        for a,b,tid,corr,name,v,ctx,dev,st in conn.execute(
+                f'select r.start,r.end,r.globalTid,r.correlationId,s.value,r.returnValue,{target} from {table} r '
                 'join StringIds s on r.nameId=s.id where r.globalTid=? and r.start>=? and r.start<? order by r.start',
                 (inv['tid'],inv['start'],inv['end'])))
     return sorted(apis,key=lambda x:x['start'])
 
 
 def context_device(conn, process_id, ctx):
-    # Synchronization records name their context but the exporter leaves their device ID at zero.
+    # Nsight 2024.4.2 leaves both event and synchronization device IDs at zero.
     table = 'TARGET_INFO_CUDA_CONTEXT_INFO'
     need(columns(conn,table), 'missing CUDA context table')
     reason = f'CUDA context {ctx} does not resolve to exactly one device for process {process_id}'
@@ -78,25 +95,64 @@ def context_device(conn, process_id, ctx):
     return dev
 
 
+def check_api_target(call, ctx, dev, stream, reason):
+    need(all(call.get(k) in (None, v) for k, v in [('context', ctx), ('device', dev), ('stream', stream)]), reason)
+
+
 def sync_activities(conn, process_id, call):
+    if not known_correlation(call['corr']):
+        return
     global_pid = breakdown.derive_global_pid(call['tid'])
-    for ctx,event,stream in conn.execute('select contextId,eventId,streamId from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION '
-            'where globalPid=? and correlationId=?', (global_pid,call['corr'])):
-        yield ctx,context_device(conn,process_id,ctx),event,stream
+    table = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
+    cols = columns(conn, table)
+    device = 'deviceId' if 'deviceId' in cols else 'null'
+    for ctx,reported,event,stream,a,b in conn.execute(
+            f'select contextId,{device},eventId,streamId,{time_columns(cols)} from {table} '
+            "where globalPid=? and correlationId=? and typeof(correlationId)='integer'", (global_pid,call['corr'])):
+        dev = context_device(conn,process_id,ctx)
+        need(reported in (None, 0, dev), 'synchronization device contradicts its process/context')
+        check_api_target(call, ctx, dev, stream, 'synchronization API target contradicts activity')
+        yield ctx,dev,event,stream,cupti_times(a,b)
+
+
+def compatible_wait_times(start, end, a, b):
+    return not ((a is not None and end is not None and a > end) or
+                (b is not None and start is not None and b < start) or
+                (a is not None and b is not None and b < a))
 
 
 def wait_activity(conn, process_id, call, reason):
-    ctx,dev,event,stream = one(sync_activities(conn,process_id,call), reason)
-    return dict(call=call,context=ctx,device=dev,event=event,stream=stream)
+    ctx,dev,event,stream,(a,b) = one(sync_activities(conn,process_id,call), reason)
+    need(compatible_wait_times(*cupti_times(call['start'], call['end']), a, b),
+         'contradictory wait API and activity times')
+    return dict(call=call,context=ctx,device=dev,event=event,stream=stream,activity_ns=[a,b])
 
 
 def record_activities(conn, pid, call):
     table = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT'
-    if not columns(conn, table):
+    if not known_correlation(call['corr']) or not columns(conn, table):
         return []
     event = 'eventId' if 'eventId' in columns(conn, table) else 'null'
-    return list(conn.execute(f'select contextId,deviceId,streamId,{event} from {table} '
-                             'where globalPid=? and correlationId=?', (pid,call['corr'])))
+    rows = []
+    for ctx, reported, stream, eid in conn.execute(
+        f"select contextId,deviceId,streamId,{event} from {table} where globalPid=? and correlationId=? and typeof(correlationId)='integer'",
+        (pid, call['corr']),
+    ):
+        dev = context_device(conn, (pid >> 24) & 0xffffff, ctx)
+        need(reported in (0, dev), 'CUDA event device contradicts its process/context')
+        rows.append((ctx, dev, stream, eid))
+    return rows
+
+
+def cupti_times(start, end, fallback=(None, None)):
+    # CUPTI exports [0, 0] when timing is unavailable. Never use it to prove order.
+    if start == end == 0:
+        start = end = None
+    return (fallback[0] if start is None else start, fallback[1] if end is None else end)
+
+
+def time_columns(cols):
+    return 'start,end' if {'start', 'end'} <= cols else 'null,null'
 
 
 class EventRecordings:
@@ -104,56 +160,110 @@ class EventRecordings:
 
     def __init__(self, conn, pid):
         self.events = defaultdict(list)
-        self.instances = {}
+        self.instances = defaultdict(set)
         self.producers = defaultdict(set)
-        self.wait_instances = {}
+        self.wait_instances = defaultdict(set)
+        self.instance_events = defaultdict(set)
+        self.consumptions = defaultdict(list)
+        self.event_consumptions = defaultdict(list)
         table = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT'
         cols = columns(conn, table)
+        sync = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
+        sync_cols = columns(conn, sync)
 
         def instance_column(cols):
             return next((c for c in ('cudaEventSyncId', 'eventSyncId') if c in cols), 'null')
 
-        def valid(instance):
-            return type(instance) is int and instance >= 0 and instance != 0xffffffff
-
         instance = instance_column(cols)
-        if 'eventId' not in cols and instance == 'null':
+        consumed = instance_column(sync_cols)
+        if 'eventId' not in cols and instance == consumed == 'null':
             return
-        times = defaultdict(list)
+        records, waits = defaultdict(list), defaultdict(list)
         for api in ('CUPTI_ACTIVITY_KIND_RUNTIME', 'CUPTI_ACTIVITY_KIND_DRIVER'):
             if columns(conn, api):
-                for corr, tid, a, b in conn.execute(
-                    f'select a.correlationId,a.globalTid,a.start,a.end from {api} a join StringIds s on s.id=a.nameId '
-                    "where (a.globalTid & ?)=? and s.value like '%EventRecord%'", (~breakdown.GLOBAL_TID_LOCAL_MASK, pid)
+                for corr, tid, a, b, name, status in conn.execute(
+                    f'select a.correlationId,a.globalTid,a.start,a.end,s.value,a.returnValue from {api} a '
+                    'join StringIds s on s.id=a.nameId where (a.globalTid & ?)=?',
+                    (~breakdown.GLOBAL_TID_LOCAL_MASK, pid),
                 ):
-                    times[corr].append((tid, a, b))
-        event = 'eventId' if 'eventId' in cols else 'null'
-        for corr, ctx, eid, inst in conn.execute(
-            f'select correlationId,contextId,{event},{instance} from {table} where globalPid=?', (pid,)
-        ):
-            if valid(inst):
-                self.instances[corr] = inst
-                self.producers[ctx, inst].add(corr)
-            if eid is not None:
-                # An orphan has no host interval that could exclude it from the gap.
-                for tid, a, b in times.get(corr, [(None, None, None)]):
-                    self.events[ctx, eid].append((corr, tid, a, b))
-        sync = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
-        instance = instance_column(columns(conn, sync))
-        if instance != 'null':
-            self.wait_instances = {corr: inst for corr, inst in conn.execute(
-                f'select correlationId,{instance} from {sync} where globalPid=?', (pid,)
-            ) if valid(inst)}
+                    if not known_correlation(corr):
+                        continue
+                    if 'EventRecord' in name:
+                        records[corr].append((tid, a, b))
+                    elif 'Event' in name:
+                        observes = any(op in name for op in ('StreamWaitEvent', 'EventSynchronize', 'EventQuery'))
+                        waits[corr].append((observes and status == 0, cupti_times(a, b)))
+        if cols:
+            event = 'eventId' if 'eventId' in cols else 'null'
+            for corr, ctx, eid, inst, a, b in conn.execute(
+                f'select correlationId,contextId,{event},{instance},{time_columns(cols)} from {table} where globalPid=?', (pid,)
+            ):
+                if not known_correlation(corr):
+                    corr = None  # keep the recording as unattributed overwrite/producer evidence
+                if known_id(inst) is not None:
+                    if corr is not None:
+                        self.instances[corr].add(inst)
+                    self.producers[ctx, inst].add(corr)
+                    if known_id(eid) is not None:
+                        self.instance_events[ctx, inst].add(eid)
+                if known_id(eid) is not None:
+                    for tid, start, end in records.get(corr, [(None, None, None)]):
+                        times = cupti_times(start, end, cupti_times(a, b))
+                        self.events[ctx, eid].append((corr, tid, *times))
+        if consumed != 'null':
+            event = 'eventId' if 'eventId' in sync_cols else 'null'
+            for corr, ctx, eid, inst, a, b in conn.execute(
+                f'select correlationId,contextId,{event},{consumed},{time_columns(sync_cols)} from {sync} where globalPid=?', (pid,)
+            ):
+                if known_id(inst) is not None:
+                    if known_correlation(corr):
+                        self.wait_instances[corr].add(inst)
+                    else:
+                        corr = None
+                    if known_id(eid) is not None:
+                        self.instance_events[ctx, inst].add(eid)
+                    # The submitter can identify an instance even without a producer activity.
+                    submissions = waits.get(corr, ())
+                    stamps = [*(times for _, times in submissions), cupti_times(a, b)]
+                    ends = [end for _, end in stamps if end is not None]
+                    if inst > 0 and known_id(eid) is not None and len(submissions) == 1 and submissions[0][0]:
+                        starts = [lo for lo, _ in stamps if lo is not None]
+                        if starts and ends:
+                            self.event_consumptions[ctx, eid].append((inst, min(starts), max(ends)))
+                    # Either end can prove earlier consumption. With neither end,
+                    # a known start can still place the observation after the source.
+                    limit = min(ends) if ends else max((a for a, _ in stamps if a is not None), default=None)
+                    self.consumptions[ctx, inst].append(limit)
 
-    def prove_source(self, rec, wait):
+    def prove_source(self, rec, wait, *, use_start=None):
         ctx, event, call = wait['context'], wait['event'], wait['call']
         corr = rec['corr']
-        need(event is not None and event >= 0 and event != 0xffffffff, 'missing waited event identity')
+        need(known_id(event) is not None, 'missing waited event identity')
+        need(None not in (*cupti_times(rec['start'], rec['end']), *cupti_times(call['start'], call['end'])),
+             'unresolved scoped event record or wait time')
         need(rec['end'] <= call['start'], 'unordered event record and wait')
-        source, consumed = self.instances.get(corr), self.wait_instances.get(call['corr'])
-        if consumed is not None:
-            need(not (self.producers[ctx, consumed] - {corr}) and source in (None, consumed),
-                 'wait identifies a different event recording instance')
+        a, b = wait['activity_ns']
+        need((a is None or rec['end'] <= a) and (use_start is None or b is None or b <= use_start),
+             'unordered event record, wait activity and use')
+        def instance(index, key):
+            claims = index.get(key, ()) if known_correlation(key) else ()
+            need(len(claims) <= 1, 'contradictory event recording instances for one correlation')
+            return next(iter(claims), None)
+
+        source = instance(self.instances, corr)
+        consumed = instance(self.wait_instances, call['corr'])
+        need(source is None or consumed is None or source == consumed, 'wait identifies a different event recording instance')
+        inst = consumed if consumed is not None else source
+        if inst is not None:
+            owner = {corr} if known_correlation(corr) else set()
+            need(not (self.producers[ctx, inst] - owner), 'wait identifies a different event recording instance')
+            need(not (self.instance_events[ctx, inst] - {event}), 'conflicting event IDs for one recording instance')
+            for limit in self.consumptions[ctx, inst]:
+                need(limit is not None and limit >= rec['start'],
+                     'wait identifies an event recording already consumed or of unresolved age')
+            for other, a, b in self.event_consumptions[ctx, event]:
+                need(other == inst or not rec['end'] < a <= b < call['start'],
+                     'intervening consumption identifies a different event recording instance')
         exact = consumed is not None and source == consumed
         for other, tid, a, b in self.events[ctx, event]:
             if (other, tid, a, b) == (corr, rec['tid'], rec['start'], rec['end']):
@@ -169,6 +279,7 @@ class EventRecordings:
 def check_record_stream(conn, pid, call, ctx, dev, stream, reason, *, wait=None):
     # The flagged PyTorch record can be anonymous. An explicit contradiction
     # with its scope-owned wait is never evidence for that fallback.
+    check_api_target(call, ctx, dev, stream, reason)
     observed = record_activities(conn, pid, call)
     if observed:
         rc, rd, src, eid = one(observed, reason)
@@ -195,7 +306,8 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id,
     need(wait['stream'] == one({r['stream'] for r in remote},'ambiguous remote stream') != stream,
          'drain does not wait on consuming stream')
     check_record_stream(conn,pid,rec,ctx,dev,stream,'wrong grouped Work record stream',wait=wait)
-    recordings.prove_source(rec, wait)
+    use_start = min(r['api_start'] if 'api_start' in r else r['launch_ns'] for r in remote)
+    recordings.prove_source(rec, wait, use_start=use_start)
     record = dict(call=rec,context=ctx,device=dev,stream=stream,stamp=None)
     lo = max(max(k['end_ns'] for k in kernels),rec['start'])
     # First device use on the waiting stream is a causal upper bound, never the host return of wait().
@@ -209,10 +321,12 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id,
         for start,end,corr in conn.execute(f'select start,end,correlationId from {table} where globalPid=? '
                 'and contextId=? and deviceId=? and streamId=? and start>=? and start<? order by start',
                 (pid,ctx,dev,stream,lo,hi)):
+            if not known_correlation(corr):
+                continue
             for api_table in ('CUPTI_ACTIVITY_KIND_RUNTIME','CUPTI_ACTIVITY_KIND_DRIVER'):
                 if not columns(conn,api_table):
                     continue
-                submit = conn.execute(f'select start,end,globalTid from {api_table} where correlationId=? and '
+                submit = conn.execute(f"select start,end,globalTid from {api_table} where correlationId=? and typeof(correlationId)='integer' and "
                     '(globalTid & ?)=? and start>?',(corr,~breakdown.GLOBAL_TID_LOCAL_MASK,pid,rec['end'])).fetchone()
                 if submit and start < hi:
                     hi = start
@@ -221,7 +335,7 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id,
         if not contained(a,drain) or a['result']!=0 or 'Synchronize' not in a['name']:
             continue
         # CUDA_EVENT, stream and context syncs have different proof obligations.
-        for sync_ctx,sync_dev,ev,s in sync_activities(conn,process_id,a):
+        for sync_ctx,sync_dev,ev,s,_ in sync_activities(conn,process_id,a):
             if (sync_ctx,sync_dev)==(record['context'],record['device']) and (
                     ('EventSynchronize' in a['name'] and ev==wait['event'] and ev is not None and ev>=0) or
                     ('StreamSynchronize' in a['name'] and s in (stream,wait['stream']) and
@@ -313,7 +427,9 @@ def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, or
                     concurrent_streams.add(conn.execute(f'select deviceId,contextId,streamId from {table} where rowid=?',
                                                         (a['activity_id'],)).fetchone())
                 continue
-            api = one((k for k in apis if k['corr']==a['correlation_id'] and k['start']==a['launch_ns']), 'missing CUDA API')
+            need(known_correlation(a['correlation_id']), 'unattributed device activity')
+            api = one((k for k in apis if known_correlation(k['corr']) and k['corr']==a['correlation_id']
+                       and k['start']==a['launch_ns']), 'missing CUDA API')
             need(contained(api,inv), 'CUDA launch crosses invocation boundary')
             owners = [c for c in nested if overlaps(api,c)]
             need(all(contained(api,c) for c in owners), 'CUDA launch crosses entered command boundary')
