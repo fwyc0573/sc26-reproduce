@@ -23,11 +23,14 @@ def validate_control_readiness(case, readiness, qualification_path, *, window=No
     from target_timing_cases import check_operand_identity
     check_operand_identity(window or case, readiness)
     from probe_target_model_constructors import expected_control, te_stage_matches
+    timing.require(readiness.get('case', case.name) == case.name, 'Foreign CPU readiness case')
     if case.context_operands:
-        timing.require(readiness.get('context_operand_gates') == case.context_operands and
-                       readiness.get('pilot_steps') == (window.steps if window and window.is_memory_pilot else None), f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
+        expected_steps = window.steps if window and window.is_memory_pilot else None
+        timing.require(readiness.get('pilot_steps') == expected_steps,
+                       'CP rank all exchange readiness: wrong pilot window in CPU readiness')
+        timing.require(readiness.get('context_operand_gates') == case.context_operands,
+                       f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
                        '(case-bound structural capture and BF16 wire qualification/replay checks)')
-    if case.context_operands and window and window.is_memory_pilot:
         from fit_wire_preparation import check_wire_proof
         check_wire_proof(case, readiness)
     if window and window.is_memory_pilot:
@@ -105,9 +108,10 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     qualified = json.loads(qualification_path.read_text())
     if case.context_operands:
         timing.require(qualified.get('pilot_steps') is None, 'CP rank all exchange readiness: pilot input is not formal evidence')
+    timing.require(qualified.get('case') == case.name, 'CPU qualification differs from the registered native operand case')
     arguments = training_arguments(case, None)
     timing.require(qualified["passed"] and qualified["execution_completed"]
-        and qualified["case"] == case.name and qualified["target_commit"] == TARGET_COMMIT
+        and qualified["target_commit"] == TARGET_COMMIT
         and Path(qualified["target_source"]).resolve() == timing.TARGET
         and qualified["world_size"] == case.world and qualified["arguments"] == arguments
         and qualified["bucket_size"] == case.bucket_size
@@ -134,7 +138,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     paths.update((case.configuration.resolve(), qualification_path, RECIPE_RECEIPT))
     paths.update(Path(name) for name in qualified["source_sha256"])
     paths.update(Path(name) for name in runtime)
-    if window.is_memory_pilot:
+    if window.requires_attention_readback:
         packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
         extensions = list((packages / 'transformer_engine/wheel_lib').glob('transformer_engine_torch*.so'))
         timing.require(len(extensions) == 1 and extensions[0].is_file(), 'Missing or ambiguous TE optimizer extension')
@@ -184,7 +188,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
     stem = f"{native_stem}_{case.native_marker}"
     cloud = timing.CLOUD / stem
-    recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8)
+    recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8, case=case)
     if exchanges or case.cp > 1:
         timing.require("export CUDA_DEVICE_MAX_CONNECTIONS=1" in recipe.splitlines(),
                        "Native H800 CP recipe requires CUDA_DEVICE_MAX_CONNECTIONS=1")
@@ -255,6 +259,11 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
             case.bucket_layout(rank, business)
         verified = {"passed": True, "business_sha256": timing.sha256(receipt["local_report"]),
             "release_evidence": evidence}
+        if case.dense_te:
+            from probe_target_model_constructors import check_recorded_attention
+            check_recorded_attention(case, business, modules=False)
+            for row in business['ranks']:
+                check_recorded_attention(case, row)
         if case.pilot_steps is not None:
             timing.require(business.get("pilot_steps") == case.pilot_steps, "Native operand pilot window changed")
             verified["pilot_steps"] = case.pilot_steps

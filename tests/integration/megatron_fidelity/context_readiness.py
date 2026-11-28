@@ -79,7 +79,7 @@ def released(case, qualification):
     m = q['context_manifest']
     need(
         nsha == q['native_business_sha256'] == m['native_business_sha256']
-        and q['case'] == m['case'] == case.name
+        and n['case'] == q['case'] == m['case'] == case.name
         and q['passed']
         and q['execution_completed']
         and q['pilot_steps'] is m['pilot_steps'] is None
@@ -87,6 +87,8 @@ def released(case, qualification):
         and n['configuration_sha256'] == digest(case.configuration),
         'foreign operands or incomplete native release',
     )
+    from probe_target_model_constructors import check_qualified_attention
+    check_qualified_attention(case, n, q)
     argv = training_arguments(case, n)
     (command,) = n['commands']
     args = command['command']
@@ -616,6 +618,7 @@ def read(case, artifact, qualification, forbidden, domain):
         artifact.get('basis') == BASIS and 'node_statistic' not in artifact,
         'union or relabelled content lacks wait-free local boundaries',
     )
+    need(artifact.get('case') == case.name, 'price belongs to another case')
     need(artifact.get('domain') == domain, 'CPU contract evidence cannot price native acceptance')
     need(
         artifact.get('held_steps') == list(range(10, 15)) and artifact.get('held_comparisons'),

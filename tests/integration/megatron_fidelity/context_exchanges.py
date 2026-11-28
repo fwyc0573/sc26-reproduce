@@ -92,6 +92,8 @@ def inspect_capture(case, cloud):
                 and report['timing_mode'] == 'on' and len(report['samples']) == steps
                 and [s['ordinal'] for s in report['samples'] if s['measured']] == [steps - 1]):
             raise ValueError(f'Incomplete structural capture for rank {rank}')
+        from probe_target_model_constructors import check_recorded_attention
+        check_recorded_attention(case, report)
         sample = report['samples'][-1]
         if 'capture_error' in sample:
             raise ValueError(f'Rank {rank}: {sample["capture_error"]}')
@@ -106,6 +108,7 @@ def inspect_capture(case, cloud):
             raise ValueError(f'Rank {rank} raw trace SHA-256 differs from its sidecar: {trace.name}')
         ranks.append({'rank': rank, 'report': str(path), 'report_sha256': sha256(sidecar).hexdigest(),
                       'trace': str(trace), 'trace_sha256': digest,
+                      **({'attention_setting': report['attention_setting']} if 'attention_setting' in report else {}),
                       'context_attention': report['context_attention']})
     settings = ranks[0]['context_attention']
     if any(row['context_attention'] != settings for row in ranks):

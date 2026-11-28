@@ -25,7 +25,17 @@ def modules(monkeypatch):
         ("qualification_submit", "submit_target_dense_overlap_qualification"),
         ("native", "submit_target_native_timing"), ("reductions", "dense_reduction_replay"))})
     monkeypatch.setattr(result.timing, "verify_readable", lambda paths: None)
+    # The local release pins the same native recipe, target and runtime.
+    monkeypatch.setattr(result.submit, 'RECIPE_RECEIPT', result.cases.get_case('dense_te_cp1').evidence()['native_submission'])
+    monkeypatch.setattr(result.submit, 'worktree_roots', lambda: [ROOT])
     return result
+
+
+def archived_cpu_producer(modules, monkeypatch, receipt):
+    # Interpret the archived path as an identity without accessing that checkout.
+    suffix = '/tests/integration/megatron_fidelity/capture_target_native.py'
+    producer, = (Path(p.removesuffix(suffix)) for p in receipt['source_sha256'] if p.endswith(suffix))
+    monkeypatch.setattr(modules.submit, 'worktree_roots', lambda: [producer])
 
 
 def qualification(modules, case, tmp_path):
@@ -140,10 +150,11 @@ def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, change)
 
 
 @pytest.mark.parametrize('change', ['empty', 'target file', 'preparation', 'rank empty', 'rank file', 'digest'])
-def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change):
+def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change, monkeypatch):
     case = modules.cases.get_case('dense_te_cp2')
     path = modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json'
     receipt = json.loads(path.read_text())
+    archived_cpu_producer(modules, monkeypatch, receipt)
     aggregate = receipt['source_sha256']
     rank = receipt['prepared_ranks'][2]['source_sha256']
     if change == 'empty':
@@ -168,11 +179,13 @@ def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change):
 
 
 @pytest.mark.parametrize('name', ['dense_overlap', 'expert_replicas_overlap', 'dense_te_cp1', 'dense_te_cp2'])
-def test_published_cpu_source_inventories(modules, name):
+def test_published_cpu_source_inventories(modules, name, monkeypatch):
     case = modules.cases.get_case(name)
     path = (case.evidence()['cpu_qualification'] if case.cp == 1 else
             modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json')
-    modules.submit.validate_cpu_manifest(case, json.loads(path.read_text()),
+    receipt = json.loads(path.read_text())
+    archived_cpu_producer(modules, monkeypatch, receipt)
+    modules.submit.validate_cpu_manifest(case, receipt,
         json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256'])
 
 
@@ -363,3 +376,116 @@ def test_marked_recorder_and_child_freeze_runtime(modules, tmp_path, monkeypatch
     monkeypatch.setattr(sys, 'argv', ['child', '--plan', plan['plan_path']])
     with pytest.raises(ValueError, match='Fit plan or sources changed'):
         worker.main()
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_deterministic_worker_recipes_and_allocations(modules, tmp_path, monkeypatch, cp):
+    import context_operands as wire
+    import submit_fit_screen as screen
+    from probe_target_model_constructors import expected_control
+    base = modules.cases.get_case(f'dense_te_cp{cp}_s4096_pp4_det')
+    window, timing = base.operand_window(2), modules.timing
+    cpu = qualification(modules, base, tmp_path)
+    args = json.loads(cpu.read_bytes())
+    for r in args['prepared_ranks']:
+        r.update(case=base.name, resolved_configuration=expected_control(base))
+    timing.write_json(cpu, args)
+    e = window.evidence(tmp_path)
+    sources = {str(p):timing.sha256(p) for p in wire.source_paths(base, timing.TARGET,
+        Path(timing.PYTHON).parents[1]/'lib/python3.12/site-packages')} if cp == 2 else {}
+    timing.write_json(e['readiness'], dict(source_sha256=sources))
+    monkeypatch.setattr(modules.cases, 'fit_cpu_paths', lambda *a, **kw: (cpu, e['readiness']))
+    # The readiness admission itself has separate tests. Here all three real plan builders
+    # run against the same private source inventory and synthetic terminal recorder.
+    monkeypatch.setattr(modules.submit, 'validate_control_readiness', lambda *a, **kw: None)
+    def check(plan, resources):
+        assert [plan[k] for k in ('gpu', 'cpu', 'memory_gb')] == resources
+        assert [line for line in plan['recipe'].splitlines() if line.startswith('export NVTE_ALLOW_NONDETERMINISTIC_ALGO=')] == [
+            'export NVTE_ALLOW_NONDETERMINISTIC_ALGO=0']
+    rec = modules.submit.prepare_plan(base, cpu, tmp_path, pilot_steps=2)
+    check(rec, [cp*4, cp*32, 256])
+    assert rec['attention_environment'] == '0' and rec['commands'][0]['steps'] == 2
+    released = dict(freeze_released=True, owner_exit_code=0, terminal={'phase':'Succeeded'})
+    owner = rec | released | dict(command=['bash', '-c', rec['recipe']+'exec fixture'])
+    timing.write_json(e['native_submission'], owner)
+    setting = dict(environment='0', torch_deterministic=False)
+    native = dict(case=base.name, commands=rec['commands'], pilot_steps=2, execution_completed=True,
+                  qualified_native_operands=True, source_hashes_unchanged=True, total_rank_steps=2*base.world,
+                  attention_setting=setting, ranks=[dict(rank=i, report_sha256='a'*64,
+                  attention_setting=setting | {'modules':[True]*8}, steps=[dict(ordinal=j, context_sha256='b'*64)
+                  for j in range(2)]) for i in range(base.world)])
+    if cp == 2:
+        native.update(context_registration=wire.protocol(window).registration, context_source_sha256=sources)
+    timing.write_json(e['native_business'], native)
+    timing.write_json(e['native_verified'], dict(pilot_steps=2, passed=True, business_sha256=timing.sha256(e['native_business'])))
+    qual = modules.qualification_submit.prepare_plan(base, tmp_path, pilot_steps=2)
+    check(qual, [0, 16, 64])
+    assert qual['command'][qual['command'].index('--case')+1] == base.name
+    timing.write_json(e['qualification_submission'], released | dict(case=base.name, pilot_steps=2, qualification_sha256=timing.sha256(cpu)))
+    monkeypatch.setattr(type(window), 'evidence', lambda self: e)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    class Planned(Exception): pass
+    plans = []
+    def collect(plan, *args, **kwargs):
+        plans.append(plan)
+        raise Planned
+    monkeypatch.setattr(screen, 'execute', collect)
+    for mode, rank in [('off', None), ('nvtx', None), ('strict', window.strict_sample_ranks()[-1])]:
+        with pytest.raises(Planned):
+            screen.Workers((), 10).measure(window, (mode, 0, rank), {'qualification':screen.ref(cpu)})
+        gpu = 1 if rank is not None else cp*4
+        check(plans[-1], [gpu, 8*gpu, 256])
+
+
+@pytest.mark.parametrize('exchanges', [False, True])
+def test_recorder_preflight_preserves_exclusive_slot(modules, exchanges, tmp_path, monkeypatch):
+    import sys
+    import torch
+    import fit_wire_preparation as structural
+    worker, timing = modules.worker, modules.timing
+    base = modules.cases.get_case('dense_te_cp2_s4096_pp4_det')
+    case = base if exchanges else base.operand_window(2)
+    cloud = tmp_path/'cloud'
+    plan_path, owner, report = (tmp_path/(k+'.json') for k in ('plan','owner','report'))
+    command = worker.capture_command(case, timing.TARGET, cloud, exchanges=exchanges)
+    plan = dict(case=case.name, pilot_steps=case.pilot_steps, capture_exchanges=exchanges,
+                cloud_directory=str(cloud), receipt_path=str(owner), target_source=str(timing.TARGET),
+                source_sha256={}, cpu_qualification='fixture', qualification_sha256='1'*64,
+                configuration_sha256=timing.sha256(case.configuration), target_commit='685fb8b',
+                context_source_sha256={}, context_registration={}, commands=[{'command':command}], scope='fixture',
+                attention_environment='0', local_report=str(report))
+    def publish(changes=None):
+        timing.write_json(plan_path, plan | (changes or {}))
+        timing.write_json(owner, dict(matrix_sha256=timing.sha256(plan_path), excluded_nodes=[]))
+    publish()
+    monkeypatch.setattr(timing, 'CLOUD', tmp_path)
+    monkeypatch.setattr(sys, 'argv', ['recorder', '--plan', str(plan_path)])
+    monkeypatch.setenv('KUBEBRAIN_NODE_NAME', 'fixture')
+    monkeypatch.setattr(torch.cuda, 'device_count', lambda: case.world)
+    monkeypatch.setattr(worker.subprocess, 'check_output', lambda *a, **kw: 'H800 fixture\n'*case.world)
+    launches = []
+    def launch(cmd, *, env, **kw):
+        launches.append((cmd, env['NVTE_ALLOW_NONDETERMINISTIC_ALGO']))
+        return SimpleNamespace(returncode=17)
+    monkeypatch.setattr(worker.subprocess, 'run', launch)
+    entry = structural.stage if exchanges else worker.main
+    for value in (None, '1'):
+        if value is None:
+            monkeypatch.delenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', raising=False)
+        else:
+            monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', value)
+        with pytest.raises(ValueError, match='Attention environment'):
+            entry()
+        assert not cloud.exists() and not report.exists() and not launches
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0')
+    for change in ({'commands':[{'command':[]}]}, {'attention_environment':'1'}):
+        publish(change)
+        with pytest.raises(ValueError, match='command changed|Foreign recorder'):
+            entry()
+        assert not cloud.exists() and not report.exists() and not launches
+    publish()
+    with pytest.raises(ValueError, match='Native operand capture failed'):
+        entry()
+    assert launches == [(command,'0')] and not json.loads(report.read_bytes())['execution_completed']
+    with pytest.raises(FileExistsError):
+        entry()

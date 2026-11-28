@@ -8,6 +8,7 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # local unit fixture helpers
 sys.path.insert(0, str(ROOT / 'tests/integration/megatron_fidelity'))
 import context_operands as wire
 from context_budget_protocol import validate_replay_mode
@@ -97,15 +98,15 @@ def test_scaled_qualification_and_long_runtime(small_world_qualification):
                                   timed=True, device='cpu')
 
 
-@pytest.mark.parametrize(('cp', 'checkout'), [(1, 'trace-fidelity-context-parallel'), (2, 'trace-fidelity-cp2-simulator')])
-def test_short_released_operands_refuse_long(cp, checkout, tmp_path):
-    root = ROOT.parent / checkout
+@pytest.mark.parametrize('cp', [1, 2])
+def test_short_released_operands_refuse_long(cp, tmp_path):
+    from archived_operands import archived_sources
     short = get_case(f'dense_te_cp{cp}')
     case = get_case(short.name + '_s4096')
-    short = replace(short, configuration=root / short.configuration.relative_to(ROOT))
-    task = root / timing.TASK.relative_to(ROOT)
+    task = timing.TASK
     src, dst = short.evidence(task), case.evidence(tmp_path)
-    assert timing.prerequisites([], short, task)['cpu_replay_readiness']
+    with archived_sources(short):
+        assert timing.prerequisites([], short, task)['cpu_replay_readiness']
     # Present the real releases at the new filenames; the name on a slot grants no authority.
     for key, path in src.items():
         if key != 'configuration':
@@ -115,7 +116,7 @@ def test_short_released_operands_refuse_long(cp, checkout, tmp_path):
     short_cpu = json.loads(src['readiness'].read_bytes())
     with pytest.raises(ValueError, match='CPU qualification differs'):
         operand_plan(case, src['cpu_qualification'], tmp_path)
-    with pytest.raises(ValueError, match='case-bound Dense TE constructors'):
+    with pytest.raises(ValueError, match='Foreign CPU readiness case'):
         validate_control_readiness(case, short_cpu, src['cpu_qualification'])
     reason = 'wrong case or pilot native receipt' if cp == 2 else 'foreign .*release owner'
     with pytest.raises(ValueError, match=reason):
@@ -124,8 +125,10 @@ def test_short_released_operands_refuse_long(cp, checkout, tmp_path):
         timing.prerequisites([], case, tmp_path)
     if cp == 2:
         owner = json.loads(src['qualification_submission'].read_bytes())
-        with pytest.raises(ValueError, match='missing or changed recorded source: .*frozen_cases/dense_te_cp2.json'):
-            wire.admit(get_case(short.name), native, qualified, timing.sha256(src['native_business']), 0)
+        with pytest.raises(ValueError, match='missing or changed recorded source: .*dense_te_cp2.json'):
+            with archived_sources(case=short):
+                foreign = replace(short, configuration=tmp_path / short.configuration.name)
+                wire.admit(foreign, native, qualified, timing.sha256(src['native_business']), 0)
         for rank in range(case.world):
             with pytest.raises(ValueError, match='not the released CPU wire report'):
                 wire.require_release(case, owner, timing.sha256(src['qualification']), rank)
@@ -167,9 +170,9 @@ def test_unmeasured_paths_refuse(cp, tmp_path):
         with pytest.raises(ValueError, match=case.name + '.*' + reason):
             read_profile(case, {'rank': rank, 'synthetic_fixture': False})
     if cp == 1:
-        pilot = case.operand_window(2)
-        assert not pilot.context_operands and pilot.evidence()['cpu_qualification'] == case.evidence()['cpu_qualification']
-        with pytest.raises(ValueError, match='missing all-rank CPU argument qualification'):
+        with pytest.raises(ValueError, match='shortened operand windows require a registered fit case'):
+            case.operand_window(2)
+        with pytest.raises(ValueError, match='shortened operand windows require a registered fit case'):
             operand_plan(case, tmp_path / 'no-arguments.json', tmp_path, pilot_steps=2)
     else:
         with pytest.raises(ValueError, match='case-bound structural capture and BF16 wire qualification/replay checks'):

@@ -61,6 +61,9 @@ def strict_content(case, rank, business, binding=None):
             and all(s["exact"] is True and all(s["fields_equal"].get(k) is True for k in fields)
                     and all(v is True for v in s["fields_equal"].values()) for s in steps),
             "Strict replay did not exactly match native per-step state for this rank")
+    if case.dense_te:
+        from probe_target_model_constructors import check_recorded_attention
+        check_recorded_attention(case, business)
     if case.context_operands:
         from context_operands import report_identity
         report_identity(case, rank, business, binding)
@@ -79,6 +82,11 @@ def check_audit_window(case, rank, window, binding):
 
 def strict_verdict(case, rank, business, audit, binding=None):
     strict_content(case, rank, business, binding)
+    if case.dense_te:
+        from probe_target_model_constructors import check_recorded_attention
+        if case.attention_deterministic or 'case' in audit:
+            require(audit.get('case') == case.name, 'Strict rank audit belongs to another case')
+        check_recorded_attention(case, audit)
     window = {k: audit[k] for k in ("logical_rank", "execution_completed")}
     window["steps"] = [step["iteration"] for step in audit["steps"]]
     if case.context_operands:

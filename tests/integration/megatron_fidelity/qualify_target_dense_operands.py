@@ -97,19 +97,30 @@ def main():
     return 0
 
 
-def qualify_capture(case, native, business, chunk_elements, submitted):
+def qualify_capture(case, native, business, chunk_elements, submitted, *, native_owner=None, native_verified=None):
     """Check the bound rank reports and their actual checkpoint, wire and reduction files."""
     from target_dataloader_flags import qualify_dataloader_flags
     from target_work_audit import state_identities
+    if case.dense_te:
+        from probe_target_model_constructors import checked_attention, check_recorded_attention, check_qualified_attention
+        if business.get('case') != case.name:
+            raise ValueError('Native operand business belongs to another case')
+        checked_attention(case)
+        check_recorded_attention(case, business, modules=False)
     audits = {}
     for row in business["ranks"]:
         path = Path(row["report"])
         path.resolve().relative_to(native)
-        if hashlib.sha256(path.read_bytes()).hexdigest() != row["report_sha256"]:
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != row["report_sha256"]:
             raise ValueError("Target native audit changed after publication")
-        audit = json.loads(path.read_text())
+        audit = json.loads(raw)
         if row["rank"] in audits or audit["logical_rank"] != row["rank"]:
             raise ValueError("Duplicate or misplaced native rank report")
+        if case.dense_te:
+            if audit.get('case') != case.name:
+                raise ValueError('Native rank audit belongs to another case')
+            check_recorded_attention(case, audit)
         audits[row["rank"]] = audit
     if sorted(audits) != list(range(case.world)):
         raise ValueError("Target Dense native publication must contain every registered rank")
@@ -128,10 +139,13 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
     step_count = next(iter(steps))
     if case.configuration is not None and step_count != case.steps:
         raise ValueError("Native operands do not cover the registered training window")
+    business_bytes = (native / 'business.json').read_bytes()
+    if case.dense_te and 'attention_setting' not in business and json.loads(business_bytes) != business:
+        raise ValueError('Historical native business differs from the supplied rank summaries')
     report = {"scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": chunk_elements,
-        "native_business_sha256": hashlib.sha256((native / "business.json").read_bytes()).hexdigest(),
+        "native_business_sha256": hashlib.sha256(business_bytes).hexdigest(),
         "dataloader_flags_sent": qualify_dataloader_flags(audits),
         "initial_states": [], "reductions": [], "pipeline": []}
     if case.is_memory_pilot:
@@ -140,13 +154,10 @@ def qualify_capture(case, native, business, chunk_elements, submitted):
         if business.get('native_directory') != str(native):
             raise ValueError('Foreign marked recorder directory')
         report.update(header(case))
-    if case.requires_attention_readback:
-        from probe_target_model_constructors import check_attention
-        check_attention(case, business['attention_setting'], modules=False)
-        settings = [audits[rank]['attention_setting'] for rank in range(case.world)]
-        for setting in settings:
-            check_attention(case, setting)
-        report['attention_settings'] = settings
+    if case.requires_attention_readback or any('attention_setting' in a for a in audits.values()):
+        report['attention_settings'] = [audits[rank].get('attention_setting') for rank in range(case.world)]
+    if case.dense_te:
+        check_qualified_attention(case, business, report, native_owner=native_owner, native_verified=native_verified, submitted=submitted)
     if case.cp > 1:
         from context_operands import qualify
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',

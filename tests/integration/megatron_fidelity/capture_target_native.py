@@ -33,15 +33,19 @@ def rank_sources(root, target, case):
     return paths
 
 
-def main(*, fit_window=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target-source", type=Path, required=True)
-    parser.add_argument("--output-directory", type=Path, required=True)
-    parser.add_argument("--warmup-steps", type=int, required=True)
-    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=True)
+def add_timing_options(parser, *, required):
+    parser.add_argument("--warmup-steps", type=int, required=required)
+    parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"), required=required)
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--prepare-cache-directory", type=Path)
     parser.add_argument("--device-capability", type=int, nargs=2)
+
+
+def main(*, fit_window=None, timing_case=None):
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--target-source", type=Path, required=True)
+    parser.add_argument("--output-directory", type=Path, required=True)
+    add_timing_options(parser, required=True)
     parser.add_argument("--audit-work", action="store_true")
     parser.add_argument("--case")
     parser.add_argument("--pilot-steps", type=int)
@@ -91,6 +95,14 @@ def main(*, fit_window=None):
                 or training_args != training_arguments(fit_window, None)):
             parser.error('Native fit child requires the registered ordinary pilot command')
         case = fit_window
+    if timing_case is not None:
+        from target_timing_cases import training_arguments
+        if case is not None or not timing_case.dense_te or training_args != training_arguments(timing_case, None):
+            parser.error('Native timing arguments differ from registered attention case')
+        case = timing_case
+    if case is not None and case.dense_te:
+        from probe_target_model_constructors import checked_attention, observe_model_attention
+        checked_attention(case)
     sys.argv = [str(target / "pretrain_gpt.py"), *training_args]
     import torch
     import pretrain_gpt as entry
@@ -125,9 +137,11 @@ def main(*, fit_window=None):
         "arguments": training_args, "rank": args.rank, "timing_mode": options.timing_mode,
         "warmup_steps": options.warmup_steps, "execution_completed": False}
     identity_paths = rank_sources(root, target, case)
+    if timing_case is not None and timing_case.attention_deterministic:
+        report['case'] = timing_case.name
     if case is not None and case.pilot_steps is not None:
         report.update(case=case.name, pilot_steps=case.pilot_steps)
-    if case is not None and case.dense_te and fit_window is None:
+    if case is not None and case.dense_te and fit_window is None and timing_case is None:
         from probe_target_model_constructors import resolved_control
         report["case"] = case.name
         report["resolved_configuration"] = resolved_control(args, model_cfg.transformer)
@@ -224,6 +238,9 @@ def main(*, fit_window=None):
         observation = capture.installed() if options.audit_work else capture.installed(entry)
         with ExitStack() as stack:
             stack.enter_context(observation)
+            if case is not None and case.dense_te and not options.audit_work:
+                evidence = {} if timing_case is not None and not case.attention_deterministic else report
+                stack.enter_context(observe_model_attention(case, evidence))
             if options.audit_work and args.num_experts is None:
                 from target_dataloader_flags import capture_dataloader_flags
                 identity_paths.append(Path(__file__).with_name('target_dataloader_flags.py'))
@@ -253,7 +270,7 @@ def main(*, fit_window=None):
             raw = ("\n".join(capture.traces.get(args.rank, [])) + "\n").encode()
             with (options.output_directory / f"rank{args.rank}.txt").open("xb") as stream:
                 stream.write(raw)
-            if case is not None and case.cp > 1:
+            if case is not None and case.cp > 1 and timing_case is None:
                 report["trace_sha256"] = hashlib.sha256(raw).hexdigest()
         with (options.output_directory / f"rank{args.rank}.json").open("x") as stream:
             json.dump(report, stream, indent=2)

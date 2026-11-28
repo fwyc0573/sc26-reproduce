@@ -1,7 +1,7 @@
 """Qualify actual Dense constructors before allocating target training GPUs."""
 
 import argparse
-from contextlib import nullcontext, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stdout
 from dataclasses import replace
 import gc
 import hashlib
@@ -29,20 +29,141 @@ def attention_setting(chunk=None):
 def check_attention(case, setting, *, modules=True):
     from target_dense_timing_matrix import require
     from target_timing_cases import training_arguments
-    require(setting.get('environment') == case.attention_environment and setting.get('torch_deterministic') is False,
+    allowed = (case.attention_environment,) if case.requires_attention_readback else (None, '1')
+    require(isinstance(setting, dict) and 'environment' in setting and setting['environment'] in allowed
+            and setting.get('torch_deterministic') is False,
             'Attention environment differs from the case')
     if modules:
         argv = training_arguments(case, None)
         layers = int(argv[argv.index('--num-layers') + 1]) // case.pp
         values = setting.get('modules', [])
-        require(len(values) == layers and all(v is case.attention_deterministic for v in values),
+        require(isinstance(values, list) and len(values) == layers and all(v is case.attention_deterministic for v in values),
                 'Resolved attention modules differ from the case')
+
+
+def checked_attention(case, chunk=None):
+    setting = attention_setting(chunk)
+    check_attention(case, setting, modules=chunk is not None)
+    return setting
+
+
+def check_recorded_attention(case, report, *, modules=True):
+    # Older default-kernel receipts predate this field. Never ignore a supplied readback.
+    if case.requires_attention_readback or 'attention_setting' in report:
+        check_attention(case, report.get('attention_setting'), modules=modules)
+
+
+MARKED_V1_RECORDER_SHA256 = '138bbf3d301a810b47880a62203740e6642f293e867fe48d515a666a0f56dd0b'
+
+
+PRE_READBACK_RECORDER_SHA256 = frozenset({
+    '0ce2ede4f4c0f9af7987a79aa5057573105998245aa527d4e3a620f8b455c729',
+    '3d6d25527e63699eab4274fa3163d0c313d64745ea0515837a16b2bd963dc8a6',
+    'fa3bbb6e06950fea15ec8ff7f290db83565a03e93e21651518fc15933d1d7e1c',
+})
+
+
+def recorder_pins(sources):
+    from target_dense_timing_matrix import require
+    require(isinstance(sources, dict), 'Invalid recorder source manifest')
+    pins = [v for p, v in sources.items() if Path(p).name == 'run_target_overlap_operands.py']
+    require(all(isinstance(pin, str) for pin in pins), 'Invalid recorder SHA pin')
+    return pins
+
+
+def check_qualified_attention(case, native, qualified, *, native_owner=None, native_verified=None, submitted=None, read=Path.read_bytes):
+    """Apply the same rank policy to a freshly qualified report and to released bytes."""
+    from target_dense_timing_matrix import require
+    check_recorded_attention(case, native, modules=False)
+    ranks = native.get('ranks', [])
+    present = ['attention_setting' in row for row in ranks]
+    if not (case.requires_attention_readback or any(present) or 'attention_setting' in native or 'attention_settings' in qualified):
+        from target_timing_cases import check_operand_identity
+        evidence = case.evidence()
+        if native_owner is None:
+            path = evidence['native_submission']
+            native_owner = json.loads(read(path)) if path.is_file() else {}
+        if native_verified is None:
+            path = evidence['native_verified']
+            native_verified = json.loads(read(path)) if path.is_file() else {}
+        require(isinstance(native_owner, dict) and isinstance(native_verified, dict), 'Invalid historical native release')
+        check_operand_identity(case, native_owner, native_verified)
+        directory = qualified.get('native_directory')
+        checksum = qualified.get('native_business_sha256')
+        require(native_owner.get('case') == native.get('case') == case.name and
+                native_verified.get('case', case.name) == case.name and
+                all(r.get('pilot_steps') == case.pilot_steps for r in (native, native_owner, native_verified)) and
+                isinstance(directory, str) and native_owner.get('cloud_directory') == directory and
+                native.get('native_directory', directory) == directory and
+                native_owner.get('freeze_released') is True and native_owner.get('owner_exit_code') == 0 and
+                native_owner.get('terminal', {}).get('phase') == 'Succeeded' and native_verified.get('passed') is True and
+                isinstance(checksum, str) and native_verified.get('business_sha256') == checksum and
+                native_verified.get('release_evidence') == native_owner.get('source_release_evidence'),
+                'Missing attention readbacks without authenticated pre-readback recorder and verified native business')
+        pins = recorder_pins(native_owner.get('source_sha256', {}))
+        require(pins, 'Missing attention readbacks without authenticated pre-readback recorder')
+        if case.context_operands:
+            pins.extend(recorder_pins(native.get('context_source_sha256', {})))
+        if isinstance(submitted, dict):
+            pins.extend(recorder_pins(submitted.get('source_sha256', submitted)))
+        require(pins and all(pin in PRE_READBACK_RECORDER_SHA256 for pin in pins),
+                'Missing attention readbacks without authenticated pre-readback recorder')
+        return
+    settings = qualified.get('attention_settings')
+    require(isinstance(settings, list) and len(settings) == case.world, 'Missing qualified rank attention settings')
+    require([row['rank'] for row in ranks] == list(range(case.world)), 'Missing recorded rank attention settings')
+    if case.is_memory_pilot and not any(present):
+        from memory_pilot import digest, require_header
+        for report in (native, qualified):
+            require_header(case, report)
+        if native_owner is None:
+            native_owner = json.loads(read(case.evidence()['native_submission']))
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(case, native_owner)
+        # CP2 also embeds the recorder hash in its native wire inventory.
+        sources = [native_owner['source_sha256']]
+        if case.context_operands:
+            sources.append(native['context_source_sha256'])
+        for source in sources:
+            pins = recorder_pins(source)
+            require(pins == [MARKED_V1_RECORDER_SHA256], 'Foreign historical marked-v1 recorder')
+        require(native['attention_setting'] == {
+            'environment': '1', 'torch_deterministic': False} and all(
+            row.get('report') == str(Path(native['native_directory']) / 'samples/audit' / f'rank{i}.json') and
+            digest(row.get('report_sha256')) for i, row in enumerate(ranks)), 'Foreign historical marked-v1 recorder or rank audits')
+    else:
+        require('attention_setting' in native and all(present) and all(row['attention_setting'] == setting for row, setting in zip(ranks, settings)),
+                'Wrong qualified attention setting for recorded rank')
+    for setting in settings:
+        check_attention(case, setting)
+
+
+@contextmanager
+def observe_model_attention(case, report):
+    """Inspect the constructed stage once, before the measured training loop starts."""
+    from functools import wraps
+    from unittest.mock import patch
+    from megatron.core.utils import unwrap_model
+    import megatron.training.training as training
+    original = training.setup_model_and_optimizer
+
+    @wraps(original)
+    def setup(*args, **kwargs):
+        result = original(*args, **kwargs)
+        chunk, = unwrap_model(result[0])
+        report['attention_setting'] = checked_attention(case, chunk)
+        return result
+
+    with patch.object(training, 'setup_model_and_optimizer', setup):
+        yield
+    if 'attention_setting' not in report:
+        raise ValueError('Missing constructed attention stage')
 
 
 def check_attention_pair(case, reference, candidate):
     from target_dense_timing_matrix import require
     for audit in (reference, candidate):
-        check_attention(case, audit['attention_setting'])
+        check_attention(case, audit.get('attention_setting'))
     require(reference['attention_setting'] == candidate['attention_setting'], 'Attention recorder/replay readback differs')
 
 
@@ -106,6 +227,7 @@ def fit_argument_readback(case, args):
 def te_stage_matches(stage, case, rank, arguments):
     layers = int(arguments[arguments.index("--num-layers") + 1])
     pp_rank = rank // (case.world // case.pp)
+    check_recorded_attention(case, stage)
     return (stage.get("pp_rank") == pp_rank and stage.get("layers") == layers // case.pp
             and stage.get("pre_process") is (pp_rank == 0) and stage.get("post_process") is (pp_rank == case.pp - 1)
             and stage.get("mask") == "causal" and stage.get("core_attention") ==
@@ -190,6 +312,7 @@ def probe_te_control(options, ready, case):
                                 stage = inspect_context_stage(model, groups.pp.rank(), config, case)
                             else:
                                 stage = inspect_te_stage(model, groups.pp.rank(), config)
+                            stage['attention_setting'] = checked_attention(case, model)
                             if any(p.untyped_storage().device.type != "meta" for p in model.parameters()):
                                 raise ValueError("The CPU constructor probe allocated parameter storage")
                             stages.append(dict(stage, rank=rank, parameters=sum(p.numel() for p in model.parameters())))

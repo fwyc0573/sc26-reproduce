@@ -13,6 +13,7 @@ import sys
 import pytest
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # local unit fixture helpers
 ROOT = Path(__file__).resolve().parents[3]
 INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
 
@@ -767,11 +768,7 @@ def test_logical_rows_match_released_baseline_with_real_bucket_layouts(modules, 
     import subprocess
     from datetime import datetime, timezone
 
-    native_path = Path("/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/") / (
-        "task_2026-11-12_megatron_trace_fidelity_migration/"
-        "target_dense_overlap_native_inputs_business_20261121b3inputsb.json")
-    if not native_path.is_file():
-        pytest.skip("Released four-H800 native receipt is required for the byte-compatibility check")
+    native_path = modules.timing.TASK / "target_dense_overlap_native_inputs_business_20261121b3inputsb.json"
     business = json.loads(native_path.read_text())
     assert {row["rank"]: len(row["bucket_layout"]) for row in business["ranks"]} == {0: 65, 1: 65, 2: 1, 3: 1}
     baseline = ModuleType("timing_d7c1fba")
@@ -1232,8 +1229,8 @@ def cp_receipts(modules, monkeypatch):
     spec = protocol(case)
     native = dict(rank=rank, report='native/rank0.json', report_sha256=seal('native rank0'),
                   steps=[{'reductions': 2} for _ in range(15)])
-    manifest = dict(ranks=[dict(rank=rank, audit_sha256=native['report_sha256'], steps=[seal(i) for i in range(15)])])
-    q = dict(context_manifest=manifest, reductions=[dict(step=i, members=[0, 1], peer_ordinals=[j, j], op=op, original_inputs_exact=True, completed_outputs_exact=True) for i in range(15) for j, op in enumerate(('SUM', 'MAX'))])
+    manifest = dict(case=case.name, ranks=[dict(rank=rank, audit_sha256=native['report_sha256'], steps=[seal(i) for i in range(15)])])
+    q = dict(case=case.name, context_manifest=manifest, reductions=[dict(step=i, members=[0, 1], peer_ordinals=[j, j], op=op, original_inputs_exact=True, completed_outputs_exact=True) for i in range(15) for j, op in enumerate(('SUM', 'MAX'))])
     binding = rank_binding(case, rank, q, 'qualification.json', seal(q), native)
     identity = dict(qualification_sha256=binding['qualification_sha256'], context_manifest_sha256=seal(manifest),
                     pilot_steps=None, context_attention=binding['context_attention'], arguments=modules.cases.training_arguments(case, None),
@@ -1345,19 +1342,17 @@ def test_released_cp2_strict_content_only(modules):
     from context_operands import admit, rank_binding, require_release, seal
     from target_timing_release import strict_content
     case = modules.cases.CP2_OPERANDS
-    canonical = ROOT.parent / 'trace-fidelity-cp2-simulator'
-    task = canonical / 'task_memory' / modules.timing.TASK.name
-    if not task.is_dir():
-        pytest.skip('Historical read-only CP2 content is available in the simulator checkout')
-    case = replace(case, configuration=canonical / case.configuration.relative_to(ROOT))
+    task = modules.timing.TASK
     files = case.evidence(task)
     q = json.loads(files['qualification'].read_bytes()); native = json.loads(files['native_business'].read_bytes())
     owner = json.loads(files['qualification_submission'].read_bytes())
     qsha = modules.timing.sha256(files['qualification'])
     assert qsha == '64c0fda779718b27a4b7642661a3506734cc0cce41b47b8560131d91002b3469'
-    manifest, _ = admit(case, native, q, modules.timing.sha256(files['native_business']), 'all')
-    assert seal(manifest) == '4637b62c10bc31fc5069832a1df3abb45fb84f13bd71771d9239f6977fed7dae'
-    assert modules.timing.prerequisites([], case, task)['cpu_replay_readiness']
+    from archived_operands import archived_sources
+    with archived_sources(case) as producer_task:
+        manifest, _ = admit(case, native, q, modules.timing.sha256(files['native_business']), 'all')
+        assert seal(manifest) == '4637b62c10bc31fc5069832a1df3abb45fb84f13bd71771d9239f6977fed7dae'
+        assert modules.timing.prerequisites([], case, task)['cpu_replay_readiness']
     require_release(case, owner, qsha, 'all')
     for bad_owner in (dict(owner, qualification_sha256='a'*64), dict(owner, owner_exit_code=1),
                       dict(owner, terminal={'phase': 'Stopped'}), dict(owner, freeze_released=False)):
@@ -1365,7 +1360,7 @@ def test_released_cp2_strict_content_only(modules):
             require_release(case, bad_owner, qsha, 'all')
     for rank in range(4):
         business = json.loads((task / f'target_dense_te_cp2_strict_replay_business_20261126_rank{rank}.json').read_bytes())
-        binding = rank_binding(case, rank, q, files['qualification'].resolve(), qsha, native['ranks'][rank])
+        binding = rank_binding(case, rank, q, producer_task / files['qualification'].name, qsha, native['ranks'][rank])
         strict_content(case, rank, business, binding)
         assert len(business['comparison']['steps']) == 15 and business['pipeline_receives'] == 60
         assert all(len(s['fields_equal']) == 18 for s in business['comparison']['steps'])
@@ -1383,9 +1378,7 @@ def test_final_backward_endpoint_faults_precede_payload_reads(modules, monkeypat
     from context_replay_completion import ReplayOperands
     from context_operands import protocol
     case = modules.cases.CP2_OPERANDS
-    task = ROOT.parent / 'trace-fidelity-cp2-simulator/task_memory' / modules.timing.TASK.name
-    if not task.is_dir():
-        pytest.skip('Requires the read-only full-window CP2 manifest')
+    task = modules.timing.TASK
     q = json.loads(case.evidence(task)['qualification'].read_bytes())
     spec = protocol(case)
     rank, ordinal = 0, case.steps - 1

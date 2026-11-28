@@ -7,6 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # local unit fixture helpers
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tests/integration/megatron_fidelity'))
 import analyze_target_dense_q6 as analysis
@@ -120,16 +121,16 @@ def test_private_output_refuses_before_any_probe(tmp_path):
 def released_windows():
     # The existing CP2 pilot is the real certificate available for these negative
     # controls. Never present it as a new long-case screen or open its cloud files.
-    root = ROOT.parent / 'trace-fidelity-cp2-simulator'
-    task = root / timing.TASK.relative_to(ROOT)
+    task = timing.TASK
     case = get_case('dense_te_cp2')
-    case = replace(case, configuration=root / case.configuration.relative_to(ROOT))
-    pilot = case.operand_window(FIT_STEPS)
-    for window in (case, pilot):
-        e = window.evidence(task)
-        b, q, owner = (json.loads(e[k].read_bytes()) for k in ('native_business', 'qualification', 'qualification_submission'))
-        wire.admit(window, b, q, timing.sha256(e['native_business']), 'all')
-        wire.require_release(window, owner, timing.sha256(e['qualification']), 'all')
+    from archived_operands import archived_sources
+    with archived_sources(case):
+        pilot = case.operand_window(FIT_STEPS)
+        for window in (case, pilot):
+            e = window.evidence(task)
+            b, q, owner = (json.loads(e[k].read_bytes()) for k in ('native_business', 'qualification', 'qualification_submission'))
+            wire.admit(window, b, q, timing.sha256(e['native_business']), 'all')
+            wire.require_release(window, owner, timing.sha256(e['qualification']), 'all')
     return case, case.evidence(task), pilot.evidence(task)
 
 
@@ -145,7 +146,7 @@ def test_window_identity_in_both_directions(released_windows, tmp_path):
     slots = get_case(name).operand_window(FIT_STEPS).evidence(tmp_path)
     for key in ('native_business', 'qualification', 'qualification_submission'):
         slots[key].symlink_to(formal[key])
-    with pytest.raises(ValueError, match='wrong case or pilot native receipt'):
+    with pytest.raises(ValueError, match='qualification window mismatch'):
         check_pilot_operands(name, tmp_path)
 
 
@@ -187,3 +188,182 @@ def test_pilot_receipt_in_each_native_timing_reference_slot(released_windows, mo
             dest.write_text('{}')  # no acceptance data needed to reject this pilot
     with pytest.raises(ValueError, match='pilot is not full-window timing evidence'):
         timing.released_native_reference(case, [])
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_attention_sibling_operand_file_swaps(cp, tmp_path):
+    windows = [get_case(f'dense_te_cp{cp}_s4096_pp4'+suffix).operand_window(2) for suffix in ('','_det')]
+    keys = ('native_business','native_submission','native_verified','qualification','qualification_submission')
+    for case in windows:
+        e = case.evidence(tmp_path)
+        startup = dict(environment='0' if case.attention_deterministic else None, torch_deterministic=False)
+        stages = [startup | {'modules':[case.attention_deterministic]*8} for _ in range(case.world)]
+        common = dict(case=case.name, pilot_steps=2, execution_completed=True, total_rank_steps=2*case.world)
+        business = common | dict(qualified_native_operands=True, source_hashes_unchanged=True, attention_setting=startup,
+            ranks=[dict(rank=i, report_sha256='a'*64, attention_setting=s, steps=[dict(ordinal=j, context_sha256='b'*64)
+                        for j in range(2)]) for i, s in enumerate(stages)])
+        if cp == 2:
+            sources = wire.source_paths(case, timing.TARGET, Path(timing.PYTHON).parents[1]/'lib/python3.12/site-packages')
+            business.update(context_source_sha256={str(p):timing.sha256(p) for p in sources}, context_registration=wire.protocol(case).registration)
+        timing.write_json(e['native_business'], business)
+        checksum = timing.sha256(e['native_business'])
+        producer = {k: str(e[k]) for k in ('native_submission', 'native_business', 'native_verified')}
+        released = dict(terminal={'phase':'Succeeded'}, freeze_released=True, owner_exit_code=0)
+        timing.write_json(e['native_submission'], dict(case=case.name, pilot_steps=2, cloud_directory=str(case.native_directory()),
+            receipt_path=producer['native_submission'], local_report=producer['native_business'],
+            verified_path=producer['native_verified'], source_release_evidence={'job': case.name}, **released))
+        timing.write_json(e['native_verified'], dict(case=case.name, pilot_steps=2, passed=True,
+            business_sha256=checksum, release_evidence={'job': case.name}))
+        q = common | dict(passed=True, native_directory=str(case.native_directory()), native_business_sha256=checksum, attention_settings=stages)
+        if cp == 2:
+            q['context_manifest'], _ = wire.binding(case, business, checksum, 'all')
+        timing.write_json(e['qualification'], q)
+        timing.write_json(e['qualification_submission'], dict(case=case.name, pilot_steps=2, **released, **producer,
+            qualification_sha256=timing.sha256(e['qualification']), source_sha256={p: timing.sha256(p) for p in producer.values()}))
+        check_pilot_operands(case.name, tmp_path)
+        if not case.attention_deterministic:
+            # A partial readback is not a legacy receipt: do not silently discard a rank's setting.
+            from probe_target_model_constructors import check_qualified_attention
+            partial = dict(ranks=[dict(rank=0, attention_setting=startup | {'modules':[True]*8})])
+            with pytest.raises(ValueError, match='Missing qualified rank attention settings'):
+                check_qualified_attention(case, partial, {})
+    for target, other in (windows, reversed(windows)):
+        for key in keys:
+            dest = target.evidence(tmp_path)[key]
+            original = dest.read_bytes()
+            try:
+                dest.write_bytes(other.evidence(tmp_path)[key].read_bytes())
+                with pytest.raises(ValueError, match='Attention environment|released CPU|wrong case|Wrong qualified|foreign pilot|stale wire|Unbound'):
+                    check_pilot_operands(target.name, tmp_path)
+            finally:
+                dest.write_bytes(original)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_archived_pilot_binds_verified_native_business(cp, tmp_path):
+    from archived_operands import archived_sources
+    case = get_case(f'dense_te_cp{cp}_s4096_pp4').operand_window(2)
+    original, e = case.evidence(), case.evidence(tmp_path)
+    for key in ('native_submission', 'native_verified', 'native_business', 'qualification', 'qualification_submission'):
+        e[key].write_bytes(original[key].read_bytes())
+    with archived_sources(case):
+        check_pilot_operands(case.name, tmp_path)
+        b, q, owner, verified = (json.loads(e[k].read_bytes()) for k in
+                                 ('native_business', 'qualification', 'qualification_submission', 'native_verified'))
+        # An optional verifier source pin does not make the verifier itself optional.
+        frozen = owner['source_sha256'].pop(owner['native_verified'])
+        timing.write_json(e['qualification_submission'], owner)
+        check_pilot_operands(case.name, tmp_path)
+        e['native_verified'].unlink()
+        with pytest.raises(ValueError, match='missing native_verified'):
+            check_pilot_operands(case.name, tmp_path)
+        timing.write_json(e['native_verified'], None)
+        with pytest.raises(ValueError, match='Invalid native release receipts'):
+            check_pilot_operands(case.name, tmp_path)
+        e['native_verified'].write_bytes(original['native_verified'].read_bytes())
+        owner['source_sha256'][owner['native_verified']] = frozen
+        # Both copies of the rank summary and every downstream qualification seal agree.
+        for row in (b['ranks'][0], b['commands'][0]['ranks'][0]):
+            row['report_sha256'] = 'f' * 64
+        timing.write_json(e['native_business'], b)
+        digest = q['native_business_sha256'] = timing.sha256(e['native_business'])
+        assert digest != verified['business_sha256'] == owner['source_sha256'][owner['native_business']]
+        if cp == 2:
+            q['context_manifest'], _ = wire.binding(case, b, digest, 'all')
+        timing.write_json(e['qualification'], q)
+        owner['qualification_sha256'] = timing.sha256(e['qualification'])
+        timing.write_json(e['qualification_submission'], owner)
+        with pytest.raises(ValueError, match='Unbound.*native business'):
+            check_pilot_operands(case.name, tmp_path)
+        # Adding fabricated readbacks at all three levels must not bypass the native release check.
+        hdr = {'environment': '1', 'torch_deterministic': False}
+        setting = hdr | {'modules': [False] * 8}
+        b['attention_setting'] = hdr
+        for rows in (b['ranks'], b['commands'][0]['ranks']):
+            for row in rows:
+                row['attention_setting'] = setting
+        timing.write_json(e['native_business'], b)
+        rb_digest = q['native_business_sha256'] = timing.sha256(e['native_business'])
+        q['attention_settings'] = [setting for _ in b['ranks']]
+        if cp == 2:
+            q['context_manifest'], _ = wire.binding(case, b, rb_digest, 'all')
+        timing.write_json(e['qualification'], q)
+        owner['qualification_sha256'] = timing.sha256(e['qualification'])
+        timing.write_json(e['qualification_submission'], owner)
+        with pytest.raises(ValueError, match='Unbound.*native business|verified native business'):
+            check_pilot_operands(case.name, tmp_path)
+        # Even refreezing the bad business cannot override the original native verifier.
+        owner['source_sha256'][owner['native_business']] = rb_digest
+        timing.write_json(e['qualification_submission'], owner)
+        with pytest.raises(ValueError, match='verified native business'):
+            check_pilot_operands(case.name, tmp_path)
+
+
+def test_qualified_readbacks_are_all_rank_or_historical():
+    from probe_target_model_constructors import check_qualified_attention
+    case = get_case('dense_te_cp1_s4096_pp4')
+    startup = dict(environment=None, torch_deterministic=False)
+    setting = startup | {'modules': [False]*8}
+    rows = [dict(rank=i) for i in range(case.world)]
+    q = {'attention_settings': [setting] * case.world}
+    with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+        check_qualified_attention(case, {'ranks': rows}, {}, native_owner={})
+    with pytest.raises(ValueError, match='Wrong qualified'):
+        check_qualified_attention(case, {'ranks': rows}, q)
+    modern = dict(attention_setting=startup, ranks=[r | {'attention_setting': setting} for r in rows])
+    check_qualified_attention(case, modern, q)
+    del modern['ranks'][1]['attention_setting']
+    with pytest.raises(ValueError, match='Wrong qualified attention setting'):
+        check_qualified_attention(case, modern, q)
+    det = get_case(case.name + '_det')
+    startup = dict(environment='0', torch_deterministic=False)
+    with pytest.raises(ValueError, match='Missing recorded rank attention'):
+        check_qualified_attention(det, {'attention_setting': startup},
+                                  {'attention_settings': [startup | {'modules': [True]*8}] * det.world})
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_released_marked_v1_rank_readbacks(cp, tmp_path):
+    from memory_pilot import operand_identity
+    from probe_target_model_constructors import MARKED_V1_RECORDER_SHA256
+    name = f'dense_te_cp{cp}_s4096_pp4'
+    case = get_case(name).operand_window(2, memory_marker='mp1128a')
+    identity = operand_identity(case)
+    startup = dict(environment='1', torch_deterministic=False)
+    settings = [startup | {'modules': [False]*8} for _ in range(case.world)]
+    recorder = str(Path(wire.__file__).with_name('run_target_overlap_operands.py'))
+    common = identity | dict(execution_completed=True, total_rank_steps=case.world*case.steps)
+    native = common | dict(attention_setting=startup, qualified_native_operands=True, source_hashes_unchanged=True,
+        ranks=[dict(rank=i, report=str(case.native_directory()/'samples/audit'/f'rank{i}.json'), report_sha256=wire.seal(i),
+                    steps=[dict(ordinal=j, context_sha256=wire.seal([i,j])) for j in range(case.steps)]) for i in range(case.world)])
+    if cp == 2:
+        packages = Path(timing.PYTHON).parents[1]/'lib/python3.12/site-packages'
+        sources = {str(p): timing.sha256(p) for p in wire.source_paths(case, timing.TARGET, packages)}
+        native.update(context_source_sha256=sources | {recorder: MARKED_V1_RECORDER_SHA256}, context_registration=wire.protocol(case).registration)
+    released = dict(freeze_released=True, owner_exit_code=0, terminal={'phase':'Succeeded'})
+    for fault in (None, 'recorder', 'startup', 'settings'):
+        # Keep the positive release immutable and bind each fault to its own fresh files.
+        directory = tmp_path / (fault or 'control')
+        directory.mkdir()
+        e = case.evidence(directory)
+        business = native.copy()
+        if fault == 'startup': del business['attention_setting']
+        timing.write_json(e['native_business'], business)
+        checksum = timing.sha256(e['native_business'])
+        q = common | dict(passed=True, attention_settings=settings, native_business_sha256=checksum)
+        if cp == 2: q['context_manifest'], _ = wire.binding(case, business, checksum, 'all')
+        if fault == 'settings': del q['attention_settings']
+        timing.write_json(e['qualification'], q)
+        producer = {k:str(e[k]) for k in ('native_submission', 'native_business', 'native_verified')}
+        timing.write_json(e['native_submission'], identity | released | dict(marker=case.native_marker, source_release_evidence='fixture',
+            receipt_path=producer['native_submission'], verified_path=producer['native_verified'], local_report=producer['native_business'],
+            cloud_directory=str(case.native_directory()), source_sha256={recorder: timing.sha256(recorder) if fault=='recorder' else MARKED_V1_RECORDER_SHA256}))
+        timing.write_json(e['native_verified'], identity | dict(passed=True, release_evidence='fixture', business_sha256=checksum))
+        timing.write_json(e['qualification_submission'], identity | producer | released | dict(marker=case.operand_marker,
+            qualification_report=str(e['qualification']), qualification_submission=str(e['qualification_submission']),
+            qualification_sha256=timing.sha256(e['qualification']), source_sha256={p: timing.sha256(p) for p in producer.values()}))
+        if fault:
+            with pytest.raises(ValueError, match='Foreign historical|Attention environment|Missing qualified rank'):
+                check_pilot_operands(name, directory, memory_marker='mp1128a')
+        else:
+            check_pilot_operands(name, directory, memory_marker='mp1128a')

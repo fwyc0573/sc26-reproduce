@@ -40,13 +40,14 @@ def observe_step(case, rank, args, config, report, directory, *, errors=None):
     import torch
     data = report['fit_memory'] = dict(case=case.name, pilot_steps=case.pilot_steps, rank=rank,
                                      completed_steps=0, errors=[] if errors is None else errors)
-    if case.is_memory_pilot:
-        from memory_pilot import header
+    if case.requires_attention_readback:
         from probe_target_model_constructors import attention_setting, check_attention
         def read_setting():
             data['attention_setting'] = attention_setting()
             check_attention(case, data['attention_setting'], modules=False)
         guarded(data, read_setting)
+    if case.is_memory_pilot:
+        from memory_pilot import header
         data.update(header(case))
         report.update(header(case))
     guarded(data, lambda: data.update(arguments=fit_argument_readback(case, args),
@@ -63,6 +64,12 @@ def observe_step(case, rank, args, config, report, directory, *, errors=None):
     def oom(error, boundary, ordinal):
         if 'cuda out of memory' in str(error).lower():
             identify_device()
+            if case.attention_deterministic and 'attention_setting' in report:
+                stage = report['attention_setting']
+                check_attention(case, stage)
+                require(all(stage[k] == v for k, v in data['attention_setting'].items()),
+                        'Constructed attention setting differs from startup')
+                data['attention_setting'] = stage
             write_json(Path(directory) / f'fit-oom-rank{rank}.json',
                        dict(data, boundary=boundary, ordinal=ordinal, cuda_oom=str(error)), exclusive=True)
 

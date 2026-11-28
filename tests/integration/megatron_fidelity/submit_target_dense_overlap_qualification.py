@@ -49,6 +49,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     cpu = json.loads(evidence["cpu_qualification"].read_text())
     if case.cp > 1:
         from context_operands import binding
+        if case.pilot_steps is None and native.get('pilot_steps') is not None:
+            raise ValueError('CP rank all exchange manifest binding: wrong case or pilot native receipt at formal qualification planner')
         binding(case, native, timing.sha256(evidence["native_business"]), "all")
     if case.dense_te:
         timing.require(native_owner.get("case") == case.name, f"{case.name}: foreign native operand release owner")
@@ -70,6 +72,9 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         and all(timing.verify_hashes(cpu["source_sha256"]).values())
         and cpu["arguments"] == training_arguments(base, None) and training_arguments(case, native) == training_arguments(case, None),
         "Native overlap CPU preparation is incomplete or differs from the frozen command")
+    if case.dense_te:
+        from probe_target_model_constructors import check_recorded_attention
+        check_recorded_attention(case, native, modules=False)
     for rank in range(case.world):
         case.bucket_layout(rank, native)
     prior = native_owner
@@ -108,7 +113,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                   evidence["cpu_qualification"]))
     paths = sorted(path.resolve() for path in paths)
     timing.verify_readable(paths)
-    recipe = worker_recipe(prior, "/tmp/b3-dense-overlap-qualification", cloud, cpu=16)
+    recipe = worker_recipe(prior, "/tmp/b3-dense-overlap-qualification", cloud, cpu=16, case=case)
     recipe += "export CUDA_VISIBLE_DEVICES=''\n"
     plan = {"case": case.name, "marker": case.operand_marker, "image": IMAGE,
         "gpu": 0, "cpu": 16, "memory_gb": 64, "replicas": 1,
@@ -207,6 +212,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                         timing.require(report["passed"] and report["execution_completed"]
                             and report["native_business_sha256"] == plan["native_business_sha256"],
                             "CPU qualification report is incomplete or bound to different operands")
+                        timing.require(report.get('case') == plan['case'], 'Foreign operand qualification release')
                         if plan.get('pilot_steps') is not None:
                             from target_timing_cases import check_operand_identity
                             window = get_case(plan['case']).operand_window(plan['pilot_steps'], memory_marker=plan.get('memory_marker'))

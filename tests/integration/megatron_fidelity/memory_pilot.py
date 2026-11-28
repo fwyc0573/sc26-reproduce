@@ -15,6 +15,7 @@ MODE = 'memory-pilot'
 
 
 def header(case):
+    require(not case.attention_deterministic, 'Memory pilot requires default attention')
     return dict(purpose=PURPOSE, receipt_version=VERSION, memory_marker=case.memory_marker)
 
 
@@ -57,23 +58,35 @@ def check_argument_source(window, readiness, arguments):
     if arguments.is_relative_to(local.parent.resolve()):
         return
     # A caller using another producer must identify its release, not copy a file into a new slot.
-    receipt = Path(readiness.get('cpu_argument_release', '')).resolve()
+    raw = readiness.get('cpu_argument_release')
+    require(isinstance(raw, str) and raw.strip(), 'Foreign or unreadable CPU argument producer release')
+    try:
+        receipt = Path(raw).resolve()
+    except (RuntimeError, OSError) as exc:
+        raise ValueError('Foreign or unreadable CPU argument producer release') from exc
     keys = ('native_submission', 'native_verified', 'native_business')
     releases = [case.evidence(root) for root in receipt_roots(TASK) for case in (base, base.operand_window(window.steps))]
     evidence = next((e for e in releases if e['native_submission'] == receipt), None)
-    require(evidence is not None and all(readiness['source_sha256'].get(str(evidence[k])) == sha256(evidence[k])
-                                         for k in keys), 'Foreign CPU argument producer release')
-    owner, verified, business = (json.loads(evidence[k].read_bytes()) for k in keys)
+    try:
+        require(evidence is not None and all(readiness['source_sha256'].get(str(evidence[k])) == sha256(evidence[k])
+                                             for k in keys), 'Foreign CPU argument producer release')
+        owner, verified, business = (json.loads(evidence[k].read_bytes()) for k in keys)
+        checksum = sha256(arguments)
+        arg_payload = json.loads(arguments.read_bytes())
+        config_sha = sha256(base.configuration)
+        business_sha = sha256(evidence['native_business'])
+    except (RuntimeError, OSError) as exc:
+        raise ValueError('Foreign or unreadable CPU argument producer release') from exc
     check_operand_identity(base, owner, verified, business)
-    checksum = sha256(arguments)
     require(owner['receipt_path'] == str(receipt) and owner['local_report'] == str(evidence['native_business']) and
             owner['verified_path'] == str(evidence['native_verified']) and owner['case'] == base.name and
-            owner['configuration_sha256'] == sha256(base.configuration) and owner['freeze_released'] is True and
-            owner['owner_exit_code'] == 0 and owner['terminal']['phase'] == 'Succeeded' and verified['passed'] is True and
-            verified['business_sha256'] == sha256(evidence['native_business']) and
+            owner['configuration_sha256'] == config_sha and owner['freeze_released'] is True and
+            type(owner['owner_exit_code']) is int and owner['owner_exit_code'] == 0 and
+            isinstance(owner.get('terminal'), dict) and owner['terminal'].get('phase') == 'Succeeded' and
+            verified['passed'] is True and verified['business_sha256'] == business_sha and
             verified['release_evidence'] == owner['source_release_evidence'] and owner['cpu_qualification'] == str(arguments)
             and owner['qualification_sha256'] == owner['source_sha256'].get(str(arguments)) == checksum and
-            json.loads(arguments.read_bytes())['arguments'] == training_arguments(base, None), 'Wrong full CPU argument proof')
+            arg_payload['arguments'] == training_arguments(base, None), 'Wrong full CPU argument proof')
 
 
 def pipeline_may_differ(field, changed_weights):

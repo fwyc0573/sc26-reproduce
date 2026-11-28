@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from context_operands import require_release
 from release_target_dense_timing_matrix import verify_release
-from report_fit_screen_inputs import check_pilot_operands, read_shape
+from report_fit_screen_inputs import bound_arguments, check_pilot_operands, read_shape
 from run_fit_screen_child import child, slots
 from memory_pilot import MODE, header, require_header
 from submit_target_dense_overlap_qualification import prepare_plan as qualify_plan, execute as qualify
@@ -15,7 +15,7 @@ from submit_target_dense_timing_matrix import inspect_job
 from submit_target_native_timing import execute
 from submit_target_overlap_operands import prepare_plan as record_plan, release_operands
 import target_dense_timing_matrix as timing
-from target_timing_cases import FIT_LADDER, FIT_STEPS, fit_case, worker_recipe
+from target_timing_cases import FIT_LADDER, FIT_STEPS, fit_case, fit_cpu_paths, fit_ladder, worker_recipe
 
 
 def window(name, memory_marker=None):
@@ -47,7 +47,9 @@ def case_receipt(case, rows, dependencies):
                'fit' if verdicts == {'fit'} else 'unverified')
     if case.is_memory_pilot and straddles:
         verdict = 'unverified'
-    return dict(case=case.name, pilot_steps=case.steps, **(header(case) if case.is_memory_pilot else {}), scope='Memory fit screen only', verdict=verdict,
+    scope = ('Two-step deterministic numerical fit screen (sampled strict ranks); not formal fifteen-step qualification'
+             if case.attention_deterministic else 'Memory fit screen only')
+    return dict(case=case.name, pilot_steps=case.steps, **(header(case) if case.is_memory_pilot else {}), scope=scope, verdict=verdict,
                 execution_completed=all(row.get('execution_completed') for row in rows), qualified_native_operands=False,
                 dependencies=dependencies, straddles=straddles, children=rows)
 
@@ -111,6 +113,14 @@ def release_measurement(client, owner, code, reader=inspect_job):
         report = json.loads(Path(owner['local_report']).read_bytes())
         timing.require(report['plan_sha256'] == owner['matrix_sha256'] and
                        all(report.get(k) == v for k, v in owner['child'].items()), 'Foreign fit worker result')
+        planned = owner['child']
+        case = window(planned['case'], planned.get('memory_marker'))
+        from probe_target_model_constructors import check_attention
+        observed = report['observed_attention_setting']
+        check_attention(case, observed, modules=False)
+        if 'environment' in planned or case.attention_deterministic:
+            timing.require(planned.get('environment') == {'NVTE_ALLOW_NONDETERMINISTIC_ALGO': observed['environment']},
+                           'Measured attention environment differs from plan')
         owner['measurement'] = ref(owner['local_report'])
     owner.update(freeze_released=True, source_release_evidence=terminal)
 
@@ -160,11 +170,9 @@ class Workers:
         gpu = 1 if row['mode'] in ('strict', MODE) else case.world
         plan = dict(**descriptor(case, slot), child=row, validator_seconds=self.validator_seconds, image=prior['image'], gpu=gpu, cpu=8 * gpu,
                     memory_gb=prior['memory_gb'], mounts=prior['mounts'], cloud_directory=row['cloud_directory'],
-                    recipe=worker_recipe(prior, '/tmp/fit', row['cloud_directory']), source_sha256=sources,
+                    recipe=worker_recipe(prior, '/tmp/fit', row['cloud_directory'], case=case), source_sha256=sources,
                     plan_path=str(timing.TASK / f'{stem}_plan.json'), receipt_path=str(timing.TASK / f'{stem}_submission.json'),
                     local_report=str(timing.TASK / f'{stem}_measurement.json'))
-        if case.is_memory_pilot:
-            plan['recipe'] += f'export NVTE_ALLOW_NONDETERMINISTIC_ALGO={case.attention_environment}\n'
         execute(plan, False, *self.platform, worker_entry='run_fit_screen_child.py', release=release_measurement)
         owner = json.loads(Path(plan['receipt_path']).read_bytes())
         timing.require(owner['freeze_released'] and owner['terminal']['phase'] == 'Succeeded' and
@@ -185,15 +193,20 @@ def describe(ladder=FIT_LADDER, memory_marker=None):
     for depth, pair in ladder:
         for name in pair:
             case = window(name, memory_marker)
-            if case.is_memory_pilot:
-                from target_timing_cases import fit_cpu_paths
-                args, _ = fit_cpu_paths(name, memory_marker=memory_marker)
-                shape = dict(cpu_arguments_path=str(args), selected_ranks=list(case.strict_sample_ranks()))
-            else:
-                shape = read_shape(name)
-            result.append(dict(depth=depth, case=name, cpu_arguments=shape['cpu_arguments_path'],
+            arguments, readiness = fit_cpu_paths(name, memory_marker=memory_marker)
+            binding_error = {}
+            if readiness.is_file() or readiness.is_symlink():
+                try:
+                    arguments, _ = bound_arguments(fit_case(name)[0], case, readiness, json.loads(readiness.read_bytes()))
+                except (OSError, KeyError, ValueError) as error:
+                    # A relocated aggregate cannot authorize staging from a foreign path.
+                    arguments = None
+                    detail = str(error).removeprefix(name + ': ').partition(': ')[0] if isinstance(error, ValueError) else type(error).__name__
+                    binding_error = {'cpu_arguments_error': f'Unverified CPU argument binding in {readiness}: {detail}'}
+            result.append(dict(depth=depth, case=name, cpu_arguments=str(arguments) if arguments else None, **binding_error,
+                               **({'environment': case.worker_environment} if case.attention_deterministic else {}),
                                wire_readiness=str(case.evidence()['readiness']) if case.context_operands else None,
-                               selected_ranks=shape['selected_ranks'], recorder=str(case.native_directory()),
+                               selected_ranks=list(case.strict_sample_ranks()), recorder=str(case.native_directory()),
                                children=[child(case, *slot) for slot in slots(case)]))
     return result
 
@@ -202,20 +215,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--plan-only', action='store_true', help='Print children without a platform client')
-    parser.add_argument('--memory-pilot', metavar='MARKER', help='Fresh default-kernel memory protocol for the full-depth rung')
-    parser.add_argument('--case', choices=FIT_LADDER[0][1], help='Measure one member of the memory-pilot rung')
+    setting = parser.add_mutually_exclusive_group()
+    setting.add_argument('--deterministic-attention', action='store_true', help='Strict numerical qualification on deterministic TE attention')
+    setting.add_argument('--memory-pilot', metavar='MARKER', help='Fresh default-kernel memory protocol for the full-depth rung')
+    parser.add_argument('--case', help='Select one deterministic case or one member of the marked memory rung')
     action.add_argument('--execute', action='store_true', help='Run the authorized ladder through terminal releases')
     parser.add_argument('--prepare-missing-wire', type=Path, metavar='HOST_SCRATCH',
                         help='Prepare the CP2 wire gate; the memory pilot reuses the released full structural mirror')
     parser.add_argument('--validator-seconds', type=float, help='Administrative deadline for the post-run reader only')
     args = parser.parse_args()
-    if args.case and not args.memory_pilot:
-        parser.error('--case requires --memory-pilot')
-    depth, pair = FIT_LADDER[0]
-    ladder = FIT_LADDER if args.memory_pilot is None else [(depth, (args.case,) if args.case else pair)]
-    for _, names in ladder:
-        for name in names:
-            window(name, args.memory_pilot)
+    try:
+        ladder = fit_ladder(args.deterministic_attention)
+        if args.memory_pilot is not None:
+            ladder = FIT_LADDER[:1]
+        if args.case is not None:
+            base, depth = fit_case(args.case)
+            if base.attention_deterministic and args.memory_pilot:
+                parser.error('Memory pilot requires default attention')
+            if not base.attention_deterministic and (args.deterministic_attention or not args.memory_pilot):
+                parser.error('Select a deterministic attention case or a default case with --memory-pilot')
+            ladder = [(depth, (args.case,))]
+        for _, names in ladder:
+            for name in names:
+                window(name, args.memory_pilot)
+    except ValueError as error:
+        parser.error(str(error))
     if not args.execute:
         print(json.dumps(describe(ladder, args.memory_pilot), indent=2))
         return 0
@@ -228,6 +252,8 @@ def main():
     runner = Workers((ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks, get_rjob_client()), args.validator_seconds, args.prepare_missing_wire)
     report = walk(runner, publish, ladder=ladder, memory_marker=args.memory_pilot)
     suffix = (f"_memory_{args.memory_pilot}_{args.case or 'rung'}" if args.memory_pilot else '')
+    if window(ladder[0][1][0]).attention_deterministic:
+        suffix = '_det_' + (args.case or 'rung')
     timing.write_json(timing.TASK / f'long_fit_pilot{FIT_STEPS}{suffix}.json', report, exclusive=True)
     print(json.dumps(report, indent=2))
     return 0 if report['verdict'] == 'fit' else 1

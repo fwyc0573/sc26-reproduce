@@ -125,7 +125,7 @@ def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, bin
                 write_cost(cost, worker_receipt(Path(row['rank_business']).parent / CHILD,
                     rank=report['rank'], mode='strict' if strict else row['mode'], opened=opened, launched=launched,
                     joined=joined, validated=validated, published=monotonic_ns(), published_bytes=written,
-                    artifacts={name: row[name] for name in names}))
+                    artifacts={name: row[name] for name in names}, case=timing.get_case(case_name)))
         except Exception as error:
             result.update(verdict="FAIL", passed=False, error_type=type(error).__name__, error=str(error))
             try:
@@ -153,7 +153,7 @@ def main():
     args = parser.parse_args()
     release = MatrixRelease(args.matrix, args.matrix_sha256, cloud=True)
     plan = release.plan
-    worker_cost = ReplayCosts(args.rank, 'worker', 0, worker_entry) if release.case.context_operands else None
+    worker_cost = ReplayCosts(args.rank, 'worker', 0, worker_entry, case=release.case) if release.case.context_operands else None
     key = (args.rank, args.unit, args.attempt)
     directory, rows = attempt_rows(plan, *key)
     owner = release.read(release.file("submission", *key))

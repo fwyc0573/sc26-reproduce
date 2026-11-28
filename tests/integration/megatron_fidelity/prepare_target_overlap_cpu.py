@@ -46,6 +46,7 @@ def main():
             "--device-capability", "9", "0", *(["--case", case.name,
                 "--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")] if case.dense_te else []), *arguments]
         environment = dict(os.environ, RANK=str(rank), WORLD_SIZE=str(case.world), LOCAL_RANK="0")
+        environment.update(case.worker_environment)
         completed = subprocess.run(command, cwd=timing.ROOT, env=environment,
                                    text=True, capture_output=True)
         if completed.returncode:

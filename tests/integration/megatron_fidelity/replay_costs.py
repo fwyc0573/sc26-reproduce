@@ -41,7 +41,8 @@ def union_ns(intervals):
 
 
 class ReplayCosts:
-    def __init__(self, rank, mode, warmups, start=None, *, diagnose=None):
+    def __init__(self, rank, mode, warmups, start=None, *, diagnose=None, case=None):
+        self.case = case
         self.rank, self.mode, self.warmups = rank, mode or 'strict', warmups or 0
         self.diagnose = diagnose
         self.start = monotonic_ns() if start is None else start
@@ -293,7 +294,7 @@ class ReplayCosts:
         residual = end - self.start - sum(wall.values())
         if residual < 0 or self.stack:
             raise ValueError('overlapping main-thread replay cost brackets')
-        return dict(schema='dense-replay-cost-v1', rank=self.rank, mode=self.mode,
+        return dict(schema='dense-replay-cost-v1', **({'case': self.case.name} if self.case else {}), rank=self.rank, mode=self.mode,
             warmups=self.warmups if self.mode != 'strict' else 0, measured_steps=sum(s['measured'] for s in samples),
             start_monotonic_ns=self.start, end_monotonic_ns=end, elapsed_ns=end-self.start,
             exclusive_wall_ns=wall, residual_ns=residual, calls=dict(self.calls), bytes=dict(self.bytes),
@@ -306,7 +307,7 @@ def write_cost(path, data):
 
 
 def worker_receipt(child_path, *, rank, mode, opened, launched, joined, validated, published,
-                   artifacts, published_bytes):
+                   artifacts, published_bytes, case=None):
     """Join same-host CLOCK_MONOTONIC brackets; profile finalization is an upper bound.
 
     The launcher may be nsys, so its exit also includes target shutdown. Never equate
@@ -315,6 +316,10 @@ def worker_receipt(child_path, *, rank, mode, opened, launched, joined, validate
     from hashlib import sha256
     data = Path(child_path).read_bytes()
     child = json.loads(data)
+    # Untagged v1 costs are historical default-kernel observations. They cannot qualify a deterministic run.
+    if 'case' in child or (case is not None and case.attention_deterministic):
+        if case is None or child.get('case') != case.name:
+            raise ValueError('replay cost child/worker case mismatch')
     start, end = child['start_monotonic_ns'], child['end_monotonic_ns']
     if (child['schema'] != 'dense-replay-cost-v1' or (rank, mode) != (child['rank'], child['mode'])
             or not opened <= launched <= start <= end <= joined <= validated <= published
@@ -324,7 +329,7 @@ def worker_receipt(child_path, *, rank, mode, opened, launched, joined, validate
     phases = dict(worker_setup=launched-opened, process_launch=start-launched, child=end-start,
                   process_exit_and_profile_flush=joined-end, worker_artifact_validation=validated-joined,
                   worker_publication=published-validated)
-    return dict(schema='dense-replay-worker-cost-v1', rank=rank, mode=mode, elapsed_ns=published-opened,
+    return dict(schema='dense-replay-worker-cost-v1', **({'case': child['case']} if 'case' in child else {}), rank=rank, mode=mode, elapsed_ns=published-opened,
                 exclusive_wall_ns=phases, child_path=str(child_path), child_sha256=sha256(data).hexdigest(),
                 artifact_file_bytes={k: Path(p).stat().st_size for k, p in artifacts.items() if p},
                 published_bytes=published_bytes)

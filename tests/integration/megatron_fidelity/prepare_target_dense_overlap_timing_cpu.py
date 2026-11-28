@@ -59,6 +59,9 @@ def source_manifest(paths, children):
 
 def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False, memory_marker=None):
     case = get_case(case_name)
+    if memory_marker is not None:
+        from target_timing_cases import FIT_STEPS
+        case.operand_window(FIT_STEPS, memory_marker=memory_marker)
     timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
     cpu_report = Path(native_cpu_output).resolve()
@@ -73,6 +76,7 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     short_tmp.mkdir()
     environment = dict(os.environ, CUDA_VISIBLE_DEVICES="", TMPDIR=str(short_tmp),
                        PYTHONDONTWRITEBYTECODE="1", MASTER_ADDR="127.0.0.1")
+    environment.update(case.worker_environment)
     integration = Path(__file__).resolve().parent
     capture_report = temporary / "capture-seams.json"
     bucket_report = temporary / "gradient-buckets.json"
@@ -181,7 +185,6 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
         "source_sha256": source_manifest(paths, children)}
     if memory_marker is not None:
         from memory_pilot import operand_identity
-        from target_timing_cases import FIT_STEPS
         report.update(operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker)))
     timing.write_json(output_path, report, exclusive=True)
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)

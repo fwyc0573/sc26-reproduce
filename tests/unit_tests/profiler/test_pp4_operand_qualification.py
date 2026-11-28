@@ -173,6 +173,8 @@ def exercise_rank(case, root, rank, reference=None, qualification=None, *, memor
         peer = rank ^ 1
         saved_round = phase == 'backward' and i == 0
         sent = saved.clone() if saved_round else wire_value(rank, phase, inv, i)
+        if fault == 'signed-zero' and phase == 'forward':
+            sent[-1] = -0.0
         if fault == 'undefined-send' and rank % 2 and phase == 'backward' and i == 1:
             sent[7] = 11  # Inside the unwritten K half of this odd sender's dKV.
         if fault == 'second-saved-kv' and ordinal == 1 and mb == inv == 0 and saved_round:
@@ -214,7 +216,7 @@ def exercise_rank(case, root, rank, reference=None, qualification=None, *, memor
             cp_size_a2a = ctx.cp_size_a2a = 1
             fp8 = ctx.fp8 = False
             dropout_p = ctx.dropout_p = 0.
-            deterministic = ctx.deterministic = False
+            deterministic = ctx.deterministic = case.attention_deterministic
             use_fused_attention = ctx.use_fused_attention = True
             fused_attn_backend = 'cpu'
             i = 0
@@ -408,7 +410,8 @@ def exercise_rank(case, root, rank, reference=None, qualification=None, *, memor
             strict_verdict(case, rank, dict(synthetic_fixture=True, rank=rank), report)
         for actual, expected in zip(report['steps'], reference['steps'], strict=True):
             if cp:
-                assert actual['context_local_sends'] == [dict(endpoint=e['endpoint'], raw_sha256=e['raw_sha256'])
+                assert actual['context_local_sends'] == [{k: e[k] for k in ('endpoint', 'raw_sha256', 'defined_sha256')
+                    if k != 'defined_sha256' or (case.requires_attention_readback and case.pilot_steps is not None)}
                     for e in expected['context_exchanges'] if e['endpoint']['comm_func'] == 'isend']
     return report
 
@@ -419,22 +422,22 @@ def captured(request, tmp_path_factory):
 
 
 def capture_case(tmp_path_factory, cp, steps, memory_marker=None, *, fault=None, deterministic=False):
-    case = get_case(f'dense_te_cp{cp}_s4096_pp4').operand_window(steps, memory_marker=memory_marker)
+    name = f'dense_te_cp{cp}_s4096_pp4' + ('_det' if deterministic else '')
+    case = get_case(name).operand_window(steps, memory_marker=memory_marker)
     root = tmp_path_factory.mktemp(case.name)
     config = json.loads(case.configuration.read_bytes())
     config['case'] = 'fixture_' + case.name
     for flag,value in (('--seq-length',8), ('--hidden-size',2), ('--num-attention-heads',1)):
         config['arguments'][config['arguments'].index(flag)+1] = str(value)
-    case = replace(case, name=config['case'], configuration=root/'fixture.json', attention_deterministic=deterministic)
+    case = replace(case, name=config['case'], configuration=root/'fixture.json')
     case.configuration.write_text(json.dumps(config))
     business = dict(case=case.name, execution_completed=True, qualified_native_operands=True, pilot_steps=case.pilot_steps,
                     total_rank_steps=case.world*case.steps, source_hashes_unchanged=True, ranks=[])
     if memory_marker:
         from memory_pilot import header
         business.update(header(case), native_directory=str(root))
-    if case.requires_attention_readback:
-        from probe_target_model_constructors import attention_setting
-        business['attention_setting'] = attention_setting()
+    from probe_target_model_constructors import attention_setting
+    business['attention_setting'] = attention_setting()
     if case.cp > 1:
         packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
         business.update(context_registration=wire.protocol(case).registration,
@@ -444,7 +447,8 @@ def capture_case(tmp_path_factory, cp, steps, memory_marker=None, *, fault=None,
         audit = exercise_rank(case,root,rank,fault=fault)
         path = root / 'samples/audit' / f'rank{rank}.json'
         audits.append(audit)
-        business['ranks'].append(dict(rank=rank, report=str(path), report_sha256=timing.sha256(path), steps=[
+        business['ranks'].append(dict(rank=rank, report=str(path), report_sha256=timing.sha256(path),
+            attention_setting=audit['attention_setting'], steps=[
             dict(ordinal=j, reductions=s['collective_count'], context_sha256=wire.seal(s.get('context_exchanges', []))) for j,s in enumerate(audit['steps'])]))
     (root/'business.json').write_text(json.dumps(business))
     return case, root, business, audits
@@ -571,10 +575,10 @@ def publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeyp
     owner = tmp_path / 'owner.json'
     e = dict(native_business=root/'business.json', native_submission=tmp_path/'recorder.json',
              native_verified=tmp_path/'verified.json', qualification=q, qualification_submission=owner)
+    released = dict(freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded'))
     if case.is_memory_pilot:
         from memory_pilot import operand_identity
         binding = operand_identity(case)
-        released = dict(freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded'))
         timing.write_json(e['native_submission'], dict(**binding, **released, marker=case.native_marker,
             receipt_path=str(e['native_submission']), source_release_evidence={'job': 'fixture-recorder'},
             cloud_directory=str(root), local_report=str(e['native_business']), verified_path=str(e['native_verified'])))
@@ -582,6 +586,8 @@ def publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeyp
         producer = {k:str(e[k]) for k in ('native_submission','native_verified','native_business')}
         timing.write_json(owner, dict(**binding, **released, qualification_sha256=q_sha, marker=case.operand_marker,
                                      qualification_report=str(q), qualification_submission=str(owner), **producer, source_sha256={p:timing.sha256(p) for p in producer.values()}))
+    else:
+        timing.write_json(owner, dict(case=case.name, pilot_steps=case.steps, qualification_sha256=q_sha, **released))
     monkeypatch.setattr(TimingCase, 'evidence', lambda self: e)
     source = root / 'samples/audit' / f'rank{rank}.json'
     receipt.update(qualification_sha256=q_sha, source_sha256={str(source):timing.sha256(source), str(q):q_sha})
@@ -602,7 +608,7 @@ def publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeyp
             device_name='fixture H800', configuration=expected_control(case), arguments=resolved, errors=[],
             completed_steps=2, ordinal=1, board_samples=1, start_ns=1, first_sample_ns=2, last_sample_ns=2,
             end_ns=3, allocated_peak_bytes=1, reserved_peak_bytes=2, board_peak_bytes=3, capacity_bytes=3)
-    if case.is_memory_pilot:
+    if case.requires_attention_readback:
         receipt['fit_memory']['attention_setting'] = dict(environment=case.attention_environment, torch_deterministic=False)
     if write_business:
         timing.write_json(tmp_path/'business.json', receipt)
@@ -1265,8 +1271,9 @@ def test_strict_deterministic_attention_binds_each_rank(tmp_path_factory, tmp_pa
     assert comparison['exact'] and comparison['initial_fields_equal']['attention_setting']
     assert set(comparison['initial_fields_equal']) == set(comparison_fields(case)[0])
     receipt = dict(case=case.name, rank=rank, pilot_steps=2, passed=True, execution_completed=True,
-                   comparison=comparison, recorded_state_steps=2)
-    row, device, _ = publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeypatch)
+                   comparison=comparison, pipeline_receives=case.steps*case.pipeline_receives_per_step(rank),
+                   recorded_state_steps=2, attention_setting=audit['attention_setting'])
+    row, device, owner = publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeypatch)
     assert validate_child(case, row, 0, {device})['verdict'] == 'fit'
     # Keep the producer's exact summary, env, release and every other field.
     wrong = deepcopy(audit)
@@ -1282,9 +1289,66 @@ def test_strict_deterministic_attention_binds_each_rank(tmp_path_factory, tmp_pa
     q = case.evidence()['qualification']
     timing.write_json(q, qualified)
     receipt['qualification_sha256'] = timing.sha256(q)
+    timing.write_json(owner, json.loads(owner.read_bytes()) | {'qualification_sha256': receipt['qualification_sha256']})
     timing.write_json(tmp_path/'business.json', receipt)
     with pytest.raises(ValueError, match='Wrong qualified attention setting'):
         validate_child(case, row, 0, {device})
+
+
+def check_strict_release(case, row, device, owner):
+    from run_fit_screen_child import observe_child
+    release = json.loads(owner.read_bytes())
+    assert observe_child(case, row, 0, {device})['verdict'] == 'fit'
+    for bad in ({'freeze_released': False}, {'freeze_released': 'false'}, {'freeze_released': 1}, {'owner_exit_code': False}):
+        timing.write_json(owner, release | bad)
+        assert observe_child(case, row, 0, {device})['verdict'] == 'unverified'
+    owner.unlink()
+    missing = observe_child(case, row, 0, {device})
+    assert missing['verdict'] == 'unverified' and 'Missing qualification release owner' in missing['reason']
+    timing.write_json(owner, release)
+    return release
+
+
+def test_strict_fit_recomputes_qualified_audits(tmp_path_factory, tmp_path, monkeypatch):
+    from copy import deepcopy
+    from run_fit_screen_child import observe_child
+    from target_dense_fake_work import compare_work
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0')
+    case, root, business, audits = capture_case(tmp_path_factory, 1, 2, deterministic=True)
+    qualified = qualify_capture(case, root, business, 32, ())
+    rank = 3
+    audit = exercise_rank(case, root, rank, audits[rank], qualified)
+    comparison = compare_work(audits[rank], audit, case)
+    receipt = dict(case=case.name, rank=rank, pilot_steps=case.steps, passed=True, execution_completed=True,
+                   comparison=comparison, pipeline_receives=case.steps*case.pipeline_receives_per_step(rank),
+                   recorded_state_steps=case.steps, attention_setting=audit['attention_setting'])
+    row, device, owner = publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeypatch)
+    release = check_strict_release(case, row, device, owner)
+    def verdict():
+        return observe_child(case, row, 0, {device})['verdict']
+    assert verdict() == 'fit'
+    path = tmp_path / 'audit' / f'rank{rank}.json'
+    for field in ('pre_dp_grads', 'model_weights_after_optimizer'):
+        changed = deepcopy(audit)
+        changed['steps'][1][field][0].update(sha256='a'*64, raw_sha256='a'*64)
+        timing.write_json(path, changed)
+        assert verdict() == 'unverified', field
+    timing.write_json(path, audit | {'steps': audit['steps'][:1]})
+    assert verdict() == 'unverified'
+    timing.write_json(path, audit)
+    for dest, key in ((comparison['steps'][1]['fields_equal'], 'pre_dp_grads'),
+                      (comparison['steps'][1], 'exact'), (comparison['initial_fields_equal'], 'shared_weights')):
+        dest[key] = False
+        timing.write_json(tmp_path/'business.json', receipt)
+        assert verdict() == 'unverified', key
+        dest[key] = True
+    timing.write_json(tmp_path/'business.json', receipt)
+    timing.write_json(owner, release | {'qualification_sha256': '0'*64})
+    assert verdict() == 'unverified'
+    timing.write_json(owner, release)
+    receipt['source_sha256'][str(root / 'samples/audit' / f'rank{rank}.json')] = '0'*64
+    timing.write_json(tmp_path/'business.json', receipt)
+    assert verdict() == 'unverified'
 
 
 @pytest.mark.parametrize('fault', ['seal-stat', 'inventory', 'receipt', 'write-cost', 'healthy'])
@@ -1587,3 +1651,275 @@ def test_loss_witness_uses_native_token_count_rules(count, reduced, valid):
     hashes = [tensor_identity(x)['sha256'] for x in (pair, pair[1:])]
     with nullcontext() if valid else pytest.raises(ValueError, match='denominator'):
         assert torch.equal(loss_pair(pair.tolist(), str(pair.dtype), *hashes, reduced=reduced), pair)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_registered_strict_attention_replays_every_screen_stage(cp, tmp_path_factory, monkeypatch):
+    from copy import deepcopy
+    from target_dense_fake_work import compare_work
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0')
+    case, root, business, audits = capture_case(tmp_path_factory, cp, 2, deterministic=True)
+    qualified = qualify_capture(case, root, business, 32, ())
+    expected = dict(environment='0', torch_deterministic=False, modules=[True]*8)
+    assert qualified['attention_settings'] == [expected]*case.world
+    for rank in case.strict_sample_ranks():
+        ref = audits[rank]
+        actual = exercise_rank(case, root, rank, ref, qualified)
+        for field in ('grads_before_optimizer', 'model_weights_after_optimizer'):
+            changed = deepcopy(actual)
+            changed['steps'][-1][field] = 'changed identity'
+            result = compare_work(ref, changed, case)
+            assert not result['exact'] and not result['steps'][-1]['fields_equal'][field]
+    for setting in (None, '1'):
+        with monkeypatch.context() as mp:
+            if setting is None:
+                mp.delenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO')
+            else:
+                mp.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', setting)
+            with pytest.raises(ValueError, match='Attention environment'):
+                qualify_capture(case, root, business, 32, ())
+    # Rehash the changed audit; this exercises module validation, not a stale-file error.
+    rank = case.world - 1
+    row = business['ranks'][rank]
+    path = Path(row['report'])
+    audits[rank]['attention_setting']['modules'][4] = False
+    timing.write_json(path, audits[rank]); row['report_sha256'] = timing.sha256(path)
+    with pytest.raises(ValueError, match='Resolved attention modules'):
+        qualify_capture(case, root, business, 32, ())
+
+
+def test_strict_cp2_fit_binds_qualified_transport_and_memory(tmp_path_factory, tmp_path, monkeypatch):
+    from copy import deepcopy
+    from run_fit_screen_child import observe_child
+    from target_dense_fake_work import compare_work
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0')
+    case, root, business, audits = capture_case(tmp_path_factory, 2, 2, deterministic=True)
+    qualified = qualify_capture(case, root, business, 32, ())
+    rank = 7
+    foreign = get_case('dense_te_cp2_s4096_pp4').operand_window(2).evidence()['qualification']
+    sibling_digest = wire.seal(json.loads(foreign.read_bytes())['context_manifest'])
+    audit = exercise_rank(case, root, rank, audits[rank], qualified)
+    receipt = dict(case=case.name, rank=rank, execution_completed=True, passed=True, pilot_steps=2,
+                   recorded_state_steps=2, attention_setting=audit['attention_setting'],
+                   comparison=compare_work(audits[rank], audit, case), pipeline_receives=case.steps*case.pipeline_receives_per_step(rank),
+                   context_manifest_sha256=wire.seal(qualified['context_manifest']),
+                   context_local_sends_sha256=[wire.seal(s['context_local_sends']) for s in audit['steps']])
+    row, device, owner = publish_child(case, root, rank, qualified, receipt, audit, tmp_path, monkeypatch)
+    check_strict_release(case, row, device, owner)
+    def verdict(doc=receipt, candidate=audit):
+        timing.write_json(tmp_path/'business.json', doc)
+        timing.write_json(tmp_path/'audit/rank7.json', candidate)
+        return observe_child(case, row, 0, {device})['verdict']
+    assert [len(s['context_local_sends']) for s in audit['steps']] == [96, 96]
+    assert verdict() == 'fit'
+    assert verdict(receipt | {'context_manifest_sha256': sibling_digest}) == 'unverified'
+    assert verdict(receipt | {'pipeline_receives': 0}) == 'unverified'
+    shortened = deepcopy(audit)
+    shortened['steps'][1]['context_local_sends'] = []
+    assert verdict(candidate=shortened) == 'unverified'
+    changed = deepcopy(audit)
+    changed['steps'][1]['context_local_sends'][0]['raw_sha256'] = 'a'*64
+    assert verdict(candidate=changed) == 'unverified'
+    # Replay's full hash can differ on the native odd dKV's undefined half. The defined
+    # lanes must still match the separately qualified send, including on the second step.
+    partial = exercise_rank(case, root, rank, audits[rank], qualified, fault='undefined-send', raw_audit=True)
+    local = partial['steps'][1]['context_local_sends']
+    difference = next(r for r, peer in zip(local, audit['steps'][1]['context_local_sends']) if r['raw_sha256'] != peer['raw_sha256'])
+    attested = receipt | {'context_local_sends_sha256': [wire.seal(s['context_local_sends']) for s in partial['steps']]}
+    assert verdict(attested, partial) == 'fit'
+    difference['defined_sha256'] = 'f'*64
+    attested['context_local_sends_sha256'][1] = wire.seal(local)
+    assert verdict(attested, partial) == 'unverified'
+    def reseal(candidate):
+        return receipt | {'context_local_sends_sha256': [wire.seal(s['context_local_sends']) for s in candidate['steps']]}
+    signed = exercise_rank(case, root, rank, audits[rank], qualified, fault='signed-zero', raw_audit=True)
+    assert signed['steps'][1]['context_local_sends'][0]['raw_sha256'] != audit['steps'][1]['context_local_sends'][0]['raw_sha256']
+    assert verdict(reseal(signed), signed) == 'fit'
+    assert verdict({k:v for k,v in receipt.items() if k != 'context_local_sends_sha256'}) == 'unverified'
+    for digest in (None, 'f'*64):
+        wrong = deepcopy(audit)
+        first = wrong['steps'][1]['context_local_sends'][0]
+        if digest is None: del first['defined_sha256']
+        else: first['defined_sha256'] = digest
+        assert verdict(reseal(wrong), wrong) == 'unverified'
+    mixed = deepcopy(audit)
+    sends = mixed['steps'][1]['context_local_sends']
+    sends.insert(1, sends.pop(24))
+    assert [(e['endpoint']['pass'], e['endpoint']['microbatch'], e['endpoint']['invocation']) for e in sends[:3]] == [
+        ('forward',0,0), ('forward',1,0), ('forward',0,1)]
+    with pytest.raises(ValueError, match='missing strict local send'):
+        wire.audit_sends(case, rank, 1, sends)
+    assert verdict(reseal(mixed), mixed) == 'unverified'
+    # A different schedule of complete parents is locally legal but must match native order.
+    mixed = deepcopy(audit)
+    sends = mixed['steps'][1]['context_local_sends']
+    sends[:24] = sends[8:24] + sends[:8]
+    assert wire.audit_sends(case, rank, 1, sends) == 96
+    assert verdict(reseal(mixed), mixed) == 'unverified'
+    for setting, expected in ((None, 'unverified'), ({'environment':'1', 'torch_deterministic':False}, 'unverified'),
+                              (audit['attention_setting'], 'fit'), (audit['attention_setting'] | {'modules': []}, 'unverified')):
+        memory = dict(receipt['fit_memory'])
+        memory.pop('attention_setting')
+        if setting is not None:
+            memory['attention_setting'] = setting
+        assert verdict(receipt | {'fit_memory': memory}) == expected
+
+    # Rebind the entire chain so the bad defined digest is the only reason for refusal.
+    records = audits[rank]['steps'][1]['context_exchanges']
+    peer = next(r for r in records if r['endpoint'] == difference['endpoint'])
+    equal_send = next(r for r in audit['steps'][1]['context_local_sends'] if r['endpoint'] == peer['endpoint'])
+    assert equal_send['raw_sha256'] == peer['raw_sha256'] != difference['raw_sha256']
+    source = business['ranks'][rank]
+    path = Path(source['report'])
+    qpath = case.evidence()['qualification']
+    difference['defined_sha256'] = equal_send['defined_sha256']
+    for bad_digest in (None, 'z' * 64):
+        if bad_digest is None:
+            del peer['defined_sha256']
+        else:
+            peer['defined_sha256'] = equal_send['defined_sha256'] = difference['defined_sha256'] = bad_digest
+        source['steps'][1]['context_sha256'] = wire.seal(records)
+        timing.write_json(path, audits[rank])
+        source['report_sha256'] = timing.sha256(path)
+        timing.write_json(root/'business.json', business)
+        with pytest.raises(ValueError, match='incorrect defined send digest'):
+            qualify_capture(case, root, business, 32, ())
+        checksum = qualified['native_business_sha256'] = timing.sha256(root/'business.json')
+        qualified['context_manifest'], _ = wire.binding(case, business, checksum, rank)
+        timing.write_json(qpath, qualified)
+        receipt.update(qualification_sha256=timing.sha256(qpath), context_manifest_sha256=wire.seal(qualified['context_manifest']),
+                       source_sha256={str(path):timing.sha256(path), str(qpath):timing.sha256(qpath)})
+        timing.write_json(owner, json.loads(owner.read_bytes()) | {'qualification_sha256':timing.sha256(qpath)})
+        for candidate in (audit, partial):
+            assert verdict(reseal(candidate), candidate) == 'unverified'
+            assert observe_child(case, row, 0, {device})['reason'].startswith('ValueError: Strict local send differs')
+
+
+@pytest.mark.parametrize('cp,marker,det', [(1, None, False), (1, None, True), (1, 'mp1128a', False), (2, 'mp1128a', False)])
+def test_rank_policy_before_publication_and_at_intake(cp, marker, det, tmp_path_factory, monkeypatch):
+    from copy import deepcopy
+    from memory_pilot import operand_identity
+    from probe_target_model_constructors import check_qualified_attention, MARKED_V1_RECORDER_SHA256
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0' if det else '1')
+    case, root, business, audits = capture_case(tmp_path_factory, cp, 2, marker, deterministic=det)
+    business['attention_setting'] = {k: audits[0]['attention_setting'][k] for k in ('environment', 'torch_deterministic')}
+    for r, a in zip(business['ranks'], audits):
+        r['attention_setting'] = a['attention_setting']
+    def qualify(native, owner=None):
+        timing.write_json(root/'business.json', native)
+        return qualify_capture(case, root, native, 32, (), native_owner=owner)
+    q = qualify(business)
+    check_qualified_attention(case, business, q)
+    partial = deepcopy(business)
+    del partial['ranks'][1]['attention_setting']
+    with pytest.raises(ValueError, match='Wrong qualified attention setting'):
+        qualify(partial)
+    with pytest.raises(ValueError, match='Wrong qualified attention setting'):
+        check_qualified_attention(case, partial, q)
+    old = deepcopy(business)
+    for row in old['ranks']:
+        del row['attention_setting']
+    if not marker:
+        with pytest.raises(ValueError, match='Wrong qualified attention setting'):
+            qualify(old)
+        with pytest.raises(ValueError, match='Wrong qualified attention setting'):
+            check_qualified_attention(case, old, q)
+        return
+    owner = operand_identity(case) | {'source_sha256': {'/historical/run_target_overlap_operands.py': MARKED_V1_RECORDER_SHA256}}
+    if cp > 1:
+        sources = old['context_source_sha256']
+        recorder, = [p for p in sources if Path(p).name == 'run_target_overlap_operands.py']
+        with pytest.raises(ValueError, match='Foreign historical'):
+            qualify(old, owner)  # an old submission cannot vouch for a modern recorder
+        sources[recorder] = MARKED_V1_RECORDER_SHA256
+    q = qualify(old, owner)
+    check_qualified_attention(case, old, q, native_owner=owner)
+    newer = owner | {'source_sha256': {'/modern/run_target_overlap_operands.py': 'f'*64}}
+    with pytest.raises(ValueError, match='Foreign historical'):
+        qualify(old, newer)
+    with pytest.raises(ValueError, match='Foreign historical'):
+        check_qualified_attention(case, old, q, native_owner=newer)
+    with pytest.raises(ValueError, match='Missing qualified rank'):
+        check_qualified_attention(case, old, {k:v for k,v in q.items() if k != 'attention_settings'}, native_owner=owner)
+    old['ranks'][0]['report_sha256'] = ''
+    with pytest.raises(ValueError, match='Foreign historical'):
+        check_qualified_attention(case, old, q, native_owner=owner)
+
+
+@pytest.mark.parametrize('cp', [1, 2])
+def test_stripped_default_recorder_refused_at_both_boundaries(cp, tmp_path_factory, tmp_path, monkeypatch):
+    from probe_target_model_constructors import PRE_READBACK_RECORDER_SHA256
+    import report_fit_screen_inputs as inputs
+    from target_timing_cases import TimingCase
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '1')
+    case, root, native, audits = capture_case(tmp_path_factory, cp, 2)
+    base = replace(get_case(f'dense_te_cp{cp}_s4096_pp4'), name=case.name, configuration=case.configuration)
+    monkeypatch.setattr(inputs, 'fit_case', lambda _: (base, 32))
+    monkeypatch.setattr(TimingCase, 'native_directory', lambda self: root)
+    q = qualify_capture(case, root, native, 32, ())
+    del q['attention_settings'], native['attention_setting']
+    for row, audit in zip(native['ranks'], audits, strict=True):
+        del row['attention_setting'], audit['attention_setting']
+        path = Path(row['report'])
+        timing.write_json(path, audit)
+        row['report_sha256'] = timing.sha256(path)
+    recorder = str(Path(wire.__file__).with_name('run_target_overlap_operands.py'))
+    modern = timing.sha256(recorder)
+    historical = 'fa3bbb6e06950fea15ec8ff7f290db83565a03e93e21651518fc15933d1d7e1c'
+    assert historical in PRE_READBACK_RECORDER_SHA256 and modern not in PRE_READBACK_RECORDER_SHA256
+    evidence = case.evidence(tmp_path)
+    producer = {key: str(evidence[key]) for key in ('native_submission', 'native_business', 'native_verified')}
+    release = dict(freeze_released=True, owner_exit_code=0, terminal={'phase':'Succeeded'})
+    for pin in (modern, None, historical):
+        owner = dict(case=case.name, pilot_steps=case.steps, cloud_directory=str(root), receipt_path=producer['native_submission'],
+                     local_report=producer['native_business'], verified_path=producer['native_verified'],
+                     source_release_evidence='fixture', source_sha256={recorder:pin} if pin else {}, **release)
+        if cp == 2:
+            native['context_source_sha256'].pop(recorder, None)
+            if pin:
+                native['context_source_sha256'][recorder] = pin
+        for path in (root/'business.json', evidence['native_business']):
+            timing.write_json(path, native)
+        digest = q['native_business_sha256'] = timing.sha256(evidence['native_business'])
+        if cp == 2: q['context_manifest'], _ = wire.binding(case, native, digest, 'all')
+        verified = dict(passed=True, business_sha256=digest, pilot_steps=case.steps, release_evidence='fixture')
+        timing.write_json(evidence['native_verified'], verified)
+        timing.write_json(evidence['native_submission'], owner)
+        timing.write_json(evidence['qualification'], q)
+        timing.write_json(evidence['qualification_submission'], dict(case=case.name, pilot_steps=2, **release, **producer,
+            qualification_sha256=timing.sha256(evidence['qualification']), source_sha256={p:timing.sha256(p) for p in producer.values()}))
+        if pin != historical:
+            with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+                qualify_capture(case, root, native, 32, (), native_owner=owner, native_verified=verified)
+            with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+                inputs.check_pilot_operands(case.name, tmp_path)
+        else:
+            assert qualify_capture(case, root, native, 32, (), native_owner=owner, native_verified=verified)['passed']
+            inputs.check_pilot_operands(case.name, tmp_path)
+            with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+                qualify_capture(case, root, native, 32, {'source_sha256': {recorder:modern}}, native_owner=owner, native_verified=verified)
+            released = json.loads(evidence['qualification_submission'].read_bytes())
+            released['source_sha256'][recorder] = modern
+            timing.write_json(evidence['qualification_submission'], released)
+            with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+                inputs.check_pilot_operands(case.name, tmp_path)
+    # The same directory and genuine pin (also present in the CP2 wire inventory)
+    # do not release a new version of the business, even if its JSON still parses identically.
+    with (root/'business.json').open('ab') as stream:
+        stream.write(b'\n')
+    assert timing.sha256(root/'business.json') != verified['business_sha256']
+    with monkeypatch.context() as mp:
+        mp.setattr(TimingCase, 'evidence', lambda self: evidence)
+        for supplied in (None, owner):
+            with pytest.raises(ValueError, match='verified native business'):
+                qualify_capture(case, root, native, 32, (), native_owner=supplied)
+    if cp == 1:
+        # An unrelated on-disk historical native_submission must never authenticate a stripped capture in another directory.
+        real_cp1 = get_case('dense_te_cp1_s4096_pp4').operand_window(2)
+        from probe_target_model_constructors import check_qualified_attention
+        with pytest.raises(ValueError, match='authenticated pre-readback recorder'):
+            check_qualified_attention(
+                real_cp1,
+                {'case': real_cp1.name, 'pilot_steps': 2, 'ranks': [{'rank': r} for r in range(real_cp1.world)]},
+                {'case': real_cp1.name, 'pilot_steps': 2, 'native_directory': str(root)},
+            )

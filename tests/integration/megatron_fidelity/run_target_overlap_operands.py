@@ -56,7 +56,8 @@ def inspect_rank(case, directory, rank):
     if case.dense_te:
         from probe_target_model_constructors import expected_control, te_stage_matches
         timing.require(not layout and audit["resolved_configuration"] == expected_control(case)
-            and te_stage_matches(audit["model_stage"], case, rank, training_arguments(case, None)),
+            and te_stage_matches(audit["model_stage"] | {"attention_setting": audit["attention_setting"]},
+                                 case, rank, training_arguments(case, None)),
             "Native training did not observe the registered Dense TE configuration and stage")
     identity = lambda row: json.dumps(row, sort_keys=True)
     expected_buckets = Counter(map(identity, layout))
@@ -120,6 +121,7 @@ def inspect_rank(case, directory, rank):
             timing.require(isinstance(step.get('returned_loss'), dict) and bool(step['returned_loss']) ==
                            (rank in case.stage_ranks(case.pp - 1)), f'CP rank {rank} step {ordinal} missing returned loss')
     return {"rank": rank, "report": str(path), "report_sha256": timing.sha256(path),
+        **({"attention_setting": audit["attention_setting"]} if case.dense_te else {}),
         "bucket_layout": layout, "initial_state": audit["initial_state"], "steps": steps}
 
 
@@ -140,10 +142,9 @@ def main():
         and all("H800" in device for device in devices), "Native operand worker needs every case H800")
     node = os.environ.get("KUBEBRAIN_NODE_NAME")
     timing.require(node and node not in receipt["excluded_nodes"], "Native worker node missing/excluded")
-    cloud.mkdir(parents=True, exist_ok=False)
     exchanges = plan.get("capture_exchanges", False)
     command = capture_command(case, plan["target_source"], cloud, exchanges=exchanges)
-    timing.require(command == plan["commands"][0]["command"], "Native operand command changed")
+    timing.require(len(plan["commands"]) == 1 and command == plan["commands"][0]["command"], "Native operand command changed")
     report = {"case": case.name, "execution_completed": False, "qualified_native_operands": False,
         "configuration_report": plan["cpu_qualification"], "configuration_report_sha256": plan["qualification_sha256"],
         "configuration_sha256": plan["configuration_sha256"], "target_commit": plan["target_commit"],
@@ -162,16 +163,21 @@ def main():
         from memory_pilot import operand_identity, check_operand_identity
         check_operand_identity(case, plan)
         report.update(operand_identity(case))
-    if case.requires_attention_readback:
-        timing.require(plan['attention_environment'] == case.attention_environment, 'Foreign recorder attention setting')
-        environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'] = case.attention_environment
-        report.update(attention_setting=dict(environment=environment['NVTE_ALLOW_NONDETERMINISTIC_ALGO'],
-                                                                    torch_deterministic=torch.are_deterministic_algorithms_enabled()))
+    if case.requires_attention_readback or 'attention_environment' in plan:
+        timing.require(plan.get('attention_environment') == case.attention_environment, 'Foreign recorder attention setting')
+    if case.dense_te:
+        from probe_target_model_constructors import checked_attention
+        report['attention_setting'] = checked_attention(case)
+        observed = report['attention_setting']['environment']
+        timing.require(environment.get('NVTE_ALLOW_NONDETERMINISTIC_ALGO') == observed and
+                       plan.get('attention_environment', observed) == observed,
+                       'Child attention environment differs from recorder')
 
     def save():
         for destination in (cloud / "business.json", Path(plan["local_report"])):
             timing.write_json(destination, report)
 
+    cloud.mkdir(parents=True, exist_ok=False)
     try:
         save()
         with (cloud / "native.log").open("x") as log:

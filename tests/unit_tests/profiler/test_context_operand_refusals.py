@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # local unit fixture helpers
 ROOT = Path(__file__).resolve().parents[3]
 HARNESS = Path('tests/integration/megatron_fidelity')
 sys.path.insert(0, str(ROOT / HARNESS))
@@ -31,10 +32,8 @@ def fake_rank_zero(monkeypatch):
 @pytest.fixture
 def released_step(tmp_path, monkeypatch):
     # Use the actual frozen configuration and release files, with the working tree's runtime.
-    canonical = ROOT.parent / 'trace-fidelity-cp2-simulator'
     case = get_case('dense_te_cp2')
-    case = replace(case, configuration=canonical / case.configuration.relative_to(ROOT))
-    files = case.evidence(canonical / timing.TASK.relative_to(ROOT))
+    files = case.evidence()
     qualification = json.loads(files['qualification'].read_bytes())
     business = json.loads(files['native_business'].read_bytes())
     wire.require_release(case, json.loads(files['qualification_submission'].read_bytes()),
@@ -47,8 +46,10 @@ def released_step(tmp_path, monkeypatch):
         assert wire.seal(rows[str(rank)]) == qualification['context_manifest']['ranks'][rank]['steps'][0]
     reference = dict(logical_rank=0, case=case.name, steps=[{'context_exchanges': rows['0']}] +
                      [{} for _ in range(case.steps - 1)])
-    live = ReplayOperands.replay(case, tmp_path, business, qualification, timing.sha256(files['native_business']),
-                                 0, reference, timed=True, device='cpu')
+    from archived_operands import archived_sources
+    with archived_sources(case):
+        live = ReplayOperands.replay(case, tmp_path, business, qualification, timing.sha256(files['native_business']),
+                                     0, reference, timed=True, device='cpu')
     fake_rank_zero(monkeypatch)
     monkeypatch.setattr(live, 'preload', lambda _: pytest.fail('invalid inventory reached preload'))
     return live, rows
@@ -65,13 +66,13 @@ def test_released_exchange_refuses_before_preload(released_step, fault):
         local[-1] = rows['2'][-1]  # An authentic 3->2 receive at the 1->0 exchange.
         actual = local[-1]['endpoint']
         assert (actual['source_rank'], actual['destination_rank']) == (3, 2)
-        detail = f'{actual}: unexpected endpoint; expected {turns[-1]}'
+        detail = f'{actual}: unexpected endpoint (destination_rank,group_ranks,source_rank); expected {turns[-1]}'
     elif fault == 'swapped round':
         local[-4:] = local[-2:] + local[-4:-2]  # Both endpoints of each equal-sized round.
-        detail = f"{dkv_send['endpoint']}: unexpected endpoint; expected {turns[0]}"
+        detail = f"{dkv_send['endpoint']}: unexpected endpoint (role,round); expected {turns[0]}"
     else:
         del local[-2:]  # No final dKV in either direction, not a change to undefined lanes.
-        detail = f'{turns[-2]}: missing endpoint'
+        detail = f'{turns[-2]}: missing endpoint: backward dkv isend'
     with pytest.raises(ValueError) as error:
         live.begin(object())
     assert str(error.value) == f'CP rank 0 exchange {detail}'
