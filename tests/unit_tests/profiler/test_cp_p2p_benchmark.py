@@ -258,14 +258,19 @@ def trace_endpoint(db, fault=None, rank=3, *, raw_only=False, stratum=p.A, nccl_
     host_pid = 100 + rank
     pid = host_pid << 24
     tid = pid + host_pid
-    db.executescript("""create table NVTX_EVENTS(start,end,globalTid,text);
+    # Commit schema and synthetic trace together when sealing a file-backed rank export.
+    db.executescript("""begin;
+        create table NVTX_EVENTS(start,end,globalTid,text);
         create table StringIds(id integer primary key,value);
         create table CUPTI_ACTIVITY_KIND_RUNTIME(start,end,globalTid,correlationId,nameId,returnValue);
         create table CUPTI_ACTIVITY_KIND_KERNEL(start,end,streamId,globalPid,correlationId,shortName,deviceId,contextId);
         create table CUPTI_ACTIVITY_KIND_CUDA_EVENT(contextId,deviceId,streamId,globalPid,correlationId);
         create table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION(contextId,eventId,streamId,globalPid,correlationId);
         create table TARGET_INFO_CUDA_CONTEXT_INFO(processId,contextId,deviceId);
+        create table TARGET_INFO_GPU(id,name,uuid,busLocation);
         create table TARGET_INFO_CUDA_STREAM(processId,contextId,streamId,priority);""")
+    db.executemany('insert into TARGET_INFO_GPU values(?,?,?,?)',
+                   [(7-i, 'H800', f'ID{i}', f'0000:{0x4c+i:02x}:00.0') for i in range(8)])
     names = [
         'cudaLaunchKernel',
         'cudaDeviceSynchronize',
@@ -403,7 +408,44 @@ def test_analyzer_keeps_failed_simultaneous_wave():
     assert 'latest post' in out['rejected']
 
 
-def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warmup=False):
+H800_0196_NVML = (2, 3, 1, 0, 4, 5, 7, 6)
+
+
+def fixture_pid(mode, rank):
+    return (100 if mode == 'profile' else 200) + rank
+
+
+def fixture_nccl_log(mode, rank, gpu, peer, channels):
+    pid = fixture_pid(mode, rank)
+    prefix = f'node:{pid}:{pid} [{rank}] NCCL INFO'
+    comm_id = (0x1000 if mode == 'profile' else 0x2000) + rank // 2
+    comm = f'comm 0xabcd rank {rank % 2} nranks 2 cudaDev {rank}'
+    bus = f'busId {0x4c + gpu:02x}000'
+    init = f'{prefix} ncclCommInitRankConfig {comm} nvmlDev {gpu} {bus} commId {comm_id:#x} - Init'
+    records = [f'{init} START']
+    if rank % 2 == 0:
+        records.extend(f'{prefix} Channel {ch:02d}/{channels:02d} : 0 1' for ch in range(channels))
+    records.append(f'{prefix} {channels} coll channels, {channels} collnet channels, {channels} nvls channels, '
+                   f'{channels} p2p channels, {channels} p2p channels per peer')
+    records.append(f'{init} COMPLETE')
+    helper = f'node:{pid}:{pid + 1000} [{rank}] NCCL INFO'
+    records.extend(f'{helper} Channel {ch:02d}/{conn} : {rank % 2}[{gpu}] -> {(rank ^ 1) % 2}[{peer}] via P2P/CUMEM'
+                   for conn in (0, 1) for ch in range(channels))
+    records.append(f'{prefix} {comm} {bus} - Destroy COMPLETE')
+    return '\n'.join(records) + '\n'
+
+
+def fixture_topology():
+    header = [*(f'GPU{i}' for i in range(8)), 'NIC0', 'CPU Affinity', 'NUMA Affinity', 'GPU NUMA ID']
+    rows = ['\t\x1b[4m' + '\t'.join(header) + '\x1b[0m']
+    for i in range(8):
+        rows.append('\t'.join([f'GPU{i}', *(' X ' if i == j else 'NV8' for j in range(8)),
+                               'PIX', '0-55', '0', '', 'N/A']))
+    return '\n'.join(rows) + '\n'
+
+
+def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warmup=False, nvml_map=tuple(range(8)),
+                channels=2):
     from contextlib import closing
     from target_dense_timing_matrix import sha256
     import submit_cp_p2p_benchmark as submit
@@ -427,7 +469,6 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
     save('plan.json', plan)
     digest = sha256(tmp_path / 'plan.json')
     for rank in range(8):
-        pid = 100 + rank
         with closing(sqlite3.connect(tmp_path / f'rank{rank}.sqlite')) as db:
             raw = trace_endpoint(db, rank=rank, raw_only=True, nccl_pairs=True)
             if two_waves:
@@ -441,10 +482,10 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
                     db.execute(f'insert into {table} select {fields} from {table}')
             db.commit()
         (tmp_path / f'rank{rank}.nsys-rep').write_bytes(b'synthetic inventory object')
+        gpu, peer = nvml_map[rank], nvml_map[rank ^ 1]
         for mode in plan['modes']:
-            (tmp_path / f'{mode}.nccl.node.{pid}.log').write_text(
-                f'node:{pid}:{pid} [{rank}] NCCL INFO Channel 00/0 : {rank % 2}[{rank}] -> {(rank ^ 1) % 2}[{rank ^ 1}] via P2P/CUMEM\n'
-            )
+            pid = fixture_pid(mode, rank)
+            (tmp_path / f'{mode}.nccl.node.{pid}.log').write_text(fixture_nccl_log(mode, rank, gpu, peer, channels))
             setting = dict(
                 pid=pid,
                 tid=pid,
@@ -460,6 +501,7 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
                 blocking_wait=False,
                 high_priority=False,
                 device='H800',
+                capability=[9, 0],
                 te='2.20.2',
                 torch='fixture',
                 torch_commit='1',
@@ -468,10 +510,10 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
                 nccl_sha256='a' * 64,
                 nccl_build=[2, 28, 9],
                 nccl_runtime=[2, 28, 9],
-                host='test',
+                host='node.example.test',
                 boot_id='test',
                 time_namespace='test',
-                uuid=f'id{rank}',
+                uuid=f'id{gpu}',
                 transport=p.TARGET_TRANSPORT['environment'],
                 transport_policy=p.TARGET_TRANSPORT['name'],
                 nccl_debug_file=f'{mode}.nccl.%h.%p.log',
@@ -507,9 +549,7 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
             files=inventory,
             plan_sha256=digest,
             node='node',
-            topology=' '.join(f'GPU{i}' for i in range(8))
-            + '\n'
-            + '\n'.join(f'GPU{i} ' + ' '.join('X' if i == j else 'NV18' for j in range(8)) for i in range(8)),
+            topology=fixture_topology(),
         ),
     )
     return digest
@@ -572,9 +612,9 @@ def test_target_route(tmp_path, monkeypatch, fault):
                 f.write_text(json.dumps(rec))
                 rehash(tmp_path, f.name)
         for rank in range(8) if fault in ('shm', 'override') else [7]:
-            f = tmp_path / f'{mode}.nccl.node.{100 + rank}.log'
+            f = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, rank)}.log'
             if fault == 'copied':
-                f.write_bytes((tmp_path / f'{mode}.nccl.node.100.log').read_bytes())
+                f.write_bytes((tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, 0)}.log').read_bytes())
             elif fault == 'wrong-device':
                 f.write_text(f.read_text().replace('1[7] -> 0[6]', '1[6] -> 0[7]'))
             else:
@@ -583,6 +623,550 @@ def test_target_route(tmp_path, monkeypatch, fault):
     with pytest.raises(
         ValueError, match={'override': 'conflicting NCCL', 'shm': 'not target P2P'}.get(fault, 'rank 7')
     ):
+        analyze(tmp_path, plan)
+
+
+def test_permuted_nvml_capture(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    log = tmp_path / 'profile.nccl.node.100.log'
+    log.write_text(log.read_text().replace('node:', 'node.example.test:'))
+    rehash(tmp_path, log.name)
+    report = analyze(tmp_path, plan)
+    assert report['complete'] is True
+    for rank, gpu in enumerate(H800_0196_NVML):
+        settings = report['ranks'][rank]
+        assert settings['minimal']['comm_id'] != settings['profile']['comm_id']
+        for mode in ('minimal', 'profile'):
+            assert settings[mode]['nvml_index'] == gpu
+            assert settings[mode]['bus_id'] == (0x4c + gpu) << 12
+            assert settings[mode]['comm_id'] == report['ranks'][rank ^ 1][mode]['comm_id']
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('cuda channel', 'channel route does not belong to rank 0'),
+    ('peer channel', 'channel route does not belong to rank 0'),
+    ('different transport', 'unmatched minimal/profile routes'),
+    ('fragment', 'Init START does not match rank 0'),
+    ('trailing junk', 'Init START does not match rank 0'),
+    ('missing commId', 'Init START does not match rank 0'),
+    ('missing init', 'Init START for rank 0, found 0'),
+    ('duplicate init', 'Init START for rank 0, found 2'),
+    *[(field, 'Init START does not match rank 0') for field in ('rank', 'nranks', 'cudaDev', 'nvmlDev')],
+])
+def test_permuted_nccl_log_refusals(tmp_path, monkeypatch, fault, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    log = tmp_path / 'profile.nccl.node.100.log'
+    init, channel = log.read_text().split('\n', 1)
+    init += '\n'
+    if fault == 'cuda channel':
+        channel = channel.replace('0[2]', '0[0]')
+    elif fault == 'peer channel':
+        channel = channel.replace('1[3]', '1[1]')
+    elif fault == 'different transport':
+        channel = channel.replace('CUMEM', 'IPC')
+    elif fault == 'fragment':
+        init = init.partition(' NCCL INFO ')[0] + ' NCCL INFO Init START rank 0 nranks 2 cudaDev 0 nvmlDev 2\n'
+    elif fault == 'trailing junk':
+        init = init.rstrip('\n') + ' trailing junk\n'
+    elif fault == 'missing commId':
+        init = init.replace('commId 0x1000', 'commId 0x')
+    elif fault == 'missing init':
+        init = ''
+    elif fault == 'duplicate init':
+        init *= 2
+    else:
+        wrong = {'rank': (0, 1), 'nranks': (2, 8), 'cudaDev': (0, 2), 'nvmlDev': (2, 0)}
+        old, new = wrong[fault]
+        init = init.replace(f' {fault} {old} ', f' {fault} {new} ')
+    log.write_text(init + channel)
+    rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('mode', ['minimal', 'profile'])
+def test_peer_comm_id_must_match_within_launch(tmp_path, monkeypatch, mode):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch)
+    log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, 0)}.log'
+    log.write_text(log.read_text().replace('commId 0x', 'commId 0xf'))
+    rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match=f'{mode} commId mismatch for CP pair'):
+        analyze(tmp_path, plan)
+
+
+def test_profile_refuses_minimal_process_log(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch)
+    log = tmp_path / 'profile.nccl.node.100.log'
+    log.write_bytes((tmp_path / 'minimal.nccl.node.200.log').read_bytes())
+    rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match='NCCL emitter for rank 0'):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('record,old,new', [
+    ('Init START', 'node:', 'other:'),
+    ('Init COMPLETE', ':100:', ':200:'),
+    ('Destroy COMPLETE', ':100:', ':200:'),
+    ('Channel 01/02', ':100:', ':200:'),
+    ('p2p channels per peer', '[0]', '[1]'),
+    ('Channel 00/1', ':100:', ':200:'),
+    ('Channel 00/1', '[0]', '[1]'),
+    ('Channel 00/1', 'node:', 'node.foreign:'),
+    ('Channel 00/1', ':1100 ', ':thread '),
+])
+def test_extra_foreign_record_refuses_whole_log(tmp_path, monkeypatch, record, old, new):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch)
+    log = tmp_path / 'profile.nccl.node.100.log'
+    text = log.read_text()
+    line, = (line for line in text.splitlines() if record in line)
+    assert old in line
+    log.write_text(text + line.replace(old, new) + '\n')
+    rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match='NCCL emitter for rank 0'):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('channel 15', 'incomplete P2P channel/connector coverage for rank 0'),
+    ('15/1', 'incomplete P2P channel/connector coverage for rank 0'),
+    ('all /1', 'incomplete P2P channel/connector coverage for rank 0'),
+    ('declaration gap', 'incomplete channel declarations for rank 0'),
+    ('inconsistent total', 'incomplete channel declarations for rank 0'),
+    ('count mismatch', 'uncharacterized NCCL channel layout for rank 0'),
+    ('coll mismatch', 'channel declarations disagree with coll count for rank 0'),
+    ('peer layout', 'minimal channel layout mismatch for CP pair'),
+])
+def test_matching_mode_omissions_do_not_prove_coverage(tmp_path, monkeypatch, fault, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, channels=16)
+    rank = int(fault == 'peer layout')
+    for mode in ('minimal', 'profile'):
+        log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, rank)}.log'
+        lines = log.read_text().splitlines()
+        if fault == 'peer layout':  # Eight channels instead of its peer's sixteen, but locally complete.
+            lines = fixture_nccl_log(mode, rank, rank, rank ^ 1, 8).splitlines()
+        elif fault == 'inconsistent total':
+            lines = [line.replace('Channel 15/16', 'Channel 15/15') for line in lines]
+        elif fault == 'count mismatch':
+            lines = [line.replace('16 p2p channels', '8 p2p channels') for line in lines]
+        elif fault == 'coll mismatch':
+            lines = [line.replace('16 coll channels', '32 coll channels') for line in lines]
+        elif fault == 'declaration gap':
+            lines = [line for line in lines if 'Channel 08/16' not in line]
+        else:
+            marker = {'channel 15': 'Channel 15/', '15/1': 'Channel 15/1 ', 'all /1': '/1 :'}[fault]
+            lines = [line for line in lines if not (' via ' in line and marker in line)]
+        log.write_text('\n'.join(lines) + '\n')
+        rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, plan)
+
+
+def profile_routes(lines, rank=0):
+    from analyze_cp_p2p_benchmark import routes
+
+    settings = dict(rank=rank, host='node', pid=fixture_pid('profile', rank), nvml_index=rank)
+    return routes('\n'.join(lines), settings, rank ^ 1)
+
+
+@pytest.mark.parametrize('replacement,reason', [
+    ([], 'missing P2P channel count'),
+    (['16 p2p channels, 16 p2p channels per peer'], 'invalid P2P channel count'),
+    (['16 COLL CHANNELS'], 'invalid P2P channel count'),
+    (['16', '16'], 'invalid P2P channel count'),  # two otherwise valid summaries
+    (['016'], 'invalid P2P channel count'),
+])
+def test_rank_zero_requires_one_full_summary(replacement, reason):
+    lines = fixture_nccl_log('profile', 0, 0, 1, 16).splitlines()
+    idx, = (i for i, line in enumerate(lines) if 'coll channels' in line)
+    prefix, _, summary = lines[idx].partition('NCCL INFO ')
+    lines[idx:idx+1] = [prefix + 'NCCL INFO ' + (summary.replace('16', body, 1) if body.isdigit() else body)
+                        for body in replacement]
+    with pytest.raises(ValueError, match=reason + ' for rank 0'):
+        profile_routes(lines)
+
+
+@pytest.mark.parametrize('channels', [0, 12, 128])
+def test_only_characterized_channel_counts(channels):
+    lines = fixture_nccl_log('profile', 1, 1, 0, channels).splitlines()
+    with pytest.raises(ValueError, match='uncharacterized NCCL channel layout for rank 1'):
+        profile_routes(lines, rank=1)
+
+
+@pytest.mark.parametrize('channels,nvls', [(1, 64), (64, 0)])
+def test_channel_count_boundaries(channels, nvls):
+    text = fixture_nccl_log('profile', 0, 0, 1, channels).replace(f'{channels} nvls', f'{nvls} nvls')
+    assert len(profile_routes(text.splitlines())['routes']) == 2 * channels
+
+
+@pytest.mark.parametrize('old,new', [('16 collnet', '0 collnet'), ('16 nvls', '65 nvls')])
+def test_impossible_summary_refused_even_when_peers_and_modes_agree(tmp_path, monkeypatch, old, new):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, channels=16)
+    for mode in ('minimal', 'profile'):
+        for rank in (0, 1):
+            log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, rank)}.log'
+            log.write_text(log.read_text().replace(old, new))
+            rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match='uncharacterized NCCL channel layout for rank 0'):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('p2p total', 'uncharacterized NCCL channel layout'),
+    ('declaration', 'unexpected channel declarations'),
+    ('route', 'incomplete P2P channel/connector coverage'),
+    ('foreign summary fragment', 'foreign or malformed NCCL emitter'),
+])
+def test_local_rank_one_channel_evidence(fault, reason):
+    text = fixture_nccl_log('profile', 1, 1, 0, 8)
+    if fault == 'p2p total':
+        text = text.replace('8 p2p channels,', '16 p2p channels,')
+    elif fault == 'declaration':
+        text = text.replace('8 coll channels', 'Channel 00/01 : 0 1\nnode:101:101 [1] NCCL INFO 8 coll channels')
+    elif fault == 'foreign summary fragment':
+        text += 'other:101:101 [1] NCCL INFO 8 COLL CHANNELS\n'
+    else:
+        text = '\n'.join(line for line in text.splitlines() if 'Channel 07/1 ' not in line)
+    with pytest.raises(ValueError, match=reason + ' for rank 1'):
+        profile_routes(text.splitlines(), rank=1)
+
+
+@pytest.mark.parametrize('old,new', [
+    ('comm 0xabcd', 'comm 0xdeed'), ('rank 0', 'rank 1'), ('nranks 2', 'nranks 4'),
+    ('cudaDev 0', 'cudaDev 1'), ('nvmlDev 0', 'nvmlDev 1'), ('busId 4c000', 'busId 5c000'),
+    ('commId 0x1000', 'commId 0x2000'),
+])
+def test_complete_must_identify_the_started_communicator(old, new):
+    lines = fixture_nccl_log('profile', 0, 0, 1, 2).splitlines()
+    changed = [line.replace(old, new) if 'Init COMPLETE' in line else line for line in lines]
+    with pytest.raises(ValueError, match='NCCL Init COMPLETE identity mismatch for rank 0'):
+        profile_routes(changed)
+
+
+@pytest.mark.parametrize('fault,reason', [
+    ('missing', 'expected one NCCL Init COMPLETE for rank 0, found 0'),
+    ('duplicate', 'expected one NCCL Init COMPLETE for rank 0, found 2'),
+    ('trailing junk', 'NCCL Init COMPLETE does not match rank 0'),
+])
+def test_complete_must_be_unique_and_well_formed(fault, reason):
+    lines = fixture_nccl_log('profile', 0, 0, 1, 2).splitlines()
+    idx, = (i for i, line in enumerate(lines) if 'Init COMPLETE' in line)
+    if fault == 'trailing junk':
+        lines[idx] += ' trailing junk'
+    elif fault == 'duplicate':
+        lines.append(lines[idx])
+    else:
+        lines.pop(idx)
+    with pytest.raises(ValueError, match=reason):
+        profile_routes(lines)
+
+
+@pytest.mark.parametrize('record,before,reason', [
+    ('Init COMPLETE', 'Init START', 'NCCL Init COMPLETE before START'),
+    ('coll channels', 'Init START', 'channel summary outside NCCL initialization'),
+    ('coll channels', 'Channel 00/0 ', 'channel summary outside NCCL initialization'),
+    ('Channel 01/02', 'Init START', 'channel declaration outside NCCL initialization'),
+    ('Channel 01/02', 'Channel 00/0 ', 'channel declaration outside NCCL initialization'),
+    ('Channel 00/1 ', 'Init START', 'channel route before NCCL Init START'),
+    ('Channel 00/1 ', 'Init COMPLETE', None),
+    ('Destroy COMPLETE', 'Channel 01/1 ', 'channel route after NCCL Destroy COMPLETE'),
+    ('Destroy COMPLETE', 'Init COMPLETE', 'duplicate or premature NCCL Destroy COMPLETE'),
+])
+def test_nccl_record_order(record, before, reason):
+    lines = fixture_nccl_log('profile', 0, 0, 1, 2).splitlines()
+    moved, = (line for line in lines if record in line)
+    lines.remove(moved)
+    idx, = (i for i, line in enumerate(lines) if before in line)
+    lines.insert(idx, moved)
+    if reason:
+        with pytest.raises(ValueError, match=reason + ' for rank 0'):
+            profile_routes(lines)
+    else:
+        assert len(profile_routes(lines)['routes']) == 4
+
+
+@pytest.mark.parametrize('fault,reason', [('missing', None), ('other comm', None), ('start only', None),
+                                         ('duplicate', 'duplicate or premature'), ('other bus', 'destroy identity')])
+def test_nccl_teardown_identity(fault, reason):
+    lines = fixture_nccl_log('profile', 0, 0, 1, 2).splitlines()
+    destroy = lines.pop()
+    if fault == 'other comm':
+        lines.insert(1, destroy.replace('0xabcd', '0xff'))
+        lines.append(destroy)
+    elif fault == 'start only':
+        lines.insert(-1, destroy.replace('Destroy COMPLETE', 'Destroy START'))
+    elif fault == 'duplicate':
+        lines.extend([destroy, destroy])
+    elif fault == 'other bus':
+        lines.append(destroy.replace('4c000', '5c000'))
+    if reason:
+        with pytest.raises(ValueError, match=reason):
+            profile_routes(lines)
+    else:
+        assert len(profile_routes(lines)['routes']) == 4
+
+
+@pytest.mark.parametrize('mechanism,reason', [
+    ('P2P/direct pointer', 'channel route is not target P2P'),
+    ('P2P/CUMEM/read', 'channel route is not target P2P'),
+    ('P2P/IPC/read', 'channel route is not target P2P'),
+    ('SHM/direct/direct', 'channel route is not target P2P'),
+    ('NET/Socket/0', 'channel route is not target P2P'),
+    ('P2P/IPC', 'mixed P2P transport mechanisms for rank 0'),
+])
+def test_one_incompatible_connector_in_both_modes(tmp_path, monkeypatch, mechanism, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    for mode in ('minimal', 'profile'):
+        log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, 0)}.log'
+        log.write_text(log.read_text().replace('P2P/CUMEM', mechanism, 1))
+        rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('ranks,reason', [((0,), 'minimal P2P transport mismatch for CP pair'), ((0, 1), None)])
+def test_eight_channel_ipc_pair(tmp_path, monkeypatch, ranks, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, channels=8)
+    for mode in ('minimal', 'profile'):
+        for rank in (0, 1):
+            log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, rank)}.log'
+            text = log.read_text().replace('8 nvls', '2 nvls')
+            log.write_text(text.replace('P2P/CUMEM', 'P2P/IPC') if rank in ranks else text)
+            rehash(tmp_path, log.name)
+    if reason:
+        with pytest.raises(ValueError, match=reason):
+            analyze(tmp_path, digest)
+    else:
+        report = analyze(tmp_path, digest)
+        assert report['complete']
+        for rank in ranks:
+            for receipt in report['ranks'][rank].values():
+                assert receipt['channel_counts'] == dict(coll=8, collnet=8, nvls=2, p2p=8, p2p_per_peer=8)
+                assert receipt['p2p_channels'] == 8 and len(receipt['routes']) == 16
+                assert receipt['p2p_transport'] == 'P2P/IPC'
+
+
+@pytest.mark.parametrize('ranks,reason', [
+    ((1,), 'profile channel layout mismatch for CP pair'),
+    ((0, 1), 'unmatched minimal/profile channel layout for rank 0'),
+])
+def test_compare_all_summary_fields(tmp_path, monkeypatch, ranks, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    for rank in ranks:
+        log = tmp_path / f'profile.nccl.node.{fixture_pid("profile", rank)}.log'
+        log.write_text(log.read_text().replace('2 nvls channels', '0 nvls channels'))
+        rehash(tmp_path, log.name)
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('mode', ['minimal', 'profile'])
+@pytest.mark.parametrize('field,value', [('pid', None), *(('capability', cap) for cap in
+                         ([8, 0], [9, False], [9, 0.0], ['9', 0], [9], [9, 0, 0], '9.0'))])
+def test_registered_worker_process_and_device(tmp_path, monkeypatch, mode, field, value):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    path = tmp_path / f'{mode}-7.json'
+    rec = json.loads(path.read_bytes())
+    rec['settings'][field] = fixture_pid(mode, 0) if field == 'pid' else value
+    path.write_text(json.dumps(rec))
+    rehash(tmp_path, path.name)
+    reason = f'{mode} duplicate PID across ranks' if field == 'pid' else 'foreign rank, trial inventory or runtime'
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('mapping', [H800_0196_NVML, (2, 0, 1, 3, 4, 5, 6, 7)])
+def test_nvlink_requires_mapped_peer(tmp_path, monkeypatch, mapping):
+    from analyze_cp_p2p_benchmark import analyze, nvlink_pair
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=mapping)
+    path = tmp_path / 'inventory.json'
+    inv = json.loads(path.read_bytes())
+    matrix = [line.split('\t') for line in inv['topology'].splitlines()]
+    gpu, peer = mapping[:2]
+    matrix[1][2] = 'NV8'  # The CUDA ordinal pair (GPU0, GPU1) would pass.
+    matrix[1 + gpu][1 + peer] = 'PHB'
+    inv['topology'] = '\n'.join('\t'.join(row) for row in matrix)
+    path.write_text(json.dumps(inv))
+    assert nvlink_pair(inv['topology'], 0, 1)
+    with pytest.raises(ValueError, match=f'no registered NVLink peer for GPU{gpu} to GPU{peer}'):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('separator', [' ', '\t'])
+def test_nvlink_columns_follow_labels(separator):
+    from analyze_cp_p2p_benchmark import nvlink_pairs
+
+    order = (7, 2, 5, 3, 1, 4, 6, 0)
+    header = separator.join(f'GPU{i}' for i in order)
+    rows = [separator.join([f'GPU{i}', *('X' if j == i else 'NV18' if j == (i ^ 1) else 'PHB' for j in order)])
+            for i in reversed(order)]
+    assert nvlink_pairs('\n'.join([header, *rows])) == {(i, i ^ 1) for i in range(8)}
+
+
+@pytest.mark.parametrize('fault', ['empty peer cell', 'shifted peer cell', 'duplicate row', 'duplicate GPU column', 'duplicate NIC column',
+                                   'missing row', 'extra row', 'extra GPU column', 'duplicate header',
+                                   'wrong diagonal', 'reverse PHB', 'invalid NV count'])
+def test_nvlink_matrix_refusals(tmp_path, monkeypatch, fault):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    path = tmp_path / 'inventory.json'
+    inv = json.loads(path.read_bytes())
+    rows = [line.split('\t') for line in inv['topology'].splitlines()]
+    if fault == 'empty peer cell':
+        rows[3][4] = ''  # GPU2 -> GPU3; the following GPU4 cell still says NV8.
+    elif fault == 'shifted peer cell':
+        rows[3][4:5] = ['NV8', 'PHB']  # An extra cell would shift a link token into the affinity suffix.
+    elif fault == 'duplicate row':
+        rows.append(rows[3].copy())
+        rows[-1][4] = 'PHB'
+    elif fault == 'duplicate GPU column':
+        rows[0][4] = 'GPU2'
+    elif fault == 'duplicate NIC column':
+        rows[0][10] = 'NIC0'
+    elif fault == 'missing row':
+        rows.pop()
+    elif fault == 'extra row':
+        rows.append(['GPU8', *rows[-1][1:]])
+    elif fault == 'extra GPU column':
+        rows[0][9] = 'GPU8'
+    elif fault == 'duplicate header':
+        rows.append(rows[0])
+    elif fault == 'wrong diagonal':
+        rows[3][3] = 'NV8'
+    elif fault == 'reverse PHB':
+        rows[4][3] = 'PHB'
+    else:
+        rows[3][4] = 'NV0'
+    inv['topology'] = '\n'.join('\t'.join(row) for row in rows)
+    path.write_text(json.dumps(inv))
+    with pytest.raises(ValueError, match='NVLink'):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('modes,ranks,reason', [
+    (('minimal',), (0,), 'minimal NCCL busIds'), (('profile',), (0,), 'profile NCCL busIds'),
+    (('profile',), (0, 1), 'unmatched minimal/profile NCCL busId'),
+    (('minimal', 'profile'), (0, 1), 'TARGET_INFO_GPU UUID/busLocation'),
+])
+def test_nccl_bus_placement(tmp_path, monkeypatch, modes, ranks, reason):
+    from analyze_cp_p2p_benchmark import analyze, ProfileIdentityError
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    for mode in modes:
+        for rank in ranks:
+            log = tmp_path / f'{mode}.nccl.node.{fixture_pid(mode, rank)}.log'
+            log.write_text(log.read_text().replace(f'busId {0x4c+rank:x}000', f'busId {0x4c+(rank^1):x}000'))
+            rehash(tmp_path, log.name)
+    with pytest.raises(ProfileIdentityError, match=reason):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('mutation,reason', [
+    ('drop table TARGET_INFO_GPU', 'cannot read'),
+    ("delete from TARGET_INFO_GPU where uuid='ID2'", 'UUID/busLocation'),
+    ("insert into TARGET_INFO_GPU select * from TARGET_INFO_GPU where uuid='ID2'", 'duplicate'),
+    ("insert into TARGET_INFO_GPU values (99,'H800',' gpu-id2 ','0000:f7:00.0')", 'duplicate'),
+    ("insert into TARGET_INFO_GPU values (99,'H800','other','0000:4e:00.0')", 'duplicate'),
+    ("update TARGET_INFO_GPU set uuid=null where uuid='ID2'", 'empty or duplicate'),
+    *[(f"update TARGET_INFO_GPU set busLocation={location} where uuid='ID2'", 'invalid TARGET_INFO_GPU busLocation')
+      for location in ("'4e000'", "'0000:4e:20.0'", "'0000:4e:00.8'", 'null')],
+])
+def test_nsight_bus_identity_is_fatal(tmp_path, monkeypatch, mutation, reason):
+    from analyze_cp_p2p_benchmark import analyze, ProfileIdentityError
+
+    digest = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute(mutation)
+    db.close()
+    rehash(tmp_path, path.name)
+    with pytest.raises(ProfileIdentityError, match=reason):
+        analyze(tmp_path, digest)
+
+
+def test_nsight_pci_domain_device_and_function():
+    from analyze_cp_p2p_benchmark import verify_profile_bus
+
+    with sqlite3.connect(':memory:') as db:
+        db.execute('create table TARGET_INFO_GPU(uuid,busLocation)')
+        db.execute("insert into TARGET_INFO_GPU values ('GPU-ABC','000A:B0:1F.7')")
+        verify_profile_bus(db, dict(rank=0, uuid='abc', bus_id=0xab01f7))
+    db.close()
+
+
+@pytest.mark.parametrize('index', [' 1 ', '0_1', '01'])
+def test_nvml_index_decimal_spelling(index):
+    from analyze_cp_p2p_benchmark import nvml_by_uuid
+
+    cards = [f'{index if r == 1 else r},H800,GPU-id{r},0x232410DE,fixture' for r in range(8)]
+    if index == ' 1 ':
+        assert nvml_by_uuid(cards)['id1'] == 1
+    else:
+        with pytest.raises(ValueError, match='invalid NVML card index'):
+            nvml_by_uuid(cards)
+
+
+@pytest.mark.parametrize('card,reason', [
+    ('1,H800,GPU-id0,0x232410DE,fixture', 'NVML card indices'),
+    ('8,H800,GPU-id0,0x232410DE,fixture', 'NVML card indices'),
+    ('two,H800,GPU-id0,0x232410DE,fixture', 'invalid NVML card index'),
+    ('0,H800,GPU-other,0x232410DE,fixture', 'unmatched minimal/profile device or placement'),
+    ('0,H800, ID1 ,0x232410DE,fixture', 'duplicate NVML card UUID'),
+    ('0,H800,Gpu-,0x232410DE,fixture', 'empty or duplicate NVML card UUID'),
+    ('0,H800,GPU-id0,0x00000000,fixture', 'NVML card model or PCI ID'),
+    ('0,H100,GPU-id0,0x232410DE,fixture', 'NVML card model or PCI ID'),
+    ('0,H800,GPU-id0,0x232410DE', 'invalid NVML card record'),
+])
+def test_nvml_card_inventory_refusals(tmp_path, monkeypatch, card, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    path = tmp_path / 'inventory.json'
+    inv = json.loads(path.read_bytes())
+    inv['cards'][0] = card
+    path.write_text(json.dumps(inv))
+    with pytest.raises(ValueError, match=reason):
+        analyze(tmp_path, plan)
+
+
+@pytest.mark.parametrize('modes,reason', [
+    (('minimal',), 'unmatched minimal/profile device or placement'),
+    (('minimal', 'profile'), 'mixed node, time namespace, runtime or GPU placement'),
+])
+def test_rank_uuid_placement_refusals(tmp_path, monkeypatch, modes, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    plan = sql_capture(tmp_path, monkeypatch, nvml_map=H800_0196_NVML)
+    for mode in modes:
+        path = tmp_path / f'{mode}-0.json'
+        rec = json.loads(path.read_bytes())
+        rec['settings']['uuid'] = f'id{H800_0196_NVML[1]}'
+        path.write_text(json.dumps(rec))
+        rehash(tmp_path, path.name)
+    with pytest.raises(ValueError, match=reason):
         analyze(tmp_path, plan)
 
 
@@ -928,7 +1512,7 @@ def test_local_profile_export_and_publish(tmp_path, monkeypatch, fault):
     )
     ref = put(tmp_path, 'registration', plan)
     monkeypatch.setattr(worker, 'plan', lambda marker: plan)
-    topology = b'\t\x1b[4mGPU0 GPU1\x1b[0m\r\nGPU0 X \x1b[1mNV8\x1b[0m\r\nGPU1 NV8 X\r\n'
+    topology = fixture_topology().replace('NV8', '\x1b[1mNV8\x1b[0m').replace('\n', '\r\n').encode()
     tools = tmp_path / 'bin'
     tools.mkdir()
     (tools / 'matrix').write_bytes(topology)
@@ -1046,6 +1630,7 @@ assert native_nccl_environment()['NCCL_P2P_DISABLE'] == '1'
 """
     subprocess.run(
         [sys.executable, '-B', '-c', cmd],
+        cwd=H,  # The isolated interpreter must be able to import the benchmark script.
         env={k: v for k, v in os.environ.items() if k != 'NCCL_P2P_DISABLE'},
         check=True,
     )
@@ -1167,15 +1752,15 @@ def test_decorated_nvlink_topology(tmp_path, monkeypatch):
 
     archive = TASK / 'target_dense_te_cp2_late_peer_profiles_20261126latepeer01.json'
     topo = json.loads(archive.read_bytes())['topology']
-    assert '\x1b[4m' in topo and all(nvlink_pair(topo, rank) for rank in range(4))
+    assert '\x1b[4m' in topo
+    with pytest.raises(ValueError, match='NVLink topology header'):
+        nvlink_pair(topo, 0)  # This real capture exposed only four GPU columns.
     plan = sql_capture(tmp_path, monkeypatch)
     f = tmp_path / 'inventory.json'
     inv = json.loads(f.read_bytes())
-    header, rows = inv['topology'].split('\n', 1)
-    inv['topology'] = f'\x1b[4m{header}\x1b[0m\n{rows}'
-    f.write_text(json.dumps(inv))
+    assert '\x1b[4m' in inv['topology'] and all(nvlink_pair(inv['topology'], rank) for rank in range(8))
     assert analyze(tmp_path, plan)['complete'] and json.loads(f.read_bytes())['topology'] == inv['topology']
-    inv['topology'] = inv['topology'].replace('GPU0 X NV18', 'GPU0 X PHB')
+    inv['topology'] = inv['topology'].replace('GPU0\t X \tNV8', 'GPU0\t X \tPHB')
     f.write_text(json.dumps(inv))
     with pytest.raises(ValueError, match='no registered NVLink peer for GPU0'):
         analyze(tmp_path, plan)
