@@ -781,6 +781,7 @@ def test_native_timing_wrapper_enforces_deterministic_backward_and_rejects_audit
             "--output-directory", str(output_dir),
             "--deterministic-backward",
             "--timing-mode", "off",
+            "--transformer-impl", "local",
         ])
     finally:
         torch.use_deterministic_algorithms(previous)

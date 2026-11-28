@@ -39,9 +39,13 @@ def compare_work(reference, candidate, case="dense"):
     case = get_case(case)
     initial_fields, step_fields = comparison_fields(case)
     initial = {field: identity(reference[field]) == identity(candidate[field]) for field in initial_fields}
-    if case.requires_attention_readback:
+    if case.requires_attention_readback or 'attention_setting' in reference:
         from probe_target_model_constructors import check_attention_pair
         check_attention_pair(case, reference, candidate)
+    elif 'attention_setting' in candidate:
+        # Released default-kernel recordings can predate readback. Still verify the live stage.
+        from probe_target_model_constructors import check_recorded_attention
+        check_recorded_attention(case, candidate)
     steps = []
     for ordinal, (expected, actual) in enumerate(zip(reference["steps"], candidate["steps"], strict=True)):
         fields = {field: identity(expected[field]) == identity(actual[field]) for field in step_fields}
@@ -293,7 +297,7 @@ def run_replay(options, case, native, memory_pilot):
         for path in (options.qualification_report, business_path):
             need(path.is_file(), options.rank, 'manifest binding', f'missing {path}')
     from replay_costs import ReplayCosts
-    costs = (ReplayCosts(options.rank, options.timing_mode, options.warmup_steps, _ENTRY_NS,
+    costs = (ReplayCosts(options.rank, options.timing_mode, options.warmup_steps, _ENTRY_NS, case=case,
                          diagnose=memory_pilot.diagnose if memory_pilot else None)
              if case.context_operands and not (options.attention_replay or options.attention_budget_diagnostic) else None)
     read = costs.read if costs is not None else Path.read_bytes
@@ -304,6 +308,11 @@ def run_replay(options, case, native, memory_pilot):
 
         qualified, qualification_sha = bound_json(options.qualification_report)
         business, business_sha = bound_json(business_path)
+        if case.dense_te:
+            from probe_target_model_constructors import checked_attention, check_qualified_attention, check_recorded_attention
+            checked_attention(case)
+            if qualified.get('case') != case.name or business.get('case') != case.name:
+                raise ValueError('Native operands belong to another registered case')
         if case.pilot_steps is not None:
             from target_timing_cases import check_operand_identity
             check_operand_identity(case, qualified, business)
@@ -337,6 +346,12 @@ def run_replay(options, case, native, memory_pilot):
             if (len(business.get("ranks", [])) != case.world
                     or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
                 raise ValueError("Native operand capture does not cover every rank and step")
+        if case.dense_te:
+            check_qualified_attention(case, business, qualified, read=read)
+            check_recorded_attention(case, reference)
+            if reference.get('case') != case.name or ('attention_settings' in qualified and
+                    qualified['attention_settings'][options.rank] != reference.get('attention_setting')):
+                raise ValueError('Foreign native rank attention readback')
         from target_dataloader_flags import replay_dataloader_flags
         setup_flags = replay_dataloader_flags(options.rank, reference, qualified)
         initial = next(item for item in qualified["initial_states"] if item["rank"] == options.rank)
@@ -355,9 +370,6 @@ def run_replay(options, case, native, memory_pilot):
         raise ValueError("Fake target source differs from the native capture source")
     sys.path.insert(0, str(target))
     import torch
-    if case.requires_attention_readback:
-        from probe_target_model_constructors import check_attention, attention_setting
-        check_attention(case, attention_setting(), modules=False)
     import pretrain_gpt as entry
     from megatron.core.enums import ModelType
     from megatron.training.global_vars import initialize_runtime_services, set_run_config, unset_global_variables
@@ -469,7 +481,9 @@ def run_replay(options, case, native, memory_pilot):
     accounting = costs.bracket(costs.installed, cp, audit) if costs is not None else nullcontext()
     try:
         if capture is None:
-            with audit.installed(), replay_pipeline_inputs(native / "samples/audit/pipeline", reference, memory_pilot=memory_pilot, case=case) as received, setup_flags, observation, accounting, \
+            from probe_target_model_constructors import observe_model_attention
+            stage = observe_model_attention(case, report) if measure_memory and case.attention_deterministic else nullcontext()
+            with audit.installed(), stage, replay_pipeline_inputs(native / "samples/audit/pipeline", reference, memory_pilot=memory_pilot, case=case) as received, setup_flags, observation, accounting, \
                     (observe_step(case, options.rank, args, model_cfg.transformer, report, options.output_directory,
                                   errors=memory_pilot.observer['errors'] if memory_pilot else None)
                      if measure_memory else nullcontext()):
@@ -482,11 +496,15 @@ def run_replay(options, case, native, memory_pilot):
                     verdict = memory_pilot.finish(reference, candidate, case, report['fit_memory'])
                 else:
                     verdict = compare_work(reference, candidate, case)
+                    if case.attention_deterministic:
+                        report['attention_setting'] = candidate['attention_setting']
                 if costs is not None:
                     costs.observe(lambda: costs.bytes['strict.audit.compare'].update(file_extent=candidate_path.stat().st_size))
             if case.context_operands:
                 from context_operands import seal
                 report['context_manifest_sha256'] = seal(cp.manifest)
+                if case.pilot_steps is not None and not memory_pilot:
+                    report['context_local_sends_sha256'] = [seal(s['context_local_sends']) for s in candidate['steps']]
             report["memory_comparison" if memory_pilot else "comparison"] = verdict
             report.update(pipeline_receives=len(received),
                           recorded_state_steps=len(audit.report["steps"]))
@@ -495,7 +513,9 @@ def run_replay(options, case, native, memory_pilot):
         else:
             report.update(timing_mode=options.timing_mode, warmup_steps=options.warmup_steps,
                 scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
-            with capture.installed(entry), replay_dense_steps(native, reference, replay_range,
+            from probe_target_model_constructors import observe_model_attention
+            stage = observe_model_attention(case, report if case.attention_deterministic else {}) if case.dense_te else nullcontext()
+            with stage, capture.installed(entry), replay_dense_steps(native, reference, replay_range,
                     qualification=qualified if case.overlap_grad_reduce else None,
                     scalar_schedule=qualified["scalar_schedule"] if case.pp > 2 and not case.overlap_grad_reduce else None,
                     case=case, native_business=business, costs=costs) as reductions, \

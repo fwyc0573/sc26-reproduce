@@ -306,9 +306,8 @@ class NativeWorkAudit:
                         stage = inspect_context_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config, self.case)
                     else:
                         stage = inspect_te_stage(chunk, parallel_state.get_pipeline_model_parallel_rank(), chunk.config)
-                    if self.case.requires_attention_readback:
-                        from probe_target_model_constructors import attention_setting
-                        self.report["attention_setting"] = self.read_evidence(lambda: attention_setting(chunk))
+                    from probe_target_model_constructors import checked_attention
+                    self.report["attention_setting"] = self.read_evidence(lambda: checked_attention(self.case, chunk))
                     self.report.update(resolved_configuration=observed,
                         model_stage=stage)
                 self.initialize(optimizer, scheduler)

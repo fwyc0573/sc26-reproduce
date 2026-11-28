@@ -251,7 +251,7 @@ class ContextOperands:
                 block = cpu_block(tensor)
                 data = raw(block)
                 self.records.append({'endpoint': ep, 'layout': layout, 'raw_sha256': sha256(data).hexdigest()})
-                if self.case.is_memory_pilot and ep['comm_func'] == 'isend':
+                if self.case.pilot_steps is not None and ep['comm_func'] == 'isend':
                     self.records[-1]['defined_sha256'] = defined_digest(self.spec, block, ep, layout)
                 if ep['comm_func'] == 'isend':
                     path = self.directory / key[0]
@@ -304,6 +304,8 @@ class ContextOperands:
                 need(matches, self.rank, ep, 'defined local send differs at a required memory boundary')
         else:
             need(matches, self.rank, ep, f'defined local send differs; observed full digest {full}')
+            if self.case.pilot_steps is not None and (self.case.requires_attention_readback or full != self.native[key]['raw_sha256']):
+                record['defined_sha256'] = defined
         self.records.append(record)
 
     def end(self):

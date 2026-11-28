@@ -53,6 +53,8 @@ def run_windows(plan, report, save, runner=subprocess.run):
         try:
             env = dict(os.environ, TMPDIR=str(temporary), TRITON_CACHE_DIR=str(temporary / "triton"),
                 TORCHINDUCTOR_CACHE_DIR=str(temporary / "inductor"), PYTHONDONTWRITEBYTECODE="1")
+            if case.dense_te:
+                env['FIDELITY_NATIVE_TIMING_CASE'] = case.name
             local_log = temporary / (row["tag"] + ".log")
             cloud_log = Path(plan["cloud_directory"]) / (row["tag"] + ".log")
             command_args = list(row["command"])
@@ -76,6 +78,12 @@ def run_windows(plan, report, save, runner=subprocess.run):
             timing.require(row["returncode"] == 0, "Native training failed: " + row["tag"])
             paths = [Path(row["directory"]) / f"rank{rank}.json" for rank in range(case.world)]
             ranks = [json.loads(path.read_text()) for path in paths]
+            if case.dense_te:
+                from probe_target_model_constructors import check_recorded_attention
+                for rank in ranks:
+                    timing.require(rank.get('case', None if case.attention_deterministic else case.name) == case.name,
+                                   'Foreign native timing rank')
+                    check_recorded_attention(case, rank)
             arguments = plan["configuration_matching"]["training_arguments"]
             expected_scope = "train_step" if case.deterministic_backward else None
             timing.require(all(rank["timing_mode"] == row["mode"] and rank["arguments"] == arguments
@@ -124,6 +132,9 @@ def main():
     timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"], "Native plan/receipt binding changed")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native worker source changed")
     case = get_case(plan["case"])
+    if case.dense_te:
+        from probe_target_model_constructors import checked_attention
+        checked_attention(case)
     gpu = subprocess.check_output(["nvidia-smi", "-L"], text=True).splitlines()
     node = os.environ.get("KUBEBRAIN_NODE_NAME")
     timing.require(len(gpu) == case.world and all("H800" in line for line in gpu), "Native worker needs all case H800s")

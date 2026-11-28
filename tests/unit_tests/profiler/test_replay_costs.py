@@ -258,3 +258,22 @@ def test_unmarked_source_hook_remains_required(monkeypatch, mode):
     with pytest.raises(OSError, match='ordinary hook setup'):
         with costs.bracket(costs.sources):
             pytest.fail('ordinary source setup must abort before entering the body')
+
+
+@pytest.mark.parametrize('det', [False, True])
+def test_attention_sibling_worker_costs(det, tmp_path):
+    from target_timing_cases import get_case
+    case, sibling = [get_case('dense_te_cp2_s4096_pp4' + ('_det' if flag else '')) for flag in (det, not det)]
+    cost = meter.ReplayCosts(0, 'strict', 0, case=case).receipt()
+    path = tmp_path/meter.CHILD
+    a, b = cost['start_monotonic_ns'], cost['end_monotonic_ns']
+    kw = dict(rank=0, mode='strict', opened=a-1, launched=a, joined=b, validated=b, published=b+1,
+              published_bytes=0, artifacts={})
+    meter.write_cost(path, cost)
+    assert meter.worker_receipt(path, case=case, **kw)['case'] == case.name
+    with pytest.raises(ValueError, match='case mismatch'):
+        meter.worker_receipt(path, case=sibling, **kw)
+    del cost['case']
+    path.write_text(json.dumps(cost))
+    with pytest.raises(ValueError, match='case mismatch') if det else nullcontext():
+        meter.worker_receipt(path, case=case, **kw)

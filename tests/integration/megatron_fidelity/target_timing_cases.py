@@ -74,8 +74,11 @@ class TimingCase:
     memory_marker: str | None = None
     attention_deterministic: bool = False
     operand_purpose: str | None = None
+    fit_depth: int | None = None
 
     def __post_init__(self):
+        if self.is_memory_pilot and self.attention_deterministic:
+            raise ValueError('Memory pilot requires default attention')
         if self.operand_purpose not in (None, MEMORY_PURPOSE) or self.is_memory_pilot != (self.memory_marker is not None):
             raise ValueError('Operand purpose and run marker disagree')
 
@@ -92,17 +95,23 @@ class TimingCase:
         return '0' if self.attention_deterministic else '1'
 
     @property
+    def worker_environment(self):
+        return {'NVTE_ALLOW_NONDETERMINISTIC_ALGO': self.attention_environment} if self.requires_attention_readback else {}
+
+    @property
     def steps(self):
         return 15 if self.pilot_steps is None else self.pilot_steps
 
     def operand_window(self, steps=None, *, memory_marker=None):
         if memory_marker is not None:
             import re
+            if self.attention_deterministic:
+                raise ValueError("Memory pilot requires default attention")
             if self.name not in FIT_LADDER[0][1] or steps != FIT_STEPS or not isinstance(memory_marker, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", memory_marker):
                 raise ValueError("Memory pilot requires a fresh marker and the full-depth two-step fit case")
         if steps is None:
             return self
-        if not self.context_operands and not (self.cp == 1 and any(self.name in pair for _, pair in FIT_LADDER)):
+        if not self.context_operands and not (self.cp == 1 and self.fit_depth is not None):
             raise ValueError(f"{self.name}: shortened operand windows require a registered fit case or CP operand protocol")
         if type(steps) is not int or not 0 < steps < 15:
             raise ValueError("An operand pilot needs between 1 and 14 training steps")
@@ -258,10 +267,11 @@ for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
 
 # Both depths use the same four-stage topology and CP protocol under distinct identities.
 for cp in (1, 2):
-    for suffix in ("", "_l28"):
+    for suffix, depth, deterministic in (("", 32, False), ("_l28", 28, False), ("_det", 32, True)):
         name = f"dense_te_cp{cp}_s4096_pp4{suffix}"
         marker = f"20261126cp{cp}s4096pp4{suffix.lstrip('_')}"
-        case = dense_te_case(name, 4 * cp, cp, marker, pp=4)
+        case = replace(dense_te_case(name, 4 * cp, cp, marker, pp=4),
+                       fit_depth=depth, attention_deterministic=deterministic)
         if cp > 1:
             case = replace(case, context_operands="p2p_causal_bf16_cp2",
                            argument_qualification=f"{case.prefix}_exchange_cpu_{case.native_marker}.json",
@@ -270,8 +280,13 @@ for cp in (1, 2):
 
 # A rung is a *pair*: the control and the CP job must fit at the same depth.
 # This is a fit protocol, not a change to the ordinary 15-step operand window.
-FIT_LADDER = ((32, ("dense_te_cp1_s4096_pp4", "dense_te_cp2_s4096_pp4")),
-              (28, ("dense_te_cp1_s4096_pp4_l28", "dense_te_cp2_s4096_pp4_l28")))
+def fit_ladder(deterministic):
+    cases = [c for c in CASES.values() if c.fit_depth is not None and c.attention_deterministic is deterministic]
+    return tuple((depth, tuple(c.name for c in cases if c.fit_depth == depth))
+                 for depth in sorted({c.fit_depth for c in cases}, reverse=True))
+
+
+FIT_LADDER = fit_ladder(False)
 FIT_STEPS = 2
 FIT_REPETITIONS = 2
 FIT_CPU_DIRECTORY = Path(__file__).with_name("fit_preparation")
@@ -286,9 +301,8 @@ for case in (dense_te_case("dense_te_cp1_s4096_l28", 2, 1, "20261126cp1s4096l28"
 
 def fit_case(name):
     case = get_case(name)
-    for depth, names in FIT_LADDER:
-        if name in names:
-            return case, depth
+    if case.fit_depth is not None:
+        return case, case.fit_depth
     raise ValueError(f"{name}: not a registered memory fit rung")
 
 
@@ -376,11 +390,15 @@ def training_arguments(case, business):
     return arguments
 
 
-def worker_recipe(prior, temporary, cloud, cpu=8):
+def worker_recipe(prior, temporary, cloud, cpu=8, *, case=None):
     recipe = prior["command"][2].split("exec ", 1)[0]
     lines = [line for line in recipe.splitlines() if not line.startswith((
         "mkdir ", "export TMPDIR=", "export TRITON_CACHE_DIR=", "export TORCHINDUCTOR_CACHE_DIR=",
         "export NCCL_DEBUG_FILE="))]
+    if case is not None:
+        for key, value in case.worker_environment.items():
+            lines = [line for line in lines if not line.startswith(f'export {key}=')]
+            lines.append(f'export {key}={value}')
     lines.extend((f"mkdir -p {temporary}", f"export TMPDIR={temporary}",
                   f"export TRITON_CACHE_DIR={temporary}/triton",
                   f"export TORCHINDUCTOR_CACHE_DIR={temporary}/inductor",

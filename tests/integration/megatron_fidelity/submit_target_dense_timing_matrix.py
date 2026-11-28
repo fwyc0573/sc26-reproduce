@@ -131,7 +131,7 @@ def worker_command(release, rank, unit, attempt):
     timing.require(prior["image"] == runtime["image"], "Unqualified image")
     temporary = f"/workspace/tmp/r{release.sha[:10]}-{rank}-{unit}-{attempt}"
     timing.require(len(socket_path(temporary + "/00").encode()) <= 107, "Worker AF_UNIX socket path too long")
-    recipe = worker_recipe(prior, temporary, directory, cpu=runtime["cpu"])
+    recipe = worker_recipe(prior, temporary, directory, cpu=runtime["cpu"], case=release.case)
     recipe += f"export REPLAY_IMAGE={shlex.quote(runtime['image'])}\n"
     recipe += "exec " + shlex.join([runtime["interpreter"], "-B", "-u", str(Path(__file__).with_name("run_target_dense_timing_matrix.py")),
         "--matrix", str(release.path), "--matrix-sha256", release.sha, "--rank", str(rank), "--unit", unit, "--attempt", str(attempt)])

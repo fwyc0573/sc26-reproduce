@@ -28,7 +28,10 @@ def native_commands(case, business, cloud):
 
 
 def native_command(case, arguments, cloud, mode, repetition, *, entry=None, extra=(), warmup=5):
-    entry = entry or Path(__file__).with_name("capture_target_native_timing.py")
+    if entry is None:
+        entry = Path(__file__).with_name("capture_target_native_timing.py")
+        if case.attention_deterministic:
+            extra = ["--case", case.name, *extra]
     tag = f"repetition{repetition}_{mode}"
     directory = Path(cloud) / (tag + "_samples")
     command = [timing.PYTHON, "-m", "torch.distributed.run", "--standalone", "--nproc-per-node", str(case.world),
@@ -75,7 +78,7 @@ def prepare_plan(case, marker, task=None):
         "receipt_path": str(task / f"{case.prefix}_native_timing_submission_{marker}.json"),
         "local_report": str(task / f"{case.prefix}_native_timing_business_{marker}.json"),
         "verified_path": str(task / f"{case.prefix}_native_timing_verified_{marker}.json"),
-        "recipe": worker_recipe(prior, f"/tmp/q6-n{case.tp}", cloud, 8),
+        "recipe": worker_recipe(prior, f"/tmp/q6-n{case.tp}", cloud, 8, case=case),
         "routing_observability": {
             "fake": "exact per-step native MoE snapshot references and original parallel operand checks",
             "native": "configuration, step/rank labels and enclosing aten/NVTX launch ranges; no per-step routing tensors/counts are captured without the work audit",
@@ -83,7 +86,7 @@ def prepare_plan(case, marker, task=None):
     if case.overlap_grad_reduce:
         del plan["routing_observability"]
         temporary = "/tmp/b3-dense-native"
-        plan["recipe"] = worker_recipe(prior, temporary, cloud, 8)
+        plan["recipe"] = worker_recipe(prior, temporary, cloud, 8, case=case)
         plan["bucket_event_observability"] = {
             "source": "native DDP grad_data bucket layout",
             "timing_domain": "actual",
@@ -114,6 +117,9 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
         timing.require(business["execution_completed"] and business["source_hashes_unchanged"] and len(business["commands"]) == 6
             and all(row["returncode"] == 0 and row["results"]["qualified_work"] for row in business["commands"]),
             "Native release needs six complete work-qualified windows")
+        if case.dense_te:
+            timing.require(business.get('case') == case.name and all(row.get('case') == case.name
+                           for row in business['commands']), 'Foreign native timing release')
         if case.overlap_grad_reduce:
             expected_events = sum(15 * len(case.bucket_layout(rank,
                 json.loads(case.evidence(Path(receipt["receipt_path"]).parent)["native_business"].read_text())))

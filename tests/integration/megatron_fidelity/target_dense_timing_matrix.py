@@ -295,6 +295,39 @@ def verify_readable(paths):
         verify_traversable(path)
 
 
+def check_frozen_native_inputs(case, files, native_owner, native_verified, qualification_owner,
+                               *, owner_bytes=None, business_digest=None, verifier_bytes=None):
+    """Verify that the qualification owner froze the exact native submission, business, and verifier bytes."""
+    owner_bytes = files["native_submission"].read_bytes() if owner_bytes is None else owner_bytes
+    verifier_bytes = files["native_verified"].read_bytes() if verifier_bytes is None else verifier_bytes
+    business_digest = sha256(files["native_business"]) if business_digest is None else business_digest
+    require(isinstance(native_owner, dict) and isinstance(native_verified, dict) and isinstance(qualification_owner, dict),
+            "Invalid native release receipts")
+    require(native_owner.get("freeze_released") is True and type(native_owner.get("owner_exit_code")) is int
+            and native_owner["owner_exit_code"] == 0
+            and isinstance(native_owner.get("terminal"), dict)
+            and native_owner["terminal"].get("phase") == "Succeeded"
+            and native_verified.get("passed") is True
+            and native_verified.get("business_sha256") == business_digest
+            and native_verified.get("release_evidence") == native_owner.get("source_release_evidence")
+            and native_owner.get("source_release_evidence") is not None,
+            "Unbound verified native business or terminal owner")
+    producer = qualification_owner.get("native_submission")
+    require(isinstance(producer, str) and Path(producer).name == files["native_submission"].name
+            and producer == native_owner.get("receipt_path"),
+            "Unbound native submission in qualification release")
+    business_path, verified_path = (str(Path(producer).with_name(files[k].name))
+                                    for k in ("native_business", "native_verified"))
+    frozen = qualification_owner.get("source_sha256")
+    require(native_owner.get("local_report") == qualification_owner.get("native_business") == business_path
+            and native_owner.get("verified_path") == qualification_owner.get("native_verified", verified_path) == verified_path
+            and isinstance(frozen, dict)
+            and frozen.get(producer) == hashlib.sha256(owner_bytes).hexdigest()
+            and frozen.get(business_path) == business_digest
+            and (verified_path not in frozen or frozen[verified_path] == hashlib.sha256(verifier_bytes).hexdigest()),
+            "Unbound native business or verifier in qualification release")
+
+
 def prerequisites(paths, case="dense", task=None):
     case = get_case(case)
     if case.configuration is not None:
@@ -312,6 +345,8 @@ def prerequisites(paths, case="dense", task=None):
                     readiness.get('context_operand_gates') == case.context_operands,
                     f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
                        '(case-bound structural capture and BF16 wire qualification/replay checks)')
+            if case.pilot_steps is None and native.get('pilot_steps') is not None:
+                raise ValueError('CP rank all exchange manifest binding: wrong case or pilot native receipt at formal timing matrix')
             _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
             require_release(case, qualification_owner, sha256(files['qualification']), 'all')
         for receipt in (native_owner, qualification_owner):
@@ -319,8 +354,10 @@ def prerequisites(paths, case="dense", task=None):
                 require(receipt.get("case") == case.name, f"{case.name}: foreign operand release owner")
                 # A terminal owner can otherwise be paired with somebody else's full-window business.
                 ordinary_capture(receipt)
-            require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
-                    and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
+            require(receipt.get("freeze_released") is True and type(receipt.get("owner_exit_code")) is int
+                    and receipt["owner_exit_code"] == 0
+                    and isinstance(receipt.get("terminal"), dict) and receipt["terminal"].get("phase") == "Succeeded"
+                    and receipt.get("image") == IMAGE,
                     "Dense overlap prerequisite is not successfully released")
         require(native["execution_completed"] and native["qualified_native_operands"]
                 and native["source_hashes_unchanged"] and native["case"] == case.name
@@ -335,6 +372,10 @@ def prerequisites(paths, case="dense", task=None):
                 and qualified["native_business_sha256"] == sha256(files["native_business"])
                 and qualified["native_directory"] == str(case.native_directory()),
                 "Dense overlap operands are not fully source-bound/qualified")
+        if case.dense_te:
+            check_frozen_native_inputs(case, files, native_owner, native_verified, qualification_owner)
+            from probe_target_model_constructors import check_qualified_attention
+            check_qualified_attention(case, native, qualified, native_owner=native_owner, native_verified=native_verified)
         qualified_target, qualified_drift = target_source_drift(qualified["source_sha256"], paths)
         require(all(qualified_target.values()), "Dense overlap qualification target source changed")
         cpu = json.loads(files["cpu_qualification"].read_text())
@@ -522,6 +563,9 @@ def released_native_reference(case, paths):
     receipts = {key: json.loads(path.read_bytes()) for key, path in native.items()}
     for receipt in receipts.values():
         ordinary_capture(receipt)
+    if case.dense_te:
+        require(all(receipts[k].get('case') == case.name for k in ('plan', 'business', 'submission')),
+                'Foreign native timing case')
     owner, verified = receipts["submission"], receipts["verified"]
     require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
             and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
@@ -684,6 +728,9 @@ def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=F
     require(verdict["rank"] == rank and verdict["passed"] and verdict["execution_completed"], "Fake capture did not complete/pass")
     if case.configuration is not None:
         require(verdict.get("case") == case.name, "Fake timing report belongs to another case")
+    if case.dense_te:
+        from probe_target_model_constructors import check_recorded_attention
+        check_recorded_attention(case, verdict)
     samples = verdict["samples"]
     require(len(samples) == case.steps, where+": incomplete full sample coverage (pilot or truncated window)")
     require(verdict["timing_mode"] == mode and verdict["warmup_steps"] == 5

@@ -187,7 +187,7 @@ def worker(rank, directory, mode, original, fault=None, pilot_steps=None):
             cp_size_a2a = ctx.cp_size_a2a = 1
             fp8 = ctx.fp8 = False
             dropout_p = ctx.dropout_p = 0.1
-            deterministic = ctx.deterministic = False
+            deterministic = ctx.deterministic = case.attention_deterministic
             use_fused_attention = ctx.use_fused_attention = True
             fused_attn_backend = 'cpu fixture'
             ctx.layer = layer
@@ -390,7 +390,7 @@ def match_structural_rows(directory, case):
     return dict(counts, ranks=len(ranks), endpoint_rows=checked)
 
 
-def check_returned_loss(directory, case, reject):
+def check_returned_loss(directory, case, reject, attention=None):
     from audit_old_dense_work import tensor_identity
     from dense_reduction_replay import DenseReductionCapture, DenseReductionReplay
     from target_dense_fake_work import compare_work
@@ -416,7 +416,7 @@ def check_returned_loss(directory, case, reject):
     replay.finish()
     assert replay.results[0]['local_input_exact'] and replay.results[0]['output_exact']
     assert tensor[0] / tensor[1] == ratio and returned_loss({}, False) == {}
-    reject('loss on non-last stage', lambda: returned_loss({'lm loss': ratio}, False), 'Invalid returned loss')
+    reject('loss on non-last stage', lambda: returned_loss({'lm loss': ratio}, False), 'Invalid returned loss dictionary for last_stage=False')
     init = dict.fromkeys(('parameter_shapes', 'optimizer_initial_state', 'scheduler_initial_state',
                           'gradient_scaling_factors', 'shared_weights', 'initial_rng_state'), {})
     fields = ('iteration forward_count backward_count finalization_count optimizer_count batches rng_before_step '
@@ -427,6 +427,8 @@ def check_returned_loss(directory, case, reject):
                            'input_gradient': tensor_identity(numerator.grad)}], collective_count=len(replay.results),
                 returned_loss=returned_loss({'lm loss': ratio}, True))
     reference = dict(init, execution_completed=True, steps=[step])
+    if case.requires_attention_readback:
+        reference['attention_setting'] = attention
     candidate = deepcopy(reference)
     candidate['steps'][0]['returned_loss'] = returned_loss({'lm loss': tensor[0] / tensor[1]}, True)
     assert compare_work(reference, candidate, case)['exact']
@@ -488,12 +490,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--directory', type=Path, required=True)
     parser.add_argument('--structural-directory', type=Path, required=True)
+    parser.add_argument('--case', help='Expected registry identity of the structural capture')
     parser.add_argument('--structural-business', type=Path, help='Released business receipt of the structural worker')
     options = parser.parse_args()
     directory = options.directory.resolve()
     rank_zero = options.structural_directory / 'samples/rank0.json'
     timing.require(rank_zero.is_file(), f'Missing measured structural capture: {rank_zero}')
     original = get_case(json.loads(rank_zero.read_bytes())['case'])
+    timing.require(options.case in (None, original.name), 'Foreign structural case')
+    from probe_target_model_constructors import checked_attention
+    startup = checked_attention(original)
+    timing.require(not original.attention_deterministic or options.structural_business is not None,
+                   'Deterministic wire gate requires the released structural business')
     structural = match_structural_rows(options.structural_directory, original)
     structural_receipt = options.structural_business or timing.TASK / f'{original.prefix}_exchanges_business_{original.native_marker}.json'
     timing.require(structural_receipt.is_file(), f'{original.name}: missing native structural receipt {structural_receipt}')
@@ -503,7 +511,9 @@ def main():
         timing.require(structural_receipt.resolve() == Path(plan['local_report']).resolve() and
                        options.structural_directory.resolve() == mirror_path(plan).resolve(), 'Foreign structural producer')
         checked_structural_release(plan)
-    recorded = json.loads(structural_receipt.read_bytes())
+    structural_bytes = structural_receipt.read_bytes()
+    structural_sha = wire.sha256(structural_bytes).hexdigest()
+    recorded = json.loads(structural_bytes)
     timing.require(recorded['case'] == original.name and recorded['execution_completed']
                    and recorded['exchanges'] == {k: structural[k] for k in ('matched_transfers', 'sent_bytes')},
                    f'{original.name}: structural capture differs from its native receipt')
@@ -514,11 +524,8 @@ def main():
                        f'{original.name}: rank {rank} structural capture differs from its native receipt')
     directory.mkdir(exist_ok=False)
     case = fixture(directory, original)
-    frozen = json.loads(original.configuration.read_bytes())
-    frozen['case'] = case.name
-    for key, value in {'--seq-length':8, '--num-attention-heads':1, '--hidden-size':2, '--micro-batch-size':2,
-                       '--global-batch-size':8}.items():
-        frozen['arguments'][frozen['arguments'].index(key)+1] = str(value)
+    from fit_wire_preparation import scaled_configuration, outcome_sources
+    frozen = scaled_configuration(original)
     case.configuration.write_text(json.dumps(frozen))
     sys.path.insert(0, str(timing.TARGET))
     # Fork after heavy imports; groups and the installed training wrappers remain process-local.
@@ -548,7 +555,12 @@ def main():
         assert drift == {'refrozen': [], 'unobserved': []}
         q = dict(passed=True, execution_completed=True, case=window.name, pilot_steps=window.pilot_steps,
                  context_manifest=cert, native_business_sha256=digest)
-        (path / 'qualification.json').write_text(json.dumps(q))
+        dispatch, = {row['layout']['deterministic'] for audit in audits.values() for step in audit['steps']
+                     for row in step['context_exchanges']}
+        q['wire_origin'] = dict(case=original.name, configuration_sha256=timing.sha256(original.configuration),
+                                structural_business_sha256=structural_sha,
+                                attention_setting=dict(startup, dispatch_deterministic=dispatch))
+        timing.write_json(path / 'qualification.json', q, exclusive=True)
         return audits, business, digest, cert, q
 
     audits, business, digest, cert, q = publish(case, directory)
@@ -558,8 +570,11 @@ def main():
     run('timed')
     run('off')
     refusals = {}
+    from fit_wire_preparation import check_refusals, refusal_diagnostics
+    expected_refusals = refusal_diagnostics(original)
     def reject(name, fn, text):
-        refusals[name] = refused(fn, text)
+        refusals[name] = refused(fn, expected_refusals[name])
+        assert text in refusals[name], (name, text, refusals[name])
     for mode, fault, diagnostic in [('strict', 'defined bit', 'defined local send differs'),
                                      ('timed', 'short invocation', 'live round 0'),
                                      ('timed', 'timed send inventory', 'rank inventory changed'),
@@ -636,15 +651,19 @@ def main():
         reject(name,lambda:wire.admit(case,altered,q,digest,0),'CP rank 0 exchange manifest binding')
     drift = check_source_drift(case, business, audits, directory, reject)
     cost = host_cost(directory, case)
-    loss = check_returned_loss(directory, case, reject)
+    loss = check_returned_loss(directory, case, reject, recorded['ranks'][0].get('attention_setting'))
     cpu_order()
     steps = business['total_rank_steps']; pilot_steps = pilot_business['total_rank_steps']
     blocks = sum(row['endpoint']['comm_func'] == 'isend' for audit in audits.values()
                  for step in audit['steps'] for row in step['context_exchanges'])
-    print(json.dumps({'passed':True,'native_steps':steps,'strict_steps':steps,'timed_steps':steps,'timing_off_steps':steps,
+    result = {**q['wire_origin'], 'scaled_configuration': frozen, 'source_sha256': outcome_sources(original), 'passed':True,'native_steps':steps,'strict_steps':steps,'timed_steps':steps,'timing_off_steps':steps,
                       'pilot_native_steps':pilot_steps,'pilot_strict_steps':pilot_steps,'blocks':blocks,'structural':structural,'loss':loss,
                       'qualification_sha256':timing.sha256(directory/'qualification.json'),'refusals':refusals,
-                      'harness_source_drift':drift, 'timed_host_cost':cost},indent=2))
+                      'harness_source_drift':drift, 'timed_host_cost':cost}
+    check_refusals(original, result)
+    path = directory / 'result.json'
+    timing.write_json(path, result, exclusive=True)
+    print(json.dumps(dict(result, result_sha256=timing.sha256(path)), indent=2))
 
 if __name__ == '__main__':
     main()

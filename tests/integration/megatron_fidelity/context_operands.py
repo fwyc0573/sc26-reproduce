@@ -110,9 +110,8 @@ class CausalPair:
         fmt = layout.get('format')
         shapes = {'bshd': [self.batch, 2, self.sequence // 2, self.heads, self.channels],
                   'sbhd': [2, self.sequence // 2, self.batch, self.heads, self.channels]}
-        if self.case.requires_attention_readback:
-            need(layout.get('deterministic') is self.case.attention_deterministic, rank, endpoint,
-                 'attention dispatch setting differs from the case')
+        need(layout.get('deterministic') is self.case.attention_deterministic, rank, endpoint,
+             'attention dispatch setting differs from the case')
         need(fmt in shapes and layout.get('k') == layout.get('v') == shapes[fmt]
              and layout.get('mask') == 'causal' and layout.get('fp8') is False
              and layout.get('a2a_size') == 1 and isinstance(layout.get('backend'), str)
@@ -156,13 +155,17 @@ def check_step(spec, rank, step, records):
         ep = row['endpoint']
         key = ep.get('pass'), ep.get('microbatch')
         expected = next(parents.get(key, iter(())), None)
-        need(ep == expected, rank, ep, f'unexpected endpoint; expected {expected}')
+        if ep != expected:
+            need(expected is not None, rank, ep, 'unexpected endpoint: extra record')
+            fields = ','.join(sorted(k for k in ep.keys() | expected.keys() if k not in ep or k not in expected or ep[k] != expected[k]))
+            need(False, rank, ep, f'unexpected endpoint ({fields}); expected {expected}')
         spec.check_layout(rank, ep, row['layout'])
         digest = row.get('raw_sha256')
         need(isinstance(digest, str) and len(digest) == 64, rank, ep, 'missing wire digest')
     for entries in parents.values():
         unused = next(entries, None)
-        need(unused is None, rank, unused, 'missing endpoint')
+        if unused is not None:
+            need(False, rank, unused, f"missing endpoint: {unused['pass']} {unused['role']} {unused['comm_func']}")
     return seal(records)
 
 
@@ -193,15 +196,18 @@ def binding(case, business, business_sha, rank, submitted=()):
     where = 'manifest binding'
     sources = business.get('context_source_sha256', {})
     paths = source_paths(case, timing.TARGET, Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages')
-    need(business.get('case') == case.name and business.get('pilot_steps') == case.pilot_steps
-         and business.get('execution_completed') and business.get('source_hashes_unchanged')
-         and business.get('qualified_native_operands') and business.get('total_rank_steps') == case.steps * case.world
-         and len(business.get('ranks', [])) == case.world, rank, where,
-         'absent, stale, structural-only, wrong case or pilot native receipt')
+    need(business.get('case') == case.name, rank, where, 'wrong case or pilot native receipt: case mismatch')
+    need(business.get('pilot_steps') == case.pilot_steps, rank, where, 'wrong case or pilot native receipt: native window mismatch')
+    need('exchanges' not in business or business.get('qualified_native_operands'), rank, where,
+         'structural exchange capture has no operand inventory')
+    need(business.get('qualified_native_operands'), rank, where, 'native operands not qualified')
+    need(business.get('execution_completed') and business.get('source_hashes_unchanged')
+         and business.get('total_rank_steps') == case.steps * case.world
+         and len(business.get('ranks', [])) == case.world, rank, where, 'incomplete native operand capture')
     gated = {str(p) for p, policy in paths.items() if policy == 'gating'}
     verdict, drift = timing.target_source_drift(sources, submitted, immutable=gated)
     for path in sorted(gated | verdict.keys()):
-        need(verdict.get(path), rank, where, f'missing or changed recorded source: {path}')
+        need(verdict.get(path), rank, where, f'missing or changed recorded source: {Path(path).name} at {path}')
     spec = protocol(case)  # Validate the config digest before interpreting its bytes.
     need(business.get('context_registration') == spec.registration, rank, where, 'native protocol or lane rule changed')
     groups = []
@@ -220,10 +226,18 @@ def binding(case, business, business_sha, rank, submitted=()):
 
 
 def admit(case, business, qualified, business_sha, rank, submitted=()):
+    where = 'manifest binding'
+    need(qualified.get('pilot_steps') == case.pilot_steps, rank, where,
+         'missing or stale wire qualification: qualification window mismatch')
     expected, drift = binding(case, business, business_sha, rank, submitted)
-    need(qualified.get('passed') and qualified.get('execution_completed') and qualified.get('case') == case.name
-         and qualified.get('pilot_steps') == case.pilot_steps and qualified.get('native_business_sha256') == business_sha
-         and qualified.get('context_manifest') == expected, rank, 'manifest binding', 'missing or stale wire qualification')
+    manifest = qualified.get('context_manifest')
+    need(isinstance(manifest, dict), rank, where, 'missing wire manifest')
+    need(qualified.get('passed') and qualified.get('execution_completed'), rank, where, 'incomplete wire qualification')
+    need(qualified.get('case') == case.name, rank, where, 'wrong case in wire qualification')
+    need(qualified.get('native_business_sha256') == business_sha, rank, where, 'stale wire qualification business digest')
+    for field in ('protocol', 'partial_local_send', 'ranks'):
+        need(manifest.get(field) == expected[field], rank, where, f'wire manifest mismatch: {field}')
+    need(manifest == expected, rank, where, 'wrong wire manifest identity or sources')
     return expected, drift
 
 
@@ -234,6 +248,11 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
         audit = audits.get(rank, {})
         need(audit.get('case') == case.name and audit.get('logical_rank') == rank
              and len(audit.get('steps', ())) == case.steps, rank, 'manifest binding', 'wrong native rank audit/window')
+    require_defined = case.requires_attention_readback and case.pilot_steps is not None
+    if case.pilot_steps is not None and not require_defined:
+        from probe_target_model_constructors import PRE_READBACK_RECORDER_SHA256, recorder_pins
+        pins = recorder_pins(cert['sources'])
+        require_defined = not pins or any(pin not in PRE_READBACK_RECORDER_SHA256 for pin in pins)
     files = set()
     for step in range(case.steps):
         wires = defaultdict(dict)
@@ -245,7 +264,7 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
                 ep = row['endpoint']
                 if ep['comm_func'] == 'isend':
                     wire = read_block(directory, row, rank)
-                    if case.is_memory_pilot:
+                    if require_defined or 'defined_sha256' in row:
                         import torch
                         from context_operand_runtime import defined_digest
                         block = torch.frombuffer(wire, dtype=getattr(torch, spec.dtype))
@@ -263,9 +282,10 @@ def qualify(case, business, audits, directory, business_sha, submitted=()):
 
 
 def require_release(case, owner, qualification_sha, rank):
-    released = (owner.get('case') == case.name and owner.get('pilot_steps') == case.pilot_steps
-                and owner.get('freeze_released') and owner.get('owner_exit_code') == 0
-                and owner.get('terminal', {}).get('phase') == 'Succeeded'
+    released = (isinstance(owner, dict) and owner.get('case') == case.name and owner.get('pilot_steps') == case.pilot_steps
+                and owner.get('freeze_released') is True
+                and type(owner.get('owner_exit_code')) is int and owner['owner_exit_code'] == 0
+                and isinstance(owner.get('terminal'), dict) and owner['terminal'].get('phase') == 'Succeeded'
                 and owner.get('qualification_sha256') == qualification_sha)
     if released:
         from target_timing_cases import check_operand_identity
@@ -323,6 +343,7 @@ def qualified_reductions(case, rank, qualified, counts):
 def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
     """Only call with the digest-bound qualification and the associated native rank."""
     manifest = qualified['context_manifest']
+    need(qualified.get('case') == manifest.get('case') == case.name, rank, 'manifest', 'foreign qualification case')
     inventory = manifest['ranks'][rank]
     need(inventory['rank'] == native_rank['rank'] == rank and inventory['audit_sha256'] == native_rank['report_sha256']
          and len(inventory['steps']) == case.steps and case.pilot_steps is None, rank, 'manifest', 'wrong native audit/window')
@@ -366,14 +387,18 @@ def audit_sends(case, rank, ordinal, records):
     """Check every strict local-send fingerprint, including the final gradient round."""
     import re
     spec = protocol(case)
-    parents = {(phase, mb): iter(ep for ep in spec.expected(rank, ordinal, phase, mb) if ep['comm_func'] == 'isend')
-               for phase in spec.rounds for mb in range(case.microbatches)}
-    for row in records:
-        ep = row['endpoint']
-        expected = next(parents.get((ep.get('pass'), ep.get('microbatch')), iter(())), None)
-        need(ep == expected and re.fullmatch('[0-9a-f]{64}', row.get('raw_sha256', '')), rank, ep,
-             'wrong strict local send, order or raw fingerprint')
-    for rows in parents.values():
-        missing = next(rows, None)
-        need(missing is None, rank, missing, 'missing strict local send')
+    from itertools import groupby, zip_longest
+    counts = dict.fromkeys(spec.rounds, 0)
+    def parent(row):
+        return row['endpoint'].get('pass'), row['endpoint'].get('microbatch')
+    for (phase, mb), rows in groupby(records, parent):
+        need(phase in counts and mb == counts[phase] and mb < case.microbatches, rank, (ordinal, phase, mb),
+             'out-of-order strict local send parent')
+        counts[phase] += 1
+        expected = (ep for ep in spec.expected(rank, ordinal, phase, mb) if ep['comm_func'] == 'isend')
+        for row, ep in zip_longest(rows, expected):
+            need(row is not None, rank, ep, 'missing strict local send')
+            need(row['endpoint'] == ep and re.fullmatch('[0-9a-f]{64}', row.get('raw_sha256', '')), rank,
+                 row['endpoint'], 'wrong strict local send, order or raw fingerprint')
+    need(all(n == case.microbatches for n in counts.values()), rank, ordinal, 'missing strict local send parent')
     return len(records)
