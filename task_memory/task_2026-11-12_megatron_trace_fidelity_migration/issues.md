@@ -6,6 +6,7 @@
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
 | 2026-11-27 | Corrections from review `c08c7635`, each checked against the source by the lead. I001 is narrowed to an optional backend the registered path does not use. I002 is withdrawn: it misread the simulator's `ep` label, which means the embedding group. The shared repair proposal is withdrawn. I003 gains the decided repair for cause A, the decided judging rule for cause B, a corrected description of where the context-parallel-2 case is refused, and a clearer line between what was observed and what was inferred. |
+| 2026-11-28 | I003: cause A (`348c552`) verified fixed on real H800 hardware during memory-pilot rung `mp1128a` across both CP1 (`rank1`, `rank2`) and CP2 (`rank2`, `rank4`) interior stages. Deterministic qualification (`cp2-deterministic-qual`) passed CPU verification and entered closure review. |
 | 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the optional placement-aware cost backend does not have
@@ -298,6 +299,8 @@ of that kernel and not a harness defect, and a bitwise replay of a default-kerne
 exist. The condition of point 2 of the decision is met. Not shown by the probe: equality across
 processes and across cards under the deterministic setting; the first deterministic recording and
 replay will show or refute it.
+
+**Live H800 verification of Cause A, 2026-11-28.** During memory-pilot rung `mp1128a` (`test_report_2026-11-28_memory_pilot_h800_rung.md`), interior pipeline stages on both CP1 (`rank1`, `rank2`, reps 0 and 1) and CP2 (`rank2`, `rank4`, rep 0) received the recorded rank-0 dataloader broadcast flags in single-GPU replay, completed 2 full training steps, passed all work-audit checks, and reported `verdict='fit'`. Cause A is verified fixed on real hardware. I003 remains open only for Cause B's multi-rank deterministic qualification on H800 (`dense_te_cp{1,2}_s4096_pp4_det`, currently in closure CPU review).
 
 **Consequence for the plan.** This is an accuracy-path defect, not a memory result, so it does not
 change the fit conclusion or the geometry. It does block the strict mode's contribution to the rung,

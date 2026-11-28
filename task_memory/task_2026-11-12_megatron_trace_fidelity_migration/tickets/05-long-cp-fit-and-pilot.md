@@ -47,13 +47,11 @@ things that must be true before the store is written.
   reader built and tested end to end on independent inputs (not yet an H800 price); memory-pilot
   implementation and all review corrections merged into `trace-fidelity-cp2-consolidation` (`34f6253`)
   after closure review `81f8cb36` (`no_findings`) and post-merge CPU verification (`test_report_2026-11-28_memory_pilot_cpu_verification.md`).
-- In progress: fresh CPU preparation and wire gate (`mp1128a`) ahead of the 24-child H800 memory-pilot rung
-  (fresh 2-step recordings for CP1 4-GPU and CP2 8-GPU, CPU qualification, distributed `off`/`nvtx`, and 16 marked single-GPU replays).
+- Measured on H800 (`mp1128a`, `test_report_2026-11-28_memory_pilot_h800_rung.md`): CP1 (`dense_te_cp1_s4096_pp4`) 12/12 `fit` **RELEASED** (single-GPU replay board peak `52,399` MiB against `81,559` MiB capacity, `29.16 GiB` headroom; `off`/`nvtx` `54,197` MiB). CP2 (`dense_te_cp2_s4096_pp4`) 8/12 released `fit` (rep 0 single-GPU replay peak `51,301` MiB, `30.26 GiB` headroom; `off`/`nvtx` `44,365` MiB), and child 21 (`rep1 rank0`, `exp-1128-060705-243803`) completed `verdict=fit` with identical peak (`51,301` MiB) but refused release due to platform `worker-init` packaging-server `ExitCode= -1` (`restartCount=1`, initiating cause `UNKNOWN`). Issue I003 Cause A (`348c552`) is verified fixed on H800 across CP1 (`rank1/rank2`) and CP2 (`rank2/rank4`) interior stages.
+- In progress: single-case CP2 memory-pilot rerun (`mp1128b`) for a clean 12/12 zero-restart CP2 release; round-2 closure `codex-review` of deterministic numerical qualification (`cp2-deterministic-qual`, CPU verified `479/8/17`, parity clean, BF16 Gloo wire proof PASS). Design review `85dfcae4` completed for the remaining screens (32 MiB 4-regime P2P benchmark, late-peer/95% regime fixes `F001`–`F005`, deterministic short operand/elapsed pilot).
 - Measured (historical, untouched): the 2026-11-26 full-depth rung's 8 distributed children fit on real hardware;
   `long_fit_pilot2.json` stays `unverified` (issue I003) and is not relabelled or reused.
-- No evidence yet: completed H800 memory-pilot single-GPU replays and interior-stage training verification (I003 Cause A),
-  deterministic numerical qualification at 4,096 tokens, the per-rank elapsed allocation bound, the 32 MiB transfer price
-  on the real topology, the regime and lane screen, the store capacity and writer-rate pilot, and the spending gate.
+- Remaining before spending gate: clean CP2 `mp1128b` release, H800 deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`), the per-rank elapsed allocation bound, the 32 MiB transfer price on the real topology, the regime and lane screen, the store capacity and writer-rate pilot, and the spending gate.
 
 Coverage for the items below follows the real geometry: the context-parallel-2 case has **four**
 context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`, one per pipeline stage, and the control has
