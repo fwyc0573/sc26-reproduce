@@ -1,0 +1,194 @@
+"""Ticket 05 preregistration and integer-nanosecond evidence rules (no CUDA imports)."""
+
+from itertools import product
+
+CASE = 'dense_te_cp2_s4096_pp4_det'
+PAIRS = tuple((i, i + 1) for i in range(0, 8, 2))
+ELEMENTS = 16_777_216
+SIZE = ELEMENTS * 2
+A, B, C, D = REGIMES = ('one_pair_one_dir', 'four_pairs_one_dir', 'one_pair_bidir', 'four_pairs_bidir')
+SPREAD_NS = 50_000
+DRIFT_PPM = 500  # rate envelope; inconsistent anchors/held-out observations veto the block
+BASIS = 'both_posts_effective_to_usable_release'
+DIRECTED = 'one charge per matched directed transfer'
+# All other NCCL_* environment variables are unset, including plugin, protocol,
+# algorithm and topology overrides. DEBUG_FILE is per acquisition, checked separately.
+TARGET_TRANSPORT = {
+    'name': 'H800_SXM-intranode-NVLink-P2P',
+    'environment': {'NCCL_P2P_LEVEL': 'NVL', 'NCCL_DEBUG': 'INFO', 'NCCL_DEBUG_SUBSYS': 'INIT,GRAPH,P2P,ENV'},
+}
+POISON = -32768
+OFFSETS = (0, 1, ELEMENTS // 2 - 1, ELEMENTS // 2, ELEMENTS - 2, ELEMENTS - 1)
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def interval(value, label):
+    require(
+        isinstance(value, (list, tuple))
+        and len(value) == 2
+        and all(type(x) is int for x in value)
+        and value[0] <= value[1],
+        f'invalid {label} interval in ns',
+    )
+    return value
+
+
+def schedule():
+    slot = 0
+    for rep, regime in product(range(3), REGIMES):
+        groups = [[p] for p in PAIRS] if regime in (A, C) else [PAIRS]
+        for pairs, orientation in product(groups, range(2 if regime in (A, B) else 1)):
+            for trial in range(-5, 10):
+                yield dict(
+                    wave_id=slot,
+                    stratum=regime,
+                    groups=list(map(list, pairs)),
+                    orientation=orientation,
+                    repetition=rep,
+                    trial=trial,
+                )
+                slot += 1
+
+
+def operation_order(rank, stratum, orientation):
+    order = ('send', 'recv') if rank % 2 == 0 else ('recv', 'send')
+    return order if stratum in (C, D) else ('send' if rank % 2 == orientation else 'recv',)
+
+
+def tokens(slot, src):
+    # Exactly reproducible 16-bit bit patterns in a BF16 wire tensor. Each offset changes
+    # with every trial and direction, without BF16 rounding.
+    coordinate = slot * 8 + src
+    return [1 + (coordinate + 5011 * i) % 32767 for i in range(len(OFFSETS))]
+
+
+def verify_tokens(actual, slot, src):
+    require(actual == tokens(slot, src), 'sentinel token mismatch (poison, stale trial, direction or offset)')
+
+
+def service_interval(posts, release, *, duration=None, error=None):
+    require(len(posts) == 2, 'need both effective posts')
+    p, q = (interval(x, 'post') for x in posts)
+    a, b = interval(release, 'release')
+    lo, hi = a - max(p[1], q[1]), b - max(p[0], q[0])
+    require(lo > 0, 'nonpositive lower service bound')
+    d = (lo + hi) // 2 if duration is None else duration
+    require(type(d) is int and lo <= d <= hi, 'duration outside service bounds')
+    worst = max(d - lo, hi - d)
+    e = worst if error is None else error
+    require(type(e) is int and worst <= e < d, 'transport clock uncertainty spans or understates service')
+    return dict(lower_ns=lo, upper_ns=hi, duration_ns=d, error_ns=e)
+
+
+def simultaneous(rows, regime, spread_ns=SPREAD_NS):
+    """Intersect unions of guaranteed kernel interiors. Never bridge a gap between kernels."""
+    require(regime in (B, D) and rows and all(r['stratum'] == regime for r in rows), 'wrong wave stratum')
+    require(len({r['wave_id'] for r in rows}) == 1, 'mixed wave identities')
+    expected = 1 if regime == B else 2
+    require(
+        len(rows) == 4 * expected
+        and all(sum(tuple(r['group']) == p for r in rows) == expected for p in PAIRS),
+        'missing or duplicate four-pair wave membership',
+    )
+    directions = [(r['src'], r['dst']) for r in rows]
+    require(
+        len(set(directions)) == len(rows) and all(sorted(k) == r['group'] for k, r in zip(directions, rows)),
+        'wrong wave direction',
+    )
+    require(regime != B or len({s % 2 for s, _ in directions}) == 1, 'mixed orientation in wave')
+    posts = [interval(p, 'post') for r in rows for p in r['post_bounds_ns']]
+    require(len(posts) == 2 * len(rows), 'missing endpoint post')
+    last = max(b for _, b in posts)
+    release = min(interval(r['release_bounds_ns'], 'release')[0] for r in rows)
+    require(last < release, 'late pair: latest post overlaps earliest release')
+    require(last - min(a for a, _ in posts) <= spread_ns, 'late pair: effective post spread')
+    overlap = [(last, release)]
+    for row in rows:
+        service = row['device_intervals_ns']
+        require(len(service) == 2, 'missing endpoint device service')
+        for endpoint in service:
+            spans = [interval(x, 'kernel interior') for x in endpoint]
+            overlap = [(max(a, c), min(b, d)) for a, b in overlap for c, d in spans if max(a, c) < min(b, d)]
+            require(overlap, 'no common device service in four-pair wave')
+    return overlap
+
+
+class ClockMap:
+    """Bound a trace clock by RAW samples. Transport uncertainty stays in integer ns."""
+
+    def __init__(self, anchors, resolution_ns, ppm=DRIFT_PPM):
+        require(
+            type(resolution_ns) is int and resolution_ns > 0 and type(ppm) is int and 0 <= ppm <= DRIFT_PPM,
+            'invalid clock resolution or drift',
+        )
+        self.resolution, self.ppm = resolution_ns, ppm
+        self.anchors = []
+        for a, b, h in anchors:
+            interval([a, b], 'NVTX clock bracket')
+            require(type(h) is int and (not self.anchors or a > self.anchors[-1][1]), 'unordered RAW anchors')
+            self.anchors.append((a, b, h - b, h - a))
+        require(len(anchors) >= 3, 'missing before/during/after RAW anchors')
+        for a, b, _, _ in self.anchors:
+            self.host((a + b) // 2)
+
+    def drift(self, ns):
+        return (ns * self.ppm + 999_999) // 1_000_000 + self.resolution
+
+    def host(self, t):
+        require(self.anchors[0][0] <= t <= self.anchors[-1][1], 'timestamp outside RAW anchors')
+        candidates = [
+            (lo - (e := self.drift(max(abs(t - a), abs(t - b)))), hi + e) for a, b, lo, hi in self.anchors
+        ]
+        lo, hi = max(v[0] for v in candidates), min(v[1] for v in candidates)
+        require(lo <= hi, 'RAW anchors contradict declared drift')
+        return [t + lo, t + hi]
+
+    def calibrate(self, training, held):
+        # Marker launch follows RAW-before and device synchronization precedes RAW-after.
+        # These inequalities bound the residual of the exported GPU-to-host map.
+        def constraint(m):
+            a, b = interval(m['gpu_ns'], 'GPU marker')
+            h, k = interval(m['raw_ns'], 'GPU marker RAW bracket')
+            lo, hi = h - self.host(a)[1], k - self.host(b)[0]
+            require(lo <= hi, 'GPU marker exceeds host bracket')
+            return a, b, lo - self.gpu_resolution_ns, hi + self.gpu_resolution_ns
+
+        require(len(training) >= 2 and held, 'missing independent held-out GPU calibration')
+        # Treat the full width of a short, resolved marker as an allowance for
+        # GPU stamp granularity. It spans distinct ticks of the exported device
+        # clock; include another ns for integer export rounding. Do not equate
+        # the host's clock_getres with resolution of a device timestamp.
+        extents = [
+            b - a for marker in [*training, *held] for a, b in [interval(marker['gpu_ns'], 'GPU marker')]
+        ]
+        require(min(extents) > 0, 'unresolved GPU marker timestamps')
+        self.gpu_resolution_ns = max(extents) + 1
+        self.gpu_anchors = list(map(constraint, training))
+        self.held_slack = [0, 0]
+        for m in held:
+            a, b, lo, hi = constraint(m)
+            left, right = self.residual(a), self.residual(b)
+            require(left[1] >= lo and right[0] <= hi, 'held-out GPU calibration residual exceeds bound')
+            # A weak held-out bracket must not be mistaken for precise validation.
+            self.held_slack = [max(self.held_slack[0], left[0] - lo), max(self.held_slack[1], hi - right[1])]
+
+    def residual(self, t):
+        require(
+            min(a for a, *_ in self.gpu_anchors) <= t <= max(b for _, b, *_ in self.gpu_anchors),
+            'timestamp outside GPU calibration',
+        )
+        bounds = [
+            (lo - (e := self.drift(max(abs(t - a), abs(t - b)))), hi + e) for a, b, lo, hi in self.gpu_anchors
+        ]
+        return interval([max(v[0] for v in bounds), min(v[1] for v in bounds)], 'GPU calibration residual')
+
+    def gpu(self, t):
+        lo, hi = [x + y for x, y in zip(self.host(t), self.residual(t))]
+        return [
+            lo - self.held_slack[0] - self.gpu_resolution_ns,
+            hi + self.held_slack[1] + self.gpu_resolution_ns,
+        ]

@@ -90,17 +90,94 @@ def wait_activity(conn, process_id, call, reason):
     return dict(call=call,context=ctx,device=dev,event=event,stream=stream)
 
 
-def check_record_stream(conn, pid, call, ctx, dev, stream, reason):
-    # Some APIs export their source stream. Contradictory evidence still refuses the
-    # chain; neither the presence of this row nor its event ID selects a record or wait.
+def record_activities(conn, pid, call):
     table = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT'
-    if columns(conn,table):
-        observed = list(conn.execute(f'select contextId,deviceId,streamId from {table} '
-                                    'where globalPid=? and correlationId=?', (pid,call['corr'])))
-        need(not observed or observed == [(ctx,dev,stream)], reason)
+    if not columns(conn, table):
+        return []
+    event = 'eventId' if 'eventId' in columns(conn, table) else 'null'
+    return list(conn.execute(f'select contextId,deviceId,streamId,{event} from {table} '
+                             'where globalPid=? and correlationId=?', (pid,call['corr'])))
 
 
-def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id):
+class EventRecordings:
+    """Which recording of a reusable CUDA event could have supplied a wait?"""
+
+    def __init__(self, conn, pid):
+        self.events = defaultdict(list)
+        self.instances = {}
+        self.producers = defaultdict(set)
+        self.wait_instances = {}
+        table = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT'
+        cols = columns(conn, table)
+
+        def instance_column(cols):
+            return next((c for c in ('cudaEventSyncId', 'eventSyncId') if c in cols), 'null')
+
+        def valid(instance):
+            return type(instance) is int and instance >= 0 and instance != 0xffffffff
+
+        instance = instance_column(cols)
+        if 'eventId' not in cols and instance == 'null':
+            return
+        times = defaultdict(list)
+        for api in ('CUPTI_ACTIVITY_KIND_RUNTIME', 'CUPTI_ACTIVITY_KIND_DRIVER'):
+            if columns(conn, api):
+                for corr, tid, a, b in conn.execute(
+                    f'select a.correlationId,a.globalTid,a.start,a.end from {api} a join StringIds s on s.id=a.nameId '
+                    "where (a.globalTid & ?)=? and s.value like '%EventRecord%'", (~breakdown.GLOBAL_TID_LOCAL_MASK, pid)
+                ):
+                    times[corr].append((tid, a, b))
+        event = 'eventId' if 'eventId' in cols else 'null'
+        for corr, ctx, eid, inst in conn.execute(
+            f'select correlationId,contextId,{event},{instance} from {table} where globalPid=?', (pid,)
+        ):
+            if valid(inst):
+                self.instances[corr] = inst
+                self.producers[ctx, inst].add(corr)
+            if eid is not None:
+                # An orphan has no host interval that could exclude it from the gap.
+                for tid, a, b in times.get(corr, [(None, None, None)]):
+                    self.events[ctx, eid].append((corr, tid, a, b))
+        sync = 'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'
+        instance = instance_column(columns(conn, sync))
+        if instance != 'null':
+            self.wait_instances = {corr: inst for corr, inst in conn.execute(
+                f'select correlationId,{instance} from {sync} where globalPid=?', (pid,)
+            ) if valid(inst)}
+
+    def prove_source(self, rec, wait):
+        ctx, event, call = wait['context'], wait['event'], wait['call']
+        corr = rec['corr']
+        need(event is not None and event >= 0 and event != 0xffffffff, 'missing waited event identity')
+        need(rec['end'] <= call['start'], 'unordered event record and wait')
+        source, consumed = self.instances.get(corr), self.wait_instances.get(call['corr'])
+        if consumed is not None:
+            need(not (self.producers[ctx, consumed] - {corr}) and source in (None, consumed),
+                 'wait identifies a different event recording instance')
+        exact = consumed is not None and source == consumed
+        for other, tid, a, b in self.events[ctx, event]:
+            if (other, tid, a, b) == (corr, rec['tid'], rec['start'], rec['end']):
+                continue
+            if (b is not None and b < rec['start']) or (a is not None and a > call['end']):
+                continue
+            # Exact identity can resolve concurrent submissions. A definite intervening
+            # overwrite contradicts even an apparent match in a corrupt export.
+            need(exact and not (a is not None and b is not None and rec['end'] < a <= b < call['start']),
+                 f'overwritten or ambiguous event recording: context {ctx}, event {event}')
+
+
+def check_record_stream(conn, pid, call, ctx, dev, stream, reason, *, wait=None):
+    # The flagged PyTorch record can be anonymous. An explicit contradiction
+    # with its scope-owned wait is never evidence for that fallback.
+    observed = record_activities(conn, pid, call)
+    if observed:
+        rc, rd, src, eid = one(observed, reason)
+        need((rc, rd, src) == (ctx, dev, stream), reason)
+        if wait is not None and eid is not None:
+            need(eid == wait['event'], reason + ' or event')
+
+
+def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id, recordings):
     pid = breakdown.derive_global_pid(group['tid'])
     need(columns(conn,'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION'), 'missing Work wait activity')
     ctx,dev,stream = one({(k['context'],k['device'],k['stream']) for k in kernels}, 'ambiguous NCCL stream')
@@ -117,7 +194,8 @@ def event_chain(conn, group, drain, kernels, apis, remote, blocking, process_id)
     need(wait['device']==dev, 'drain wait and grouped Work have different CUDA device IDs')
     need(wait['stream'] == one({r['stream'] for r in remote},'ambiguous remote stream') != stream,
          'drain does not wait on consuming stream')
-    check_record_stream(conn,pid,rec,ctx,dev,stream,'wrong grouped Work record stream')
+    check_record_stream(conn,pid,rec,ctx,dev,stream,'wrong grouped Work record stream',wait=wait)
+    recordings.prove_source(rec, wait)
     record = dict(call=rec,context=ctx,device=dev,stream=stream,stamp=None)
     lo = max(max(k['end_ns'] for k in kernels),rec['start'])
     # First device use on the waiting stream is a causal upper bound, never the host return of wait().
@@ -182,7 +260,7 @@ def join_event(conn, row, drain_wait, process_id):
     return dict(context=ctx,device=dev,event=activity['event'],source=src,destination=dst,record=rec['corr'],wait=wait['corr'])
 
 
-def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, orphans):
+def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, orphans, recordings):
     f = inv['fields']
     children = [r for r in marks if r is not inv and contained(r,inv)]
     by = defaultdict(list)
@@ -282,7 +360,7 @@ def extract(conn, sample, trial, rank, inv, marks, commands, settings, clock, or
         priorities = {str(s):one({p for (p,) in conn.execute('select priority from TARGET_INFO_CUDA_STREAM '
             'where processId=? and contextId=? and streamId=?',(pid,ctx,s))},'unknown stream priority') for s in streams}
         row['priorities'] = priorities
-        row['completion'] = event_chain(conn,group,drain,kernels,apis,roles['partial.1'],settings['blocking_wait'],pid)
+        row['completion'] = event_chain(conn,group,drain,kernels,apis,roles['partial.1'],settings['blocking_wait'],pid,recordings)
         rec = row['completion']['record']
         need(all((k['device'],k['context'])==(rec['device'],rec['context']) for k in kernels+work), 'ambiguous CUDA context')
         row['join_event'] = join_event(conn,row,row['completion']['wait'],pid)
@@ -303,6 +381,7 @@ def profile(path, plan, rank, native):
         commands = [r for name,r in scopes if name=='cmd_trace']
         invs = [r for r in marks if r['fields']['event']=='invocation']
         require(len(invs)==len(trials) and {int(r['fields']['slot']) for r in invs}==trials.keys(), 'missing/extra trial identity')
+        recordings = EventRecordings(conn, breakdown.derive_global_pid(invs[0]['tid']))
         require(all(sum(contained(r,i) for i in invs)==1 for r in marks), 'unowned or overlapping diagnostic scope')
         output = []
         problem = None
@@ -336,5 +415,5 @@ def profile(path, plan, rank, native):
                     dict(cmd_uid=f['uid'],op='forward_step',rank=str(rank),stage=str(t['stage']),iter=str(t['step'])).items()),
                     'wrong or ambiguous native parent')
             output.append(extract(conn,samples.get(inv['start']),t,rank,inv,marks,commands,settings,native['clock'][str(t['slot'])],
-                                  problem))
+                                  problem,recordings))
         return output

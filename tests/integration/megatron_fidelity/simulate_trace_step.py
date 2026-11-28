@@ -161,6 +161,14 @@ def context_prices(case, spec, *, price_domain='H800_SXM'):
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
              pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None, price_domain="H800_SXM"):
     """Execute every rank with the registry's strict overlap assertion."""
+    return _run_scheduler(trace_directory, schedule_directory, world_size=world_size, local_size=local_size,
+                          pp_size=pp_size, tp_size=tp_size, exp_size=exp_size, microbatches=microbatches,
+                          case=case, context_sample=context_sample, price_domain=price_domain, prices=context_prices)
+
+
+def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_size, pp_size, tp_size, exp_size,
+                   microbatches, case, context_sample, price_domain, prices):
+    """Shared scheduler; the numerical entry point above always uses the ordinary evidence reader."""
     case = get_case(case)
     overlap_mode = "on" if case.overlap_grad_reduce else "off"
     nccl_comm.set_gpus_per_machine(local_size)
@@ -187,7 +195,7 @@ def simulate(trace_directory, schedule_directory, *, world_size, local_size,
         spec = json.loads(context_sample.read_text())
         if spec['case'] != case.name or [r['rank'] for r in spec['ranks']] != list(range(case.world)):
             raise ValueError("Context sample does not belong to the selected case/ranks")
-        bound = context_prices(case, spec, price_domain=price_domain)
+        bound = prices(case, spec, price_domain=price_domain)
         if bound is not None:
             spec['budget_cells'] = bound.cells
         traces = {}
