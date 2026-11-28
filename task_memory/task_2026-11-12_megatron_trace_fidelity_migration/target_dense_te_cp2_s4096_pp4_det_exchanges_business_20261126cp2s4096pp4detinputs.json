@@ -1,0 +1,702 @@
+{
+  "case": "dense_te_cp2_s4096_pp4_det",
+  "execution_completed": true,
+  "qualified_native_operands": false,
+  "configuration_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/fit_preparation/dense_te_cp2_s4096_pp4_det/screen-v4/target_dense_te_cp2_s4096_pp4_det_exchange_cpu_20261126cp2s4096pp4detinputs.json",
+  "configuration_report_sha256": "eb53128edd2296cc87ab703d483e2236dbde565883a24bef98ccca75ff52edf7",
+  "configuration_sha256": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "deterministic_backward": false,
+  "worker_node": "gpu-h800-0058.host.platform.shaipower.com",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-0c76311e-dd41-b26c-0d4c-367ac7820549)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-5b243eb3-6e5f-829c-089d-f269a65a3b02)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-fe16e65e-5bc2-fc28-ada6-66d354dfe771)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-cbd2a5d1-67d1-c0f4-0002-3af59358515f)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-d0a83497-a86d-2c33-0351-aa9700abef90)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-92b872b2-3500-6107-ece7-efca6787f4b2)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-e4133dbd-b2f0-1bd4-f647-1b514d1c183e)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-beb80142-241e-23a8-fb1d-eabb17f27cb4)"
+  ],
+  "commands": [
+    {
+      "case": "dense_te_cp2_s4096_pp4_det",
+      "world_size": 8,
+      "steps": 15,
+      "microbatches": 4,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs",
+      "training_arguments": [
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "4096",
+        "--max-position-embeddings",
+        "4096",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "15",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "4",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp2-s4096-pp4-det-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "2"
+      ],
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "8",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples",
+        "--warmup-steps",
+        "14",
+        "--timing-mode",
+        "on",
+        "--case",
+        "dense_te_cp2_s4096_pp4_det",
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "4096",
+        "--max-position-embeddings",
+        "4096",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "15",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "4",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp2-s4096-pp4-det-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "2"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank0.json",
+          "report_sha256": "eb1936dbc6bbab1ec2a5377eb0020167c3cdb64152d0ae0a19e0326740d88633",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank0.txt",
+          "trace_sha256": "0b55fa409eeb3c08ca39c69907a8ac2ac8239ea12714c31c80489085a896011a",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "rank": 1,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank1.json",
+          "report_sha256": "040f7c8042e76a220d235c554ecc6673b2a3301e19754a9e99a624d3f81c242f",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank1.txt",
+          "trace_sha256": "62aaa48767436bd6b64debbfa568722bbc2d5cdc627368dd7bcbf860c560b2d5",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "rank": 2,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank2.json",
+          "report_sha256": "81cef72c2ec9cc6b8b57ae6f886f8dea18aca214e9d2f11b7135e1028118ace1",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank2.txt",
+          "trace_sha256": "c394ab8567cd8dc94deb083b01c43cee0b0c4b6cf86f9ba80525f6e73f93f855",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "rank": 3,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank3.json",
+          "report_sha256": "7ba17e1077bf3e1bc2fa88b15a356fdfd762114d702d304038bf87f2d9d094a5",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank3.txt",
+          "trace_sha256": "4a0a5d5a29a6f6adc99674e5e126439b6754ddd0f37a196f7ebb75dd29324edc",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "rank": 4,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank4.json",
+          "report_sha256": "8945acc92058f504c6b543ba160db7d42d0b9f0c569104961823c11881563fd4",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank4.txt",
+          "trace_sha256": "21543e7e98ac9af4a4dcd3505a280045b6f74ac40ac4fbc2c09e5b19f1025e0d",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "rank": 5,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank5.json",
+          "report_sha256": "2f6330fee431f2d3e35a3ec4d0c7bbe5e7ecab31051e57be1a7bb232b61b120e",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank5.txt",
+          "trace_sha256": "00cdde136e3a28acab5e6f78e2ec20191651e036fa72a8a0efe989cab32fae0f",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              4,
+              5
+            ]
+          ]
+        },
+        {
+          "rank": 6,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank6.json",
+          "report_sha256": "2351cba2012a7ae544cf29fa1fd2d0c6f56a0394c97ca928aeecc31eb4129927",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank6.txt",
+          "trace_sha256": "5c594a46367a8f162740f7957333582670ea23e0e3a63d69df2bcbfd988a9d6e",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              6,
+              7
+            ]
+          ]
+        },
+        {
+          "rank": 7,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank7.json",
+          "report_sha256": "a70518057293b25889e83697a29b87ad93487f35d6531abe22fefcfcc3c8d578",
+          "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank7.txt",
+          "trace_sha256": "bb8a7dae316fb7f08673fc9e365025d2627694e2f76423374ffbfb85be02cfa0",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "context_attention": {
+            "cp_comm_type": "p2p",
+            "num_query_groups": 32,
+            "kv_channels": 128
+          },
+          "bucket_groups": [
+            [
+              6,
+              7
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "One native training run, final step traced. CP launch endpoints and dense bucket membership; no operand qualification or timing claim.",
+  "attention_setting": {
+    "environment": "0",
+    "torch_deterministic": false
+  },
+  "exchanges": {
+    "matched_transfers": 768,
+    "sent_bytes": 25769803776
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank0.json",
+      "report_sha256": "eb1936dbc6bbab1ec2a5377eb0020167c3cdb64152d0ae0a19e0326740d88633",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank0.txt",
+      "trace_sha256": "0b55fa409eeb3c08ca39c69907a8ac2ac8239ea12714c31c80489085a896011a",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "rank": 1,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank1.json",
+      "report_sha256": "040f7c8042e76a220d235c554ecc6673b2a3301e19754a9e99a624d3f81c242f",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank1.txt",
+      "trace_sha256": "62aaa48767436bd6b64debbfa568722bbc2d5cdc627368dd7bcbf860c560b2d5",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "rank": 2,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank2.json",
+      "report_sha256": "81cef72c2ec9cc6b8b57ae6f886f8dea18aca214e9d2f11b7135e1028118ace1",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank2.txt",
+      "trace_sha256": "c394ab8567cd8dc94deb083b01c43cee0b0c4b6cf86f9ba80525f6e73f93f855",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "rank": 3,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank3.json",
+      "report_sha256": "7ba17e1077bf3e1bc2fa88b15a356fdfd762114d702d304038bf87f2d9d094a5",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank3.txt",
+      "trace_sha256": "4a0a5d5a29a6f6adc99674e5e126439b6754ddd0f37a196f7ebb75dd29324edc",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "rank": 4,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank4.json",
+      "report_sha256": "8945acc92058f504c6b543ba160db7d42d0b9f0c569104961823c11881563fd4",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank4.txt",
+      "trace_sha256": "21543e7e98ac9af4a4dcd3505a280045b6f74ac40ac4fbc2c09e5b19f1025e0d",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 5,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank5.json",
+      "report_sha256": "2f6330fee431f2d3e35a3ec4d0c7bbe5e7ecab31051e57be1a7bb232b61b120e",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank5.txt",
+      "trace_sha256": "00cdde136e3a28acab5e6f78e2ec20191651e036fa72a8a0efe989cab32fae0f",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "rank": 6,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank6.json",
+      "report_sha256": "2351cba2012a7ae544cf29fa1fd2d0c6f56a0394c97ca928aeecc31eb4129927",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank6.txt",
+      "trace_sha256": "5c594a46367a8f162740f7957333582670ea23e0e3a63d69df2bcbfd988a9d6e",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    {
+      "rank": 7,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank7.json",
+      "report_sha256": "a70518057293b25889e83697a29b87ad93487f35d6531abe22fefcfcc3c8d578",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_exchanges_20261126cp2s4096pp4detinputs/samples/rank7.txt",
+      "trace_sha256": "bb8a7dae316fb7f08673fc9e365025d2627694e2f76423374ffbfb85be02cfa0",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "context_attention": {
+        "cp_comm_type": "p2p",
+        "num_query_groups": 32,
+        "kv_channels": 128
+      },
+      "bucket_groups": [
+        [
+          6,
+          7
+        ]
+      ]
+    }
+  ],
+  "total_rank_steps": 120,
+  "source_hashes_unchanged": true
+}

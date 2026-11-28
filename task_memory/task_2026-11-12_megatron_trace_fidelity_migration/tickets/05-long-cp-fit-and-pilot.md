@@ -48,11 +48,11 @@ things that must be true before the store is written.
   implementation and all review corrections merged into `trace-fidelity-cp2-consolidation` (`34f6253`)
   after closure review `81f8cb36` (`no_findings`) and post-merge CPU verification (`test_report_2026-11-28_memory_pilot_cpu_verification.md`).
 - Measured on H800 (`mp1128a` + `mp1128b`, `test_report_2026-11-28_memory_pilot_h800_rung.md`): **both cases 12/12 `fit` RELEASED** (default-kernel memory pilot only, `qualified_native_operands=False`, zero restarts). CP1 (`dense_te_cp1_s4096_pp4`, `mp1128a`) worst single-GPU replay board peak `52,399.0` MiB against `81,559.0` MiB capacity (`28.48 GiB` headroom; `off`/`nvtx` `54,197.0` MiB). CP2 (`dense_te_cp2_s4096_pp4`, `mp1128b`, SHA-256 `52f51fd7...`) worst single-GPU replay board peak `51,301.0` MiB (`29.55 GiB` headroom; `off`/`nvtx` `44,365.0` MiB), identical across both repetitions. Issue I003 Cause A (`348c552`) is verified fixed on H800 across CP1 (`rank1/rank2`) and CP2 (`rank2/rank4`) interior stages.
-- CPU-verified and committed (`89c89eb`, `test_report_2026-11-28_deterministic_qualification_cpu.md`): deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`, `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`, 5 review rounds closed, `510/8/17` parity, 8-process BF16 Gloo wire proof PASS). Ready to merge into `trace-fidelity-cp2-consolidation` and run on H800.
-- In progress: H800 deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`); Ticket 05 Slice A (`t05-p2p-32mib`, 32 MiB 4-regime P2P benchmark + `F005` + sensitivity runner, CPU verified `48 passed`) in `codex-review` (`c1030054`); Ticket 05 Slice C (`t05-operand-pilot`, short operand pilot & `<= 105 min` elapsed bounds) in `codex-implement` (`e2ad8585`).
+- **Closed on H800 (`test_report_2026-11-28_deterministic_qualification_h800.md`, `long_fit_pilot2_det_rung.json`)**: deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`, `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`) **released `verdict="fit"` for both cases** (29/29 RJobs `Succeeded`, zero restarts). All 16/16 exact zero-tolerance strict single-GPU replays (CP1 ranks `0,1,2,3`, worst board peak `52,243.0` MiB / `28.63 GiB` headroom; CP2 ranks `0,2,4,7`, worst board peak `51,555.0` MiB / `29.30 GiB` headroom, identical across both repetitions) passed bit-for-bit, **closing Issue I003** and producing the 15-step deterministic structural capture (`exp-1128-163014-810934`, `passed=True`).
+- In progress (parallel worktrees): Ticket 05 Slice A (`t05-p2p-32mib`, R6 closing `4c4daf62` `F030`–`F036` ahead of fresh `h800_1128b` acquisition); Slice B (`t05-late-peer`, R2 closing `40143aab` `F001`–`F013`); Slice C (`t05-operand-pilot`, R6 closing `d5d08c5d` `F001`–`F006`).
 - Measured (historical, untouched): the 2026-11-26 full-depth rung's 8 distributed children fit on real hardware;
-  `long_fit_pilot2.json` stays `unverified` (issue I003) and is not relabelled or reused.
-- Remaining before spending gate: H800 deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`, closes I003), the 32 MiB transfer price on the real topology (Slice A), the regime and lane screen (Slice B), the store capacity / writer-rate pilot and per-rank elapsed allocation bounds (Slice C), and the spending gate.
+  `long_fit_pilot2.json` stays `unverified` (SHA-256 `840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`) and is not relabelled or reused.
+- Remaining before spending gate: fresh 8×H800 32 MiB P2P acquisition (`h800_1128b`, Slice A), H800 deterministic regime/lane screen (Slice B), H800 short deterministic operand pilot & `<= 105 min` elapsed allocation bounds (Slice C), and the spending gate evaluation.
 
 Coverage for the items below follows the real geometry: the context-parallel-2 case has **four**
 context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`, one per pipeline stage, and the control has
@@ -257,7 +257,7 @@ seeing it:
       The transport term came from actual 2 MiB POSIX pipe transfers timed on one clock, not from an
       extrapolation to 32 MiB, so this exercise carries no H800 price and no long-sequence
       measurement. Those remain with tickets 07 and 08.
-- [ ] The fit screen above is measured and published for both cases. On failure the model is
+- [x] The fit screen above is measured and published for both cases. On failure the model is
       reduced symmetrically on both pipeline stages, in both cases, under new names, preserving the
       token floor, the width, head and feed-forward geometry, dtype, mask, transport, optimizer and
       schedule. Recomputation, optimizer sharding and sequence parallelism are not touched, because
@@ -285,6 +285,24 @@ seeing it:
       and native gradients are not bitwise repeatable at 4,096 tokens, so the replay's bitwise
       gradient check cannot pass. This box stays open until the strict children rerun and the rung
       reads `fit`; the threshold is not relaxed to close it.
+
+      **Satisfied 2026-11-28 under the 2026-11-27 judging rule (`requirements.md`).** Both legs of
+      the split fit-and-qualification screen are now measured and released `verdict="fit"` on H800
+      with zero restarts and zero tolerance relaxation:
+      1. Default-kernel memory evidence (`test_report_2026-11-28_memory_pilot_h800_rung.md`):
+         `dense_te_cp1_s4096_pp4` (`mp1128a`, `12/12` `fit`, worst single-GPU replay board peak
+         `52,399.0 MiB` vs `81,559.0 MiB` cap) and `dense_te_cp2_s4096_pp4` (`mp1128b`, `12/12`
+         `fit`, worst single-GPU replay board peak `51,301.0 MiB` vs `81,559.0 MiB` cap).
+      2. Deterministic strict numerical qualification (`test_report_2026-11-28_deterministic_qualification_h800.md`,
+         `long_fit_pilot2_det_rung.json`, `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`): 29/29 RJobs
+         `Succeeded` with zero restarts; both `dense_te_cp1_s4096_pp4_det` (worst replay board peak
+         `52,243.0 MiB`, `28.63 GiB` headroom) and `dense_te_cp2_s4096_pp4_det` (worst replay board
+         peak `51,555.0 MiB`, `29.30 GiB` headroom) released `verdict="fit"` with all 16/16 exact
+         zero-tolerance strict single-GPU replays passing bit-for-bit across both repetitions,
+         closing Issue I003.
+      Historical `long_fit_pilot2.json` remains `unverified` and byte-identical
+      (SHA-256 `840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`); default-kernel
+      and deterministic receipts do not substitute for one another.
 - [ ] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
       named owner with its own evidence, separate from the memory screen. It covers every rank and
       every unit the long case will actually schedule, including the cold profiled replay and the

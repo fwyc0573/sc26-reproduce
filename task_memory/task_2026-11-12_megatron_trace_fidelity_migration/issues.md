@@ -7,6 +7,7 @@
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
 | 2026-11-27 | Corrections from review `c08c7635`, each checked against the source by the lead. I001 is narrowed to an optional backend the registered path does not use. I002 is withdrawn: it misread the simulator's `ep` label, which means the embedding group. The shared repair proposal is withdrawn. I003 gains the decided repair for cause A, the decided judging rule for cause B, a corrected description of where the context-parallel-2 case is refused, and a clearer line between what was observed and what was inferred. |
 | 2026-11-28 | I003: cause A (`348c552`) verified fixed on real H800 hardware during memory-pilot rung `mp1128a` across both CP1 (`rank1`, `rank2`) and CP2 (`rank2`, `rank4`) interior stages. Deterministic qualification (`cp2-deterministic-qual`) passed CPU verification and entered closure review. |
+| 2026-11-28 | I003 **closed** on real H800 hardware (`test_report_2026-11-28_deterministic_qualification_h800.md`): 29/29 RJobs succeeded with zero restarts; both `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det` released `verdict="fit"` with 16/16 exact zero-tolerance bit-for-bit strict single-GPU replays across both repetitions and interior/boundary stages under `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`. |
 | 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the optional placement-aware cost backend does not have
@@ -94,14 +95,7 @@ degree above 1, not context parallelism.
 
 ## I003: every strict single-GPU replay child fails at four pipeline stages
 
-**Status:** open, found 2026-11-26; both causes are now identified. Cause A (interior stages never
-start training) is repaired and tested on CPU in commit `348c552`; it is not yet shown on a card.
-Cause B (first and last stage) is located by the one-card probe of 2026-11-27: the default attention
-backward of Transformer Engine does not repeat at 4,096 tokens, and the deterministic setting does
-(see "Probe result" under cause B). The judging rule decided on 2026-11-27 applies: memory evidence
-from the memory pilot on the default kernel, numerical qualification on the deterministic setting.
-The issue closes when the memory-pilot rung completes on cards and a deterministic recording replays
-exactly.
+**Status:** **closed 2026-11-28** on real H800 hardware (`test_report_2026-11-28_deterministic_qualification_h800.md`). Both default-kernel memory pilots (`mp1128a` CP1 + `mp1128b` CP2, 12/12 `fit` each) and both deterministic numerical qualification screens (`dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det`, 12/12 `fit` each, 16/16 exact zero-tolerance strict single-GPU replays across interior and boundary stages, 29/29 RJobs `Succeeded`, zero restarts) completed and published `verdict="fit"`. Historical `long_fit_pilot2.json` remains untouched (`unverified`).
 
 **What was observed.** The memory screen runs three measurement modes. The two distributed modes pass
 and the strict mode fails, in all eight of its children:

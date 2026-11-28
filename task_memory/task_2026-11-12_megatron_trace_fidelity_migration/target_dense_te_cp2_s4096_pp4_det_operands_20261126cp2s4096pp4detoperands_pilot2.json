@@ -1,0 +1,2869 @@
+{
+  "scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
+  "execution_completed": true,
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "chunk_elements": 4194304,
+  "native_business_sha256": "0124e8c4c00d31067610628c0e678aa4af4a77218cd47e083a182c4497788c71",
+  "dataloader_flags_sent": [
+    1,
+    1,
+    1
+  ],
+  "initial_states": [
+    {
+      "rank": 0,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank0.pt",
+      "bytes": 11025291653,
+      "mtime_ns": 1795865109362806815,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 1,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank1.pt",
+      "bytes": 11025291653,
+      "mtime_ns": 1795865109912019112,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 2,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank2.pt",
+      "bytes": 9666335481,
+      "mtime_ns": 1795865105997482940,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 3,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank3.pt",
+      "bytes": 9666335481,
+      "mtime_ns": 1795865106176397162,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 4,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank4.pt",
+      "bytes": 9666335609,
+      "mtime_ns": 1795865105773067482,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 5,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank5.pt",
+      "bytes": 9666335609,
+      "mtime_ns": 1795865105960988495,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 6,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank6.pt",
+      "bytes": 10924678375,
+      "mtime_ns": 1795865109463410130,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 7,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/initial/rank7.pt",
+      "bytes": 10924678375,
+      "mtime_ns": 1795865109495100743,
+      "model_optimizer_rng_scheduler_exact": true
+    }
+  ],
+  "reductions": [
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1837531136
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        0,
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        14,
+        14
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        2,
+        2,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        4,
+        3,
+        3,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        5,
+        4,
+        4,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6,
+        5,
+        5,
+        18
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        0,
+        1
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1837531136
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        0,
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        14,
+        14
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        2,
+        2,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        4,
+        3,
+        3,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        5,
+        4,
+        4,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        1,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        2,
+        2,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        4,
+        3,
+        3,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        5,
+        4,
+        4,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6,
+        5,
+        5,
+        18
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        1,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1,
+        13
+      ],
+      "shape": [
+        51200,
+        4096
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        3,
+        2,
+        2,
+        15
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "MIN",
+      "peer_ordinals": [
+        4,
+        3,
+        3,
+        16
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.int32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        5,
+        4,
+        4,
+        17
+      ],
+      "shape": [
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1611038720
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        2,
+        3
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1611038720
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        4,
+        5
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1611038720
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        4,
+        5
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        0,
+        0
+      ],
+      "shape": [
+        1611038720
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 7,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 8,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 9,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 10,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 11,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 12,
+      "members": [
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        12,
+        12
+      ],
+      "shape": [
+        1820762112
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 19,
+      "members": [
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        19,
+        19
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 6,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 7,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 8,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 9,
+      "members": [
+        6
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 10,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 11,
+      "members": [
+        6
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 12,
+      "members": [
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        12,
+        12
+      ],
+      "shape": [
+        1820762112
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 18,
+      "members": [
+        6,
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        18,
+        18
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 0,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 1,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 2,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 3,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 4,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 5,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 6,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 7,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 8,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 9,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 10,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 0,
+      "ordinal": 11,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 0,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        0
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 1,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        1
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 2,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        2
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 3,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        3
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 4,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        4
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 5,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        5
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 6,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        6
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 7,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        7
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 8,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        8
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 9,
+      "members": [
+        7
+      ],
+      "op": "MAX",
+      "peer_ordinals": [
+        9
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 10,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        10
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    },
+    {
+      "step": 1,
+      "ordinal": 11,
+      "members": [
+        7
+      ],
+      "op": "SUM",
+      "peer_ordinals": [
+        11
+      ],
+      "shape": [
+        2048,
+        1
+      ],
+      "dtype": "torch.float32",
+      "original_inputs_exact": true,
+      "completed_outputs_exact": true
+    }
+  ],
+  "pipeline": [
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 0,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank0_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 1,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank1_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 0,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank2_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 2,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank2_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 1,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank3_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 3,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank3_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 2,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank4_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 4,
+      "peer": 6,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank4_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 3,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank5_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 5,
+      "peer": 7,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "grad",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/grad_to_rank5_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 6,
+      "peer": 4,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank6_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter0_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter0_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter0_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 0,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter0_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 0,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter1_mb0.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 1,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter1_mb1.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 2,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter1_mb2.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    },
+    {
+      "rank": 7,
+      "peer": 5,
+      "step": 1,
+      "microbatch": 3,
+      "kind": "activation",
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/pipeline/activation_to_rank7_iter1_mb3.pt",
+      "bytes": 16778793,
+      "receive_and_peer_send_exact": true
+    }
+  ],
+  "attention_settings": [
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "environment": "0",
+      "torch_deterministic": false,
+      "modules": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "context_manifest": {
+    "protocol": "p2p_causal_bf16_cp2",
+    "partial_local_send": {
+      "when": {
+        "pass": "backward",
+        "role": "dkv",
+        "round": 1
+      },
+      "source_group_index": 1,
+      "half_axis": {
+        "sbhd": 1,
+        "bshd": 2
+      },
+      "defined_half": 0
+    },
+    "case": "dense_te_cp2_s4096_pp4_det",
+    "pilot_steps": 2,
+    "sources": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operands.py": "835330f9f0f83f435186252fd19840d5ed1fc043cd61f5e5165b4b221a8d0bd5",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operand_runtime.py": "2dcb3b404903d7478652e89fcd6113df69143e35359fcb8db9ec1a08da0abfc4",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "f1ce4e5af70aa11f3735826745286fe1eb611afcb192400bac99cd20e7edf698",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py": "d7398ba16fc8d82041b3af5a12962b0bb92783a9793547d523e53f5a87f33bcb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "72b1d312199eb9e97de91060dd6aebd7f06753025ecc91cc5c7e427aefc10bf9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "9f2bc419200d767d6b4dd82653897e0c856bbc59ffa74a21bceb316d930ecc38",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py": "d733b3689cbc59e862b10b39f1436b3ef359ad2d94beddf79f7de7687c10cb28",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_replay.py": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dataloader_flags.py": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2_s4096_pp4_det.json": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py": "6d899518b49922b5a7f09e8bb9a88d26f7980e8c5720f970d19aca9be5831ecf",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803"
+    },
+    "native_business_sha256": "0124e8c4c00d31067610628c0e678aa4af4a77218cd47e083a182c4497788c71",
+    "ranks": [
+      {
+        "rank": 0,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "8fdf56e0b1d1f410c8be8080c2d6ff8044b15435bfc22dd7f4f88ccaf5baf75c",
+          "a8c016eef668eb6a5d210394eda23beb84224d1ebebb9bc5d214464fe452f732"
+        ],
+        "audit_sha256": "0d4940d446f5ca84facf3660dfca65318b1b15cefef921c7a21e1385fead7df7"
+      },
+      {
+        "rank": 1,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "fdfdbd66d62a2bdc499509cccad5d591e75a857a69fa9d9fbbf3fb913d2ed9ea",
+          "3677b0ae52a6ce9d60ae1dd479b5eb3d203832ee62c39090a07cea1e998fe646"
+        ],
+        "audit_sha256": "aad18c8548bc97e2cf9cf04bbdd111b8944c00683a3b0097990c5b4900071e1c"
+      },
+      {
+        "rank": 2,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "21599f22014e4b81e5023691744a5cde0adfbd219b253a915ce5fb8ca6a1e1db",
+          "15fab6042c2a1d476186b6e6f3fee54a9e9ab6c7804888dbe1cf3037dc59865b"
+        ],
+        "audit_sha256": "eb5b39c745d91ed3959b0abec67b86f0f71b2978d0dff27b58f4f5e50594f8c2"
+      },
+      {
+        "rank": 3,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "cf555dec56961e53c7a4a407747b0531917e474314704765234664b08530a503",
+          "4ca3ae5271e4f279d36be427a0c401e8d9803faa4170efe38a92947d02f14878"
+        ],
+        "audit_sha256": "ef5aa230fe07134f8d371d5d5882bbca2cf59c4be00553c4b6ba412262b2fd57"
+      },
+      {
+        "rank": 4,
+        "group": [
+          4,
+          5
+        ],
+        "steps": [
+          "42525dd320e7d4dc3eb77994c3ae4ba8a4149063e020c8a01dcaa5390c197be1",
+          "55bbe385b33bf2c9df1f053b2e9e2f9ca66ee003dcd2396d79e831029edb1126"
+        ],
+        "audit_sha256": "aed71af50845c8f421346ed6a293bc794a77dab3546892572136eacfa3a774f7"
+      },
+      {
+        "rank": 5,
+        "group": [
+          4,
+          5
+        ],
+        "steps": [
+          "2bff58eb8e3fbaa151fa6f0130d6a4076de39c20ed2d3f29fad7b60d59bba600",
+          "527f709715f1a64e8f085455fe39ea1551f22dae40a13d424086cce734587895"
+        ],
+        "audit_sha256": "a548d751c728a3742fd2bee5bd3dde6e30ef07878b25e8352551eaa4f6c28b7e"
+      },
+      {
+        "rank": 6,
+        "group": [
+          6,
+          7
+        ],
+        "steps": [
+          "4924ec2ff7502b52af27ca1714497187f7c58528abda5bc03bb774f4ae532e55",
+          "09f3a8ca1bf2506d596b1cebb2d94cae08cfeae7c23789820d5b47a5e04668c4"
+        ],
+        "audit_sha256": "5afaf02777aaba4b697a2d20701f414265236994304c5f489ec7467ed23d8df1"
+      },
+      {
+        "rank": 7,
+        "group": [
+          6,
+          7
+        ],
+        "steps": [
+          "830650a485d4962f1e936a1576a1cb94eb77dd9299a7da5b3125b944d5986b1c",
+          "1722150be9478a14270820d093bb2479485d514d7be5fbffc3f228653ce3f36e"
+        ],
+        "audit_sha256": "4d42257f80f7c6a59c3f65e19ae4891e083e7cefc49cbde0f2a24fcddfda8edd"
+      }
+    ]
+  },
+  "harness_source_drift": {
+    "context_native": {
+      "refrozen": [],
+      "unobserved": []
+    }
+  },
+  "pilot_steps": 2,
+  "passed": true,
+  "ranks": 8,
+  "steps": 2,
+  "total_rank_steps": 16,
+  "pipeline_operands": 96,
+  "input_only_reductions": 78,
+  "scalar_schedule": {
+    "passed": true,
+    "execution_completed": true,
+    "native_input_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2/samples/audit/reductions",
+    "groups": [
+      {
+        "members": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "shape": [
+          1
+        ],
+        "steps": [
+          0,
+          1
+        ],
+        "tree": "(((0+2)+1)+3)"
+      },
+      {
+        "members": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "shape": [
+          1
+        ],
+        "steps": [
+          0,
+          1
+        ],
+        "tree": "(((0+2)+1)+3)"
+      }
+    ],
+    "scope": "One fixed arithmetic tree per captured scalar group, exact for every occurrence; no NCCL protocol claim."
+  },
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "9f2bc419200d767d6b4dd82653897e0c856bbc59ffa74a21bceb316d930ecc38"
+  },
+  "case": "dense_te_cp2_s4096_pp4_det"
+}

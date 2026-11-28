@@ -1,0 +1,265 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "case": "cpu_pair",
+  "pilot_steps": null,
+  "context_manifest": {
+    "protocol": "p2p_causal_bf16_cp2",
+    "partial_local_send": {
+      "when": {
+        "pass": "backward",
+        "role": "dkv",
+        "round": 1
+      },
+      "source_group_index": 1,
+      "half_axis": {
+        "sbhd": 1,
+        "bshd": 2
+      },
+      "defined_half": 0
+    },
+    "case": "cpu_pair",
+    "pilot_steps": null,
+    "sources": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operands.py": "835330f9f0f83f435186252fd19840d5ed1fc043cd61f5e5165b4b221a8d0bd5",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operand_runtime.py": "2dcb3b404903d7478652e89fcd6113df69143e35359fcb8db9ec1a08da0abfc4",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "f1ce4e5af70aa11f3735826745286fe1eb611afcb192400bac99cd20e7edf698",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py": "d7398ba16fc8d82041b3af5a12962b0bb92783a9793547d523e53f5a87f33bcb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "72b1d312199eb9e97de91060dd6aebd7f06753025ecc91cc5c7e427aefc10bf9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "9f2bc419200d767d6b4dd82653897e0c856bbc59ffa74a21bceb316d930ecc38",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py": "d733b3689cbc59e862b10b39f1436b3ef359ad2d94beddf79f7de7687c10cb28",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_replay.py": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dataloader_flags.py": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "/data/ycfeng/tmp/det-pp4-wire/wire-6e7o0dw6/blocks/fixture.json": "f0bb4065a2e3f47473aef3f4482278d7411954d2c2d05c5e0f0ba7a6fdda72c0",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py": "6d899518b49922b5a7f09e8bb9a88d26f7980e8c5720f970d19aca9be5831ecf",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+      "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803"
+    },
+    "native_business_sha256": "23e03508033fb31546e9889c2c18f620c3f21e28ef7c47f26c7ac857a470e52f",
+    "ranks": [
+      {
+        "rank": 0,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "783d123368eec68ae28875894899eb1bcb96edc72fdbb6b174b56071ea971cd7",
+          "b571bdcf71d4e3f8cfc38cca02384d11731fd2fddfe060a41cf5431f7dc9448f",
+          "10423c6d78e9f89020633fd1b011eacff34aa79446ea1d36c10abdcd0751fb70",
+          "039709aea140bf82bde414d1775eaf9209165e46cd99775485fc3cbbe191b482",
+          "36c1a19dd1a38dd4ededd70f6bf70f27abf135cfb3605c3027116dbeccd6b97f",
+          "00ebdbb094f0f36002740ad8e302f9ee17143f94d2645b3e81a4d2cb661b8158",
+          "3b85c51330b780366ecf3d7a22c286cc7bd812d4ae1405b4cb05afb172558bac",
+          "e627ae280025a824406f1908178d74c2d2163dd24b5584a9133f7716d05e89b4",
+          "b189524ffec493781691909b433b75ab660e9adaf31b0e25718f1357661f3b76",
+          "c79e7b26a4eb267aaef10137cc8ae569561611f80ee0c7933c7a6d59947192f7",
+          "74d4cf62f4334fe867b3af17aeb53213946381e57e84cee420b935a0f2530d31",
+          "9812950aa5c9473651f8aebcc33de46eb90327756de8653f81ab95a0f0aebb02",
+          "953e0603b2c0ea434b923d01ae1b2425f8da98a9bd94fb1a850a8112a1d92ae5",
+          "809440fc008e5c1f0c44db5e7de9e26b6970da8ea63ba2cd9892b4b259fdcfb6",
+          "90ab5dbb9131a6c5d84334440dc06c91c53850f972dc129b14bdebca6d968676"
+        ],
+        "audit_sha256": "c737faa12c96a53c4e363b078466976fdce782b3ae02ad9b79177f92127f48c0"
+      },
+      {
+        "rank": 1,
+        "group": [
+          0,
+          1
+        ],
+        "steps": [
+          "7c16965b4149dd41478665b32bdef15e8465b0e8455b00675772e75d2d9737be",
+          "77ec8119acdf38c26919d1e48178f49acbd18cec96b07a4564eee66d1357f92c",
+          "fa90037c2c32df37f622acf22d23f5765e34dc7fa3e64d52ff577b04e88b06d6",
+          "637d0217c03a34c9d5c81c1cabd932dd503508cffa320465af365dc90e68f07c",
+          "d60e9f8ceb10782e6a8b9de0dddbc52d8dbe1cf0319cd302fb86f8492ba07921",
+          "c5a4c070a0e96275b73b18b8dc6b037e44b3010cadb1402036777fc75851341e",
+          "d5edfbe90b6d24a02186db3bd6384ac3e3119d14f1d6b98a4f638fe26364c191",
+          "d62ecfd854bb51a5c2ff5425154b10bc65275fd274db337f2c2cbaaaf478d3fb",
+          "5e02fc7df6c9efea704e571a45027df23e4333408f0035f0c74b72ca259d1e82",
+          "ef424bfb8f869dd7dfc76a0350f963abdd468c70cb3d383ee548f39a3d8afc21",
+          "fbc32ee1b601d65a904b8c9d34b9bddc846391593939c85fec4790f1cb2672bc",
+          "607ce707760f961ec7f1910a3a630537960193697c783f271e5ee35a05da26a7",
+          "e0bb49d1446827cd8e738d9655add0e3c90e7751b2aac59a640129bf9c435da8",
+          "deaa4ba932e9df87385503d308457c063fe0961be2f3f1fcf8adc4a78fef991f",
+          "ebef1b711d421a8dc54520cdd38b527ba741f6f9bda84985b04954e55efa037a"
+        ],
+        "audit_sha256": "a10c371a07a1c6a70e6f71e8a18f7a412d0eb4d9dddc804fc36bb09abd3020d8"
+      },
+      {
+        "rank": 2,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "8e2228e5833986d5ea60abc47aebbf6f87f673ca2720844cb99187a19976fa50",
+          "8ba1bf9ac0d1226778c8a83b269f1dccad3362ff5073ef4f5c18d8ddd77a2f39",
+          "d8767469e0a613173a05c45a5114bd19744bc53229050eb37ff8fc9e14c2963e",
+          "8d4a968495524ec89e59723702059bde48e80e4ee08444b00d4723205540e49a",
+          "1fd6eb8b9667adfa823b26e0e85c7623823f92241cf3f8c0d99a5d4c00211c3c",
+          "0d3f70d4d6ddf25f03be213e086d72a305af7e27c866c656f82494cf49212916",
+          "297c63937e95ec2c89838b5f676262cf15e670981e168402175c6f13b9a05146",
+          "d99fd13057a8756b13ccd3cbb00a1dfbd96c9fe3800949587f7786bf40ef8fb5",
+          "127db2d49f5ee9e96cb6cd6f1486056f5f69af7640a16f2f4443fef5f6ac9ee1",
+          "15f6a819dd1df7f2376dbcdc8721ab6359044354b72f61a1a289503013e9925b",
+          "903d949d1f437764c948f04014ae65c449726667467e6e9c5eca16f080c120d9",
+          "03f2d7988863bae828c471a3efc21e22d4ecde9d867bd0f81f4658bcf28b6b46",
+          "a5343b0cb1cdc536413d34170fa0094e8e6e76ce264960b5e9f2022747ed0e50",
+          "41fda96972ee758e1b2b1bfc72e8d9e1d4984acdeb3ce488c4b963183a4be84a",
+          "e9f1cb09238ea86da3012d9d2024d06f3c44a803701a407c58aeaf4910351fad"
+        ],
+        "audit_sha256": "50682afee8d68da31e8c1fb1c84f88f6278653231bc3770add91b47a930fdfa6"
+      },
+      {
+        "rank": 3,
+        "group": [
+          2,
+          3
+        ],
+        "steps": [
+          "a1aeb5d2587900775b682b706610d1bed12f5522502768912e2bd81ac481a7ee",
+          "7bbd5b9d1da024bd4dfbd87dd0050893413d846086a349cfc3f7651c0e910a1b",
+          "ab063de7e08e67dd4a170c8f7e16687f1d3fea81a8ccdc8e0c116acc9056f2fb",
+          "5fd356df173698733c9eb74d403a8a6a5a9d15d5e9bd0051864df0f5e88b3a04",
+          "54bf15452d92944ec94817d7fdb3255ad386c429e83d61ebfddf675a03c6bd50",
+          "eb7d419616ca09e6e57d93fcc192d4f5b6df19c25bd1306df1cda9e59f1aa90c",
+          "0e0d5db95bf115fc91153db6eb351f0df5234c110a31b3a6b6b5f5983f334fda",
+          "d884dd318e005539c5b06559a725976c5d33ed6f419c312672626534d732a878",
+          "af49550aca31709eb48ee89bc1af954dff605633a5fb8feaf0e41eba75c26014",
+          "daff403c632bd81a892e645a6e6cceedb1e7215884f0a7857700fd66d102575c",
+          "88b8dbb665d0c87b136741bcbe05a18c626c16889a0f96cff0ab02431f396beb",
+          "82860255b991f48f4c2bc5fb9d4802f9e99f99d179e2700d439147c65915cb68",
+          "e0f6a1c4cbe80ed8ec25722b65234de64822a2d3317c8cbacc57355e30d5467c",
+          "0c1adaa4f691357e032a87f1f05323ece27a6fc8ded5fe474a881fbbf54d3eec",
+          "91ddbaf5886609989bee6292b1b2c4284a2235d756cebf9f8d616dcf89fee467"
+        ],
+        "audit_sha256": "2d03528f59f90e41d4f9409b9d75861538fdeeb9533a40aa968a648f598a3892"
+      },
+      {
+        "rank": 4,
+        "group": [
+          4,
+          5
+        ],
+        "steps": [
+          "3fc8422df5e5fe039e199ae50258902260af227396420be74673541dfac9c034",
+          "7fa280de61b6661f369f45f616c7b102c1d2368d53e5eee1f8585194cd6d03b4",
+          "a3064656717b4ca3fac430f38d4258b3b478f0b606eae1439c7cd25491e34928",
+          "8c4a3678c15c4021177665212bcc75f50504acd90108965ef2ff3fe1a50920cf",
+          "22049f8269dc6567418dea5f59eedc8f70638fc2d272ae82493bba3067e22795",
+          "dcb842d14f11f002b13c2bc0f048d5ee9b8326542dd5deafcb250ec17160d7c0",
+          "965ac36bfb9962bd40fb6eaefb631686b69bd8d49fba28e791503c6ede95dae4",
+          "dc3c43cc4232840603a11a62ddd248a27340e2aa9511b72fa36f123cafb35b54",
+          "75bbf08893aa599aa7485bef821f3131d413aba59b4791d82bbd0b658590e2d7",
+          "de087242c47625b43759ce9d4657f9cb6598415097ff50bb1a020e026843204f",
+          "0bd0158b6f920dba5bcca2be1ceaad59cfc0cd5230dac7d727ab8774ed8615d0",
+          "ac514f0b5385854e449b4a56a4cfd5f8765937b17504b103e0117fa5c34035b0",
+          "6f768d63e006234b240fdf2c9316b1e2cc7d16d0cdf35272aa0ae04626955edc",
+          "aaef39a8ae47d1ac2182db5ef7f4d5e023b0a6f21efb6796e23449c09caeb83d",
+          "3c5b637ee005c839ec46d7c54570f896363d98d3d9807ec94f79c5cd79aae8be"
+        ],
+        "audit_sha256": "6277921a7cd6a9fc7e656385aeecb6655b1c4bc8576d6f2f1d8e8fd7985aabe9"
+      },
+      {
+        "rank": 5,
+        "group": [
+          4,
+          5
+        ],
+        "steps": [
+          "71ee883f75b9454fa4915917005f01f5b3b00eeb737a9483bac1dd3a8432a7e4",
+          "e3c129c06f24bfc7216607af31dd65ceb3de4d3ad6022b6499aef4751c3f114d",
+          "74c4565b589aee22885b9b0b2c16c5a2ea5417d11101bb54191f69d67b4379a5",
+          "356cbbed206b933c9941f067591c372b6d81173fe402ae17eaddada32c67617b",
+          "b9ed61ff005fce83361b6292ad542d93dea54b45388867119986903fee343820",
+          "b1f3c77ba848c1f3a2d8701e2d1815d7f07a4f4e756010299719245e216f07e4",
+          "7b2f87c81fd90e1229787fca1033bd891708cc7bc59bc3c7aaf35b0b62d86cc5",
+          "0c96fad2b596f43f2c8e7f2ff2361f767242ef4c34c2cf8e91ca595585267be6",
+          "6bad903c7a038000c7c3f5db106580d72f7361f5e86d2b2c19188bcfc393f33c",
+          "a3745f8669484c66f0dccef4aa983955a9b94a910d1cf12919149bca5d739a92",
+          "b41ea810c9fa1d1efd3897ba360244d22ae318b498e88b480959f8fb87993bed",
+          "6bd8d3027ef2623a7ebcd7d9e3436ef9f7f29791215c3bec82662ad35781319e",
+          "b03a924c5f4ef9c582df8a44eea9e04e6b02e921f396258ed4766f38702f5c70",
+          "534a36477da6b40666fec2b7d1ed0d26e33b0c6128e5ef8e8ccbb58ec972885a",
+          "ecab8075a4d6926a39c732607bd98928d046300deb41d2c2d936bffab9d4eb96"
+        ],
+        "audit_sha256": "622387800077f2a8a2142809a3e5572f0f365cb68f62a45636e09c101b165326"
+      },
+      {
+        "rank": 6,
+        "group": [
+          6,
+          7
+        ],
+        "steps": [
+          "374ca67c674b7353dfab1ac7333baf254e5daa4332fa3803aa2d8a341528a5a8",
+          "67e9f7d70bd7e70f6a62b4e90fa0ec757b9dfef51aa8939a32828a372ad7c5dc",
+          "704152e599a9e3740faedf577625ec564b129703f0525115fdc663d7579a8406",
+          "3c2230759775ce2dd112bbac3450f1f9e62f219fa5f32b15adb901a220771fe5",
+          "bd4bfa96055cfd33a6d4e65afdf1061385613e038193687fd4804c6d013cf1ed",
+          "c4224d663be9dd37b3f54f25156ff9feb27156bb62be93261663383fd5908814",
+          "868c18acc3f7f3c4c9205fc93097ab8995965cdc060c5f7c75f9a9e0c3933ac5",
+          "5418f08f578628683f58acd336da33ffde837f73cba2697d9e19d3e9941e9b0c",
+          "b62a97951a22b01a8aeefa2bd604dc5c65f5b560dcd0b6cd2db72bc2486e8170",
+          "635b06140932071edfdd471488fbe2d325220923e5d6bd530d51a830eb2e83ea",
+          "3bc255e5cfaa07b591f1ae495f9f4802545a623fe56eaa1ec40b8a6b963acf7c",
+          "aa3414026279b085b214bbda65f8b4004c162727bd8ae32a3ac187e4f022c739",
+          "0c2b4910a443bb4d572a862a31ad6c76206de3ffdaf57d84678d342e946b63f2",
+          "92c207307f72c83c9e2b7eb4be16c24d2f985787e54d1d5040779dc649c49019",
+          "1f15bf255a1d3d8a4ee5c22eb530b0d10979b01eec78f4209837ace897342629"
+        ],
+        "audit_sha256": "9ab890d3ca3bf4c9f794ba3d11bd5f02c8fad1540774c3d47ebd9bf9b0ac3a1c"
+      },
+      {
+        "rank": 7,
+        "group": [
+          6,
+          7
+        ],
+        "steps": [
+          "cd8424804fb2a7c48793d2acdc70fce0615b7a6f462934adf8895f1ba26ae679",
+          "2a5946834095f85d6449f6df11e9fd1224a048a574c19729010a48ec2e0ff380",
+          "89effb5561afd45c9ff59881b40d3272dc58c5c15510e853ea4097958a352875",
+          "07a9b045bbe6658cbe19a2e9281c0bf78bf2c2db5d9fc2535e2685516bf1176a",
+          "1a896c825b50369857462ce5985309bfc07c210f5123a2b4a7f34f3eb5316706",
+          "52b650f13bb336a9f7ddcf99e5351eb269157ca5276fc76004f2b2988af28d1f",
+          "57b9e3e422c456d44c1c98384a4372015c21a890ae32309b7e44f705e4d6fc3b",
+          "5568fbcd60f28d719346de801b435f0ad09555cfcb5f8aa9a5158af2ac42ae25",
+          "802ceb0f9f50b6ae8ef3a72057a32029c66e77607dc2ca3d2abf58adedf2dd70",
+          "d3bf00b963184b3c8466e2b84dd697e8a9e94973ece1aca89060300e76cc11a9",
+          "159a5178fd7168ebb4021926c4eeb441d4de7e3ef8d5130d6102fb26c44b5de0",
+          "02124174be273e43596a8d6c418d52647880ed0481754838ca38fa769ede99d8",
+          "b928445b471e76428cf8dd045767a1cd9bfa7ca256a4da3112b7125d159760a3",
+          "41932f24e8ef7109d3b6e4bd02631db1f658d2e970fe8c3517d5df191c126099",
+          "15ea18fd5f9cf40e0633a1da104a3218ad523e6b88714265276000d2dfc22a7f"
+        ],
+        "audit_sha256": "27533e64e95ddadf655f369dd1b8d7f5b6626924bfe0b5035b768af9d2b19b75"
+      }
+    ]
+  },
+  "native_business_sha256": "23e03508033fb31546e9889c2c18f620c3f21e28ef7c47f26c7ac857a470e52f",
+  "wire_origin": {
+    "case": "dense_te_cp2_s4096_pp4_det",
+    "configuration_sha256": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+    "structural_business_sha256": "98cc0a1b1137e30e34a9f2ac23b6c09c3b54ec6f7dabcc99e28bb1469af1b82a",
+    "attention_setting": {
+      "environment": "0",
+      "torch_deterministic": false,
+      "dispatch_deterministic": true
+    }
+  }
+}
