@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "business_sha256": "d883f6bd94cd21d611581ec5a11d8478a482f67d794c866928a6abde85940b01",
+  "release_evidence": {
+    "name": "exp-1128-123824-178983",
+    "uid": "1591d2d6-1e4f-4ad2-8d5b-259f3ff68f53",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1867,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "pilot_steps": 2,
+  "purpose": "strict-replay-memory-pilot",
+  "receipt_version": 1,
+  "memory_marker": "mp1128b",
+  "case": "dense_te_cp2_s4096_pp4",
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_native_inputs_20261126cp2s4096pp4inputs_pilot2_memory_mp1128b"
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-11-28 | Appended §6 with completed `mp1128b` single-case CP2 H800 results (`12/12` `fit`, zero restarts, `verdict='fit'` released). |
 | 2026-11-28 | Initial report covering `mp1128a` H800 results (CP1 12/12 `fit` released; CP2 8/12 `fit` released, child 21 `exp-1128-060705-243803` platform RCA), Issue I003 Cause A H800 verification across CP1 and CP2 interior stages, and preparation for single-case CP2 rerun `mp1128b`. |
 
 ## 1. Objective & Acceptance Criteria
@@ -91,6 +92,32 @@ Collected via `/data/ycfeng/codex-home/skills/stepmind-gpu-worker/scripts/collec
 - Preserve all `mp1128a` receipts untouched (CP1 12/12 released `fit`; CP2 incomplete receipt).
 - Run a fresh single-case marked memory pilot for CP2 only (`--memory-pilot mp1128b --case dense_te_cp2_s4096_pp4 --execute`) after fresh `mp1128b` CPU preparation, producing a clean 12/12 zero-restart released CP2 receipt (`long_fit_pilot2_memory_mp1128b_dense_te_cp2_s4096_pp4.json`) alongside CP1's `mp1128a` receipt. Results will be appended to §6 upon completion.
 
-## 6. Observed Results (`mp1128b`, CP2 Single-Case Rerun)
+## 6. Observed Results (`mp1128b`, CP2 Single-Case Rerun) — **PASS (12/12 `fit`, RELEASED)**
 
-*Pending H800 execution.*
+- **Command**:
+  ```bash
+  STEPMIND_BACKEND=rjob /data/ycfeng/tmp/stepmind-env/bin/python \
+    tests/integration/megatron_fidelity/submit_fit_screen.py \
+    --memory-pilot mp1128b --case dense_te_cp2_s4096_pp4 --execute \
+    --prepare-missing-wire /data/ycfeng/tmp/mp1128b-wire --validator-seconds 1800
+  ```
+- **Published receipts**:
+  - Rung receipt: `task_memory/task_2026-11-12_megatron_trace_fidelity_migration/long_fit_pilot2_memory_mp1128b_dense_te_cp2_s4096_pp4.json`
+  - Case aggregate receipt: `task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_fit_20261126cp2s4096pp4inputs_pilot2_memory_mp1128b.json` (SHA-256 `52f51fd7a75943a95107fccfd9296e1a1f1700410d429e96f7466b65ec5d7cdc`)
+- **Verdict**: `verdict='fit'`, `execution_completed=True`, `straddles=[]`, `qualified_native_operands=False`, `purpose='strict-replay-memory-pilot'`, `receipt_version=1`, `memory_marker='mp1128b'`.
+- **Prerequisites**: 8-GPU recording `exp-1128-123824-178983` (`native_business` SHA-256 `d883f6bd...`) and 0-GPU CPU qualification `exp-1128-124539-448449` (`qualification` SHA-256 `60e90ccc...`) completed `Succeeded` with zero restarts.
+
+| Mode | Rep | Rank / World | Job ID(s) | Peak Allocated / Reserved / Board (MiB) | Card Cap (MiB) | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| `off` | 0 | 8 GPUs (r0/r2/r4/r7) | `exp-1128-130207-626609` | r0: `40920.9 / 41526.0 / 44335.0`; r2: `34830.5 / 35156.0 / 37739.0`; r4: `32652.2 / 32978.0 / 35561.0`; r7: `34986.2 / 35540.0 / 38677.0` | `81559.0` | **PASS (`fit`, exit 0)** |
+| `off` | 1 | 8 GPUs (r0/r2/r4/r7) | `exp-1128-145243-733924` | r0: `40920.9 / 41528.0 / 44337.0`; r2: `34830.5 / 35158.0 / 37741.0`; r4: `32652.2 / 32980.0 / 35763.0`; r7: `34986.2 / 35540.0 / 38677.0` | `81559.0` | **PASS (`fit`, exit 0)** |
+| `nvtx` | 0 | 8 GPUs (r0/r2/r4/r7) | `exp-1128-145842-395098` | r0: `40920.9 / 41528.0 / 44365.0`; r2: `34830.5 / 35158.0 / 37769.0`; r4: `32652.2 / 32980.0 / 35791.0`; r7: `34986.2 / 35526.0 / 38691.0` | `81559.0` | **PASS (`fit`, exit 0)** |
+| `nvtx` | 1 | 8 GPUs (r0/r2/r4/r7) | `exp-1128-150130-995483` | r0: `40920.9 / 41528.0 / 44365.0`; r2: `34830.5 / 35158.0 / 37769.0`; r4: `32652.2 / 32980.0 / 35791.0`; r7: `34986.2 / 35558.0 / 38723.0` | `81559.0` | **PASS (`fit`, exit 0)** |
+| `memory-pilot` | 0 | r0, r2, r4, r7 (1 GPU each) | `exp-1128-150954-226939`, `151811-264111`, `152642-328053`, `153636-270303` | r0: `42968.9 / 50592.0 / 51301.0`; r2: `37118.5 / 43466.0 / 44175.0`; r4: `35196.2 / 41544.0 / 42253.0`; r7: `39121.8 / 44894.0 / 45731.0` | `81559.0` | **PASS (`fit`, exit 0)** |
+| `memory-pilot` | 1 | r0, r2, r4, r7 (1 GPU each) | `exp-1128-154719-012542`, `160039-219951`, `160759-451011`, `161512-601435` | Identical to rep 0 across all 4 ranks (worst board peak `51,301.0` MiB, **`30,258.0 MiB` = `29.55 GiB` headroom**) | `81559.0` | **PASS (`fit`, exit 0)** |
+
+### Combined Memory-Pilot Verdict (2026-11-28)
+
+- **CP1 (`dense_te_cp1_s4096_pp4`, `mp1128a`)**: `12/12` `fit` **RELEASED** (worst single-GPU replay board peak `52,399.0` MiB, `29,160.0 MiB` = `28.48 GiB` headroom; distributed `off`/`nvtx` peak `54,197.0` MiB).
+- **CP2 (`dense_te_cp2_s4096_pp4`, `mp1128b`)**: `12/12` `fit` **RELEASED** (worst single-GPU replay board peak `51,301.0` MiB, `30,258.0 MiB` = `29.55 GiB` headroom; distributed `off`/`nvtx` peak `44,365.0` MiB).
+- **Scope limit**: Both releases establish default-kernel memory feasibility only (`purpose='strict-replay-memory-pilot'`, `qualified_native_operands=False`). Numerical qualification remains gated on the separate deterministic-attention H800 rung (`dense_te_cp{1,2}_s4096_pp4_det`), and historical `long_fit_pilot2.json` remains untouched (`unverified`).

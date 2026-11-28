@@ -1,0 +1,13 @@
+{
+  "pilot_steps": 2,
+  "purpose": "strict-replay-memory-pilot",
+  "receipt_version": 1,
+  "memory_marker": "mp1128b",
+  "scope": "Single case memory fit screen",
+  "case": "dense_te_cp2_s4096_pp4",
+  "verdict": "fit",
+  "receipt": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_fit_20261126cp2s4096pp4inputs_pilot2_memory_mp1128b.json",
+    "sha256": "52f51fd7a75943a95107fccfd9296e1a1f1700410d429e96f7466b65ec5d7cdc"
+  }
+}
