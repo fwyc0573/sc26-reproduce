@@ -1251,6 +1251,28 @@ def test_serialized_unit_matches_plan(replay, fault):
         replay.launch.verify_task(spec, replay.plan, excluded)
 
 
+@pytest.mark.parametrize("memory,valid", [
+    ("128000Mi", True),
+    ("125Gi", True),
+    ("131072000Ki", True),
+    ("134217728000", True),
+    ("124Gi", False),
+    ("128G", False),
+    ("128000M", False),
+    ("125GiB", False),
+])
+def test_verify_task_memory_quantity_canonicalization(replay, memory, valid):
+    replay.run(0, "strict")
+    job, _ = replay.jobs["job-0-strict-0"]
+    spec = copy.deepcopy(job["spec"]["taskSpecs"]["default"])
+    spec["template"]["spec"]["containers"][0]["resources"]["limits"]["memory"] = memory
+    if valid:
+        replay.launch.verify_task(spec, replay.plan, [])
+    else:
+        with pytest.raises(ValueError, match="Serialized unit allocation differs"):
+            replay.launch.verify_task(spec, replay.plan, [])
+
+
 def test_unnamed_legacy_owner_requires_evidence_that_no_job_was_created(replay):
     from target_timing_admission import inventory
     path = replay.task / "qwen_submission_held.json"

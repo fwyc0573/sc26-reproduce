@@ -203,12 +203,22 @@ def serialized_checks(payload, plan, excluded, blockers):
             'positive_tags': payload.get('positiveTags'), 'replicas': payload['replicas']}
 
 
+def memory_bytes(quantity):
+    if not isinstance(quantity, str):
+        return None
+    for suffix, factor in (("Ki", 1024), ("Mi", 1024**2), ("Gi", 1024**3), ("Ti", 1024**4)):
+        if quantity.endswith(suffix) and quantity[:-len(suffix)].isdigit():
+            return int(quantity[:-len(suffix)]) * factor
+    return int(quantity) if quantity.isdigit() else None
+
+
 def verify_task(payload, plan, excluded):
     resources = plan["resources"]
     container, = payload["template"]["spec"]["containers"]
     limits = container["resources"]["limits"]
     timing.require(payload["replicas"] == resources["replicas"] and int(limits["cpu"]) == resources["cpu"]
-                   and int(limits["nvidia.com/gpu"]) == resources["gpu"] and limits["memory"] == f"{resources['memory_mi']}Mi"
+                   and int(limits["nvidia.com/gpu"]) == resources["gpu"]
+                   and memory_bytes(limits["memory"]) == resources["memory_mi"] * 1024 * 1024
                    and container["image"] == plan["policy"]["runtime"]["image"], "Serialized unit allocation differs")
     timing.require(exclusions_serialized(payload["template"]["spec"].get("affinity", {}), excluded)
                    and payload.get("positiveTags") == resources["positive_tags"], "Missing serialized node exclusions or H800 tag")
