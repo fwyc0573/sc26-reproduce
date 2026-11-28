@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import get_case
+from target_timing_cases import recorded_window, check_operand_identity
 
 
 def main():
@@ -16,6 +16,7 @@ def main():
     parser.add_argument("--plan", type=Path, required=True)
     options = parser.parse_args()
     plan = json.loads(options.plan.read_text())
+    case = recorded_window(plan)
     receipt_path = Path(plan["qualification_submission"])
     receipt = json.loads(receipt_path.read_text())
     timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"],
@@ -49,10 +50,11 @@ def main():
         report["returncode"] = completed.returncode
         timing.require(completed.returncode == 0, "Native operand qualification failed; inspect qualification.log")
         qualified = json.loads(local_report.read_text())
+        check_operand_identity(case, qualified, plan)
         timing.require(qualified["passed"] and qualified["execution_completed"]
             and qualified["case"] == plan["case"]
             and qualified["native_business_sha256"] == plan["native_business_sha256"]
-            and qualified["total_rank_steps"] == get_case(plan["case"]).operand_window(plan.get("pilot_steps")).steps * get_case(plan["case"]).world,
+            and qualified["total_rank_steps"] == case.steps * case.world,
             "CPU qualifier did not publish complete source-bound overlap evidence")
         report.update(execution_completed=True, passed=True,
             qualification_sha256=timing.sha256(local_report),

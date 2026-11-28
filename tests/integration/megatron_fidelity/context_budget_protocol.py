@@ -44,8 +44,14 @@ def budget_windows(case):
     return window[:half], window[half:]
 
 
-def validate_replay_mode(case, mode, warmup, diagnostic, attention=None):
-    if attention is not None:
+def validate_replay_mode(case, mode, warmup, diagnostic, attention=None, *, operand_pilot=False):
+    if operand_pilot:
+        from operand_pilot_protocol import pilot_case
+        from target_dense_timing_matrix import MODES
+        if (case.recording_marker is None or pilot_case(case.name, case.recording_marker) != case or diagnostic or attention is not None or
+                not ((mode is None and warmup is None) or (mode in MODES and warmup == 1))):
+            raise ValueError('Operand probe requires a deterministic two-step pilot and one timed warmup')
+    elif attention is not None:
         from attention_elapsed_plan import PURPOSES, observer_rules
         registration = observer_rules(case)
         if (diagnostic or case.context_operands != registration['strategy']

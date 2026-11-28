@@ -2,7 +2,6 @@
 
 import argparse
 from collections import Counter, defaultdict
-import gzip
 from hashlib import sha256
 import json
 import math
@@ -10,7 +9,8 @@ from pathlib import Path
 import re
 from statistics import median, pstdev
 
-from attention_elapsed_plan import PROTOCOL, read_plan, require, rules, sparse_boundary
+from attention_elapsed_plan import PROTOCOL, read_plan, require, observer_rules, sparse_boundary, bound_groups, ledger_bindings
+from attention_elapsed_plan import rules as rules  # Historical short-case reader interface.
 from context_attention_landmarks import AttentionLandmarks, source_policies
 from context_budget_protocol import measured_window
 from context_operands import protocol, require_release, seal
@@ -72,7 +72,7 @@ def read_business(path, plan, digest, slot):
     require_release(
         case, json.loads(files['qualification_submission'].read_bytes()), plan['qualification_sha256'], rank
     )
-    from target_dense_timing_matrix import PYTHON, TARGET
+    from target_dense_timing_matrix import PYTHON, TARGET, trace_parser
 
     sources = ident['sources']
     paths = source_policies(case, TARGET, Path(PYTHON).parents[1] / 'lib/python3.12/site-packages')
@@ -119,8 +119,19 @@ def read_business(path, plan, digest, slot):
         ident['placement']['omp'] == ident['placement']['mkl'] == gate['cpu_threads'],
         'wrong worker thread allocation',
     )
+    parse = trace_parser()
+    trace = path.with_name(f'rank{rank}.txt').read_bytes()
+    require(sha256(trace).hexdigest() == b.get('trace_sha256'), 'rank trace digest differs')
+    measured_ops = {phase + '_step' for phase in plan['phases']}
+    recorded = Counter()
+    for line in trace.decode().splitlines():
+        if line.strip():
+            trace_rank, op, _ = parse(line)
+            require(trace_rank == rank, 'wrong rank in rank trace')
+            if op in measured_ops:
+                recorded[line] += 1
     cells = {}
-    for s in b['samples'][b['warmup_steps'] :]:
+    for step_index, s in enumerate(b['samples'][b['warmup_steps'] :]):
         require('capture_error' not in s, 'CMD capture failed')
         counts = Counter()
         for cmd in s['commands']:
@@ -128,15 +139,23 @@ def read_business(path, plan, digest, slot):
             if phase not in plan['phases']:
                 continue
             ms = cmd['duration_ms']
-            require(math.isfinite(ms) and ms > 0, 'invalid CMD duration')
-            prefix = f"rank:{rank}:{phase}_step(stage_id={ident['stage']},batch_id={counts[phase]},"
+            batch = step_index * plan['microbatches'] + counts[phase]
+            cmd_rank, op, fields = parse(cmd['trace'])
+            elapsed = fields.get('duration')
+            require(all(type(v) in (float, int) and math.isfinite(v) and v > 0 for v in (ms, elapsed))
+                    and ms == elapsed, 'invalid or contradictory CMD duration')
             require(
-                cmd['trace'].startswith(prefix) and cmd['timing_basis'] == 'inclusive_of_exchanges_and_waits',
+                cmd_rank == rank and op == cmd['name'] == phase + '_step' and type(fields.get('stage_id')) is int
+                and fields['stage_id'] == ident['stage'] and type(fields.get('batch_id')) is int
+                and fields['batch_id'] == batch and fields.get('timing_basis') == cmd['timing_basis'] == 'inclusive_of_exchanges_and_waits',
                 'CMD rank, stage, microbatch or timing basis differs',
             )
-            cells[s['ordinal'], phase, counts[phase]] = ms
+            require(recorded[cmd['trace']] > 0, 'business CMD differs from rank trace')
+            recorded[cmd['trace']] -= 1
+            cells[s['ordinal'], phase, counts[phase]] = elapsed
             counts[phase] += 1
         require(counts == dict.fromkeys(plan['phases'], plan['microbatches']), 'missing command envelope')
+    require(not any(recorded.values()), 'extra measured CMD in rank trace')
     require(
         type(b['launch_start_ns']) is int and b['launch_start_ns'] < b['launch_stop_ns'],
         'missing launch order evidence',
@@ -164,56 +183,9 @@ def read_sidecar(path, business):
 
 
 def read_ledger(plan, rank):
-    path, expected = plan['ledgers'][str(rank)]
-    raw = Path(path).read_bytes()
-    require(sha256(raw).hexdigest() == expected, 'diagnostic ledger changed')
-    if plan['pilot_steps'] is not None:
-        require(expected == rules()['pilot_ledgers'][str(rank)][1], 'foreign pilot ledger')
-    from context_budget_analysis import forward_overlap
-
     case = get_case(plan['case']).operand_window(plan['pilot_steps'])
-    pos = rank % case.cp
-    registration = plan['gate']['activities'][str(pos)]
-    groups = defaultdict(list)
-    invocations = defaultdict(dict)
-    for line in (gzip.decompress(raw) if path.endswith('.gz') else raw).splitlines():
-        row = json.loads(line)
-        o = row['budget_owner']
-        require(o['rank'] == rank, 'foreign rank in launch ledger')
-        role = o['role']
-        if role in ('replay_io', 'outside_parent', 'step_bookkeeping'):
-            continue
-        phase = o['phase']
-        key = o['step'], phase, o['mb'], o['invocation']
-        require(
-            role in registration[phase] or role in ('before', 'between', 'after'),
-            'unregistered device role: ' + role,
-        )
-        groups[*key, role].append(row)
-        invocations[key][role] = groups[*key, role]
-    for (_, phase, _, i), roles in invocations.items():
-        for name, signature in registration[phase].items():
-            group = roles.get(name, [])
-            group.sort(key=lambda r: r['launch_ns'])
-            require(
-                [r['activity'] for r in group] == signature and len({r['stream'] for r in group}) == 1,
-                'wrong registered device dispatch inventory: ' + name,
-            )
-        base = roles['setup'][0]['stream']
-        for name in ('before', 'between', 'after'):
-            gap = roles.get(name, [])
-            gap.sort(key=lambda r: r['launch_ns'])
-            require(all(r['stream'] == base for r in gap), 'unregistered stream crosses ' + name)
-        if phase == 'forward':
-            check = forward_overlap(roles, i, [], True)
-            require(
-                check['verdict'] == 'serial-in-issue-order', 'diagnostic does not establish serial forward roles'
-            )
-        else:
-            require(
-                all(r['stream'] == base for group in roles.values() for r in group), 'unexpected backward stream'
-            )
-    return groups
+    producers = ledger_bindings(plan, case, observer_rules(case))
+    return bound_groups(plan, case, rank, producers)
 
 
 def partition(ends, exclusions):

@@ -3,6 +3,7 @@
 from collections import Counter
 import copy
 from dataclasses import replace
+from functools import lru_cache
 import importlib
 from itertools import product
 import json
@@ -30,22 +31,105 @@ def modules(monkeypatch):
         release=importlib.import_module("release_target_dense_timing_matrix"))
 
 
+@lru_cache(maxsize=1)
+def cmd_formatter():
+    from capture_target_native import load_module
+    return load_module('fixture_cmd', ROOT / 'megatron/profiler/cmd.py').CMD._format_trace_line
+
+
+def pp_trace(case, rank, name, batch):
+    stage = rank // (case.world // case.pp)
+    long = 's4096' in case.name
+    qwen = case.family == 'qwen'
+    shape = [(4096 if long else 256) // case.cp // (case.tp if qwen else 1), 1, 1024 if qwen else 4096]
+    dtype = 'torch.bfloat16' if qwen or case.dense_te else 'torch.float16'
+    op = ('send_forward', 'recv_backward', 'send_backward', 'recv_forward').index(name)
+    uid = f'cmd-{rank:02x}{op:02x}{batch:08x}'
+    return cmd_formatter()(rank, name, dict(stage_id=stage, batch_id=batch, mg_state='steady', duration=0.,
+        description=None, group_kind='pp', cmd_uid=uid, op_semantics=None,
+        finalize_base_duration_ms=None, input__shape=shape, input__dtype=dtype, timestamp=123.))
+
+
+def producer_capture(case, mode, warmups):
+    """Rank zero's CMD producer on a CPU clock, with the native PP message wrapper."""
+    from itertools import count
+    from unittest.mock import patch
+    import torch
+    from capture_target_native import load_module
+    from target_dense_timing_matrix import expected_counts, pipeline_tensor
+
+    cmd = load_module('cpu_trace_cmd', ROOT / 'megatron/profiler/cmd.py')
+    capture = load_module('cpu_coarse_capture', ROOT / 'megatron/profiler/core020_capture.py')
+
+    class CpuCmd(cmd.CMD):
+        def __init__(self, **kw):
+            super().__init__(use_cuda=False, **kw)
+
+    cap = capture.CoarseCapture(CpuCmd, warmups, mode)
+    cap.rank = cap.stage = 0
+    cap.state = 'steady'
+    cap.microbatches, cap.warmup_microbatches = case.microbatches, min(case.microbatches, case.pp - 1)
+    cap.parent_timing_basis = 'inclusive_of_exchanges_and_waits'
+    shape, dtype = pipeline_tensor(case)
+    tensor = SimpleNamespace(shape=shape, dtype=dtype)
+    comm = SimpleNamespace(config=SimpleNamespace(pipeline_dtype=dtype))
+    pipeline = cap.pipeline(lambda comm, **kw: None)
+    coarse = expected_counts(0, 'on', case)['coarse_per_measured_step']
+    samples = []
+    ticks = count(1)
+    with patch.object(cmd, 'time', SimpleNamespace(perf_counter=lambda: next(ticks) / 1000)), patch.object(torch.cuda, 'synchronize'):
+        for i in range(case.steps):
+            cap.current = dict(ordinal=i, measured=i >= warmups, commands=[], forward_count=case.microbatches,
+                               backward_count=case.microbatches, optimizer_count=1)
+            for name, width in coarse.items():
+                for _ in range(width):
+                    with cap.operation(name):
+                        pass
+            for _ in range(case.microbatches):
+                pipeline(comm, tensor_send_next=tensor, tensor_send_prev=None, recv_next=True, recv_prev=False, tensor_shape=shape)
+            samples.append(cap.current)
+    return samples, cap.traces.get(0, [])
+
+
+def colliding_pp_traces(lines):
+    from target_dense_timing_matrix import trace_parser
+    parse = trace_parser()
+    first = next(i for i, line in enumerate(lines) if ':send_forward(' in line)
+    uid = parse(lines[first])[2]['cmd_uid']
+    for name in ('recv_backward', 'forward_step'):
+        donor = next(line for line in lines if f':{name}(' in line)
+        duplicate = parse(donor)[2]['cmd_uid']
+        assert uid != duplicate
+        yield [*lines[:first], lines[first].replace(uid, duplicate), *lines[first+1:]]
+
+
+def fixture_line(row, name, batch):
+    from target_timing_cases import get_case
+    if name in row['expected']['pp_per_measured_step']:
+        return pp_trace(get_case(row.get('case', 'dense')), row['rank'], name, batch)
+    op = list(row['expected']['coarse_per_measured_step']).index(name) if name != 'ddp_grad_comm' else 15
+    return f"rank:{row['rank']}:{name}(batch_id={batch},duration=1.0,cmd_uid=cmd-f{op:x}{batch:010x})"
+
+
+def coarse_commands(row, step):
+    return [dict(name=name, duration_ms=1., trace=fixture_line(row, name, step * width + i))
+            for name, width in row['expected']['coarse_per_measured_step'].items() for i in range(width)]
+
+
 def capture(row):
     expected = row["expected"]
     samples = [{"ordinal": ordinal, "iteration": ordinal + 1, "measured": ordinal >= 5,
                 "forward_count": 4, "backward_count": 4, "optimizer_count": 1,
-                "commands": [{"name": name, "duration_ms": 1.0}
-                             for name, count in expected["coarse_per_measured_step"].items()
-                             for unused in range(count)] if ordinal >= 5 else []}
+                "commands": coarse_commands(row, ordinal - 5) if ordinal >= 5 else []}
                for ordinal in range(15)]
     verdict = {"rank": row["rank"], "timing_mode": row["mode"], "warmup_steps": 5,
                "recorded_steps": 15, "pipeline_receives": 60, "execution_completed": True,
                "passed": True, "samples": samples,
                "reductions": [{"ordinal": ordinal, "collectives": [{"local_input_exact": True, "output_exact": True}]}
                               for ordinal in range(15)]}
-    lines = [f"rank:{row['rank']}:{name}(duration=0.0)"
+    lines = [fixture_line(row, name, step * count + i) for step in range(10)
              for name, count in {**expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}.items()
-             for unused in range(count * 10)]
+             for i in range(count)]
     return verdict, lines
 
 
@@ -152,9 +236,7 @@ def overlap_capture(modules, row):
         timed = row["mode"] in ("on", "on_nvtx")
         samples.append({"ordinal": ordinal, "measured": measured,
             "forward_count": 4, "backward_count": 4, "optimizer_count": 1,
-            "commands": [{"name": name, "duration_ms": 1.0}
-                for name, count in expected["coarse_per_measured_step"].items()
-                for unused in range(count)] if measured else [],
+            "commands": coarse_commands(row, ordinal - 5) if measured else [],
             "gradient_bucket_events": events if measured and timed else []})
     reductions = [{"ordinal": ordinal, "collectives": [
         {"local_input_exact": True, "output_exact": True,
@@ -163,8 +245,8 @@ def overlap_capture(modules, row):
     counts = {**expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}
     if row["mode"] in ("on", "on_nvtx"):
         counts["ddp_grad_comm"] = expected["ddp_grad_comm_per_measured_step"]
-    traces = [f"rank:{row['rank']}:{name}(duration=0.0)"
-        for name, count in counts.items() for unused in range(count * 10)]
+    traces = [fixture_line(row, name, step * count + i) for step in range(10)
+              for name, count in counts.items() for i in range(count)]
     verdict = {"case": "dense_overlap", "rank": row["rank"], "passed": True,
         "execution_completed": True, "timing_mode": row["mode"], "warmup_steps": 5,
         "recorded_steps": 15, "pipeline_receives": 60, "reductions": reductions,
@@ -921,11 +1003,11 @@ def replay(monkeypatch, tmp_path):
                     for cmd in sample["commands"]:
                         op = cmd["name"]
                         width = row["expected"]["coarse_per_measured_step"][op]
-                        cmd["trace"] = f"rank:{rank}:{op}(batch_id={ordinal*width+counts[op]},duration=1.0)"
+                        cmd["trace"] = fixture_line(row, op, ordinal * width + counts[op])
                         counts[op] += 1
                         lines.append(cmd["trace"])
                     for op, width in row["expected"]["pp_per_measured_step"].items():
-                        lines.extend(f"rank:{rank}:{op}(batch_id={ordinal*width+i},duration=1.0)" for i in range(width))
+                        lines.extend(pp_trace(case, rank, op, ordinal * width + i) for i in range(width))
                 Path(row["trace"]).write_text("\n".join(lines))
                 if row["profile"]:
                     Path(row["profile"]).write_bytes(b"profile")
@@ -1338,6 +1420,100 @@ def test_timed_capture_cannot_inherit_live_checks(modules, cp_receipts, mode, fa
         modules.timing.validate_capture(report, row, lines, binding=f.binding)
 
 
+@pytest.mark.parametrize('mode', ['off', 'on', 'on_nvtx'])
+def test_full_cp2_capture_requires_typed_completion_and_exact_pp_commands(modules, cp_receipts, mode):
+    timing = modules.timing
+    b, row, lines = cp_receipts.timed(mode)
+    def validate(report, trace):
+        return timing.validate_capture(report, row, trace, binding=cp_receipts.binding)
+    assert validate(b, lines)['pp_records'] == (0 if mode == 'off' else 80)
+    for field, value in [('members', [False, True]), ('members', [0., 1.]), ('ordinal', False), ('ordinal', 0.),
+                         ('step_ordinal', False), ('step_ordinal', 0.), ('endpoints_consumed', True),
+                         ('endpoints_consumed', float(b['context_steps'][0]['endpoints_consumed']))]:
+        bad = copy.deepcopy(b)
+        target = bad['context_steps'][0] if field in ('endpoints_consumed', 'step_ordinal') else bad['reductions'][0]['collectives'][0]
+        target['ordinal' if field == 'step_ordinal' else field] = value
+        with pytest.raises(ValueError, match='CP step inventory|reduction order'): validate(bad, lines)
+    if mode != 'off':
+        i = next(i for i, line in enumerate(lines) if ':send_forward(' in line)
+        def replace(old, new):
+            assert old in lines[i]
+            return [*lines[:i], lines[i].replace(old, new), *lines[i+1:]]
+        assert validate(b, replace('description=None', "description='ignore,duration=-1.0'"))['pp_records'] == 80
+        for old, new in [('stage_id=0', 'stage_id=99,stage_id=0'), ('duration=0.0', 'duration=-1.0,duration=0.0'),
+                         ('batch_id=0', 'batch_id=1'), (',cmd_uid=cmd-000000000000', '')]:
+            with pytest.raises(ValueError, match='pipeline CMD'): validate(b, replace(old, new))
+
+
+@pytest.mark.parametrize('mode', ['off', 'on_nvtx'])
+def test_formal_command_identities_in_producer_trace(cp_receipts, modules, mode):
+    b, row, _ = cp_receipts.timed(mode)
+    b['samples'], lines = producer_capture(cp_receipts.case, mode, 5)
+    def admit(trace):
+        return modules.timing.validate_capture(b, row, trace, binding=cp_receipts.binding)
+    assert admit(lines)['pp_records'] == (0 if mode == 'off' else 80)
+    if lines:
+        for trace in colliding_pp_traces(lines):
+            with pytest.raises(ValueError, match='Duplicate command UID'):
+                admit(trace)
+
+
+def test_formal_cmd_off_projection(cp_receipts, modules, tmp_path, monkeypatch):
+    import analyze_target_dense_q6 as analysis
+    business, _, lines = cp_receipts.timed('off')
+    assert not lines
+    raw = tmp_path/'trace.txt'; raw.write_bytes(b'')
+    path = tmp_path/'business.json'; business['trace_sha256'] = modules.timing.sha256(raw)
+    inputs = analysis.Inputs(tmp_path); inputs.context_bindings[0] = cp_receipts.binding
+    def read():
+        modules.timing.write_json(path, business)
+        return analysis.capture_samples(inputs, path, raw, 0, 'off', cp_receipts.case)
+    assert not read()[1]
+    monkeypatch.setattr(modules.timing, 'validate_capture', lambda *args, **kwargs: None)
+    business['samples'][5]['commands'].append(dict(trace='unexpected', name='forward_step', duration_ms=1.))
+    with pytest.raises(ValueError, match='exact business sample'):
+        read()
+
+
+@pytest.mark.parametrize('fault', ['duplicate_batch', 'pp_uid', 'duration'])
+def test_formal_business_matches_projected_raw_step(cp_receipts, modules, tmp_path, monkeypatch, fault):
+    import analyze_target_dense_q6 as analysis
+    timing = modules.timing
+    case = cp_receipts.case
+    business, row, _ = cp_receipts.timed('on_nvtx')
+    business['samples'], lines = producer_capture(case, 'on_nvtx', 5)
+    first, second, *_ = [c for c in business['samples'][5]['commands'] if c['name'] == 'forward_step']
+    old = second['trace']
+    second['duration_ms'] += 3.
+    second['trace'] = old.replace('duration=' + str(timing.trace_parser()(old)[2]['duration']) + ',',
+                                  f"duration={second['duration_ms']},", 1)
+    assert second['trace'] != old
+    lines[lines.index(old)] = second['trace']
+    raw = tmp_path/'trace.txt'; raw.write_text('\n'.join(lines) + '\n')
+    business['trace_sha256'] = timing.sha256(raw)
+    path = tmp_path/'business.json'
+    inputs = analysis.Inputs(tmp_path); inputs.context_bindings[0] = cp_receipts.binding
+    def read():
+        timing.write_json(path, business)
+        return analysis.capture_samples(inputs, path, raw, 0, 'on_nvtx', case)
+    assert len(read()[1]) == 10
+    assert analysis.event_totals(business['samples'][5], case)['total'] == pytest.approx(17.)
+    if fault == 'duplicate_batch':
+        second.update(first)
+    elif fault == 'pp_uid':
+        parse = timing.trace_parser()
+        pp_uid = next(parse(line)[2]['cmd_uid'] for line in lines if ':send_forward(' in line)
+        second['trace'] = second['trace'].replace(parse(second['trace'])[2]['cmd_uid'], pp_uid)
+    else:
+        second['duration_ms'] += 1.
+    with pytest.raises(ValueError, match='exact business sample'):
+        timing.validate_capture(business, row, lines, binding=cp_receipts.binding)
+    # Exercise the independent check on the analysis projection even if upstream admission is bypassed.
+    monkeypatch.setattr(timing, 'validate_capture', lambda *args, **kwargs: None)
+    with pytest.raises(ValueError, match='exact business sample'):
+        read()
+
+
 def test_released_cp2_strict_content_only(modules):
     from context_operands import admit, rank_binding, require_release, seal
     from target_timing_release import strict_content
@@ -1448,7 +1624,7 @@ def test_cp_reader_binds_selected_attempts_full_trace_and_rebased_ordinal(cp_rec
                         fields['timing_basis'] = PARENT_BASIS
                     if name in pp:
                         fields['group_kind'] = 'pp'
-                    line = trace_line(rank, name, **fields)
+                    line = pp_trace(case, rank, name, fields['batch_id']) if name in pp else trace_line(rank, name, **fields)
                     step.append(line)
                     if name not in pp:
                         s['commands'].append(dict(trace=line, name=name, sub_operations=[], duration_ms=1., timing_basis=fields.get('timing_basis')))
@@ -1500,3 +1676,36 @@ def test_cp_numerical_price_gate_precedes_sample_access(modules, tmp_path, fault
     with pytest.raises(ValueError, match='budget|Budget'):
         analysis.checked_budget(case, binding, inputs)
     assert not inputs.sources
+
+
+def test_split_repetition_reaches_matrix_release(modules, monkeypatch, request):
+    """Use the existing CPU worker/owner fixture all the way through both release scopes."""
+    timing = modules.timing
+    case = timing.get_case('dense_te_cp1')
+    registry = timing.registered_policy('allocation-v1')[1]
+    records = dict(registry[case.name])
+    base = 'rank0/rep0'
+    del records[base]
+    reason = dict(unsplit_upper_elapsed_minutes=108.0, slowest_reader_MBps=2, evidence='split worker fixture',
+                  profile_flush_MBps={'nvtx': 1.0, 'on_nvtx': 2.0})
+    for i, group in enumerate((timing.MODES[:2], timing.MODES[2:])):
+        parts = [dict(component=c, mode=m, minutes=3.0, evidence='measured fixture interval')
+                 for m in group for c in timing.BOUND_COMPONENTS]
+        records[f'{base}_part{i}'] = dict(case=case.name, upper_elapsed_minutes=sum(p['minutes'] for p in parts),
+            source=reason['evidence'], components=parts, members=list(group), split_reason=reason)
+    monkeypatch.setitem(registry, case.name, records)
+    harness = request.getfixturevalue('replay')  # prepares/validates the matrix against the partition
+    for rank in range(case.world):
+        harness.run(rank, 'strict')
+        for unit in harness.opened().rank_units(rank):
+            if unit != 'strict':
+                harness.run(rank, unit)
+        release = harness.opened()
+        timing.write_json(release.file('rank', rank), release.rank(rank), exclusive=True)
+    release = harness.opened()
+    timing.write_json(release.file('matrix'), release.matrix(), exclusive=True)
+    for scope, expected in [('formal', 3), ('admission', 1)]:
+        resolved = harness.opened().resolve(scope, case.native_timing_marker)
+        assert len(resolved['commands']) == expected * case.world * len(timing.MODES)
+        assert len({row['tag'] for row in resolved['commands']}) == len(resolved['commands'])
+        assert {'rank0/rep0_part0','rank0/rep0_part1'} <= resolved['placements'].keys()

@@ -208,6 +208,8 @@ def publish_replay_report(report, directory, paths, reference, case, *, costs, c
         def publish_cost():
             costs.inventory(reference)
             cost_report = costs.receipt(capture.samples if capture else ())
+            if report.get('operand_pilot'):
+                cost_report['attention_setting'] = report['attention_setting']
             if memory_pilot:
                 from memory_pilot import MODE, header
                 cost_report.update(schema='strict-replay-memory-cost-v1', mode=MODE, **header(case))
@@ -234,7 +236,9 @@ def main():
     parser.add_argument("--timing-mode", choices=("off", "on", "nvtx", "on_nvtx"))
     parser.add_argument("--warmup-steps", type=int)
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--recording-marker")
     purpose = parser.add_mutually_exclusive_group()
+    purpose.add_argument("--operand-pilot", action="store_true", help="Report-only deterministic operand cost probe")
     purpose.add_argument("--fit-memory", action="store_true")
     purpose.add_argument("--memory-pilot", metavar="MARKER", help="Default-kernel memory evidence only")
     purpose.add_argument("--attention-budget-diagnostic", action="store_true")
@@ -245,7 +249,10 @@ def main():
     options = parser.parse_args()
     if not (bool(options.attention_replay) == bool(options.attention_plan) == bool(options.attention_slot)):
         parser.error('attention replay needs a predeclared plan and launch slot')
-    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_pilot)
+    if (options.recording_marker is not None) != options.operand_pilot:
+        parser.error('--operand-pilot requires its own --recording-marker')
+    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_pilot,
+                                                 recording_marker=options.recording_marker)
     memory_pilot = None
     if case.is_memory_pilot:
         from memory_pilot import MemoryPilot, header
@@ -256,10 +263,11 @@ def main():
         require_window(case)
         if options.timing_mode or options.attention_replay or options.attention_budget_diagnostic:
             parser.error('Fit replay requires the strict operand audit')
-    if options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
+    if options.operand_pilot or options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
         from context_budget_protocol import validate_replay_mode
         try:
-            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic, options.attention_replay)
+            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic, options.attention_replay,
+                                 operand_pilot=options.operand_pilot)
         except ValueError as error:
             parser.error(str(error))
     if options.rank not in range(case.world):
@@ -300,12 +308,17 @@ def run_replay(options, case, native, memory_pilot):
     costs = (ReplayCosts(options.rank, options.timing_mode, options.warmup_steps, _ENTRY_NS, case=case,
                          diagnose=memory_pilot.diagnose if memory_pilot else None)
              if case.context_operands and not (options.attention_replay or options.attention_budget_diagnostic) else None)
+    if getattr(options, 'operand_pilot', False):
+        from operand_pilot_costs import PilotCosts
+        costs = PilotCosts(options.rank, options.timing_mode, options.warmup_steps, _ENTRY_NS, case=case)
     read = costs.read if costs is not None else Path.read_bytes
     with costs.bracket(costs.sources) if costs is not None else nullcontext():
         def bound_json(path):
             raw = read(path)
             return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
+        if getattr(options, 'operand_pilot', False):
+            bound_json = costs.bound_json
         qualified, qualification_sha = bound_json(options.qualification_report)
         business, business_sha = bound_json(business_path)
         if case.dense_te:
@@ -414,6 +427,7 @@ def run_replay(options, case, native, memory_pilot):
         capture.cmd_args.fake_current_rank_id = options.rank
         capture.cmd_args.is_scaling_mode = True
         replay_range = lambda: cmd.replay_io_range(capture.cmd_args)
+    cp = None
     observation = nullcontext()
     if case.context_operands:
         if costs is None or capture is None:  # Only ordinary timed replays publish a completion witness.
@@ -428,6 +442,7 @@ def run_replay(options, case, native, memory_pilot):
             cp = runtime.replay(case, native / "samples/audit/context", business, qualified,
                 business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
                 attention_capture=capture if options.attention_replay else None, attention=options.attention_replay,
+                operand_capture=capture if getattr(options, 'operand_pilot', False) else None,
                 io_range=replay_range, submitted=[Path(__file__).resolve()])
         cp.memory_pilot = memory_pilot
         observation = cp.installed(audit=audit, capture=capture)
@@ -449,6 +464,8 @@ def run_replay(options, case, native, memory_pilot):
                 qualification_sha256=qualification_sha)
             report["pilot_steps"] = case.pilot_steps
             report["harness_source_drift"] = cp.harness_source_drift
+    if getattr(options, 'operand_pilot', False):
+        report.update(operand_pilot=True, formal_eligible=False, **case.recording_identity)
     if memory_pilot:
         from memory_pilot import header
         report.update(**header(case), scope="Default-kernel strict replay memory only; no matched-work or timing claim.")
@@ -472,6 +489,12 @@ def run_replay(options, case, native, memory_pilot):
             qualification_sha256=qualification_sha,
             CUDA_DEVICE_MAX_CONNECTIONS=os.environ.get('CUDA_DEVICE_MAX_CONNECTIONS'),
             sources=source_hashes(case, target, Path(torch.__file__).resolve().parents[1]))
+        if case.name != 'dense_te_cp2':
+            layouts = {(r['layout']['backend'], r['layout']['format']) for s in reference['steps'] for r in s['context_exchanges']}
+            if len(layouts) != 1:
+                raise ValueError('Mixed diagnostic backend/layout')
+            backend, fmt = layouts.pop()
+            report['budget_diagnostic']['layout'] = dict(backend=backend, format=fmt)
 
         @contextmanager
         def diagnostic(operand_observer):
@@ -532,7 +555,7 @@ def run_replay(options, case, native, memory_pilot):
             report['landmarks_sha256'] = landmarks.write(options.output_directory / 'attention-landmarks.json')
         if options.attention_replay:
             report['launch_stop_ns'] = time.monotonic_ns()
-        if costs is not None and capture is not None:
+        if cp is not None and costs is not None and capture is not None:
             from context_operands import seal
             report.update(context_manifest_sha256=seal(cp.manifest), context_steps=cp.completed_steps)
         report.update(execution_completed=True, passed=not (memory_pilot and report["fit_memory"]["errors"]))

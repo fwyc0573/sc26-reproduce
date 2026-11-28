@@ -157,7 +157,7 @@ def main():
     key = (args.rank, args.unit, args.attempt)
     directory, rows = attempt_rows(plan, *key)
     owner = release.read(release.file("submission", *key))
-    deadline = time.monotonic() + 120
+    deadline = time.monotonic() + timing.REPLICA_IDENTITY_WAIT_SECONDS
     while not owner.get("replica_uid") and time.monotonic() < deadline:
         time.sleep(1)
         owner = json.loads(release.file("submission", *key).read_text())

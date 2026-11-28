@@ -31,9 +31,11 @@ def main():
     parser.add_argument("--target-source", type=Path, default=timing.TARGET)
     parser.add_argument("--temporary-directory", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--recording-marker", help="Bind full argument readback to this two-step measurement")
     options = parser.parse_args()
     case = get_case(options.case)
     timing.require(case.configuration is not None, "CPU qualification requires frozen arguments")
+    window = case.operand_window(2, recording_marker=options.recording_marker) if options.recording_marker is not None else case
     configuration = json.loads(case.configuration.read_text())
     arguments = training_arguments(case, None)
     options.temporary_directory.mkdir(parents=True, exist_ok=False)
@@ -57,7 +59,7 @@ def main():
         timing.require(all(timing.verify_hashes(prepared["source_sha256"]).values()),
                        "Native CPU admission sources changed")
         prepared_ranks.append(prepared)
-    output = {"case": case.name, "passed": True, "execution_completed": True,
+    output = {**window.recording_identity, "case": case.name, "passed": True, "execution_completed": True,
         "target_source": str(options.target_source.resolve()), "target_commit": configuration["target_commit"],
         "python": prepared_ranks[0]["python"], "torch": prepared_ranks[0]["torch"],
         "world_size": case.world, "native_deterministic_backward": case.deterministic_backward,

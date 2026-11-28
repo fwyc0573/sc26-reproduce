@@ -250,7 +250,7 @@ def main():
     parser.add_argument("--matrix", type=Path, required=True)
     parser.add_argument("--matrix-sha256", required=True)
     parser.add_argument("--rank", type=int, required=True)
-    parser.add_argument("--unit", choices=("strict", "rep0", "rep1", "rep2"), required=True)
+    parser.add_argument("--unit", required=True)
     parser.add_argument("--attempt", type=int, default=0)
     parser.add_argument("--dry-run", action="store_true", help="Show the audited serialized job on RJob; otherwise project the plan offline")
     args = parser.parse_args()

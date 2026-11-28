@@ -12,7 +12,7 @@ from run_target_overlap_operands import capture_command
 from submit_target_dense_timing_matrix import inspect_job, worktree_roots
 from submit_target_native_timing import MOUNTS, execute
 import target_dense_timing_matrix as timing
-from target_timing_cases import CASES, IMAGE, get_case, training_arguments, worker_recipe
+from target_timing_cases import CASES, IMAGE, get_case, recorded_window, training_arguments, worker_recipe
 
 
 TARGET_COMMIT = "685fb8bd970185e9ac3283fe32a5d6667bf4b268"
@@ -24,8 +24,10 @@ def validate_control_readiness(case, readiness, qualification_path, *, window=No
     check_operand_identity(window or case, readiness)
     from probe_target_model_constructors import expected_control, te_stage_matches
     timing.require(readiness.get('case', case.name) == case.name, 'Foreign CPU readiness case')
+    if window and window.recording_marker is not None:
+        timing.require(readiness.get("pilot_steps") == window.steps, "Foreign measurement readiness window")
     if case.context_operands:
-        expected_steps = window.steps if window and window.is_memory_pilot else None
+        expected_steps = window.steps if window and window.operand_purpose else None
         timing.require(readiness.get('pilot_steps') == expected_steps,
                        'CP rank all exchange readiness: wrong pilot window in CPU readiness')
         timing.require(readiness.get('context_operand_gates') == case.context_operands,
@@ -92,12 +94,12 @@ def validate_cpu_manifest(case, qualified, pinned):
                        f'CPU rank {rank} source manifest disagrees with aggregate')
 
 
-def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None, memory_marker=None):
+def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None, memory_marker=None, recording_marker=None):
     case = get_case(case)
     timing.require(case.configuration is not None, "Native operands require a frozen configuration")
     if pilot_steps is not None and exchanges:
         raise ValueError("A structural trace cannot record pilot operands")
-    window = case.operand_window(pilot_steps, memory_marker=memory_marker)
+    window = case.operand_window(pilot_steps, memory_marker=memory_marker, recording_marker=recording_marker)
     if exchanges:
         timing.require(case.dense_te and case.cp > 1 and case.world == case.cp * case.pp
             and case.tp == case.ep == 1 and not case.overlap_grad_reduce,
@@ -105,7 +107,14 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     task = Path(task or timing.TASK).resolve()
     qualification_path = Path(qualification_path).resolve()
     timing.require(qualification_path.is_file(), f"{case.name}: missing all-rank CPU argument qualification: {qualification_path}")
+    if recording_marker is not None:
+        from target_timing_cases import fit_cpu_paths
+        expected_arg, _ = fit_cpu_paths(case.name, recording_marker=recording_marker)
+        timing.require(qualification_path == expected_arg.resolve(), 'Foreign measurement argument receipt')
     qualified = json.loads(qualification_path.read_text())
+    if recording_marker is not None or "recording_marker" in qualified:
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(window, qualified)
     if case.context_operands:
         timing.require(qualified.get('pilot_steps') is None, 'CP rank all exchange readiness: pilot input is not formal evidence')
     timing.require(qualified.get('case') == case.name, 'CPU qualification differs from the registered native operand case')
@@ -131,7 +140,8 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
                if Path(name).is_relative_to("/data/ycfeng/envs")}
     timing.require(all(timing.verify_hashes(runtime).values()), "Qualified Dense runtime changed")
     paths = timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_target_overlap_operands.py")],
-                                      include_memory=window.is_memory_pilot)
+                                      include_memory=window.is_memory_pilot,
+                                      include_operand_pilot=window.recording_marker is not None)
     paths.update(timing.TARGET.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name
                  for name in ("cmd.py", "core020_capture.py", "core020_process_groups.py"))
@@ -169,10 +179,10 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         readiness_path = window.evidence(task)["readiness"]
         if pilot_steps is not None and not case.context_operands:
             from target_timing_cases import fit_cpu_paths
-            _, readiness_path = fit_cpu_paths(case.name, memory_marker=memory_marker)
+            _, readiness_path = fit_cpu_paths(case.name, memory_marker=memory_marker, recording_marker=recording_marker)
         timing.require(readiness_path.is_file(), f"{case.name}: missing case-bound CPU operand readiness: {readiness_path}")
         readiness = json.loads(readiness_path.read_text())
-        validate_control_readiness(case, readiness, qualification_path, window=window if window.is_memory_pilot else None)
+        validate_control_readiness(case, readiness, qualification_path, window=window if window.operand_purpose else None)
         paths.update([readiness_path, *(Path(name) for name in readiness["source_sha256"])])
     cp_sources = None
     if case.cp > 1 and not exchanges:
@@ -195,7 +205,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     if case.deterministic_backward:
         # Preserve the established Qwen deterministic train_step runtime.
         recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
-    plan = {"case": case.name, "marker": case.native_marker, "target_commit": TARGET_COMMIT,
+    plan = {**case.recording_identity, "case": case.name, "marker": case.native_marker, "target_commit": TARGET_COMMIT,
         "target_source": str(timing.TARGET), "image": IMAGE, "gpu": case.world, "cpu": 8 * case.world,
         "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
         "cpu_qualification": str(qualification_path), "qualification_sha256": timing.sha256(qualification_path),
@@ -228,6 +238,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
                     context_source_sha256=cp_sources,
                     scope='Native CP operand pilot; strict replay only.' if case.pilot_steps else
                           'Formal native CP operand recording; CPU wire qualification required before replay.')
+    if case.recording_marker is not None:
+        plan.update(formal_eligible=False, scope='Two-step deterministic operand recording for strict replay and '
+                    'cold cost probes only; no formal timing or replay qualification.')
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
         timing.require(not Path(plan[key]).exists(), "Native operand marker already exists: " + plan[key])
     return plan
@@ -244,7 +257,7 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     timing.require("/mnt/codesign-exp" in json.dumps(job["spec"]), "Native operand cloud mount absent")
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
-        case = get_case(receipt["case"]).operand_window(receipt.get("pilot_steps"), memory_marker=receipt.get("memory_marker"))
+        case = recorded_window(receipt)
         if receipt.get("capture_exchanges"):
             timing.require(not business["qualified_native_operands"] and business["exchanges"]["matched_transfers"] > 0,
                            "Native CP trace lacks matched transfers")
@@ -267,6 +280,10 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
         if case.pilot_steps is not None:
             timing.require(business.get("pilot_steps") == case.pilot_steps, "Native operand pilot window changed")
             verified["pilot_steps"] = case.pilot_steps
+        if case.recording_marker is not None:
+            from target_timing_cases import check_operand_identity
+            check_operand_identity(case, receipt, business)
+            verified.update(case.recording_identity)
         if case.is_memory_pilot:
             from memory_pilot import check_operand_identity, operand_identity
             check_operand_identity(case, receipt, business)
@@ -295,12 +312,13 @@ def main():
     parser.add_argument("--cpu-qualification", type=Path, required=True)
     parser.add_argument("--capture-exchanges", action="store_true")
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--recording-marker")
     parser.add_argument("--plan-only", action="store_true", help="Build the source-bound plan without a platform client")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)
     options = parser.parse_args()
     if options.plan_only:
-        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
         print(json.dumps(plan, indent=2))
         return 0
     from brainpp.rjob.struct import Task
@@ -309,14 +327,14 @@ def main():
     from steptron.utils.stepmind_control import RJobWorkers
 
     if options.release_owner_exit_code is not None:
-        case = get_case(options.case).operand_window(options.pilot_steps)
+        case = get_case(options.case).operand_window(options.pilot_steps, recording_marker=options.recording_marker)
         path = (timing.TASK / f"{case.prefix}_exchanges_submission_{case.native_marker}.json"
                 if options.capture_exchanges else case.evidence()["native_submission"])
         receipt = json.loads(path.read_text())
         result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
         timing.write_json(path, receipt)
     else:
-        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
         result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
             get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands)
     print(json.dumps(result, indent=2))

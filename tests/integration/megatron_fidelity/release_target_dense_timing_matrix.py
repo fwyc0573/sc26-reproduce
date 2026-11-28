@@ -153,7 +153,7 @@ def main():
     parser.add_argument("--matrix", type=Path, required=True)
     parser.add_argument("--matrix-sha256", required=True)
     parser.add_argument("--rank", type=int)
-    parser.add_argument("--unit", choices=("strict", "rep0", "rep1", "rep2"))
+    parser.add_argument("--unit")
     parser.add_argument("--attempt", type=int, default=0)
     parser.add_argument("--interruption", type=Path)
     parser.add_argument("--sample-values-unseen", action="store_true")

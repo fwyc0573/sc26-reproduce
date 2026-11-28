@@ -23,19 +23,9 @@ from context_budget_analysis import CausalPairInvocation, interval_clock, lane_v
 from context_budget_diagnostic import PROTOCOL, causal_pair, budget_source_paths
 from context_budget_protocol import budget_windows, measured_window, timing_protocol
 from context_operands import protocol, require_release, seal
-from target_dense_timing_matrix import TARGET, PYTHON
+from target_dense_timing_matrix import TARGET, PYTHON, sha256 as digest
 
 FORMAT = 'qualified-cp-role-medians-v5'
-
-
-def digest(path):
-    with Path(path).open('rb') as f:
-        return sha256_stream(f)
-
-
-def sha256_stream(f):
-    import hashlib
-    return hashlib.file_digest(f, 'sha256').hexdigest()
 
 
 def source_classes(case):
@@ -403,6 +393,8 @@ def diagnostic_input(case, business, db, gated, current, *, report_only=False):
     receipt = dict(kind=PROTOCOL, rank=rank, run=d['run'], business=str(business.resolve()),
                    business_sha256=sha256(raw).hexdigest(), sqlite=str(db.resolve()), sources=d['sources'],
                    torch=report.get('torch'), CUDA_DEVICE_MAX_CONNECTIONS=d['CUDA_DEVICE_MAX_CONNECTIONS'], synthetic_fixture=report.get('synthetic_fixture', False))
+    if not case.pilot_steps or case.name != 'dense_te_cp2':
+        receipt.update(manifest=d['manifest'], qualification_sha256=d['qualification_sha256'])
     drift = source_drift(d['sources'], current, gated, submitted=current)
     return case, report, receipt, drift
 
@@ -462,9 +454,23 @@ def read_profile(case, receipt, *, report_only=False):
             'diagnostic inputs changed during construction')
     receipt.update(sqlite_sha256=sqlite_sha, orphans_before_window=result['orphans_before_window'])
     window_steps = steps[window.start:window.stop]
-    for step in window_steps:
-        step['budget'].update(lane_identity=identity, lane_capture=dict(run=receipt['run'], sqlite_sha256=sqlite_sha))
+    bind_window(case, receipt, identity, window_steps)
     return window_steps
+
+
+def bind_window(case, receipt, identity, window_steps):
+    """Bind the profile join's measured samples and activity owners to the same capture."""
+    for step in window_steps:
+        step['budget'].update(lane_identity=identity, lane_capture=dict(run=receipt['run'], sqlite_sha256=receipt['sqlite_sha256']))
+    if not case.pilot_steps or case.name != 'dense_te_cp2':
+        # analyze() verified the invocation markers against this run on every measured step.
+        producer = dict(case=case.name, **{k: receipt[k] for k in
+                        ('run', 'business_sha256', 'manifest', 'qualification_sha256')})
+        if not case.pilot_steps:
+            producer.update(sqlite_sha256=receipt['sqlite_sha256'], samples_sha256=seal([s['budget'] for s in window_steps]))
+        for step in window_steps:
+            for activity in step['activities']:
+                activity['budget_owner']['producer'] = producer
 
 
 def report_profile(case, business, db):

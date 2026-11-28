@@ -5,6 +5,8 @@ new receipt, native acceptance input, or budget computation.
 """
 import argparse
 from collections import defaultdict
+from dataclasses import replace
+from hashlib import sha256 as digest
 import json
 from pathlib import Path
 
@@ -64,16 +66,41 @@ def _report_recording(case):
                              ('qualification', 'all-rank operand qualification'),
                              ('qualification_submission', 'released operand qualification owner')):
         require(files[key].is_file(), f'{case.name}: missing {measurement}: {files[key]}')
-    business = json.loads(files['native_business'].read_bytes())
-    qualified = json.loads(files['qualification'].read_bytes())
+    native_bytes = files['native_business'].read_bytes()
+    cert_bytes = files['qualification'].read_bytes()
+    business, qualified = map(json.loads, (native_bytes, cert_bytes))
     owner = json.loads(files['qualification_submission'].read_bytes())
     require(business.get('case') == case.name, f'{case.name}: foreign native writer receipt')
-    command, = [c['command'] for c in business['commands'] if c['case'] == case.name]
-    require(command[command.index('--timing-mode')+1] == 'off' and '--audit-work' in command,
+    from probe_target_model_constructors import check_qualified_attention
+    from target_dense_timing_matrix import check_frozen_native_inputs, ordinary_capture
+    for k in ('native_submission', 'native_verified'):
+        require(files[k].is_file(), f'{case.name}: missing formal {k}: {files[k]}')
+    native_owner, verified = (json.loads(files[k].read_bytes()) for k in ('native_submission', 'native_verified'))
+    for receipt in (business, qualified, owner, native_owner, verified):
+        ordinary_capture(receipt)
+    require(native_owner.get('case') == case.name, 'Foreign native recording owner')
+    check_frozen_native_inputs(case, files, native_owner, verified, owner)
+    if 'attention_settings' not in qualified:
+        require(case.name == 'dense_te_cp2' and digest(native_bytes).hexdigest() ==
+                '2b4c2ad3aeabc0962b1a65eb3bc3895746d36a69e3ac56dff55d98bab2a61014' and
+                digest(cert_bytes).hexdigest() == '64c0fda779718b27a4b7642661a3506734cc0cce41b47b8560131d91002b3469',
+                'Missing case attention readbacks outside the archived short recording')
+    check_qualified_attention(case, business, qualified, native_owner=native_owner, native_verified=verified)
+    recorded, = [c for c in business['commands'] if c['case'] == case.name]
+    command = recorded['command']
+    require((recorded['world_size'], recorded['steps'], recorded['microbatches']) ==
+            (case.world, case.steps, case.microbatches) and recorded['returncode'] == 0 and
+            command[command.index('--timing-mode')+1] == 'off' and '--audit-work' in command,
             'operand recorder did not run in the separate timing-off audit')
+    # A historical certificate names the checkout that actually produced it.
+    # Verify that precise path and its bytes as well as the selected local configuration.
+    pinned = [(Path(p), d) for p, d in business['context_source_sha256'].items()
+              if Path(p).parts[-2:] == case.configuration.parts[-2:]]
+    require(len(pinned) == 1 and pinned[0][1] == sha256(case.configuration),
+            f'{case.name}: recorded configuration does not match the registered case')
+    require_release(case, owner, digest(cert_bytes).hexdigest(), 'all')
+    admit(replace(case, configuration=pinned[0][0]), business, qualified, digest(native_bytes).hexdigest(), 'all')
     for rank in range(case.world):
-        require_release(case, owner, sha256(files['qualification']), rank)
-        admit(case, business, qualified, sha256(files['native_business']), rank)
         for step in business['ranks'][rank]['steps']:
             i = step['ordinal']
             sends = [ep for phase in spec.rounds for mb in range(case.microbatches)
@@ -85,8 +112,10 @@ def _report_recording(case):
             print(rank, i, f"{writer['step_seconds']:.6f}", f"{writer['write_seconds']:.6f}", writer['bytes'])
 
 
-def report_recording():
-    _report_recording(CP2_OPERANDS)
+def report_recording(case_name=None):
+    case = get_case(CP2_OPERANDS.name if case_name is None else case_name)
+    require(case.pilot_steps is None, "recording report requires a formal operand window")
+    _report_recording(case)
 
 
 def report(directory):
@@ -126,8 +155,11 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--recording', action='store_true', help='read the formal released native writer receipt')
     mode.add_argument('--pilot', type=Path, help='read every selective launch in this v2 pilot')
+    parser.add_argument('--case', help='formal CP operand recording (default: dense_te_cp2)')
     args = parser.parse_args()
+    if args.case is not None and not args.recording:
+        parser.error('--case requires --recording')
     if args.recording:
-        report_recording()
+        report_recording(args.case)
     else:
         report(args.pilot)

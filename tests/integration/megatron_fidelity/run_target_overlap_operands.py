@@ -10,7 +10,7 @@ import sys
 
 from run_target_qwen_native_work import inspect_case as inspect_qwen_case
 import target_dense_timing_matrix as timing
-from target_timing_cases import get_case, training_arguments
+from target_timing_cases import get_case, recorded_window, check_operand_identity, training_arguments
 
 
 def capture_command(case, target, directory, *, exchanges=False):
@@ -27,6 +27,8 @@ def capture_command(case, target, directory, *, exchanges=False):
         extra.extend(("--pilot-steps", str(case.pilot_steps)))
     if case.is_memory_pilot:
         extra.extend(('--memory-marker', case.memory_marker))
+    if case.recording_marker is not None:
+        extra.extend(('--recording-marker', case.recording_marker))
     argv = training_arguments(case, None)
     steps = int(argv[argv.index("--train-iters") + 1])
     observation = (["--warmup-steps", str(steps - 1), "--timing-mode", "on"] if exchanges else
@@ -66,7 +68,7 @@ def inspect_rank(case, directory, rank):
     timing.require(initial.stat().st_size == audit["initial_state"]["bytes"], "Incomplete native initialization")
     steps = []
     if case.cp > 1:
-        from context_operands import check_step, protocol
+        from context_operands import check_step, protocol, expected_sends, send_inventory
         cp = protocol(case)
     for ordinal, step in enumerate(audit["steps"]):
         timing.require([step[name] for name in ("forward_count", "backward_count", "finalization_count", "optimizer_count")]
@@ -108,12 +110,18 @@ def inspect_rank(case, directory, rank):
                 operand = directory / "samples/audit/pipeline" / f"{prefix}_to_rank{rank}_iter{ordinal}_mb{microbatch}.pt"
                 timing.require(operand.is_file() == (boundary[field] is not None), "Missing native pipeline operand")
                 pipeline_count += int(operand.is_file())
-                if case.context_operands and operand.is_file():
+                if (case.context_operands or case.recording_marker is not None) and operand.is_file():
                     pipeline_bytes += operand.stat().st_size
         steps.append({"ordinal": ordinal, "reductions": len(reduction["records"]),
             "ddp_bucket_collectives": len(buckets), "pipeline_operands": pipeline_count})
+        if case.recording_marker is not None:
+            steps[-1]['reduction_operand_bytes'] = [r['bytes'] for r in reduction['records']]
+            steps[-1]['operand_file_bytes'] = dict(cp=0, pipeline=pipeline_bytes,
+                                                   reduction=sum(r['bytes'] for r in reduction['records']))
         if case.cp > 1:
             writer = step['context_writer']
+            counts = send_inventory(expected_sends(cp, rank, ordinal))
+            timing.require(all(writer.get(k) == v for k, v in counts.items()), 'Incorrect CP writer bytes or handles')
             steps[-1].update(context_writer=writer, operand_file_bytes={
                 'cp': writer['bytes'], 'pipeline': pipeline_bytes,
                 'reduction': sum(record['bytes'] for record in reduction['records'])})
@@ -122,6 +130,8 @@ def inspect_rank(case, directory, rank):
                            (rank in case.stage_ranks(case.pp - 1)), f'CP rank {rank} step {ordinal} missing returned loss')
     return {"rank": rank, "report": str(path), "report_sha256": timing.sha256(path),
         **({"attention_setting": audit["attention_setting"]} if case.dense_te else {}),
+        **({'operand_writes': audit['operand_writes'], 'model_stage': audit['model_stage'], 'audit_bytes': path.stat().st_size}
+           if case.recording_marker is not None else {}),
         "bucket_layout": layout, "initial_state": audit["initial_state"], "steps": steps}
 
 
@@ -133,9 +143,12 @@ def main():
     receipt = json.loads(Path(plan["receipt_path"]).read_text())
     timing.require(timing.sha256(options.plan) == receipt["matrix_sha256"], "Operand plan/receipt binding changed")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native operand source changed")
-    case = get_case(plan["case"]).operand_window(plan.get("pilot_steps"), memory_marker=plan.get("memory_marker"))
+    case = recorded_window(plan)
+    check_operand_identity(case, plan, receipt)
     cloud = Path(plan["cloud_directory"])
     cloud.relative_to(timing.CLOUD)
+    if case.recording_marker is not None:
+        timing.require(cloud == case.native_directory(), "Foreign measurement store")
     import torch
     devices = subprocess.check_output(["nvidia-smi", "-L"], text=True).splitlines()
     timing.require(torch.cuda.device_count() == case.world and len(devices) == case.world
@@ -145,7 +158,7 @@ def main():
     exchanges = plan.get("capture_exchanges", False)
     command = capture_command(case, plan["target_source"], cloud, exchanges=exchanges)
     timing.require(len(plan["commands"]) == 1 and command == plan["commands"][0]["command"], "Native operand command changed")
-    report = {"case": case.name, "execution_completed": False, "qualified_native_operands": False,
+    report = {**case.recording_identity, "case": case.name, "execution_completed": False, "qualified_native_operands": False,
         "configuration_report": plan["cpu_qualification"], "configuration_report_sha256": plan["qualification_sha256"],
         "configuration_sha256": plan["configuration_sha256"], "target_commit": plan["target_commit"],
         "deterministic_backward": case.deterministic_backward, "worker_node": node,
@@ -154,14 +167,15 @@ def main():
 
     if case.pilot_steps is not None:
         report["pilot_steps"] = case.pilot_steps
+        if case.recording_marker is not None and not exchanges:
+            report['formal_eligible'] = False
     if case.cp > 1 and not exchanges:
         report.update(context_source_sha256=plan['context_source_sha256'], context_registration=plan['context_registration'],
                       pilot_steps=case.pilot_steps)
 
     environment = os.environ.copy()
     if case.is_memory_pilot:
-        from memory_pilot import operand_identity, check_operand_identity
-        check_operand_identity(case, plan)
+        from memory_pilot import operand_identity
         report.update(operand_identity(case))
     if case.requires_attention_readback or 'attention_environment' in plan:
         timing.require(plan.get('attention_environment') == case.attention_environment, 'Foreign recorder attention setting')
@@ -173,13 +187,13 @@ def main():
                        plan.get('attention_environment', observed) == observed,
                        'Child attention environment differs from recorder')
 
-    def save():
+    def save(*, exclusive=False):
         for destination in (cloud / "business.json", Path(plan["local_report"])):
-            timing.write_json(destination, report)
+            timing.write_json(destination, report, exclusive=exclusive)
 
     cloud.mkdir(parents=True, exist_ok=False)
+    save(exclusive=True)
     try:
-        save()
         with (cloud / "native.log").open("x") as log:
             result = subprocess.run(command, env=environment, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
         report["commands"][0]["returncode"] = result.returncode
@@ -192,6 +206,9 @@ def main():
         if case.family == "qwen":
             # Existing Qwen checks also qualify MoE snapshots, TP/EP operands and determinism.
             inspect_qwen_case(plan["commands"][0], case.deterministic_backward)
+        if case.recording_marker is not None:
+            from operand_pilot_bounds import volume_snapshot
+            report['volume_snapshot'] = volume_snapshot()
         report["commands"][0]["ranks"] = ranks
         report.update(ranks=ranks, execution_completed=True, qualified_native_operands=not exchanges,
                       total_rank_steps=case.world * plan["commands"][0]["steps"])
