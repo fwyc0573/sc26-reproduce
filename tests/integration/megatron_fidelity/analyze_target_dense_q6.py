@@ -314,11 +314,11 @@ def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense",
     else:
         lines = inputs.bind(trace_path).read_text().splitlines()
         timing.validate_capture(business, row, lines)
-    grouped = defaultdict(list)
+    from context_budget_protocol import measured_window
+    window = measured_window(case)
+    grouped, coarse = defaultdict(list), defaultdict(list)
     if mode in ("on", "on_nvtx"):
-        from context_budget_protocol import measured_window
-        window = measured_window(case)
-        parsed = [(line, *trace_utils.parse_trace_line(line)[1:]) for line in lines]
+        parsed = [(line, *timing.trace_parser()(line)[1:]) for line in lines if line.strip()]
         offsets = {name: min(fields["batch_id"] for _, operation, fields in parsed if operation == name)
                    for _, name, _ in parsed if name != "ddp_grad_comm"}
         for line, name, fields in parsed:
@@ -328,10 +328,10 @@ def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense",
             if ordinal not in window:
                 raise ValueError("Trace command is outside the measured window")
             grouped[ordinal].append(line)
-        for sample in business["samples"][window.start:window.stop]:
-            business_traces = {command["trace"] for command in sample["commands"]}
-            if not business_traces <= set(grouped[sample["ordinal"]]):
-                raise ValueError("Trace commands do not match their exact business sample")
+            if name in row["expected"]["coarse_per_measured_step"]:
+                coarse[ordinal].append((line, name, fields.get("duration")))
+    for sample in business["samples"][window.start:window.stop]:
+        timing.match_business_commands(sample, coarse[sample["ordinal"]])
     return business, grouped
 
 
@@ -339,7 +339,7 @@ def event_totals(sample, case="dense"):
     case = get_case(case)
     operations = defaultdict(float)
     for command in sample["commands"]:
-        _, name, fields = trace_utils.parse_trace_line(command["trace"])
+        _, name, fields = timing.trace_parser()(command["trace"])
         if name != command["name"] or fields["duration"] != command["duration_ms"]:
             raise ValueError("CMD event duration differs from its trace record")
         operations[command["name"]] += command["duration_ms"]

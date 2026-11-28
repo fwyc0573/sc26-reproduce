@@ -442,12 +442,29 @@ def test_report_only_admission():
         validate_replay_mode(pilot, 'on', 1, False, 'landmarks')
 
 
+def pilot_timelines(slots):
+    """Generate the mock producer's instrumented dispatch on the target bytecode version."""
+    result = []
+    with pytest.MonkeyPatch.context() as mp:
+        for phase, purpose, position in slots:
+            args = dict(delay=3 if phase == 'forward' else 0)
+            if purpose == 'marker-free':
+                data = timeline(mp, phase, **args)[2]
+            else:
+                run = timeline(mp, phase, purpose=purpose, position=position, **args)
+                obs = run if purpose == 'installed' else run[-1]
+                data = obs.steps[0], obs.high_water
+            result.append(data)
+    return result
+
+
 def test_complete_pilot_reader(tmp_path, monkeypatch):
     """From written sidecars and business files through the public three-way verdict."""
     from probe_target_model_constructors import expected_control
     import copy
 
-    case = replace(get_case('dense_te_cp2'), microbatches=1)
+    # This one-microbatch timeline has no schedule gaps or bookkeeping exclusions.
+    case = replace(get_case('dense_te_cp2'), microbatches=1, diagnostic_bookkeeping=None)
     pilot = case.operand_window(2)
     spec = protocol(pilot)
     spec.invocations = 1
@@ -477,35 +494,41 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
             )
         )
     )
+    evidence = type(case).evidence
     monkeypatch.setattr(
-        type(case), 'evidence', lambda self: dict(qualification=cert, qualification_submission=owner)
+        type(case), 'evidence', lambda self: dict(evidence(self), qualification=cert, qualification_submission=owner)
     )
     monkeypatch.setattr(reader, 'source_policies', lambda *args: {source: 'gating'})
     for module in (plans, reader):
         monkeypatch.setattr(module, 'rules', lambda: gate)
         monkeypatch.setattr(module, 'get_case', lambda name: case)
     monkeypatch.setattr(reader, 'protocol', lambda _: spec)
+    monkeypatch.setattr(plans, 'protocol', lambda _: spec)
     monkeypatch.setattr(plans, 'TASK', tmp_path)
     gate['pilot_ledgers'] = {}
     for rank in gate['pilot_ranks']:
         path = tmp_path / f'rank{rank}.jsonl'
         with path.open('x') as f:
+            stamp = 0
             for phase in spec.rounds:
-                stamp = 0
-                for role, activities in gate['activities'][str(rank % case.cp)][phase].items():
+                signatures = gate['activities'][str(rank % case.cp)][phase]
+                order = signatures if phase == 'forward' else ('setup', 'partial.0', 'correction.0', 'partial.1', 'correction.1')
+                for role in order:
+                    activities = signatures[role]
                     for activity in activities:
                         stamp += 4
                         print(
                             json.dumps(
                                 dict(
-                                    correlation_id=stamp,
+                                    activity_id=stamp, launch_tid=1, correlation_id=stamp,
                                     activity=activity,
                                     launch_ns=stamp,
                                     start_ns=stamp + 1,
                                     end_ns=stamp + 2,
                                     stream=int(phase == 'forward' and role.endswith('.1')),
                                     budget_owner=dict(
-                                        rank=rank, step=1, phase=phase, mb=0, invocation=0, role=role
+                                        rank=rank, step=1, phase=phase, mb=0, invocation=0, role=role,
+                                        cmd_uid=f"cmd-{int(phase == 'backward'):012x}"
                                     ),
                                 )
                             ),
@@ -516,9 +539,21 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
     path = tmp_path / 'plan.json'
     path.write_text(json.dumps(plan))
     _, digest = plans.read_plan(path)
-    template = {}
+    slots = list(dict.fromkeys((phase, slot['purpose'], slot['position'])
+                               for slot in plan['launches'] for phase in spec.rounds))
+    if sys.version_info[:2] == (3, 10):
+        # StepMind reads the same 3.12 producer format. Its bytecode cannot host the dispatch probes.
+        import subprocess
+        from target_dense_timing_matrix import PYTHON
+        script = ("import json, sys; from runpy import run_path; "
+                  "f = run_path(sys.argv[1])['pilot_timelines']; print(json.dumps(f(json.load(sys.stdin))))")
+        observed = json.loads(subprocess.check_output([PYTHON, '-B', '-c', script, __file__],
+                                                       input=json.dumps(slots), text=True))
+    else:
+        observed = pilot_timelines(slots)
+    template = dict(zip(slots, observed, strict=True))
+    marks = {phase: value for (phase, purpose, _), value in template.items() if purpose == 'marker-free'}
     receipts = []
-    marks = {}
     for ix, slot in enumerate(plan['launches']):
         rank = slot['rank']
         purpose = slot['purpose']
@@ -555,26 +590,18 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
         commands = []
         pool = [0, 0]
         for phase in spec.rounds:
-            if phase not in marks:
-                marks[phase] = timeline(monkeypatch, phase, delay=3 if phase == 'forward' else 0)[2]
             commands.append(
                 dict(
                     name=phase + '_step',
                     duration_ms=marks[phase],
                     timing_basis='inclusive_of_exchanges_and_waits',
-                    trace=f'rank:{rank}:{phase}_step(stage_id={rank // case.cp},batch_id=0,mg_state=steady)',
+                    trace=(f'rank:{rank}:{phase}_step(stage_id={rank // case.cp},batch_id=0,mg_state=steady,'
+                           f'duration={marks[phase]},timing_basis=inclusive_of_exchanges_and_waits)'),
                 )
             )
             if purpose == 'marker-free':
                 continue
-            key = phase, purpose, pos
-            if key not in template:
-                run = timeline(
-                    monkeypatch, phase, purpose=purpose, position=pos, delay=3 if phase == 'forward' else 0
-                )
-                obs = run if purpose == 'installed' else run[-1]
-                template[key] = obs.steps[0], obs.high_water
-            step, high = template[key]
+            step, high = template[phase, purpose, pos]
             pool = [x + y for x, y in zip(pool, high)]
             for parent in copy.deepcopy(step['parents']):
                 eps = [e for e in spec.expected(rank, 1, phase, 0) if e['comm_func'] == 'irecv']
@@ -613,6 +640,9 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
             ]
             writer.high_water = pool
             b['landmarks_sha256'] = writer.write(folder / 'attention-landmarks.json')
+        rank_trace = folder / f'rank{rank}.txt'
+        rank_trace.write_text('\n'.join(c['trace'] for c in commands) + '\n')
+        b['trace_sha256'] = sha256(rank_trace.read_bytes()).hexdigest()
         receipt = folder / 'business.json'
         receipt.write_text(json.dumps(b))
         receipts.append((slot, receipt))
@@ -656,20 +686,47 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
         if reason:
             assert any(reason in r for r in actual['reasons']), actual['reasons']
 
-    change(receipts[0][1], lambda b: b['samples'][1]['commands'][0].update(duration_ms=2), 'inconclusive', 'noise')
+    # Publish a noisy but internally consistent marker-free control. The other control stays at 3 ms.
+    slot, noisy = receipts[0]
+    assert slot['purpose'] == 'marker-free'
+    trace = noisy.with_name(f"rank{slot['rank']}.txt")
+    passing, passing_trace = noisy.read_bytes(), trace.read_bytes()
+    business = json.loads(passing)
+    cmd = business['samples'][1]['commands'][0]
+    assert cmd['duration_ms'] == 3.
+    def elapsed(cmd, value):
+        cmd['trace'] = cmd['trace'].replace(f"duration={cmd['duration_ms']},", f'duration={value},')
+        cmd['duration_ms'] = value
+    elapsed(cmd, 6.)
+    trace.write_text('\n'.join(c['trace'] for c in business['samples'][1]['commands']) + '\n')
+    business['trace_sha256'] = sha256(trace.read_bytes()).hexdigest()
+    noisy.write_text(json.dumps(business))
+    assert result()['verdict'] == 'inconclusive'
+    for mutate, reason in (
+        (lambda c: c.update(duration_ms=3.), 'duration'),
+        (lambda c: c.update(timing_basis='exclusive'), 'timing basis'),
+        (lambda c: c.update(trace=c['trace'].replace('inclusive_of_exchanges_and_waits', 'exclusive')), 'timing basis'),
+        (lambda c: elapsed(c, 3.), 'rank trace'),
+    ):
+        change(noisy, lambda b: mutate(b['samples'][1]['commands'][0]), 'refused', reason)
+    for invalid in (0., -1., float('nan'), float('inf')):
+        change(noisy, lambda b: elapsed(b['samples'][1]['commands'][0], invalid), 'refused', 'duration')
+    change(noisy, lambda b: b.pop('trace_sha256'), 'refused', 'digest')
+    assert sha256(trace.read_bytes()).hexdigest() == business['trace_sha256']
+    trace.write_bytes(passing_trace)
+    noisy.write_bytes(passing)
     ctrl = next(f for s, f in receipts if s['rank'] == 3 and s['pair'] == 6 and s['purpose'] == 'marker-free')
-    change(ctrl, lambda b: b['samples'][1]['commands'][1].update(duration_ms=10), 'refused', 'gate')
+    change(ctrl, lambda b: b['samples'][1]['commands'][1].update(duration_ms=10), 'refused', 'duration')
     change(ctrl, lambda b: b.update(qualification_sha256='other'), 'refused', 'qualification')
     change(ctrl, lambda b: b['resolved_configuration'].update(cp=1), 'refused', 'configuration')
     change(ctrl, lambda b: b['attention_replay'].update(run='f' * 32), 'refused', 'identity')
     change(ctrl, lambda b: b['attention_replay']['hardware'].update(uuid='other'), 'refused', 'differs')
     change(ctrl, lambda b: b.update(launch_start_ns=0), 'refused', 'order')
-    change(
-        ctrl,
-        lambda b: b['samples'][1]['commands'][0].update(trace='rank:0:forward_step(stage_id=0,batch_id=2,'),
-        'refused',
-        'microbatch',
-    )
+    def wrong_batch(b):
+        command = b['samples'][1]['commands'][0]
+        command['trace'] = command['trace'].replace('batch_id=0,', 'batch_id=2,')
+
+    change(ctrl, wrong_batch, 'refused', 'microbatch')
     change(ctrl, lambda b: b['samples'][1]['commands'].pop(), 'refused', 'missing command')
     change(path, lambda p: p['launches'].reverse(), 'refused', 'order')
     raw = path.read_bytes()

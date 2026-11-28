@@ -426,19 +426,25 @@ def test_native_profile_alignment_uses_trigger_uid_and_gpu_compute_union(modules
 
 def test_capture_groups_overlay_by_iter_and_keeps_trigger_and_asymmetry(modules, monkeypatch, tmp_path):
     analysis, _, _ = modules
-    lines = {rank: [line for ordinal in range(5, 15) for line in synthetic_traces(ordinal=ordinal)[rank]] for rank in range(4)}
-    class Inputs:
-        def json(self, unused):
-            return {"samples": [{"ordinal": ordinal, "commands": []} for ordinal in range(15)]}
-        def bind(self, filename):
-            return Path(filename)
-    monkeypatch.setattr(analysis.timing, "expected_counts", lambda *args: {})
+    per_step = dict(get_batch=4, forward_step=4, backward_step=4, dp_allreduce=1, optimizer_step=1)
+    monkeypatch.setattr(analysis.timing, "expected_counts", lambda *args: dict(coarse_per_measured_step=per_step))
     monkeypatch.setattr(analysis.timing, "validate_capture", lambda *args: None)
+    steps = {ordinal: synthetic_traces(ordinal=ordinal) for ordinal in range(5, 15)}
     grouped = {}
     for rank in range(4):
+        samples = [{"ordinal": ordinal, "commands": []} for ordinal in range(15)]
+        lines = []
+        for ordinal, ranks in steps.items():
+            for line in ranks[rank]:
+                lines.append(line)
+                _, name, fields = analysis.timing.trace_parser()(line)
+                if name in per_step:
+                    samples[ordinal]["commands"].append(dict(trace=line, name=name, duration_ms=fields["duration"]))
+        business = tmp_path / f"rank{rank}.json"
+        business.write_text(json.dumps(dict(samples=samples)))
         path = tmp_path / f"rank{rank}.txt"
-        path.write_text("\n".join(lines[rank]))
-        _, grouped[rank] = analysis.capture_samples(Inputs(), "unused", path, rank, "on", "dense_overlap")
+        path.write_text("\n".join(lines))
+        _, grouped[rank] = analysis.capture_samples(analysis.Inputs(tmp_path), business, path, rank, "on", "dense_overlap")
         assert set(grouped[rank]) == set(range(5, 15))
         assert all(sum(":ddp_grad_comm(" in line for line in sample) == (3 if rank < 2 else 1)
                    for sample in grouped[rank].values())

@@ -319,10 +319,14 @@ class MatrixRelease:
         release = self.linked(link, path) if link is not None else self.read(path)
         return self.check_unit(rank, unit, release)
 
+    def rank_units(self, rank):
+        prefix = f"rank{rank}/"
+        return sorted(key[len(prefix):] for key in self.plan["units"] if key.startswith(prefix))
+
     def rank(self, rank):
         links = []
         placements = {}
-        for unit in ("strict", "rep0", "rep1", "rep2"):
+        for unit in ["strict", *(u for u in self.rank_units(rank) if u != "strict")]:
             self.unit(rank, unit)
             path = self.file("unit", rank, unit)
             link = {"path": str(path), "sha256": self.chain[str(path)]}
@@ -356,7 +360,9 @@ class MatrixRelease:
         else:
             require(kind == "admission", "Unknown replay read scope")
         for rank in range(self.case.world):
-            for unit in (("rep0", "rep1", "rep2") if kind == "formal" else ("rep0",)):
+            for unit in self.rank_units(rank):
+                if unit == "strict" or (kind == "admission" and unit.split("_")[0] != "rep0"):
+                    continue
                 commands.extend(self.unit(rank, unit))
                 placements[f"rank{rank}/{unit}"] = self.read(self.file("unit", rank, unit))["placement"]
         return {"commands": commands, "placements": placements, "chain": dict(self.chain), "artifacts": dict(self.artifacts)}

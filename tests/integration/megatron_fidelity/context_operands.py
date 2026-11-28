@@ -118,10 +118,14 @@ class CausalPair:
              and type(layout.get('deterministic')) is bool and isinstance(layout.get('dropout'), (float, int)),
              rank, endpoint, f'unsupported resolved layout {layout}')
 
+    def partial(self, endpoint):
+        rule = self.partial_send
+        return (all(endpoint[k] == v for k, v in rule['when'].items()) and
+                endpoint['source_rank'] == endpoint['group_ranks'][rule['source_group_index']])
+
     def defined(self, tensor, endpoint, layout):
         rule = self.partial_send
-        if (any(endpoint[key] != value for key, value in rule['when'].items()) or
-                endpoint['source_rank'] != endpoint['group_ranks'][rule['source_group_index']]):
+        if not self.partial(endpoint):
             return tensor
         # TE context_parallel.py:2962-2967,2993-3021: select the written half of each gradient.
         halves = tensor.view(2, *layout['k'])
@@ -135,6 +139,17 @@ def protocol(case):
     if case.context_operands not in STRATEGIES:
         raise ValueError(f'No context operand registration for {case.name}')
     return STRATEGIES[case.context_operands](case)
+
+
+def send_inventory(endpoints):
+    sends = [ep for ep in endpoints if ep['comm_func'] == 'isend']
+    # This protocol posts one batched send/receive pair and returns one Work per batch.
+    return dict(bytes=sum(ep['payload_bytes'] for ep in sends), batch_handle_counts={'1': len(sends)})
+
+
+def expected_sends(spec, rank, ordinal):
+    return [ep for phase in spec.rounds for mb in range(spec.case.microbatches)
+            for ep in spec.expected(rank, ordinal, phase, mb) if ep['comm_func'] == 'isend']
 
 
 def wire_key(ep):
@@ -340,21 +355,27 @@ def qualified_reductions(case, rank, qualified, counts):
     return reductions
 
 
-def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
-    """Only call with the digest-bound qualification and the associated native rank."""
+def rank_witness(case, rank, qualified, qualification_sha, native_rank):
+    """Project completion for this registered window (two pilot steps or the full replay)."""
     manifest = qualified['context_manifest']
     need(qualified.get('case') == manifest.get('case') == case.name, rank, 'manifest', 'foreign qualification case')
     inventory = manifest['ranks'][rank]
     need(inventory['rank'] == native_rank['rank'] == rank and inventory['audit_sha256'] == native_rank['report_sha256']
-         and len(inventory['steps']) == case.steps and case.pilot_steps is None, rank, 'manifest', 'wrong native audit/window')
+         and len(inventory['steps']) == len(native_rank['steps']) == case.steps, rank, 'manifest', 'wrong native audit/window')
     spec = protocol(case)
     endpoints = case.microbatches * 2 * spec.invocations * sum(map(len, spec.rounds.values()))
     steps = [dict(ordinal=i, inventory_sha256=digest, endpoints_consumed=endpoints)
              for i, digest in enumerate(inventory['steps'])]
     reductions = qualified_reductions(case, rank, qualified, [s['reductions'] for s in native_rank['steps']])
     return dict(qualification_sha256=qualification_sha, context_manifest_sha256=seal(manifest),
-                sources={str(qualification_path): qualification_sha, native_rank['report']: inventory['audit_sha256']},
-                context_steps=steps, reductions=reductions,
+                context_steps=steps, reductions=reductions)
+
+
+def rank_binding(case, rank, qualified, qualification_path, qualification_sha, native_rank):
+    need(case.pilot_steps is None, rank, 'manifest', 'wrong native audit/window')
+    spec = protocol(case)
+    return dict(**rank_witness(case, rank, qualified, qualification_sha, native_rank),
+                sources={str(qualification_path): qualification_sha, native_rank['report']: native_rank['report_sha256']},
                 context_attention=dict(cp_comm_type='p2p', num_query_groups=spec.heads, kv_channels=spec.channels))
 
 

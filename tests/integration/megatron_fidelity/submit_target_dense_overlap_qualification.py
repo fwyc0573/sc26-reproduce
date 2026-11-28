@@ -13,12 +13,12 @@ from submit_target_dense_timing_matrix import (
     account_gpus, container_evidence, inspect_job, require_admission, serialize_job,
 )
 import target_dense_timing_matrix as timing
-from target_timing_cases import IMAGE, get_case, training_arguments, worker_recipe
+from target_timing_cases import IMAGE, get_case, recorded_window, training_arguments, worker_recipe
 
 
-def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None, memory_marker=None):
+def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None, memory_marker=None, recording_marker=None):
     base = get_case(case_name)
-    case = base.operand_window(pilot_steps, memory_marker=memory_marker)
+    case = base.operand_window(pilot_steps, memory_marker=memory_marker, recording_marker=recording_marker)
     timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
@@ -47,6 +47,17 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                        'Pilot recorder CPU argument receipt changed')
     timing.require(evidence['cpu_qualification'].is_file(), f"{case.name}: missing native operand cpu_qualification")
     cpu = json.loads(evidence["cpu_qualification"].read_text())
+    if case.recording_marker is not None:
+        from target_timing_cases import fit_cpu_paths
+        check_operand_identity(case, cpu)
+        argument, _ = fit_cpu_paths(case.name, recording_marker=case.recording_marker)
+        timing.require(evidence["cpu_qualification"] == argument and native_owner.get("marker") == case.native_marker
+                       and native_owner.get("cloud_directory") == str(case.native_directory())
+                       and native_owner.get("receipt_path") == str(evidence["native_submission"])
+                       and native_owner.get("local_report") == str(evidence["native_business"])
+                       and native_owner.get("verified_path") == str(evidence["native_verified"])
+                       and native_verified.get("release_evidence") == native_owner["source_release_evidence"],
+                       "Foreign native operand measurement release")
     if case.cp > 1:
         from context_operands import binding
         if case.pilot_steps is None and native.get('pilot_steps') is not None:
@@ -92,6 +103,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         command.extend(("--pilot-steps", str(case.pilot_steps)))
     if case.is_memory_pilot:
         command.extend(("--memory-marker", case.memory_marker))
+    if case.recording_marker is not None:
+        command.extend(("--recording-marker", case.recording_marker))
     if case.family == "qwen":
         command.extend(("--threads", "16"))
     if ring_schedule is not None:
@@ -115,7 +128,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     timing.verify_readable(paths)
     recipe = worker_recipe(prior, "/tmp/b3-dense-overlap-qualification", cloud, cpu=16, case=case)
     recipe += "export CUDA_VISIBLE_DEVICES=''\n"
-    plan = {"case": case.name, "marker": case.operand_marker, "image": IMAGE,
+    plan = {**case.recording_identity, "case": case.name, "marker": case.operand_marker, "image": IMAGE,
         "gpu": 0, "cpu": 16, "memory_gb": 64, "replicas": 1,
         "cloud_directory": str(cloud), "native_directory": str(case.native_directory()),
         "native_submission": str(evidence["native_submission"]),
@@ -215,11 +228,11 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                         timing.require(report.get('case') == plan['case'], 'Foreign operand qualification release')
                         if plan.get('pilot_steps') is not None:
                             from target_timing_cases import check_operand_identity
-                            window = get_case(plan['case']).operand_window(plan['pilot_steps'], memory_marker=plan.get('memory_marker'))
+                            window = recorded_window(plan)
                             check_operand_identity(window, plan, report)
                         if get_case(plan['case']).context_operands:
                             from context_operands import admit
-                            case = get_case(plan['case']).operand_window(plan.get('pilot_steps'), memory_marker=plan.get('memory_marker'))
+                            case = recorded_window(plan)
                             business = json.loads(Path(plan['native_business']).read_text())
                             admit(case, business, report, plan['native_business_sha256'], 'all')
                         if get_case(plan['case']).context_operands or plan.get('pilot_steps') is not None:
@@ -242,18 +255,22 @@ def main():
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--pilot-steps", type=int)
+    parser.add_argument("--recording-marker")
     options = parser.parse_args()
     if options.prepare:
-        plan = prepare_plan(options.case, ring_schedule=options.ring_schedule, pilot_steps=options.pilot_steps)
+        plan = prepare_plan(options.case, ring_schedule=options.ring_schedule, pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
         timing.write_json(Path(plan["plan_path"]), plan, exclusive=True)
         print(json.dumps({"plan": plan["plan_path"], "gpu": 0, "cpu": plan["cpu"],
                           "output": plan["qualification_report"]}, indent=2))
         return 0
-    case = get_case(options.case).operand_window(options.pilot_steps)
+    case = get_case(options.case).operand_window(options.pilot_steps, recording_marker=options.recording_marker)
     plan_path = (options.plan or Path(case.evidence()["qualification_submission"].parent
         / f"{case.operand_stem}_qualification_plan_{case.operand_marker}.json")).resolve()
     plan = json.loads(plan_path.read_text())
     timing.require(plan["plan_path"] == str(plan_path), "Qualification plan path changed")
+    if options.recording_marker is not None or plan.get('recording_marker') is not None:
+        timing.require(recorded_window(plan) == case and plan['marker'] == case.operand_marker,
+                       'Qualification plan belongs to a different recording')
     from brainpp.rjob.struct import Task
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks

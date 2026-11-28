@@ -40,6 +40,80 @@ def union_ns(intervals):
     return total
 
 
+def reduction_payloads(n, participants):
+    return dict(local_snapshot_payload=2*n, output_check_payload=n, reference_input_payload=participants*n)
+
+
+def check_pilot_instrumentation(case, rank, mode, receipt, qualified, step_costs):
+    """Reconcile GPU event names and logical bytes without adding stream intervals to wall clocks."""
+    from context_operands import protocol, send_inventory
+    from target_dense_timing_matrix import pipeline_tensor, require
+
+    from target_timing_cases import check_operand_identity
+    check_operand_identity(case, receipt, qualified)
+    strict = mode == 'strict'
+    live = 'strict' if strict else 'warmup'
+    sections = [live, 'strict' if strict else 'measured']
+    require(isinstance(receipt, dict) and all(receipt.get(k) == v for k, v in dict(
+        schema='dense-replay-cost-v1', case=case.name, rank=rank, mode=mode,
+        warmups=int(not strict), measured_steps=int(not strict)).items()), 'Foreign formal CP2 instrumentation')
+    expected = defaultdict(Counter)
+    streams = {'pp.copy', 'cp.read_check_stage.stage', 'reduction.check_snapshot', 'reduction.reconstruction_snapshot'}
+    # This reader also runs in the StepMind control interpreter, without torch installed.
+    sizes = {'torch.float32': 4, 'torch.float64': 8, 'torch.float16': 2, 'torch.bfloat16': 2,
+             'torch.int64': 8, 'torch.int32': 4, 'torch.int16': 2, 'torch.int8': 1, 'torch.uint8': 1, 'torch.bool': 1}
+    spec = protocol(case)
+    shape, dtype = pipeline_tensor(case)
+    boundary_bytes = case.pipeline_receives_per_step(rank) * math.prod(shape) * sizes[dtype]
+    for i, section in enumerate(sections):
+        endpoints = [ep for phase in spec.rounds for mb in range(case.microbatches) for ep in spec.expected(rank, i, phase, mb)]
+        sends = send_inventory(endpoints)
+        recv = sum(ep['payload_bytes'] for ep in endpoints if ep['comm_func'] == 'irecv')
+        read = recv + (sends['bytes'] if strict else 0)
+        require(sends == qualified['context_writer_inventory'][rank][i] and read == step_costs[i]['read_bytes']['cp'],
+                'Wrong qualified CP read payload bytes')
+        expected[section + '.cp.read_check_stage'].update(wire_read=read, wire_sha=read, stage_payload=recv)
+        expected[section + '.pp.inventory'].update(reference_payload=boundary_bytes, identity_payload=boundary_bytes,
+                                                   copy_payload=boundary_bytes)
+    for row in qualified['reductions']:
+        if rank not in row['members']:
+            continue
+        i = row['step']
+        require(type(i) is int and 0 <= i < len(sections) and row['dtype'] in sizes and
+                isinstance(row['shape'], list) and all(type(n) is int and n >= 0 for n in row['shape']),
+                'Invalid qualified reduction shape or step')
+        if sections[i] == live and len(row['members']) > 1:
+            streams.add('reduction.to_device')
+        n = math.prod(row['shape']) * sizes[row['dtype']]
+        expected[sections[i] + '.reduction.inventory'].update(reduction_payloads(n, len(row['members'])))
+    events = receipt.get('warmup_or_strict_stream_elapsed_ms')
+    require(isinstance(events, dict) and events.keys() == {live + '.' + k for k in streams} and
+            all(type(v) in (float, int) and math.isfinite(v) and v >= 0 for v in events.values()),
+            'Invalid formal CP2 stream intervals')
+    overlap = receipt.get('cp_worker_overlap')
+    require(isinstance(overlap, list) and len(overlap) == sections.count(live), 'Incomplete CP2 worker overlap')
+    for i, row in enumerate(overlap):
+        require(isinstance(row, dict) and row.keys() == {'ordinal', 'section', 'active_union_ns', 'any_active_ns'} and
+                type(row['ordinal']) is int and row['ordinal'] == i and row['section'] == live, 'Wrong CP2 overlap step')
+        spans, union = row['active_union_ns'], row['any_active_ns']
+        require(isinstance(spans, dict) and spans.keys() == {'read', 'wire_sha', 'stage'} and
+                all(type(v) is int and v >= 0 for v in spans.values()) and type(union) is int and
+                max(spans.values()) <= union <= min(sum(spans.values()), step_costs[i]['read_ns']['cp']), 'Invalid CP2 overlap intervals')
+    amounts = receipt.get('bytes')
+    inventories = ('.reduction.inventory', '.cp.read_check_stage', '.pp.inventory')
+    require(isinstance(amounts, dict) and {k for k in amounts if k.endswith(inventories)} == expected.keys() and
+            all(isinstance(amounts[k], dict) and all(type(v) is int and v >= 0 for v in amounts[k].values()) and
+                amounts[k] == dict(counts) for k, counts in expected.items()), 'Wrong qualified CP/PP/reduction payload bytes')
+    inventory = expected[live + '.pp.inventory']
+    archive_bytes = sum(step['read_bytes']['pipeline'] for step, section in zip(step_costs, sections) if section == live)
+    for op, field, total in (('copy', 'tensor_payload', inventory['copy_payload']),
+                             ('identity', 'tensor_payload', inventory['identity_payload']),
+                             ('load', 'file_extent', archive_bytes)):
+        counter = amounts.get(f'{live}.pp.{op}', {})
+        require(isinstance(counter, dict) and type(counter.get(field)) is int and counter[field] == total,
+                f'Wrong live {live}.pp.{op} {field} bytes')
+
+
 class ReplayCosts:
     def __init__(self, rank, mode, warmups, start=None, *, diagnose=None, case=None):
         self.case = case
@@ -264,8 +338,7 @@ class ReplayCosts:
             row = self.bytes[self.section(ordinal) + '.reduction.inventory']
             for record in records:
                 n = payload(record['input_identity'])
-                row.update(local_snapshot_payload=2*n, output_check_payload=n,
-                           reference_input_payload=len(record['members'])*n)
+                row.update(reduction_payloads(n, len(record['members'])))
         for i, step in enumerate(reference['steps']):
             section = self.section(i)
             cp = self.bytes[section + '.cp.read_check_stage']
@@ -294,7 +367,7 @@ class ReplayCosts:
         residual = end - self.start - sum(wall.values())
         if residual < 0 or self.stack:
             raise ValueError('overlapping main-thread replay cost brackets')
-        return dict(schema='dense-replay-cost-v1', **({'case': self.case.name} if self.case else {}), rank=self.rank, mode=self.mode,
+        return dict(schema='dense-replay-cost-v1', **(dict(case=self.case.name, **self.case.recording_identity) if self.case else {}), rank=self.rank, mode=self.mode,
             warmups=self.warmups if self.mode != 'strict' else 0, measured_steps=sum(s['measured'] for s in samples),
             start_monotonic_ns=self.start, end_monotonic_ns=end, elapsed_ns=end-self.start,
             exclusive_wall_ns=wall, residual_ns=residual, calls=dict(self.calls), bytes=dict(self.bytes),
@@ -320,6 +393,9 @@ def worker_receipt(child_path, *, rank, mode, opened, launched, joined, validate
     if 'case' in child or (case is not None and case.attention_deterministic):
         if case is None or child.get('case') != case.name:
             raise ValueError('replay cost child/worker case mismatch')
+    if case is not None and (case.recording_marker is not None or 'recording_marker' in child):
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(case, child)
     start, end = child['start_monotonic_ns'], child['end_monotonic_ns']
     if (child['schema'] != 'dense-replay-cost-v1' or (rank, mode) != (child['rank'], child['mode'])
             or not opened <= launched <= start <= end <= joined <= validated <= published
@@ -329,7 +405,7 @@ def worker_receipt(child_path, *, rank, mode, opened, launched, joined, validate
     phases = dict(worker_setup=launched-opened, process_launch=start-launched, child=end-start,
                   process_exit_and_profile_flush=joined-end, worker_artifact_validation=validated-joined,
                   worker_publication=published-validated)
-    return dict(schema='dense-replay-worker-cost-v1', **({'case': child['case']} if 'case' in child else {}), rank=rank, mode=mode, elapsed_ns=published-opened,
+    return dict(schema='dense-replay-worker-cost-v1', **(case.recording_identity if case else {}), **({'case': child['case']} if 'case' in child else {}), rank=rank, mode=mode, elapsed_ns=published-opened,
                 exclusive_wall_ns=phases, child_path=str(child_path), child_sha256=sha256(data).hexdigest(),
                 artifact_file_bytes={k: Path(p).stat().st_size for k, p in artifacts.items() if p},
                 published_bytes=published_bytes)

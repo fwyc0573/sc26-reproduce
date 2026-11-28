@@ -112,19 +112,22 @@ class ContextOperands:
 
     @classmethod
     def replay(cls, case, directory, business, qualified, business_sha, rank, reference, *, timed, submitted=(),
-               diagnostic_capture=None, attention_capture=None, attention=None, **kwargs):
+               diagnostic_capture=None, attention_capture=None, attention=None, operand_capture=None, **kwargs):
         if (timed and case.pilot_steps is not None) or attention is not None:
             from context_budget_protocol import validate_replay_mode
             capture = diagnostic_capture if attention is None else attention_capture
+            if operand_capture is not None:
+                capture = operand_capture
             validate_replay_mode(case, getattr(capture, 'timing_mode', 'timed') if timed else None,
-                                 getattr(capture, 'warmup_steps', None), diagnostic_capture is not None, attention)
+                                 getattr(capture, 'warmup_steps', None), diagnostic_capture is not None, attention,
+                                 operand_pilot=operand_capture is not None)
         manifest, drift = admit(case, business, qualified, business_sha, rank, submitted)
         need(reference.get('logical_rank') == rank and reference.get('case') == case.name and
              len(reference['steps']) == case.steps, rank, 'manifest binding', 'wrong rank audit')
         replay = cls(case, directory, 'timed' if timed else 'strict', manifest=manifest, reference=reference, **kwargs)
         if attention is not None:
-            from attention_elapsed_plan import rules
-            layout = rules()['layout']
+            from attention_elapsed_plan import observer_rules
+            layout = observer_rules(case)['layout']
             for sample in reference['steps']:
                 need(all(all(row['layout'].get(k) == v for k, v in layout.items()) for row in sample['context_exchanges']),
                      rank, 'dispatch registration', 'no TE dispatch sites for this qualified layout/backend')

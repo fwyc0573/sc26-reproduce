@@ -211,7 +211,8 @@ def check_wire_proof(case, readiness):
     from memory_pilot import digest
     from target_timing_cases import FIT_STEPS
 
-    window = case.operand_window(readiness.get('pilot_steps'), memory_marker=readiness.get('memory_marker'))
+    window = case.operand_window(readiness.get('pilot_steps'), memory_marker=readiness.get('memory_marker'),
+                                 recording_marker=readiness.get('recording_marker'))
     # Only these two unmarked default receipts predate the durable wire qualification.
     historical = {'dense_te_cp2': '22bc0d218dcc6223b5cbba4a83dc567b3a00a973fa699e8a4b63e5fca28574ea',
                   'dense_te_cp2_s4096_pp4': 'f7adc0f0bca97bf4029d7be618fa67ad3eec2c074dcda175043428988a840f4c'}
@@ -282,7 +283,7 @@ def prepare_wire(case, shape, platform, scratch, *, window=None):
     generic = Path(shape['cpu_readiness_path'])
     paths = wire_programs() | set(wire_sources(case)) | {generic}
     packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
-    marked = window is not None and window.is_memory_pilot
+    marked = window is not None and window.operand_purpose is not None
     if window is not None:
         timing.require(window.name == case.name and window.attention_deterministic is case.attention_deterministic,
                        'Foreign wire preparation window')
@@ -310,11 +311,11 @@ def prepare_wire(case, shape, platform, scratch, *, window=None):
     gate = run_gate(case, directory, scratch, plan['local_report'], window or case)
     inputs[str(qualification_path(window or case, gate['qualification_sha256']))] = gate['qualification_sha256']
     inputs[str(result_path(window or case, gate['result_sha256']))] = gate['result_sha256']
-    readiness.update(context_operand_gates=case.context_operands, pilot_steps=window.steps if window and window.is_memory_pilot else None, wire_gate=gate,
+    readiness.update(context_operand_gates=case.context_operands, pilot_steps=window.steps if marked else None, wire_gate=gate,
                      source_sha256=inputs)
     readiness['structural_release'] = {k: plan[k] for k in ('plan_path', 'receipt_path', 'verified_path', 'local_report')}
-    validate_control_readiness(case, readiness, arg, window=window if window and window.is_memory_pilot else None)
-    timing.write_json((window or case).evidence()['readiness'], readiness, exclusive=True)
+    validate_control_readiness(case, readiness, arg, window=window if marked else None)
+    timing.write_json((window or case).evidence(timing.TASK)['readiness'], readiness, exclusive=True)
 
 
 if __name__ == '__main__':

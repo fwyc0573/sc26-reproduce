@@ -8,6 +8,8 @@ import os
 from tempfile import NamedTemporaryFile
 from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
+import importlib.util
 import hashlib
 import json
 import math
@@ -144,10 +146,13 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
     return rows
 
 
-def task_module_sources(entries, *, include_memory=False):
+def task_module_sources(entries, *, include_memory=False, include_operand_pilot=False):
     # These conditional imports run only in the separate fit/marked protocol. Walk
     # them for its owners; a formal replay must not acquire its proof dependencies.
-    optional = set() if include_memory else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
+    optional = set() if include_memory or include_operand_pilot else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
+    if not include_operand_pilot:
+        optional.update(('operand_pilot_protocol', 'operand_pilot_costs', 'operand_pilot_bounds', 'run_operand_pilot_modes',
+                         'submit_operand_pilot_modes'))
     pending = list(entries)
     found = set()
     while pending:
@@ -165,6 +170,11 @@ def task_module_sources(entries, *, include_memory=False):
                 candidate = Path(__file__).parent / (name.split(".")[0] + ".py")
                 if candidate.stem not in optional and candidate.is_file():
                     pending.append(candidate)
+    # These two source files are loaded by path, so the import walk cannot see them.
+    if Path(__file__).resolve() in found:
+        found.add(TRACE_PARSER)
+    if Path(__file__).resolve().with_name("analyze_nsys_launches.py") in found:
+        found.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
     return found
 
 
@@ -195,7 +205,8 @@ def source_paths(case="dense", task=None):
     if case.configuration is not None:
         evidence = case.evidence(task or TASK)
         require_context_evidence(case, evidence)
-        paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"])
+        paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"],
+                                    include_operand_pilot=case.attention_deterministic)
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
             "target_timing_cases.py", "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
@@ -599,31 +610,113 @@ def registered_policy(version):
     return registry.REPLAY_POLICIES[version]
 
 
+# Ticket 05 labels the two Nsight observations by their enabled observer.  Keep
+# the frozen command tags (nvtx = ranges only, on_nvtx = CMD + ranges).
+PILOT_MODES = dict(off="off", on="on", on_nvtx="nvtx", on_nsys="on_nvtx")
+REPLICA_IDENTITY_WAIT_SECONDS = 120
+UNIT_BOUND_COMPONENT = "replica_identity_wait"
+BOUND_COMPONENTS = ('allocation_startup_model_init', 'initial_read', 'reduction_read', 'pipeline_read', 'cp_read',
+                    'compute_and_live_checks', 'metadata_verification', 'strict_dependency', 'interstep_transitions',
+                    'post_final_step', 'exit_and_profile_flush', 'validation_publication')
+
+
+def component_inventory(modes, *, measured):
+    parts = Counter((m, k) for m in modes for k in BOUND_COMPONENTS)
+    if measured:
+        parts["unit", UNIT_BOUND_COMPONENT] = 1
+    return parts
+
+
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _allocation_units(records, base, limit, versioned):
+    parts = sorted(k for k in records if k.startswith(base + "_part"))
+    if not parts:
+        require(base in records, f"{base}: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate "
+                "from a measured pilot (startup through worker publication, including cold children and profile flush)")
+        require(not versioned or not any(k in records[base] for k in ('members', 'split_reason')),
+                f"{base}: partial membership on unsplit unit")
+        yield base, MODES
+        return
+    require(versioned and not base.endswith('/strict') and base not in records and
+            parts == [f'{base}_part{i}' for i in range(len(parts))] and 2 <= len(parts) <= len(MODES),
+            f'{base}: invalid split units')
+    reason = records[parts[0]].get('split_reason')
+    require(isinstance(reason, dict) and _number(reason.get('unsplit_upper_elapsed_minutes')) and
+            reason['unsplit_upper_elapsed_minutes'] > limit and _number(reason.get('slowest_reader_MBps')) and
+            reason['slowest_reader_MBps'] > 0 and isinstance(reason.get('evidence'), str) and reason['evidence'].strip(),
+            f'{base}: missing measured split justification')
+    groups = [records[k].get('members') for k in parts]
+    require(all(isinstance(g, list) and g and all(isinstance(m, str) for m in g) for g in groups),
+            f'{base}: empty or invalid split members')
+    flat = [m for g in groups for m in g]
+    mapping = PILOT_MODES if 'on_nsys' in flat else {m: m for m in MODES}
+    require(Counter(flat) == Counter(mapping.keys()) and all(records[k].get('split_reason') == reason for k in parts),
+            f'{base}: split is not a justified disjoint partition of all modes')
+    flush = reason.get('profile_flush_MBps')
+    require(isinstance(flush, dict) and set(flush) == {m for m, actual in mapping.items() if actual in ('nvtx', 'on_nvtx')}
+            and all(_number(rate) and rate > 0 for rate in flush.values()),
+            f'{base}: missing measured profile flush rates')
+    require(all(_number(records[k].get('upper_elapsed_minutes')) for k in parts) and
+            sum(records[k]['upper_elapsed_minutes'] for k in parts) + 1e-8 >= reason['unsplit_upper_elapsed_minutes'],
+            f'{base}: split components do not cover unsplit bound')
+    for key, group in zip(parts, groups):
+        components = records[key].get('components')
+        require(isinstance(components, list) and all(isinstance(p, dict) for p in components) and
+                Counter((p.get('mode'), p.get('component')) for p in components) ==
+                component_inventory(group, measured=isinstance(records[key].get("source"), dict)),
+                f'{key}: incomplete per-mode split component evidence')
+        yield key, [mapping[m] for m in group]
+
+
 def unit_contract(case, version=None):
     policy, bounds = registered_policy(registry.ACTIVE_POLICY if version is None else version)
+    records = bounds.get(case.name, {})
     limit = elapsed_limit(policy)
+    require(case.pilot_steps is None, 'A pilot cannot occupy a formal allocation slot')
+    if not records:
+        raise ValueError(f'{case.name} rank0/strict: no registered per-rank/unit elapsed bound; missing allocation '
+                         'elapsed estimate from a measured pilot (startup through worker publication, including cold '
+                         'children and profile flush)')
+    require(not case.attention_deterministic or 'version' in policy,
+            f'{case.name}: deterministic elapsed estimates require case-bound allocation evidence')
     units = {}
+    checked = {}
     for rank in range(case.world):
         for unit in ("strict", "rep0", "rep1", "rep2"):
-            key = f"rank{rank}/{unit}"
-            bound = bounds.get(case.name, {}).get(key)
-            require(bound is not None, f"{case.name} {key}: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate "
-                    "from a measured pilot (startup through worker publication, including cold children and profile flush)")
-            if "version" in policy:
-                minutes = bound["upper_elapsed_minutes"]
-                parts = bound["components"]
-                require(bound["source"] and parts and all(part["evidence"] and type(part["minutes"]) in (float, int)
-                        and part["minutes"] >= 0 for part in parts) and minutes == sum(p["minutes"] for p in parts),
-                        f"Incomplete elapsed bound evidence for {case.name} {key}")
-                evidence = {"elapsed_bound": copy.deepcopy(bound)}
-            else:
-                minutes, evidence = bound, {}
-            require(type(minutes) in (float, int) and 0 < minutes <= limit,
-                    f"Out-of-limit elapsed estimate for {case.name} {key}: {minutes} (cap {limit})")
-            units[key] = {**evidence, "minutes": minutes, "dependency": None if unit == "strict" else f"rank{rank}/strict",
-                "attempts": list(range(policy["replacement_count"] + 1)),
-                "directory": key + "/attempt{attempt}", "members": (["strict"] if unit == "strict" else
-                    [f"repetition{unit[3:]}_rank{rank}_{mode}" for mode in MODES])}
+            base = f"rank{rank}/{unit}"
+            for key, modes in _allocation_units(records, base, limit, "version" in policy):
+                bound = records[key]
+                if "version" in policy:
+                    require(bound.get('case', None if case.fit_depth is not None else case.name) == case.name,
+                            f'{case.name} {key}: foreign or unbound allocation evidence')
+                    minutes, parts = bound.get("upper_elapsed_minutes"), bound.get("components")
+                    measured = case.name not in ('dense_te_cp1', 'dense_te_cp2') or case.attention_deterministic
+                    if measured:
+                        slots = ['strict'] if unit == 'strict' else bound.get('members', list(PILOT_MODES))
+                        from operand_pilot_evidence import measured_bound
+                        measured_bound(case, rank, bound, slots, checked)
+                    else:
+                        require(isinstance(bound.get('source'), str) and bound['source'].strip(), 'Missing source')
+                    require(parts and all(
+                            isinstance(part.get("evidence"), str) and part['evidence'].strip() and _number(part.get("minutes"))
+                            and part["minutes"] >= 0 for part in parts) and minutes == (math.fsum if measured else sum)(p["minutes"] for p in parts),
+                            f"Incomplete elapsed bound evidence for {case.name} {key}")
+                    evidence = {"elapsed_bound": copy.deepcopy(bound)}
+                else:
+                    minutes, evidence = bound, {}
+                require(_number(minutes) and 0 < minutes <= limit,
+                        f"Out-of-limit elapsed estimate for {case.name} {key}: {minutes} (cap {limit})")
+                units[key] = {**evidence, "minutes": minutes, "dependency": None if unit == "strict" else f"rank{rank}/strict",
+                    "attempts": list(range(policy["replacement_count"] + 1)),
+                    "directory": key + "/attempt{attempt}", "members": (["strict"] if unit == "strict" else
+                        [f"repetition{unit[3:]}_rank{rank}_{mode}" for mode in modes])}
+    require(units.keys() == records.keys(), f'{case.name}: unrecognized allocation bound units')
+    if checked:
+        from operand_pilot_evidence import verify_projection
+        verify_projection(case, records, checked)
     return units
 
 
@@ -712,12 +805,27 @@ def ordinary_capture(report, *, allow_fixture=False):
             where+': memory pilot is not formal evidence')
     require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')
     require('attention_replay' not in report, where+': report-only attention replay is not ordinary timing evidence')
+    require(not report.get('operand_pilot') and report.get('formal_eligible') is not False,
+            where+': operand pilot is not formal evidence')
     require(report.get('pilot_steps') is None, where+': pilot is not full-window timing evidence')
     require(allow_fixture or report.get('synthetic_fixture', False) is False, where+': synthetic fixture is not formal evidence')
 
 
 def context_completion(binding):
     return {key: binding[key] for key in ('qualification_sha256', 'context_manifest_sha256', 'context_steps')}
+
+
+def validate_context_completion(verdict, binding):
+    witness = {k: verdict.get(k) for k in context_completion(binding)}
+    require(isinstance(witness['context_steps'], list) and all(isinstance(step, dict) and
+            type(step.get('ordinal')) is int and type(step.get('endpoints_consumed')) is int
+            for step in witness['context_steps']) and witness == context_completion(binding), "Incomplete or foreign CP step inventory")
+    actual = [[{k: item.get(k) for k in ("ordinal", "op", "members")} for item in step["collectives"]] for step in verdict["reductions"]]
+    require(all(type(step.get('ordinal')) is int for step in verdict['reductions']) and
+            all(type(item['ordinal']) is int and isinstance(item['members'], list) and
+                all(type(member) is int for member in item['members']) for step in actual for item in step)
+            and actual == binding['reductions'], "Timed reduction order, group or operation differs from qualification")
+    return witness
 
 
 def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=False):
@@ -754,10 +862,7 @@ def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=F
     if case.context_operands and not (allow_fixture and verdict.get('synthetic_fixture') is True and binding is None):
         from context_operands import report_identity
         report_identity(case, rank, verdict, binding)
-        witness = {k: verdict.get(k) for k in context_completion(binding)}
-        require(witness == context_completion(binding), "Incomplete or foreign CP step inventory")
-        actual = [[{k: item.get(k) for k in ("ordinal", "op", "members")} for item in step["collectives"]] for step in reductions]
-        require(actual == binding['reductions'], "Timed reduction order, group or operation differs from qualification")
+        witness = validate_context_completion(verdict, binding)
         context = dict(context_completion=witness, trace_sha256=verdict['trace_sha256'])
     if case.overlap_grad_reduce:
         expected_layout = expected["ddp_bucket_layout"]
@@ -770,17 +875,96 @@ def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=F
                         if item.get("ddp_bucket_metadata") is not None]
             require(sorted(json.dumps(item, sort_keys=True) for item in observed) == layout_ids,
                     "Fake replay reductions differ from the published DDP bucket layout")
+    actual = validate_sample_records(case, rank, mode, expected, samples, trace_lines, 5)
+    return {**context, "recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
+            "coarse_records": sum(len(sample["commands"]) for sample in samples),
+            "pp_records": sum(actual[name] for name in expected["pp_per_measured_step"]),
+            "raw_records": sum(actual.values()), "pipeline_receives": verdict["pipeline_receives"],
+            "strict_reductions": len(reductions), "trace_name_counts": dict(actual)}
+
+
+TRACE_PARSER = ROOT / 'megatron-sim-engine/src/core/megatron_trace.py'
+
+
+@lru_cache(maxsize=1)
+def trace_parser():
+    spec = importlib.util.spec_from_file_location('operand_cmd_fields', TRACE_PARSER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    def parse_line(line):
+        match = re.fullmatch(r'rank:(\d+):([a-z_]+\(.*\))', line.strip())
+        require(match is not None, 'Invalid raw trace line')
+        rank = int(match[1])
+        name, fields = module.parse_megatron_cmd(match[2], rank)
+        return rank, name, fields
+
+    return parse_line
+
+
+def pipeline_tensor(case):
+    if case.configuration is not None:
+        args = training_arguments(case, None)
+    elif case.family == 'dense':
+        args = json.loads(case.evidence(ORIGINAL)['native_business'].read_bytes())['command']
+    else:
+        # The legacy Qwen recorder takes its arguments from this qualified case table.
+        configs = json.loads((ORIGINAL / 'target_qwen_configs_cpu_1115gk.json').read_bytes())
+        args = next(row['arguments'] for row in configs['cases'] if row['case'] == case.name)
+
+    def number(flag):
+        return int(args[args.index(flag) + 1])
+
+    shards = case.cp * (case.tp if '--sequence-parallel' in args else 1)
+    length, remainder = divmod(number('--seq-length'), shards)
+    require(not remainder, 'Pipeline sequence does not divide across parallel ranks')
+    shape = [length, number('--micro-batch-size'), number('--hidden-size')]
+    dtype = 'torch.bfloat16' if '--bf16' in args else 'torch.float16' if '--fp16' in args else 'torch.float32'
+    return shape, dtype
+
+
+def validate_pp_line(case, rank, line, tensor, batch):
+    try:
+        observed_rank, _, fields = trace_parser()(line)
+    except ValueError as exc:
+        raise ValueError(f'Invalid raw pipeline CMD: {exc}') from exc
+    stage, duration = fields.get('stage_id'), fields.get('duration')
+    shape, dtype = fields.get('input__shape'), fields.get('input__dtype')
+    require(observed_rank == rank and type(stage) is int and rank in case.stage_ranks(stage) and
+            _number(duration) and duration == 0 and fields.get('group_kind') == 'pp' and
+            type(fields.get('batch_id')) is int and fields['batch_id'] == batch and
+            isinstance(fields.get('cmd_uid'), str) and re.fullmatch(r'cmd-[0-9a-f]{12}', fields['cmd_uid']) and
+            fields.get('mg_state') in ('warmup', 'steady', 'cooldown') and
+            isinstance(shape, list) and shape and all(type(n) is int and n > 0 for n in shape) and
+            (shape, dtype) == tensor and
+            _number(fields.get('timestamp')) and fields['timestamp'] >= 0 and fields.get('sub_operations') == [],
+            f'Invalid raw pipeline CMD for rank {rank}, expected batch {batch} and tensor {tensor}')
+    return fields['cmd_uid']
+
+
+def match_business_commands(sample, coarse):
+    """Match full CMD lines (including UID and batch), operation and elapsed time, with multiplicity."""
+    commands = sample['commands']
+    require(all(_number(duration) and duration >= 0 for _, _, duration in coarse) and
+            all(_number(c.get('duration_ms')) and c['duration_ms'] >= 0 for c in commands),
+            'Invalid coarse timing duration')
+    require(Counter(coarse) == Counter((c.get('trace'), c['name'], c['duration_ms']) for c in commands),
+            'Trace commands do not match their exact business sample')
+
+
+def validate_sample_records(case, rank, mode, expected, samples, trace_lines, warmups):
     for ordinal, sample in enumerate(samples):
-        require(sample["ordinal"] == ordinal and sample["measured"] is (ordinal >= 5), "Measured sample membership changed")
+        require(sample["ordinal"] == ordinal and sample["measured"] is (ordinal >= warmups), "Measured sample membership changed")
         require((sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) ==
                 (case.microbatches, case.microbatches, 1), "Fake work counts changed")
+        require("capture_error" not in sample, "CMD capture failed")
         counts = Counter(item["name"] for item in sample["commands"])
-        require(counts == Counter(expected["coarse_per_measured_step"] if ordinal >= 5 else {}), "Per-step coarse command counts changed")
-        require(all(math.isfinite(item["duration_ms"]) and item["duration_ms"] >= 0
+        require(counts == Counter(expected["coarse_per_measured_step"] if ordinal >= warmups else {}), "Per-step coarse command counts changed")
+        require(all(_number(item.get("duration_ms")) and item["duration_ms"] >= 0
                     for item in sample["commands"]), "Invalid coarse timing duration")
         if case.overlap_grad_reduce:
             events = sample.get("gradient_bucket_events", [])
-            event_count = expected["ddp_grad_comm_per_measured_step"] if ordinal >= 5 and mode in ("on", "on_nvtx") else 0
+            event_count = expected["ddp_grad_comm_per_measured_step"] if ordinal >= warmups and mode in ("on", "on_nvtx") else 0
             require(len(events) == event_count, "Fake per-step DDP bucket event count changed")
             event_signatures = sorted((item["bucket_id"], item["bucket_offset"], item["bucket_numel"],
                 item["bucket_numel_unpadded"], item["param_count"], item["grad_dtype"],
@@ -793,23 +977,42 @@ def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=F
             require(all(item["timing_domain"] == "metadata_only" and item["metadata_only"] is True
                         and item["status"] == "completed" for item in events),
                     "Fake DDP communication events must remain metadata-only")
+    tensor = pipeline_tensor(case) if expected['pp_per_measured_step'] else None
+    per_step = expected['coarse_per_measured_step'] | expected['pp_per_measured_step']
     actual = Counter()
+    first_batch = {}
+    command_uids = [set() for _ in samples[warmups:]]
+    coarse_steps = [[] for _ in command_uids]
     for line in trace_lines:
         if not line.strip():
             continue
         match = re.match(r"rank:(\d+):([a-z_]+)\(", line)
         require(match is not None and int(match.group(1)) == rank, "Invalid/wrong-rank raw trace")
-        actual[match.group(2)] += 1
-    wanted = Counter({name: count * 10 for name, count in {
-        **expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}.items()})
+        name = match[2]
+        if name in per_step:
+            if name in expected['pp_per_measured_step']:
+                uid = validate_pp_line(case, rank, line, tensor, actual[name])
+            else:
+                _, _, fields = trace_parser()(line)
+                batch, uid = fields.get('batch_id'), fields.get('cmd_uid')
+                require(type(batch) is int and batch == first_batch.setdefault(name, batch) + actual[name],
+                        'Invalid coarse command batch sequence')
+                require(isinstance(uid, str) and uid, 'Missing raw coarse command UID')
+            # The projection selects each operation's batches relative to its first measured batch.
+            step = actual[name] // per_step[name]
+            require(step < len(command_uids), 'Raw coarse/PP trace counts changed')
+            require(uid not in command_uids[step], 'Duplicate command UID within measured step')
+            command_uids[step].add(uid)
+            if name in expected['coarse_per_measured_step']:
+                coarse_steps[step].append((line, name, fields.get('duration')))
+        actual[name] += 1
+    wanted = Counter({name: n * (len(samples) - warmups) for name, n in per_step.items()})
     if case.overlap_grad_reduce:
-        wanted["ddp_grad_comm"] = expected["ddp_grad_comm_records"]
+        wanted['ddp_grad_comm'] = expected['ddp_grad_comm_records']
     require(actual == wanted, "Raw coarse/PP trace counts changed")
-    return {**context, "recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
-            "coarse_records": sum(len(sample["commands"]) for sample in samples),
-            "pp_records": sum(actual[name] for name in expected["pp_per_measured_step"]),
-            "raw_records": sum(actual.values()), "pipeline_receives": verdict["pipeline_receives"],
-            "strict_reductions": len(reductions), "trace_name_counts": dict(actual)}
+    for sample, coarse in zip(samples[warmups:], coarse_steps, strict=True):
+        match_business_commands(sample, coarse)
+    return actual
 
 
 def main():

@@ -103,11 +103,11 @@ def read_shape(name, *, memory_marker=None):
                 two_step_cp_store_bytes=FIT_STEPS * cp_sends, cp_receive_bytes_per_rank_step=cp_receives)
 
 
-def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None):
+def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None, recording_marker=None):
     """Check the same local release that strict replay requires, without opening its cloud blocks."""
     from context_operands import admit, require_release
     case, _ = fit_case(name)
-    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
+    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker, recording_marker=recording_marker)
     evidence = window.evidence(task)
     for key in ('native_business', 'qualification', 'qualification_submission'):
         timing.require(evidence[key].is_file(), f'{name}: missing {key} for pilot{FIT_STEPS}: {evidence[key]}')
@@ -133,6 +133,7 @@ def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None):
     owner_bytes, verifier_bytes = (evidence[key].read_bytes() for key in ('native_submission', 'native_verified'))
     native_owner, native_verified = map(json.loads, (owner_bytes, verifier_bytes))
     timing.require(isinstance(native_owner, dict) and isinstance(native_verified, dict), 'Invalid native release receipts')
+    check_operand_identity(window, native_owner, native_verified)
     if window.is_memory_pilot:
         from memory_pilot import check_native_release
         check_native_release(window, evidence, recorded, native_owner, native_verified, released)
@@ -140,7 +141,12 @@ def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None):
                                       owner_bytes=owner_bytes, business_digest=digest, verifier_bytes=verifier_bytes)
     check_qualified_attention(window, recorded, qualified, native_owner=native_owner,
                               native_verified=native_verified, submitted=released)
-    require_release(window, released, sha256(qualification).hexdigest(), 'all')
+    checksums = {k: sha256(data).hexdigest() for k,data in (
+        ('native_business', business), ('native_submission', owner_bytes), ('native_verified', verifier_bytes),
+        ('qualification', qualification), ('qualification_submission', owner))}
+    require_release(window, released, checksums['qualification'], 'all')
+    return ({'native_business': recorded, 'native_submission': native_owner, 'native_verified': native_verified,
+             'qualification': qualified, 'qualification_submission': released}, checksums)
 
 
 def main():

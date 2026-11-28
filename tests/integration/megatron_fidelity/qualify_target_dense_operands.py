@@ -65,6 +65,7 @@ def main():
     parser.add_argument("--local-report", type=Path, required=True)
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--memory-marker")
+    parser.add_argument("--recording-marker")
     parser.add_argument("--submission-plan", type=Path, help="Sources refrozen by the submitting CP qualifier")
     options = parser.parse_args()
     if options.chunk_elements <= 0:
@@ -73,7 +74,7 @@ def main():
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
     business = json.loads((native / "business.json").read_text())
-    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker)
+    case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker, recording_marker=options.recording_marker)
     if case.pilot_steps is not None:
         from target_timing_cases import check_operand_identity
         check_operand_identity(case, business)
@@ -142,7 +143,7 @@ def qualify_capture(case, native, business, chunk_elements, submitted, *, native
     business_bytes = (native / 'business.json').read_bytes()
     if case.dense_te and 'attention_setting' not in business and json.loads(business_bytes) != business:
         raise ValueError('Historical native business differs from the supplied rank summaries')
-    report = {"scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
+    report = {**case.recording_identity, "scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": chunk_elements,
         "native_business_sha256": hashlib.sha256(business_bytes).hexdigest(),
@@ -162,6 +163,11 @@ def qualify_capture(case, native, business, chunk_elements, submitted, *, native
         from context_operands import qualify
         report['context_manifest'], drift = qualify(case, business, audits, native / 'samples/audit/context',
                                                     report['native_business_sha256'], submitted)
+        if case.recording_marker is not None:
+            from context_operands import send_inventory
+            report['context_writer_inventory'] = [
+                [send_inventory(r['endpoint'] for r in step['context_exchanges']) for step in audits[rank]['steps']]
+                for rank in range(case.world)]
         report['harness_source_drift'] = {'context_native': drift}
         report['pilot_steps'] = case.pilot_steps
     if case.pilot_steps is not None:

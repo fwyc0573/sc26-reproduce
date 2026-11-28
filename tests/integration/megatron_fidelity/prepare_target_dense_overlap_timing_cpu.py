@@ -57,11 +57,11 @@ def source_manifest(paths, children):
     return hashes
 
 
-def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False, memory_marker=None):
+def prepare(case_name, target_source, temporary_directory, native_cpu_output, output, *, fit_preparation=False, memory_marker=None, recording_marker=None):
     case = get_case(case_name)
-    if memory_marker is not None:
+    if memory_marker is not None or recording_marker is not None:
         from target_timing_cases import FIT_STEPS
-        case.operand_window(FIT_STEPS, memory_marker=memory_marker)
+        window = case.operand_window(FIT_STEPS, memory_marker=memory_marker, recording_marker=recording_marker)
     timing.require(case.configuration is not None, "CPU readiness requires frozen training arguments")
     target = Path(target_source).resolve()
     cpu_report = Path(native_cpu_output).resolve()
@@ -89,6 +89,8 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
          "--temporary-directory", str(temporary / "native-prepare"), "--output", str(cpu_report)],
         [timing.PYTHON, "-B", str(integration / "probe_target_capture.py"),
          "--target-source", str(target), "--output", str(capture_report)]]
+    if recording_marker is not None:
+        commands[0].extend(("--recording-marker", recording_marker))
     names = ["native_cpu_preparation", "capture_seam_fixture"]
     if case.overlap_grad_reduce:
         commands.append([timing.PYTHON, "-B", str(integration / "probe_target_gradient_buckets.py"),
@@ -122,6 +124,9 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     timing.require(native_cpu["passed"] and native_cpu["execution_completed"]
                    and native_cpu["case"] == case.name and native_cpu["world_size"] == case.world,
                    "All-rank native CPU preparation is incomplete")
+    if recording_marker is not None:
+        from target_timing_cases import check_operand_identity
+        check_operand_identity(window, native_cpu)
     capture = json.loads(capture_report.read_text())
     capture_fixture_ready(capture)
     probe_reports = {"capture_fixture": {"passed": True, "report": str(capture_report),
@@ -186,6 +191,8 @@ def prepare(case_name, target_source, temporary_directory, native_cpu_output, ou
     if memory_marker is not None:
         from memory_pilot import operand_identity
         report.update(operand_identity(case.operand_window(FIT_STEPS, memory_marker=memory_marker)))
+    if recording_marker is not None:
+        report.update(window.recording_identity, pilot_steps=window.steps)
     timing.write_json(output_path, report, exclusive=True)
     print("TARGET_OVERLAP_TIMING_CPU_READY", case.name, output_path, flush=True)
     return report
@@ -198,20 +205,28 @@ def main():
     parser.add_argument("--temporary-directory", type=Path, required=True)
     parser.add_argument("--fit-preparation", action="store_true",
                         help="Publish only generic CPU readiness at this fit case's worker-readable paths")
+    parser.add_argument("--recording-marker", help="Prepare fresh measurement arguments, readiness and (CP2) wire proof")
     parser.add_argument("--memory-pilot", metavar="MARKER", help="Prepare this checkout for the memory protocol")
     parser.add_argument("--native-cpu-output", type=Path)
     parser.add_argument("--output", type=Path)
     options = parser.parse_args()
-    if options.memory_pilot and not options.fit_preparation:
-        parser.error("--memory-pilot requires --fit-preparation")
+    if (options.memory_pilot or options.recording_marker is not None) and not options.fit_preparation:
+        parser.error("marked readiness requires --fit-preparation")
     if options.fit_preparation:
         if options.native_cpu_output or options.output:
             parser.error("--fit-preparation uses the registered argument and aggregate destinations")
-        options.native_cpu_output, options.output = fit_cpu_paths(options.case, memory_marker=options.memory_pilot)
+        options.native_cpu_output, options.output = fit_cpu_paths(
+            options.case, memory_marker=options.memory_pilot, recording_marker=options.recording_marker)
     elif not (options.native_cpu_output and options.output):
         parser.error("provide --native-cpu-output and --output, or use --fit-preparation")
     prepare(options.case, options.target_source, options.temporary_directory,
-            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation, memory_marker=options.memory_pilot)
+            options.native_cpu_output, options.output, fit_preparation=options.fit_preparation, memory_marker=options.memory_pilot,
+            recording_marker=options.recording_marker)
+    if options.recording_marker is not None and get_case(options.case).context_operands:
+        from fit_wire_preparation import prepare_wire
+        case = get_case(options.case)
+        prepare_wire(case, dict(cpu_arguments_path=options.native_cpu_output, cpu_readiness_path=options.output),
+                     None, options.temporary_directory, window=case.operand_window(2, recording_marker=options.recording_marker))
     return 0
 
 

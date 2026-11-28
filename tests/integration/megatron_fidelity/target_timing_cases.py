@@ -3,17 +3,29 @@
 from copy import deepcopy
 from dataclasses import dataclass, replace
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
 CLOUD = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112")
 IMAGE = "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+RECORDING_PURPOSE = 'deterministic-operand-measurement'
+RECORDING_CASES = ('dense_te_cp1_s4096_pp4_det', 'dense_te_cp2_s4096_pp4_det')
 MEMORY_PURPOSE = 'strict-replay-memory-pilot'
 
 
 def check_operand_identity(case, *records):
-    if case.is_memory_pilot:
+    if not all(isinstance(record, dict) for record in records):
+        raise ValueError("Invalid operand identity receipt")
+    if case.recording_marker is not None:
+        for record in records:
+            if ('memory_marker' in record or 'receipt_version' in record or
+                    any(record.get(k) != v for k, v in case.recording_identity.items())):
+                raise ValueError('Foreign operand recording purpose or marker')
+    elif any('recording_marker' in record for record in records):
+        raise ValueError('Foreign marked operand evidence')
+    elif case.is_memory_pilot:
         from memory_pilot import operand_identity, require_header
         expected = operand_identity(case)
         for record in records:
@@ -76,10 +88,23 @@ class TimingCase:
     operand_purpose: str | None = None
     fit_depth: int | None = None
 
+    recording_marker: str | None = None
+
+    @property
+    def recording_identity(self):
+        if self.recording_marker is None:
+            return {}
+        return dict(purpose=RECORDING_PURPOSE, recording_marker=self.recording_marker)
+
     def __post_init__(self):
         if self.is_memory_pilot and self.attention_deterministic:
             raise ValueError('Memory pilot requires default attention')
-        if self.operand_purpose not in (None, MEMORY_PURPOSE) or self.is_memory_pilot != (self.memory_marker is not None):
+        if self.recording_marker is not None:
+            if not (self.operand_purpose == RECORDING_PURPOSE and self.memory_marker is None
+                    and self.attention_deterministic and self.name in RECORDING_CASES and self.pilot_steps == 2
+                    and isinstance(self.recording_marker, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_-]{0,63}', self.recording_marker)):
+                raise ValueError('Operand recording requires a valid marker and deterministic two-step PP4 case')
+        elif self.operand_purpose not in (None, MEMORY_PURPOSE) or self.is_memory_pilot != (self.memory_marker is not None):
             raise ValueError('Operand purpose and run marker disagree')
 
     @property
@@ -102,9 +127,10 @@ class TimingCase:
     def steps(self):
         return 15 if self.pilot_steps is None else self.pilot_steps
 
-    def operand_window(self, steps=None, *, memory_marker=None):
+    def operand_window(self, steps=None, *, memory_marker=None, recording_marker=None):
+        if recording_marker is not None and (steps != 2 or memory_marker is not None or self.pilot_steps is not None):
+            raise ValueError('Operand recording requires its own two-step window')
         if memory_marker is not None:
-            import re
             if self.attention_deterministic:
                 raise ValueError("Memory pilot requires default attention")
             if self.name not in FIT_LADDER[0][1] or steps != FIT_STEPS or not isinstance(memory_marker, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", memory_marker):
@@ -117,12 +143,19 @@ class TimingCase:
             raise ValueError("An operand pilot needs between 1 and 14 training steps")
         purpose = MEMORY_PURPOSE if memory_marker is not None else None
         suffix = f"_pilot{steps}" + (f"_memory_{memory_marker}" if purpose else "")
-        return replace(self, pilot_steps=steps, operand_purpose=purpose, memory_marker=memory_marker,
+        readiness = self.operand_readiness
+        if memory_marker is not None and self.context_operands:
+            readiness = f"{self.prefix}_wire_memory_{memory_marker}.json"
+        if recording_marker is not None:
+            purpose = RECORDING_PURPOSE
+            suffix += f"_measurement_{recording_marker}"
+            if self.context_operands:
+                readiness = f"{self.prefix}_wire_measurement_{recording_marker}.json"
+        return replace(self, pilot_steps=steps, recording_marker=recording_marker, operand_purpose=purpose, memory_marker=memory_marker,
                        native_marker=self.native_marker + suffix,
                        operand_marker=self.operand_marker + suffix,
                        argument_qualification=self.evidence()["cpu_qualification"].name,
-                       operand_readiness=(f"{self.prefix}_wire_memory_{memory_marker}.json"
-                                          if purpose and self.context_operands else self.operand_readiness))
+                       operand_readiness=readiness)
 
     @property
     def dense_te(self):
@@ -306,13 +339,16 @@ def fit_case(name):
     raise ValueError(f"{name}: not a registered memory fit rung")
 
 
-def fit_cpu_paths(name, *, memory_marker=None):
+def fit_cpu_paths(name, *, memory_marker=None, recording_marker=None):
     case, _ = fit_case(name)
     # Generic CPU preparation is reusable by a pilot. It is not the additional
     # structural/wire qualification required in a CP2 operand-readiness slot.
-    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
+    window = case.operand_window(FIT_STEPS, memory_marker=memory_marker, recording_marker=recording_marker)
     directory = FIT_CPU_DIRECTORY / case.name
-    directory /= Path("screen-memory-v1") / window.memory_marker if window.is_memory_pilot else "screen-v4"
+    if recording_marker is not None:
+        directory = directory / 'operand-measurement' / recording_marker
+    else:
+        directory = directory / "screen-memory-v1" / window.memory_marker if window.is_memory_pilot else directory / "screen-v4"
     return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
 
 
@@ -326,6 +362,11 @@ def get_case(name="dense"):
         return CASES[name]
     except KeyError as failure:
         raise ValueError("Unregistered target timing case: " + str(name)) from failure
+
+
+def recorded_window(record):
+    return get_case(record['case']).operand_window(record.get('pilot_steps'), memory_marker=record.get('memory_marker'),
+                                                   recording_marker=record.get('recording_marker'))
 
 
 def sha256_file(path):

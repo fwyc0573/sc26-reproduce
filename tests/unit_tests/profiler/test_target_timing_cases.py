@@ -90,13 +90,13 @@ def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, t
         assert expected["raw_records"] == ((420 if rank < 4 else 500) if timed else 0)
         assert row["command"][row["command"].index("--case") + 1] == case
         assert expected["profile_required"] == (row["mode"] in ("nvtx", "on_nvtx"))
-    policy, bounds = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
-    measured = {"upper_elapsed_minutes": 1, "source": "CPU fixture", "components": [{"minutes": 1, "evidence": "allocation"}]}
-    monkeypatch.setitem(bounds, case, {
-        f"rank{r}/{unit}": measured for r in range(specification.world) for unit in ("strict", "rep0", "rep1", "rep2")})
+    policy, _ = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
+    # Exercise the worker recipe with planned members; a short socket path needs no elapsed estimate.
+    units = {f'rank{rank}/{unit}': dict(attempts=[0], directory=f'rank{rank}/{unit}/attempt{{attempt}}',
+             members=['strict'] if unit == 'strict' else [r['tag'] for r in rows if unit == f"rep{r['repetition']}"])
+             for unit in ('strict', 'rep0', 'rep1', 'rep2')}
     release = SimpleNamespace(case=specification, path=tmp_path / "matrix.json", sha="0" * 64, plan={
-        "policy": policy, "cloud_directory": "new", "commands": rows,
-        "units": modules.timing.unit_contract(specification)})
+        "policy": policy, "cloud_directory": "new", "commands": rows, "units": units})
     for unit in ("strict", "rep0", "rep1", "rep2"):
         command = modules.submit.worker_command(release, rank, unit, 0)
         temporary = f"/workspace/tmp/r{release.sha[:10]}-{rank}-{unit}-0"
@@ -439,6 +439,7 @@ def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modu
     row = next(candidate for candidate in modules.timing.rank_commands(modules.timing.CLOUD / "test", rank, case)
                if candidate["mode"] == mode)
     expected = row["expected"]
+    from test_target_dense_timing_matrix import coarse_commands, fixture_line
     business = {"case": case, "rank": rank, "passed": True, "execution_completed": True,
         "timing_mode": mode, "timing_deterministic_backward": True, "warmup_steps": 5,
         "recorded_steps": 15, "pipeline_receives": 120,
@@ -448,13 +449,19 @@ def test_qwen_capture_validation_requires_every_step_and_exact_route_replay(modu
         "reductions": [{"ordinal": ordinal, "collectives": [{"local_input_exact": True, "output_exact": True}]} for ordinal in range(15)],
         "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
             "backward_count": 8, "optimizer_count": 1,
-            "commands": [{"name": name, "duration_ms": 1} for name, count in expected["coarse_per_measured_step"].items()
-                         for index in range(count)] if ordinal >= 5 else []} for ordinal in range(15)]}
-    lines = [f"rank:{rank}:{name}(batch_id={index},duration=1)"
+            "commands": coarse_commands(row, ordinal - 5) if ordinal >= 5 else []} for ordinal in range(15)]}
+    lines = [fixture_line(row, name, step * count + index) for step in range(10)
              for name, count in {**expected["coarse_per_measured_step"], **expected["pp_per_measured_step"]}.items()
-             for index in range(count * 10)]
+             for index in range(count)]
     result = modules.timing.validate_capture(business, row, lines)
     assert result["coarse_records"] == expected["coarse_records"] and result["raw_records"] == expected["raw_records"]
+    if mode == 'on' and rank == 0:
+        seq = 256 if case == 'expert_replicas' else 128
+        i = next(i for i, line in enumerate(lines) if ':send_forward(' in line)
+        for good, bad in [(f'input__shape=[{seq}, 1, 1024]', 'input__shape=[1]'), ('torch.bfloat16', 'torch.float32')]:
+            assert good in lines[i]
+            with pytest.raises(ValueError, match='pipeline CMD'):
+                modules.timing.validate_capture(business, row, [*lines[:i], lines[i].replace(good, bad), *lines[i+1:]])
     mismatched_mode = dict(business, timing_deterministic_backward=False)
     with pytest.raises(ValueError, match="algorithm context mismatch"):
         modules.timing.validate_capture(mismatched_mode, row, lines)

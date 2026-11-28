@@ -50,6 +50,7 @@ def main(*, fit_window=None, timing_case=None):
     parser.add_argument("--case")
     parser.add_argument("--pilot-steps", type=int)
     parser.add_argument("--memory-marker")
+    parser.add_argument("--recording-marker")
     parser.add_argument("--record-overlap-events", action="store_true")
     parser.add_argument("--late-peer-plan", type=Path)
     options, training_args = parser.parse_known_args()
@@ -81,7 +82,7 @@ def main(*, fit_window=None, timing_case=None):
     case = None
     if options.case:
         from target_timing_cases import get_case, training_arguments
-        case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker)
+        case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker, recording_marker=options.recording_marker)
         if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
             parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or (not peer_plan and training_args != training_arguments(case, None)):
@@ -140,7 +141,7 @@ def main(*, fit_window=None, timing_case=None):
     if timing_case is not None and timing_case.attention_deterministic:
         report['case'] = timing_case.name
     if case is not None and case.pilot_steps is not None:
-        report.update(case=case.name, pilot_steps=case.pilot_steps)
+        report.update(case=case.name, pilot_steps=case.pilot_steps, **case.recording_identity)
     if case is not None and case.dense_te and fit_window is None and timing_case is None:
         from probe_target_model_constructors import resolved_control
         report["case"] = case.name
@@ -251,6 +252,9 @@ def main(*, fit_window=None, timing_case=None):
                 identity_paths.extend(source_paths(case, target, Path(torch.__file__).resolve().parents[1]))
                 cp = ContextOperands(case, capture.directory / "context", "native")
                 stack.enter_context(cp.installed(audit=capture))
+            if options.audit_work and case and case.recording_marker is not None:
+                from operand_pilot_costs import native_writes
+                stack.enter_context(native_writes(capture.directory, capture.report.setdefault('operand_writes', {})))
             if peer_plan is not None:
                 import late_peer_native
                 report['late_peer'] = {}
