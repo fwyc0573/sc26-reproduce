@@ -69,7 +69,9 @@ def validate_cpu_manifest(case, qualified, pinned):
     aggregate = qualified.get('source_sha256')
     timing.require(isinstance(aggregate, dict) and aggregate, 'CPU aggregate source manifest missing or empty')
     relative = Path('tests/integration/megatron_fidelity')
-    producers = [root for root in worktree_roots() if str(root / relative / 'capture_target_native.py') in aggregate]
+    capture = relative / 'capture_target_native.py'
+    roots = [timing.ROOT] if str(timing.ROOT / capture) in aggregate else worktree_roots()
+    producers = [root for root in roots if str(root / capture) in aggregate]
     timing.require(len(producers) == 1, 'CPU aggregate source manifest lacks a unique capture checkout')
     root, = producers
     integration = root / relative
@@ -129,7 +131,14 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     ranks = qualified["prepared_ranks"]
     timing.require(len(ranks) == case.world and all(prepared_rank_matches(case, rank, row, arguments)
         for rank, row in enumerate(ranks)), "CPU qualification omits or changes a case rank")
-    prior = json.loads(RECIPE_RECEIPT.read_text())
+    measurement = window.recording_marker is not None
+    if measurement:
+        from operand_pilot_bounds import shared_pins
+        from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, CheckoutBinding, verify_cuda_compat_loader
+        recipe_receipt = timing._checked_local_source(get_case('dense_te_cp1').evidence(timing.TASK)['native_submission'])
+    else:
+        recipe_receipt = RECIPE_RECEIPT
+    prior = json.loads(recipe_receipt.read_text())
     validate_cpu_manifest(case, qualified, prior["source_sha256"])
     timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
     timing.require(prior["freeze_released"] and prior["owner_exit_code"] == 0
@@ -138,6 +147,18 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     # Reuse the installed native runtime, not old operands or historical observer sources.
     runtime = {name: digest for name, digest in prior["source_sha256"].items()
                if Path(name).is_relative_to("/data/ycfeng/envs")}
+    if measurement:
+        verify_cuda_compat_loader()
+        canonical = {}
+        for name, digest in runtime.items():
+            path = Path(name).resolve(strict=True)
+            timing.require(path.is_file() and not path.is_symlink()
+                           and (path.is_relative_to(Path(timing.PYTHON).parents[1]) or path == CUDA_COMPAT_LIBRARY),
+                           f'Unsupported Dense runtime file: {path}')
+            timing.require(str(path) not in canonical, f'Duplicate Dense runtime file: {path}')
+            canonical[str(path)] = digest
+        timing.require(str(CUDA_COMPAT_LIBRARY) in canonical, 'Missing Dense CUDA compatibility library')
+        runtime = canonical
     timing.require(all(timing.verify_hashes(runtime).values()), "Qualified Dense runtime changed")
     paths = timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_target_overlap_operands.py")],
                                       include_memory=window.is_memory_pilot,
@@ -145,7 +166,11 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     paths.update(timing.TARGET.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name
                  for name in ("cmd.py", "core020_capture.py", "core020_process_groups.py"))
-    paths.update((case.configuration.resolve(), qualification_path, RECIPE_RECEIPT))
+    paths.update((case.configuration.resolve(), qualification_path))
+    if measurement:
+        paths.add(timing._checked_local_source(Path(__file__).with_name('operand_pilot_costs.py')))
+    else:
+        paths.add(RECIPE_RECEIPT)
     paths.update(Path(name) for name in qualified["source_sha256"])
     paths.update(Path(name) for name in runtime)
     if window.requires_attention_readback:
@@ -238,7 +263,12 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
                     context_source_sha256=cp_sources,
                     scope='Native CP operand pilot; strict replay only.' if case.pilot_steps else
                           'Formal native CP operand recording; CPU wire qualification required before replay.')
-    if case.recording_marker is not None:
+    if measurement:
+        manifest = plan['source_sha256']
+        CheckoutBinding.for_task(task, task).local_sources(manifest, allow_cuda_compat=True)
+        pins = shared_pins(manifest, include_cuda_compat=True)
+        timing.require(str(CUDA_COMPAT_LIBRARY) in pins and all(timing.verify_hashes(pins).values()),
+                       'Incomplete or changed recording runtime')
         plan.update(formal_eligible=False, scope='Two-step deterministic operand recording for strict replay and '
                     'cold cost probes only; no formal timing or replay qualification.')
     for key in ("plan_path", "receipt_path", "local_report", "verified_path"):

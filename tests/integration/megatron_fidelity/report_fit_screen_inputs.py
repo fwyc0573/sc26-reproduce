@@ -103,12 +103,21 @@ def read_shape(name, *, memory_marker=None):
                 two_step_cp_store_bytes=FIT_STEPS * cp_sends, cp_receive_bytes_per_rank_step=cp_receives)
 
 
-def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None, recording_marker=None):
+def check_pilot_operands(name, task=None, *, memory_marker=None, recording_marker=None):
     """Check the same local release that strict replay requires, without opening its cloud blocks."""
     from context_operands import admit, require_release
     case, _ = fit_case(name)
     window = case.operand_window(FIT_STEPS, memory_marker=memory_marker, recording_marker=recording_marker)
+    task = task or timing.TASK
+    if recording_marker is not None:
+        from operand_pilot_evidence import CheckoutBinding
+        task = CheckoutBinding.task_directory(task)
+    else:
+        task = Path(task).absolute()
     evidence = window.evidence(task)
+    if recording_marker is not None:
+        for key in ('native_business', 'qualification', 'qualification_submission', 'native_submission', 'native_verified'):
+            CheckoutBinding.local_receipt(task, evidence[key])
     for key in ('native_business', 'qualification', 'qualification_submission'):
         timing.require(evidence[key].is_file(), f'{name}: missing {key} for pilot{FIT_STEPS}: {evidence[key]}')
     business, qualification, owner = (evidence[key].read_bytes() for key in
@@ -117,8 +126,17 @@ def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None, recordin
     recorded, qualified, released = map(json.loads, (business, qualification, owner))
     check_operand_identity(window, recorded, qualified, released)
     digest = sha256(business).hexdigest()
+    checkout = None
+    if recording_marker is not None:
+        producer = released.get('native_submission')
+        timing.require(isinstance(producer, str), 'Missing recorded native submission')
+        checkout = CheckoutBinding.for_task(Path(producer).parent, task)
+        timing.require(checkout.recorded_receipt(evidence['native_submission']) == producer,
+                       'Foreign recorded native submission')
+        config_key = checkout.recorded_source(window.configuration)
+        local_config = timing._checked_local_source(checkout.local_source(config_key))
     if window.context_operands:
-        admit(window, recorded, qualified, digest, 'all')
+        admit(window, recorded, qualified, digest, 'all', checkout=checkout)
     else:
         timing.require(all(r.get('case') == name and r.get('pilot_steps') == window.steps
                            and r.get('execution_completed') for r in (recorded, qualified))
@@ -134,6 +152,13 @@ def check_pilot_operands(name, task=timing.TASK, *, memory_marker=None, recordin
     native_owner, native_verified = map(json.loads, (owner_bytes, verifier_bytes))
     timing.require(isinstance(native_owner, dict) and isinstance(native_verified, dict), 'Invalid native release receipts')
     check_operand_identity(window, native_owner, native_verified)
+    if recording_marker is not None:
+        message = f'{name}: frozen two-step configuration mismatch'
+        timing.require(local_config.is_file(), message)
+        config_sha = timing.sha256(local_config)
+        pins = native_owner.get('source_sha256')
+        timing.require(recorded.get('configuration_sha256') == native_owner.get('configuration_sha256') == config_sha
+                       and isinstance(pins, dict) and pins.get(config_key) == config_sha, message)
     if window.is_memory_pilot:
         from memory_pilot import check_native_release
         check_native_release(window, evidence, recorded, native_owner, native_verified, released)

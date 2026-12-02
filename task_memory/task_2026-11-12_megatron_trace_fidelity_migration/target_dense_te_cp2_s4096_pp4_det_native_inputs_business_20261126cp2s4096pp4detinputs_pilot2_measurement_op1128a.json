@@ -1,0 +1,2125 @@
+{
+  "purpose": "deterministic-operand-measurement",
+  "recording_marker": "op1128a",
+  "case": "dense_te_cp2_s4096_pp4_det",
+  "execution_completed": true,
+  "qualified_native_operands": true,
+  "configuration_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/fit_preparation/dense_te_cp2_s4096_pp4_det/operand-measurement/op1128a/target_dense_te_cp2_s4096_pp4_det_exchange_cpu_20261126cp2s4096pp4detinputs.json",
+  "configuration_report_sha256": "693e53aaab19b9206b278ea9b7294f134bfb2ee856ef8e039d6b39b9ccf56ae3",
+  "configuration_sha256": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "deterministic_backward": false,
+  "worker_node": "gpu-h800-0302.host.platform.shaipower.com",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-06b27e29-bcaa-ee0b-cd8b-1854a14f1893)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-a17234da-eec9-b13e-8c2d-18d6f41ed3d7)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-1a654260-bd81-b252-8075-f548bef539a2)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-26bfe568-bea4-c589-d41e-bed8fd1ee792)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-6cd62016-cb6d-e39d-cb55-a91085f4e0b4)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-f8a99c3b-e249-f2d5-e859-e9dc30991ca0)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-dfd0b6c2-6f09-3772-6c56-922b1c1a7d48)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-42a3ed7c-816f-a7eb-2f31-db71dc2edbd0)"
+  ],
+  "commands": [
+    {
+      "case": "dense_te_cp2_s4096_pp4_det",
+      "world_size": 8,
+      "steps": 2,
+      "microbatches": 4,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a",
+      "training_arguments": [
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "4096",
+        "--max-position-embeddings",
+        "4096",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "2",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "4",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp2-s4096-pp4-det-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "2"
+      ],
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "-m",
+        "torch.distributed.run",
+        "--standalone",
+        "--nproc-per-node",
+        "8",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py",
+        "--pilot-steps",
+        "2",
+        "--recording-marker",
+        "op1128a",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples",
+        "--warmup-steps",
+        "5",
+        "--timing-mode",
+        "off",
+        "--audit-work",
+        "--case",
+        "dense_te_cp2_s4096_pp4_det",
+        "--num-layers",
+        "32",
+        "--hidden-size",
+        "4096",
+        "--ffn-hidden-size",
+        "16384",
+        "--num-attention-heads",
+        "32",
+        "--seq-length",
+        "4096",
+        "--max-position-embeddings",
+        "4096",
+        "--micro-batch-size",
+        "1",
+        "--global-batch-size",
+        "4",
+        "--train-iters",
+        "2",
+        "--lr",
+        "0.00015",
+        "--min-lr",
+        "0.00001",
+        "--lr-decay-iters",
+        "320000",
+        "--lr-decay-style",
+        "cosine",
+        "--weight-decay",
+        "0.01",
+        "--lr-warmup-fraction",
+        "0.01",
+        "--clip-grad",
+        "1.0",
+        "--bf16",
+        "--mock-data",
+        "--dataloader-type",
+        "cyclic",
+        "--tokenizer-type",
+        "NullTokenizer",
+        "--vocab-size",
+        "51200",
+        "--make-vocab-size-divisible-by",
+        "128",
+        "--log-interval",
+        "1",
+        "--eval-iters",
+        "1",
+        "--eval-interval",
+        "100000",
+        "--tensor-model-parallel-size",
+        "1",
+        "--pipeline-model-parallel-size",
+        "4",
+        "--transformer-impl",
+        "transformer_engine",
+        "--data-cache-path",
+        "/data/ycfeng/tmp/megatron-core020-dense-te-cp2-s4096-pp4-det-cache",
+        "--expert-model-parallel-size",
+        "1",
+        "--context-parallel-size",
+        "2"
+      ],
+      "returncode": 0,
+      "ranks": [
+        {
+          "rank": 0,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank0.json",
+          "report_sha256": "9a31c2a5df98c706391782724d8fe4351896ae58288870ae60d122a10b654be6",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 11025291653,
+              "ns": 19919012093
+            },
+            "pipeline": {
+              "bytes": 134230344,
+              "ns": 148299421
+            },
+            "reductions": {
+              "bytes": 16377994749,
+              "ns": 16290207706
+            }
+          },
+          "model_stage": {
+            "pp_rank": 0,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": true,
+            "post_process": false
+          },
+          "audit_bytes": 1158856,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank0.pt",
+            "bytes": 11025291653
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 7,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                7350126429,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8188998291
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.641475643962622,
+                "step_seconds": 175.9062425494194,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9681868,
+                "device_peak_allocated_bytes": 33520588288,
+                "device_peak_reserved_bytes": 41867542528
+              },
+              "context_sha256": "8fdf56e0b1d1f410c8be8080c2d6ff8044b15435bfc22dd7f4f88ccaf5baf75c"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                7350126429,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8188996458
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.86760775744915,
+                "step_seconds": 124.4897701703012,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 10045580,
+                "device_peak_allocated_bytes": 43068382720,
+                "device_peak_reserved_bytes": 43811602432
+              },
+              "context_sha256": "a8c016eef668eb6a5d210394eda23beb84224d1ebebb9bc5d214464fe452f732"
+            }
+          ]
+        },
+        {
+          "rank": 1,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank1.json",
+          "report_sha256": "8d4ed7fba63a7d851935b080b5f8dacb9cb2db43f806e64b91821038be24d422",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 11025291653,
+              "ns": 19995739156
+            },
+            "pipeline": {
+              "bytes": 134230344,
+              "ns": 164051248
+            },
+            "reductions": {
+              "bytes": 16377994749,
+              "ns": 16547178022
+            }
+          },
+          "model_stage": {
+            "pp_rank": 0,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": true,
+            "post_process": false
+          },
+          "audit_bytes": 1158811,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank1.pt",
+            "bytes": 11025291653
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 7,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                7350126429,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8188998291
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.183510471135378,
+                "step_seconds": 174.34580783173442,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9592348,
+                "device_peak_allocated_bytes": 33520588288,
+                "device_peak_reserved_bytes": 41863348224
+              },
+              "context_sha256": "fdfdbd66d62a2bdc499509cccad5d591e75a857a69fa9d9fbbf3fb913d2ed9ea"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                7350126429,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8188996458
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.866889338940382,
+                "step_seconds": 125.00709414109588,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9891884,
+                "device_peak_allocated_bytes": 43059863040,
+                "device_peak_reserved_bytes": 43807408128
+              },
+              "context_sha256": "3677b0ae52a6ce9d60ae1dd479b5eb3d203832ee62c39090a07cea1e998fe646"
+            }
+          ]
+        },
+        {
+          "rank": 2,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank2.json",
+          "report_sha256": "e08fabc529e904de90012e962fff71538db7d5325e7fca7ef33967b79c4a7cbb",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 9666335481,
+              "ns": 17176162626
+            },
+            "pipeline": {
+              "bytes": 268460688,
+              "ns": 295843672
+            },
+            "reductions": {
+              "bytes": 12888330027,
+              "ns": 13302515356
+            }
+          },
+          "model_stage": {
+            "pp_rank": 1,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": false
+          },
+          "audit_bytes": 1144450,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank2.pt",
+            "bytes": 9666335481
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444165930
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.438082307577133,
+                "step_seconds": 175.90204453840852,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8596036,
+                "device_peak_allocated_bytes": 29468857856,
+                "device_peak_reserved_bytes": 35573989376
+              },
+              "context_sha256": "21599f22014e4b81e5023691744a5cde0adfbd219b253a915ce5fb8ca6a1e1db"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 5,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444164097
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.356432598084211,
+                "step_seconds": 124.49120081961155,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8789900,
+                "device_peak_allocated_bytes": 36682152960,
+                "device_peak_reserved_bytes": 36997955584
+              },
+              "context_sha256": "15fab6042c2a1d476186b6e6f3fee54a9e9ab6c7804888dbe1cf3037dc59865b"
+            }
+          ]
+        },
+        {
+          "rank": 3,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank3.json",
+          "report_sha256": "588f2e58e90ceb837e441e85f1fe4ae58ecfe9cbff76f7a650e321f7bb5580e7",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 9666335481,
+              "ns": 17280908165
+            },
+            "pipeline": {
+              "bytes": 268460688,
+              "ns": 295845414
+            },
+            "reductions": {
+              "bytes": 12888330027,
+              "ns": 13489296947
+            }
+          },
+          "model_stage": {
+            "pp_rank": 1,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": false
+          },
+          "audit_bytes": 1144449,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank3.pt",
+            "bytes": 9666335481
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444165930
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.991711895912886,
+                "step_seconds": 174.34593231976032,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8732492,
+                "device_peak_allocated_bytes": 29468857856,
+                "device_peak_reserved_bytes": 35569795072
+              },
+              "context_sha256": "cf555dec56961e53c7a4a407747b0531917e474314704765234664b08530a503"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 5,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444164097
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.79085349291563,
+                "step_seconds": 125.00741500034928,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8919108,
+                "device_peak_allocated_bytes": 36673633280,
+                "device_peak_reserved_bytes": 36993761280
+              },
+              "context_sha256": "4ca3ae5271e4f279d36be427a0c401e8d9803faa4170efe38a92947d02f14878"
+            }
+          ]
+        },
+        {
+          "rank": 4,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank4.json",
+          "report_sha256": "5704f25f2ac1f27c1c46dce68a34fd7e7eeecb06a61ec20a2dc848eb4fdb04b9",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 9666335609,
+              "ns": 17202343200
+            },
+            "pipeline": {
+              "bytes": 268460688,
+              "ns": 282211592
+            },
+            "reductions": {
+              "bytes": 12888330027,
+              "ns": 13453697024
+            }
+          },
+          "model_stage": {
+            "pp_rank": 2,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": false
+          },
+          "audit_bytes": 1144448,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank4.pt",
+            "bytes": 9666335609
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444165930
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.958266798406839,
+                "step_seconds": 175.9061236307025,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8595216,
+                "device_peak_allocated_bytes": 29468857856,
+                "device_peak_reserved_bytes": 33290190848
+              },
+              "context_sha256": "42525dd320e7d4dc3eb77994c3ae4ba8a4149063e020c8a01dcaa5390c197be1"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 5,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444164097
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.026641845703125,
+                "step_seconds": 124.4906714707613,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8952144,
+                "device_peak_allocated_bytes": 34398083584,
+                "device_peak_reserved_bytes": 34714157056
+              },
+              "context_sha256": "55bbe385b33bf2c9df1f053b2e9e2f9ca66ee003dcd2396d79e831029edb1126"
+            }
+          ]
+        },
+        {
+          "rank": 5,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank5.json",
+          "report_sha256": "65830b3a41368b649a66c0d9bf8b8b137373b12ff039ea1d2a6bd7e53878ec38",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 9666335609,
+              "ns": 17026869208
+            },
+            "pipeline": {
+              "bytes": 268460688,
+              "ns": 283724800
+            },
+            "reductions": {
+              "bytes": 12888330027,
+              "ns": 13516164125
+            }
+          },
+          "model_stage": {
+            "pp_rank": 2,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": false
+          },
+          "audit_bytes": 1144449,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank5.pt",
+            "bytes": 9666335609
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 6,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444165930
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.671721335500479,
+                "step_seconds": 174.34624164551497,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 8574272,
+                "device_peak_allocated_bytes": 29468857856,
+                "device_peak_reserved_bytes": 33285996544
+              },
+              "context_sha256": "2bff58eb8e3fbaa151fa6f0130d6a4076de39c20ed2d3f29fad7b60d59bba600"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 5,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 8,
+              "reduction_operand_bytes": [
+                6444156765,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 134230344,
+                "reduction": 6444164097
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.78434194996953,
+                "step_seconds": 125.00657611340284,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9062244,
+                "device_peak_allocated_bytes": 34389563904,
+                "device_peak_reserved_bytes": 34709962752
+              },
+              "context_sha256": "527f709715f1a64e8f085455fe39ea1551f22dae40a13d424086cce734587895"
+            }
+          ]
+        },
+        {
+          "rank": 6,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank6.json",
+          "report_sha256": "6bb8d516fbeced38239b8ab75bb8a5d11c9a7f958dde2167079ed5cb707003aa",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 10924678375,
+              "ns": 19025591419
+            },
+            "reductions": {
+              "bytes": 16244086823,
+              "ns": 16746242558
+            },
+            "pipeline": {
+              "bytes": 134230344,
+              "ns": 149732797
+            }
+          },
+          "model_stage": {
+            "pp_rank": 3,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": true
+          },
+          "audit_bytes": 1166466,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank6.pt",
+            "bytes": 10924678375
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 20,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                7283050333,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8122044328
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 6.375510822981596,
+                "step_seconds": 175.91503895446658,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9478296,
+                "device_peak_allocated_bytes": 33738800640,
+                "device_peak_reserved_bytes": 35313942528
+              },
+              "context_sha256": "4924ec2ff7502b52af27ca1714497187f7c58528abda5bc03bb774f4ae532e55"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                7283050333,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8122042495
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.376686200499535,
+                "step_seconds": 125.01847121864557,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9670336,
+                "device_peak_allocated_bytes": 36685646336,
+                "device_peak_reserved_bytes": 37255905280
+              },
+              "context_sha256": "09f3a8ca1bf2506d596b1cebb2d94cae08cfeae7c23789820d5b47a5e04668c4"
+            }
+          ]
+        },
+        {
+          "rank": 7,
+          "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank7.json",
+          "report_sha256": "5adff4d511115219f794c14bd82deb1f2b676d323d10a5393fddaa016cf81efa",
+          "attention_setting": {
+            "environment": "0",
+            "torch_deterministic": false,
+            "modules": [
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          },
+          "operand_writes": {
+            "initial": {
+              "bytes": 10924678375,
+              "ns": 19930994136
+            },
+            "reductions": {
+              "bytes": 16244086823,
+              "ns": 16922258691
+            },
+            "pipeline": {
+              "bytes": 134230344,
+              "ns": 147963868
+            }
+          },
+          "model_stage": {
+            "pp_rank": 3,
+            "layers": 8,
+            "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+            "mask": "causal",
+            "pre_process": false,
+            "post_process": true
+          },
+          "audit_bytes": 1166467,
+          "bucket_layout": [],
+          "initial_state": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank7.pt",
+            "bytes": 10924678375
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "reductions": 20,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                7283050333,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8122044328
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 5.0306890942156315,
+                "step_seconds": 175.91474138200283,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9462072,
+                "device_peak_allocated_bytes": 33738800640,
+                "device_peak_reserved_bytes": 35309748224
+              },
+              "context_sha256": "830650a485d4962f1e936a1576a1cb94eb77dd9299a7da5b3125b944d5986b1c"
+            },
+            {
+              "ordinal": 1,
+              "reductions": 19,
+              "ddp_bucket_collectives": 0,
+              "pipeline_operands": 4,
+              "reduction_operand_bytes": [
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                10025,
+                7283050333,
+                838862697,
+                1833,
+                1833,
+                1833,
+                1833,
+                1833
+              ],
+              "operand_file_bytes": {
+                "cp": 3221225472,
+                "pipeline": 67115172,
+                "reduction": 8122042495
+              },
+              "context_writer": {
+                "bytes": 3221225472,
+                "write_seconds": 4.013214278966188,
+                "step_seconds": 125.01790365204215,
+                "batch_handle_counts": {
+                  "1": 96
+                },
+                "process_peak_rss_kib": 9708228,
+                "device_peak_allocated_bytes": 36685646336,
+                "device_peak_reserved_bytes": 37251710976
+              },
+              "context_sha256": "1722150be9478a14270820d093bb2479485d514d7be5fbffc3f228653ce3f36e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Two-step deterministic operand recording for strict replay and cold cost probes only; no formal timing or replay qualification.",
+  "pilot_steps": 2,
+  "formal_eligible": false,
+  "context_source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operands.py": "2f258f522525d3d7a60567fc4310090224c20817b427fe2a0b66a9cd2dfbf8b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/context_operand_runtime.py": "2e18b5e6b7c0b19d4e4fdbc78a73b2d227d45bfc11943f514641148ff4099bba",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "16baa60a038ee27e31968577c5454c8408ad4c628d40c92b3265cbeac9a7a2db",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py": "8161d1f7c0e45945d386cc387c8dfc49e14323b07c7e50e17494e3dd978bc055",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "344ce9effb642d39d31e0d57533a795cf4b737bf84799d6c7f9a9be46b46cabe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py": "3c47f471637213d4a1cc323c8bf1b8d2b91715d85ac4c1367130eac3facc8551",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_replay.py": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dataloader_flags.py": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "aeb42b00660481afc216989bbc9357ec178fcfc31103b2344475af1e0ed01931",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2_s4096_pp4_det.json": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/extensions/transformer_engine.py": "6ee4807baa38389691e5ecf19472ee933f2ac5b6fe51b3e3cf26539388b77bf4",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/backends.py": "6d899518b49922b5a7f09e8bb9a88d26f7980e8c5720f970d19aca9be5831ecf",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/dot_product_attention.py": "1d17d075c4c4c9154f2895e38a8ab5c605ec8a73e47dfdc9848e7e615649c835",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803"
+  },
+  "context_registration": {
+    "protocol": "p2p_causal_bf16_cp2",
+    "partial_local_send": {
+      "when": {
+        "pass": "backward",
+        "role": "dkv",
+        "round": 1
+      },
+      "source_group_index": 1,
+      "half_axis": {
+        "sbhd": 1,
+        "bshd": 2
+      },
+      "defined_half": 0
+    }
+  },
+  "attention_setting": {
+    "environment": "0",
+    "torch_deterministic": false
+  },
+  "volume_snapshot": {
+    "path": "/mnt/codesign-exp/ycfeng",
+    "measured_at": "2026-11-28T15:50:20.949130+00:00",
+    "total_bytes": 197912092999680,
+    "free_bytes": 45102385078272,
+    "available_bytes": 45102385078272
+  },
+  "ranks": [
+    {
+      "rank": 0,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank0.json",
+      "report_sha256": "9a31c2a5df98c706391782724d8fe4351896ae58288870ae60d122a10b654be6",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 11025291653,
+          "ns": 19919012093
+        },
+        "pipeline": {
+          "bytes": 134230344,
+          "ns": 148299421
+        },
+        "reductions": {
+          "bytes": 16377994749,
+          "ns": 16290207706
+        }
+      },
+      "model_stage": {
+        "pp_rank": 0,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": true,
+        "post_process": false
+      },
+      "audit_bytes": 1158856,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank0.pt",
+        "bytes": 11025291653
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 7,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            7350126429,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8188998291
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.641475643962622,
+            "step_seconds": 175.9062425494194,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9681868,
+            "device_peak_allocated_bytes": 33520588288,
+            "device_peak_reserved_bytes": 41867542528
+          },
+          "context_sha256": "8fdf56e0b1d1f410c8be8080c2d6ff8044b15435bfc22dd7f4f88ccaf5baf75c"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            7350126429,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8188996458
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.86760775744915,
+            "step_seconds": 124.4897701703012,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 10045580,
+            "device_peak_allocated_bytes": 43068382720,
+            "device_peak_reserved_bytes": 43811602432
+          },
+          "context_sha256": "a8c016eef668eb6a5d210394eda23beb84224d1ebebb9bc5d214464fe452f732"
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank1.json",
+      "report_sha256": "8d4ed7fba63a7d851935b080b5f8dacb9cb2db43f806e64b91821038be24d422",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 11025291653,
+          "ns": 19995739156
+        },
+        "pipeline": {
+          "bytes": 134230344,
+          "ns": 164051248
+        },
+        "reductions": {
+          "bytes": 16377994749,
+          "ns": 16547178022
+        }
+      },
+      "model_stage": {
+        "pp_rank": 0,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": true,
+        "post_process": false
+      },
+      "audit_bytes": 1158811,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank1.pt",
+        "bytes": 11025291653
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 7,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            7350126429,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8188998291
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.183510471135378,
+            "step_seconds": 174.34580783173442,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9592348,
+            "device_peak_allocated_bytes": 33520588288,
+            "device_peak_reserved_bytes": 41863348224
+          },
+          "context_sha256": "fdfdbd66d62a2bdc499509cccad5d591e75a857a69fa9d9fbbf3fb913d2ed9ea"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            7350126429,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8188996458
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.866889338940382,
+            "step_seconds": 125.00709414109588,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9891884,
+            "device_peak_allocated_bytes": 43059863040,
+            "device_peak_reserved_bytes": 43807408128
+          },
+          "context_sha256": "3677b0ae52a6ce9d60ae1dd479b5eb3d203832ee62c39090a07cea1e998fe646"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank2.json",
+      "report_sha256": "e08fabc529e904de90012e962fff71538db7d5325e7fca7ef33967b79c4a7cbb",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 9666335481,
+          "ns": 17176162626
+        },
+        "pipeline": {
+          "bytes": 268460688,
+          "ns": 295843672
+        },
+        "reductions": {
+          "bytes": 12888330027,
+          "ns": 13302515356
+        }
+      },
+      "model_stage": {
+        "pp_rank": 1,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": false
+      },
+      "audit_bytes": 1144450,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank2.pt",
+        "bytes": 9666335481
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444165930
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.438082307577133,
+            "step_seconds": 175.90204453840852,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8596036,
+            "device_peak_allocated_bytes": 29468857856,
+            "device_peak_reserved_bytes": 35573989376
+          },
+          "context_sha256": "21599f22014e4b81e5023691744a5cde0adfbd219b253a915ce5fb8ca6a1e1db"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 5,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444164097
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.356432598084211,
+            "step_seconds": 124.49120081961155,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8789900,
+            "device_peak_allocated_bytes": 36682152960,
+            "device_peak_reserved_bytes": 36997955584
+          },
+          "context_sha256": "15fab6042c2a1d476186b6e6f3fee54a9e9ab6c7804888dbe1cf3037dc59865b"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank3.json",
+      "report_sha256": "588f2e58e90ceb837e441e85f1fe4ae58ecfe9cbff76f7a650e321f7bb5580e7",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 9666335481,
+          "ns": 17280908165
+        },
+        "pipeline": {
+          "bytes": 268460688,
+          "ns": 295845414
+        },
+        "reductions": {
+          "bytes": 12888330027,
+          "ns": 13489296947
+        }
+      },
+      "model_stage": {
+        "pp_rank": 1,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": false
+      },
+      "audit_bytes": 1144449,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank3.pt",
+        "bytes": 9666335481
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444165930
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.991711895912886,
+            "step_seconds": 174.34593231976032,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8732492,
+            "device_peak_allocated_bytes": 29468857856,
+            "device_peak_reserved_bytes": 35569795072
+          },
+          "context_sha256": "cf555dec56961e53c7a4a407747b0531917e474314704765234664b08530a503"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 5,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444164097
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.79085349291563,
+            "step_seconds": 125.00741500034928,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8919108,
+            "device_peak_allocated_bytes": 36673633280,
+            "device_peak_reserved_bytes": 36993761280
+          },
+          "context_sha256": "4ca3ae5271e4f279d36be427a0c401e8d9803faa4170efe38a92947d02f14878"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank4.json",
+      "report_sha256": "5704f25f2ac1f27c1c46dce68a34fd7e7eeecb06a61ec20a2dc848eb4fdb04b9",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 9666335609,
+          "ns": 17202343200
+        },
+        "pipeline": {
+          "bytes": 268460688,
+          "ns": 282211592
+        },
+        "reductions": {
+          "bytes": 12888330027,
+          "ns": 13453697024
+        }
+      },
+      "model_stage": {
+        "pp_rank": 2,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": false
+      },
+      "audit_bytes": 1144448,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank4.pt",
+        "bytes": 9666335609
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444165930
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.958266798406839,
+            "step_seconds": 175.9061236307025,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8595216,
+            "device_peak_allocated_bytes": 29468857856,
+            "device_peak_reserved_bytes": 33290190848
+          },
+          "context_sha256": "42525dd320e7d4dc3eb77994c3ae4ba8a4149063e020c8a01dcaa5390c197be1"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 5,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444164097
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.026641845703125,
+            "step_seconds": 124.4906714707613,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8952144,
+            "device_peak_allocated_bytes": 34398083584,
+            "device_peak_reserved_bytes": 34714157056
+          },
+          "context_sha256": "55bbe385b33bf2c9df1f053b2e9e2f9ca66ee003dcd2396d79e831029edb1126"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank5.json",
+      "report_sha256": "65830b3a41368b649a66c0d9bf8b8b137373b12ff039ea1d2a6bd7e53878ec38",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 9666335609,
+          "ns": 17026869208
+        },
+        "pipeline": {
+          "bytes": 268460688,
+          "ns": 283724800
+        },
+        "reductions": {
+          "bytes": 12888330027,
+          "ns": 13516164125
+        }
+      },
+      "model_stage": {
+        "pp_rank": 2,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": false
+      },
+      "audit_bytes": 1144449,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank5.pt",
+        "bytes": 9666335609
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 6,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444165930
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.671721335500479,
+            "step_seconds": 174.34624164551497,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 8574272,
+            "device_peak_allocated_bytes": 29468857856,
+            "device_peak_reserved_bytes": 33285996544
+          },
+          "context_sha256": "2bff58eb8e3fbaa151fa6f0130d6a4076de39c20ed2d3f29fad7b60d59bba600"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 5,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 8,
+          "reduction_operand_bytes": [
+            6444156765,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 134230344,
+            "reduction": 6444164097
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.78434194996953,
+            "step_seconds": 125.00657611340284,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9062244,
+            "device_peak_allocated_bytes": 34389563904,
+            "device_peak_reserved_bytes": 34709962752
+          },
+          "context_sha256": "527f709715f1a64e8f085455fe39ea1551f22dae40a13d424086cce734587895"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank6.json",
+      "report_sha256": "6bb8d516fbeced38239b8ab75bb8a5d11c9a7f958dde2167079ed5cb707003aa",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 10924678375,
+          "ns": 19025591419
+        },
+        "reductions": {
+          "bytes": 16244086823,
+          "ns": 16746242558
+        },
+        "pipeline": {
+          "bytes": 134230344,
+          "ns": 149732797
+        }
+      },
+      "model_stage": {
+        "pp_rank": 3,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": true
+      },
+      "audit_bytes": 1166466,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank6.pt",
+        "bytes": 10924678375
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 20,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            7283050333,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8122044328
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 6.375510822981596,
+            "step_seconds": 175.91503895446658,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9478296,
+            "device_peak_allocated_bytes": 33738800640,
+            "device_peak_reserved_bytes": 35313942528
+          },
+          "context_sha256": "4924ec2ff7502b52af27ca1714497187f7c58528abda5bc03bb774f4ae532e55"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            7283050333,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8122042495
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.376686200499535,
+            "step_seconds": 125.01847121864557,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9670336,
+            "device_peak_allocated_bytes": 36685646336,
+            "device_peak_reserved_bytes": 37255905280
+          },
+          "context_sha256": "09f3a8ca1bf2506d596b1cebb2d94cae08cfeae7c23789820d5b47a5e04668c4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "report": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank7.json",
+      "report_sha256": "5adff4d511115219f794c14bd82deb1f2b676d323d10a5393fddaa016cf81efa",
+      "attention_setting": {
+        "environment": "0",
+        "torch_deterministic": false,
+        "modules": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "operand_writes": {
+        "initial": {
+          "bytes": 10924678375,
+          "ns": 19930994136
+        },
+        "reductions": {
+          "bytes": 16244086823,
+          "ns": 16922258691
+        },
+        "pipeline": {
+          "bytes": 134230344,
+          "ns": 147963868
+        }
+      },
+      "model_stage": {
+        "pp_rank": 3,
+        "layers": 8,
+        "core_attention": "megatron.core.extensions.transformer_engine.TEDotProductAttention",
+        "mask": "causal",
+        "pre_process": false,
+        "post_process": true
+      },
+      "audit_bytes": 1166467,
+      "bucket_layout": [],
+      "initial_state": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/initial/rank7.pt",
+        "bytes": 10924678375
+      },
+      "steps": [
+        {
+          "ordinal": 0,
+          "reductions": 20,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            7283050333,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8122044328
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 5.0306890942156315,
+            "step_seconds": 175.91474138200283,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9462072,
+            "device_peak_allocated_bytes": 33738800640,
+            "device_peak_reserved_bytes": 35309748224
+          },
+          "context_sha256": "830650a485d4962f1e936a1576a1cb94eb77dd9299a7da5b3125b944d5986b1c"
+        },
+        {
+          "ordinal": 1,
+          "reductions": 19,
+          "ddp_bucket_collectives": 0,
+          "pipeline_operands": 4,
+          "reduction_operand_bytes": [
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            10025,
+            7283050333,
+            838862697,
+            1833,
+            1833,
+            1833,
+            1833,
+            1833
+          ],
+          "operand_file_bytes": {
+            "cp": 3221225472,
+            "pipeline": 67115172,
+            "reduction": 8122042495
+          },
+          "context_writer": {
+            "bytes": 3221225472,
+            "write_seconds": 4.013214278966188,
+            "step_seconds": 125.01790365204215,
+            "batch_handle_counts": {
+              "1": 96
+            },
+            "process_peak_rss_kib": 9708228,
+            "device_peak_allocated_bytes": 36685646336,
+            "device_peak_reserved_bytes": 37251710976
+          },
+          "context_sha256": "1722150be9478a14270820d093bb2479485d514d7be5fbffc3f228653ce3f36e"
+        }
+      ]
+    }
+  ],
+  "total_rank_steps": 16,
+  "source_hashes_unchanged": true
+}

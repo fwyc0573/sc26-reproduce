@@ -27,7 +27,7 @@ position table so the comparison is clean. It is diagnostic only. It is **not** 
 same-global-job control, because equal local tokens do not mean equal work: a context-parallel query
 also consumes remote keys, applies corrections, and waits on a peer.
 
-**Blocked by:** 05 (the fit screen, the price contract and the registration work).
+**Blocked by:** 05 (spending gate closure for `dense_te_cp2_s4096_pp4_det`: remaining 32 MiB P2P transport price replacement, deterministic regime/lane screen, and formal `allocation_v1` registration / spending gate evaluation; fit screen, deterministic qualification, price contract, and registration of both long cases are complete).
 
 **Status:** blocked
 

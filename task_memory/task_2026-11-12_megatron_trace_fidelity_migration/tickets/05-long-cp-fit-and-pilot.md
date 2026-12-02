@@ -41,7 +41,7 @@ things that must be true before the store is written.
 
 **Status:** in-progress.
 
-**Current state, 2026-11-28** (updated from 2026-11-27):
+**Current state, 2026-11-29** (updated from 2026-11-28):
 
 - Done: registration of both long cases; the CPU contract for the price basis, with its producer and
   reader built and tested end to end on independent inputs (not yet an H800 price); memory-pilot
@@ -49,10 +49,14 @@ things that must be true before the store is written.
   after closure review `81f8cb36` (`no_findings`) and post-merge CPU verification (`test_report_2026-11-28_memory_pilot_cpu_verification.md`).
 - Measured on H800 (`mp1128a` + `mp1128b`, `test_report_2026-11-28_memory_pilot_h800_rung.md`): **both cases 12/12 `fit` RELEASED** (default-kernel memory pilot only, `qualified_native_operands=False`, zero restarts). CP1 (`dense_te_cp1_s4096_pp4`, `mp1128a`) worst single-GPU replay board peak `52,399.0` MiB against `81,559.0` MiB capacity (`28.48 GiB` headroom; `off`/`nvtx` `54,197.0` MiB). CP2 (`dense_te_cp2_s4096_pp4`, `mp1128b`, SHA-256 `52f51fd7...`) worst single-GPU replay board peak `51,301.0` MiB (`29.55 GiB` headroom; `off`/`nvtx` `44,365.0` MiB), identical across both repetitions. Issue I003 Cause A (`348c552`) is verified fixed on H800 across CP1 (`rank1/rank2`) and CP2 (`rank2/rank4`) interior stages.
 - **Closed on H800 (`test_report_2026-11-28_deterministic_qualification_h800.md`, `long_fit_pilot2_det_rung.json`)**: deterministic numerical qualification (`dense_te_cp{1,2}_s4096_pp4_det`, `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`) **released `verdict="fit"` for both cases** (29/29 RJobs `Succeeded`, zero restarts). All 16/16 exact zero-tolerance strict single-GPU replays (CP1 ranks `0,1,2,3`, worst board peak `52,243.0` MiB / `28.63 GiB` headroom; CP2 ranks `0,2,4,7`, worst board peak `51,555.0` MiB / `29.30 GiB` headroom, identical across both repetitions) passed bit-for-bit, **closing Issue I003** and producing the 15-step deterministic structural capture (`exp-1128-163014-810934`, `passed=True`).
-- In progress (parallel worktrees): Ticket 05 Slice A (`t05-p2p-32mib`, R6 closing `4c4daf62` `F030`–`F036` ahead of fresh `h800_1128b` acquisition); Slice B (`t05-late-peer`, R2 closing `40143aab` `F001`–`F013`); Slice C (`t05-operand-pilot`, R6 closing `d5d08c5d` `F001`–`F006`).
+- **Slice C short deterministic operand pilot complete on H800 (`op1128a`, `cold2`, `test_report_2026-11-29_operand_pilot_bounds_cp1_cp2.md`)**: native recordings (`exp-1128-235350-035259` CP1, `exp-1128-234131-228920` CP2), CPU qualification (`exp-1129-000003-624024`, `exp-1128-235350-705010`), `20` CP1 + `40` CP2 `cold2` singleton workers, and `operand_pilot_bounds.py` finished cleanly (`blockers={}`, `formal_eligible=False`): CP1 `16/16` unsplit units `<= 78.939 min` (`slowest_reader=411.236 MB/s`, `writer=818.044 MB/s`, `projected=457.61 GiB`); CP2 `24` rep units exceeding `105 min` unsplit (`<= 198.785 min` under `slowest_reader=144.500 MB/s`, `writer=717.435 MB/s`, `projected=1,263.97 GiB`) split on measured reader rates into `[['off', 'on'], ['on_nvtx', 'on_nsys']]`, yielding `56/56` `allocation_v1` units `<= 101.033 min` (`8` unsplit `strict` `<= 74.704 min` + `48` split `rep` parts). Durable bounds files written on `trace-fidelity-cp2-consolidation`.
+- In progress (parallel worktrees):
+  - **Slice A (`t05-p2p-32mib`, commit `5e6a79d1`)**: live 8×H800 acquisition `h800_1128e` (`exp-1129-055504-721295`) passed completeness and `9/9` simultaneity (`A/B` profile medians `0.2316–0.2409 ms`, `C/D` `0.2572–0.2597 ms`), but `xhigh` spending-gate review `ae43a342` returned `changes_required` (`F001` minimal-mode single early `is_completed()` poll leaving `lower=0` on `7/8` directed keys in A and B and `2/58` B, `0/28` D concurrency resolved; `F002` `C rep=2 pair=[4,5]` at `7/10` matched skew plus `14` uncovered wave-pair entries across `8` grouped waves; `F003` acquisition report overclaim). Erratum published in `t05-p2p-32mib/.../test_report_2026-11-29_p2p_32mib_h800_1128e_erratum.md`; `h800_1128e` artifacts preserved byte-for-byte; final merge held pending `F001`/`F002` fix and fresh `h800_1128f` recapture.
+  - **Slice B (`t05-late-peer`, `HEAD=4d31ae69` + R8 tree)**: R8 closure review `2b951f41` returned `changes_required` (`0 P0 / 1 P1 / 8 P2 / 3 P3`: `F001–F012`, commit packaging gap, pre-existing `test_complete_pilot_reader` mock key error, and finding that `clock_error_ns: 1000` is physically impossible on H800 with `250,000 ns` a provisional target only until independent R8 private-stream `cuda._sleep(1)` H800 calibration). Bounded R9 remediation (`F001–F012` + `test_complete_pilot_reader`), full commit, single `xhigh` closure review, and 8×H800 R8 clock calibration queued.
+  - **Slice C (`trace-fidelity-cp2-consolidation`)**: `op1128a` `cold2` bounds measured cleanly (`blockers={}`); formal `allocation-v1` registration in `target_timing_cases.py` queued immediately.
 - Measured (historical, untouched): the 2026-11-26 full-depth rung's 8 distributed children fit on real hardware;
   `long_fit_pilot2.json` stays `unverified` (SHA-256 `840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`) and is not relabelled or reused.
-- Remaining before spending gate: fresh 8×H800 32 MiB P2P acquisition (`h800_1128b`, Slice A), H800 deterministic regime/lane screen (Slice B), H800 short deterministic operand pilot & `<= 105 min` elapsed allocation bounds (Slice C), and the spending gate evaluation.
+- Remaining before spending gate: (1) Slice C formal `allocation-v1` unit-contract registration (`CP1` 16 unsplit + `CP2` 56 split units); (2) Slice A `F001`/`F002` fix and fresh 8×H800 recapture `h800_1128f` closing `Q1` and `Q2`; (3) Slice B R9 closure, independent 8×H800 R8 clock calibration (`20261129cal01`), versioned S4096 `clock_error_ns` registration, and formal H800 late-peer + clean-regime-screen captures; (4) branch consolidation into `trace-fidelity-cp2-consolidation`, registration of `CAPTURE_RELEASES` (binding passed `exp-1128-163014-810934`) and `BOUNDS_APPROVALS` (all five axis producers) in `t05_spending_evidence.py`, and final `evaluate_t05_transport_sensitivity.py` gate decision.
 
 Coverage for the items below follows the real geometry: the context-parallel-2 case has **four**
 context-parallel pairs, `[0, 1] [2, 3] [4, 5] [6, 7]`, one per pipeline stage, and the control has
@@ -311,6 +315,14 @@ seeing it:
       on the evidence rather than by assertion. The long case's unit contract accepts every unit
       without borrowing the short one-rank case's numbers. Added 2026-11-26 on review finding F004.
 
+      **Progress 2026-11-29 (`op1128a`, `cold2`):** `operand_pilot_bounds.py` computed clean
+      deterministic bounds with `blockers={}` (`test_report_2026-11-29_operand_pilot_bounds_cp1_cp2.md`):
+      CP1 `16/16` unsplit units `<= 78.939 min` (`slowest_reader_MBps=411.236`); CP2 `24` rep units
+      exceeding `105 min` unsplit (`<= 198.785 min` under `slowest_reader_MBps=144.500`) split on
+      measured reader rates into `[['off', 'on'], ['on_nvtx', 'on_nsys']]`, giving `56/56`
+      `allocation_v1` units `<= 101.033 min` (`8` unsplit `strict` `<= 74.704 min` + `48` split `rep`
+      parts). Formal registration into `TARGET_TIMING_CASES` / `unit_contract` remains pending.
+
       **Owner and method, decided by the lead 2026-11-26.** The owner is the short, separately
       identified operand recording two criteria below — the one that measures cloud capacity, writer
       rate and reader rate — extended to report elapsed evidence per rank and per unit. The memory
@@ -345,8 +357,13 @@ seeing it:
       otherwise unresolved. A verified positive intersection between a rank's two owned lane
       intervals is reported as falsifying the serial sum; zero intersection alone does not establish
       serial issue under a late peer.
-- [ ] A short, separately identified operand recording measures cloud capacity, writer rate and
+- [x] A short, separately identified operand recording measures cloud capacity, writer rate and
       reader rate, and is CPU-qualified. It is never promoted to a formal receipt and no pilot hash
-      may satisfy a formal slot.
+      may satisfy a formal slot. (**Verified 2026-11-29 (`op1128a`, `cold2`)**: native H800 2-step
+      recordings `exp-1128-235350-035259` CP1 / `exp-1128-234131-228920` CP2, CPU qualifications
+      `exp-1129-000003-624024` / `exp-1128-235350-705010`, and `20`+`40` `cold2` H800 workers all
+      passed with `formal_eligible=False`, measuring `41,910.47` / `42,004.87 GiB` cloud available,
+      `818.044` / `717.435 MB/s` writer, and `411.236` / `144.500 MB/s` slowest reader rates in
+      `test_report_2026-11-29_operand_pilot_bounds_cp1_cp2.md`.)
 - [ ] The spending gate is evaluated and the outcome published as go, resize, or stop with the
       missing bound named. Opening a formal native acceptance cell is not part of this ticket.

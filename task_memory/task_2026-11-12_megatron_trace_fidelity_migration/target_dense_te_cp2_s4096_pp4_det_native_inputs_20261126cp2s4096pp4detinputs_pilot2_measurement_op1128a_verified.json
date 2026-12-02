@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "business_sha256": "c4afa7f589069eb41fa508b5a092c87fb4c03d11a9d7e01881c2c5834bc62dca",
+  "release_evidence": {
+    "name": "exp-1128-234131-228920",
+    "uid": "a3b39e3b-352c-4133-8142-b7ee75a3659d",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1881,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "pilot_steps": 2,
+  "purpose": "deterministic-operand-measurement",
+  "recording_marker": "op1128a"
+}

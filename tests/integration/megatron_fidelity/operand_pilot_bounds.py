@@ -2,23 +2,34 @@
 
 import argparse
 from datetime import datetime, timezone
-from operand_pilot_evidence import SealedJSON, SlotFiles, release_times, remember_projection
 import hashlib
 import json
 import math
 import os
 import re
+import sys
 from pathlib import Path
 
 import target_dense_timing_matrix as timing
+from operand_pilot_evidence import (
+    CUDA_COMPAT_LIBRARY, CheckoutBinding, SealedJSON, SlotFiles, release_times, remember_projection, verify_cuda_compat_loader,
+)
 from target_dense_timing_matrix import PILOT_MODES, require
-from target_timing_cases import ALLOCATION_POLICY, IMAGE
+from target_timing_cases import (
+    ALLOCATION_POLICY, IMAGE, REGISTERED_OPERAND_RECORDING_OWNERS, historical_cold2_report_sha256,
+)
 from operand_pilot_protocol import CASES, MODES, artifact_paths, command, header, pilot_case
 
+H_DIR = Path(__file__).resolve().parent
 STORE = ('initial', 'reduction', 'pipeline', 'cp')
 VOLUME = Path('/mnt/codesign-exp/ycfeng')
 NS = 1_000_000_000
 LIMIT = 105
+# SHA-256 of the raw op1128a.cold2 worker source map, before checkout paths are remapped.
+COLD2_SOURCE_SHA256 = {
+    'dense_te_cp1_s4096_pp4_det': 'c722ed45d0828e582ab67c08a079047ed0d1855de9130d774b235653004f91d9',
+    'dense_te_cp2_s4096_pp4_det': '5e5a5cf50c52c1d377d27b96603bea1182fe91a80177b1ef626704985bd3e5d8',
+}
 
 
 def volume_snapshot():
@@ -43,11 +54,36 @@ def mbps(nbytes, ns):
 
 def inputs(case, task=None):
     """Use the existing recorder/qualification chain; no bare business files or caller-supplied rates."""
+    _, recording, _ = _recording_inputs(case, task or timing.TASK)
+    return recording
+
+
+def shared_pins(manifest, *, include_cuda_compat=False):
+    """The target checkout and Python runtime shared by recorder, qualifier and worker."""
+    roots = (timing.TARGET, Path(timing.PYTHON).parents[1])
+    return {p: d for p, d in manifest.items() if (include_cuda_compat and p == str(CUDA_COMPAT_LIBRARY))
+            or any(Path(p).is_relative_to(root) for root in roots)}
+
+
+def recorded_cuda_compat_digest(manifest, *, historical=False):
+    canonical = str(CUDA_COMPAT_LIBRARY)
+    if canonical in manifest:
+        return manifest[canonical]
+    if historical:
+        return manifest.get(str(CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1')))
+    return None
+
+
+def _recording_inputs(case, task):
     from report_fit_screen_inputs import check_pilot_operands
 
     header(case)
-    task = task or timing.TASK
-    docs, hashes = check_pilot_operands(case.name, task, recording_marker=case.recording_marker)
+    task = CheckoutBinding.task_directory(task)
+    try:
+        docs, hashes = check_pilot_operands(case.name, task, recording_marker=case.recording_marker)
+    except (KeyError, IndexError, TypeError, AttributeError) as exc:
+        # The fit and wire readers also consume these receipts before owner authentication.
+        raise ValueError(f'{case.name}: malformed recording or qualification receipt: {exc}') from exc
     for key in docs:
         require(
             type(docs[key].get('pilot_steps')) is int
@@ -59,92 +95,128 @@ def inputs(case, task=None):
     native, recorder, qualified, cpu = (
         docs[k] for k in ('native_business', 'native_submission', 'qualification', 'qualification_submission')
     )
+    checkout = CheckoutBinding.for_task(Path(recorder['receipt_path']).parent, task)
     release_times(case, recorder, case.world)
     cpu_time = release_times(case, cpu, 0)
+    devices = native.get('worker_h800')
     require(
         recorder.get('attention_environment') == '0'
-        and recorder['cloud_directory'] == str(case.native_directory())
-        and recorder['marker'] == case.native_marker and cpu['marker'] == case.operand_marker
-        and cpu['cloud_directory'] == str(case.qualification_directory())
-        and cpu['native_directory'] == qualified['native_directory'] == str(case.native_directory())
-        and cpu['source_sha256'].get(recorder['verified_path']) == hashes['native_verified']
+        and recorder.get('cloud_directory') == str(case.native_directory())
+        and recorder.get('marker') == case.native_marker and cpu.get('marker') == case.operand_marker
+        and cpu.get('cloud_directory') == str(case.qualification_directory())
+        and cpu.get('native_directory') == qualified.get('native_directory') == str(case.native_directory())
         and qualified.get('passed') is True
         and qualified.get('execution_completed') is True
         and native.get('execution_completed') is True
         and native.get('qualified_native_operands') is True
         and native.get('source_hashes_unchanged') is True
-        and qualified['steps'] == 2
-        and qualified['ranks'] == case.world
-        and len(native['worker_h800']) == case.world
-        and all('H800' in d for d in native['worker_h800']),
+        and qualified.get('steps') == 2
+        and qualified.get('ranks') == case.world
+        and isinstance(devices, list) and len(devices) == case.world
+        and all(isinstance(d, str) and 'H800' in d for d in devices),
         'Missing deterministic released native H800 recording or CPU qualification',
     )
     from run_target_overlap_operands import capture_command
     from target_timing_cases import training_arguments
     rows = native.get('commands', [])
     frozen = recorder.get('commands', [])
-    require(len(rows) == len(frozen) == 1, 'Missing single executed recorder command')
+    require(isinstance(rows, list) and isinstance(frozen, list) and len(rows) == len(frozen) == 1
+            and isinstance(rows[0], dict), 'Missing single executed recorder command')
     row = rows[0]
     directory = str(case.native_directory())
-    config = timing.sha256(case.configuration)
+    config_key = checkout.recorded_source(case.configuration)
+    config = native['configuration_sha256']  # check_pilot_operands verified the active file before parsing.
+    recorder_sources = recorder.get('source_sha256')
+    cpu_sources = cpu.get('source_sha256')
+    historical = case.recording_marker == 'op1128a'
+    cuda_compat = not historical
+    for manifest in (recorder_sources, cpu_sources):
+        checkout.local_sources(manifest, allow_historical=historical, allow_cuda_compat=cuda_compat)
+    require(not cuda_compat or str(CUDA_COMPAT_LIBRARY) in recorder_sources, 'Missing native CUDA compatibility pin')
+    capture = [checkout.recorded_source(H_DIR / script) for script in ('run_target_overlap_operands.py', 'capture_target_native.py')]
+    files = case.evidence(task)
+    require(recorder_sources.get(config_key) == config and all(p in recorder_sources for p in capture)
+            and all(any(Path(p).is_relative_to(base) for p in recorder_sources)
+                    for base in (timing.TARGET, Path(timing.PYTHON).parents[1])),
+            'Incomplete native recorder source freeze')
+    require(cpu_sources.get(config_key) == config and all(cpu_sources.get(p) == recorder_sources[p] for p in capture)
+            and checkout.recorded_source(H_DIR / 'run_target_dense_overlap_qualification.py') in cpu_sources
+            and all(cpu_sources.get(checkout.recorded_receipt(files[k])) == hashes[k]
+                    for k in ('native_business', 'native_submission', 'native_verified')),
+            'Incomplete or changed qualification source freeze')
+    qualifier = checkout.recorded_source(H_DIR / f'qualify_target_{case.family}_operands.py')
+    require(qualifier in cpu_sources, f'Missing qualification program in CPU source freeze: {qualifier}')
+    require(shared_pins(cpu_sources, include_cuda_compat=cuda_compat) ==
+            shared_pins(recorder_sources, include_cuda_compat=cuda_compat),
+            'Qualification target/runtime pins differ from native recorder source freeze')
+    expected_command = checkout.command(capture_command(case, timing.TARGET, directory))
     fields = {'case', 'world_size', 'steps', 'microbatches', 'directory', 'command', 'training_arguments'}
     require(isinstance(frozen[0], dict) and fields <= frozen[0].keys()
             and type(row.get('returncode')) is int and row['returncode'] == 0 and row.get('case') == case.name and row.get('steps') == 2
             and row.get('world_size') == case.world and row.get('microbatches') == case.microbatches
-            and row.get('directory') == directory and row.get('command') == capture_command(case, timing.TARGET, directory)
+            and row.get('directory') == directory and row.get('command') == expected_command
             and all(row.get(k) == v for k, v in frozen[0].items())
-            and row.get('training_arguments') == training_arguments(case, None)
-            and native.get('configuration_sha256') == recorder.get('configuration_sha256') == config
-            and recorder.get('source_sha256', {}).get(str(case.configuration)) == config,
+            and row.get('training_arguments') == training_arguments(case, None),
             'Recording command or frozen two-step configuration mismatch')
     training_arguments(case, native)
-    return native, qualified, hashes, cpu_time
+    expected_owner = REGISTERED_OPERAND_RECORDING_OWNERS.get((case.name, case.recording_marker))
+    require(expected_owner is not None, f'Unregistered operand recording owner: {case.name}/{case.recording_marker}')
+    require(hashes['qualification_submission'] == expected_owner,
+            f'{case.name}/{case.recording_marker}: qualification_submission SHA-256 differs from registered owner')
+    return checkout, (native, qualified, hashes, cpu_time), recorder_sources
 
 
 def store_report(case, native, qualified=None):
     require(
-        native['case'] == case.name
-        and native['pilot_steps'] == 2
-        and native['attention_setting']['environment'] == '0',
+        isinstance(native, dict) and native.get('case') == case.name and native.get('pilot_steps') == 2
+        and isinstance(native.get('attention_setting'), dict) and native['attention_setting'].get('environment') == '0',
         'Foreign store measurement',
     )
+    ranks, capacity = native.get('ranks'), native.get('volume_snapshot')
     require(
-        'volume_snapshot' in native and all('operand_writes' in r and 'model_stage' in r for r in native['ranks']),
+        isinstance(capacity, dict) and isinstance(ranks, list) and all(
+            isinstance(r, dict) and isinstance(r.get('operand_writes'), dict) and 'model_stage' in r for r in ranks
+        ),
         f'{case.name}: missing measured two-step capacity, writer or stage evidence',
     )
     from target_timing_cases import check_operand_identity
     header(case)
     check_operand_identity(case, native, qualified or {})
-    capacity = native['volume_snapshot']
     require(
-        capacity['path'] == str(VOLUME)
+        capacity.get('path') == str(VOLUME)
         and capacity.get('measured_at')
-        and all(ns_int(capacity[k]) for k in ('total_bytes', 'free_bytes', 'available_bytes'))
+        and all(ns_int(capacity.get(k)) for k in ('total_bytes', 'free_bytes', 'available_bytes'))
         and 0 <= capacity['available_bytes'] <= capacity['free_bytes'] <= capacity['total_bytes'] > 0,
         'Invalid cloud capacity snapshot',
     )
-    require([r['rank'] for r in native['ranks']] == list(range(case.world)), 'Incomplete measured store ranks')
+    require(len(ranks) == case.world and all(ns_int(r.get('rank')) and r['rank'] == i for i, r in enumerate(ranks)),
+            'Incomplete measured store ranks')
     sizes = {s: dict.fromkeys(STORE, 0) for s in ('pilot', 'projected')}
     if case.context_operands:
         from context_operands import protocol, expected_sends, send_inventory
         spec = protocol(case)
         qualified_rows = (qualified or {}).get('context_writer_inventory', [])
-        require(len(qualified_rows) == case.world and all(len(r) == 2 for r in qualified_rows),
+        require(isinstance(qualified_rows, list) and len(qualified_rows) == case.world
+                and all(isinstance(r, list) and len(r) == 2 for r in qualified_rows),
                 'Missing qualified CP writer inventory')
     rates = []
-    for row in native['ranks']:
-        steps = row['steps']
-        require([s['ordinal'] for s in steps] == [0, 1], 'Incomplete writer window')
-        extents = [s['operand_file_bytes'] for s in steps]
-        initial = row['initial_state']['bytes']
-        require(ns_int(initial, 1), 'Missing initial checkpoint')
+    for row in ranks:
+        steps = row.get('steps')
+        require(isinstance(steps, list) and len(steps) == 2 and all(
+            isinstance(s, dict) and ns_int(s.get('ordinal')) and s['ordinal'] == i for i, s in enumerate(steps)
+        ), 'Incomplete writer window')
+        extents = [s.get('operand_file_bytes') for s in steps]
+        require(all(isinstance(e, dict) for e in extents), 'Missing operand extents')
+        state = row.get('initial_state')
+        require(isinstance(state, dict) and ns_int(state.get('bytes'), 1), 'Missing initial checkpoint')
+        initial = state['bytes']
         writes = row['operand_writes']
         ns = 0
         for kind in STORE:
             if kind == 'initial':
                 pilot = projected = initial
             else:
-                a, b = (e[kind] for e in extents)
+                a, b = (e.get(kind) for e in extents)
                 require(all(ns_int(v, int(kind != 'cp' or case.cp > 1)) for v in (a, b)), 'Invalid operand extent')
                 pilot, projected = a + b, a + 14 * b  # first iteration may contain extra setup collectives
             for window, n in (('pilot', pilot), ('projected', projected)):
@@ -154,18 +226,19 @@ def store_report(case, native, qualified=None):
                     require(pilot == 0, 'Unexpected CP1 send extents')
                     continue
                 for s in steps:
-                    w = s['context_writer']
+                    w = s.get('context_writer')
                     counts = send_inventory(expected_sends(spec, row['rank'], s['ordinal']))
                     require(
-                        qualified_rows[row['rank']][s['ordinal']] == counts and all(w.get(k) == v for k, v in counts.items())
-                        and w['bytes'] == s['operand_file_bytes']['cp']
+                        qualified_rows[row['rank']][s['ordinal']] == counts and isinstance(w, dict)
+                        and all(w.get(k) == v for k, v in counts.items()) and w.get('bytes') == s['operand_file_bytes']['cp']
+                        and all(type(w.get(k)) in (int, float) and math.isfinite(w[k]) for k in ('write_seconds', 'step_seconds'))
                         and 0 < w['write_seconds'] <= w['step_seconds'],
                         'CP store/writer mismatch',
                     )
                     ns += round(w['write_seconds'] * NS)
             else:
-                w = writes['reductions' if kind == 'reduction' else kind]
-                require(w['bytes'] == pilot and ns_int(w['ns'], 1), f'{kind} store/writer mismatch')
+                w = writes.get('reductions' if kind == 'reduction' else kind)
+                require(isinstance(w, dict) and w.get('bytes') == pilot and ns_int(w.get('ns'), 1), f'{kind} store/writer mismatch')
                 ns += w['ns']
         n = initial + sum(sum(e[k] for k in STORE[1:]) for e in extents)
         rates.append(dict(rank=row['rank'], bytes=n, write_ns=ns, writer_MBps=mbps(n, ns)))
@@ -188,11 +261,11 @@ def store_report(case, native, qualified=None):
     )
 
 
-def read_cost(case, owner_path, inputs_sha, source_cache, qualified, sealed_only, files):
+def read_cost(case, owner_path, inputs_sha, source_cache, qualified, sealed_only, files, checkout):
     owner = files.owner.value
     require(owner.get('receipt_path') == str(owner_path), 'Wrong pilot owner path')
     observed = released_cost(case, owner, inputs_sha, source_cache, qualified=qualified, sealed_only=sealed_only,
-                             plan_record=files.plan, measurement_record=files.measurement)
+                             plan_record=files.plan, measurement_record=files.measurement, checkout=checkout)
     observed['owner'] = dict(path=str(owner_path), sha256=files.owner.digest,
                              measurement_sha256=owner['measurement_sha256'])
     observed['registration_bytes'] = sum(record.size for record in files)
@@ -200,17 +273,53 @@ def read_cost(case, owner_path, inputs_sha, source_cache, qualified, sealed_only
     return observed
 
 
+def verify_worker_sources(case, sources, inputs_sha, checkout, *, worker_marker, native_pins=None, sealed_only=False):
+    from submit_operand_pilot_modes import pilot_sources
+    files = case.evidence(checkout.local_task)
+    historical = case.recording_marker == 'op1128a'
+    historical_cold2 = False
+    if sealed_only and historical and worker_marker == 'cold2':
+        raw = json.dumps(sources, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+        historical_cold2 = hashlib.sha256(raw).hexdigest() == COLD2_SOURCE_SHA256.get(case.name)
+    if not sealed_only:
+        verify_cuda_compat_loader()
+    local_sources = checkout.local_sources(sources, allow_cuda_compat=not historical_cold2)
+    if native_pins is None:
+        recorder = SealedJSON.read(checkout.local_receipt(checkout.local_task, files['native_submission']))
+        require(recorder.digest == inputs_sha['native_submission'], 'Changed allocation input receipt')
+        native_pins = recorder.value['source_sha256']
+    shared = (timing.TARGET, Path(timing.PYTHON).parents[1])
+
+    require(all(any(Path(p).is_relative_to(base) for p in native_pins) for base in shared) and
+            shared_pins(local_sources) == shared_pins(native_pins) and
+            all(str(p) in local_sources for p in pilot_sources(case)) and
+            local_sources.get(str(case.configuration)) == native_pins.get(checkout.recorded_source(case.configuration)) and
+            all(local_sources.get(str(files[k])) == digest for k, digest in inputs_sha.items()),
+            'Incomplete or changed cold worker source freeze')
+    for path in map(Path, local_sources):
+        if path.is_relative_to(checkout.local_root) and path.parent != checkout.local_task:
+            timing._checked_local_source(path)
+    if not historical_cold2:
+        digest = recorded_cuda_compat_digest(native_pins, historical=historical)
+        require(digest is not None and str(CUDA_COMPAT_LIBRARY) in local_sources, 'Missing worker CUDA compatibility pin')
+        require(local_sources[str(CUDA_COMPAT_LIBRARY)] == digest, 'Incomplete or changed cold worker source freeze')
+    require(sealed_only or all(timing.verify_hashes(local_sources).values()), 'Incomplete or changed cold worker source freeze')
+
+
 def released_cost(case, owner, inputs_sha, source_cache=None, *, qualified=None, sealed_only=False,
-                  plan_record=None, measurement_record=None):
+                  plan_record=None, measurement_record=None, checkout=None):
     times = release_times(case, owner, 1)
-    plan_record = plan_record or SealedJSON.read(owner['matrix'])
+    if checkout is None:
+        checkout = CheckoutBinding.for_task(Path(owner['receipt_path']).parent, timing.TASK)
+    plan_record = plan_record or SealedJSON.read(checkout.receipt(owner['matrix']))
     plan = plan_record.value
     cloud = Path(plan['cloud_directory'])
+    child = command(case, plan['rank'], plan['slot'], cloud, task=checkout.local_task)
     require(
         plan_record.digest == owner['matrix_sha256']
         and all(owner.get(k) == v for k, v in plan.items())
         and cloud.parent == timing.CLOUD
-        and plan['child'] == command(case, plan['rank'], plan['slot'], cloud, task=Path(owner['matrix']).parent)
+        and plan['child'] == checkout.command(child, receipts=(case.evidence(checkout.local_task)['qualification'],))
         and plan['inputs_sha256'] == inputs_sha
         and plan['policy'] == ALLOCATION_POLICY
         and plan['resources'] == timing.replay_resources(ALLOCATION_POLICY),
@@ -220,23 +329,15 @@ def released_cost(case, owner, inputs_sha, source_cache=None, *, qualified=None,
     require(isinstance(sources, dict) and sources and plan.get('local_report') == owner['local_report']
             and plan.get('plan_path') == owner['matrix'] and plan.get('receipt_path') == owner['receipt_path'],
             'Missing frozen pilot source or report paths')
-    if source_cache:
+    if source_cache is not None and 'sources' in source_cache:
+        require(plan['marker'] == source_cache['marker'], 'Cold slots used mixed runs')
         require(sources == source_cache['sources'], 'Cold slots used different source manifests')
     else:
-        from submit_operand_pilot_modes import pilot_sources
-        files = case.evidence(Path(owner['matrix']).parent)
-        native_pins = json.loads(files['native_submission'].read_bytes())['source_sha256']
-        require(all(any(Path(p).is_relative_to(root) for p in native_pins) for root in
-                    (timing.TARGET, Path(timing.PYTHON).parents[1])) and
-                all(str(p) in sources for p in pilot_sources(case)) and
-                all(sources.get(str(files[k])) == digest for k, digest in inputs_sha.items()) and
-                all(sources.get(p) == d for p, d in native_pins.items() if Path(p).is_relative_to(timing.TARGET)
-                    or Path(p).is_relative_to(Path(timing.PYTHON).parents[1])) and
-                (sealed_only or all(timing.verify_hashes(sources).values())),
-                'Incomplete or changed cold worker source freeze')
+        verify_worker_sources(case, sources, inputs_sha, checkout, worker_marker=plan['marker'], sealed_only=sealed_only,
+                              native_pins=source_cache.get('native_pins') if source_cache is not None else None)
         if source_cache is not None:
-            source_cache['sources'] = sources
-    measurement_record = measurement_record or SealedJSON.read(owner['local_report'])
+            source_cache.update(sources=sources, marker=plan['marker'])
+    measurement_record = measurement_record or SealedJSON.read(checkout.receipt(owner['local_report']))
     digest = measurement_record.digest
     require(owner['measurement_sha256'] == digest, 'Cold worker measurement changed after release')
     result = measurement_record.value
@@ -379,7 +480,7 @@ def released_cost(case, owner, inputs_sha, source_cache=None, *, qualified=None,
     if case.context_operands:
         from replay_costs import check_pilot_instrumentation
         if qualified is None:
-            path = case.evidence(Path(owner['matrix']).parent)['qualification']
+            path = case.evidence(checkout.local_task)['qualification']
             cert = path.read_bytes()
             require(hashlib.sha256(cert).hexdigest() == inputs_sha['qualification'], 'Foreign pilot qualification')
             qualified = json.loads(cert)
@@ -485,12 +586,21 @@ def workload(case, native, qualified, volumes_by_rank, rank):
 
 
 def analyze(case, owners, task=None, *, sealed_only=False, preloaded=None):
-    native, qualified, hashes, cpu = inputs(case, task)
+    checkout, recording, native_pins = _recording_inputs(case, task or timing.TASK)
+    return _analyze(case, owners, checkout, recording, native_pins=native_pins, sealed_only=sealed_only, preloaded=preloaded)
+
+
+def _analyze(case, owners, checkout, recording, *, native_pins, sealed_only, preloaded):
+    native, qualified, hashes, cpu = recording
     store = store_report(case, native, qualified)
-    source_cache = {}
-    observations = [read_cost(case, path, hashes, source_cache, qualified, sealed_only,
-                              preloaded[path] if preloaded is not None else SlotFiles.read(path))
-                    for path in (Path(owner).resolve() for owner in owners)]
+    source_cache = {'native_pins': native_pins}
+    observations = []
+    for owner in owners:
+        owner = Path(owner)
+        path = checkout.local_receipt(checkout.local_task, checkout.task_directory(owner.parent) / owner.name)
+        identity = checkout.recorded_receipt(path)
+        files = preloaded[path] if preloaded is not None else SlotFiles.read(identity, checkout)
+        observations.append(read_cost(case, identity, hashes, source_cache, qualified, sealed_only, files, checkout))
     costs = {(o['rank'], o['mode']): o for o in observations}
     require(observations and len(costs) == len(observations), 'Missing or duplicate cold worker slot')
     require(all(len({o[k] for o in observations if o[k]}) == len(observations) for k in ('uid', 'job', 'replica'))
@@ -565,12 +675,15 @@ def analyze(case, owners, task=None, *, sealed_only=False, preloaded=None):
             # Keep archive bytes (including remote reductions) distinct from local store size.
             projected = {k: first['read_bytes'][k] + 14 * second['read_bytes'][k] for k in STORE}
             scale = 7.5 if mode == 'strict' else 10  # 2 -> 15 total; 1 -> 10 measured/profiled steps
-            files = case.evidence(task or timing.TASK)
+            files = case.evidence(checkout.local_task)
             audit = native['ranks'][rep]
-            metadata = {str(files['qualification']): files['qualification'].stat().st_size,
+            metadata = {checkout.recorded_receipt(files['qualification']): files['qualification'].stat().st_size,
                         str(case.native_directory() / 'business.json'): files['native_business'].stat().st_size,
                         audit['report']: audit['audit_bytes']}
-            require(all(o['metadata_files'].get(p, 0) >= n > 0 for p, n in metadata.items()),
+            owner_key = checkout.recorded_receipt(files['qualification_submission'])
+            expected_sizes = {**metadata, owner_key: files['qualification_submission'].stat().st_size}
+            require(audit['report'] == str(case.native_directory() / f'samples/audit/rank{rep}.json') and
+                    o['metadata_files'] == expected_sizes,
                     'Missing qualification, business or rank audit verification bytes')
             verified = o['json_verification']
             digests = (hashes['qualification'], hashes['native_business'], audit['report_sha256'])
@@ -657,7 +770,7 @@ def analyze(case, owners, task=None, *, sealed_only=False, preloaded=None):
             for i, g in enumerate(groups):
                 bounds[f'{key}_part{i}'] = dict(bound(g), members=g, split_reason=reason)
     allocation = None if blockers else bounds
-    remember_projection(case, observations, hashes, blockers, allocation)
+    remember_projection(case, observations, hashes, blockers, allocation, checkout)
     return dict(
         **header(case),
         inputs_sha256=hashes,
@@ -680,8 +793,29 @@ def main():
     parser.add_argument('--recording-marker', required=True)
     parser.add_argument('owners', nargs='+', type=Path, help='Released operand-pilot mode submission receipts')
     args = parser.parse_args()
-    report = analyze(pilot_case(args.case, args.recording_marker), args.owners)
-    print(json.dumps(report, indent=2, allow_nan=False))
+    case = pilot_case(args.case, args.recording_marker)
+    # Only the registered cold2 slot set predates the live worker CUDA pin. Authenticate
+    # its reconstruction against the archive pin even after the active policy changes.
+    cold2 = {f'{case.prefix}_operand_pilot2_op1128a.cold2_rank{rank}_{mode}_submission.json'
+             for rank in range(case.world) for mode in MODES}
+    sealed = case.recording_marker == 'op1128a' and {p.name for p in args.owners} == cold2
+    owners = sorted(args.owners, key=lambda p: p.name) if sealed else args.owners
+    report = analyze(case, owners, sealed_only=sealed)
+    payload = (json.dumps(report, indent=2, allow_nan=False) + '\n').encode('utf-8')
+    if sealed:
+        expected_sha256 = historical_cold2_report_sha256(case.name, case.recording_marker)
+        require(hashlib.sha256(payload).hexdigest() == expected_sha256,
+                'Reconstructed cold2 report differs from its registered SHA-256')
+    sys.stdout.flush()
+    buf = sys.stdout.buffer
+    view = memoryview(payload)
+    offset = 0
+    while offset < len(view):
+        written = buf.write(view[offset:])
+        if written is None or written <= 0:
+            raise OSError('No progress writing report to stdout')
+        offset += written
+    buf.flush()
     return int(bool(report['blockers']))
 
 

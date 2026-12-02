@@ -9,6 +9,7 @@ from tempfile import NamedTemporaryFile
 from collections import Counter
 from datetime import datetime, timezone
 from functools import lru_cache
+import importlib.machinery
 import importlib.util
 import hashlib
 import json
@@ -16,6 +17,7 @@ import math
 from pathlib import Path
 import re
 import stat
+import sys
 
 import target_timing_cases as registry
 from target_timing_cases import CASES, IMAGE, get_case, training_arguments
@@ -146,35 +148,100 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
     return rows
 
 
+def _verify_flat_module_import(resolved: Path):
+    if resolved.suffix != '.py' or resolved.stem == '__init__':
+        return
+    importlib.invalidate_caches()
+    directory, stem = resolved.parent, resolved.stem
+    package = directory / stem
+    if package.is_symlink() or (package.is_dir() and any(package.glob('__init__.*'))):
+        raise ValueError(f'Unsupported local package module: {package}')
+    for sibling in directory.glob(stem + '.*'):
+        if sibling != resolved and sibling.suffix in {'.pyc', '.pyo', '.so', '.pyd'}:
+            raise ValueError(f'Unsupported competing module artifact: {sibling}')
+    spec = importlib.machinery.PathFinder.find_spec(stem, [str(directory)])
+    require(spec is not None and spec.submodule_search_locations is None and spec.origin is not None
+            and Path(spec.origin).resolve() == resolved, f'Unsupported local package module or shadowed import: {resolved}')
+
+
+def _checked_local_source(path: Path) -> Path:
+    raw = Path(path)
+    try:
+        require(not raw.is_symlink(), f'Local source is a symlink: {raw}')
+        resolved = raw.resolve(strict=True)
+        require(resolved.is_relative_to(ROOT), f'Source escapes local checkout: {raw}')
+        require(resolved.is_file(), f'Local source is not a regular file: {raw}')
+    except (OSError, RuntimeError) as exc:
+        raise ValueError(f'Missing regular file or unresolvable local source: {raw}') from exc
+    _verify_flat_module_import(resolved)
+    return resolved
+
+
+_EXTERNAL_IMPORTS = {'brainpp', 'megatron', 'numpy', 'pretrain_gpt', 'pretrain_llama', 'pytest',
+                     'src', 'steptron', 'torch', 'transformer_engine', 'triton'}
+_HARNESS_PACKAGES = ('tests.integration.megatron_fidelity', 'megatron_fidelity')
+
+
+def _task_imports(node, path, integration):
+    """Yield the search directory, module name and whether a harness file is mandatory."""
+    if isinstance(node, ast.ImportFrom) and node.level:
+        require(node.level <= len(path.relative_to(ROOT).parts),
+                f'Relative import escapes local checkout: {path}:{node.lineno}')
+        for name in ([node.module] if node.module else [a.name for a in node.names]):
+            yield path.parents[node.level - 1], name, True
+    elif isinstance(node, (ast.Import, ast.ImportFrom)):
+        names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module]
+        for name in names:
+            for package in _HARNESS_PACKAGES:
+                if name == package:
+                    # The harness itself is a namespace; from-imports name its modules.
+                    if isinstance(node, ast.ImportFrom):
+                        for alias in node.names:
+                            yield integration, alias.name, True
+                    break
+                if name.startswith(package + '.'):
+                    yield integration, name[len(package) + 1:], True
+                    break
+            else:
+                yield integration, name, False
+
+
 def task_module_sources(entries, *, include_memory=False, include_operand_pilot=False):
     # These conditional imports run only in the separate fit/marked protocol. Walk
     # them for its owners; a formal replay must not acquire its proof dependencies.
     optional = set() if include_memory or include_operand_pilot else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
     if not include_operand_pilot:
         optional.update(('operand_pilot_protocol', 'operand_pilot_costs', 'operand_pilot_bounds', 'run_operand_pilot_modes',
-                         'submit_operand_pilot_modes'))
+                         'submit_operand_pilot_modes', 'operand_pilot_evidence'))
+    integration = Path(__file__).parent
     pending = list(entries)
     found = set()
     while pending:
-        path = Path(pending.pop()).resolve()
+        path = _checked_local_source(pending.pop())
         if path in found:
             continue
         found.add(path)
         for node in ast.walk(ast.parse(path.read_text())):
-            names = []
-            if isinstance(node, ast.Import):
-                names = [alias.name for alias in node.names]
-            elif isinstance(node, ast.ImportFrom) and node.module:
-                names = [node.module]
-            for name in names:
-                candidate = Path(__file__).parent / (name.split(".")[0] + ".py")
-                if candidate.stem not in optional and candidate.is_file():
-                    pending.append(candidate)
+            for directory, name, explicit_local in _task_imports(node, path, integration):
+                stem, nested, _ = name.partition('.')
+                if stem in optional:
+                    continue
+                module, package = directory / (stem + '.py'), directory / stem
+                if package.is_symlink() or (package.is_dir() and any(package.glob('__init__.*'))):
+                    raise ValueError(f'Unsupported local package module: {package}')
+                if not explicit_local and (stem in sys.stdlib_module_names or stem in _EXTERNAL_IMPORTS):
+                    if not module.is_symlink() and not module.exists():
+                        continue
+                require(not nested, f'Unsupported local package module: {package}')
+                if isinstance(node, ast.ImportFrom) and node.level and not (module.is_symlink() or module.exists()):
+                    raise ValueError(f'Missing relative module file: {module}')
+                # Unknown absolute imports must resolve to a checked local file, even if deleted.
+                pending.append(module)
     # These two source files are loaded by path, so the import walk cannot see them.
     if Path(__file__).resolve() in found:
-        found.add(TRACE_PARSER)
+        found.add(_checked_local_source(TRACE_PARSER))
     if Path(__file__).resolve().with_name("analyze_nsys_launches.py") in found:
-        found.add(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py")
+        found.add(_checked_local_source(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py"))
     return found
 
 
@@ -673,7 +740,7 @@ def _allocation_units(records, base, limit, versioned):
 
 def unit_contract(case, version=None):
     policy, bounds = registered_policy(registry.ACTIVE_POLICY if version is None else version)
-    records = bounds.get(case.name, {})
+    records = registry.resolve_allocation_bounds(bounds.get(case.name, {}))
     limit = elapsed_limit(policy)
     require(case.pilot_steps is None, 'A pilot cannot occupy a formal allocation slot')
     if not records:

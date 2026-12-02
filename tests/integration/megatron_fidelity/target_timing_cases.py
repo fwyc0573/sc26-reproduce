@@ -2,6 +2,8 @@
 
 from copy import deepcopy
 from dataclasses import dataclass, replace
+import hashlib
+import json
 from pathlib import Path
 import re
 
@@ -12,6 +14,10 @@ CLOUD = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_2026111
 IMAGE = "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
 RECORDING_PURPOSE = 'deterministic-operand-measurement'
 RECORDING_CASES = ('dense_te_cp1_s4096_pp4_det', 'dense_te_cp2_s4096_pp4_det')
+REGISTERED_OPERAND_RECORDING_OWNERS = {
+    ('dense_te_cp1_s4096_pp4_det', 'op1128a'): '23172cc2c98f3af2d0213955fd12617d9c4754050db92d899b6bcc7843554bbe',
+    ('dense_te_cp2_s4096_pp4_det', 'op1128a'): 'ae0ac6baf93b9f333368c3fc81804bc1b2bf36e9dead5eb5489b41a7ae26f80b',
+}
 MEMORY_PURPOSE = 'strict-replay-memory-pilot'
 
 
@@ -167,7 +173,6 @@ class TimingCase:
 
     def bucket_layout(self, rank, native_business=None):
         """Read only hash-bound native reports; capture itself never calls this."""
-        import json
         if not self.overlap_grad_reduce:
             return []
         if (native_business is None or not native_business.get("execution_completed")
@@ -370,7 +375,6 @@ def recorded_window(record):
 
 
 def sha256_file(path):
-    import hashlib
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
@@ -378,7 +382,6 @@ def training_arguments(case, business):
     case = get_case(case)
     # A new case freezes its own arguments; older cases recover them from accepted native work.
     if case.configuration is not None:
-        import json
         configuration = json.loads(case.configuration.read_text())
         if (configuration["case"] != case.name or configuration["bucket_size"] != case.bucket_size
                 or configuration["world_size"] != case.world):
@@ -484,12 +487,59 @@ def _cp1_bound(unit):
             "components": [{"minutes": minutes, "evidence": evidence} for minutes, evidence in parts]}
 
 
+_COLD2_REPORT_SHA256 = {
+    "dense_te_cp1_s4096_pp4_det": "5d220684733cdd965b533dc5ff32d4ce1c4f7254cb428e92293f415407cd7406",
+    "dense_te_cp2_s4096_pp4_det": "eed28a7de0df5d71b10770b52b8c0d3ee6db73948094e7594345a98dffd0d827",
+}
+
+
+def historical_cold2_report_sha256(case_name, recording_marker="op1128a"):
+    """Return the archived report pin independently of the selected allocation policy."""
+    if recording_marker != "op1128a":
+        raise KeyError((case_name, recording_marker))
+    return _COLD2_REPORT_SHA256[case_name]
+
+
+def _cold_allocation_bounds(case_name, expected_sha256, marker="op1128a"):
+    path = TASK / f"target_{case_name}_operand_pilot2_{marker}_cold2_bounds.json"
+    if path.is_symlink():
+        raise ValueError(f"{path}: cold allocation report is a symlink")
+    if path.resolve().parent != TASK:
+        raise ValueError(f"{path}: cold allocation report escapes active task directory")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise ValueError(f"{path}: cold allocation report SHA-256 mismatch")
+    report = json.loads(raw)
+    if not isinstance(report, dict) or report.get("case") != case_name or report.get("recording_marker") != marker:
+        raise ValueError(f"{path}: cold allocation report case or recording marker mismatch")
+    bounds = report.get("allocation_v1")
+    if report.get("blockers") != {} or not isinstance(bounds, dict) or not bounds:
+        raise ValueError(f"{path}: expected an unblocked, non-empty allocation_v1")
+    return bounds
+
+
+@dataclass(frozen=True)
+class SealedAllocationBounds:
+    case_name: str
+    marker: str
+    expected_sha256: str
+
+
+def resolve_allocation_bounds(entry):
+    if isinstance(entry, SealedAllocationBounds):
+        return _cold_allocation_bounds(entry.case_name, entry.expected_sha256, entry.marker)
+    return entry
+
+
 ACTIVE_POLICY = "allocation-v1"
 ALLOCATION_POLICY = {k: deepcopy(v) for k, v in _LEGACY_POLICY.items() if k != "limit_minutes"}
 ALLOCATION_POLICY.update(version="allocation-v1", preemptible_minutes=120, margin_minutes=15,
                          window="Allocation startup through worker publication; excludes queue delay and post-terminal host release")
 REPLAY_POLICIES = {
     "schema-2": (_LEGACY_POLICY, _LEGACY_MINUTES),
-    "allocation-v1": (ALLOCATION_POLICY, {"dense_te_cp1": {
-        f"rank{rank}/{unit}": _cp1_bound(unit) for rank in range(2) for unit in ("strict", "rep0", "rep1", "rep2")}}),
+    "allocation-v1": (ALLOCATION_POLICY, {
+        "dense_te_cp1": {f"rank{rank}/{unit}": _cp1_bound(unit)
+                         for rank in range(2) for unit in ("strict", "rep0", "rep1", "rep2")},
+        **{name: SealedAllocationBounds(name, "op1128a", digest) for name, digest in _COLD2_REPORT_SHA256.items()},
+    }),
 }

@@ -47,7 +47,10 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                        'Pilot recorder CPU argument receipt changed')
     timing.require(evidence['cpu_qualification'].is_file(), f"{case.name}: missing native operand cpu_qualification")
     cpu = json.loads(evidence["cpu_qualification"].read_text())
+    native_sources = native_owner.get("source_sha256")
     if case.recording_marker is not None:
+        from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, CheckoutBinding
+        from operand_pilot_bounds import shared_pins
         from target_timing_cases import fit_cpu_paths
         check_operand_identity(case, cpu)
         argument, _ = fit_cpu_paths(case.name, recording_marker=case.recording_marker)
@@ -58,6 +61,10 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                        and native_owner.get("verified_path") == str(evidence["native_verified"])
                        and native_verified.get("release_evidence") == native_owner["source_release_evidence"],
                        "Foreign native operand measurement release")
+        historical = case.recording_marker == 'op1128a'
+        policy = dict(allow_historical=historical, allow_cuda_compat=not historical)
+        checkout = CheckoutBinding.for_task(Path(native_owner['receipt_path']).parent, task)
+        native_sources = checkout.local_sources(native_sources, **policy)
     if case.cp > 1:
         from context_operands import binding
         if case.pilot_steps is None and native.get('pilot_steps') is not None:
@@ -113,14 +120,14 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     paths = timing.task_module_sources([
         Path(__file__), Path(__file__).with_name("run_target_dense_overlap_qualification.py"),
         qualification_program,
-    ], include_memory=case.is_memory_pilot)
+    ], include_memory=case.is_memory_pilot, include_operand_pilot=case.recording_marker is not None)
     paths.update(Path(__file__).with_name(name) for name in (
         "dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
         "audit_old_dense_work.py", "compare_dense_work_audits.py"))
     if ring_schedule is not None:
         paths.add(ring_schedule)
     paths.update(timing.TARGET.rglob("*.py"))
-    paths.update((case.configuration.resolve(), *[Path(name) for name in native_owner["source_sha256"]],
+    paths.update((case.configuration.resolve(), *[Path(name) for name in native_sources],
                   *[Path(name) for name in cpu["source_sha256"]]))
     paths.update((evidence["native_submission"], evidence["native_business"], evidence["native_verified"],
                   evidence["cpu_qualification"]))
@@ -146,6 +153,23 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     if case.is_memory_pilot:
         from memory_pilot import operand_identity
         plan.update(operand_identity(case))
+    if case.recording_marker is not None:
+        manifest = CheckoutBinding.for_task(task, task).local_sources(plan['source_sha256'], **policy)
+        pins = shared_pins(native_sources, include_cuda_compat=not historical)
+        timing.require(historical or str(CUDA_COMPAT_LIBRARY) in pins, 'Missing native CUDA compatibility pin')
+        timing.require(all(any(Path(p).is_relative_to(root) for p in pins)
+                           for root in (timing.TARGET, Path(timing.PYTHON).parents[1])) and
+                       shared_pins(manifest, include_cuda_compat=not historical) == pins,
+                       'Qualification target/runtime pins differ from native recorder source freeze')
+        config = str(case.configuration)
+        timing.require(config in native_sources and native_sources[config] == manifest.get(config) ==
+                       native_owner.get('configuration_sha256') == native.get('configuration_sha256'),
+                       'Qualification configuration differs from the native recording')
+        for script in ('run_target_overlap_operands.py', 'capture_target_native.py'):
+            path = str(Path(__file__).with_name(script))
+            timing.require(path in native_sources and native_sources[path] == manifest.get(path),
+                           f'Missing or changed native capture program: {path}')
+        timing.require(str(qualification_program.resolve()) in manifest, 'Missing qualification program')
     for path in (plan_path, receipt, output):
         timing.require(not path.exists(), "Dense overlap qualification marker already exists: " + str(path))
     return plan

@@ -14,6 +14,7 @@ import shutil
 
 import target_dense_timing_matrix as timing
 from operand_pilot_bounds import inputs, released_cost
+from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, verify_cuda_compat_loader
 from operand_pilot_protocol import artifact_paths, command, header, pilot_case
 from replay_costs import CHILD, worker_receipt
 from target_dense_timing_matrix import PILOT_MODES, require, sha256, write_json
@@ -156,6 +157,8 @@ def run(plan_path):
         and all(timing.verify_hashes({p: d for p, d in sources.items() if p not in input_pins}).values()),
         'Changed pilot source, owner or window',
     )
+    require(str(CUDA_COMPAT_LIBRARY) in sources, 'Missing worker CUDA compatibility pin')
+    verify_cuda_compat_loader()
     setting = connections()
     live = live_directory(directory)
     argv = command(case, rank, slot, directory, live=live)

@@ -7,10 +7,11 @@ from pathlib import Path
 import re
 import shlex
 
-from operand_pilot_bounds import inputs, store_report
+from operand_pilot_bounds import _recording_inputs, recorded_cuda_compat_digest, shared_pins, store_report
+from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, CheckoutBinding, verify_cuda_compat_loader
 from operand_pilot_protocol import CASES, MODES, command, header, pilot_case, representative_ranks
 import target_dense_timing_matrix as timing
-from target_timing_cases import ALLOCATION_POLICY, IMAGE, worker_recipe
+from target_timing_cases import ALLOCATION_POLICY, IMAGE, REGISTERED_OPERAND_RECORDING_OWNERS, worker_recipe
 
 
 def design(case, marker, rank, slot, *, task=None):
@@ -46,34 +47,42 @@ def pilot_sources(case):
         ],
         include_operand_pilot=True,
     )
-    paths.update(
-        timing.ROOT / 'megatron/profiler' / f
-        for f in ('core020_capture.py', 'core020_process_groups.py', 'cmd.py')
-    )
-    paths.add(Path(__file__).with_name('report_attention_landmarks.py'))
-    paths.add(case.configuration)
+    profiler = timing.ROOT / 'megatron/profiler'
+    required = (profiler / 'core020_capture.py', profiler / 'core020_process_groups.py', profiler / 'cmd.py',
+                case.configuration, *(Path(__file__).with_name(name) for name in (
+                    'report_attention_landmarks.py', 'operand_pilot_costs.py', 'operand_pilot_protocol.py',
+                    'operand_pilot_bounds.py', 'operand_pilot_evidence.py', 'replay_costs.py', 'target_dataloader_flags.py')))
+    paths.update(timing._checked_local_source(p) for p in set(required).union(profiler.glob('core020_*.py')))
     return paths
 
 
-def freeze_inputs(case, task=None):
-    task = task or timing.TASK
-    native, qualified, hashes, _ = inputs(case, task)
+def freeze_inputs(case, task=None, require_producer=False):
+    task = CheckoutBinding.task_directory(task or timing.TASK)
+    checkout, (native, qualified, hashes, _), _ = _recording_inputs(case, task)
+    if require_producer:
+        timing.require(
+            checkout.recorded_root == checkout.local_root and checkout.recorded_task == checkout.local_task,
+            f'--execute requires the recorded producer checkout and task directory: '
+            f'{checkout.recorded_task} (active: {checkout.local_task})',
+        )
     store_report(case, native, qualified)  # refuse incomplete writer evidence before spending on mode workers
     files = case.evidence(task)
-    raw = files['native_submission'].read_bytes()
+    raw = checkout.local_receipt(task, files['native_submission']).read_bytes()
     timing.require(
         hashlib.sha256(raw).hexdigest() == hashes['native_submission'], 'Recorder changed before freeze'
     )
     prior = json.loads(raw)
-    pins = {
-        p: d
-        for p, d in prior['source_sha256'].items()
-        if Path(p).is_relative_to(timing.TARGET) or Path(p).is_relative_to(Path(timing.PYTHON).parents[1])
-    }
+    config_key = checkout.recorded_source(case.configuration)
+    historical = case.recording_marker == 'op1128a'
+    cuda_digest = recorded_cuda_compat_digest(prior['source_sha256'], historical=historical)
+    timing.require(cuda_digest is not None, 'Missing worker CUDA compatibility pin')
+    verify_cuda_compat_loader()
+    pins = shared_pins(prior['source_sha256'], include_cuda_compat=not historical)
+    pins[str(CUDA_COMPAT_LIBRARY)] = cuda_digest
     timing.require(
         any(Path(p).is_relative_to(timing.TARGET) for p in pins)
         and any(Path(p).is_relative_to(Path(timing.PYTHON).parents[1]) for p in pins)
-        and prior['source_sha256'].get(str(case.configuration)) == timing.sha256(case.configuration)
+        and prior['source_sha256'].get(config_key) == timing.sha256(checkout.local_source(config_key))
         and all(timing.verify_hashes(pins).values()),
         'Changed pilot configuration or target/runtime pins',
     )
@@ -144,7 +153,7 @@ def main():
     args = parser.parse_args()
     if args.task_directory and not args.plan_only:
         parser.error('--task-directory is for offline previews only')
-    task = (args.task_directory or timing.TASK).resolve()
+    task = CheckoutBinding.task_directory(args.task_directory or timing.TASK)
     case = pilot_case(args.case, args.recording_marker)
     ranks = args.ranks or representative_ranks(case)
     timing.require(
@@ -152,10 +161,18 @@ def main():
     )
     modes = sorted(args.modes, key=lambda m: m != 'strict')
     plans = [design(case, args.marker, r, m, task=task) for r in ranks for m in modes]
-    frozen = freeze_inputs(case, task)
+    registered = (case.name, case.recording_marker) in REGISTERED_OPERAND_RECORDING_OWNERS
+    try:
+        frozen = freeze_inputs(case, task, args.execute)
+    except (ValueError, FileNotFoundError) as exc:
+        if not args.plan_only or registered:
+            raise
+        print(json.dumps(dict(preview=False, registered_recording_owner=False, workers=[], error=str(exc))))
+        return 1
     if args.plan_only:
         # Preview the actual release and its five pins, without reserving any slot.
-        print(json.dumps(dict(preview=True, workers=[dict(p, inputs_sha256=frozen[1]) for p in plans]), indent=2, sort_keys=True))
+        print(json.dumps(dict(preview=True, registered_recording_owner=registered,
+                              workers=[dict(p, inputs_sha256=frozen[1], source_sha256=frozen[2]) for p in plans]), indent=2, sort_keys=True))
         return
     plans = [prepare(case, p, frozen) for p in plans]
     if 'strict' not in modes:
@@ -178,4 +195,4 @@ def submit(plan):
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

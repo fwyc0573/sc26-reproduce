@@ -1,0 +1,120 @@
+{
+  "purpose": "deterministic-operand-measurement",
+  "recording_marker": "op1128a",
+  "case": "dense_te_cp2_s4096_pp4_det",
+  "pilot_steps": 2,
+  "formal_eligible": false,
+  "environment": {
+    "NVTE_ALLOW_NONDETERMINISTIC_ALGO": "0"
+  },
+  "rank": 3,
+  "slot": "off",
+  "placement": {
+    "node": "gpu-h800-0157.host.platform.shaipower.com",
+    "uuid": "GPU-ea666fc7-6881-e23b-55ee-117cec87bea5",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "420 MHz",
+    "power_limit": "700.00 W"
+  },
+  "CUDA_DEVICE_MAX_CONNECTIONS": "1",
+  "strict_dependency": {
+    "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_det_operand_pilot2_op1128a.cold2_rank3_strict_submission.json",
+    "owner_sha256": "5c64b302ff318b509f5a8cc38c1a816a97007bb2a05ba4dfe5fb4bbf007e8a1f",
+    "measurement_sha256": "05d979a088ad6b696812760dcbf5c5e793c75598db49a07706b9f79b85f1578f",
+    "initial_sha256": "2b8f914f4e0ac21edcad20b3704b10a161d86e4f3964a5010892520386bddbd0",
+    "file_bytes": {
+      "business": 5786,
+      "audit": 819567,
+      "log": 3689
+    },
+    "elapsed_ns": 775691507
+  },
+  "input_verification_ns": 47045026,
+  "node": "gpu-h800-0157.host.platform.shaipower.com",
+  "job": "exp-1129-012752-733502",
+  "replica": "exp-1129-012752-733502-cfcd2084",
+  "plan_sha256": "9f92afabe25b54cbb28a53ab390391152282b54f309116b65bd4858d44373f6c",
+  "inputs_sha256": {
+    "native_business": "c4afa7f589069eb41fa508b5a092c87fb4c03d11a9d7e01881c2c5834bc62dca",
+    "native_submission": "9e70f7a74e3c79b52b5b31ddbb9cc14d0b4e38c72d398c303a469c1c007db761",
+    "native_verified": "27494a78372e2b1f2253c69a90447d7ca983432be159907b90711dd9f6f78252",
+    "qualification": "9f73c5b5142e71656c65922924971c4116fb1e9726f464d046b3d5e082ecacee",
+    "qualification_submission": "ae0ac6baf93b9f333368c3fc81804bc1b2bf36e9dead5eb5489b41a7ae26f80b"
+  },
+  "initial_sha256": "2b8f914f4e0ac21edcad20b3704b10a161d86e4f3964a5010892520386bddbd0",
+  "qualification_sha256": "9f73c5b5142e71656c65922924971c4116fb1e9726f464d046b3d5e082ecacee",
+  "attention_setting": {
+    "environment": "0",
+    "torch_deterministic": false,
+    "modules": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "execution_completed": true,
+  "artifacts": {
+    "business": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_operand_pilot2_op1128a.cold2_rank3_off/samples/business.json",
+      "sha256": "43585b5ff3bdbf2674ba6a1a1ad8c878a11e0c1b87a40248551913844ea254e0"
+    },
+    "log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_operand_pilot2_op1128a.cold2_rank3_off/child.log",
+      "sha256": "114f407cb5a2bccc9cff1f6306c6db3ced7c687f8dcd7fbed93ee95faac338c6"
+    },
+    "trace": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_operand_pilot2_op1128a.cold2_rank3_off/samples/rank3.txt",
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    }
+  },
+  "worker_cost": {
+    "schema": "dense-replay-worker-cost-v1",
+    "purpose": "deterministic-operand-measurement",
+    "recording_marker": "op1128a",
+    "case": "dense_te_cp2_s4096_pp4_det",
+    "rank": 3,
+    "mode": "off",
+    "elapsed_ns": 126404814937,
+    "exclusive_wall_ns": {
+      "worker_setup": 13999212410,
+      "process_launch": 20503345,
+      "child": 109420881281,
+      "process_exit_and_profile_flush": 2920448330,
+      "worker_artifact_validation": 4703492,
+      "worker_publication": 39066079
+    },
+    "child_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_operand_pilot2_op1128a.cold2_rank3_off/samples/replay-cost.json",
+    "child_sha256": "f8a4c3c80ed6306117b6a68cf0e1ebd1eb5c8215461941ffca21a94850ba66bb",
+    "artifact_file_bytes": {
+      "business": 7871,
+      "log": 3691,
+      "trace": 1
+    },
+    "published_bytes": 3787,
+    "pilot_steps": 2,
+    "formal_eligible": false
+  },
+  "child_cost_json": "{\n  \"schema\": \"dense-replay-cost-v1\",\n  \"case\": \"dense_te_cp2_s4096_pp4_det\",\n  \"purpose\": \"deterministic-operand-measurement\",\n  \"recording_marker\": \"op1128a\",\n  \"rank\": 3,\n  \"mode\": \"off\",\n  \"warmups\": 1,\n  \"measured_steps\": 1,\n  \"start_monotonic_ns\": 6273876336599762,\n  \"end_monotonic_ns\": 6273985757481043,\n  \"elapsed_ns\": 109420881281,\n  \"exclusive_wall_ns\": {\n    \"source.verify\": 2471396141,\n    \"cp\": 5105517119,\n    \"initial\": 11390221369,\n    \"pipeline\": 633620032,\n    \"reduction\": 25678461315,\n    \"step_other\": 47002093247,\n    \"artifact.seal\": 303296551,\n    \"measured.step_including_live_replay\": 0\n  },\n  \"residual_ns\": 16836275507,\n  \"calls\": {\n    \"source.verify\": 2,\n    \"cp\": 2,\n    \"initial\": 1,\n    \"pipeline\": 32,\n    \"reduction\": 48,\n    \"step_other\": 2,\n    \"artifact.seal\": 1\n  },\n  \"bytes\": {\n    \"source.verify\": {\n      \"read\": 1825851,\n      \"hashed_file_extent\": 3483672\n    },\n    \"cp\": {\n      \"bytes\": 6442450944\n    },\n    \"initial\": {\n      \"bytes\": 9666335481\n    },\n    \"pipeline\": {\n      \"bytes\": 268460688\n    },\n    \"reduction\": {\n      \"bytes\": 25776707712\n    },\n    \"artifact.seal\": {\n      \"hashed_file_extent\": 1263514,\n      \"written\": 7872\n    }\n  },\n  \"warmup_or_strict_stream_elapsed_ms\": {},\n  \"cp_worker_overlap\": [],\n  \"pilot_steps\": 2,\n  \"formal_eligible\": false,\n  \"step_costs\": [\n    {\n      \"ordinal\": 0,\n      \"start_monotonic_ns\": 6273893939947790,\n      \"end_monotonic_ns\": 6273946447885307,\n      \"compute_ns\": 26450876759,\n      \"read_ns\": {\n        \"initial\": 11390221369,\n        \"reduction\": 11845434986,\n        \"pipeline\": 297075091,\n        \"cp\": 2524329312\n      },\n      \"read_bytes\": {\n        \"initial\": 9666335481,\n        \"reduction\": 12888357522,\n        \"pipeline\": 134230344,\n        \"cp\": 3221225472\n      }\n    },\n    {\n      \"ordinal\": 1,\n      \"start_monotonic_ns\": 6273946449665380,\n      \"end_monotonic_ns\": 6273983751667989,\n      \"compute_ns\": 20551243532,\n      \"read_ns\": {\n        \"initial\": 0,\n        \"reduction\": 13833026329,\n        \"pipeline\": 336544941,\n        \"cp\": 2581187807\n      },\n      \"read_bytes\": {\n        \"initial\": 0,\n        \"reduction\": 12888350190,\n        \"pipeline\": 134230344,\n        \"cp\": 3221225472\n      }\n    }\n  ],\n  \"setup_ns\": 17603348028,\n  \"metadata_files\": {\n    \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_det_operands_20261126cp2s4096pp4detoperands_pilot2_measurement_op1128a.json\": 82948,\n    \"/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/business.json\": 72420,\n    \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_det_operand_qualification_submission_20261126cp2s4096pp4detoperands_pilot2_measurement_op1128a.json\": 526034,\n    \"/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank3.json\": 1144449\n  },\n  \"json_verification\": {\n    \"/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_det_operands_20261126cp2s4096pp4detoperands_pilot2_measurement_op1128a.json\": {\n      \"bytes\": 82948,\n      \"sha256\": \"9f73c5b5142e71656c65922924971c4116fb1e9726f464d046b3d5e082ecacee\",\n      \"elapsed_ns\": 478879\n    },\n    \"/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/business.json\": {\n      \"bytes\": 72420,\n      \"sha256\": \"c4afa7f589069eb41fa508b5a092c87fb4c03d11a9d7e01881c2c5834bc62dca\",\n      \"elapsed_ns\": 552963\n    },\n    \"/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_s4096_pp4_det_native_inputs_20261126cp2s4096pp4detinputs_pilot2_measurement_op1128a/samples/audit/rank3.json\": {\n      \"bytes\": 1144449,\n      \"sha256\": \"588f2e58e90ceb837e441e85f1fe4ae58ecfe9cbff76f7a650e321f7bb5580e7\",\n      \"elapsed_ns\": 6502013\n    }\n  },\n  \"metadata_ns\": 2471396141,\n  \"formal_instrumentation\": {\n    \"schema\": \"dense-replay-cost-v1\",\n    \"case\": \"dense_te_cp2_s4096_pp4_det\",\n    \"purpose\": \"deterministic-operand-measurement\",\n    \"recording_marker\": \"op1128a\",\n    \"rank\": 3,\n    \"mode\": \"off\",\n    \"warmups\": 1,\n    \"measured_steps\": 1,\n    \"start_monotonic_ns\": 6273876336599762,\n    \"end_monotonic_ns\": 6273985757446854,\n    \"elapsed_ns\": 109420847092,\n    \"exclusive_wall_ns\": {\n      \"startup\": 17603366148,\n      \"warmup.cp.read_check_stage\": 2523591402,\n      \"checkpoint.restore_verify\": 11390135006,\n      \"warmup.pp.load\": 83180998,\n      \"warmup.pp.identity\": 214419572,\n      \"warmup.pp.copy\": 12632069,\n      \"warmup.reduction.load\": 11846537882,\n      \"warmup.reduction.check_snapshot\": 3664606942,\n      \"warmup.reduction.check_local\": 760662244,\n      \"warmup.reduction.reconstruction_snapshot\": 3653528079,\n      \"warmup.reduction.to_device\": 739331991,\n      \"warmup.reduction.output_identity\": 10369428487,\n      \"warmup.reduction.reconstruct_and_dispatch\": 841613659,\n      \"warmup.step_other\": 6408211251,\n      \"measured.cp.read_check_stage\": 2580925736,\n      \"measured.step_including_live_replay\": 34713126167\n    },\n    \"residual_ns\": 2015549459,\n    \"calls\": {\n      \"startup\": 1,\n      \"warmup.cp.read_check_stage\": 1,\n      \"checkpoint.restore_verify\": 1,\n      \"warmup.pp.load\": 8,\n      \"warmup.pp.identity\": 8,\n      \"warmup.pp.copy\": 8,\n      \"warmup.reduction.load\": 26,\n      \"warmup.reduction.check_snapshot\": 6,\n      \"warmup.reduction.check_local\": 6,\n      \"warmup.reduction.reconstruction_snapshot\": 6,\n      \"warmup.reduction.to_device\": 18,\n      \"warmup.reduction.output_identity\": 6,\n      \"warmup.reduction.reconstruct_and_dispatch\": 6,\n      \"warmup.step_other\": 1,\n      \"measured.cp.read_check_stage\": 1\n    },\n    \"bytes\": {\n      \"checkpoint.restore_verify\": {\n        \"mmap_file_extent\": 9666335481\n      },\n      \"warmup.pp.load\": {\n        \"file_extent\": 134230344\n      },\n      \"warmup.pp.identity\": {\n        \"tensor_payload\": 134217728\n      },\n      \"warmup.pp.copy\": {\n        \"tensor_payload\": 134217728\n      },\n      \"warmup.reduction.load\": {\n        \"file_extent\": 12888357522\n      },\n      \"warmup.reduction.check_snapshot\": {\n        \"tensor_payload\": 6444154900\n      },\n      \"warmup.reduction.check_local\": {\n        \"tensor_payload\": 6444154900\n      },\n      \"warmup.reduction.reconstruction_snapshot\": {\n        \"tensor_payload\": 6444154900\n      },\n      \"warmup.reduction.to_device\": {\n        \"tensor_payload\": 6444154948\n      },\n      \"warmup.reduction.output_identity\": {\n        \"tensor_payload\": 6444154900\n      },\n      \"warmup.reduction.inventory\": {\n        \"local_snapshot_payload\": 12888309800,\n        \"output_check_payload\": 6444154900,\n        \"reference_input_payload\": 12888309856\n      },\n      \"measured.reduction.inventory\": {\n        \"local_snapshot_payload\": 12888309792,\n        \"output_check_payload\": 6444154896,\n        \"reference_input_payload\": 12888309840\n      },\n      \"warmup.cp.read_check_stage\": {\n        \"wire_read\": 3221225472,\n        \"wire_sha\": 3221225472,\n        \"stage_payload\": 3221225472\n      },\n      \"warmup.pp.inventory\": {\n        \"reference_payload\": 134217728,\n        \"identity_payload\": 134217728,\n        \"copy_payload\": 134217728\n      },\n      \"measured.cp.read_check_stage\": {\n        \"wire_read\": 3221225472,\n        \"wire_sha\": 3221225472,\n        \"stage_payload\": 3221225472\n      },\n      \"measured.pp.inventory\": {\n        \"reference_payload\": 134217728,\n        \"identity_payload\": 134217728,\n        \"copy_payload\": 134217728\n      }\n    },\n    \"warmup_or_strict_stream_elapsed_ms\": {\n      \"warmup.cp.read_check_stage.stage\": 2022.8073966503143,\n      \"warmup.pp.copy\": 11.661151885986328,\n      \"warmup.reduction.check_snapshot\": 3663.9706240296364,\n      \"warmup.reduction.reconstruction_snapshot\": 3653.0939912516624,\n      \"warmup.reduction.to_device\": 738.6520647257566\n    },\n    \"cp_worker_overlap\": [\n      {\n        \"ordinal\": 0,\n        \"section\": \"warmup\",\n        \"active_union_ns\": {\n          \"read\": 1944706368,\n          \"wire_sha\": 1739942054,\n          \"stage\": 2132832445\n        },\n        \"any_active_ns\": 2457758640\n      }\n    ]\n  },\n  \"interstep_transition_ns\": 1780073,\n  \"post_final_step_ns\": 2005813054,\n  \"attention_setting\": {\n    \"environment\": \"0\",\n    \"torch_deterministic\": false,\n    \"modules\": [\n      true,\n      true,\n      true,\n      true,\n      true,\n      true,\n      true,\n      true\n    ]\n  }\n}"
+}

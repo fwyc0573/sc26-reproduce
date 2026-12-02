@@ -205,7 +205,7 @@ def check_payload(data, row, rank):
     need(sha256(data).hexdigest() == row['raw_sha256'], rank, ep, f'changed wire bytes: {block_name(ep)}')
 
 
-def binding(case, business, business_sha, rank, submitted=()):
+def binding(case, business, business_sha, rank, submitted=(), *, checkout=None):
     """Reconstruct the expected certificate from the published native inventory."""
     import target_dense_timing_matrix as timing
     where = 'manifest binding'
@@ -220,7 +220,8 @@ def binding(case, business, business_sha, rank, submitted=()):
          and business.get('total_rank_steps') == case.steps * case.world
          and len(business.get('ranks', [])) == case.world, rank, where, 'incomplete native operand capture')
     gated = {str(p) for p, policy in paths.items() if policy == 'gating'}
-    verdict, drift = timing.target_source_drift(sources, submitted, immutable=gated)
+    local_sources = checkout.local_sources(sources) if checkout is not None else sources
+    verdict, drift = timing.target_source_drift(local_sources, submitted, immutable=gated)
     for path in sorted(gated | verdict.keys()):
         need(verdict.get(path), rank, where, f'missing or changed recorded source: {Path(path).name} at {path}')
     spec = protocol(case)  # Validate the config digest before interpreting its bytes.
@@ -240,11 +241,11 @@ def binding(case, business, business_sha, rank, submitted=()):
             'sources': sources, 'native_business_sha256': business_sha, 'ranks': groups}, drift
 
 
-def admit(case, business, qualified, business_sha, rank, submitted=()):
+def admit(case, business, qualified, business_sha, rank, submitted=(), *, checkout=None):
     where = 'manifest binding'
     need(qualified.get('pilot_steps') == case.pilot_steps, rank, where,
          'missing or stale wire qualification: qualification window mismatch')
-    expected, drift = binding(case, business, business_sha, rank, submitted)
+    expected, drift = binding(case, business, business_sha, rank, submitted, checkout=checkout)
     manifest = qualified.get('context_manifest')
     need(isinstance(manifest, dict), rank, where, 'missing wire manifest')
     need(qualified.get('passed') and qualified.get('execution_completed'), rank, where, 'incomplete wire qualification')

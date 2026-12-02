@@ -5,7 +5,9 @@ import copy
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -17,6 +19,7 @@ import attention_elapsed_plan as attention
 import context_operands as wire
 import operand_pilot_bounds as pilot
 import target_dense_timing_matrix as timing
+from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, HISTORICAL_PROVENANCE
 from operand_pilot_protocol import artifact_paths, command, representative_ranks
 from run_target_overlap_operands import capture_command
 from submit_operand_pilot_modes import pilot_sources
@@ -30,6 +33,14 @@ S = 10**9
 
 def measurement_case(name):
     return pilot.pilot_case(name, 'test-recording')
+
+
+@pytest.fixture(autouse=True)
+def isolated_recording_owners():
+    # Synthetic workers exercise the real owner check against a test-local trust anchor.
+    from unittest.mock import patch
+    with patch.dict(timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS):
+        yield
 
 
 def owner(case, gpu, name, seconds):
@@ -80,7 +91,13 @@ def owner(case, gpu, name, seconds):
     )
 
 
-def recording(case, root, heavier_peer=None, padding=0, *, native_plan=None, prepare_qualification=None):
+def capture_pins(case):
+    library = CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1') if case.recording_marker == 'op1128a' else CUDA_COMPAT_LIBRARY
+    return {str(p): timing.sha256(p) for p in
+            (case.configuration, H / 'run_target_overlap_operands.py', H / 'capture_target_native.py', library)}
+
+
+def recording(case, root, heavier_peer=None, padding=0, *, native_plan=None, prepare_qualification=None, register=True):
     e = case.evidence(root)
     startup = dict(environment='0', torch_deterministic=False)
     setting = dict(startup, modules=[True] * 8)
@@ -189,7 +206,7 @@ def recording(case, root, heavier_peer=None, padding=0, *, native_plan=None, pre
     recorder = owner(case, case.world, 'record', 60) | dict(
         marker=case.native_marker, mounts=[], command=['bash', '-c', 'exec native'],
         attention_environment='0', commands=[cmd], configuration_sha256=config_sha,
-        source_sha256={str(p): timing.sha256(p) for p in (case.configuration, timing.TARGET/'pretrain_gpt.py',
+        source_sha256=capture_pins(case) | {str(p): timing.sha256(p) for p in (timing.TARGET/'pretrain_gpt.py',
             Path(timing.PYTHON).parents[1]/'lib/python3.12/site-packages/torch/version.py')},
         cloud_directory=str(case.native_directory()),
         receipt_path=str(e['native_submission']),
@@ -197,7 +214,7 @@ def recording(case, root, heavier_peer=None, padding=0, *, native_plan=None, pre
         verified_path=str(e['native_verified']),
     )
     if native_plan:
-        recorder.update(native_plan)
+        recorder.update(native_plan, command=['/bin/bash', '-c', native_plan['recipe'] + 'exec native'])
     timing.write_json(e['native_submission'], recorder)
     timing.write_json(
         e['native_verified'],
@@ -220,11 +237,17 @@ def recording(case, root, heavier_peer=None, padding=0, *, native_plan=None, pre
             marker=case.operand_marker, cloud_directory=str(case.qualification_directory()),
             native_directory=str(case.native_directory()),
             qualification_sha256=timing.sha256(e['qualification']),
-            source_sha256=cpu_plan.get('source_sha256') or {str(e[k]): timing.sha256(e[k]) for k in keys},
+            source_sha256=cpu_plan.get('source_sha256') or (recorder['source_sha256'] | {
+                str(p): timing.sha256(p) for p in (H / 'run_target_dense_overlap_qualification.py',
+                    H / 'qualify_target_dense_operands.py', *(e[k] for k in keys))}),
             **{k: str(e[k]) for k in keys},
         ),
     )
-    return native, {k: timing.sha256(e[k]) for k in (*keys, 'qualification', 'qualification_submission')}
+    hashes = {k: timing.sha256(e[k]) for k in (*keys, 'qualification', 'qualification_submission')}
+    if register:
+        assert case.recording_marker in ('test-recording', 'another-recording')
+        timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS[case.name, case.recording_marker] = hashes['qualification_submission']
+    return native, hashes
 
 
 def reseal_native(case, root, native):
@@ -272,14 +295,22 @@ def formal_cost_fixture(case, rank, mode, reductions, steps):
 
 
 def mode_receipts(case, root, *, rate=None, heavier_peer=None, ranks=None, padding=0, gap_ns=S, formal_override=None):
-    from replay_costs import CHILD
-    rate = rate or (100 if case.cp == 2 else 10)
     native, hashes = recording(case, root, heavier_peer, padding)
     files = case.evidence(root)
-    reductions = json.loads(files['qualification'].read_bytes())['reductions']
-    sources = {str(p): timing.sha256(p) for p in pilot_sources(case) | {
-        timing.TARGET / 'pretrain_gpt.py', Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages/torch/version.py'}}
+    sources = {str(p): timing.sha256(p) for p in pilot_sources(case)}
+    recorder = json.loads(files['native_submission'].read_bytes())
+    sources.update(pilot.shared_pins(recorder['source_sha256'], include_cuda_compat=True))
     sources.update({str(files[k]): v for k, v in hashes.items()})
+    return write_mode_receipts(case, root, native, hashes, sources, 'fixture', rate=rate, ranks=ranks,
+                               padding=padding, gap_ns=gap_ns, formal_override=formal_override)
+
+
+def write_mode_receipts(case, root, native, hashes, sources, worker_marker, *, rate=None, ranks=None, padding=0,
+                        gap_ns=S, formal_override=None):
+    from replay_costs import CHILD
+    rate = rate or (100 if case.cp == 2 else 10)
+    files = case.evidence(root)
+    reductions = json.loads(files['qualification'].read_bytes())['reductions']
     owners = []
     for r in (representative_ranks(case) if ranks is None else ranks):
         for slot in pilot.MODES:
@@ -322,7 +353,8 @@ def mode_receipts(case, root, *, rate=None, heavier_peer=None, ranks=None, paddi
                 elapsed_ns=total,
                 exclusive_wall_ns=dict(cw, step_other=2 * S) | {'source.verify': 1000},
                 residual_ns=3*S + gap_ns - 1000, interstep_transition_ns=gap_ns, post_final_step_ns=S,
-                metadata_ns=1000, metadata_files=metadata,
+                metadata_ns=1000, metadata_files=metadata | {str(files['qualification_submission']):
+                                                             files['qualification_submission'].stat().st_size},
                 json_verification={p: dict(bytes=n, sha256=d, elapsed_ns=100) for (p, n), d in zip(metadata.items(),
                     (hashes['qualification'], hashes['native_business'], native['ranks'][r]['report_sha256']))},
                 formal_instrumentation=(None if case.cp == 1 else formal_override if formal_override and
@@ -365,7 +397,7 @@ def mode_receipts(case, root, *, rate=None, heavier_peer=None, ranks=None, paddi
             if slot == 'strict':
                 worker['artifact_file_bytes']['audit'] += padding
             plan = h | dict(
-                source_sha256=sources, marker='fixture', local_report=str(path), plan_path=str(matrix),
+                source_sha256=sources, marker=worker_marker, local_report=str(path), plan_path=str(matrix),
                 receipt_path=str(receipt_path), strict_owner=None if slot == 'strict' else str(strict_path),
                 rank=r,
                 slot=slot,
@@ -420,6 +452,9 @@ def mode_receipts(case, root, *, rate=None, heavier_peer=None, ranks=None, paddi
 def test_released_two_step_analysis(tmp_path, monkeypatch, cp):
     case = measurement_case(pilot.CASES[cp - 1])
     formal = get_case(case.name)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    registry = timing.registered_policy('allocation-v1')[1]
+    monkeypatch.delitem(registry, case.name)  # Start this synthetic recording without a registered bound.
     receipts = mode_receipts(case, tmp_path)
     result = pilot.analyze(case, receipts, tmp_path)
     assert result['formal_eligible'] is False and result['pilot_steps'] == 2
@@ -448,7 +483,7 @@ def test_released_two_step_analysis(tmp_path, monkeypatch, cp):
         assert roles['6']['defined_send_bytes_per_step'] - roles['7']['defined_send_bytes_per_step'] == 536870912
     with pytest.raises(ValueError, match='no registered'):
         timing.unit_contract(formal)
-    monkeypatch.setitem(timing.registered_policy('allocation-v1')[1], case.name, units)
+    monkeypatch.setitem(registry, case.name, units)
     assert len(timing.unit_contract(formal)) == len(units)
     with pytest.raises(ValueError, match='pilot'):
         timing.ordinary_capture(result)
@@ -465,7 +500,8 @@ def test_released_two_step_analysis(tmp_path, monkeypatch, cp):
 
 
 @pytest.fixture
-def split(tmp_path):
+def split(tmp_path, monkeypatch):
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     case = measurement_case(pilot.CASES[0])
     owners = mode_receipts(case, tmp_path, rate=0.5)
     return case, pilot.analyze(case, owners, tmp_path)
@@ -729,33 +765,39 @@ def occupy_fit_release(fit, task):
 
 
 def measurement_planners(case, task, monkeypatch):
-    """Exercise both real planners; substitute CPU fixture readbacks and the post-GPU release."""
+    """Plan with fixture CPU readbacks, a CP2 wire-proof stub and a simulated native release."""
     import fit_wire_preparation as wire_gate
     import submit_target_overlap_operands as recorder
     import submit_target_dense_overlap_qualification as qualifier
     import target_timing_cases as registry
-    from probe_target_model_constructors import expected_control
-    from test_target_overlap_operands import qualification
-    from types import SimpleNamespace
-
     base = get_case(case.name)
-    generic = json.loads(destination_blob(registry.fit_cpu_paths(base.name)[1]))
-    monkeypatch.setattr(registry, 'FIT_CPU_DIRECTORY', task / 'fit_preparation')
-    args_path, ready_path = registry.fit_cpu_paths(base.name, recording_marker=case.recording_marker)
+    args, generic = (json.loads(p.read_bytes()) for p in registry.fit_cpu_paths(base.name))
+    # Refresh the local CPU fixture sources while retaining its measured rank and target inventories.
+    capture, = (Path(p) for p in args['source_sha256'] if Path(p).name == 'capture_target_native.py')
+    producer_root = capture.parents[3]
+    for receipt in (args, *args['prepared_ranks']):
+        pins = receipt['source_sha256']
+        for path in tuple(map(Path, pins)):
+            if path.is_relative_to(producer_root):
+                local = timing.ROOT / path.relative_to(producer_root)
+                del pins[str(path)]
+                pins[str(local)] = timing.sha256(local)
+    # This synthetic release is outside a checkout; keep its preparation receipts in the selected task.
+    fit_paths = registry.fit_cpu_paths
+    def local_fit_paths(name, **markers):
+        return tuple(task / '_'.join(p.relative_to(registry.FIT_CPU_DIRECTORY).parts) for p in fit_paths(name, **markers))
+    monkeypatch.setattr(registry, 'fit_cpu_paths', local_fit_paths)
+    args_path, ready_path = local_fit_paths(base.name, recording_marker=case.recording_marker)
     if case.context_operands:
         ready_path = case.evidence(task)['readiness']
-    args_path.parent.mkdir(parents=True)
-    args = json.loads(qualification(SimpleNamespace(cases=registry, submit=recorder, timing=timing), base, task).read_bytes())
     args.update(case.recording_identity)
-    for row in args['prepared_ranks']:
-        row.update(case=base.name, resolved_configuration=expected_control(base))
     timing.write_json(args_path, args, exclusive=True)
     sources = [args_path, base.configuration, H / 'probe_target_model_constructors.py', timing.TARGET / 'pretrain_gpt.py',
                timing.TARGET / 'megatron/core/extensions/transformer_engine.py']
     if case.context_operands:
         sources.extend(wire_gate.wire_sources(base))
         generic['context_operand_gates'] = case.context_operands
-        # The full BF16 proof runs on the target interpreter; isolate the producer boundary in this path test.
+        # This fixture tests recipe and source binding; it does not test structural or BF16 wire preparation.
         monkeypatch.setattr(wire_gate, 'check_wire_proof', lambda c, r: registry.check_operand_identity(case, r))
     generic.update(case.recording_identity, pilot_steps=2, source_sha256={str(p): timing.sha256(p) for p in sources})
     generic['native_cpu_preparation'].update(report=str(args_path), report_sha256=timing.sha256(args_path))
@@ -769,6 +811,46 @@ def measurement_planners(case, task, monkeypatch):
     assert native_plan['commands'][0]['command'] == capture_command(case, timing.TARGET, case.native_directory())
     timing.write_json(native_plan['plan_path'], native_plan, exclusive=True)
     return native_plan, lambda: qualifier.prepare_plan(base, task, **options)
+
+
+def test_cp2_recording_requires_original_structural_mirror(tmp_path, monkeypatch):
+    from submit_target_overlap_operands import validate_control_readiness
+
+    case = get_case('dense_te_cp2_s4096_pp4_det')
+    fresh = measurement_case(case.name)
+    ready = json.loads(case.evidence(timing.TASK)['readiness'].read_bytes())
+    ready.update(fresh.recording_identity, pilot_steps=fresh.steps)
+    plan = Path(ready['structural_release']['plan_path'])
+    # Even a byte-identical local plan cannot stand in for the recorded producer's mirror.
+    shutil.copyfile(timing.TASK / plan.name, tmp_path / plan.name)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    with pytest.raises(ValueError, match='Missing or foreign full structural plan'):
+        validate_control_readiness(case, ready, Path(ready['native_cpu_preparation']['report']), window=fresh)
+
+
+@pytest.mark.parametrize(('fault', 'error'), [
+    ('capture_digest', 'changed native capture program'), ('missing_capture', 'changed native capture program'),
+    ('configuration', 'configuration differs'), ('missing_cuda', 'Missing native CUDA'),
+    ('missing_target', 'target/runtime pins'), ('missing_runtime', 'target/runtime pins'),
+])
+def test_qualification_refuses_changed_native_freeze(tmp_path, monkeypatch, fault, error):
+    case = measurement_case(pilot.CASES[0])
+    plan, qualify = measurement_planners(case, tmp_path, monkeypatch)
+    pins = plan['source_sha256']
+    if fault == 'capture_digest':
+        pins[str(H / 'run_target_overlap_operands.py')] = '0' * 64
+    elif fault == 'missing_capture':
+        del pins[str(H / 'capture_target_native.py')]
+    elif fault == 'configuration':
+        plan['configuration_sha256'] = '0' * 64
+    elif fault == 'missing_cuda':
+        del pins[str(CUDA_COMPAT_LIBRARY)]
+    else:
+        root = timing.TARGET if fault == 'missing_target' else Path(timing.PYTHON).parents[1]
+        plan['source_sha256'] = {p: d for p, d in pins.items() if not Path(p).is_relative_to(root)}
+    with pytest.raises(ValueError, match=error):
+        recording(case, tmp_path, native_plan=plan, prepare_qualification=qualify)
+    assert not case.evidence(tmp_path)['qualification_submission'].exists()
 
 
 @pytest.mark.parametrize('name', pilot.CASES)
@@ -795,6 +877,18 @@ def test_offline_plans_match_stepmind(name, tmp_path, monkeypatch):
     native_plan, qualify = measurement_planners(case, tmp_path, monkeypatch)
     _, hashes = recording(case, tmp_path, native_plan=native_plan, prepare_qualification=qualify)
     cpu = json.loads(selected['qualification_submission'].read_bytes())
+    frozen = submit.freeze_inputs(case, tmp_path)
+    worker = submit.prepare(case, submit.design(case, 'unit', 0, 'strict', task=tmp_path), frozen)
+    for plan in (native_plan, cpu, worker):
+        assert f'export LD_LIBRARY_PATH={CUDA_COMPAT_LIBRARY.parent}:' in plan['recipe']
+        assert f'export TRITON_LIBCUDA_PATH={CUDA_COMPAT_LIBRARY.parent}\n' in plan['recipe']
+    shared = pilot.shared_pins(native_plan['source_sha256'], include_cuda_compat=True)
+    assert shared[str(CUDA_COMPAT_LIBRARY)] == timing.sha256(CUDA_COMPAT_LIBRARY)
+    assert str(H / 'operand_pilot_costs.py') in native_plan['source_sha256']
+    assert str(get_case('dense_te_cp1').evidence(timing.TASK)['native_submission']) not in native_plan['source_sha256']
+    for manifest in (native_plan['source_sha256'], cpu['source_sha256'], frozen[2]):
+        assert set(manifest).intersection(HISTORICAL_PROVENANCE) == {str(CUDA_COMPAT_LIBRARY)}
+        assert pilot.shared_pins(manifest, include_cuda_compat=True) == shared
     fresh = {Path(native_plan[k]) for k in ('plan_path', 'receipt_path', 'local_report', 'verified_path')}
     fresh.update(Path(cpu[k]) for k in ('plan_path', 'qualification_submission', 'qualification_report'))
     assert len(fresh) == 7 and fresh.isdisjoint(occupied) and all(p.parent == tmp_path and p.is_file() for p in fresh)
@@ -802,10 +896,16 @@ def test_offline_plans_match_stepmind(name, tmp_path, monkeypatch):
     assert cpu['native_directory'] == native_plan['cloud_directory'] and cpu['native_business_sha256'] == hashes['native_business']
     assert cpu['command'][cpu['command'].index('--recording-marker') + 1] == case.recording_marker
     assert all(timing.sha256(p) == digest for p, digest in occupied.items())
-    args = ['-B', str(H / 'submit_operand_pilot_modes.py'), '--plan-only', '--case', name, '--marker', 'unit',
+    # Give each fresh interpreter the same explicit fixture registration as this test process.
+    bootstrap = ("import sys; from target_timing_cases import REGISTERED_OPERAND_RECORDING_OWNERS as owners; "
+                 "name, marker, digest = sys.argv[1:4]; del sys.argv[1:4]; owners[name, marker] = digest; "
+                 "from submit_operand_pilot_modes import main; sys.exit(main())")
+    args = ['-B', '-c', bootstrap, name, case.recording_marker, hashes['qualification_submission'],
+            '--plan-only', '--case', name, '--marker', 'unit',
             '--recording-marker', case.recording_marker, '--task-directory', str(tmp_path)]
     a, b = [subprocess.check_output([interpreter, *args]) for interpreter in (timing.PYTHON, stepmind)]
     assert a == b
+    assert json.loads(a)['registered_recording_owner'] is True
     plans = json.loads(a)['workers']
     assert [(p['rank'], p['slot']) for p in plans] == [
         (r, m) for r in representative_ranks(case) for m in pilot.MODES
@@ -865,7 +965,8 @@ def test_reader_writer_brackets_measure_actual_cpu_archives(tmp_path, monkeypatc
     assert sum(receipt['exclusive_wall_ns'].values()) + receipt['residual_ns'] == receipt['elapsed_ns']
 
 
-def test_release_uses_live_singleton_spec_and_frozen_measurement(tmp_path):
+def test_release_uses_live_singleton_spec_and_frozen_measurement(tmp_path, monkeypatch):
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     import submit_operand_pilot_modes as submit
 
     case = measurement_case(pilot.CASES[0])
@@ -926,12 +1027,15 @@ def test_submission_pins_released_inputs_and_detects_runtime_drift(tmp_path, mon
         path.write_text('frozen\n')
     recorder = json.loads(files['native_submission'].read_bytes())
     recorder.update(
-        source_sha256={str(p): timing.sha256(p) for p in (*pins, case.configuration)},
+        source_sha256=capture_pins(case) | {str(p): timing.sha256(p) for p in pins},
         mounts=['fixture cloud'],
         command=['bash', '-c', 'set -e\nexec frozen'],
     )
     timing.write_json(files['native_submission'], recorder)
     cpu = json.loads(files['qualification_submission'].read_bytes())
+    for path in pilot.shared_pins(cpu['source_sha256']):
+        del cpu['source_sha256'][path]
+    cpu['source_sha256'].update({str(p): timing.sha256(p) for p in pins})
     cpu['source_sha256'][str(files['native_submission'])] = timing.sha256(files['native_submission'])
     timing.write_json(files['qualification_submission'], cpu)
     original = type(case).evidence
@@ -944,6 +1048,8 @@ def test_submission_pins_released_inputs_and_detects_runtime_drift(tmp_path, mon
     rows['commands'][0]['command'] = recorder['commands'][0]['command'] = cmd
     timing.write_json(files['native_submission'], recorder)
     reseal_native(case, tmp_path, rows)
+    monkeypatch.setitem(timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS, (case.name, case.recording_marker),
+                        timing.sha256(files['qualification_submission']))
     frozen = submit.freeze_inputs(case)
     plan = submit.prepare(case, submit.design(case, 'cpu', 0, 'strict'), frozen)
     assert all(timing.verify_hashes(plan['source_sha256']).values())
@@ -954,18 +1060,15 @@ def test_submission_pins_released_inputs_and_detects_runtime_drift(tmp_path, mon
                  timing.ROOT / 'tests/performance/analyze_nsys_cmd_kernel_breakdown.py'):
         assert str(path) in plan['source_sha256']
     from shutil import copyfile
-    # Prepare from a scratch checkout of the reachable harness modules, then change only the validator.
+    # A copied harness outside the active checkout cannot become part of its worker freeze.
     harness = tmp_path / 'harness'; harness.mkdir()
     for p in plan['source_sha256']:
         if Path(p).parent == H:
             copyfile(p, harness / Path(p).name)
     monkeypatch.setattr(submit, '__file__', str(harness / 'submit_operand_pilot_modes.py'))
     monkeypatch.setattr(timing, '__file__', str(harness / 'target_dense_timing_matrix.py'))
-    frozen_copy = submit.freeze_inputs(case)[2]
-    validator = harness / 'memory_pilot.py'
-    assert str(validator) in frozen_copy and all(timing.verify_hashes(frozen_copy).values())
-    validator.write_text(validator.read_text() + '\n# drift\n')
-    assert not timing.verify_hashes(frozen_copy)[str(validator)]
+    with pytest.raises(ValueError, match='escapes local checkout'):
+        submit.freeze_inputs(case)
     pins[-1].write_text('changed\n')
     with pytest.raises(ValueError, match='target/runtime pins'):
         submit.freeze_inputs(case)
@@ -1192,6 +1295,7 @@ def test_cp_protocol_store_disagrees(tmp_path, fault):
 
 
 def test_connections_and_local_publication(tmp_path, monkeypatch):
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     import run_operand_pilot_modes as worker
     import submit_operand_pilot_modes as submit
     case = measurement_case(pilot.CASES[0]); slot = 'on_nsys'
@@ -1318,7 +1422,7 @@ def test_qualified_cp2_child_membership(tmp_path, slot):
 
 def observer_fixture(tmp_path, monkeypatch):
     case = get_case(pilot.CASES[-1]); window = case.operand_window(2)
-    native, hashes = recording(window, tmp_path)
+    native, hashes = recording(window, tmp_path, register=False)
     cert = json.loads(window.evidence(tmp_path)['qualification'].read_bytes())
     base = attention.rules(); setting = cert['attention_settings'][0]
     monkeypatch.setattr(attention, 'TASK', tmp_path)
@@ -1874,6 +1978,7 @@ def test_mounted_strict_dependency_reopens_and_validates_producer_bytes(tmp_path
         reseal_native(c, root, native)
         return native, {k: timing.sha256(c.evidence(root)[k]) for k in hashes}
     monkeypatch.setitem(mode_receipts.__globals__, 'recording', with_rank_audit)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     strict_path, timed_path, *_ = mode_receipts(case, tmp_path, ranks=[0])
     read = lambda p: json.loads(Path(p).read_bytes())
     owner, plan = read(strict_path), read(timed_path)
@@ -1909,10 +2014,1293 @@ def test_mounted_strict_dependency_reopens_and_validates_producer_bytes(tmp_path
         strict_dependency(case, plan, native, qualified, hashes)
 
 
+PROJECTIONS = {
+    'dense_te_cp1_s4096_pp4_det': (16, 'ef287b405e3ce865df0cba0aad865a2480b17e22277bc4192c85497c192af4d2'),
+    'dense_te_cp2_s4096_pp4_det': (56, '050c7fbfcc0fc74258288a9da966299e0aabdec721fda0d2ccd0e0399e9cd264'),
+}
+
+
+@pytest.mark.parametrize('empty', [False, True])
+def test_short_contracts_and_producer_help_never_open_long_bounds(tmp_path, empty):
+    import textwrap
+    harness = tmp_path / H.relative_to(timing.ROOT)
+    harness.mkdir(parents=True)
+    for path in H.glob('*.py'):
+        shutil.copy2(path, harness)
+    task = tmp_path / timing.TASK.relative_to(timing.ROOT)
+    task.mkdir(parents=True)
+    if empty:
+        for name in PROJECTIONS:
+            (task / f'target_{name}_operand_pilot2_op1128a_cold2_bounds.json').touch()
+    code = """
+        import copy, runpy, sys
+        from pathlib import Path
+        from unittest.mock import patch
+        def guard(event, args):
+            if event == 'open' and str(args[0]).endswith('_cold2_bounds.json'):
+                raise AssertionError(f'unrequested long-case read: {args[0]}')
+        sys.addaudithook(guard)
+        import target_dense_timing_matrix as timing
+        assert timing.ROOT == Path.cwd()
+        policies = timing.registry.REPLAY_POLICIES
+        bounds = policies['allocation-v1'][1]
+        assert copy.deepcopy(policies) == policies and copy.deepcopy(bounds) == bounds
+        name = 'dense_te_cp2_s4096_pp4_det'
+        assert name in bounds and name in list(bounds)
+        with patch.dict(bounds):
+            del bounds[name]
+            bounds[name] = {}
+        for version in ('schema-2', 'allocation-v1'):
+            assert len(timing.unit_contract(timing.get_case('dense_te_cp1'), version)) == 8
+        sys.argv = ['operand_pilot_bounds.py', '--help']
+        runpy.run_module('operand_pilot_bounds', run_name='__main__')
+    """
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (timing.TARGET, tmp_path, harness))))
+    result = subprocess.run([sys.executable, '-B', '-c', textwrap.dedent(code)], cwd=tmp_path,
+                            env=env, text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr
+    assert '--recording-marker' in result.stdout
+
+
+@pytest.mark.parametrize('bad_bytes', [None, b'', b'{invalid', b'{}'])
+def test_requested_long_contract_reopens_report_and_fails_closed(tmp_path, monkeypatch, bad_bytes):
+    name = pilot.CASES[0]
+    entry = timing.registered_policy('allocation-v1')[1][name]
+    path = tmp_path / f'target_{name}_operand_pilot2_op1128a_cold2_bounds.json'
+    shutil.copy2(timing.TASK / path.name, path)
+    monkeypatch.setattr(timing.registry, 'TASK', tmp_path)
+    assert len(timing.registry.resolve_allocation_bounds(entry)) == 16
+    if bad_bytes is None:
+        path.unlink()
+        with pytest.raises(FileNotFoundError):
+            timing.unit_contract(get_case(name))
+    else:
+        path.write_bytes(bad_bytes)
+        with pytest.raises(ValueError, match='SHA-256 mismatch'):
+            timing.unit_contract(get_case(name))
+    # A failed lookup cannot poison future reads.
+    shutil.copy2(timing.TASK / path.name, path)
+    assert len(timing.unit_contract(get_case(name))) == 16
+
+
+@pytest.fixture(scope='module')
+def copied_checkout(tmp_path_factory):
+    root = tmp_path_factory.mktemp('relocated')
+    paths = set(H.glob('*.py'))
+    for name in PROJECTIONS:
+        case = pilot.pilot_case(name, 'op1128a')
+        paths.update(pilot_sources(case))
+        paths.update(timing.TASK.glob(f'target_{name}_operand_pilot2_op1128a.cold2_rank*.json'))
+        paths.add(timing.TASK / f'target_{name}_operand_pilot2_op1128a_cold2_bounds.json')
+        files = case.evidence(timing.TASK)
+        paths.update(files[k] for k in ('native_business', 'native_submission', 'native_verified',
+                                         'qualification', 'qualification_submission'))
+    for path in paths:
+        dest = root / path.relative_to(timing.ROOT)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, dest)
+    return root
+
+
+@pytest.fixture
+def relocated(copied_checkout, monkeypatch):
+    # Import the actual checkout, including __file__-relative command generators and source walk.
+    import importlib
+    from unittest.mock import patch
+    harness = copied_checkout / H.relative_to(timing.ROOT)
+    monkeypatch.syspath_prepend(str(harness))
+    with patch.dict(sys.modules):
+        for path in harness.glob('*.py'):
+            sys.modules.pop(path.stem, None)
+        local = importlib.import_module('target_dense_timing_matrix')
+        assert local.ROOT == copied_checkout
+        yield local
+
+
+@pytest.mark.parametrize('name', PROJECTIONS)
+def test_relocated_signed_projection_without_access_to_producer(relocated, monkeypatch, name):
+    from operand_pilot_evidence import projection_digest
+    entry = relocated.registered_policy('allocation-v1')[1][name]
+    records = relocated.registry.resolve_allocation_bounds(entry)
+    owner = records['rank0/strict']['source']['owners']['strict']['path']
+    producer = Path(owner).parents[2]
+    def forbid_original(operation):
+        def guarded(path, *args, **kwargs):
+            assert not path.is_relative_to(producer), f'historical path accessed: {path}'
+            return operation(path, *args, **kwargs)
+        return guarded
+    for op in ('open', 'stat'):
+        monkeypatch.setattr(Path, op, forbid_original(getattr(Path, op)))
+    units = relocated.unit_contract(relocated.get_case(name))
+    count, digest = PROJECTIONS[name]
+    assert len(units) == count and max(u['minutes'] for u in units.values()) <= 105
+    assert projection_digest({k: u['elapsed_bound'] for k, u in units.items()}).hex() == digest
+
+
+def test_relocated_warm_contract_rejects_changed_local_files(relocated):
+    case = relocated.get_case(pilot.CASES[1])
+    relocated.unit_contract(case)  # Warm the canonical projection while the original tree remains visible.
+    files = case.operand_window(2, recording_marker='op1128a').evidence(relocated.TASK)
+    stem = f'{case.prefix}_operand_pilot2_op1128a.cold2_rank0_strict'
+    paths = [relocated.TASK / f'{stem}_{kind}.json' for kind in ('submission', 'plan', 'measurement')]
+    paths += [files[key] for key in ('native_submission', 'native_business', 'native_verified',
+                                     'qualification_submission', 'qualification', 'configuration')]
+    for path in paths:
+        raw = path.read_bytes()
+        try:
+            path.write_bytes(raw + b' ')
+            with pytest.raises(ValueError):
+                relocated.unit_contract(case)
+        finally:
+            path.write_bytes(raw)
+
+
+@pytest.mark.parametrize('fault', ['source_symlink', 'function_import', 'import_to_producer', 'import_dangling'])
+def test_warm_contract_rechecks_active_worker_sources(relocated, monkeypatch, fault):
+    import operand_pilot_evidence as evidence
+    case = relocated.get_case(pilot.CASES[0])
+    assert len(relocated.unit_contract(case)) == 16 and evidence._projections
+    if fault == 'source_symlink':
+        rel = Path('megatron/profiler/core020_process_groups.py')
+        error = 'Source escapes local checkout'
+    else:
+        rel = H.relative_to(timing.ROOT) / 'run_operand_pilot_modes.py'
+        error = 'Incomplete or changed cold worker source freeze'
+    path = relocated.ROOT / rel
+    raw = path.read_bytes()
+    try:
+        if fault == 'source_symlink':
+            path.unlink()
+            path.symlink_to(timing.ROOT / rel)
+        elif fault.startswith('import_'):
+            path.write_bytes(raw + b'\ndef extra_dependency():\n    import report_late_peer\n')
+            extra = path.with_name('report_late_peer.py')
+            original = extra.read_bytes()
+            extra.unlink()
+            producer = H / extra.name if fault == 'import_to_producer' else H / 'missing-report.py'
+            extra.symlink_to(producer)
+            opened = Path.open
+            def guard(p, *args, **kwargs):
+                assert not p.resolve().is_relative_to(timing.ROOT), f'opened producer: {p}'
+                return opened(p, *args, **kwargs)
+            monkeypatch.setattr(Path, 'open', guard)
+            error = 'Local source is a symlink: .*report_late_peer'
+        else:
+            path.write_bytes(raw + b'\ndef extra_dependency():\n    import analyze_dense_cmd_rank\n')
+        with pytest.raises(ValueError, match=error):
+            relocated.unit_contract(case)
+        evidence._projections.clear()
+        with pytest.raises(ValueError, match=error):
+            relocated.unit_contract(case)
+    finally:
+        if fault.startswith('import_'):
+            extra.unlink()
+            extra.write_bytes(original)
+        path.unlink()
+        path.write_bytes(raw)
+
+
+@pytest.mark.parametrize('filename,fault', [('operand_pilot_costs', 'missing'), ('operand_pilot_costs', 'package'),
+                                            ('target_dataloader_flags', 'missing')])
+def test_required_worker_module(relocated, filename, fault):
+    from operand_pilot_evidence import _projections
+    from submit_operand_pilot_modes import freeze_inputs
+    case = relocated.get_case(pilot.CASES[0])
+    window = case.operand_window(2, recording_marker='op1128a')
+    relocated.unit_contract(case)
+    assert _projections
+    module = Path(relocated.__file__).with_name(filename + '.py')
+    package = module.with_suffix('')
+    if fault == 'missing':
+        saved = module.rename(module.with_suffix('.saved'))
+        error = 'Missing regular file.*' + filename
+    else:
+        package.mkdir()
+        (package / '__init__.py').touch()
+        error = 'Unsupported local package module.*' + filename
+    try:
+        if fault == 'package':
+            with pytest.raises(ValueError, match=error):
+                relocated.task_module_sources([module.with_name('target_dense_fake_work.py')], include_operand_pilot=True)
+        with pytest.raises(ValueError, match=error):
+            freeze_inputs(window, relocated.TASK)
+        with pytest.raises(ValueError, match=error):
+            relocated.unit_contract(case)
+        _projections.clear()
+        with pytest.raises(ValueError, match=error):
+            relocated.unit_contract(case)
+    finally:
+        if fault == 'missing':
+            saved.rename(module)
+        else:
+            (package / '__init__.py').unlink()
+            package.rmdir()
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+def test_flat_worker_shadow(relocated, name, tmp_path, monkeypatch, capsys):
+    import py_compile
+    import runpy
+    import submit_operand_pilot_modes as submit
+    from operand_pilot_protocol import pilot_case
+
+    # Make the fresh fixture record the same checkout paths as the worker under test.
+    helper = relocated.ROOT / Path(__file__).relative_to(timing.ROOT)
+    helper.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(__file__, helper)
+    fresh = pilot_case(name, 'test-recording')
+    runpy.run_path(str(helper))['recording'](fresh, tmp_path)
+    harness = Path(relocated.__file__).parent
+    flags = harness / 'target_dataloader_flags.py'
+    entry = harness / 'target_dense_fake_work.py'
+    package = flags.with_suffix('')
+    def preview(case, task):
+        monkeypatch.setattr(sys, 'argv', ['submit', '--plan-only', '--case', name, '--marker', 'flat-source',
+                                          '--recording-marker', case.recording_marker, '--task-directory', str(task)])
+        return submit.main()
+    windows = [(fresh, tmp_path), (pilot_case(name, 'op1128a'), relocated.TASK)]
+    for artifact in (package / '__init__.pyc', package / '__init__.py', flags.with_suffix('.pyc'), flags.with_suffix('.so')):
+        artifact.parent.mkdir(exist_ok=True)
+        if artifact.suffix == '.pyc':
+            source = tmp_path / 'shadow.py'
+            source.write_text('shadow = True\n')
+            py_compile.compile(str(source), cfile=str(artifact), doraise=True)
+        else:
+            artifact.touch()
+        error = ('Unsupported local package module' if artifact.parent == package else 'Unsupported competing module artifact')
+        try:
+            with pytest.raises(ValueError, match=error + '.*target_dataloader_flags'):
+                relocated.task_module_sources([entry], include_operand_pilot=True)
+            for case, task in windows:
+                with pytest.raises(ValueError, match=error + '.*target_dataloader_flags'):
+                    submit.pilot_sources(case)
+                with pytest.raises(ValueError, match=error + '.*target_dataloader_flags'):
+                    preview(case, task)
+                assert not capsys.readouterr().out
+        finally:
+            artifact.unlink()
+            if artifact.parent == package:
+                package.rmdir()
+    for case, task in windows:
+        assert preview(case, task) is None
+        result = json.loads(capsys.readouterr().out)
+        assert result['preview'] and len(result['workers']) == 5 * case.world
+        assert all(str(flags) in worker['source_sha256'] for worker in result['workers'])
+
+
+def test_unmarked_qualification_without_pilot_evidence(relocated, tmp_path, monkeypatch):
+    import submit_operand_pilot_modes as submit
+    import submit_target_dense_overlap_qualification as qualify
+
+    base = get_case('dense_overlap')
+    case = relocated.get_case(base.name)
+    case.configuration.parent.mkdir(exist_ok=True)
+    shutil.copy2(base.configuration, case.configuration)
+    # Use the tracked unmarked release with fixture source pins in this private checkout.
+    original = base.evidence(timing.TASK)
+    files = case.evidence(tmp_path)
+    for key in ('native_business', 'native_verified'):
+        shutil.copy2(original[key], files[key])
+    for key in ('native_submission', 'cpu_qualification'):
+        doc = json.loads(original[key].read_bytes())
+        doc['source_sha256'] = {str(case.configuration): relocated.sha256(case.configuration)}
+        relocated.write_json(files[key], doc)
+    check = relocated.verify_traversable
+    monkeypatch.setattr(relocated, 'verify_traversable', lambda p: None if Path(p).is_relative_to(tmp_path.parent) else check(p))
+    module = Path(qualify.__file__).with_name('operand_pilot_evidence.py')
+    saved = module.rename(module.with_suffix('.saved'))
+    try:
+        assert module not in relocated.task_module_sources([Path(qualify.__file__)], include_operand_pilot=False)
+        plan = qualify.prepare_plan(case.name, tmp_path)
+        assert plan['gpu'] == 0 and str(module) not in plan['source_sha256']
+        with pytest.raises(ValueError, match='Missing regular file.*operand_pilot_evidence'):
+            relocated.task_module_sources([Path(qualify.__file__)], include_operand_pilot=True)
+        with pytest.raises(ValueError, match='Missing regular file.*operand_pilot_evidence'):
+            submit.freeze_inputs(relocated.get_case(pilot.CASES[0]).operand_window(2, recording_marker='op1128a'))
+    finally:
+        saved.rename(module)
+
+
+def test_task_module_sources_requires_absolute_local_imports(tmp_path, monkeypatch):
+    entry = tmp_path / 'entry.py'
+    monkeypatch.setattr(timing, 'ROOT', tmp_path)
+    monkeypatch.setattr(timing, '__file__', str(tmp_path / 'target_dense_timing_matrix.py'))
+    entry.write_text('import json, torch.distributed, first\n')
+    first = tmp_path / 'first.py'
+    first.write_text('from tests.integration.megatron_fidelity import second as dep\n')
+    second = tmp_path / 'second.py'
+    second.write_text('import tests.integration.megatron_fidelity.third\n')
+    third = tmp_path / 'third.py'
+    third.write_text('from megatron_fidelity.fourth import value\n')
+    fourth = tmp_path / 'fourth.py'
+    fourth.write_text('from unknown_worker_helper import value\n')
+    with pytest.raises(ValueError, match='Missing regular file.*unknown_worker_helper'):
+        timing.task_module_sources([entry])
+    fourth.write_text('value = 1\n')
+    assert timing.task_module_sources([entry]) == {entry, first, second, third, fourth}
+    first.unlink()
+    with pytest.raises(ValueError, match='Missing regular file.*first'):
+        timing.task_module_sources([entry])
+
+
+def test_relative_import_refuses_package(tmp_path, monkeypatch):
+    monkeypatch.setattr(timing, 'ROOT', tmp_path)
+    entry = tmp_path / '__init__.py'
+    entry.write_text('from . import measurement\n')
+    package = tmp_path / 'measurement'
+    package.mkdir()
+    (package / '__init__.py').touch()
+    with pytest.raises(ValueError, match='Unsupported local package module.*measurement'):
+        timing.task_module_sources([entry])
+    entry.write_text('from .measurement.unit import read\n')
+    (package / 'unit.py').touch()
+    with pytest.raises(ValueError, match='Unsupported local package module.*measurement'):
+        timing.task_module_sources([entry])
+    (package / '__init__.py').unlink()
+    entry.write_text('from . import measurement\n')
+    with pytest.raises(ValueError, match='Missing relative module file.*measurement'):
+        timing.task_module_sources([entry])
+
+
+def test_task_module_sources_follows_relative_imports(tmp_path, monkeypatch):
+    root = tmp_path / 'checkout'
+    pkg = root / 'pkg'
+    sub = pkg / 'sub'
+    sub.mkdir(parents=True)
+    monkeypatch.setattr(timing, 'ROOT', root)
+    entry, peer, other, parent = sub/'entry.py', sub/'peer.py', sub/'other.py', pkg/'parent.py'
+    entry.write_text('from . import peer as p, other\n')
+    peer.write_text('from .. import parent\n')
+    other.touch(); parent.touch()
+    assert timing.task_module_sources([entry]) == {entry, peer, other, parent}
+    # An existing entry is an import candidate even when it isn't a readable .py file.
+    parent.unlink(); parent.mkdir()
+    with pytest.raises(ValueError, match='not a regular file'):
+        timing.task_module_sources([entry])
+    outside = tmp_path / 'external.py'
+    outside.touch()
+    with pytest.raises(ValueError, match='escapes local checkout'):
+        timing.task_module_sources([outside])
+    with pytest.raises(ValueError, match='Missing regular file'):
+        timing.task_module_sources([sub/'missing.py'])
+    entry.write_text('from .... import outside\n')
+    with pytest.raises(ValueError, match='Relative import escapes local checkout'):
+        timing.task_module_sources([entry])
+
+
+@pytest.mark.parametrize('name', ['megatron_trace.py', 'analyze_nsys_cmd_kernel_breakdown.py'])
+def test_task_module_sources_checks_path_loaded_modules(tmp_path, monkeypatch, name):
+    monkeypatch.setattr(timing, 'ROOT', tmp_path)
+    entry = tmp_path / 'target_dense_timing_matrix.py'
+    monkeypatch.setattr(timing, '__file__', str(entry))
+    if name == 'megatron_trace.py':
+        target = tmp_path / name
+        monkeypatch.setattr(timing, 'TRACE_PARSER', target)
+    else:
+        entry = tmp_path / 'analyze_nsys_launches.py'
+        target = tmp_path / 'tests/performance' / name
+        target.parent.mkdir(parents=True)
+    entry.touch()
+    target.symlink_to('missing.py')
+    with pytest.raises(ValueError, match='Local source is a symlink'):
+        timing.task_module_sources([entry])
+
+
+@pytest.mark.parametrize('name', ['core020_capture.py', 'core020_process_groups.py', 'core020_new.py', 'cmd.py',
+                                  'report_attention_landmarks.py', 'target_dataloader_flags.py', 'configuration.json'])
+def test_pilot_sources_validates_explicit_inventory(tmp_path, monkeypatch, name):
+    from types import SimpleNamespace
+    import submit_operand_pilot_modes as submit
+    root = tmp_path / 'checkout'
+    profiler = root / 'megatron/profiler'
+    profiler.mkdir(parents=True)
+    monkeypatch.setattr(timing, 'ROOT', root)
+    monkeypatch.setattr(submit, '__file__', str(root/'submit_operand_pilot_modes.py'))
+    for filename in ('submit_operand_pilot_modes.py', 'run_operand_pilot_modes.py', 'target_dense_fake_work.py',
+                     'report_attention_landmarks.py', 'configuration.json', 'operand_pilot_protocol.py',
+                     'operand_pilot_evidence.py', 'operand_pilot_costs.py', 'operand_pilot_bounds.py', 'replay_costs.py',
+                     'target_dataloader_flags.py'):
+        (root/filename).touch()
+    for filename in ('core020_capture.py', 'core020_process_groups.py', 'core020_new.py', 'cmd.py'):
+        (profiler/filename).touch()
+    case = SimpleNamespace(configuration=root/'configuration.json')
+    path = (profiler if (profiler/name).exists() else root) / name
+    assert path in submit.pilot_sources(case)
+    path.unlink()
+    outside = tmp_path / 'outside'
+    path.symlink_to(outside)
+    for visible in (False, True):
+        if visible:
+            outside.touch()
+        with pytest.raises(ValueError, match='Local source is a symlink'):
+            submit.pilot_sources(case)
+    case.configuration = outside
+    path.unlink(); path.touch()
+    with pytest.raises(ValueError, match='escapes local checkout'):
+        submit.pilot_sources(case)
+
+
+@pytest.mark.parametrize('fault', ['producer_symlink', 'invalid_json'])
+def test_recording_rejects_configuration_before_parsing(relocated, monkeypatch, fault):
+    import builtins
+    import io
+    from report_fit_screen_inputs import check_pilot_operands
+    case = relocated.get_case(pilot.CASES[0])
+    path = case.configuration
+    producer = timing.ROOT / path.relative_to(relocated.ROOT)
+    original = path.read_bytes()
+    producer_opens = []
+
+    def count_open(op):
+        def opened(file, *args, **kwargs):
+            if not isinstance(file, int) and Path(file).resolve() == producer:
+                producer_opens.append(file)
+            return op(file, *args, **kwargs)
+        return opened
+
+    monkeypatch.setattr(builtins, 'open', count_open(builtins.open))
+    monkeypatch.setattr(io, 'open', count_open(io.open))
+    try:
+        if fault == 'producer_symlink':
+            path.unlink()
+            path.symlink_to(producer)
+            error = 'Source escapes local checkout'
+        else:
+            path.write_bytes(b'{invalid')
+            error = 'frozen two-step configuration mismatch'
+        with pytest.raises(ValueError, match=error):
+            check_pilot_operands(case.name, relocated.TASK, recording_marker='op1128a')
+        with pytest.raises(ValueError, match=error):
+            relocated.unit_contract(case)
+        assert not producer_opens
+    finally:
+        path.unlink()
+        path.write_bytes(original)
+
+
+def test_relocated_live_sources_hash_the_active_checkout(tmp_path, relocated, monkeypatch):
+    import operand_pilot_bounds as local_pilot
+    # Produce a small, current-source freeze. The real op1128a worker pins an older harness.
+    producer = tmp_path / 'producer'
+    shutil.copytree(relocated.ROOT, producer, ignore=shutil.ignore_patterns('task_memory', '__pycache__'))
+    helper = producer / Path(__file__).resolve().relative_to(timing.ROOT)
+    helper.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(__file__, helper)
+    task = producer / 'live-recording'
+    task.mkdir()
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (
+        relocated.TARGET, producer, producer / H.relative_to(timing.ROOT), Path(pytest.__file__).resolve().parents[1]))))
+    subprocess.run([sys.executable, '-B', '-c',
+                    "import runpy, sys; from pathlib import Path; h = runpy.run_path(sys.argv[1]); "
+                    "h['mode_receipts'](h['measurement_case'](sys.argv[2]), Path(sys.argv[3]))",
+                    str(helper), pilot.CASES[0], str(task)], cwd=producer, env=env, check=True)
+    local_task = relocated.ROOT / task.name
+    shutil.copytree(task, local_task)
+    case = local_pilot.pilot_case(pilot.CASES[0], 'test-recording')
+    owner = case.evidence(task)['qualification_submission']
+    monkeypatch.setitem(relocated.registry.REGISTERED_OPERAND_RECORDING_OWNERS,
+                        (case.name, case.recording_marker), relocated.sha256(owner))
+    owners = sorted(local_task.glob('rank*_submission.json'))
+    assert len(local_pilot.analyze(case, owners, local_task)['allocation_v1']) == 16
+    source = relocated.ROOT / 'megatron/profiler/cmd.py'
+    raw = source.read_bytes()
+    try:
+        source.write_bytes(raw + b'\n')
+        assert (producer / source.relative_to(relocated.ROOT)).read_bytes() == raw
+        with pytest.raises(ValueError, match='changed cold worker source freeze'):
+            local_pilot.analyze(case, owners, local_task)
+    finally:
+        source.write_bytes(raw)
+
+
+@pytest.fixture
+def edit_local_json(relocated):
+    originals = {}
+    def write(path, value):
+        assert path.is_relative_to(relocated.ROOT)
+        originals.setdefault(path, path.read_bytes())
+        path.write_text(json.dumps(value))
+    yield write
+    for path, raw in originals.items():
+        path.write_bytes(raw)
+
+
+@pytest.mark.parametrize('fault', ['recorder_command', 'configuration', 'context_manifest'])
+def test_relocated_recording_identity(relocated, edit_local_json, fault):
+    import operand_pilot_bounds as local_pilot
+    case = local_pilot.pilot_case(pilot.CASES[1], 'op1128a')
+    files = case.evidence(relocated.TASK)
+    recorder, native, verified, qualified, cpu = (json.loads(files[k].read_bytes()) for k in
+        ('native_submission', 'native_business', 'native_verified', 'qualification', 'qualification_submission'))
+    if fault == 'context_manifest':
+        qualified['context_manifest']['sources'] = {}
+        error = 'wrong wire manifest identity or sources'
+    else:
+        if fault == 'recorder_command':
+            for doc in (native, recorder):
+                doc['commands'][0]['command'][7] = '/foreign/capture_target_native.py'
+        else:
+            sources = recorder['source_sha256']
+            original, = [path for path in sources if Path(path).name == case.configuration.name]
+            sources['/foreign/' + case.configuration.name] = sources.pop(original)
+        # Reseal the outer chain so the validator has to check the historical command/config key.
+        edit_local_json(files['native_submission'], recorder)
+        edit_local_json(files['native_business'], native)
+        digest = relocated.sha256(files['native_business'])
+        qualified['native_business_sha256'] = qualified['context_manifest']['native_business_sha256'] = digest
+        verified['business_sha256'] = digest
+        edit_local_json(files['native_verified'], verified)
+        for key in ('native_business', 'native_submission', 'native_verified'):
+            cpu['source_sha256'][cpu[key]] = relocated.sha256(files[key])
+        error = 'Recording command' if fault == 'recorder_command' else 'frozen two-step configuration mismatch'
+    edit_local_json(files['qualification'], qualified)
+    cpu['qualification_sha256'] = relocated.sha256(files['qualification'])
+    edit_local_json(files['qualification_submission'], cpu)
+    with pytest.raises(ValueError, match=error):
+        local_pilot.inputs(case, relocated.TASK)
+
+
+@pytest.mark.parametrize('name', PROJECTIONS)
+@pytest.mark.parametrize('manifest', ['native_submission', 'qualification_submission'])
+@pytest.mark.parametrize('fault', ['foreign_capture', 'renamed_capture', 'extra_external', *HISTORICAL_PROVENANCE, 'bad_hex'],
+                         ids=lambda value: Path(value).name)
+def test_recording_source_manifests(relocated, edit_local_json, name, manifest, fault):
+    from operand_pilot_bounds import inputs, pilot_case
+    from submit_operand_pilot_modes import freeze_inputs
+    case = pilot_case(name, 'op1128a')
+    files = case.evidence(relocated.TASK)
+    submission = json.loads(files[manifest].read_bytes())
+    pins = submission['source_sha256']
+    capture, = (p for p in pins if Path(p).name == 'capture_target_native.py')
+    error = 'Unmapped frozen source'
+    if fault == 'foreign_capture':
+        pins['/foreign/capture_target_native.py'] = pins.pop(capture)
+    elif fault == 'renamed_capture':
+        pins[str(Path(capture).with_name('other_capture.py'))] = pins.pop(capture)
+        error = 'source freeze'
+    elif fault == 'extra_external':
+        pins['/foreign/extra.py'] = '0' * 64
+    elif fault in HISTORICAL_PROVENANCE:
+        pins[fault] = '0' * 64
+        error = 'Changed historical provenance digest'
+    else:
+        pins[capture] = 'A' * 64
+        error = 'Invalid frozen source digest'
+    edit_local_json(files[manifest], submission)
+    if manifest == 'native_submission':
+        cpu = json.loads(files['qualification_submission'].read_bytes())
+        cpu['source_sha256'][cpu['native_submission']] = relocated.sha256(files[manifest])
+        edit_local_json(files['qualification_submission'], cpu)
+    for verify in (inputs, freeze_inputs):
+        with pytest.raises(ValueError, match=error):
+            verify(case, relocated.TASK)
+
+
+@pytest.mark.parametrize('name', PROJECTIONS)
+@pytest.mark.parametrize('fault', ['qualifier', 'target_digest', 'missing_runtime', 'uid', 'newline'])
+def test_qualification_owner_and_pins(tmp_path, name, fault):
+    from submit_operand_pilot_modes import freeze_inputs
+    case = pilot.pilot_case(name, 'op1128a')
+    files = case.evidence(timing.TASK)
+    for key in ('native_submission', 'native_business', 'native_verified', 'qualification', 'qualification_submission'):
+        shutil.copy2(files[key], tmp_path)
+    owner = case.evidence(tmp_path)['qualification_submission']
+    data = json.loads(owner.read_bytes())
+    pins = data['source_sha256']
+    error = 'qualification_submission SHA-256 differs from registered owner'
+    if fault == 'qualifier':
+        checkout = pilot.CheckoutBinding.for_task(Path(data['native_submission']).parent, tmp_path)
+        del pins[checkout.recorded_source(H / 'qualify_target_dense_operands.py')]
+        error = 'Missing qualification program.*qualify_target_dense_operands.py'
+    elif fault == 'target_digest':
+        pins[str(timing.TARGET / 'pretrain_gpt.py')] = '0' * 64
+        error = 'Qualification target/runtime pins differ'
+    elif fault == 'missing_runtime':
+        for p in pilot.shared_pins(pins):
+            del pins[p]
+        error = 'Qualification target/runtime pins differ'
+    elif fault == 'uid':
+        data['source_release_evidence']['uid'] += '-forged'
+    owner.write_bytes(owner.read_bytes() + b'\n' if fault == 'newline' else json.dumps(data).encode())
+    for verify in (pilot.inputs, freeze_inputs):
+        with pytest.raises(ValueError, match=error):
+            verify(case, tmp_path)
+
+
+def preview_slot(case, directory, *, harness=H, cwd=None, env=None):
+    return subprocess.run([sys.executable, '-B', str(harness / 'submit_operand_pilot_modes.py'), '--plan-only',
+                           '--case', case.name, '--marker', 'preview', '--recording-marker', case.recording_marker,
+                           '--task-directory', str(directory), '--ranks', '0', '--modes', 'strict'],
+                          cwd=cwd, env=env, capture_output=True, text=True)
+
+
+@pytest.mark.parametrize('fault', ['digest', 'link', 'recipe', 'unknown_runtime', 'missing'])
+def test_fresh_runtime_provenance(tmp_path, fault):
+    from submit_operand_pilot_modes import freeze_inputs
+    case = measurement_case(pilot.CASES[0])
+    recording(case, tmp_path)
+    path = case.evidence(tmp_path)['qualification_submission']
+    owner = json.loads(path.read_bytes())
+    pins = owner['source_sha256']
+    library = str(CUDA_COMPAT_LIBRARY)
+    if fault == 'digest':
+        pins[library] = '0' * 64
+    elif fault == 'missing':
+        del pins[library]
+    else:
+        extra = {'link': CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1'),
+                 'recipe': timing.ORIGINAL / 'target_dense_operand_submission_1115fk.json',
+                 'unknown_runtime': Path('/data/ycfeng/envs/other/libcuda.so')}[fault]
+        pins[str(extra)] = pins[library]
+    timing.write_json(path, owner)
+    error = 'Qualification target/runtime pins differ' if fault in ('digest', 'missing') else 'Unmapped frozen source'
+    for verify in (pilot.inputs, freeze_inputs):
+        with pytest.raises(ValueError, match=error):
+            verify(case, tmp_path)
+    result = preview_slot(case, tmp_path)
+    assert result.returncode == 1 and error in json.loads(result.stdout)['error']
+
+
+def replace_loader_alias(monkeypatch, tmp_path, fault):
+    """Use a private loader name; leave the versioned file and its digest intact."""
+    alias = CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1')
+    local = tmp_path / alias.name
+    if fault == 'redirected':
+        other = tmp_path / 'other.so'
+        other.touch()
+        local.symlink_to(other)
+    resolve = Path.resolve
+    monkeypatch.setattr(Path, 'resolve', lambda path, *a, **kw: resolve(local if path == alias else path, *a, **kw))
+
+
+def guard_sealed_cuda(monkeypatch, tmp_path, fault):
+    import builtins
+    import io
+
+    replace_loader_alias(monkeypatch, tmp_path, fault)
+    if fault == 'missing':
+        stat = Path.stat
+        monkeypatch.setattr(Path, 'stat', lambda path, *a, **kw:
+                            stat(tmp_path / path.name if path == CUDA_COMPAT_LIBRARY else path, *a, **kw))
+    def guard(open_file):
+        def checked(path, *args, **kwargs):
+            assert 'libcuda.so' not in str(path), f'sealed read opened CUDA: {path}'
+            return open_file(path, *args, **kwargs)
+        return checked
+    for module in (builtins, io, os):
+        monkeypatch.setattr(module, 'open', guard(module.open))
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+def test_op1128a_fresh_producer_freeze(name, tmp_path, monkeypatch):
+    import submit_operand_pilot_modes as submit
+
+    case = pilot.pilot_case(name, 'op1128a')
+    checkout, (_, _, hashes, _), native_pins = pilot._recording_inputs(case, timing.TASK)
+    if checkout.local_root != checkout.recorded_root or checkout.local_task != checkout.recorded_task:
+        with pytest.raises(ValueError, match='--execute requires the recorded producer checkout'):
+            submit.freeze_inputs(case, require_producer=True)
+        return
+    frozen = submit.freeze_inputs(case, require_producer=True)
+    plan = submit.prepare(case, submit.design(case, 'fresh-batch', 0, 'strict'), frozen)
+    alias = str(CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1'))
+    assert plan['inputs_sha256'] == hashes and alias not in plan['source_sha256']
+    assert plan['source_sha256'][str(CUDA_COMPAT_LIBRARY)] == native_pins[alias] == HISTORICAL_PROVENANCE[alias]
+    guard_sealed_cuda(monkeypatch, tmp_path, 'missing')
+    pilot.verify_worker_sources(case, plan['source_sha256'], hashes, checkout, worker_marker=plan['marker'],
+                                sealed_only=True)
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+@pytest.mark.parametrize('fault, error', [
+    (None, None), ('missing', 'Missing worker CUDA compatibility pin'),
+    ('changed', 'Incomplete or changed cold worker source freeze'), ('alias', 'Unmapped frozen source'),
+    ('spoof_cold2', 'Missing worker CUDA compatibility pin'),
+])
+def test_op1128a_fresh_worker_registration(name, fault, error, tmp_path, monkeypatch):
+    import operand_pilot_evidence as evidence
+    from submit_operand_pilot_modes import freeze_inputs
+
+    case = pilot.pilot_case(name, 'op1128a')
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    monkeypatch.setattr(evidence, '_projections', {})
+    native, hashes = recording(case, tmp_path, register=False)
+    monkeypatch.setitem(timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS,
+                        (name, case.recording_marker), hashes['qualification_submission'])
+    prior, frozen_hashes, sources = freeze_inputs(case, tmp_path, require_producer=True)
+    pin, alias = str(CUDA_COMPAT_LIBRARY), str(CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1'))
+    assert hashes == frozen_hashes and pin not in prior['source_sha256'] and alias not in sources
+    assert sources[pin] == prior['source_sha256'][alias] == HISTORICAL_PROVENANCE[alias]
+    if fault in ('missing', 'spoof_cold2'):
+        del sources[pin]
+    elif fault == 'changed':
+        sources[pin] = '0' * 64
+    elif fault == 'alias':
+        sources[alias] = sources.pop(pin)
+    marker = 'cold2' if fault == 'spoof_cold2' else 'cold3'
+    owners = write_mode_receipts(case, tmp_path, native, hashes, sources, marker)
+    if fault:
+        with pytest.raises(ValueError, match=error):
+            pilot.analyze(case, owners)
+    with monkeypatch.context() as mp:
+        if fault:
+            # Build a candidate with matching receipt hashes and a warm cache, as though a
+            # previous analyzer had accepted the bad freeze. Registration must check it again.
+            mp.setattr(pilot, 'verify_worker_sources', lambda *a, **kw: None)
+        report = pilot.analyze(case, owners)
+    units = report['allocation_v1']
+    assert not report['blockers'] and len(units) == case.world * 4 and len(owners) == case.world * 5
+    monkeypatch.setitem(timing.registered_policy('allocation-v1')[1], name, units)
+
+    for cache, loader in [('warm', 'missing'), ('cold', 'redirected')]:
+        if cache == 'cold':
+            evidence._projections.clear()
+        assert bool(evidence._projections) == (cache == 'warm')
+        with monkeypatch.context() as mp:
+            guard_sealed_cuda(mp, tmp_path, loader)
+            if fault:
+                with pytest.raises(ValueError, match=error):
+                    timing.unit_contract(get_case(name))
+            else:
+                assert timing.unit_contract(get_case(name)).keys() == units.keys()
+                assert list(evidence._projections.values()) == [evidence.projection_digest(units)]
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+@pytest.mark.parametrize('replacement', ['cold3', 'same-units'])
+def test_historical_cold2_cli_after_policy_replacement(name, replacement, tmp_path, monkeypatch, capsysbinary):
+    import operand_pilot_evidence as evidence
+    from submit_operand_pilot_modes import freeze_inputs
+
+    case = pilot.pilot_case(name, 'op1128a')
+    expected = (timing.TASK / f'{case.prefix}_operand_pilot2_op1128a_cold2_bounds.json').read_bytes()
+    owners = sorted(timing.TASK.glob(f'{case.prefix}_operand_pilot2_op1128a.cold2_rank*_submission.json'))
+    registry = timing.registered_policy('allocation-v1')[1]
+    monkeypatch.setattr(evidence, '_projections', {})
+    # Restore the archived input directory and qualification owner after admitting the replacement.
+    with monkeypatch.context() as fresh:
+        if replacement == 'cold3':
+            fresh.setattr(timing, 'TASK', tmp_path)
+            native, hashes = recording(case, tmp_path, register=False)
+            fresh.setitem(timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS,
+                          (name, case.recording_marker), hashes['qualification_submission'])
+            _, _, sources = freeze_inputs(case, tmp_path, require_producer=True)
+            batch = write_mode_receipts(case, tmp_path, native, hashes, sources, 'cold3')
+            report = pilot.analyze(case, batch)
+            assert not report['blockers']
+            units = report['allocation_v1']
+        else:
+            units = json.loads(expected)['allocation_v1']
+        monkeypatch.setitem(registry, name, units)
+        guard_sealed_cuda(monkeypatch, tmp_path, 'missing')
+        assert not CUDA_COMPAT_LIBRARY.exists()
+        evidence._projections.clear()
+        cold = timing.unit_contract(get_case(name))
+        assert cold.keys() == units.keys() and evidence._projections
+        assert timing.unit_contract(get_case(name)) == cold
+
+    monkeypatch.setattr(sys, 'argv', ['bounds', '--case', name, '--recording-marker', 'op1128a', *map(str, owners)])
+    assert registry[name] is units
+    assert pilot.main() == 0
+    assert capsysbinary.readouterr().out == expected
+
+    # Change only a report field, so every archived receipt and the active policy are still valid.
+    store_report = pilot.store_report
+    monkeypatch.setattr(pilot, 'store_report', lambda *args: store_report(*args) | {'basis': 'tampered'})
+    with pytest.raises(ValueError, match='Reconstructed cold2 report differs from its registered SHA-256'):
+        pilot.main()
+    assert capsysbinary.readouterr().out == b''
+    assert registry[name] is units
+
+
+def run_historical_cold2_cli(case, encoding, *, tamper=False, stdout=subprocess.PIPE, file_limit=None):
+    cli = Path(pilot.__file__)
+    owners = sorted(timing.TASK.glob(f'{case.prefix}_operand_pilot2_op1128a.cold2_rank*_submission.json'))
+    entrypoint = [str(cli)]
+    if tamper:
+        entrypoint = ['-c', "import operand_pilot_bounds as pilot\n"
+                      "original = pilot.store_report\n"
+                      "pilot.store_report = lambda *args: original(*args) | {'basis': 'tampered'}\n"
+                      "raise SystemExit(pilot.main())"]
+    set_limit = None
+    if file_limit is not None:
+        import resource
+
+        def set_limit():
+            resource.setrlimit(resource.RLIMIT_FSIZE, (file_limit, file_limit))
+
+        entrypoint.insert(0, '-u')
+    pythonpath = os.pathsep.join(filter(None, (str(cli.parent), os.environ.get('PYTHONPATH'))))
+    return subprocess.run([sys.executable, '-B', *entrypoint, '--case', case.name, '--recording-marker',
+                           case.recording_marker, *map(str, owners)], stdout=stdout, stderr=subprocess.PIPE,
+                          preexec_fn=set_limit,
+                          env=dict(os.environ, PYTHONPATH=pythonpath, PYTHONIOENCODING=encoding))
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+@pytest.mark.parametrize('encoding', ['utf-8', 'utf-8-sig'])
+def test_historical_cold2_cli_subprocess_stdout_encoding(name, encoding):
+    case = pilot.pilot_case(name, 'op1128a')
+    expected = (timing.TASK / f'{case.prefix}_operand_pilot2_op1128a_cold2_bounds.json').read_bytes()
+    result = run_historical_cold2_cli(case, encoding)
+    assert result.returncode == 0, result.stderr
+    assert result.stderr == b''
+    assert not result.stdout.startswith(b'\xef\xbb\xbf')
+    assert len(result.stdout) == len(expected)
+    assert result.stdout == expected
+    expected_sha256 = pilot.historical_cold2_report_sha256(name, case.recording_marker)
+    assert hashlib.sha256(result.stdout).hexdigest() == expected_sha256
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+@pytest.mark.parametrize('encoding', ['utf-8', 'utf-8-sig'])
+@pytest.mark.parametrize('truncated', [True, False], ids=['truncated', 'complete'])
+def test_historical_cold2_cli_subprocess_unbuffered_file(name, encoding, truncated, tmp_path):
+    case = pilot.pilot_case(name, 'op1128a')
+    expected = (timing.TASK / f'{case.prefix}_operand_pilot2_op1128a_cold2_bounds.json').read_bytes()
+    limit = 65536 if truncated else len(expected)
+    output = tmp_path / 'stdout.json'
+    with output.open('wb') as stdout:
+        result = run_historical_cold2_cli(case, encoding, stdout=stdout, file_limit=limit)
+    data = output.read_bytes()
+    assert data == expected[:limit]
+    if truncated:
+        assert result.returncode != 0
+    else:
+        assert result.returncode == 0, result.stderr
+        assert result.stderr == b''
+        assert not data.startswith(b'\xef\xbb\xbf')
+        assert hashlib.sha256(data).hexdigest() == pilot.historical_cold2_report_sha256(name, case.recording_marker)
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+def test_historical_cold2_cli_subprocess_refuses_tampered_report(name):
+    result = run_historical_cold2_cli(pilot.pilot_case(name, 'op1128a'), 'utf-8-sig', tamper=True)
+    assert result.returncode != 0
+    assert b'Reconstructed cold2 report differs from its registered SHA-256' in result.stderr
+    assert result.stdout == b''
+
+
+@pytest.mark.parametrize('name', pilot.CASES)
+def test_relocated_submit_requires_recording_producer(relocated, name, monkeypatch, capsys):
+    import submit_operand_pilot_modes as submit
+
+    case = submit.pilot_case(name, 'op1128a')
+    files = case.evidence(relocated.TASK)
+    producer = Path(json.loads(files['native_submission'].read_bytes())['receipt_path']).parent
+    assert producer != relocated.TASK
+    owner_sha = submit.REGISTERED_OPERAND_RECORDING_OWNERS[name, case.recording_marker]
+    assert relocated.sha256(files['qualification_submission']) == owner_sha
+    sent = []
+    monkeypatch.setattr(submit, 'submit', sent.append)
+    monkeypatch.setattr(submit, 'prepare', lambda *a: pytest.fail('prepared a relocated worker'))
+    argv = ['submit', '--case', name, '--recording-marker', case.recording_marker, '--marker', 'relocated',
+            '--ranks', '0', '--modes', 'on']
+
+    def task_files():
+        return {p: p.stat().st_mtime_ns for p in relocated.TASK.iterdir()}
+
+    before = task_files()
+    monkeypatch.setattr(sys, 'argv', [*argv, '--execute'])
+    with pytest.raises(ValueError, match='--execute requires the recorded producer checkout'):
+        submit.main()
+    assert not capsys.readouterr().out and sent == [] and task_files() == before
+
+    for directory in ([], ['--task-directory', str(relocated.TASK)]):
+        monkeypatch.setattr(sys, 'argv', [*argv, '--plan-only', *directory])
+        assert submit.main() is None
+        preview = json.loads(capsys.readouterr().out)
+        worker, = preview['workers']
+        assert preview['preview'] and preview['registered_recording_owner']
+        assert worker['inputs_sha256']['qualification_submission'] == owner_sha
+        assert Path(worker['plan_path']).parent == relocated.TASK
+        assert sent == [] and task_files() == before
+
+
+@pytest.mark.parametrize('marker', ['op1128a', 'test-recording'])
+@pytest.mark.parametrize('name', pilot.CASES)
+def test_live_cold_loader(name, marker, tmp_path, monkeypatch, capsys):
+    import submit_operand_pilot_modes as submit
+    case = pilot.pilot_case(name, marker)
+    if marker != 'op1128a':
+        recording(case, tmp_path)
+        monkeypatch.setattr(timing, 'TASK', tmp_path)
+    sent = []
+    monkeypatch.setattr(submit, 'submit', sent.append)
+    argv = ['submit', '--case', name, '--recording-marker', marker, '--marker', 'loader-test',
+            '--ranks', '0', '--modes', 'strict']
+    recorder = json.loads(case.evidence(timing.TASK)['native_submission'].read_bytes())
+    digest = timing.sha256(CUDA_COMPAT_LIBRARY)
+    for action in ('--plan-only', '--execute'):
+        monkeypatch.setattr(sys, 'argv', [*argv, action])
+        if action == '--execute' and Path(recorder['receipt_path']).parent != timing.TASK:
+            # The archived recording can also be previewed from a copy of this suite.
+            with pytest.raises(ValueError, match='--execute requires the recorded producer checkout'):
+                submit.main()
+            assert not capsys.readouterr().out and not sent
+            continue
+        assert submit.main() is None
+        output = json.loads(capsys.readouterr().out)
+        if action == '--plan-only':
+            plan, = output['workers']
+            assert output['preview'] and not sent
+        else:
+            plan, = sent
+        assert plan['source_sha256'][str(CUDA_COMPAT_LIBRARY)] == digest
+        assert str(CUDA_COMPAT_LIBRARY.with_name('libcuda.so.1')) not in plan['source_sha256']
+        before = len(sent)
+        for fault, error in [('missing', 'Cannot resolve CUDA loader'), ('redirected', 'does not resolve')]:
+            with monkeypatch.context() as mp:
+                replace_loader_alias(mp, tmp_path, fault)
+                with pytest.raises(ValueError, match=error):
+                    submit.main()
+            assert not capsys.readouterr().out and len(sent) == before
+            (tmp_path / 'libcuda.so.1').unlink(missing_ok=True)
+
+
+@pytest.mark.parametrize('fault', ['intact', 'missing', 'redirected', 'missing_pin'])
+def test_marked_worker_loader(tmp_path, monkeypatch, fault):
+    import builtins
+    import run_operand_pilot_modes as cold
+    import run_target_overlap_operands as native
+    import run_target_dense_timing_matrix as matrix
+    import submit_operand_pilot_modes as submit
+
+    case = measurement_case(pilot.CASES[0])
+    recording(case, tmp_path)
+    evidence = type(case).evidence
+    monkeypatch.setattr(type(case), 'evidence', lambda self, task=tmp_path: evidence(self, task))
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
+    cold_plan = submit.prepare(case, submit.design(case, 'worker-loader', 0, 'strict'), submit.freeze_inputs(case))
+    native_plan = json.loads(case.evidence()['native_submission'].read_bytes())
+    native_plan.update(plan_path=str(tmp_path / 'native-plan.json'), receipt_path=str(tmp_path / 'native-owner.json'))
+    for plan in (native_plan, cold_plan):
+        if fault == 'missing_pin':
+            del plan['source_sha256'][str(CUDA_COMPAT_LIBRARY)]
+        timing.write_json(plan['plan_path'], plan)
+        timing.write_json(plan['receipt_path'], dict(plan, matrix_sha256=timing.sha256(plan['plan_path']), excluded_nodes=[]))
+    if fault in ('missing', 'redirected'):
+        replace_loader_alias(monkeypatch, tmp_path, fault)
+    monkeypatch.setenv('CUDA_DEVICE_MAX_CONNECTIONS', '1')
+    monkeypatch.setenv('KUBEBRAIN_NODE_NAME', 'cpu-test')
+    monkeypatch.setenv('NVTE_ALLOW_NONDETERMINISTIC_ALGO', '0')
+    monkeypatch.setenv('TMPDIR', str(tmp_path))
+    class DeviceBoundary(Exception):
+        pass
+    real_import = builtins.__import__
+    def stop_torch(name, globals=None, locals=None, fromlist=(), level=0):
+        if name == 'torch' and globals is native.__dict__:
+            raise DeviceBoundary('torch')
+        return real_import(name, globals, locals, fromlist, level)
+    def stop_placement(plan):
+        raise DeviceBoundary('placement')
+    monkeypatch.setattr(builtins, '__import__', stop_torch)
+    monkeypatch.setattr(matrix, 'placement', stop_placement)
+    monkeypatch.setattr(sys, 'argv', ['recorder', '--plan', native_plan['plan_path']])
+    errors = {'missing': 'Cannot resolve CUDA loader', 'redirected': 'does not resolve',
+              'missing_pin': 'Missing worker CUDA compatibility pin'}
+    for run, boundary in [(native.main, 'torch'), (lambda: cold.run(Path(cold_plan['plan_path'])), 'placement')]:
+        with pytest.raises(DeviceBoundary if fault == 'intact' else ValueError, match=errors.get(fault, boundary)):
+            run()
+
+
+def audit_sealed_loader_readback(tmp_path):
+    import io
+    from unittest.mock import patch
+
+    opens = []
+    def audit(event, args):
+        if event == 'open' and 'libcuda.so' in str(args[0]):
+            opens.append(args[0])
+    sys.addaudithook(audit)
+    for fault in ('missing', 'redirected'):
+        with pytest.MonkeyPatch.context() as mp:
+            replace_loader_alias(mp, tmp_path, fault)
+            for name, (count, _) in PROJECTIONS.items():
+                case = pilot.pilot_case(name, 'op1128a')
+                _, _, hashes, _ = pilot.inputs(case)
+                owners = sorted(timing.TASK.glob(f'{case.prefix}_operand_pilot2_op1128a.cold2_rank*_submission.json'))
+                owner = json.loads(owners[0].read_bytes())
+                checkout = pilot.CheckoutBinding.for_task(Path(owner['receipt_path']).parent, timing.TASK)
+                pilot.verify_worker_sources(case, owner['source_sha256'], hashes, checkout, worker_marker=owner['marker'],
+                                            sealed_only=True)
+                with pytest.raises(ValueError, match='Missing worker CUDA compatibility pin'):
+                    pilot.verify_worker_sources(case, owner['source_sha256'], hashes, checkout, worker_marker='cold3',
+                                                sealed_only=True)
+                assert len(timing.unit_contract(get_case(name))) == count
+                argv = ['bounds', '--case', name, '--recording-marker', case.recording_marker, *map(str, reversed(owners))]
+                entry = timing.registered_policy('allocation-v1')[1][name]
+                raw_buf = io.BytesIO()
+                with io.TextIOWrapper(raw_buf, encoding='utf-8-sig') as stdout:
+                    with patch.multiple(sys, argv=argv, stdout=stdout):
+                        assert pilot.main() == 0
+                    stdout.flush()
+                    assert hashlib.sha256(raw_buf.getvalue()).hexdigest() == entry.expected_sha256
+            assert not opens, opens
+
+
+def test_sealed_loader_readback(tmp_path):
+    # Audit hooks cannot be removed; install this one in a private interpreter.
+    subprocess.run([sys.executable, '-B', '-c', 'import runpy, sys; from pathlib import Path; '
+                    "runpy.run_path(sys.argv[1])['audit_sealed_loader_readback'](Path(sys.argv[2]))",
+                    __file__, str(tmp_path)], check=True)
+
+
+def test_cuda_loader_must_resolve_to_the_regular_pin(tmp_path, monkeypatch):
+    import operand_pilot_evidence as evidence
+
+    target = tmp_path / CUDA_COMPAT_LIBRARY.name
+    alias = target.with_name('libcuda.so.1')
+    target.touch()
+    monkeypatch.setattr(evidence, 'CUDA_COMPAT_LIBRARY', target)
+    with pytest.raises(ValueError, match='Cannot resolve CUDA loader'):
+        evidence.verify_cuda_compat_loader()
+    alias.symlink_to(target.name)
+    evidence.verify_cuda_compat_loader()
+    other = tmp_path / 'other.so'
+    other.touch()
+    alias.unlink()
+    alias.symlink_to(other.name)
+    with pytest.raises(ValueError, match='does not resolve'):
+        evidence.verify_cuda_compat_loader()
+    target.unlink()
+    target.symlink_to(other.name)
+    with pytest.raises(ValueError, match='not a regular file'):
+        evidence.verify_cuda_compat_loader()
+
+
+def test_resealed_cuda_digest_requires_owner_and_disk(tmp_path, monkeypatch):
+    from submit_operand_pilot_modes import freeze_inputs
+    case = measurement_case(pilot.CASES[0])
+    recording(case, tmp_path)
+    files = case.evidence(tmp_path)
+    for key in ('native_submission', 'qualification_submission'):
+        path = files[key]
+        owner = json.loads(path.read_bytes())
+        owner['source_sha256'][str(CUDA_COMPAT_LIBRARY)] = '0' * 64
+        if key == 'qualification_submission':
+            owner['source_sha256'][str(files['native_submission'])] = timing.sha256(files['native_submission'])
+        timing.write_json(path, owner)
+    for verify in (pilot.inputs, freeze_inputs):
+        with pytest.raises(ValueError, match='SHA-256 differs from registered owner'):
+            verify(case, tmp_path)
+    # Even a trusted owner cannot authorize a worker with the wrong library on disk.
+    monkeypatch.setitem(timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS, (case.name, case.recording_marker),
+                        timing.sha256(files['qualification_submission']))
+    with pytest.raises(ValueError, match='target/runtime pins'):
+        freeze_inputs(case, tmp_path)
+
+
+def test_malformed_recording_clocks_and_writer_indices(tmp_path):
+    case = measurement_case(pilot.CASES[1])
+    native, _ = recording(case, tmp_path)
+    qualified = json.loads(case.evidence(tmp_path)['qualification'].read_bytes())
+    for entry, key, error in [(native['ranks'][0], 'rank', 'store ranks'),
+                              (native['ranks'][0]['steps'][0], 'ordinal', 'writer window')]:
+        entry[key] = 0.0
+        with pytest.raises(ValueError, match=error):
+            pilot.store_report(case, native, qualified)
+        entry[key] = 0
+    cpu = owner(case, 0, 'qualify', 125)
+    replica, = cpu['terminal']['replicas']
+    status = replica['status']
+    container, = status['containerStatuses']
+    state = container['state']
+    terminated = state['terminated']
+    for record, key in [(cpu['terminal'], 'replicas'), (replica, 'status'), (replica, 'name'),
+                        (status, 'containerStatuses'), (status, 'nodeName'), (status, 'startTime'),
+                        (container, 'imageID'), (container, 'restartCount'), (container, 'state'),
+                        (state, 'terminated'), (terminated, 'exitCode'), (terminated, 'startedAt'),
+                        (terminated, 'finishedAt')]:
+        value = record.pop(key)
+        with pytest.raises(ValueError):
+            pilot.release_times(case, cpu, 0)
+        record[key] = value
+    terminated['finishedAt'] = 'invalid'
+    with pytest.raises(ValueError, match='Invalid pilot timestamp: finishedAt'):
+        pilot.release_times(case, cpu, 0)
+
+
+@pytest.mark.parametrize('incomplete', [False, True])
+def test_unregistered_recording_does_not_preview_or_freeze(tmp_path, incomplete):
+    from submit_operand_pilot_modes import freeze_inputs
+    case = pilot.pilot_case(pilot.CASES[0], 'op1128x')
+    recording(case, tmp_path, register=False)
+    error = 'Unregistered operand recording owner'
+    if incomplete:
+        path = case.evidence(tmp_path)['qualification_submission']
+        cpu = json.loads(path.read_bytes())
+        del cpu['terminal']['replicas']
+        timing.write_json(path, cpu)
+        error = 'Missing single pilot replicas entry'
+    for verify in (pilot.inputs, freeze_inputs):
+        with pytest.raises(ValueError, match=error):
+            verify(case, tmp_path)
+    result = preview_slot(case, tmp_path)
+    refusal = json.loads(result.stdout)
+    assert result.returncode == 1 and refusal['registered_recording_owner'] is False
+    assert refusal['preview'] is False and refusal['workers'] == [] and error in refusal['error']
+
+
+def test_report_checks_task_before_selecting_evidence(tmp_path, monkeypatch):
+    from report_fit_screen_inputs import check_pilot_operands
+    case = pilot.pilot_case(pilot.CASES[0], 'op1128a')
+    task = tmp_path / 'task'
+    task.mkdir()
+    for key in ('native_submission', 'native_business', 'native_verified', 'qualification', 'qualification_submission'):
+        shutil.copy2(case.evidence(timing.TASK)[key], task)
+    monkeypatch.chdir(task)
+    _, hashes = check_pilot_operands(case.name, Path('../task'), recording_marker=case.recording_marker)
+    assert hashes['qualification_submission'] == timing.registry.REGISTERED_OPERAND_RECORDING_OWNERS[case.name, case.recording_marker]
+    alias = tmp_path / 'alias'
+    alias.symlink_to(tmp_path, target_is_directory=True)
+    with pytest.raises(ValueError, match='Symlink in local task directory'):
+        check_pilot_operands(case.name, alias/'task', recording_marker=case.recording_marker)
+    sibling_link = tmp_path / 'sibling-link'
+    sibling_link.symlink_to(task, target_is_directory=True)
+    with pytest.raises(ValueError, match='Symlink in local task directory'):
+        check_pilot_operands(case.name, sibling_link/'..'/'task', recording_marker=case.recording_marker)
+    receipt = case.evidence(task)['native_verified']
+    sibling = receipt.rename(task/'sibling.json')
+    receipt.symlink_to(sibling.name)
+    with pytest.raises(ValueError, match='Pilot receipt is a symlink'):
+        check_pilot_operands(case.name, task, recording_marker=case.recording_marker)
+
+
+@pytest.mark.parametrize('name', PROJECTIONS)
+@pytest.mark.parametrize('location', ['task_name', 'tests', 'root', 'internal', 'relative', 'absolute'])
+def test_preview_uses_only_selected_release_directory(tmp_path, relocated, name, location):
+    from operand_pilot_evidence import CheckoutBinding
+    root = relocated.ROOT
+    harness = Path(relocated.__file__).parent
+    case = relocated.get_case(name).operand_window(2, recording_marker='op1128a')
+    task = {'task_name': root / relocated.TASK.name, 'tests': root / 'tests', 'root': root,
+            'internal': root / tmp_path.name}.get(location, tmp_path / 'loose-inputs')
+    task.mkdir(exist_ok=True)
+    cwd = tmp_path / 'cwd'
+    cwd.mkdir()
+    directory = Path('../loose-inputs') if location == 'relative' else task
+    files = case.evidence(relocated.TASK)
+    hashes = {k: timing.sha256(shutil.copy2(files[k], task)) for k in
+              ('native_submission', 'native_business', 'native_verified', 'qualification', 'qualification_submission')}
+    producer = Path(json.loads(files['native_submission'].read_bytes())['receipt_path']).parent
+    binding = CheckoutBinding.for_task(producer, task)
+    assert binding.recorded_source(case.configuration) == str(producer.parents[1] / case.configuration.relative_to(root))
+    assert binding.recorded_receipt(task / files['qualification'].name) == str(producer / files['qualification'].name)
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (relocated.TARGET, harness, root / 'megatron-sim-engine'))))
+    def preview(path):
+        return preview_slot(case, path, harness=harness, cwd=cwd, env=env)
+    result = preview(directory)
+    assert result.returncode == 0, result.stderr
+    plan = json.loads(result.stdout)
+    worker, = plan['workers']
+    assert plan['preview'] is True and worker['inputs_sha256'] == hashes
+    assert plan['registered_recording_owner'] is True and str(task / files['qualification'].name) in worker['child']
+    if location in ('internal', 'relative'):
+        linked_task = tmp_path / 'linked-task'
+        linked_task.symlink_to(task, target_is_directory=True)
+        result = preview(linked_task)
+        assert result.returncode != 0 and 'Symlink in local task directory' in result.stderr
+        local = task / files['native_verified'].name
+        local.write_bytes(local.read_bytes() + b' ')
+        result = preview(task)
+        assert result.returncode != 0 and 'Unbound native business or verifier' in result.stderr
+        local.unlink()
+        local.symlink_to(files['native_verified'])
+        result = preview(task)
+        assert result.returncode != 0 and 'Pilot receipt is a symlink' in result.stderr
+
+
+@pytest.mark.parametrize('fault', ['source_pin', 'child_command', 'foreign_source', 'missing_local', 'metadata_size'])
+def test_relocated_resealed_worker(relocated, edit_local_json, fault):
+    import operand_pilot_bounds as local_pilot
+    case = local_pilot.pilot_case(pilot.CASES[0], 'op1128a')
+    owners = sorted(relocated.TASK.glob(f'{case.prefix}_operand_pilot2_op1128a.cold2_rank*_submission.json'))
+    # Visit the changed slot first so its own source/command validator sees it.
+    path, = [p for p in owners if p.name.endswith('rank0_on_submission.json')]
+    owner = json.loads(path.read_bytes())
+    plan_path = path.with_name(Path(owner['matrix']).name)
+    measurement_path = path.with_name(Path(owner['local_report']).name)
+    plan, result = (json.loads(p.read_bytes()) for p in (plan_path, measurement_path))
+    if fault == 'metadata_size':
+        child = json.loads(result['child_cost_json'])
+        child['metadata_files'][plan['child'][plan['child'].index('--qualification-report') + 1]] += 1
+        result['child_cost_json'] = json.dumps(child)
+        result['worker_cost']['child_sha256'] = hashlib.sha256(result['child_cost_json'].encode()).hexdigest()
+        error = 'verification bytes'
+    else:
+        if fault == 'source_pin':
+            plan['source_sha256'][str(relocated.TARGET / 'pretrain_gpt.py')] = '0' * 64
+            error = 'source freeze'
+        elif fault == 'missing_local':
+            local = Path(plan['child'][3]).with_name('recorded_only.py')
+            plan['source_sha256'][str(local)] = '0' * 64
+            error = 'Missing regular file.*recorded_only'
+        elif fault == 'child_command':
+            plan['child'][3] = '/foreign/target_dense_fake_work.py'
+            error = 'foreign cold singleton plan'
+        else:
+            plan['source_sha256']['/foreign/extra.py'] = '0' * 64
+            error = 'Unmapped frozen source'
+        edit_local_json(plan_path, plan)
+        owner.update(plan, matrix_sha256=relocated.sha256(plan_path))
+        result['plan_sha256'] = owner['matrix_sha256']
+    edit_local_json(measurement_path, result)
+    owner['measurement_sha256'] = relocated.sha256(measurement_path)
+    edit_local_json(path, owner)
+    with pytest.raises(ValueError, match=error):
+        local_pilot.analyze(case, [path, *(p for p in owners if p != path)], sealed_only=True)
+
+
+@pytest.mark.parametrize('name, count', [('dense_te_cp1_s4096_pp4_det', 16), ('dense_te_cp2_s4096_pp4_det', 56)])
+def test_registered_cold2_allocation(name, count, monkeypatch):
+    import operand_pilot_evidence as evidence
+    monkeypatch.setattr(evidence, '_projections', {})
+    registered = timing.registry.resolve_allocation_bounds(timing.registered_policy('allocation-v1')[1][name])
+    units = timing.unit_contract(get_case(name))
+    assert len(units) == count and units.keys() == registered.keys()
+    assert all(0 < unit['minutes'] <= 105 for unit in units.values())
+    # An empty cache must be filled by the canonical analyzer from the sealed owner receipts.
+    (key, digest), = evidence._projections.items()
+    assert key[:2] == (name, 'op1128a') and digest == evidence.projection_digest(registered)
+
+
+@pytest.mark.parametrize('name', ['dense_te_cp2', 'dense_te_cp1_s4096_pp4', 'dense_te_cp2_s4096_pp4',
+                                  'dense_te_cp1_s4096_pp4_l28', 'dense_te_cp2_s4096_pp4_l28'])
+def test_cold2_bounds_do_not_authorize_other_cases(name):
+    assert name not in timing.registered_policy('allocation-v1')[1]
+    with pytest.raises(ValueError, match='no registered per-rank/unit elapsed bound'):
+        timing.prepare_matrix(name, 'unbound')
+
+
+@pytest.mark.parametrize('fault, error', [('digest', 'SHA-256 mismatch'), ('symlink', 'report is a symlink'), ('json', 'Expecting'),
+                                          ('case', 'case or recording marker'),
+                                          ('recording_marker', 'case or recording marker'), ('blockers', 'unblocked'),
+                                          ('allocation_v1', 'non-empty')])
+def test_cold2_registration_rejects_invalid_report(tmp_path, monkeypatch, fault, error):
+    import target_timing_cases as registry
+    name = 'dense_te_cp1_s4096_pp4_det'
+    path = tmp_path / f'target_{name}_operand_pilot2_op1128a_cold2_bounds.json'
+    report = dict(case=name, recording_marker='op1128a', blockers={}, allocation_v1={'rank0/strict': {}})
+    if fault != 'digest':
+        report[fault] = {} if fault == 'allocation_v1' else 'invalid'
+    path.write_text('{' if fault == 'json' else json.dumps(report))
+    digest = timing.sha256(path)
+    if fault == 'digest':
+        path.write_bytes(path.read_bytes() + b'\n')
+    if fault == 'symlink':
+        sibling = path.rename(tmp_path/'valid.json')
+        path.symlink_to(sibling.name)
+    monkeypatch.setattr(registry, 'TASK', tmp_path)
+    with pytest.raises(ValueError, match=error):
+        registry._cold_allocation_bounds(name, digest)
+
+
 @pytest.mark.parametrize('cp', [1, 2])
 def test_registration_compares_entire_canonical_projection(cp, tmp_path, monkeypatch):
     import operand_pilot_evidence as evidence
     case = measurement_case(pilot.CASES[cp - 1]); formal = get_case(case.name)
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     owners = mode_receipts(case, tmp_path, rate=20, gap_ns=(450 if cp == 1 else 1)*S)
     report = pilot.analyze(case, owners, tmp_path)
     monkeypatch.setattr(evidence, '_projections', {})  # first policy read in a different process
@@ -1947,6 +3335,7 @@ def test_cold_registration_reads_exactly_the_charged_pass_at_cap(tmp_path, monke
     from unittest.mock import Mock
     import operand_pilot_evidence as evidence
     case = measurement_case(pilot.CASES[0])
+    monkeypatch.setattr(timing, 'TASK', tmp_path)
     gap = 420.5
     # Place a singleton within half a registration pass of the cap using its actual serialized sizes.
     for _ in range(10):
