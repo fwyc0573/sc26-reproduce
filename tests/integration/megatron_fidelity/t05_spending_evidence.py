@@ -1,18 +1,17 @@
-"""Independent release roots for the Ticket 05 H800 spending screen.
+"""Verify independent releases for the Ticket 05 H800 spending screen.
 
-Only a reviewed code change may register a digest. Neither the acquisition nor
-its caller can nominate a release by hashing their own index. No hardware
-capture or bounds approval for this deterministic screen is currently released.
+Only the separate reviewed allowlists may register a digest. Neither the
+acquisition nor its caller can nominate a release by hashing their own index.
 """
 
 import json
+
+import t05_spending_approvals as approvals
 
 from cp_p2p_protocol import CASE, require
 from target_dense_timing_matrix import sha256
 from target_timing_cases import training_arguments
 
-CAPTURE_RELEASES = frozenset()
-BOUNDS_APPROVALS = frozenset()
 AXES = dict(issue_ms='ms', device_ms='ms', post_lag_ms='ms', traffic_residual_ms='ms', lane_regimes='policy')
 
 
@@ -34,7 +33,8 @@ def document(directory, ref, label):
 
 
 def approved(directory, ref, pins, schema):
-    require(isinstance(ref, dict) and ref.get('sha256') in pins, 'no independently approved ' + schema)
+    require(isinstance(pins, (frozenset, set)) and isinstance(ref, dict) and ref.get('sha256') in pins,
+            'no independently approved ' + schema)
     path = bound_path(directory, ref, schema)
     value = json.loads(path.read_bytes())
     require(
@@ -46,7 +46,7 @@ def approved(directory, ref, pins, schema):
 
 
 def deterministic_capture(directory, ref, case, rows, sidecars):
-    root, release = approved(directory, ref, CAPTURE_RELEASES, 't05-deterministic-capture-v1')
+    root, release = approved(directory, ref, approvals.CAPTURE_RELEASES, 't05-deterministic-capture-v1')
     plan = document(root, release.get('plan'), 'original capture registration')
     qualification = document(root, release.get('qualification'), 'original capture qualification')
     business = document(root, release.get('business'), 'original capture business receipt')
@@ -121,7 +121,7 @@ def deterministic_capture(directory, ref, case, rows, sidecars):
 def approved_axes(directory, index):
     """A reviewer attests coverage and scope; reopen the exact producer receipts they reviewed."""
     root, manifest = approved(
-        directory, index.get('bounds_approval'), BOUNDS_APPROVALS, 't05-approved-bounds-v1'
+        directory, index.get('bounds_approval'), approvals.BOUNDS_APPROVALS, 't05-approved-bounds-v1'
     )
     require(
         isinstance(manifest.get('axes'), dict) and manifest['axes'].keys() == AXES.keys(),

@@ -17,7 +17,10 @@ from cp_p2p_protocol import (
     C,
     D,
     CASE,
+    ClockMap,
     SIMULTANEITY_REJECTIONS,
+    WARM_EXCUSABLE_REJECTIONS,
+    capture_policy,
     matched_skew_policy,
     matched_skew_cells,
     matched_skew_cell,
@@ -29,6 +32,8 @@ from cp_p2p_protocol import (
     SIZE,
     SPREAD_NS,
     interval,
+    profile_poll_errors,
+    verify_tokens,
     require,
     schedule,
     service_interval,
@@ -37,6 +42,7 @@ from simulate_trace_step import _run_scheduler, nccl_comm
 from src.core.context_attention import ForwardLanes, matched_posts
 from target_dense_timing_matrix import TASK, sha256, write_json
 from target_timing_cases import get_case
+import t05_spending_approvals as approvals
 import t05_spending_evidence as evidence
 
 
@@ -65,6 +71,18 @@ def bounds(v, name, *, signed=False):
     return v
 
 
+def exact_json_equal(a, b):
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(type(k) is str and exact_json_equal(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(exact_json_equal(x, y) for x, y in zip(a, b))
+    if isinstance(a, float):
+        return math.isfinite(a) and a == b
+    return type(a) in (bool, int, str, type(None)) and a == b
+
+
 def reopen_analysis(index_dir, ref, report):
     """A JSON export alone is not a hardware observation. Reopen its registered originals."""
     from analyze_cp_p2p_benchmark import analyze
@@ -80,12 +98,129 @@ def reopen_analysis(index_dir, ref, report):
         'registered hardware acquisition',
     )
     rebuilt = analyze(directory, ref['plan_sha256'])
-    needed(json.loads(json.dumps(rebuilt)) == report, 'analysis reproduced from original profiles')
+    needed(exact_json_equal(json.loads(json.dumps(rebuilt)), report), 'analysis reproduced from original profiles')
+
+
+def validate_work_identity(ep, rank):
+    """Bind the two Work calls to this rank's PG and consuming streams."""
+    def physical(obj, key):
+        require(isinstance(obj, dict), 'missing Work target')
+        value = obj.get(key)
+        require(type(value) is int and 0 <= value < 0xffffffff, 'invalid Work ' + key)
+        return value
+
+    def target(obj):
+        ctx, dev, stream = (physical(obj, k) for k in ('context', 'device', 'stream'))
+        require(dev == rank, 'Work target differs from scheduled device')
+        return ctx, dev, stream
+
+    def available(v):
+        return v is not None and not (type(v) is int and v == 0xffffffff)
+
+    chain = ep.get('completion')
+    require(isinstance(chain, dict) and all(isinstance(chain.get(k), dict) for k in ('record', 'wait')),
+            'missing Work record or wait')
+    rec, wait = chain['record'], chain['wait']
+    ready, use = ep['ready'], ep['consumer']
+    require(isinstance(ep.get('kernels'), list) and ep['kernels'], 'missing Work kernels')
+    pg = target(rec)
+    dest = target(wait)
+    require(all(target(k) == pg for k in ep['kernels']), 'Work record differs from SendRecv kernel target')
+    require(dest == target(use) and pg[:2] == dest[:2] == target(ready)[:2] and
+            len({pg[2], dest[2], ready['stream']}) == 3, 'Work wait differs from consuming target')
+    event = physical(wait, 'event')
+    correlations = [k.get('corr') for k in [ready, *ep['kernels'], use]]
+    instances = set()
+    for observation, where, op in ((rec, pg, 'EventRecordWithFlags'), (wait, dest, 'StreamWaitEvent')):
+        call = observation.get('call')
+        require(isinstance(call, dict) and isinstance(call.get('name'), str) and op in call['name'] and
+                type(call.get('result')) is int and call['result'] == 0 and
+                all(type(call.get(k)) is int for k in ('start', 'end', 'tid')) and 0 < call['start'] <= call['end'], 'missing successful Work ' + op)
+        for key, expected in zip(('context', 'device', 'stream', 'event'), (*where, event)):
+            if available(call.get(key)):
+                require(physical(call, key) == expected, 'contradictory Work API ' + key)
+        if available(call.get('instance')):
+            instances.add(physical(call, 'instance'))
+        correlations.append(call.get('corr'))
+    producer, consumer = rec['call'], wait['call']
+    require(producer['tid'] == consumer['tid'] and producer['start'] >= max(k['api_end'] for k in ep['kernels'])
+            and producer['end'] <= consumer['start'], 'unordered or foreign Work calls')
+    require(len(instances) <= 1, 'contradictory Work API recording instance')
+    require(all(type(c) is int and c > 0 for c in correlations) and len(set(correlations)) == len(correlations),
+            'invalid or reused Work/kernel correlation')
+
+
+def validate_profile_service(ep, trial, *, stratum):
+    if 'rejected' in ep:
+        require(isinstance(ep['rejected'], str) and trial < 0 and
+                all(clause in WARM_EXCUSABLE_REJECTIONS for clause in ep['rejected'].split('; ')),
+                'invalid profile endpoint rejection')
+        return
+    post = interval(ep['post'], 'effective post')
+    release = interval(ep['release'], 'usable release')
+    require(post[0] <= release[1], 'release precedes effective post')
+    ht = ep['host_timing']
+    require(ht['batch_entry_ns'] <= post[1], 'batch entry follows effective post')
+    require(post[1] <= ht['eligible'], 'effective post follows profile eligibility')
+    witnesses = ep.get('post_upper_witness_ns')
+    require(isinstance(witnesses, dict) and witnesses.keys() == {'host', 'device', 'eligible', 'submission_fence'}
+            and all(type(t) is int for t in witnesses.values()), 'invalid effective-post witnesses')
+    require(type(ht['eligible']) is int and witnesses['eligible'] == ht['eligible'],
+            'effective-post witness differs from RAW eligibility')
+    require(post[1] == min(witnesses.values()), 'effective post differs from minimum witness')
+    require(post[0] <= release[0] <= ht['sync_return_ns'], 'release outside profile post and sync return')
+    require(isinstance(ep.get('device'), list), 'missing profile device intervals')
+    for span in ep['device']:
+        lo, hi = interval(span, 'kernel interior')
+        require(ht['batch_entry_ns'] <= lo < hi <= release[0], 'kernel interior outside profile batch and release')
+    spans = ep['device']
+    directed = stratum in (A, B)
+    require(stratum in (A, B, C, D) and len(spans) <= (1 if directed else 2), 'too many kernel interiors for stratum')
+    kernels = ep.get('kernels')
+    require(isinstance(kernels, list) and 1 <= len(kernels) <= (1 if directed else 2)
+            and len(spans) <= len(kernels), 'invalid kernel evidence for profile interiors')
+    correlations, targets = set(), set()
+    for k in kernels:
+        require(isinstance(k, dict) and k.get('kind') == 'kernel' and isinstance(k.get('kernel'), str)
+                and k['kernel'].partition('(')[0] == 'ncclDevKernel_SendRecv'
+                and type(k.get('corr')) is int and k['corr'] > 0 and k['corr'] not in correlations
+                and all(type(k.get(t)) is int and 0 <= k[t] < 0xffffffff for t in ('context', 'device', 'stream'))
+                and all(type(k.get(t)) is int for t in ('api_start', 'api_end', 'start_ns', 'end_ns'))
+                and k['api_start'] <= k['api_end'] and k['api_start'] <= k['start_ns'] < k['end_ns'],
+                'invalid or duplicate SendRecv kernel evidence')
+        correlations.add(k['corr'])
+        targets.add((k['context'], k['device'], k['stream']))
+    require(len(targets) == 1, 'SendRecv kernels on different targets')
+    if len(kernels) == 1 and spans:
+        require(witnesses['device'] == spans[0][0], 'device witness contradicts kernel interior')
+    else:
+        # A collapsed interior hides its start from the JSON interval list. Replay
+        # the producer's map for every raw kernel, including the collapsed one.
+        require(len({(k['start_ns'], k['end_ns']) for k in kernels}) == len(kernels), 'duplicate kernel interval')
+        try:
+            anchors = [(a, b, b + lo) for a, b, lo, hi in ep['host_anchors'] if b + lo == a + hi]
+            require(len(anchors) == len(ep['host_anchors']) == 4, 'invalid kernel clock anchors')
+            clock = ClockMap(anchors, ep['raw_resolution_ns'])
+            cal = ep['calibration']
+            clock.calibrate([cal['cal0'], cal['cal1']], [cal['held']])
+            mapped = [[clock.gpu(k['start_ns'])[1], clock.gpu(k['end_ns'])[0]] for k in kernels]
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError('invalid kernel calibration: ' + str(exc)) from exc
+        require(spans == [s for s in mapped if s[0] < s[1]] and witnesses['device'] == max(s[0] for s in mapped),
+                'device witness contradicts kernel interior')
+    start = interval(ep['gather_start_ns'], 'gather start')
+    require(release[0] <= start[1] <= release[1] and start[0] <= release[1] and ht['batch_entry_ns'] <= start[1],
+            'gather start outside batch or release bounds')
+    errors = list(profile_poll_errors(ht, release, work_upper_ns=start[1]))
+    require(not errors, '; '.join(errors))
 
 
 def check_acquisition(report):
     """An H800 price cannot come from the smaller CPU fixture or a cherry-picked wave."""
-    from analyze_cp_p2p_benchmark import completeness, wave_outcome
+    from analyze_cp_p2p_benchmark import (
+        completeness, probe_qualification, rank_records, validate_mode_chronology,
+        validate_query, validate_rendezvous, wave_incomplete, wave_outcome,
+    )
 
     needed(
         report.get('format') == 't05-p2p-analysis-v1'
@@ -93,37 +228,61 @@ def check_acquisition(report):
         and len(report.get('inventory_sha256', '')) == 64,
         'frozen hardware analysis',
     )
-    needed(all(type(report.get(k)) is type(v) and report[k] == v for k, v in matched_skew_policy().items()),
+    needed(all(exact_json_equal(report.get(k), v) for k, v in matched_skew_policy().items()),
            'registered matched-skew policy')
+    needed(exact_json_equal(report.get('capture_policy'), capture_policy()), 'registered capture policy')
     actual = report.get('waves', [])
     expected = list(schedule())
     needed(len(actual) == len(expected), 'full preregistered hardware schedule')
     directed = []
     grouped = []
     for spec, w in zip(expected, actual):
-        needed(all(w.get(k) == v for k, v in spec.items()), 'registered wave identity')
-        needed(w.get('incomplete') is False, 'complete trace slots including warmups')
-        if spec['trial'] < 0:
-            continue
+        needed(not wave_incomplete(w), 'complete trace slots including warmups')
+        needed(all(exact_json_equal(w.get(k), v) for k, v in spec.items()), 'registered wave identity')
         ranks = {r for pair in spec['groups'] for r in pair}
-
-        def endpoints(field):
-            items = {int(k): v for k, v in w[field].items()}
-            needed(items.keys() == ranks, 'scheduled endpoints')
-            return items
-
-        outcome = wave_outcome(spec, endpoints('endpoints'), endpoints('minimal'))
-        for field in ('rejected', 'rows', 'common_device_ns'):
-            needed((field in w) == (field in outcome) and w.get(field) == outcome.get(field),
-                   'reproduced retained wave outcome')
-        if 'rows' in outcome:
+        try:
+            eps, controls = (rank_records(w[field]) for field in ('endpoints', 'minimal'))
+            require(eps.keys() == controls.keys() == ranks, 'scheduled endpoints')
+            profiled = {r: ep['host_timing'] for r, ep in eps.items()}
+            for mode, active in (('minimal', controls), ('profile', profiled)):
+                for row in active.values():
+                    validate_query(row, mode, spec['trial'], analyzed=(mode == 'minimal'))
+                validate_rendezvous(rank_records(w['rendezvous'][mode]), active,
+                                    require_clock_bounds=(mode == 'profile'))
+            for r, control in controls.items():
+                require('rejected' not in control, 'invalid minimal control rejection')
+                reads = spec['stratum'] in (C, D) or r % 2 != spec['orientation']
+                verify_tokens(control['token'], spec['wave_id'], (r ^ 1) if reads else r)
+            for r, ep in eps.items():
+                validate_profile_service(ep, spec['trial'], stratum=spec['stratum'])
+                if 'rejected' not in ep or any(k in ep for k in ('completion', 'kernels', 'consumer', 'ready')):
+                    validate_work_identity(ep, r)
+            outcome = wave_outcome(spec, eps, controls)
+            if outcome.get('incomplete'):
+                raise ValueError('unexcused wave rejection: ' + outcome['rejected'])
+            if 'rejected' in outcome and not any('rejected' in v for v in (*eps.values(), *controls.values())):
+                require(spec['stratum'] in (B, D) and outcome['rejected'] in SIMULTANEITY_REJECTIONS,
+                        'unexcused wave rejection: ' + outcome['rejected'])
+        except (KeyError, ValueError, TypeError) as exc:
+            raise MissingBound(f"missing measured bound: wave {w['wave_id']} evidence: {exc}") from exc
+        for field in ('rejected', 'rows', 'common_device_ns', 'minimal_comparison'):
+            needed((field in w) == (field in outcome) and exact_json_equal(w.get(field), outcome.get(field)),
+                   'reproduced scheduled wave outcome')
+        if spec['trial'] >= 0 and 'rows' in outcome:
             (directed if spec['stratum'] in (A, B) else grouped).extend(outcome['rows'])
+    for mode in ('minimal', 'profile'):
+        violations = validate_mode_chronology(actual, mode)
+        if violations:
+            raise MissingBound('missing measured bound: ' + violations[0][1])
     complete, cells = completeness(actual, MIN_SIMULTANEOUS_PER_CELL)
-    needed(complete and report.get('simultaneous_cells') == cells
-           and report.get('min_simultaneous_per_cell') == MIN_SIMULTANEOUS_PER_CELL
-           and report.get('max_post_spread_ns') == SPREAD_NS, 'registered four-pair simultaneity accounting')
+    qualification = probe_qualification(actual)
+    needed(qualification['passed'] is True and exact_json_equal(report.get('probe_qualification'), qualification)
+           and report.get('complete') is True, 'reproduced probe qualification and complete acquisition')
+    needed(complete is True and exact_json_equal(report.get('simultaneous_cells'), cells)
+           and exact_json_equal(report.get('min_simultaneous_per_cell'), MIN_SIMULTANEOUS_PER_CELL)
+           and exact_json_equal(report.get('max_post_spread_ns'), SPREAD_NS), 'registered four-pair simultaneity accounting')
     needed(
-        report['directed']['trials'] == directed and report['grouped'] == grouped,
+        exact_json_equal(report['directed']['trials'], directed) and exact_json_equal(report['grouped'], grouped),
         'unmodified analysis trial export',
     )
 
@@ -547,7 +706,8 @@ def skew_missing(diagnostics, registration, coverage):
 def evaluate(report, data, run, *, critical=True):
     if report.get('domain') == 'H800_SXM':
         needed(
-            isinstance(data, ScreenInputs) and data.approval_sha256 in evidence.BOUNDS_APPROVALS,
+            isinstance(data, ScreenInputs) and isinstance(approvals.BOUNDS_APPROVALS, (frozenset, set))
+            and data.approval_sha256 in approvals.BOUNDS_APPROVALS,
             'independently reviewed hardware bounds',
         )
     coverage = data._traffic_coverage if isinstance(data, ScreenInputs) else ()
@@ -693,7 +853,8 @@ def evaluate(report, data, run, *, critical=True):
     graph_case = getattr(run, 'graph_case', None)
     if data['domain'] == 'H800_SXM' and graph_case == CASE:
         needed(
-            getattr(run, 'capture_release_sha256', None) in evidence.CAPTURE_RELEASES,
+            isinstance(approvals.CAPTURE_RELEASES, (frozenset, set))
+            and getattr(run, 'capture_release_sha256', None) in approvals.CAPTURE_RELEASES,
             'deterministic capture release',
         )
     return dict(

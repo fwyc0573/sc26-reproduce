@@ -12,9 +12,40 @@ import pytest
 H = Path(__file__).resolve().parents[2] / 'integration/megatron_fidelity'
 sys.path.insert(0, str(H))
 import cp_p2p_protocol as p
+import t05_spending_approvals as approvals
 from analyze_cp_p2p_benchmark import assemble
 from context_readiness import transport_statistics, transport_trials
 import evaluate_t05_transport_sensitivity as screen
+
+
+def control(slot, src, trial, *, mode='minimal', eligible=300, query=999, after=16_999):
+    # Synthetic RAW evidence; minimal normally reaches True *after* its selected negative.
+    limit = p.probe_limit(mode, trial)
+    polls = [[query, False]] if limit else []
+    if limit > 1:
+        polls.append([query + p.PROBE_SPACING_NS, True])
+    completed = polls[-1][1] if polls else None
+    return dict(token=p.tokens(slot, src), span_ns=[0, after], batch_entry_ns=1, batch_return_ns=2,
+                eligibility_path='query_true' if mode == 'minimal' else 'profile_synchronize', eligible=eligible,
+                gather_enqueued_ns=eligible, probe_start_ns=query, polls=polls, poll_count=len(polls),
+                query=query if limit else None, completed=completed, sync_entry_ns=polls[-1][0] if polls else query,
+                sync_return_ns=after, stop_reason='completed' if completed else 'budget_exhausted' if limit else 'no_poll_control')
+
+
+def shift_control(row, delta):
+    """Translate an entire local observation without changing durations or polling exposure."""
+    for key in ('batch_entry_ns', 'batch_return_ns', 'eligible', 'gather_enqueued_ns', 'probe_start_ns',
+                'query', 'sync_entry_ns', 'sync_return_ns'):
+        if row[key] is not None:
+            row[key] += delta
+    row['span_ns'] = [t + delta for t in row['span_ns']]
+    row['polls'] = [[t + delta, done] for t, done in row['polls']]
+    return row
+
+
+def rendezvous_record(deadline=0, barrier=None):
+    return dict(deadline_ns=deadline, receipt_ns=deadline-1, spin_exit_ns=deadline, receipt_slack_ns=1,
+                deadline_missed=False, spin_late_ns=0, measure_barrier_exit_ns=deadline + 1_000_000 if barrier is None else barrier)
 
 
 def acquisition():
@@ -28,9 +59,9 @@ def acquisition():
         for pair in spec['groups']:
             for r in pair:
                 src = r ^ 1 if regime in (p.C, p.D) or r % 2 != orientation else r
-                eps[r] = dict(post=[0, 100], release=[duration, duration + 100], device=[[1000, duration - 1000]])
-                controls[r] = dict(token=p.tokens(slot, src), span_ns=[0, duration + 100], query=duration - 50,
-                                   eligible=100, completed=False)
+                eps[r] = dict(incomplete=False, post=[0, 100], release=[duration, duration + 100], device=[[1000, duration - 1000]])
+                controls[r] = dict(control(slot, src, spec['trial'], eligible=100,
+                                           query=duration - p.PROBE_SPACING_NS - 50, after=duration + 100), incomplete=False)
         rows = assemble(spec, eps, controls)
         wave = dict(spec, rows=rows, endpoints=eps, minimal=controls, incomplete=False)
         if regime in (p.B, p.D):
@@ -227,7 +258,13 @@ def test_plan_parity_and_schedule():
     assert result == subprocess.check_output([py310, *args])
     plan = json.loads(result)
     assert plan['min_simultaneous_per_cell'] == 8 and plan['max_post_spread_ns'] == 250_000
-    assert p.matched_skew_policy().items() <= plan.items()
+    assert p.matched_skew_policy().items() <= plan.items() and plan['capture_policy'] == p.capture_policy()
+    for path in [Path(__file__).resolve(), *(H / name for name in (
+        'cp_p2p_benchmark.py', 'analyze_cp_p2p_benchmark.py', 'cp_p2p_protocol.py', 'submit_cp_p2p_benchmark.py',
+        'run_cp_p2p_benchmark.py', 'evaluate_t05_transport_sensitivity.py', 't05_spending_evidence.py'))]:
+        assert plan['source_sha256'][str(path)] == screen.sha256(path)
+    assert str(H / 't05_spending_approvals.py') not in plan['source_sha256']
+    assert 'TORCH_NCCL_USE_COMM_NONBLOCKING=0' in plan['recipe']
     assert plan['gpu'] == 8 and plan['quota'] == 'codesign' and plan['elements'] * 2 == 33554432
     assert plan['transport_policy'] == p.TARGET_TRANSPORT and '${!NCCL_@}' in plan['recipe']
     assert 'umask 022' in plan['recipe'] and len(plan['waves']) == 675
@@ -303,6 +340,8 @@ def trace_endpoint(db, fault=None, rank=3, *, raw_only=False, stratum=p.A, nccl_
         cal1=(5320, 5400),
         clock3=(5410, 5412),
     )
+    if fault == 'held':  # leave room for an ordered but contradictory held-out RAW bracket
+        scopes.update(cal1=(5520, 5600), clock3=(5610, 5612))
     order = p.operation_order(rank, stratum, 0)
     for i, op in enumerate(order):
         scopes['issue.' + op] = (245 + i * 8, 252 + i * 8)
@@ -357,7 +396,7 @@ def trace_endpoint(db, fault=None, rank=3, *, raw_only=False, stratum=p.A, nccl_
     )
     kernel(405, 410, 5100, 5120, 13, 'indexSelect')
     if fault == 'held':
-        raw['probes']['held'] = [9000, 9030]
+        raw['probes']['held'] = [5500, 5530]
     if fault == 'other work':
         kernel(180, 182, 290, 299, 22, 'add_kernel')
     if raw_only:
@@ -400,7 +439,7 @@ def test_analyzer_keeps_failed_simultaneous_wave():
     for r in (6, 7):
         eps[r].update(post=[350000, 350100], release=[650000, 650100])
     clean = {
-        r: dict(token=p.tokens(12, r - r % 2), span_ns=[0, 300000], query=1000, eligible=300, completed=False)
+        r: control(12, r - r % 2, 4, after=300_000)
         for r in range(8)
     }
     out = wave_outcome(wave, eps, clean)
@@ -444,16 +483,21 @@ def fixture_topology():
     return '\n'.join(rows) + '\n'
 
 
-def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warmup=False, nvml_map=tuple(range(8)),
-                channels=2):
+def after_barrier(ns):
+    """Place a profile fixture timestamp after the registered 5 ms deadline lead."""
+    return 10_000 + p.DEADLINE_LEAD_NS + ns
+
+
+def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, first_trial=0, first_pair_only=False,
+                nvml_map=tuple(range(8)), channels=2, source_plan=None, bidirectional=False):
     from contextlib import closing
     from target_dense_timing_matrix import sha256
     import submit_cp_p2p_benchmark as submit
 
-    wave = dict(wave_id=0, groups=list(map(list, p.PAIRS)), stratum=p.B, repetition=0, orientation=0, trial=-1 if warmup else 0)
+    wave = dict(wave_id=0, groups=list(map(list, p.PAIRS)), stratum=p.D if bidirectional else p.B, repetition=0, orientation=0, trial=first_trial)
     plan = dict(
         waves=[wave, dict(wave, wave_id=1, trial=1)] if two_waves else [wave],
-        marker='sql-fixture',
+        marker='sql-fixture', capture_policy=p.capture_policy(),
         **p.matched_skew_policy(),
         min_simultaneous_per_cell=1,  # the mocked registration has only one or two waves
         transport_policy=p.TARGET_TRANSPORT,
@@ -461,25 +505,76 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
         source_sha256={'fixture.so': 'a' * 64},
         modes=['minimal', 'profile'],
     )
-    monkeypatch.setattr(submit, 'plan', lambda marker: plan)
+    if first_pair_only:
+        wave.update(groups=[[0, 1]], stratum=p.C if bidirectional else p.A)
+
+    def fixture_plan(marker):
+        hashes = source_plan(marker)['source_sha256'] if source_plan else {}
+        return dict(plan, source_sha256={**hashes, **plan['source_sha256']})
+
+    monkeypatch.setattr(submit, 'plan', fixture_plan)
+    # This 1–2 slot SQLite fixture isolates profile reconstruction; it has no matched warmup trials.
+    # The full schedule tests below exercise the actual qualification and its failure gate.
+    monkeypatch.setattr('analyze_cp_p2p_benchmark.probe_qualification', lambda _: dict(passed=True))
 
     def save(name, value):
         (tmp_path / name).write_text(json.dumps(value))
 
-    save('plan.json', plan)
+    save('plan.json', fixture_plan(plan['marker']))
     digest = sha256(tmp_path / 'plan.json')
     for rank in range(8):
         with closing(sqlite3.connect(tmp_path / f'rank{rank}.sqlite')) as db:
-            raw = trace_endpoint(db, rank=rank, raw_only=True, nccl_pairs=True)
+            raw = trace_endpoint(db, rank=rank, raw_only=True, nccl_pairs=True, stratum=wave['stratum'])
+            # CUDA ordinals are independent of the export row IDs and the NVML ordering.
+            db.execute('alter table TARGET_INFO_GPU add column cuDevice')
+            db.executemany('update TARGET_INFO_GPU set cuDevice=? where uuid=?',
+                           [(r, f'ID{gpu}') for r, gpu in enumerate(nvml_map)])
+            # Baseline uses the unshifted marker ranges; its correlations are distinct from every trial.
+            baseline = dict(anchors=raw['anchors'].copy(), probes=raw['probes'].copy())
+            prefix = f't05:{rank}:0:'
+            db.execute("insert into NVTX_EVENTS select start,end,globalTid,replace(text,?,?) "
+                       "from NVTX_EVENTS where substr(text,?) in "
+                       "('clock0','cal0','clock1','clock2','held','cal1','clock3')",
+                       (prefix, f't05:{rank}:baseline:', len(prefix) + 1))
+            for table, fields in {
+                'RUNTIME': 'start,end,globalTid,8000+correlationId%1000,nameId,returnValue',
+                'KERNEL': 'start,end,streamId,globalPid,8000+correlationId%1000,shortName,deviceId,contextId',
+            }.items():
+                db.execute(f'insert into CUPTI_ACTIVITY_KIND_{table} select {fields} from CUPTI_ACTIVITY_KIND_{table} '
+                           'where correlationId in (15,20,5225,5230,5325,5330)')
+            db.executemany('insert into StringIds values(?,?)', [(8, 'cudaStreamSynchronize'), (9, 'cudaEventQuery')])
+            pid = (100 + rank) << 24
+            for corr, a, b, name, result, stream, event in (
+                (5050, 430, 480, 8, 0, 7, 0xffffffff), (5092, 5092, 5104, 9, 600, 0xffffffff, 2),
+                (5114, 5114, 5140, 8, 0, 13, 0xffffffff),
+            ):
+                db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?)',
+                           (a, b, pid + 100 + rank, corr, name, result))
+                db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(?,?,?,?,?)',
+                           (1, event, stream, pid, corr))
+            for table in ('NVTX_EVENTS', 'CUPTI_ACTIVITY_KIND_RUNTIME', 'CUPTI_ACTIVITY_KIND_KERNEL'):
+                where = "text like 't05:%:0:%'" if table == 'NVTX_EVENTS' else 'correlationId < 8000'
+                shift = 'case when start >= 200 then ? else 10000 end'
+                db.execute(f'update {table} set start=start+{shift},end=end+{shift} where {where}',
+                           (after_barrier(0), after_barrier(0)))
+            for name, t in raw['anchors'].items():
+                raw['anchors'][name] = t + (10_000 if name in ('clock0', 'clock1') else after_barrier(0))
+            for name, ts in raw['probes'].items():
+                raw['probes'][name] = [t + (10_000 if name == 'cal0' else after_barrier(0)) for t in ts]
             if two_waves:
                 for table, fields in {
-                    'NVTX_EVENTS': f"start+10000,end+10000,globalTid,replace(text,'t05:{rank}:0:','t05:{rank}:1:')",
-                    'CUPTI_ACTIVITY_KIND_RUNTIME': 'start+10000,end+10000,globalTid,correlationId+10000,nameId,returnValue',
-                    'CUPTI_ACTIVITY_KIND_KERNEL': 'start+10000,end+10000,streamId,globalPid,correlationId+10000,shortName,deviceId,contextId',
+                    'NVTX_EVENTS': f"start+10000000,end+10000000,globalTid,replace(text,'t05:{rank}:0:','t05:{rank}:1:')",
+                    'CUPTI_ACTIVITY_KIND_RUNTIME': 'start+10000000,end+10000000,globalTid,correlationId+10000,nameId,returnValue',
+                    'CUPTI_ACTIVITY_KIND_KERNEL': 'start+10000000,end+10000000,streamId,globalPid,correlationId+10000,shortName,deviceId,contextId',
                     'CUPTI_ACTIVITY_KIND_CUDA_EVENT': 'contextId,deviceId,streamId,globalPid,correlationId+10000',
                     'CUPTI_ACTIVITY_KIND_SYNCHRONIZATION': 'contextId,eventId,streamId,globalPid,correlationId+10000',
                 }.items():
-                    db.execute(f'insert into {table} select {fields} from {table}')
+                    where = "text like 't05:%:0:%'" if table == 'NVTX_EVENTS' else 'correlationId < 8000'
+                    db.execute(f'insert into {table} select {fields} from {table} where {where}')
+            if first_pair_only and rank > 1:
+                db.execute('delete from NVTX_EVENTS where text like ?', (f't05:{rank}:0:%',))
+                for table in ('RUNTIME', 'KERNEL', 'CUDA_EVENT', 'SYNCHRONIZATION'):
+                    db.execute(f'delete from CUPTI_ACTIVITY_KIND_{table} where correlationId < 8000')
             db.commit()
         (tmp_path / f'rank{rank}.nsys-rep').write_bytes(b'synthetic inventory object')
         gpu, peer = nvml_map[rank], nvml_map[rank ^ 1]
@@ -497,8 +592,9 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
                     'CUDA_DEVICE_MAX_CONNECTIONS': '1',
                     'TORCH_NCCL_BLOCKING_WAIT': None,
                     'NCCL_BLOCKING_WAIT': None,
+                    'TORCH_NCCL_USE_COMM_NONBLOCKING': '0',
                 },
-                blocking_wait=False,
+                blocking_wait=False, nccl_options_blocking=-2147483648,
                 high_priority=False,
                 device='H800',
                 capability=[9, 0],
@@ -517,30 +613,37 @@ def sql_capture(tmp_path, monkeypatch, bad_token=False, two_waves=False, *, warm
                 transport=p.TARGET_TRANSPORT['environment'],
                 transport_policy=p.TARGET_TRANSPORT['name'],
                 nccl_debug_file=f'{mode}.nccl.%h.%p.log',
-                affinity=[1],
+                affinity=(aff := p.affinity_request([[0, i, [i, i + 16]] for i in range(16)], rank)),
             )
-            control = dict(
-                raw,
-                span_ns=[0, 6999],
-                eligible=300,
-                query=999,
-                completed=False,
-                token=p.tokens(0, rank - rank % 2),
-            )
-            if bad_token and rank == 3 and mode == 'profile':
-                control['token'][2] = p.POISON
-            waves = {'0': control}
-            if two_waves:
-                waves['1'] = dict(
-                    control,
-                    token=p.tokens(1, rank - rank % 2),
-                    anchors={n: t + 10000 for n, t in raw['anchors'].items()},
-                    probes={n: [t + 10000 for t in v] for n, v in raw['probes'].items()},
-                )
-            save(
-                f'{mode}-{rank}.json',
-                dict(mode=mode, registration=digest, settings=setting, waves=waves),
-            )
+            masks = {str(pid): aff['requested'], str(pid + 1000): aff['helpers']}
+            aff.update(applied=aff['requested'], helpers_applied=aff['helpers'], threads_before=masks, threads_after=masks)
+            waves, rdv = {}, {}
+            for spec in plan['waves']:
+                slot = spec['wave_id']
+                shift = slot * 10_000_000
+                src = rank ^ 1 if bidirectional else rank - rank % 2
+                row = control(slot, src, spec['trial'], mode=mode)
+                deadline = 0
+                if mode == 'profile':
+                    deadline = after_barrier(250)  # creation follows the pre-barrier clock1
+                    row = control(slot, src, spec['trial'], mode=mode, eligible=600, query=5190, after=5250)
+                    row.update(span_ns=[280, 5250], batch_entry_ns=345, batch_return_ns=475, gather_enqueued_ns=520,
+                               sync_entry_ns=5210)
+                shift_control(row, after_barrier(shift) if mode == 'profile' else shift)
+                if mode == 'profile':
+                    row.update(anchors={n: t + shift for n, t in raw['anchors'].items()},
+                               probes={n: [t + shift for t in v] for n, v in raw['probes'].items()})
+                else:
+                    row.update(anchors={}, probes={})
+                if bad_token and rank == 3 and mode == 'profile' and slot == 0:
+                    row['token'][2] = p.POISON
+                if list(p.PAIRS[rank // 2]) in spec['groups']:
+                    waves[str(slot)] = row
+                rdv[str(slot)] = rendezvous_record(shift + deadline, after_barrier(shift + 5295) if mode == 'profile' else None)
+            record = dict(mode=mode, registration=digest, settings=setting, waves=waves, rendezvous=rdv)
+            if mode == 'profile':
+                record['baseline_calibration'] = baseline
+            save(f'{mode}-{rank}.json', record)
     inventory = {path.name: sha256(path) for path in tmp_path.iterdir()}
     save(
         'inventory.json',
@@ -571,6 +674,8 @@ def test_reopen_sql_inventory(tmp_path, monkeypatch, bad_token):
     exported = json.loads(json.dumps(result))
     reference = dict(path='.', inventory_sha256=result['inventory_sha256'], plan_sha256=digest)
     screen.reopen_analysis(tmp_path, reference, exported)
+    with pytest.raises(screen.MissingBound, match='original profiles'):
+        screen.reopen_analysis(tmp_path, reference, dict(exported, complete=int(exported['complete'])))
     exported['complete'] = not exported['complete']
     with pytest.raises(screen.MissingBound, match='original profiles'):
         screen.reopen_analysis(tmp_path, reference, exported)
@@ -1088,8 +1193,8 @@ def test_nccl_bus_placement(tmp_path, monkeypatch, modes, ranks, reason):
     ('drop table TARGET_INFO_GPU', 'cannot read'),
     ("delete from TARGET_INFO_GPU where uuid='ID2'", 'UUID/busLocation'),
     ("insert into TARGET_INFO_GPU select * from TARGET_INFO_GPU where uuid='ID2'", 'duplicate'),
-    ("insert into TARGET_INFO_GPU values (99,'H800',' gpu-id2 ','0000:f7:00.0')", 'duplicate'),
-    ("insert into TARGET_INFO_GPU values (99,'H800','other','0000:4e:00.0')", 'duplicate'),
+    ("insert into TARGET_INFO_GPU(id,name,uuid,busLocation) values (99,'H800',' gpu-id2 ','0000:f7:00.0')", 'duplicate'),
+    ("insert into TARGET_INFO_GPU(id,name,uuid,busLocation) values (99,'H800','other','0000:4e:00.0')", 'duplicate'),
     ("update TARGET_INFO_GPU set uuid=null where uuid='ID2'", 'empty or duplicate'),
     *[(f"update TARGET_INFO_GPU set busLocation={location} where uuid='ID2'", 'invalid TARGET_INFO_GPU busLocation')
       for location in ("'4e000'", "'0000:4e:20.0'", "'0000:4e:00.8'", 'null')],
@@ -1200,7 +1305,11 @@ def test_missing_wave_preserved(tmp_path, monkeypatch, missing, reason):
     out = analyze(tmp_path, plan)
     bad, good = out['waves']
     assert bad['wave_id'] == 0 and bad['incomplete'] and 'r3: ' + reason in bad['rejected']
-    assert not out['complete'] and good == before['waves'][1] and out['directed']['trials'] == good['rows']
+    assert not out['complete']
+    if missing == 'minimal':  # no end time with which to verify the next receipt
+        assert good['incomplete'] and 'minimal chronology' in good['rejected'] and not out['directed']['trials']
+    else:
+        assert good == before['waves'][1] and out['directed']['trials'] == good['rows']
     with pytest.raises(screen.MissingBound, match='complete matched'):
         screen.transport(out)
 
@@ -1414,7 +1523,7 @@ def test_axis_approval_reopens_scoped_producer(tmp_path, monkeypatch, fault):
         dict(tail, signed_skew_ns=[0, 1100]) if fault == 'broader-skew-scope' else tail]
     ref = index['bounds_approval'] = put(tmp_path, 'manifest', manifest)
     if fault != 'unapproved':
-        monkeypatch.setattr(ev, 'BOUNDS_APPROVALS', {ref['sha256']})
+        monkeypatch.setattr(approvals, 'BOUNDS_APPROVALS', frozenset([ref['sha256']]))
     put(tmp_path, 'index', index)
     monkeypatch.setattr(
         sys,
@@ -1623,10 +1732,21 @@ def test_native_transport_observes_libc_override():
     # Isolate libc's environment from the test runner. os.environ alone misses
     # overrides loaded by C libraries after Python starts.
     cmd = """import ctypes, os
-from cp_p2p_benchmark import native_nccl_environment
+from cp_p2p_benchmark import native_nccl_environment, checked_launch_environment
 ctypes.CDLL(None).setenv(b'NCCL_P2P_DISABLE', b'1', 1)
 assert 'NCCL_P2P_DISABLE' not in os.environ
 assert native_nccl_environment()['NCCL_P2P_DISABLE'] == '1'
+key = 'TORCH_NCCL_USE_COMM_NONBLOCKING'
+os.environ[key] = '0'
+assert checked_launch_environment() == {key: '0'}
+ctypes.CDLL(None).setenv(key.encode(), b'1', 1)
+assert os.environ[key] == '0'
+try:
+    checked_launch_environment()
+except ValueError as exc:
+    assert 'launch mode' in str(exc)
+else:
+    raise AssertionError('accepted libc communicator override')
 """
     subprocess.run(
         [sys.executable, '-B', '-c', cmd],
@@ -1736,7 +1856,7 @@ def test_original_capture_receipt(tmp_path, monkeypatch, fault):
             verified=verified,
         ),
     )
-    monkeypatch.setattr(ev, 'CAPTURE_RELEASES', frozenset([release['sha256']]))
+    monkeypatch.setattr(approvals, 'CAPTURE_RELEASES', frozenset([release['sha256']]))
     if fault == 'relabelled sidecar':
         ranks[7]['report_sha256'] = '0' * 64
     if fault:
@@ -1874,7 +1994,7 @@ def test_attribution_requires_matched_sendrecv(fault):
     (1, 248, 249, False, True),   # c10d issue
     (2, 309, 310, False, True),   # touches start of claimed Work record
     (2, 390, 395, False, True),   # touches end of consumer wait
-    (2, 397, 398, False, False),  # strictly after wait
+    (2, 397, 398, False, True),   # after the wait, before the Work query
     (4, 382, 383, False, False),  # independent event in gap
 ])
 def test_rerecorded_event_is_local_to_its_wave(tmp_path, monkeypatch, eid, start, end, explicit, refuses):
@@ -1893,14 +2013,15 @@ def test_rerecorded_event_is_local_to_its_wave(tmp_path, monkeypatch, eid, start
     baseline = analyze(tmp_path, plan)
     assert baseline['complete']
     with sqlite3.connect(f) as db:
-        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,9001,2,0)', (start, end, pid+104))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,9001,2,0)', (after_barrier(start), after_barrier(end), pid+104))
         db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,3,99,?,9001,?)', (pid, eid))
     rehash(tmp_path, f.name)
     report = analyze(tmp_path, plan)
     bad, good = report['waves']
     assert report['complete'] is not refuses and good == baseline['waves'][1]
     if refuses:
-        assert 'r3: overwritten or ambiguous event recording' in bad['rejected']
+        reason = 'overwritten or ambiguous Work event recording before query' if start == 397 else 'overwritten or ambiguous event recording'
+        assert 'r3: ' + reason in bad['rejected']
         assert report['directed']['trials'] == good['rows']
     else:
         assert bad == baseline['waves'][0]
@@ -1980,7 +2101,7 @@ def test_process_blockers_at_calibration_fence(regime, name, stream, start, end,
 def test_identified_issue_role_error(tmp_path, monkeypatch, label, warmup):
     from analyze_cp_p2p_benchmark import analyze
 
-    plan = sql_capture(tmp_path, monkeypatch, two_waves=True, warmup=warmup)
+    plan = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-1 if warmup else 0)
     before = analyze(tmp_path, plan)
     assert before['complete']
     f = tmp_path / 'rank3.sqlite'
@@ -2200,29 +2321,80 @@ def test_zero_time_competing_event_record(activity, admits):
                 profile.endpoint(0, raw)
 
 
-def test_four_pair_cell_accounting_and_independent_reopen(tmp_path):
-    from analyze_cp_p2p_benchmark import wave_outcome, completeness
-    from target_dense_timing_matrix import write_json
+def schedule_kernel(rank, corr, start, end):
+    return dict(kind='kernel', kernel='ncclDevKernel_SendRecv', device=rank, context=1, stream=22, corr=corr,
+                api_start=start-20, api_end=start-15, start_ns=start, end_ns=end)
+
+
+def export_kernel_clock(ep, origin=0):
+    # Four resolved host anchors and three marker brackets, with a known
+    # trace-to-RAW offset; use the actual map to build split-kernel fixtures.
+    anchors = [(t, t, origin+t) for t in (0, 100, 5000, 5500)]
+    cal = {name: dict(gpu_ns=[t, t+1], raw_ns=[origin+t-1, origin+t+2])
+           for name, t in (('cal0', 50), ('held', 5100), ('cal1', 5400))}
+    clock = p.ClockMap(anchors, 1)
+    clock.calibrate([cal['cal0'], cal['cal1']], [cal['held']])
+    ep.update(host_anchors=clock.anchors, raw_resolution_ns=1, calibration=cal)
+    return clock
+
+
+def hardware_schedule_report():
+    from analyze_cp_p2p_benchmark import wave_outcome, completeness, probe_qualification
 
     waves = []
     for spec in p.schedule():
         slot, regime = spec['wave_id'], spec['stratum']
+        start = (slot + 1) * 10_000_000
+        profile_start = start + 1_000_000_000  # independent launch origin
         eps, controls = {}, {}
         for group in spec['groups']:
             for r in group:
                 delta = 350_000 if regime in (p.B, p.D) and r in (6, 7) and spec['trial'] >= 8 else 0
-                eps[r] = dict(post=[delta, delta+100], release=[delta+300_000, delta+300_100],
-                              device=[[delta+1_000, delta+290_000]])
+                issue = profile_start + delta
+                eps[r] = dict(incomplete=False, post=[issue + 2, issue + 100],
+                              gather_start_ns=[issue + 300_000, issue + 300_100],
+                              release=[issue + 300_000, issue + 300_100], device=[[issue + 110, issue + 290_000]])
                 src = r^1 if regime in (p.C, p.D) or r%2 != spec['orientation'] else r
-                controls[r] = dict(token=p.tokens(slot, src), span_ns=[0, 6999], eligible=300, query=999, completed=False)
-        waves.append(dict(wave_outcome(spec, eps, controls), incomplete=False))
+                controls[r] = dict(shift_control(control(slot, src, spec['trial']), start), incomplete=False)
+                ht = shift_control(control(slot, src, spec['trial'], mode='profile', after=301_000), issue)
+                ht['batch_return_ns'] = issue + 150
+                creation = profile_start - p.DEADLINE_LEAD_NS
+                ht['clock_bounds_ns'] = [creation - 1, creation, profile_start + 1_000_010, profile_start + 1_000_100]
+                eps[r]['host_timing'] = ht
+                eps[r]['calibration'] = {'cal0': {'raw_ns': ht['clock_bounds_ns'][:2]}}
+                eps[r]['kernels'] = [schedule_kernel(r, slot+1, issue+100, issue+290_010)]
+                # Mirror the identities exported by Profile._work_chain: the PG
+                # records the Work and a separate consuming stream waits on it.
+                ready = dict(context=1, device=r, stream=7, corr=10001+5*slot)
+                use = dict(ready, stream=13, corr=ready['corr']+1)
+                record_call = dict(name='cudaEventRecordWithFlags', result=0, corr=ready['corr']+2,
+                                   tid=r+1, start=issue+120, end=issue+125)
+                wait_call = dict(name='cudaStreamWaitEvent', result=0, corr=ready['corr']+3,
+                                 tid=r+1, start=issue+160, end=issue+165)
+                eps[r].update(ready=ready, consumer=use, completion=dict(
+                    record=dict(context=1, device=r, stream=22, call=record_call),
+                    wait=dict(context=1, device=r, stream=13, event=2, call=wait_call)))
+                eps[r]['post_upper_witness_ns'] = dict(host=issue + 100, device=issue + 110,
+                                                       eligible=ht['eligible'], submission_fence=issue + 200)
+        rdv = {mode: {r: rendezvous_record(deadline) for r in range(8)}
+               for mode, deadline in (('minimal', start), ('profile', profile_start))}
+        waves.append(dict(wave_outcome(spec, eps, controls), incomplete=False, rendezvous=rdv))
     complete, cells = completeness(waves, p.MIN_SIMULTANEOUS_PER_CELL)
     assert complete and len(waves) == 675 and len(cells) == 9 and all((c['admitted'], c['rejected']) == (8, 2) for c in cells)
     rows = [r for w in waves if w['trial'] >= 0 for r in w.get('rows', [])]
-    report = dict(format='t05-p2p-analysis-v1', registration='1'*64, inventory_sha256='2'*64, waves=waves,
+    return dict(case=p.CASE, domain='H800_SXM', complete=True, capture_policy=p.capture_policy(),
+                  probe_qualification=probe_qualification(waves), format='t05-p2p-analysis-v1', registration='1'*64, inventory_sha256='2'*64, waves=waves,
                   min_simultaneous_per_cell=8, max_post_spread_ns=250_000, simultaneous_cells=cells, **p.matched_skew_policy(),
-                  directed=dict(trials=[r for r in rows if r['stratum'] in (p.A, p.B)]),
+                  directed=dict(basis=p.BASIS, accounting=p.DIRECTED, trials=[r for r in rows if r['stratum'] in (p.A, p.B)]),
                   grouped=[r for r in rows if r['stratum'] in (p.C, p.D)])
+
+
+def test_four_pair_cell_accounting_and_independent_reopen(tmp_path):
+    from analyze_cp_p2p_benchmark import completeness
+    from target_dense_timing_matrix import write_json
+
+    report = hardware_schedule_report()
+    waves = report['waves']
     screen.check_acquisition(report)
     path = tmp_path / 'analysis.json'
     write_json(path, report, exclusive=True)
@@ -2233,7 +2405,7 @@ def test_four_pair_cell_accounting_and_independent_reopen(tmp_path):
             screen.check_acquisition(dict(saved, **{field: 'changed'}))
     admitted = next(w for w in saved['waves'] if w['trial'] >= 0 and 'common_device_ns' in w)
     admitted['common_device_ns'][0][1] -= 1
-    with pytest.raises(screen.MissingBound, match='reproduced retained wave outcome'):
+    with pytest.raises(screen.MissingBound, match='reproduced scheduled wave outcome'):
         screen.check_acquisition(saved)
     bad = next(w for w in waves if w['stratum'] == p.D and w['trial'] == 8)
     for reason in p.SIMULTANEITY_REJECTIONS:
@@ -2243,7 +2415,7 @@ def test_four_pair_cell_accounting_and_independent_reopen(tmp_path):
         assert not completeness([modified if w is bad else w for w in waves], 8)[0]
     bad['rejected'] = 'unregistered rejection'
     assert not completeness(waves, 8)[0]
-    with pytest.raises(screen.MissingBound, match='reproduced retained wave'):
+    with pytest.raises(screen.MissingBound, match='reproduced scheduled wave'):
         screen.check_acquisition(report)
     bad['rejected'] = p.LATE_RELEASE
     for stratum in (p.A, p.C, p.B, p.D):
@@ -2256,7 +2428,8 @@ def test_four_pair_cell_accounting_and_independent_reopen(tmp_path):
     warmup = waves[0]
     assert warmup['trial'] < 0
     del warmup['rows']
-    warmup['rejected'] = 'first-touch memcpy'
+    warmup['endpoints'][0]['rejected'] = 'unrelated activity in measured device interval'
+    warmup['rejected'] = 'r0: unrelated activity in measured device interval'
     assert completeness(waves, 8)[0]
     warmup['incomplete'] = True
     assert not completeness(waves, 8)[0]
@@ -2278,7 +2451,9 @@ def assert_two_wave_outcome(report, refusal):
     assert report['complete'] is (refusal is None)
     assert len(sibling['rows']) == 4 and all(r['wave_id'] == 1 for r in sibling['rows'])
     if refusal is None:
-        assert len(first['rows']) == 4 and report['directed']['trials'] == first['rows'] + sibling['rows']
+        assert len(first['rows']) == 4
+        retained = first['rows'] if first['trial'] >= 0 else []
+        assert report['directed']['trials'] == retained + sibling['rows']
     else:
         assert refusal in first['rejected'] and 'rows' not in first
         assert report['directed']['trials'] == sibling['rows']
@@ -2296,8 +2471,8 @@ def test_work_wait_requires_known_correlation(tmp_path, monkeypatch, corr, sync_
             db.execute(f'alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column {col}')
         db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set correlationId=? where correlationId=388', (corr,))
         # An unjoined activity needs its own timestamps to exclude it from wave 1.
-        db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set correlationId=?, syncType=?, start=388,end=390 where correlationId=388',
-                   (corr, sync_type))
+        db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set correlationId=?, syncType=?, start=?,end=? where correlationId=388',
+                   (corr, sync_type, after_barrier(388), after_barrier(390)))
     rehash(tmp_path, f.name)
     assert_two_wave_outcome(analyze(tmp_path, digest), None if corr else 'r3: ambiguous drain wait activity')
 
@@ -2309,7 +2484,7 @@ def test_work_wait_requires_known_correlation(tmp_path, monkeypatch, corr, sync_
     (392, 11, 9, 11, 'conflicting event IDs'),
     (392, 11, 2, 11, None),
     (333, 12, 2, None, 'intervening consumption'), (333, 12, 2, 11, 'intervening consumption'),
-    (333, 11, 2, None, None), (333, 12, 9, 11, None), (392, 12, 2, 11, None),
+    (333, 11, 2, None, None), (333, 12, 9, 11, None), (392, 12, 2, 11, 'intervening consumption'),
 ])
 def test_explicit_work_instance_history(tmp_path, monkeypatch, helper_time, helper_inst, helper_event, final_inst, refusal):
     from analyze_cp_p2p_benchmark import analyze
@@ -2317,6 +2492,7 @@ def test_explicit_work_instance_history(tmp_path, monkeypatch, helper_time, help
     digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
     f = tmp_path / 'rank3.sqlite'
     pid = 103 << 24
+    helper_time = after_barrier(helper_time)
     with sqlite3.connect(f) as db:
         db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventId')
         for table in ('CUDA_EVENT', 'SYNCHRONIZATION'):
@@ -2388,7 +2564,7 @@ def test_control_timestamp_integrity(tmp_path, monkeypatch, mode, field, value):
     from analyze_cp_p2p_benchmark import analyze
 
     warmup = field == 'eligible' and value is None
-    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, warmup=warmup)
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-1 if warmup else 0)
     f = tmp_path / f'{mode}-2.json'
     rank = json.loads(f.read_bytes())
     rank['waves']['0'][field] = value
@@ -2397,7 +2573,7 @@ def test_control_timestamp_integrity(tmp_path, monkeypatch, mode, field, value):
     report = analyze(tmp_path, digest)
     assert_two_wave_outcome(report, 'r2: invalid control query')
     key = 'minimal' if mode == 'minimal' else 'endpoints'
-    assert report['waves'][0][key][2]['rejected'] == 'invalid control query' and report['waves'][0]['incomplete']
+    assert report['waves'][0][key][2]['rejected'].startswith('invalid control query') and report['waves'][0]['incomplete']
     # A second rank's incomplete slot must preserve both reasons.
     if warmup:
         dbfile = tmp_path / 'rank3.sqlite'
@@ -2432,7 +2608,8 @@ def test_owned_work_activity_order(work_wait_capture, times, reason):
     db, result = work_wait_capture
     for col in ('syncType', 'start', 'end'):
         db.execute(f'alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column {col}')
-    db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set syncType=3,start=?,end=? where correlationId=388', times)
+    stamps = times if times == (0, 0) else tuple(map(after_barrier, times))
+    db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set syncType=3,start=?,end=? where correlationId=388', stamps)
     assert_two_wave_outcome(result(), reason)
 
 
@@ -2443,14 +2620,14 @@ def test_owned_work_activity_order(work_wait_capture, times, reason):
 def test_incomplete_type3_destination(work_wait_capture, stream, stream_only, reason):
     db, result = work_wait_capture
     pid = 103 << 24
-    db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set start=4200 where correlationId=270')
+    db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set start=? where correlationId=270', (after_barrier(4200),))
     for col in ('syncType', 'start', 'end'):
         db.execute(f'alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column {col}')
     if stream_only:
         db.execute("insert into StringIds values(99,'cudaStreamSynchronize')")
-        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(266,267,?,9001,99,0)', (pid+104,))
-    db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(1,?,?,?,?,3,266,267)',
-               (0xffffffff if stream_only else 9, stream, pid, 9001 if stream_only else 0))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,9001,99,0)', (after_barrier(266), after_barrier(267), pid+104))
+    db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(1,?,?,?,?,3,?,?)',
+               (0xffffffff if stream_only else 9, stream, pid, 9001 if stream_only else 0, after_barrier(266), after_barrier(267)))
     report = result()
     assert_two_wave_outcome(report, reason)
     if reason is None:
@@ -2521,7 +2698,8 @@ def test_matched_skew_cell_floor_and_unbounded_tails(regime, matched):
             w['endpoints'][1]['post'] = [1000, 1100]
             if regime == p.D:
                 w['endpoints'][3]['release'] = [2_000_000, 2_000_100]
-        w['minimal'][1]['completed'] = True  # retain the independent clean-run failure
+        c = w['minimal'][1]  # first-True: no independent clean lower witness
+        c.update(completed=True, query=None, polls=[[c['probe_start_ns'], True]], poll_count=1, stop_reason='completed')
         spec = {k: w[k] for k in ('groups', 'trial', 'repetition', 'orientation', 'wave_id', 'stratum')}
         report['waves'][i] = dict(wave_outcome(spec, w['endpoints'], w['minimal']), incomplete=False)
         affected.append(w['wave_id'])
@@ -2589,3 +2767,2646 @@ def test_unknown_width_cli_keeps_authenticated_diagnostics(tmp_path, monkeypatch
     out = json.loads(output.read_bytes())
     assert out['width_verdict'] == 'unknown' and out['width'] is None and out['missing_bounds']
     assert len(out['matched_skew_waves']) == 225 and all(c['passed'] for c in out['matched_skew_cells'])
+
+
+@pytest.mark.parametrize('scenario', ['false_false_true', 'first_true', 'count', 'time', 'straddled', 'no_poll', 'no_time'])
+def test_work_probe_preserves_only_pre_call_negatives(monkeypatch, scenario):
+    import cp_p2p_benchmark as worker
+    from analyze_cp_p2p_benchmark import validate_query
+
+    now = 1000
+    calls = []
+    stamps = []
+    sync = []
+
+    def clock():
+        nonlocal now
+        now += p.PROBE_TIME_NS if scenario == 'no_time' and len(stamps) == 1 else 100
+        stamps.append(now)
+        return now
+
+    class Work:
+        def is_completed(self):
+            nonlocal now
+            q = now
+            now += p.PROBE_TIME_NS if scenario == 'time' else 200
+            # In the straddling call the Work finishes *during* the check.
+            done = (scenario == 'first_true' or (scenario == 'false_false_true' and len(calls) == 2)
+                    or (scenario == 'straddled' and q < 11_350 <= now))
+            calls.append([q, now, done])
+            return done
+
+    class Consumer:
+        def synchronize(self):
+            nonlocal now
+            sync.append(now)
+            now += 7000
+
+    monkeypatch.setattr(worker, 'raw', clock)
+    trial = -4 if scenario == 'no_poll' else 0
+    obs = worker.probe_then_sync(Work(), Consumer(), p.probe_limit('minimal', trial))
+    assert obs['polls'] == [[q, done] for q, end, done in calls]
+    negatives = [q for q, end, done in calls if not done]
+    assert obs['query'] == (negatives[-1] if negatives else None)
+    expected = {'false_false_true': (3, True), 'first_true': (1, True), 'count': (p.PROBE_COUNT, False),
+                'time': (1, False), 'straddled': (2, True), 'no_poll': (0, None), 'no_time': (0, None)}
+    assert (obs['poll_count'], obs['completed']) == expected[scenario]
+    assert obs['stop_reason'] == ('completed' if obs['completed'] else 'no_poll_control' if not p.probe_limit('minimal', trial)
+                                  else 'budget_exhausted')
+    assert sync == [obs['sync_entry_ns']] and obs['sync_return_ns'] == stamps[-1] > sync[0] + 7000
+    row = dict(control(0, 0, trial), **obs)
+    row['span_ns'][1] = obs['sync_return_ns']
+    validate_query(row, 'minimal', trial)
+
+
+@pytest.mark.parametrize('regime', [p.B, p.D])
+@pytest.mark.parametrize('fault', [None, 'first_true', 'equal', 'spread', 'rank'])
+def test_minimal_comparison_predicates(regime, fault):
+    from analyze_cp_p2p_benchmark import wave_outcome
+
+    wave = next(w for w in p.schedule() if w['stratum'] == regime and w['trial'] == 0)
+    query = p.SPREAD_NS + (1 if fault == 'equal' else 101)
+    eps = {r: dict(post=[0, 100], release=[300_000, 300_100], device=[[1000, 290_000]]) for r in range(8)}
+    controls = {}
+    for r in eps:
+        eligible = (query if fault == 'equal' else p.SPREAD_NS + 2 if fault == 'spread' else p.SPREAD_NS + 1) if r == 7 else 300
+        src = r ^ 1 if regime == p.D or r % 2 else r
+        controls[r] = control(wave['wave_id'], src, 0, eligible=eligible, query=query, after=400_000)
+    if fault == 'first_true':
+        controls[1].update(query=None, polls=[[query, True]], poll_count=1)
+    if fault == 'rank':
+        del controls[7]
+    out = wave_outcome(wave, eps, controls)
+    if fault == 'rank':
+        assert 'rows' not in out and 'missing or foreign wave rank' in out['rejected']
+        return
+    proof = out['minimal_comparison']
+    assert all(row['minimal_comparison_resolved'] is (fault is None) for row in out['rows'])
+    assert proof['all_negative'] is (fault != 'first_true')
+    assert proof['strict_overlap'] is (fault not in ('first_true', 'equal'))
+    assert proof['within_spread'] is (fault != 'spread')
+    if fault == 'first_true':
+        assert next(row for row in out['rows'] if row['dst'] == 1)['minimal_service_ns'] == [0, 400_000]
+    elif fault is None:
+        assert proof['post_spread_ns'] == p.SPREAD_NS and all(row['minimal_service_ns'][0] > 0 for row in out['rows'])
+
+
+@pytest.mark.parametrize('fault', ['terminal_as_negative', 'wrong_count', 'after_true', 'batch_return', 'early_sync',
+                                    'shortened_upper', 'eligible_before_return', 'bogus_budget', 'late_poll'])
+def test_probe_rejects_confused_witness(fault):
+    from analyze_cp_p2p_benchmark import MalformedControl, validate_query
+
+    row = control(0, 0, 0)
+    first, terminal = row['polls']
+    if fault == 'terminal_as_negative':
+        row['query'] = terminal[0]
+    elif fault == 'after_true':
+        first[1] = True
+    elif fault == 'wrong_count':
+        row['poll_count'] = True
+    elif fault == 'batch_return':
+        row['batch_entry_ns'] = row['batch_return_ns']
+    elif fault == 'early_sync':
+        row['sync_entry_ns'] = terminal[0] - 1
+    elif fault == 'shortened_upper':
+        row['span_ns'][1] -= 1
+    elif fault == 'eligible_before_return':
+        row['eligible'] = row['batch_return_ns'] - 1
+    elif fault == 'bogus_budget':
+        row.update(polls=[first], poll_count=1, completed=False, stop_reason='budget_exhausted')
+    elif fault == 'late_poll':
+        terminal[0] = first[0] + p.PROBE_TIME_NS
+        row['span_ns'][1] = row['sync_entry_ns'] = row['sync_return_ns'] = terminal[0] + 1
+    with pytest.raises(MalformedControl):
+        validate_query(row, 'minimal', 0)
+
+
+def test_physical_affinity_counts_cores_not_smt_threads():
+    # Core IDs repeat on different packages; the allowed mask is sparse and includes SMT siblings.
+    cores = [[i // 8, i % 8, [2*i, 100 + 2*i]] for i in range(16)]
+    requests = [p.affinity_request(cores, rank) for rank in range(8)]
+    assert len({tuple(a['requested']) for a in requests}) == 8
+    assert requests[0]['helpers'] and all(a['helpers'] == requests[0]['helpers'] for a in requests)
+    for a in requests:
+        siblings, = [cpus for _, _, cpus in cores if a['requested'][0] in cpus]
+        assert not set(siblings).intersection(a['helpers'])
+    with pytest.raises(ValueError, match='helper headroom'):
+        p.affinity_request(cores[:8], 0, mock_small_host=True)
+    with pytest.raises(ValueError, match='physical issuer cores'):
+        p.affinity_request(cores[:4], 7)
+    mock = p.affinity_request(cores[:4], 7, mock_small_host=True)
+    assert mock['policy'] == 'mock_small_host' and mock['requested'] == sorted(c for _, _, cs in cores[:4] for c in cs)
+
+
+@pytest.mark.parametrize('mode', ['minimal', 'profile'])
+@pytest.mark.parametrize('fault', ['missing_rank', 'late_receipt', 'early_exit', 'different_deadline'])
+def test_rendezvous_refusal_preserves_sibling(tmp_path, monkeypatch, mode, fault):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    file = tmp_path / f'{mode}-7.json'
+    data = json.loads(file.read_bytes())
+    r = data['rendezvous']['0']
+    if fault == 'missing_rank':
+        del data['rendezvous']['0']
+    elif fault == 'late_receipt':
+        r.update(receipt_ns=0, receipt_slack_ns=0, deadline_missed=True)
+    elif fault == 'early_exit':
+        r.update(spin_exit_ns=-1, spin_late_ns=-1)
+    else:
+        r.update(deadline_ns=-1, receipt_ns=-2, spin_late_ns=1)
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    if fault in ('missing_rank', 'different_deadline'):
+        assert all(w['incomplete'] and 'chronology' in w['rejected'] and 'rows' not in w for w in report['waves'])
+        assert not report['directed']['trials']
+    else:
+        assert_two_wave_outcome(report, 'rendezvous:')
+    assert report['waves'][0]['incomplete'] and len(report['waves'][1]['rendezvous'][mode]) == 8
+    assert 'host_timing' in report['waves'][1]['endpoints'][7]
+
+
+@pytest.mark.parametrize('fault', ['sibling', 'mode', 'rank_topology'])
+def test_affinity_reopen_enforces_registered_placement(tmp_path, monkeypatch, fault):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    for mode in (('minimal', 'profile') if fault == 'rank_topology' else ('profile',)):
+        file = tmp_path / f'{mode}-3.json'
+        data = json.loads(file.read_bytes())
+        a = data['settings']['affinity']
+        if fault == 'sibling':
+            a['applied'] = a['helpers'][:1]
+        else:
+            # Self-consistent per record, but a different mapping for this mode or this rank.
+            topology = [[package, core, [cpus[0] + 20]] for package, core, cpus in a['topology']]
+            req = p.affinity_request(topology, 3)
+            masks = {str(data['settings']['tid']): req['requested']}
+            data['settings']['affinity'] = dict(req, applied=req['requested'], helpers_applied=req['helpers'],
+                                                threads_before=masks, threads_after=masks)
+        file.write_text(json.dumps(data))
+        rehash(tmp_path, file.name)
+    with pytest.raises(ValueError, match='affinity|placement|CPU topology'):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('delta,passes', [(p.PROBE_DELTA_NS, True), (p.PROBE_DELTA_NS + 1, False), (None, False)])
+def test_probe_qualification_matched_no_poll_control(delta, passes):
+    from analyze_cp_p2p_benchmark import probe_qualification
+
+    waves = acquisition()['waves']
+    for w in waves:
+        if w['stratum'] != p.D or w['trial'] not in (-3, -2):
+            continue
+        if delta is None:
+            w['minimal'][5] = dict(rejected='missing arm')
+        else:
+            row = w['minimal'][5]
+            row['sync_return_ns'] += delta
+            row['span_ns'][1] = row['sync_return_ns']
+    q = probe_qualification(waves)
+    assert len(q['cells']) == 48 and q['passed'] is passes
+    cell, = [c for c in q['cells'] if c['rank'] == 5 and c['stratum'] == p.D]
+    assert cell['median_abs_delta_ns'] == delta and cell['passed'] is passes
+    assert len(cell['pairs']) == (6 if delta is not None else 0)
+    assert all(pair['probe']['wave_id'] != pair['no_poll']['wave_id'] for pair in cell['pairs'])
+
+
+def test_missing_probe_controls_veto_formal_analysis(tmp_path, monkeypatch):
+    import analyze_cp_p2p_benchmark as analyzer
+
+    qualify = analyzer.probe_qualification
+    digest = sql_capture(tmp_path, monkeypatch)
+    monkeypatch.setattr(analyzer, 'probe_qualification', qualify)
+    report = analyzer.analyze(tmp_path, digest)
+    assert report['simultaneous_cells'][0]['admitted'] == 1 and not report['probe_qualification']['passed']
+    assert not report['complete']
+    with pytest.raises(screen.MissingBound, match='complete matched'):
+        screen._transport(report)
+
+
+@pytest.mark.parametrize('stratum', [p.A, p.C])
+@pytest.mark.parametrize('ready', [True, False])
+def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, ready, stratum):
+    """Exercise the worker in both modes, with a mock group/stream but its real hooks and RAW sampling."""
+    from contextlib import contextmanager, nullcontext
+    from unittest.mock import MagicMock
+    import cp_p2p_benchmark as worker
+    from analyze_cp_p2p_benchmark import validate_query
+    import late_peer_native
+
+    for name, value in dict(RANK='0', LOCAL_RANK='0', WORLD_SIZE='8', NVTE_ALLOW_NONDETERMINISTIC_ALGO='0',
+                            TORCH_NCCL_USE_COMM_NONBLOCKING='0').items():
+        monkeypatch.setenv(name, value)
+    readlink = os.readlink
+    monkeypatch.setattr(os, 'readlink', lambda path, **kw: 'time:[fixture]' if path == '/proc/self/ns/time' else readlink(path, **kw))
+    cores = [[0, i, [i]] for i in range(16)]
+    monkeypatch.setattr(worker, 'local_cores', lambda: cores)
+    # An active isolated trial followed by an idle one: both must rendezvous, only one issues a batch.
+    wave = dict(next(p.schedule()), trial=0, stratum=stratum)
+    token_source = int(stratum == p.C)  # rank zero sends in A and receives from rank one in C
+    monkeypatch.setattr(worker, 'schedule', lambda: [wave, dict(wave, wave_id=1, groups=[[2, 3]])])
+    monkeypatch.setattr(late_peer_native, 'regime', lambda *args: dict(group=[0, 1], high_priority=False,
+                                                                       environment={}, nccl_options_blocking=-2147483648))
+    receipts = []
+    for mode in ('minimal', 'profile'):
+        events = []
+        now = 0
+        def clock():
+            nonlocal now
+            now += 1000
+            return now
+
+        torch = MagicMock()
+        cuda, dist = torch.cuda, torch.distributed
+        work, consumer, payload, result = (MagicMock() for _ in range(4))
+        inside_stream = False
+
+        @contextmanager
+        def consumer_context(stream):
+            nonlocal inside_stream
+            assert stream is consumer
+            inside_stream = True
+            yield
+            inside_stream = False
+
+        def wait():
+            assert inside_stream
+            events.append('wait')
+
+        def gather(source, axis, offsets, *, out):
+            assert inside_stream and out is result and events[-1] == 'wait'
+            buffer = torch.empty_like.return_value if stratum == p.C else torch.zeros.return_value
+            assert source is buffer.view.return_value
+            events.append('gather')
+
+        def poll():
+            assert not inside_stream and 'gather' in events and 'sync' not in events
+            events.append('poll')
+            return events.count('poll') == 2
+
+        class PG:
+            def _end_coalescing(self):
+                return work
+            def send(self):
+                pass
+            def recv(self):
+                pass
+
+        originals = (PG._end_coalescing, PG.send)
+        group = PG()
+        def barrier():
+            if 'warm barrier' not in events:
+                assert events[-1] == 'warm wait'
+                events.append('warm barrier')
+                return
+            if mode == 'profile' and 'baseline barrier' not in events:
+                assert events[-1] == ('pin', request['requested'])
+                events.append('baseline barrier')
+                return
+            # Both profile hooks must already be installed when the active issuer arrives.
+            hooked = (PG._end_coalescing is not originals[0], PG.send is not originals[1])
+            assert hooked == ((mode == 'profile' and 'batch' not in events),) * 2
+            events.append('barrier')
+
+        def register(t):
+            if events[-1] == 'warm barrier':
+                assert t == 0
+                events.append('warm fill')
+                return
+            assert events[-1] == 'barrier' and t == now + p.DEADLINE_LEAD_NS
+            payload.item.return_value = t
+            events.append('register')
+
+        def broadcast(tensor, src):
+            nonlocal now
+            assert src == 0 and tensor is payload
+            if events[-1] == 'warm fill':
+                events.append('warm broadcast')
+                return
+            assert events[-1] == 'register'
+            now = payload.item() - 3500
+            events.append('broadcast')
+
+        def issue(ops):
+            if 'warm batch' not in events:
+                assert events[-1] == 'reduce' and [op[0] for op in ops] == [dist.isend, dist.irecv]
+                assert all(op[2:] == (1, group) for op in ops)
+                events.append('warm batch')
+                warm_work = MagicMock()
+                warm_work.wait.side_effect = lambda: events.append('warm wait')
+                return [warm_work]
+            assert events[-1] == 'broadcast' and now >= payload.item()
+            events.append('batch')
+            group.send()
+            if stratum == p.C:
+                group.recv()
+            return [group._end_coalescing()]
+
+        monkeypatch.setitem(sys.modules, 'torch', torch)
+        monkeypatch.setattr(worker, 'raw', clock)
+        request = p.affinity_request(cores, 0)
+        monkeypatch.setattr(worker, 'pin_all_threads', lambda cpus: events.append(('pin all', cpus)))
+        monkeypatch.setattr(worker.os, 'sched_getaffinity', lambda tid: request['helpers'])
+        monkeypatch.setattr(worker, 'thread_affinities', lambda: {str(worker.get_native_id()): request['requested']})
+        monkeypatch.setattr(worker, 'pin', lambda cpus: events.append(('pin', cpus)) or cpus)
+        monkeypatch.setattr(worker, 'native_nccl_environment', lambda: dict(
+            p.TARGET_TRANSPORT['environment'], NCCL_DEBUG_FILE=str(tmp_path / f'{mode}.nccl.%h.%p.log')))
+        torch.empty.side_effect = lambda *a, device, **kw: payload if device == 'cpu' else result
+        dist.P2POp.side_effect = lambda *args: args
+        dist.all_reduce.side_effect = lambda *args, **kw: events.append('reduce')
+        dist.ProcessGroup = PG
+        dist.new_group.return_value = group
+        dist.barrier.side_effect = barrier
+        dist.broadcast.side_effect = broadcast
+        payload.fill_.side_effect = register
+        dist.batch_isend_irecv.side_effect = issue
+        cuda.Stream.return_value = consumer
+        cuda.stream.side_effect = consumer_context
+        cuda.nvtx.range.side_effect = lambda label: nullcontext()
+        cuda.current_stream.return_value.query.return_value = ready
+        work.wait.side_effect = wait
+        torch.index_select.side_effect = gather
+        work.is_completed.side_effect = poll
+        consumer.synchronize.side_effect = lambda: events.append('sync')
+        result.tolist.side_effect = lambda: p.tokens(0, token_source) if events[-2:] == ['sync', 'barrier'] else pytest.fail('early token read')
+        worker.capture(tmp_path, mode, 'fixture')
+        rec = json.loads((tmp_path / f'{mode}-0.json').read_bytes())
+        receipts.append(rec['settings']['affinity'])
+        helpers = ('pin all', request['helpers'])
+        assert events[:9] == [helpers, 'reduce', 'warm batch', 'warm wait', 'warm barrier', 'warm fill',
+                              'warm broadcast', helpers, ('pin', request['requested'])]
+        assert events[events.index('sync') + 1:] == ['barrier', 'barrier', 'barrier', 'register', 'broadcast', 'barrier', 'barrier']
+        assert ('baseline_calibration' in rec) is (mode == 'profile')
+        if mode == 'profile':
+            assert list(rec['baseline_calibration']['anchors']) == ['clock0', 'clock1', 'clock2', 'clock3']
+            assert list(rec['baseline_calibration']['probes']) == ['cal0', 'held', 'cal1']
+        assert (PG._end_coalescing, PG.send) == originals
+        assert set(rec['waves']) == {'0'} and set(rec['rendezvous']) == {'0', '1'} and events.count('batch') == 1
+        row = rec['waves']['0']
+        validate_query(row, mode, 0)
+        assert row['token'] == p.tokens(0, token_source) and row['query'] == row['polls'][0][0]
+        assert row['eligibility_path'] == ('profile_synchronize' if mode == 'profile' else
+                                           'query_true' if ready else 'query_false_synchronize')
+        rdv = rec['rendezvous']['0']
+        assert rdv['receipt_ns'] < rdv['deadline_ns'] <= rdv['spin_exit_ns'] <= row['span_ns'][0]
+        assert rdv['receipt_slack_ns'] > 0 and not rdv['deadline_missed']
+    assert receipts[0] == receipts[1]
+
+
+def test_probe_evaluator_end_to_end_five_missing_bounds():
+    from analyze_cp_p2p_benchmark import wave_outcome
+
+    report = acquisition()
+    data = all_bounds()
+    run = synthetic_scheduler([])
+    healthy = screen.evaluate(report, data, run, critical=False)
+    assert not healthy['missing_bounds'] and len(healthy['matched_skew_cells']) == 15
+    assert all(c['retained'] == 10 and c['matched'] == 10 for c in healthy['matched_skew_cells'])
+    assert not screen.skew_missing(healthy, 'fixture', ())
+    for direct in (p.A, p.B):
+        prices = healthy['directed_service'][direct]
+        assert len(prices) == 8
+        assert all(c['comparison_resolved'] and c['clean_envelope_ns'][0] > 0 for c in healthy['group_checks'][direct])
+    for i, wave in enumerate(report['waves']):
+        if wave['trial'] != 0 or [0, 1] not in wave['groups'] or wave['orientation']:
+            continue
+        c = wave['minimal'][1]
+        c.update(query=None, polls=[[c['probe_start_ns'], True]], poll_count=1)
+        spec = {k: wave[k] for k in ('groups', 'trial', 'repetition', 'orientation', 'wave_id', 'stratum')}
+        report['waves'][i] = dict(wave_outcome(spec, wave['endpoints'], wave['minimal']), incomplete=False)
+    rows = [r for w in report['waves'] if w['trial'] >= 0 for r in w['rows']]
+    report['directed']['trials'] = [r for r in rows if r['stratum'] in (p.A, p.B)]
+    report['grouped'] = [r for r in rows if r['stratum'] in (p.C, p.D)]
+    refused = screen.evaluate(report, data, run, critical=False)
+    assert refused['width'] is None and refused['width_verdict'] == 'unknown'
+    assert set(refused['missing_bounds']) == {
+        f'{regime} positive minimally instrumented {what} lower bound'
+        for regime in (p.A, p.B) for what in ('service', 'grouped release')
+    } | {f'{p.B} minimally instrumented concurrency comparison'}
+
+
+@pytest.mark.parametrize('initial', [frozenset(), frozenset({'a' * 64})], ids=['empty', 'populated'])
+def test_approvals_advance_without_rebinding_frozen_originals(tmp_path, monkeypatch, initial):
+    import runpy
+    import shutil
+    import submit_cp_p2p_benchmark as submit
+    from analyze_cp_p2p_benchmark import analyze
+    from t05_spending_evidence import AXES, approved_axes
+
+    # Exercise the real recursive source walk and digest computation on editable copies.
+    src, capture = tmp_path / 'sources', tmp_path / 'capture'
+    src.mkdir()
+    capture.mkdir()
+    for path in H.glob('*.py'):
+        shutil.copyfile(path, src / path.name)
+    monkeypatch.setattr(submit, 'HERE', src)
+    monkeypatch.setattr(submit.timing, '__file__', str(src / 'target_dense_timing_matrix.py'))
+    harness = Path(__file__).resolve().relative_to(submit.timing.ROOT)
+    for rel in (harness, Path('tests/performance/analyze_nsys_cmd_kernel_breakdown.py')):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(submit.timing.ROOT / rel, tmp_path / rel)
+    monkeypatch.setattr(submit.timing, 'ROOT', tmp_path)
+    registry = src / 't05_spending_approvals.py'
+
+    def install_registry(bounds):
+        registry.write_text(f'CAPTURE_RELEASES = {approvals.CAPTURE_RELEASES!r}\nBOUNDS_APPROVALS = {bounds!r}\n')
+        loaded = runpy.run_path(str(registry))
+        assert loaded['CAPTURE_RELEASES'] == approvals.CAPTURE_RELEASES and loaded['BOUNDS_APPROVALS'] == bounds
+        monkeypatch.setattr(approvals, 'BOUNDS_APPROVALS', loaded['BOUNDS_APPROVALS'])
+
+    install_registry(initial)
+    real_plan = submit.plan
+    frozen_bytes = json.dumps(real_plan('sql-fixture'), sort_keys=True).encode()
+    digest = sql_capture(capture, monkeypatch, source_plan=real_plan)
+    report = json.loads(json.dumps(analyze(capture, digest)))
+    reference = dict(path=capture.name, inventory_sha256=report['inventory_sha256'], plan_sha256=digest)
+    manifest = put(tmp_path, 'approval.json', dict(format='t05-approved-bounds-v1', domain='H800_SXM',
+                                                  case=p.CASE, axes=dict.fromkeys(AXES)))
+    index = dict(bounds_approval=manifest)
+    with pytest.raises(ValueError, match='no independently approved'):
+        approved_axes(tmp_path, index)
+    install_registry(approvals.BOUNDS_APPROVALS | {manifest['sha256']})
+    assert json.dumps(real_plan('sql-fixture'), sort_keys=True).encode() == frozen_bytes
+    screen.reopen_analysis(tmp_path, reference, report)
+    assert approved_axes(tmp_path, index)[1].keys() == AXES.keys()
+    for path in (src / 't05_spending_evidence.py', src / 'evaluate_t05_transport_sensitivity.py',
+                 src / 'cp_p2p_benchmark.py', tmp_path / harness):
+        original = path.read_bytes()
+        path.write_bytes(original + b'\n# changed source\n')
+        with pytest.raises(ValueError, match='foreign registration or instrument source'):
+            screen.reopen_analysis(tmp_path, reference, report)
+        path.write_bytes(original)
+    for pins in (frozenset(['b' * 64]), [manifest['sha256']], manifest['sha256']):
+        monkeypatch.setattr(approvals, 'BOUNDS_APPROVALS', pins)
+        with pytest.raises(ValueError, match='no independently approved'):
+            approved_axes(tmp_path, index)
+
+
+def exhaust_probe(row):
+    start = max(row['eligible'], row['gather_enqueued_ns']) + 100
+    polls = [[start + i * p.PROBE_SPACING_NS, False] for i in range(p.PROBE_COUNT)]
+    last = polls[-1][0]
+    row.update(probe_start_ns=start, polls=polls, query=last, completed=False, poll_count=len(polls),
+               stop_reason='budget_exhausted', sync_entry_ns=last, sync_return_ns=max(row['sync_return_ns'], last + 1))
+    row['span_ns'][1] = row['sync_return_ns']
+
+
+def test_warm_probe_must_cover_retained_exposure():
+    from analyze_cp_p2p_benchmark import probe_qualification
+
+    waves = acquisition()['waves']
+    for w in waves:
+        for row in w['minimal'].values():
+            if w['trial'] in (-3, -2):
+                row.update(polls=[[row['probe_start_ns'], True]], query=None, poll_count=1)
+            elif w['trial'] >= 0:
+                exhaust_probe(row)
+    q = probe_qualification(waves)
+    assert not q['passed'] and len(q['cells']) == 48
+    for cell in q['cells']:
+        assert len(cell['pairs']) == 6 and cell['median_abs_delta_ns'] == 0 and not cell['passed']
+        assert cell['retained_count'] == len(cell['uncovered_retained']) == 30 and cell['qualified_retained_count'] == 0
+        assert all(ret['poll_count'] == ret['negative_count'] == 16 and ret['covering_pair_count'] == 0
+                   for ret in cell['uncovered_retained'])
+        assert {ret['trial'] for ret in cell['uncovered_retained']} == set(range(10))
+
+
+def test_warm_pairs_require_comparable_peer_arrivals():
+    from analyze_cp_p2p_benchmark import clean_comparison, probe_qualification
+
+    waves = acquisition()['waves']
+    for w in waves:
+        if w['stratum'] == p.B and w['trial'] in (-4, -1):
+            for rank, row in w['minimal'].items():
+                if rank % 2:
+                    shift_control(row, 80_000)
+            assert clean_comparison(w['minimal'])['post_spread_ns'] == 80_099
+        elif w['stratum'] == p.B:
+            assert clean_comparison(w['minimal'])['post_spread_ns'] == 99
+    q = probe_qualification(waves)
+    assert not q['passed'] and all(not c['pairs'] for c in q['cells'] if c['stratum'] == p.B)
+    # Equal wave spreads do not imply equal lag at each endpoint: swap the late ranks.
+    for w in waves:
+        if w['stratum'] == p.B and w['trial'] in (-3, -2):
+            for rank, row in w['minimal'].items():
+                if not rank % 2:
+                    shift_control(row, 80_000)
+    q = probe_qualification(waves)
+    assert not q['passed'] and all(not c['pairs'] for c in q['cells'] if c['stratum'] == p.B)
+
+
+@pytest.mark.parametrize('stratum', [p.A, p.B])
+@pytest.mark.parametrize('delta,passes', [(80_000, False), (25_000, True), (25_001, False)])
+def test_warm_partner_swap_at_equal_wave_spread(stratum, delta, passes):
+    from analyze_cp_p2p_benchmark import clean_comparison, probe_qualification, wave_outcome
+
+    report = hardware_schedule_report()
+    for spec, w in zip(p.schedule(), report['waves']):
+        trial = spec['trial']
+        if spec['stratum'] != stratum or trial not in (-4, -3, -2, -1):
+            continue
+        probed = bool(p.probe_limit('minimal', trial))
+        for a, b in spec['groups']:
+            for r, late in ((a, probed), (b, not probed)):
+                # Swap the last endpoint in each pair while leaving every batch entry at origin + 1.
+                origin = w['minimal'][r]['span_ns'][0]
+                row = control(spec['wave_id'], (a, b)[spec['orientation']], trial,
+                              eligible=100 + (delta if late else 0), query=100_000, after=200_000)
+                w['minimal'][r] = dict(shift_control(row, origin), incomplete=False)
+        assert clean_comparison(w['minimal'])['post_spread_ns'] == 99 + delta
+        w.update(wave_outcome(spec, w['endpoints'], w['minimal']))
+        assert 'rows' in w and 'rejected' not in w
+    q = report['probe_qualification'] = probe_qualification(report['waves'])
+    cells = [c for c in q['cells'] if c['stratum'] == stratum]
+    assert len(cells) == 16 and q['passed'] is passes
+    assert all(c['passed'] is passes and len(c['pairs']) == (6 if passes else 0) for c in cells)
+    if passes:
+        assert all(pair['arrival_lag_diff_ns'] == delta and pair['spread_diff_ns'] == 0
+                   for c in cells for pair in c['pairs'])
+        screen.check_acquisition(report)
+        assert len(screen.transport(report)[stratum]['prices']['lower']) == 8
+    else:
+        for reader in (screen.check_acquisition, screen.transport):
+            with pytest.raises(screen.MissingBound, match='reproduced probe qualification'):
+                reader(report)
+
+
+def test_qualification_requires_covering_path_and_median():
+    from analyze_cp_p2p_benchmark import probe_qualification
+
+    waves = acquisition()['waves']
+    warm = next(w for w in waves if w['stratum'] == p.D and w['trial'] == -3)
+    ret = next(w for w in waves if w['stratum'] == p.D and w['trial'] == 0)
+    row = warm['minimal'][0]
+    exhaust_probe(row)
+    row['sync_return_ns'] += 80_000
+    row['span_ns'][1] = row['sync_return_ns']
+    q = probe_qualification(waves)
+    assert q['passed']
+    ret['minimal'][0]['eligibility_path'] = 'query_false_synchronize'
+    q = probe_qualification(waves)
+    cell = next(c for c in q['cells'] if c['stratum'] == p.D and c['rank'] == 0)
+    miss, = cell['uncovered_retained']
+    assert not q['passed'] and miss['wave_id'] == ret['wave_id'] and miss['covering_pair_count'] == 0
+    ret['minimal'][0]['eligibility_path'] = 'query_true'
+    exhaust_probe(ret['minimal'][0])
+    q = probe_qualification(waves)
+    cell = next(c for c in q['cells'] if c['stratum'] == p.D and c['rank'] == 0)
+    miss, = cell['uncovered_retained']
+    assert not q['passed'] and not cell['passed'] and len(cell['pairs']) == 6 and cell['median_abs_delta_ns'] == 0
+    assert miss['covering_pair_count'] == 1 and miss['covering_median_abs_delta_ns'] == 80_000
+    assert cell['qualified_retained_count'] + 1 == cell['retained_count'] == 30
+
+
+@pytest.mark.parametrize('field,value', [('launch', '1'), ('launch', None), ('blocking', 0), ('blocking', None),
+                                         ('blocking', True), ('blocking', '1')])
+def test_conflicting_communicator_mode_refused(tmp_path, monkeypatch, field, value):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    file = tmp_path / 'minimal-0.json'
+    data = json.loads(file.read_bytes())
+    if field == 'launch':
+        data['settings']['environment']['TORCH_NCCL_USE_COMM_NONBLOCKING'] = value
+    else:
+        data['settings']['nccl_options_blocking'] = value
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    with pytest.raises(ValueError, match='foreign rank, trial inventory or runtime'):
+        analyze(tmp_path, digest)
+
+
+def test_linux_preexisting_and_late_thread_affinities():
+    from cp_p2p_benchmark import local_cores
+
+    if len(local_cores()) < 2:
+        pytest.skip('need two physical cores for disjoint issuer and helper masks')
+    # Isolate real affinity syscalls from pytest and the numerical libraries it already loaded.
+    code = '''import os, threading
+from cp_p2p_benchmark import local_cores, pin, pin_all_threads, thread_affinities, validate_thread_affinities
+from cp_p2p_protocol import affinity_request
+cores = local_cores()
+if len(cores) > 8:
+    a = affinity_request(cores, 0)
+else:
+    a = dict(policy='test_single_issuer', topology=cores, requested=cores[0][2][:1],
+             helpers=sorted(cpu for _, _, cpus in cores[1:] for cpu in cpus))
+issuer = threading.get_native_id()
+stop = threading.Event()
+early = threading.Thread(target=stop.wait)
+early.start()
+try:
+    # Model an existing helper left on a reserved core; include its SMT siblings when available.
+    os.sched_setaffinity(early.native_id, cores[0][2])
+    early_mask = thread_affinities()[str(early.native_id)]
+    pin_all_threads(a['helpers'])
+    assert os.sched_getaffinity(early.native_id) == set(a['helpers'])
+    pin(a['requested'])
+    clean = thread_affinities()
+    validate_thread_affinities(dict(a, threads_before=clean, threads_after=clean), issuer)
+    late = threading.Thread(target=stop.wait)
+    late.start()
+    try:
+        after = thread_affinities()
+        assert after[str(late.native_id)] == a['requested']
+        preexisting = {**clean, str(early.native_id): early_mask}
+        for before, end in ((preexisting, clean), (clean, preexisting), (clean, after)):
+            try:
+                validate_thread_affinities(dict(a, threads_before=before, threads_after=end), issuer)
+            except ValueError as exc:
+                assert 'invalid issuer/helper thread affinity' in str(exc)
+            else:
+                raise AssertionError('accepted helper on issuer')
+    finally:
+        stop.set()
+        late.join()
+finally:
+    stop.set()
+    early.join()
+'''
+    subprocess.run([sys.executable, '-B', '-c', code], cwd=H, check=True)
+
+
+@pytest.mark.parametrize('snapshot,late', [('threads_before', False), ('threads_after', False), ('threads_after', True)])
+def test_sql_reopen_rejects_misplaced_helpers(tmp_path, monkeypatch, snapshot, late):
+    from analyze_cp_p2p_benchmark import analyze
+
+    # The archive reader always requires the eight-issuer capture topology, even on small test hosts.
+    digest = sql_capture(tmp_path, monkeypatch)
+    file = tmp_path / 'minimal-0.json'
+    data = json.loads(file.read_bytes())
+    settings = data['settings']
+    affinity = settings['affinity']
+    helper = str(settings['tid'] + (2000 if late else 1000))
+    assert (helper not in affinity['threads_before']) is late
+    affinity[snapshot][helper] = affinity['requested']
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    with pytest.raises(ValueError, match='invalid issuer/helper thread affinity'):
+        analyze(tmp_path, digest)
+
+
+@pytest.mark.parametrize('next_deadline,reason', [(1_010_000_000, None), (0, 'deadline did not advance'),
+                                                (1_001_000_000, 'spin overlaps next deadline creation'),
+                                                (1_005_010_000, 'active endpoint overlaps next deadline creation')])
+def test_minimal_wave_chronology_is_independent_of_profile(tmp_path, monkeypatch, next_deadline, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    for file in tmp_path.glob('minimal-*.json'):
+        data = json.loads(file.read_bytes())
+        for slot, deadline in enumerate((1_000_000_000, next_deadline)):
+            shift_control(data['waves'][str(slot)], deadline - slot * 10_000_000)
+            data['rendezvous'][str(slot)] = rendezvous_record(deadline)
+        file.write_text(json.dumps(data))
+        rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    assert report['waves'][0]['minimal'][0]['sync_return_ns'] == 1_000_016_999
+    assert report['complete'] is (reason is None)
+    if reason:
+        assert all(reason in w['rejected'] and 'minimal chronology' in w['rejected'] and w['incomplete'] and 'rows' not in w
+                   and 'common_device_ns' not in w for w in report['waves'])
+        assert not report['directed']['trials']
+    else:
+        assert len(report['directed']['trials']) == 8 and all(not w['incomplete'] for w in report['waves'])
+
+
+@pytest.mark.parametrize('fault', ['span', 'ready', 'post', 'consume', 'calibration', 'receipt'])
+def test_profile_host_chronology(tmp_path, monkeypatch, fault):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch)
+    file = tmp_path / 'profile-1.json'
+    data = json.loads(file.read_bytes())
+    row = data['waves']['0']
+    if fault == 'span':
+        shift_control(row, 2_000_000_000 - row['span_ns'][0])
+    elif fault == 'ready':
+        row['span_ns'][0] = after_barrier(320)
+    elif fault == 'post':
+        row['batch_return_ns'] = after_barrier(490)
+    elif fault == 'consume':
+        row['gather_enqueued_ns'] = after_barrier(490)
+    elif fault == 'calibration':
+        row['probes']['held'][0] = row['anchors']['clock2'] - 1
+    else:
+        data['rendezvous']['0'].update(receipt_ns=210, receipt_slack_ns=after_barrier(40))
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    wave, = report['waves']
+    assert wave['incomplete'] and 'rows' not in wave and not report['directed']['trials'] and not report['complete']
+    assert wave['endpoints'][1]['host_timing']['clock_bounds_ns'] == [10_101, 10_211, after_barrier(5301), after_barrier(5511)]
+    if fault != 'receipt':
+        assert wave['endpoints'][1]['incomplete']
+
+
+@pytest.mark.parametrize('entry,returned,sync_end,reason', [
+    (345, 475, 1000, 'consumer sync return precedes gather completion or release'),
+    (450, 455, 5250, 'batch entry follows first nested issue'),
+    (345, 455, 5250, 'batch return precedes group end'),
+    (348, 467, 5159, 'consumer sync return precedes gather completion or release'),
+    (348, 467, 5160, None),
+], ids=['early-sync', 'late-entry-early-return', 'early-return', 'before-gather-only', 'inclusive-bounds'])
+def test_profile_nested_calls_and_gather_reopen(tmp_path, monkeypatch, entry, returned, sync_end, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    file = tmp_path / 'profile-1.json'
+    data = json.loads(file.read_bytes())
+    row = data['waves']['0']
+    # Set the calibration brackets for this counterexample. Relative to the barrier offset,
+    # first issue is [342, 348], group end [467, 473], release [5040, 5290] and gather end [5160, 5290].
+    row['anchors']['clock2'] += 2
+    row['anchors']['clock3'] -= 2
+    row['probes']['cal1'][0] -= 4
+    row['probes']['cal1'][1] += 4
+    row.update(batch_entry_ns=after_barrier(entry), batch_return_ns=after_barrier(returned),
+               sync_return_ns=after_barrier(sync_end))
+    row['span_ns'][1] = row['sync_return_ns']
+    set_profile_poll(row, after_barrier(999), False, after_barrier(999))
+    align_sql_tail(tmp_path, row)
+    # The blocking consumer fence starts just after the query and ends at the sampled return.
+    dbfile = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(dbfile) as db:
+        db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=? where correlationId=5114', (row['sync_return_ns'] - 101,))
+    rehash(tmp_path, dbfile.name)
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, 'r1: ' + reason if reason else None)
+    first, sibling = report['waves']
+    assert first['incomplete'] is bool(reason) and first['endpoints'][1]['incomplete'] is bool(reason)
+    assert not sibling['incomplete']
+    if reason is None:
+        assert first['endpoints'][1]['release'] == list(map(after_barrier, (5040, 5290)))
+
+
+@pytest.mark.parametrize('creation_offset', [0, -1])
+def test_profile_pre_barrier_clock1_by_deadline_creation(tmp_path, monkeypatch, creation_offset):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    for file in tmp_path.glob('profile-*.json'):
+        data = json.loads(file.read_bytes())
+        c1 = data['waves']['1']['anchors']['clock1']
+        data['rendezvous']['1'] = rendezvous_record(c1 + creation_offset + p.DEADLINE_LEAD_NS,
+                                                   data['rendezvous']['1']['measure_barrier_exit_ns'])
+        file.write_text(json.dumps(data))
+        rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    if creation_offset == 0:
+        assert_two_wave_outcome(report, None)
+    else:
+        assert not report['complete'] and not report['directed']['trials']
+        assert 'rendezvous:' in report['waves'][1]['rejected']
+        assert all(w['incomplete'] and 'calibration overlaps deadline creation' in w['rejected'] and 'rows' not in w
+                   for w in report['waves'])
+
+
+def test_profile_same_issuer_clock3_before_next_clock0(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    dbfile = tmp_path / 'rank1.sqlite'
+    # Keep clock0 consistent with its RAW anchor, but start 10 ns before this issuer's prior clock3.
+    with sqlite3.connect(dbfile) as db:
+        db.execute("update NVTX_EVENTS set start=?,end=? where text='t05:1:1:clock0'",
+                   (after_barrier(5400), after_barrier(5402)))
+    rehash(tmp_path, dbfile.name)
+    file = tmp_path / 'profile-1.json'
+    data = json.loads(file.read_bytes())
+    data['waves']['1']['anchors']['clock0'] = after_barrier(5501)
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    assert not report['complete'] and not report['directed']['trials']
+    for w in report['waves']:
+        assert w['incomplete'] and 'rows' not in w and 'common_device_ns' not in w
+        assert 'r1 clock3 overlaps next clock0' in w['rejected'] and 'rejected' not in w['endpoints'][1]
+
+
+@pytest.mark.parametrize('forged', [True, False])
+def test_direct_hardware_reader_refuses_missing_warm_arms_and_rendezvous(forged):
+    from analyze_cp_p2p_benchmark import probe_qualification
+
+    report = hardware_schedule_report()
+    for w in report['waves']:
+        if w['trial'] == -3:
+            w['minimal'] = {}
+        del w['rendezvous']
+    qualification = probe_qualification(report['waves'])
+    assert not qualification['passed']
+    report['probe_qualification'] = dict(qualification, passed=forged)
+    assert report['complete'] is True
+    for reader in (screen.check_acquisition, screen.transport):
+        with pytest.raises(screen.MissingBound):
+            reader(report)
+
+
+@pytest.mark.parametrize('fault', ['warm_query', 'profile_query', 'qualification', 'policy', 'receipt', 'chronology'])
+def test_direct_hardware_reader_rechecks_individual_evidence(fault):
+    report = hardware_schedule_report()
+    w = report['waves'][0]
+    if fault == 'warm_query':
+        w['minimal'][0]['poll_count'] += 1
+    elif fault == 'profile_query':
+        w['endpoints'][0]['host_timing']['stop_reason'] = 'no_poll_control'
+    elif fault == 'qualification':
+        report['probe_qualification']['cells'][0]['qualified_retained_count'] -= 1
+    elif fault == 'policy':
+        report['capture_policy']['warm_pair_match_eligibility_path'] = False
+    elif fault == 'receipt':
+        w['endpoints'][0]['host_timing']['clock_bounds_ns'][1] = w['rendezvous']['profile'][0]['receipt_ns'] + 1
+    else:
+        # The local spin and span are valid, but one rank's final calibration overlaps wave 1.
+        w['endpoints'][0]['host_timing']['clock_bounds_ns'][3] = report['waves'][1]['rendezvous']['profile'][0]['receipt_ns'] + 1
+    with pytest.raises(screen.MissingBound):
+        screen.check_acquisition(report)
+
+
+@pytest.mark.parametrize('mutation,reason', [
+    ('intact', None), ('first-touch', None), ('missing-clocks', 'profile clock bounds'),
+    ('missing-span', 'span_ns'), ('incomplete-first-touch', 'complete trace slots'),
+    ('stale-warm-outcome', 'reproduced scheduled wave outcome'),
+])
+def test_direct_hardware_readers_require_warm_evidence(mutation, reason):
+    from analyze_cp_p2p_benchmark import rank_records, wave_outcome
+
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    spec = next(p.schedule())
+    w = report['waves'][0]
+    assert w['trial'] == spec['trial'] == -5 and w['incomplete'] is False
+    if mutation == 'missing-clocks':
+        for wave in report['waves']:
+            for ep in wave['endpoints'].values():
+                del ep['host_timing']['clock_bounds_ns']
+    elif mutation == 'missing-span':
+        del w['endpoints']['0']['host_timing']['span_ns']
+    elif mutation in ('first-touch', 'incomplete-first-touch', 'stale-warm-outcome'):
+        incomplete = mutation == 'incomplete-first-touch'
+        w['endpoints']['0'].update(incomplete=incomplete,
+                                   rejected='missing SQLite scope slot' if incomplete else 'unrelated activity in measured device interval')
+        if mutation != 'stale-warm-outcome':
+            outcome = wave_outcome(spec, rank_records(w['endpoints']), rank_records(w['minimal']))
+            w['rejected'] = outcome['rejected']
+            del w['rows']
+    for reader in (screen.check_acquisition, screen.transport):
+        if reason:
+            with pytest.raises(screen.MissingBound, match=reason):
+                reader(report)
+        else:
+            result = reader(report)
+            if reader is screen.transport:
+                assert all(len(result[k]['prices']['lower']) == 8 for k in (p.A, p.B))
+
+
+@pytest.mark.parametrize('field', ['endpoints', 'minimal'])
+@pytest.mark.parametrize('invalid', ['missing-flag', 'falsey-integer', 'non-record'])
+def test_warm_slots_need_explicit_boolean_verdicts(field, invalid):
+    from analyze_cp_p2p_benchmark import completeness, probe_qualification
+
+    report = hardware_schedule_report()
+    w = next(w for w in report['waves'] if w['trial'] == -3)
+    if invalid == 'missing-flag':
+        del w[field][0]['incomplete']
+    elif invalid == 'falsey-integer':
+        w[field][0]['incomplete'] = 0
+    else:
+        w[field][0] = None
+    assert w['incomplete'] is False and not completeness(report['waves'], 8)[0]
+    q = probe_qualification(report['waves'])
+    cell = next(c for c in q['cells'] if (c['stratum'], c['orientation'], c['rank']) == (w['stratum'], 0, 0))
+    assert not q['passed'] and not cell['passed'] and len(cell['pairs']) == 5
+    with pytest.raises(screen.MissingBound, match='complete trace slots'):
+        screen.check_acquisition(report)
+
+
+def test_documented_query_examples():
+    import re
+    from analyze_cp_p2p_benchmark import validate_query
+
+    guide = (H / 'CP_P2P_BENCHMARK.md').read_text()
+    examples = [row for block in re.findall(r'^```json\n(.*?)\n```', guide, re.M | re.S) for row in json.loads(block)]
+    assert [row['example'] for row in examples] == ['first true', 'false then true', 'no-poll control',
+                                                   'exhausted before first poll']
+    for row in examples:
+        validate_query(row, 'minimal', row['trial'])
+
+
+def set_profile_poll(row, q, done, sync_entry):
+    row.update(probe_start_ns=q, polls=[[q, done]], poll_count=1, query=None if done else q, completed=done,
+               stop_reason='completed' if done else 'budget_exhausted', sync_entry_ns=sync_entry)
+    row['span_ns'][1] = row['sync_return_ns'] = max(row['sync_return_ns'], sync_entry + 1)
+
+
+def align_sql_tail(directory, row, rank=1):
+    """Move the fixture's actual CUDA calls when changing a RAW poll/sync boundary."""
+    file = directory / f'rank{rank}.sqlite'
+    with sqlite3.connect(file) as db:
+        (q, done), = row['polls']
+        db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=?,end=?,returnValue=? where correlationId=5092',
+                   (q - 101, q - 100, 0 if done else 600))
+        sync = row['sync_entry_ns']
+        db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=?,end=? where correlationId=5114',
+                   (sync - 100, sync - 99))
+    rehash(directory, file.name)
+
+
+@pytest.mark.parametrize('activity,timing', [('memcpy', None), (None, 'sync'), ('memcpy', 'sync'), ('memcpy', 'batch'),
+                                          ('wait', None), ('wait', 'poll'), ('memcpy', 'post')])
+def test_warm_activity_cannot_mask_profile_timing(tmp_path, monkeypatch, activity, timing):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / 'rank1.sqlite'
+    expected = []
+    with sqlite3.connect(path) as db:
+        if activity == 'memcpy':
+            db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,contextId,bytes)')
+            db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,?,?,?,?,?,?)',
+                       (after_barrier(410), after_barrier(415), 44, 101 << 24, 9876, 1, 1, 152))
+            expected.append('unrelated activity in measured device interval')
+        elif activity == 'wait':
+            for col in ('start', 'end'):
+                db.execute(f'alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column {col}')
+            db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(1,3,22,?,9876,?,?)',
+                       (101 << 24, after_barrier(266), after_barrier(267)))
+            expected.append('unexplained wait on measured stream')
+        if timing == 'post':
+            db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set end=? where correlationId=210', (after_barrier(4500),))
+            expected = ['no ordered local PG prerequisite', *expected, 'contradictory effective-post witnesses',
+                        'submission fence API returned before readiness marker completion']
+    rehash(tmp_path, path.name)
+    file = tmp_path / 'profile-1.json'
+    data = json.loads(file.read_bytes())
+    row = data['waves']['0']
+    if timing == 'sync':
+        row['sync_return_ns'] = row['span_ns'][1] = after_barrier(1000)
+        set_profile_poll(row, after_barrier(999), False, after_barrier(999))
+        align_sql_tail(tmp_path, row)
+        expected.extend(['consumer sync return precedes gather completion or release',
+                         'consumer fence API returned before gather completion or release'])
+    elif timing == 'batch':
+        row.update(batch_entry_ns=after_barrier(450), batch_return_ns=after_barrier(455))
+        expected.extend(['batch entry follows first nested issue', 'batch return precedes group end'])
+    elif timing == 'poll':
+        set_profile_poll(row, after_barrier(999), True, after_barrier(999))
+        align_sql_tail(tmp_path, row)
+        expected.extend(['successful profile poll returned before Work completion',
+                         'successful profile poll API returned before Work completion',
+                         'consumer fence API returned before gather completion or release'])
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    first, sibling = report['waves']
+    ep = first['endpoints'][1]
+    assert ep['rejected'] == '; '.join(expected) and 'rows' not in first
+    assert ep['incomplete'] is first['incomplete'] is (timing is not None)
+    assert report['complete'] is (timing is None)
+    assert not sibling['incomplete'] and len(sibling['rows']) == 4 and report['directed']['trials'] == sibling['rows']
+
+
+@pytest.mark.parametrize('left,right', [('clock0', 'cal0'), ('cal0', 'clock1'), ('clock1', 'ready'), ('ready', 'post'),
+                                       ('post', 'wait'), ('wait', 'consume'), ('consume', 'clock2'), ('clock2', 'held'),
+                                       ('held', 'cal1'), ('cal1', 'clock3')])
+def test_issuer_scope_order(left, right):
+    from cp_p2p_profile import Profile, ProfileSlotError
+
+    with sqlite3.connect(':memory:') as db:
+        raw = trace_endpoint(db, rank=1, raw_only=True, nccl_pairs=True)
+        db.execute('update NVTX_EVENTS set end=(select start+1 from NVTX_EVENTS where text=?) where text=?',
+                   ('t05:1:0:' + right, 't05:1:0:' + left))
+        with pytest.raises(ProfileSlotError, match=f'{left} overlaps {right}'):
+            Profile(db, dict(rank=1, pid=101, tid=101, resolution_ns=1)).endpoint(0, raw)
+
+
+@pytest.mark.parametrize('probe', ['cal0', 'held', 'cal1'])
+@pytest.mark.parametrize('side', ['start', 'end'])
+def test_probe_raw_bracket_uncertainty(probe, side):
+    from cp_p2p_profile import Profile, ProfileSlotError
+
+    with sqlite3.connect(':memory:') as db:
+        raw = trace_endpoint(db, rank=1, raw_only=True, nccl_pairs=True)
+        prof = Profile(db, dict(rank=1, pid=101, tid=101, resolution_ns=1))
+        scopes = prof.scopes[0]
+        clock = p.ClockMap([(scopes[n]['start'], scopes[n]['end'], t) for n, t in raw['anchors'].items()], 1)
+        # RAW-before may reach the latest possible scope entry, RAW-after the earliest possible return.
+        index = 0 if side == 'start' else 1
+        raw['probes'][probe][index] = clock.host(scopes[probe][side])[1 - index]
+        assert prof.endpoint(0, raw)['calibration'][probe]['raw_ns'] == raw['probes'][probe]
+        raw['probes'][probe][index] += 1 if side == 'start' else -1
+        with pytest.raises(ProfileSlotError, match=probe + ' scope or synchronization fence outside RAW probe bracket'):
+            prof.endpoint(0, raw)
+
+
+def test_calibration_fence_before_clock1_reopen(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    path = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute("update NVTX_EVENTS set end=10191 where text='t05:1:0:cal0'")
+        db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=10190 where correlationId=20')
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, 'cal0 overlaps clock1')
+    assert report['waves'][0]['endpoints'][1]['incomplete'] and not report['waves'][1]['incomplete']
+
+
+@pytest.mark.parametrize('done,offset', [(True, -1), (True, 0), (False, 0), (False, 1)])
+def test_profile_poll_completion_reopen(tmp_path, monkeypatch, done, offset):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    file = tmp_path / 'profile-1.json'
+    data = json.loads(file.read_bytes())
+    ep = analyze(tmp_path, digest)['waves'][0]['endpoints'][1]
+    assert ep['gather_start_ns'][1] < ep['release'][1]
+    bound = (ep['release'][0] if done else ep['gather_start_ns'][1]) + offset
+    # A true poll may *start* before Work completion and return within uncertainty.
+    set_profile_poll(data['waves']['0'], after_barrier(999) if done else bound, done, bound)
+    align_sql_tail(tmp_path, data['waves']['0'])
+    if done:
+        # The successful API can straddle completion; the subsequent fence returns after the gather.
+        dbfile = tmp_path / 'rank1.sqlite'
+        with sqlite3.connect(dbfile) as db:
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=? where correlationId=5092', (bound - 101,))
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=? where correlationId=5114', (after_barrier(5140),))
+        rehash(tmp_path, dbfile.name)
+    file.write_text(json.dumps(data))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    reason = 'successful profile poll' if done else 'negative profile poll'
+    assert_two_wave_outcome(report, reason if offset else None)
+    assert report['waves'][0]['endpoints'][1]['incomplete'] is bool(offset)
+
+
+def test_idle_spin_before_new_profile_clock_reopen(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    file = tmp_path / 'profile-2.json'
+    data = json.loads(file.read_bytes())
+    assert '0' not in data['waves']
+    c0 = data['waves']['1']['anchors']['clock0']
+    prev = data['rendezvous']['0']
+    for offset in (0, 1):
+        prev.update(spin_exit_ns=c0 + offset, spin_late_ns=c0 + offset - prev['deadline_ns'])
+        file.write_text(json.dumps(data))
+        rehash(tmp_path, file.name)
+        report = analyze(tmp_path, digest)
+        assert not report['complete']  # The delayed idle rank had not reached the measure barrier.
+        if offset:
+            assert all(w['incomplete'] and 'rows' not in w and 'common_device_ns' not in w and
+                       'r2 previous spin overlaps next clock0' in w['rejected'] for w in report['waves'])
+            assert not report['directed']['trials']
+        else:
+            assert 'barrier exited before all ranks' in report['waves'][0]['rejected']
+            assert len(report['waves'][1]['rows']) == 4
+
+
+def check_direct_readers(report, reason=None):
+    for reader in (screen.check_acquisition, screen.transport):
+        if reason:
+            with pytest.raises(screen.MissingBound, match=reason):
+                reader(report)
+        elif reader is screen.transport:
+            result = reader(report)
+            assert all(len(result[k]['prices']['lower']) == 8 for k in (p.A, p.B))
+        else:
+            reader(report)
+
+
+def rebuild_wave_diagnostics(spec, wave):
+    from analyze_cp_p2p_benchmark import rank_records, wave_outcome
+
+    rebuilt = wave_outcome(spec, rank_records(wave['endpoints']), rank_records(wave['minimal']))
+    for field in ('rejected', 'rows', 'common_device_ns', 'minimal_comparison'):
+        if field in rebuilt:
+            wave[field] = rebuilt[field]
+        else:
+            wave.pop(field, None)
+
+
+def test_idle_spin_before_new_profile_clock_direct():
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    left, right = report['waves'][29:31]
+    assert '2' not in left['endpoints']
+    c0 = right['endpoints']['2']['host_timing']['clock_bounds_ns'][0]
+    rdv = left['rendezvous']['profile']['2']
+    for offset in (0, 1):
+        rdv.update(spin_exit_ns=c0 + offset, spin_late_ns=c0 + offset - rdv['deadline_ns'])
+        check_direct_readers(report, 'barrier exited before all ranks')
+
+
+@pytest.mark.parametrize('fault,reason', [('missing-token', 'token'), ('wrong-token', 'sentinel token mismatch'),
+                                         ('bad-post-type', 'invalid effective post'), ('missing-post', 'post'),
+                                         ('missing-token-on-first-touch', 'token'), ('no-device', 'device intervals'),
+                                         ('bad-release', 'invalid usable release'), ('empty-rejection', 'endpoint rejection'),
+                                         ('retained-rejection', 'endpoint rejection'), ('unexcused', 'unexcused wave rejection')])
+def test_direct_warm_evidence_precedes_rejection(fault, reason):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    affected = 0
+    for spec, w in zip(p.schedule(), report['waves']):
+        if fault == 'missing-post':
+            if spec['trial'] != -3:
+                continue
+        elif spec['wave_id'] != {'missing-token-on-first-touch': 0, 'retained-rejection': 5}.get(fault, 2):
+            continue
+        rank = next(iter(w['endpoints']))
+        ep = w['endpoints'][rank]
+        control = w['minimal'][rank]
+        if fault in ('missing-token', 'missing-token-on-first-touch'):
+            del control['token']
+            if fault == 'missing-token-on-first-touch':
+                ep['rejected'] = 'unrelated activity in measured device interval'
+        elif fault == 'wrong-token':
+            control['token'].reverse()
+        elif fault == 'bad-post-type':
+            ep['post'] = None
+        elif fault == 'missing-post':
+            del ep['post']
+        elif fault == 'no-device':
+            del ep['device']
+        elif fault == 'bad-release':
+            ep['release'] = None
+        elif fault == 'unexcused':
+            # Both endpoints are locally feasible; the sender's post precludes positive pair service.
+            ep['post'][1] = w['endpoints']['1']['release'][0]
+            ht = ep['host_timing']
+            ht['eligible'] = ep['post'][1]
+            ep['post_upper_witness_ns'] = dict.fromkeys(ep['post_upper_witness_ns'], ht['eligible'])
+            # Calibrate a short raw kernel whose start upper is the delayed post.
+            t = 1000
+            upper = export_kernel_clock(ep).gpu(t)[1]
+            export_kernel_clock(ep, ht['eligible'] - upper)
+            ep['kernels'][0].update(api_start=t-5, api_end=t-2, start_ns=t, end_ns=t+1)
+            ep['device'] = []
+            set_profile_poll(ht, ht['eligible'], False, ht['eligible'])
+        else:
+            ep['rejected'] = ' ' if fault == 'empty-rejection' else 'unrelated activity in measured device interval'
+        rebuild_wave_diagnostics(spec, w)
+        affected += 1
+    assert affected == (45 if fault == 'missing-post' else 1)
+    check_direct_readers(report, reason)
+
+
+@pytest.mark.parametrize('fault,reason', [('early-sync', 'release outside'), ('detached-host', 'batch entry follows'),
+                                         ('early-release', 'release precedes'), ('release-lower', 'release outside'),
+                                         ('early-interior', 'kernel interior outside'), ('late-interior', 'kernel interior outside'),
+                                         ('empty-interior', 'kernel interior outside'), ('inclusive', None),
+                                         ('true-before', 'successful profile poll'), ('true-equal', None),
+                                         ('false-after', 'negative profile poll'), ('false-equal', None)])
+def test_direct_profile_service_clock(fault, reason):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    spec = next(s for s in p.schedule() if s['stratum'] == p.A and s['trial'] == (0 if fault == 'early-sync' else -3))
+    w = report['waves'][spec['wave_id']]
+    ep = w['endpoints']['1']
+    ht = ep['host_timing']
+    lo, hi = ep['release']
+    if fault == 'detached-host':
+        for wave in report['waves']:
+            for endpoint in wave['endpoints'].values():
+                h = endpoint['host_timing']
+                shift_control(h, 2_000_000_000)
+                h['clock_bounds_ns'] = [v + 2_000_000_000 for v in h['clock_bounds_ns']]
+            for rdv in wave['rendezvous']['profile'].values():
+                for field in ('deadline_ns', 'receipt_ns', 'spin_exit_ns', 'measure_barrier_exit_ns'):
+                    rdv[field] += 2_000_000_000
+    elif fault == 'early-sync':
+        ht['sync_return_ns'] = ht['span_ns'][1] = w['rendezvous']['profile']['1']['deadline_ns'] + 16_999
+    elif fault == 'early-release':
+        ep['release'] = [ep['post'][0] - 1] * 2
+    elif fault == 'release-lower':
+        ep['release'][0] = ep['post'][0] - 1
+    elif fault == 'early-interior':
+        ep['device'][0][0] = ht['batch_entry_ns'] - 1
+    elif fault == 'late-interior':
+        ep['device'][0][1] = lo + 1
+    elif fault == 'empty-interior':
+        ep['device'][0][1] = ep['device'][0][0]
+    elif fault == 'inclusive':
+        ep['post'] = [ht['batch_entry_ns']] * 2
+        ep['post_upper_witness_ns']['device'] = ep['post'][1]
+        ep['device'] = [[ht['batch_entry_ns'], lo]]
+        ht['span_ns'][1] = ht['sync_return_ns'] = lo
+    elif fault.startswith('true'):
+        set_profile_poll(ht, lo - 100, True, lo - (fault == 'true-before'))
+    else:
+        q = hi + (fault == 'false-after')
+        set_profile_poll(ht, q, False, q)
+    if fault not in ('early-sync', 'detached-host'):
+        rebuild_wave_diagnostics(spec, w)
+    check_direct_readers(report, reason)
+
+
+@pytest.mark.parametrize('mutation', ['changed', 'missing'])
+def test_direct_minimal_comparison_diagnostic(mutation):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    wave = next(w for w in report['waves'] if w['stratum'] == p.B and w['trial'] == 0)
+    if mutation == 'changed':
+        wave['minimal_comparison']['max_eligible_ns'] = -4
+    else:
+        del wave['minimal_comparison']
+    check_direct_readers(report, 'reproduced scheduled wave outcome')
+
+
+@pytest.mark.parametrize('shift,reason', [(0, None), (2502, None), (2503, 'drift'), (3_500_000, 'drift'),
+                                          (10_000_000, 'owned by blocks 0 and 1')])
+def test_same_trace_chronology_and_ownership(tmp_path, monkeypatch, shift, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    file = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(file) as db:
+        db.execute("update NVTX_EVENTS set start=start-?,end=end-? where text like 't05:1:1:%'", (shift, shift))
+        if shift == 10_000_000:
+            for table in ('RUNTIME', 'KERNEL', 'SYNCHRONIZATION', 'CUDA_EVENT'):
+                db.execute(f'delete from CUPTI_ACTIVITY_KIND_{table} where correlationId>=10000')
+        else:
+            for table in ('RUNTIME', 'KERNEL'):
+                db.execute(f'update CUPTI_ACTIVITY_KIND_{table} set start=start-?,end=end-? where correlationId>=10000',
+                           (shift, shift))
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is (reason is None)
+    for w in report['waves']:
+        if reason:
+            assert w['incomplete'] and reason in w['rejected'] and 'rows' not in w and 'common_device_ns' not in w
+            if shift == 10_000_000:
+                assert all(kind + ' owned by' in w['rejected'] for kind in ('activity', 'CUDA call'))
+        else:
+            assert len(w['rows']) == 4 and not w['incomplete']
+
+
+def test_owned_cuda_evidence_includes_calibration_and_tail(tmp_path, monkeypatch):
+    from cp_p2p_profile import Profile
+
+    sql_capture(tmp_path, monkeypatch, bidirectional=True)
+    rec = json.loads((tmp_path / 'profile-1.json').read_bytes())
+    with sqlite3.connect(tmp_path / 'rank1.sqlite') as db:
+        prof = Profile(db, rec['settings'])
+        baseline = prof.baseline_block(rec['baseline_calibration'])
+        prof.endpoint(0, rec['waves']['0'], p.D, measure_barrier_exit_ns=rec['rendezvous']['0']['measure_barrier_exit_ns'])
+        block = prof.blocks[0]
+        assert len(baseline.activities) == 3 and len(baseline.calls) == 6
+        assert {key[1] for key in block.calls} == {
+            15, 20, 5225, 5230, 5325, 5330, 210, 246, 250, 254, 258, 261, 264, 270, 291, 294,
+            310, 388, 405, 5050, 5092, 5114,
+        }
+        assert {key[5] for key in block.activities} == {15, 5225, 5325, 210, 270, 405}
+        assert baseline.calls.isdisjoint(block.calls) and baseline.activities.isdisjoint(block.activities)
+
+
+@pytest.mark.parametrize('bidirectional', [False, True], ids=['A', 'C'])
+@pytest.mark.parametrize('case', ['quiet', 'helper-kernel', 'memcpy', 'outside', 'no-baseline', 'bad-baseline',
+                                  'late-baseline', 'baseline-equal', 'baseline-plus-one', 'missing-right'])
+def test_isolation_with_idle_baseline(tmp_path, monkeypatch, bidirectional, case):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True, bidirectional=bidirectional)
+    rank, pid = 2, 102 << 24
+    file = tmp_path / 'rank2.sqlite'
+    if case == 'no-baseline':
+        file = tmp_path / 'profile-2.json'
+        rec = json.loads(file.read_bytes())
+        del rec['baseline_calibration']
+        file.write_text(json.dumps(rec))
+    else:
+        with sqlite3.connect(file) as db:
+            if case in ('helper-kernel', 'outside'):
+                a = after_barrier(300 + (80_000 if case == 'outside' else 0))
+                db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,0,0)', (a-10, a-8, pid+500, 7999))
+                db.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,22,?,7999,4,?,1)', (a, a+400, pid, rank))
+            elif case == 'memcpy':
+                db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,contextId)')
+                db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,90,?,0,2,7)',
+                           (after_barrier(220), after_barrier(230), pid))
+            elif case == 'bad-baseline':
+                db.execute('delete from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=8020')
+            elif case == 'missing-right':
+                db.execute('delete from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=10020')
+            elif case in ('late-baseline', 'baseline-equal', 'baseline-plus-one'):
+                jf = tmp_path / 'profile-2.json'
+                rec = json.loads(jf.read_bytes())
+                baseline = rec['baseline_calibration']
+                first = json.loads((tmp_path / 'profile-0.json').read_bytes())['waves']['0']['anchors']['clock0']
+                shift = 10_000 if case == 'late-baseline' else first - baseline['anchors']['clock3'] + (case == 'baseline-plus-one')
+                for table, where in [('NVTX_EVENTS', "text like 't05:2:baseline:%'"),
+                                     ('CUPTI_ACTIVITY_KIND_KERNEL', 'correlationId between 8000 and 8999'),
+                                     ('CUPTI_ACTIVITY_KIND_RUNTIME', 'correlationId between 8000 and 8999')]:
+                    db.execute(f'update {table} set start=start+?,end=end+? where {where}', (shift, shift))
+                for k in baseline['anchors']:
+                    baseline['anchors'][k] += shift
+                for v in baseline['probes'].values():
+                    v[:] = [t + shift for t in v]
+                jf.write_text(json.dumps(rec))
+                rehash(tmp_path, jf.name)
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    w, sibling = report['waves']
+    if case in ('quiet', 'outside', 'baseline-equal'):
+        assert report['complete'] and len(w['rows']) == (2 if bidirectional else 1)
+    else:
+        assert not report['complete'] and w['incomplete'] and 'rows' not in w
+        assert ('activity on idle r2' if case in ('helper-kernel', 'memcpy') else
+                'first deadline creation' if case == 'late-baseline' else 'first clock0' if case == 'baseline-plus-one' else
+                'r2 lacks bracketing' if case == 'missing-right' else 'r2 baseline') in w['rejected']
+    assert sibling['incomplete'] is (case in ('missing-right', 'memcpy'))
+    if case == 'memcpy':
+        assert 'does not resolve to reported device' in sibling['rejected']
+
+
+@pytest.mark.parametrize('fault,reason', [('drift', 'drift'), ('cal0', 'proven completion'),
+                                         ('c10d', 'c10d record'), ('sync-and-token', 'consumer sync return'),
+                                         ('minimal-token', 'sentinel'), ('profile-token', 'sentinel')])
+def test_mandatory_warm_evidence(tmp_path, monkeypatch, fault, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    if fault in ('cal0', 'c10d'):
+        path = tmp_path / 'rank1.sqlite'
+        with sqlite3.connect(path) as db:
+            db.execute('delete from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=?', (20 if fault == 'cal0' else 246,))
+    else:
+        path = tmp_path / ('minimal-1.json' if fault == 'minimal-token' else 'profile-1.json')
+        rec = json.loads(path.read_bytes())
+        row = rec['waves']['0']
+        if fault == 'drift':
+            row['anchors']['clock0'] -= 50
+        else:
+            row['token'][0] = p.POISON
+            if fault == 'sync-and-token':
+                row['span_ns'][1] = row['sync_return_ns'] = after_barrier(1000)
+        path.write_text(json.dumps(rec))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, reason)
+    assert report['waves'][0]['incomplete'] and not report['waves'][1]['incomplete']
+    if fault == 'sync-and-token':
+        assert 'sentinel token mismatch' in report['waves'][0]['rejected']
+
+
+@pytest.mark.parametrize('field', ['rejected', 'incomplete'])
+@pytest.mark.parametrize('mode', ['minimal', 'profile'])
+def test_worker_cannot_supply_verdict(tmp_path, monkeypatch, field, mode):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / f'{mode}-1.json'
+    record = json.loads(path.read_bytes())
+    row = record['waves']['0']
+    row[field] = False
+    del row['token']
+    path.write_text(json.dumps(record))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, 'worker record contains analyzer-owned field')
+    assert report['waves'][0]['incomplete']
+    assert f"missing {mode} field: 'token'" in report['waves'][0]['rejected']
+
+
+@pytest.mark.parametrize('witness', ['submission_fence', 'eligible', 'late-ready'])
+def test_post_eligibility_upper_witness(tmp_path, monkeypatch, witness):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    path = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(path) as db:
+        end = after_barrier(1800 if witness == 'late-ready' else 500)
+        db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set end=? where correlationId=210', (end,))
+        db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set start=? where correlationId=270', (end+100,))
+    rehash(tmp_path, path.name)
+    if witness == 'eligible':
+        rowfile = tmp_path / 'profile-1.json'
+        rec = json.loads(rowfile.read_bytes())
+        rec['waves']['0']['eligible'] = after_barrier(581)  # Inside the calibrated fence-return interval.
+        rowfile.write_text(json.dumps(rec))
+        rehash(tmp_path, rowfile.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, 'contradictory effective-post witnesses' if witness == 'late-ready' else None)
+    if witness != 'late-ready':
+        ep = report['waves'][0]['endpoints'][1]
+        hi = ep['post_upper_witness_ns']
+        assert ep['post'][0] < ep['post'][1] == hi[witness] <= ep['host_timing']['eligible']
+        assert (hi['submission_fence'] < hi['eligible']) is (witness == 'submission_fence')
+
+
+@pytest.mark.parametrize('case,reason', [
+    ('intact', None), ('no-query-activity', None), ('trailing-tolist', None), ('zero-polls', None),
+    ('result', 'EventQuery'), ('event-id', 'EventQuery target'), ('instance', 'recording instance'),
+    ('api-event', 'EventQuery target'), ('submission-stream', 'StreamSynchronize target'),
+    ('consumer-stream', 'StreamSynchronize target'), ('late-sync', 'StreamSynchronize'),
+    ('early-query', 'EventQuery'), ('missing-tail', 'polls or fences'), ('extra-query', 'polls or fences'),
+    ('extra-fence', 'polls or fences'), ('overlap', 'unordered post-gather'), ('cross-clock2', 'crosses clock2'),
+])
+def test_post_gather_issuer_tail(tmp_path, monkeypatch, case, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / 'rank1.sqlite'
+    pid, origin = 101 << 24, after_barrier(0)
+    with sqlite3.connect(path) as db:
+        if case == 'no-query-activity':
+            db.execute('delete from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where correlationId=5092')
+        elif case in ('trailing-tolist', 'extra-query', 'extra-fence', 'cross-clock2'):
+            stamp = origin + (5195 if case == 'trailing-tolist' else 5160 if case == 'cross-clock2' else 5108)
+            api = 9 if case == 'extra-query' else 8
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?)',
+                       (stamp, origin+5201 if case == 'cross-clock2' else stamp+1, pid+101, 7998, api, 0))
+        elif case == 'missing-tail':
+            for table in ('RUNTIME', 'SYNCHRONIZATION'):
+                db.execute(f'delete from CUPTI_ACTIVITY_KIND_{table} where correlationId in (5050,5092,5114)')
+        elif case == 'result':
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set returnValue=0 where correlationId=5092')
+        elif case == 'instance':
+            for table, corr, instance in (('CUDA_EVENT', 310, 12), ('SYNCHRONIZATION', 5092, 13)):
+                db.execute(f'alter table CUPTI_ACTIVITY_KIND_{table} add column cudaEventSyncId')
+                if table == 'CUDA_EVENT':
+                    db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,1,22,?,310,12)', (pid,))
+                else:
+                    db.execute(f'update CUPTI_ACTIVITY_KIND_{table} set cudaEventSyncId=? where correlationId=?',
+                               (instance, corr))
+        elif case == 'api-event':
+            db.execute('alter table CUPTI_ACTIVITY_KIND_RUNTIME add column eventId')
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set eventId=7 where correlationId=5092')
+        elif case == 'event-id':
+            db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set eventId=7 where correlationId=5092')
+        elif case in ('submission-stream', 'consumer-stream'):
+            db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set streamId=44 where correlationId=?',
+                       (5050 if case == 'submission-stream' else 5114,))
+        elif case == 'late-sync':
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=? where correlationId=5114', (origin+5180,))
+        elif case == 'early-query':
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=? where correlationId=5092', (origin+4800,))
+        elif case == 'overlap':
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set end=? where correlationId=5092', (origin+5115,))
+        elif case == 'zero-polls':
+            # One preempted poll delays every rank's barrier and post-measure calibration.
+            delay = p.PROBE_TIME_NS
+            for rank in range(8):
+                jf = tmp_path / f'profile-{rank}.json'
+                rec = json.loads(jf.read_bytes())
+                row = rec['waves']['0']
+                if rank == 1:
+                    row.update(completed=None, query=None, polls=[], poll_count=0)
+                    row['sync_entry_ns'] += delay
+                    row['sync_return_ns'] += delay
+                    row['span_ns'][1] += delay
+                rec['rendezvous']['0']['measure_barrier_exit_ns'] += delay
+                for key in ('clock2', 'clock3'):
+                    row['anchors'][key] += delay
+                for key in ('held', 'cal1'):
+                    row['probes'][key] = [t + delay for t in row['probes'][key]]
+                jf.write_text(json.dumps(rec))
+                rehash(tmp_path, jf.name)
+                trace = tmp_path / f'rank{rank}.sqlite'
+                with sqlite3.connect(trace) as other:
+                    for table, where in [('NVTX_EVENTS', f"text like 't05:{rank}:0:%'"),
+                                         ('CUPTI_ACTIVITY_KIND_KERNEL', 'correlationId<8000'),
+                                         ('CUPTI_ACTIVITY_KIND_RUNTIME', 'correlationId<8000')]:
+                        other.execute(f'update {table} set start=start+?,end=end+? where {where} and start>=?',
+                                      (delay, delay, origin+5200))
+                rehash(tmp_path, trace.name)
+            for table in ('RUNTIME', 'SYNCHRONIZATION'):
+                db.execute(f'delete from CUPTI_ACTIVITY_KIND_{table} where correlationId=5092')
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=start+?,end=end+? where correlationId=5114',
+                       (delay, delay))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    w, sibling = report['waves']
+    assert len(sibling['rows']) == 4 and not sibling['incomplete']
+    assert report['complete'] is (reason is None) and w['incomplete'] is (reason is not None)
+    if reason:
+        assert reason in w['rejected'] and 'rows' not in w
+    else:
+        assert len(w['rows']) == 4
+
+
+@pytest.mark.parametrize('regime,orientation,src', [(p.A, 0, 0), (p.A, 1, 1), (p.B, 1, 7), (p.C, 0, 1), (p.D, 0, 6)])
+@pytest.mark.parametrize('state,offset', [('positive', 0), ('positive', 1), ('blocking', 0), ('blocking', 1),
+                                         ('no-poll', 0), ('no-poll', 1)])
+def test_minimal_peer_completion_bound(regime, orientation, src, state, offset):
+    groups = list(map(list, p.PAIRS)) if regime in (p.B, p.D) else [[0, 1]]
+    w = dict(groups=groups, orientation=orientation, stratum=regime, wave_id=42, trial=-4 if state == 'no-poll' else 0)
+    eps, clean = {}, {}
+    for pair in groups:
+        for r in pair:
+            data_from = r ^ 1 if regime in (p.C, p.D) or r % 2 != orientation else r
+            eps[r] = dict(post=[0, 100], release=[300_000, 300_100], device=[[1000, 290_000]])
+            clean[r] = control(42, data_from, w['trial'])
+    receiver = clean[src ^ 1]
+    if state == 'blocking':
+        start = receiver['probe_start_ns']
+        receiver.update(polls=[[start, False]], query=start, completed=False, poll_count=1, stop_reason='budget_exhausted',
+                        sync_entry_ns=start+p.PROBE_TIME_NS, sync_return_ns=start+p.PROBE_TIME_NS+1000)
+        receiver['span_ns'][1] = receiver['sync_return_ns']
+    bound = receiver['sync_entry_ns'] if state == 'positive' else receiver['sync_return_ns']
+    shift_control(clean[src], bound + offset - clean[src]['batch_entry_ns'])
+    clean[src]['span_ns'][0] = 0  # delayed entry after the sender's local span began
+    if offset:
+        with pytest.raises(ValueError, match='minimal .* before sender batch entry'):
+            assemble(w, eps, clean)
+    else:
+        assert assemble(w, eps, clean)
+        if state != 'positive':
+            assert receiver['sync_entry_ns'] < clean[src]['batch_entry_ns']
+
+
+def test_minimal_warm_peer_failure_reopens_incomplete(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / 'minimal-0.json'
+    rec = json.loads(path.read_bytes())
+    row = rec['waves']['0']
+    shift_control(row, 12_000)
+    row['span_ns'][0] = 0
+    path.write_text(json.dumps(rec))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, 'minimal positive poll completed before sender batch entry')
+    assert report['waves'][0]['incomplete']
+
+
+@pytest.mark.parametrize('reason', ['first-touch memcpy', 'missing cal0 fence', False,
+                                    'unexplained wait on measured stream; missing cal0 fence'])
+def test_direct_refuses_unknown_warm_dispositions(reason):
+    from analyze_cp_p2p_benchmark import completeness
+
+    report = hardware_schedule_report()
+    w = report['waves'][0]
+    w['endpoints'][0]['rejected'] = reason
+    rebuild_wave_diagnostics(next(p.schedule()), w)
+    assert not completeness([w], 8)[0]
+    check_direct_readers(report, 'invalid profile endpoint rejection')
+
+
+@pytest.mark.parametrize('case', ['minimal-verdict', 'post-after-eligible', 'true-to-one', 'false-to-zero'])
+def test_direct_rejects_forged_evidence(case):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    if case in ('true-to-one', 'false-to-zero'):
+        trial = -4 if case == 'false-to-zero' else 0
+        wave = next(w for w in report['waves'] if w['stratum'] == p.B and w['trial'] == trial)
+        diagnostic = wave['minimal_comparison']
+        assert diagnostic['strict_overlap'] is (trial == 0)
+        diagnostic['strict_overlap'] = int(diagnostic['strict_overlap'])
+        reason = 'reproduced scheduled wave outcome'
+    else:
+        wave = report['waves'][0]
+        if case == 'minimal-verdict':
+            del wave['minimal']['1']['token']
+            wave['minimal']['1']['rejected'] = False
+            reason = 'analyzer-owned field'
+        else:
+            ep = wave['endpoints']['1']
+            ep['post'][1] = ep['host_timing']['eligible'] + 1
+            reason = 'effective post follows profile eligibility'
+        rebuild_wave_diagnostics(next(p.schedule()), wave)
+    check_direct_readers(report, reason)
+
+
+@pytest.mark.parametrize('offset', [0, 1])
+def test_direct_negative_poll_uses_gather_start(offset):
+    ht = control(0, 0, 0, mode='profile', after=30_000)
+    ep = dict(post=[2, ht['eligible']], release=[10_000, 11_000], gather_start_ns=[10_000, 10_100],
+              post_upper_witness_ns=dict.fromkeys(('host', 'device', 'eligible', 'submission_fence'), ht['eligible']),
+              host_timing=ht, device=[[ht['eligible'], 9000]], kernels=[schedule_kernel(0, 1, ht['eligible']-10, 9010)])
+    q = ep['gather_start_ns'][1] + offset
+    set_profile_poll(ht, q, False, q)
+    if offset:
+        with pytest.raises(ValueError, match='negative profile poll'):
+            screen.validate_profile_service(ep, 0, stratum=p.A)
+    else:
+        screen.validate_profile_service(ep, 0, stratum=p.A)
+
+
+def _run_pair_transition(rank, directory, mode, prepared, prep_start):
+    from contextlib import nullcontext
+    from unittest.mock import MagicMock, patch
+    import cp_p2p_benchmark as worker
+    import late_peer_native
+
+    from datetime import timedelta
+    import torch as real_torch
+    from torch import distributed as gloo
+
+    torch = MagicMock()
+    dist = torch.distributed
+    dist.init_process_group.side_effect = lambda backend: gloo.init_process_group(
+        backend, init_method=(directory / 'gloo').as_uri(), rank=rank, world_size=8, timeout=timedelta(seconds=20))
+    work = MagicMock()
+    work.is_completed.return_value = True
+
+    class Group:
+        def send(self):
+            pass
+
+        def recv(self):
+            pass
+
+        def _end_coalescing(self):
+            return work
+
+    group = Group()
+    dist.ProcessGroup = Group
+    dist.new_group.return_value = group
+    dist.P2POp.side_effect = lambda *args: args
+    dist.barrier.side_effect = gloo.barrier
+    dist.broadcast.side_effect = gloo.broadcast
+    cpu = real_torch.empty((), dtype=real_torch.int64)
+    result = MagicMock()
+
+    def readback():
+        (directory / f'readback-{rank}').write_text(str(worker.raw()))
+        return []
+
+    result.tolist.side_effect = readback
+    torch.empty.side_effect = lambda *args, device, **kw: cpu if device == 'cpu' else result
+    torch.cuda.stream.side_effect = torch.cuda.nvtx.range.side_effect = lambda _: nullcontext()
+
+    def tensor(values, **kw):
+        if rank == 2 and values == p.tokens(30, 2):
+            prep_start.value = worker.raw()
+            prepared.set()
+        return MagicMock()
+
+    def issue(ops):
+        for op, *_ in ops:
+            (group.send if op == dist.isend else group.recv)()
+        return [group._end_coalescing()]
+
+    torch.tensor.side_effect = tensor
+    dist.batch_isend_irecv.side_effect = issue
+    if rank == 0:
+        # Give the next pair a chance to enter setup if the completion barrier is missing.
+        torch.index_select.side_effect = lambda *args, **kw: prepared.wait(0.25)
+    cores = [[0, i, [i]] for i in range(16)]
+    affinity = p.affinity_request(cores, rank)
+    waves = list(p.schedule())[29:31]
+    assert [(w['wave_id'], w['groups']) for w in waves] == [(29, [[0, 1]]), (30, [[2, 3]])]
+    regime = dict(group=list(p.PAIRS[rank // 2]), high_priority=False, environment={}, nccl_options_blocking=1)
+    with (patch.dict(os.environ, RANK=str(rank), LOCAL_RANK=str(rank), WORLD_SIZE='8', NVTE_ALLOW_NONDETERMINISTIC_ALGO='0'),
+          patch.dict(sys.modules, torch=torch), patch.object(late_peer_native, 'regime', return_value=regime),
+          patch.object(os, 'readlink', return_value='time:[fixture]'),
+          patch.object(os, 'sched_getaffinity', return_value=set(affinity['helpers'])),
+          patch.multiple(worker, schedule=lambda: waves, local_cores=lambda: cores, pin_all_threads=lambda _: None,
+                         pin=lambda cpus: cpus, thread_affinities=lambda: {str(worker.get_native_id()): affinity['requested']},
+                         checked_launch_environment=lambda: {}, native_nccl_environment=lambda: dict(
+                             p.TARGET_TRANSPORT['environment'], NCCL_DEBUG_FILE=str(directory / f'{mode}.nccl.%h.%p.log')))):
+        try:
+            worker.capture(directory, mode, 'fixture')
+        finally:
+            if gloo.is_initialized():
+                gloo.destroy_process_group()
+
+
+@pytest.mark.parametrize('mode', ['profile', 'minimal'])
+def test_registered_pair_transition(tmp_path, mode):
+    import multiprocessing
+
+    ctx = multiprocessing.get_context('fork')
+    prepared, prep_start = ctx.Event(), ctx.Value('q')
+    workers = [ctx.Process(target=_run_pair_transition, args=(r, tmp_path, mode, prepared, prep_start))
+               for r in range(8)]
+    try:
+        for worker in workers:
+            worker.start()
+        for worker in workers:
+            worker.join(20)
+        assert [worker.exitcode for worker in workers] == [0] * 8
+    finally:
+        for worker in workers:
+            if worker.is_alive():
+                worker.terminate()
+                worker.join()
+    records = [json.loads((tmp_path / f'{mode}-{r}.json').read_bytes()) for r in range(8)]
+    exits = [rec['rendezvous']['29']['measure_barrier_exit_ns'] for rec in records]
+    assert max(rec['waves']['29']['sync_return_ns'] for rec in records[:2]) <= min(exits)
+    assert all(exits[r] <= int((tmp_path / f'readback-{r}').read_text()) for r in (0, 1))
+    prev = records[0]['waves']['29']
+    assert prep_start.value >= prev['span_ns'][1]
+    if mode == 'profile':
+        nxt = json.loads((tmp_path / 'profile-2.json').read_bytes())['waves']['30']
+        assert nxt['probes']['cal0'][0] >= prep_start.value >= prev['anchors']['clock3'] > prev['span_ns'][1]
+
+
+@pytest.mark.parametrize('trial', [-5, 0], ids=['warm', 'retained'])
+@pytest.mark.parametrize('case,reason', [
+    ('positive-before-work', 'successful profile poll API returned before Work completion'),
+    ('submission-before-ready', 'submission fence API returned before readiness marker completion'),
+    ('negative-after-gather', 'negative profile poll API started after dependent gather start'),
+    ('consumer-before-gather', 'consumer fence API returned before gather completion or release'),
+])
+@pytest.mark.parametrize('equality', [False, True], ids=['disjoint', 'touching'])
+def test_calibrated_tail_bounds(tmp_path, monkeypatch, trial, case, reason, equality):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=trial)
+    ep = analyze(tmp_path, digest)['waves'][0]['endpoints'][1]
+    clock = p.ClockMap([(a, b, b + offset) for a, b, offset, _ in ep['host_anchors']], ep['raw_resolution_ns'])
+    clock.calibrate([ep['calibration'][k] for k in ('cal0', 'cal1')], [ep['calibration']['held']])
+    origin = after_barrier(0)
+    path = tmp_path / 'profile-1.json'
+    rec = json.loads(path.read_bytes())
+    row = rec['waves']['0']
+    dbfile = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(dbfile) as db:
+        def move(corr, a, b):
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set start=?,end=? where correlationId=?',
+                       (origin + a, origin + b, corr))
+
+        def stamp(bound, side):
+            return next(t for t in range(420, 5190) if clock.host(origin + t)[side] == bound)
+
+        if case == 'submission-before-ready':
+            end = origin + (500 if equality else 710)
+            db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set end=? where correlationId=210', (end,))
+            db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set start=? where correlationId=270', (end + 100,))
+            row['eligible'] = origin + 1100
+            if equality:
+                move(5050, 430, stamp(clock.gpu(end)[0], 1))
+        elif case == 'positive-before-work':
+            set_profile_poll(row, origin + 900, True, origin + 5210)
+            move(5092, 900, stamp(ep['release'][0], 1) if equality else 910)
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set returnValue=0 where correlationId=5092')
+        elif case == 'negative-after-gather':
+            move(5092, stamp(ep['gather_start_ns'][1], 0) if equality else 5180, 5183)
+            move(5114, 5185, 5188)
+            set_profile_poll(row, origin + 5190, False, origin + 5285)
+            row['span_ns'][1] = row['sync_return_ns'] = origin + 5295
+        else:
+            set_profile_poll(row, origin + 900, False, origin + 1020)
+            move(5092, 910, 913)
+            bound = max(clock.gpu(ep['consumer']['end_ns'])[0], ep['release'][0])
+            move(5114, 925, stamp(bound, 1) if equality else 930)
+    path.write_text(json.dumps(rec))
+    for f in (path, dbfile):
+        rehash(tmp_path, f.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, None if equality else reason)
+    assert report['waves'][0]['incomplete'] is not equality
+
+
+@pytest.mark.parametrize('late,touch', [(False, None), (False, 0), (True, None), (True, 0), (True, 2)])
+def test_warm_profile_peer_originals(tmp_path, monkeypatch, late, touch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    if late:
+        f = tmp_path / 'profile-2.json'
+        rec = json.loads(f.read_bytes())
+        row = shift_control(rec['waves']['0'], 9000)
+        for key in ('clock2', 'clock3'):
+            row['anchors'][key] += 9000
+        for key in ('held', 'cal1'):
+            row['probes'][key] = [v + 9000 for v in row['probes'][key]]
+        f.write_text(json.dumps(rec))
+        rehash(tmp_path, f.name)
+        f = tmp_path / 'rank2.sqlite'
+        with sqlite3.connect(f) as db:
+            for table, rows in [('NVTX_EVENTS', "text like 't05:2:0:%'"), ('CUPTI_ACTIVITY_KIND_RUNTIME', 'correlationId<8000'),
+                                ('CUPTI_ACTIVITY_KIND_KERNEL', 'correlationId<8000')]:
+                db.execute(f'update {table} set start=start+9000,end=end+9000 where {rows} and start>=?', (after_barrier(0),))
+        rehash(tmp_path, f.name)
+    if touch is not None:
+        f = tmp_path / f'rank{touch}.sqlite'
+        start = after_barrier(410 + (9000 if touch == 2 else 0))
+        with sqlite3.connect(f) as db:
+            db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,contextId,bytes)')
+            db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,44,?,9348,?,1,152)',
+                       (start, start + 5, (100 + touch) << 24, touch))
+        rehash(tmp_path, f.name)
+    report = analyze(tmp_path, digest)
+    w, sibling = report['waves']
+    assert report['complete'] is not late and w['incomplete'] is late and len(sibling['rows']) == 4
+    assert ('rows' in w) is (not late and touch is None)
+    if touch is not None:
+        assert w['endpoints'][touch]['rejected'] == 'unrelated activity in measured device interval'
+    if late:
+        assert 'profile receive sync returned before sender batch entry' in w['rejected']
+
+
+@pytest.mark.parametrize('late,touch', [(False, None), (False, 0), (True, None), (True, 0), (True, 2)])
+def test_warm_profile_peer_direct(late, touch):
+    report = hardware_schedule_report()
+    spec = next(s for s in p.schedule() if s['stratum'] == p.B and s['trial'] == -5 and s['orientation'] == 0)
+    wave = report['waves'][spec['wave_id']]
+    if late:
+        ep = wave['endpoints'][2]
+        delta = 500_000
+        clocks = shift_control(ep['host_timing'], delta)['clock_bounds_ns']
+        clocks[-2:] = [t + delta for t in clocks[-2:]]
+        for field in ('post', 'release', 'gather_start_ns'):
+            ep[field] = [t + delta for t in ep[field]]
+        ep['device'] = [[a + delta, b + delta] for a, b in ep['device']]
+        ep['post_upper_witness_ns'] = {k: t + delta for k, t in ep['post_upper_witness_ns'].items()}
+    if touch is not None:
+        wave['endpoints'][touch] = dict(incomplete=False, rejected='unrelated activity in measured device interval',
+                                        host_timing=wave['endpoints'][touch]['host_timing'])
+    rebuild_wave_diagnostics(spec, wave)
+    check_direct_readers(json.loads(json.dumps(report)), 'profile receive sync returned before sender batch entry' if late else None)
+
+
+@pytest.mark.parametrize('case,accepted', [
+    ('absent-sync', True), ('different-event', True), ('after-query', True), ('after-wait', False),
+    ('exact-intervening', False), ('exact-concurrent', True), ('unknown-concurrent', False),
+    ('query-only-other-producer', False), ('different-consumption', False),
+])
+def test_work_record_survives_until_query(tmp_path, monkeypatch, case, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / 'rank1.sqlite'
+    pid, origin = 101 << 24, after_barrier(0)
+    with sqlite3.connect(path) as db:
+        db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventId')
+        db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column cudaEventSyncId')
+        db.execute('alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column cudaEventSyncId')
+        src = 12 if case.startswith('exact') or case == 'different-consumption' else None
+        query = 12 if src or case == 'query-only-other-producer' else None
+        db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,1,22,?,310,2,?)', (pid, src))
+        db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set cudaEventSyncId=? where correlationId=5092', (query,))
+        if case == 'absent-sync':
+            db.execute('delete from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where correlationId=5092')
+        elif case == 'different-consumption':
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,9,0)', (origin+5050, origin+5051, pid+999, 7800))
+            db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(1,2,4294967295,?,7800,13)', (pid,))
+        else:
+            x = origin + (5144 if case in ('after-query', 'query-only-other-producer') else 5095 if 'concurrent' in case else 5050)
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,2,0)', (x, x+1, pid+999, 7800))
+            db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,1,44,?,7800,?,?)',
+                       (pid, 7 if case == 'different-event' else 2, 12 if case == 'query-only-other-producer' else None))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, None if accepted else 'recording')
+    assert report['waves'][0]['incomplete'] is not accepted
+
+
+@pytest.mark.parametrize('bounds,accepted', [(None, True), ((0, 0), True), ((5117, 5139), True), ((5140, 5147), True),
+                                            ((5149, 5181), False), ((5136, 5117), False), ((0, 5136), False)])
+def test_tail_sync_timestamps(tmp_path, monkeypatch, bounds, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    if bounds is not None:
+        path = tmp_path / 'rank1.sqlite'
+        with sqlite3.connect(path) as db:
+            for col in ('start', 'end'):
+                db.execute('alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column ' + col)
+            stamps = tuple(t and after_barrier(t) for t in bounds)
+            db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set start=?,end=? where correlationId=5114', stamps)
+        rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert_two_wave_outcome(report, None if accepted else 'StreamSynchronize timestamps')
+    assert report['waves'][0]['incomplete'] is not accepted
+
+
+@pytest.mark.parametrize('case', ['reversed', 'unresolved', 'contradiction', 'ambiguous', 'proven-foreign', 'outside'])
+def test_idle_and_unowned_activity_identity(tmp_path, monkeypatch, case):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    dbfile = tmp_path / 'rank2.sqlite'
+    with sqlite3.connect(dbfile) as db:
+        a, b = (1500, 1200) if case == 'reversed' else (81200, 81500) if case == 'outside' else (1200, 1500)
+        ctx = 5 if case in ('unresolved', 'ambiguous', 'proven-foreign') else 1
+        dev = 2 if case in ('reversed', 'outside') else 3
+        if case in ('proven-foreign', 'ambiguous'):
+            db.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(102,5,3)')
+        if case == 'ambiguous':
+            db.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(102,5,2)')
+        db.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,22,?,7998,4,?,?)',
+                   (after_barrier(a), after_barrier(b), 102 << 24, dev, ctx))
+    rehash(tmp_path, dbfile.name)
+    report = analyze(tmp_path, digest)
+    idle, active = report['waves']
+    if case in ('outside', 'proven-foreign'):
+        assert report['complete'] and [len(w['rows']) for w in (idle, active)] == [1, 4]
+    else:
+        assert not report['complete'] and all(w['incomplete'] and 'rows' not in w for w in (idle, active))
+        for w, role in ((idle, 'idle'), (active, 'unowned')):
+            assert (f'invalid {role} activity timestamps' if case == 'reversed' else 'does not resolve') in w['rejected']
+
+
+@pytest.mark.parametrize('fault,reason', [('service', 'nonpositive lower service'), ('profile-positive', 'profile positive poll'),
+                                         ('minimal-peer', 'minimal receive sync'), ('token', 'sentinel token'),
+                                         ('rank', 'missing or foreign wave rank')])
+def test_partial_wave_checks_remaining_evidence(fault, reason):
+    from analyze_cp_p2p_benchmark import wave_outcome
+
+    spec = dict(wave_id=120, stratum=p.B, groups=list(map(list, p.PAIRS)), orientation=0, trial=-5)
+    eps = {r: dict(post=[0, 100], release=[300_000, 300_100], device=[[1000, 290_000]]) for r in range(8)}
+    clean = {r: control(120, r - r % 2, -5) for r in range(8)}
+    eps[0] = dict(rejected='unrelated activity in measured device interval')
+    if fault == 'service':
+        eps[2]['post'] = [299_999, 300_000]
+    elif fault == 'profile-positive':
+        eps[0]['host_timing'] = dict(batch_entry_ns=999)
+        eps[1]['host_timing'] = dict(sync_entry_ns=998, sync_return_ns=999, completed=True)
+    elif fault == 'minimal-peer':
+        clean[0] = dict(rejected='missing minimal rank record')
+        shift_control(clean[2], clean[3]['sync_return_ns'])
+    elif fault == 'token':
+        clean[1]['token'][0] = p.POISON
+    else:
+        del eps[3]
+    outcome = wave_outcome(spec, eps, clean)
+    assert outcome['incomplete'] and reason in outcome['rejected'] and 'rows' not in outcome
+
+
+@pytest.mark.parametrize('emitter,device,offset,defect,reason', [
+    (0, 1, 1200, None, 'measured GPU'), (1, 0, 1200, None, 'measured GPU'),
+    (2, 0, 1200, None, 'idle r2'), (2, 1, 1200, None, 'idle r2'),
+    (0, 3, 1200, None, None), (2, 3, 1200, None, None),
+    (0, 1, 81_200, None, None), (2, 1, 81_200, None, None),
+    (0, 1, 81_200, 'ambiguous-launch', 'launch or completion fence'),
+    (0, 1, 81_200, 'wrong-fence', 'launch or completion fence'),
+    (0, 1, 81_200, 'missing-fence', 'launch or completion fence'),
+    (2, 0, 81_200, 'missing-launch', 'launch or completion fence'),
+    (2, 3, 1200, 'duplicate-ordinal', 'TARGET_INFO_GPU'),
+    (2, 3, 1200, 'swapped-uuid', 'TARGET_INFO_GPU'),
+    *[(2, dev, 1200, None, 'does not resolve') for dev in (None, -1, 99, 0xffffffff, 'unknown')],
+])
+def test_cross_emitter_isolation(tmp_path, monkeypatch, emitter, device, offset, defect, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, first_pair_only=True, two_waves=True, nvml_map=H800_0196_NVML)
+    path = tmp_path / f'rank{emitter}.sqlite'
+    pid, stamp = 100 + emitter, after_barrier(offset)
+    tid = (pid << 24) + 999
+    with sqlite3.connect(path) as db:
+        db.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(?,5,?)', (pid, device))
+        for column in ('contextId', 'deviceId'):
+            db.execute('alter table CUPTI_ACTIVITY_KIND_RUNTIME add column ' + column)
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,0,0,5,?)',
+                   (stamp - 50, stamp - 10, tid, 7998, device))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,1,0,?,?)',
+                   (stamp + 10, stamp + 340, tid, 7999, 1 if defect == 'wrong-fence' else 5, device))
+        # Device stamps deliberately look like in-wave work even in the outside-window controls.
+        db.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL values(?,?,51,?,7998,4,?,5)',
+                   (after_barrier(1200), after_barrier(1500), pid << 24, device))
+        if defect in ('missing-launch', 'missing-fence'):
+            db.execute('delete from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=?',
+                       (7998 if defect == 'missing-launch' else 7999,))
+        elif defect == 'ambiguous-launch':
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME select * from CUPTI_ACTIVITY_KIND_RUNTIME '
+                       'where correlationId=7998')
+        elif defect == 'duplicate-ordinal':
+            db.execute('update TARGET_INFO_GPU set cuDevice=3 where cuDevice=7')
+        elif defect == 'swapped-uuid':
+            db.execute('update TARGET_INFO_GPU set cuDevice=10-cuDevice where cuDevice in (3,7)')
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    first, sibling = report['waves']
+    if reason:
+        assert not report['complete'] and 'rows' not in first and reason in first['rejected']
+    else:
+        assert report['complete'] and len(first['rows']) == 1
+    if reason not in ('does not resolve', 'TARGET_INFO_GPU'):
+        assert len(sibling['rows']) == 4
+
+
+@pytest.mark.parametrize('case,reason', [
+    ('record', 'API event'), ('wait', 'API event'), ('helper', 'recording'),
+    ('helper-activity', 'recording'), ('helper-split', 'recording'), ('after', None), ('different', None), ('failed', None),
+    ('absent-query-activity', None),
+])
+def test_process_api_event_operands(tmp_path, monkeypatch, case, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_trial=-5)
+    path = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(path) as db:
+        for column in ('contextId', 'eventId'):
+            db.execute('alter table CUPTI_ACTIVITY_KIND_RUNTIME add column ' + column)
+        db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set contextId=1,eventId=2 where correlationId in (310,388,5092)')
+        if case in ('record', 'wait'):
+            db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set eventId=7 where correlationId=?',
+                       (310 if case == 'record' else 388,))
+        elif case == 'absent-query-activity':
+            db.execute('delete from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where correlationId=5092')
+        else:
+            stamp = after_barrier(5144 if case == 'after' else 5050)
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,?,1,?)',
+                       (stamp, stamp + 1, (101 << 24) + 999, 7800, 7 if case == 'helper' else 2,
+                        int(case == 'failed'), 7 if case == 'different' else 2))
+            if case in ('helper-activity', 'helper-split'):
+                db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventId')
+                db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,1,44,?,7800,?)',
+                           (101 << 24, None if case == 'helper-split' else 2))
+                if case == 'helper-split':
+                    db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set contextId=null where correlationId=7800')
+    rehash(tmp_path, path.name)
+    assert_two_wave_outcome(analyze(tmp_path, digest), reason)
+
+
+@pytest.mark.parametrize('corr,typ,accepted', [(5050, 3, True), (5114, 3, True), (5092, 2, True),
+                                               (5114, 4, False), (5092, 4, False), (5050, 2, False),
+                                               (5092, 3, False), (5114, None, True), (5092, 0, True)])
+def test_post_gather_sync_type(tmp_path, monkeypatch, corr, typ, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True)
+    path = tmp_path / 'rank1.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute('alter table CUPTI_ACTIVITY_KIND_SYNCHRONIZATION add column syncType')
+        db.execute('update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set syncType=? where correlationId=?', (typ, corr))
+    rehash(tmp_path, path.name)
+    assert_two_wave_outcome(analyze(tmp_path, digest), None if accepted else 'synchronization type')
+
+
+@pytest.mark.parametrize('offset', [-300, -100, 0, 100])
+@pytest.mark.parametrize('move_calibration', [False, True])
+def test_cross_rank_handoff_sqlite(tmp_path, monkeypatch, offset, move_calibration):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    end = json.loads((tmp_path / 'profile-0.json').read_bytes())['waves']['0']['anchors']['clock3']
+    path = tmp_path / 'profile-2.json'
+    rec = json.loads(path.read_bytes())
+    row = rec['waves']['1']
+    shift = end + offset - row['anchors']['clock0']
+    row['anchors']['clock0'] += shift
+    if move_calibration:
+        row['anchors']['clock1'] += shift
+        row['probes']['cal0'] = [v + shift for v in row['probes']['cal0']]
+    path.write_text(json.dumps(rec))
+    rehash(tmp_path, path.name)
+    path = tmp_path / 'rank2.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute("update NVTX_EVENTS set start=start+?,end=end+? where text='t05:2:1:clock0'", (shift, shift))
+        if move_calibration:
+            db.execute("update NVTX_EVENTS set start=start+?,end=end+? where text in ('t05:2:1:cal0','t05:2:1:clock1')",
+                       (shift, shift))
+            for table in ('RUNTIME', 'KERNEL'):
+                db.execute(f'update CUPTI_ACTIVITY_KIND_{table} set start=start+?,end=end+? where correlationId in (10015,10020)',
+                           (shift, shift))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is (offset >= 0)
+    if offset < 0:
+        assert all(w['incomplete'] and 'chronology' in w['rejected'] and 'rows' not in w for w in report['waves'])
+    else:
+        assert [len(w['rows']) for w in report['waves']] == [1, 4]
+
+
+@pytest.mark.parametrize('offset', [-200, -100, 0, 100])
+def test_cross_rank_handoff_full_schedule(offset):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    left, right = report['waves'][29:31]
+    prev = left['endpoints']['0']['host_timing']['clock_bounds_ns'][3]
+    right['endpoints']['2']['host_timing']['clock_bounds_ns'][0] = prev + offset
+    check_direct_readers(report, 'chronology' if offset < 0 else None)
+
+
+@pytest.mark.parametrize('case,reason', [('fence', None), ('eligible', None), ('above', 'minimum witness'),
+    ('below', 'minimum witness'), ('missing', 'invalid effective-post witnesses'), ('extra', 'invalid effective-post witnesses'),
+    ('boolean', 'invalid effective-post witnesses'), ('float', 'invalid effective-post witnesses'),
+    ('wrong-eligible', 'differs from RAW eligibility')])
+def test_full_schedule_post_witnesses(case, reason):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    spec = list(p.schedule())[5]
+    wave = report['waves'][5]
+    ep = wave['endpoints']['0']
+    hi, eligible = ep['post'][1], ep['host_timing']['eligible']
+    witnesses = ep['post_upper_witness_ns'] = dict(host=eligible + 10, device=eligible + 20, eligible=eligible,
+                                                  submission_fence=eligible + 30 if case == 'eligible' else hi)
+    ep['device'][0][0] = witnesses['device']
+    ep['post'][1] = min(witnesses.values()) + {'above': 1, 'below': -1}.get(case, 0)
+    if case in ('boolean', 'float'):
+        witnesses['device'] = True if case == 'boolean' else float(witnesses['device'])
+    elif case == 'missing':
+        del witnesses['host']
+    elif case == 'extra':
+        witnesses['other'] = hi
+    elif case == 'wrong-eligible':
+        witnesses['eligible'] += 1
+    rebuild_wave_diagnostics(spec, wave)
+    report['directed']['trials'] = [r for w in report['waves'] if w['trial'] >= 0 and w['stratum'] in (p.A, p.B)
+                                    for r in w.get('rows', [])]
+    check_direct_readers(report, reason)
+
+
+@pytest.mark.parametrize('case,reason', [('idle-exit', 'barrier exited before all ranks'), ('cal0', 'cal0 outside')])
+def test_cross_rank_handoff_observations(case, reason):
+    report = json.loads(json.dumps(hardware_schedule_report()))
+    left, right = report['waves'][29:31]
+    ep = right['endpoints']['2']
+    c0 = ep['host_timing']['clock_bounds_ns'][0]
+    if case == 'idle-exit':
+        rdv = left['rendezvous']['profile']['7']
+        rdv.update(spin_exit_ns=c0 + 1, spin_late_ns=c0 + 1 - rdv['deadline_ns'])
+    else:
+        end = left['endpoints']['0']['host_timing']['clock_bounds_ns'][-1]
+        ep['calibration'] = {'cal0': {'raw_ns': [end - 1, end]}}
+    check_direct_readers(report, reason)
+
+
+@pytest.mark.parametrize('api,defect,accepted', [
+    ('cudaMemcpyAsync', None, True), ('cuMemcpyDtoHAsync', None, True),
+    ('cudaMemcpyAsync', 'duplicate', False), ('cudaMemcpyAsync', 'failed', False),
+    ('cudaMemcpyAsync', 'late-api', False), ('cudaMemcpyAsync', 'early', False),
+    ('cudaGraphAddMemcpyNode', None, False), ('cuMemcpyHtoDAsync', None, False),
+    ('cudaMemcpyPeerAsync', None, False), ('cudaMemcpyAsync', 'float-correlation', False),
+])
+def test_copy_submission_lower_bound(tmp_path, monkeypatch, api, defect, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    file = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(file) as db:
+        db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,contextId,copyKind)')
+        db.execute('insert into StringIds values(42,?)', (api,))
+        t = after_barrier(5195)
+        pid = 100 << 24
+        db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,7,?,7900,0,1,2)', (t+3, t+8, pid))
+        a = t + (5 if defect == 'late-api' else -50 if defect == 'early' else 0)
+        table = 'CUPTI_ACTIVITY_KIND_RUNTIME'
+        if api.startswith('cuMemcpy'):
+            db.execute(f'create table CUPTI_ACTIVITY_KIND_DRIVER as select * from {table} where 0')
+            table = 'CUPTI_ACTIVITY_KIND_DRIVER'
+        db.execute(f'insert into {table} values(?,?,?,7900,42,?)',
+                   (a, a+1, pid+999, int(defect == 'failed')))
+        if defect == 'float-correlation':
+            db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY select start,end,streamId,globalPid,7900.0,deviceId,'
+                       'contextId,copyKind from CUPTI_ACTIVITY_KIND_MEMCPY')
+        if defect == 'duplicate':
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME select * from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=7900')
+    rehash(tmp_path, file.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is accepted
+    assert [len(w.get('rows', [])) for w in report['waves']] == [int(accepted), 4]
+
+
+@pytest.mark.parametrize('owner,src,dst,defect,accepted', [
+    (0, 0, 1, None, False), (3, 3, 1, None, False), (3, 0, 3, None, False),
+    (3, 3, 4, None, True), (3, 3, 1, 'late', True), (3, 3, 4, 'contexts-only', True),
+    (3, 3, 4, 'deprecated', True), (3, 3, 4, 'conflicting-deprecated', False),
+    (3, None, 4, None, False), (3, 3, None, None, False), (3, 3, 4, 'bad-context', False),
+    (3, 3, None, 'no-kind', False), (3, 3, 1, 'no-kind', False), (3, 3, 4, 'no-kind', True),
+    (3, 1, 3, 'no-kind', False), (3, 3, None, 'dtod', False), (3, 3, None, 'htod', False),
+    (3, 3, 4, 'mismatch', False), (3, 3, 0xffffffff, None, False), (0, 0, 0, 'unknown', False),
+])
+def test_peer_copy_physical_endpoints(tmp_path, monkeypatch, owner, src, dst, defect, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,contextId,'
+                   'copyKind,srcDeviceId,dstDeviceId,srcContextId,dstContextId,deprecatedSrcId)')
+        for column in ('contextId', 'deviceId'):
+            db.execute('alter table CUPTI_ACTIVITY_KIND_RUNTIME add column ' + column)
+        for dev in {owner, src, dst} - {None}:
+            db.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(100,?,?)', (10+dev, dev))
+        db.execute("insert into StringIds values(42,'cudaMemcpyPeerAsync_v4000')")
+        a = after_barrier(81_200 if defect == 'late' else 1200)
+        pid = 100 << 24
+        for i, (name, lo, hi) in enumerate([(42, a-12, a-2), (1, a+20, a+300)]):
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,0,?,?)',
+                       (lo, hi, pid+999, 7800+i, name, 10+owner, owner))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,51,?,7800,?,?,?,?,?,?,?,?)',
+                   (a, a+250, pid, owner, 10+owner, {'unknown': 0, 'dtod': 8, 'htod': 1}.get(defect, 10),
+                    None if defect in ('deprecated', 'contexts-only') else src, None if defect == 'contexts-only' else dst,
+                    None if src is None else 10+src, 90 if defect == 'bad-context' else 10+src if defect == 'mismatch'
+                    else None if dst is None else 10+dst, src if defect == 'deprecated' else 7 if defect == 'conflicting-deprecated' else None))
+        if defect == 'no-kind':
+            db.execute('alter table CUPTI_ACTIVITY_KIND_MEMCPY drop column copyKind')
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is accepted
+    assert bool(report['waves'][0].get('rows')) is accepted
+    if defect in ('no-kind', 'dtod', 'htod'):
+        assert len(report['waves'][1]['rows']) == 4
+
+
+@pytest.mark.parametrize('record,wait,event', [(246, 250, 1), (310, 388, 2), (261, 264, 3), (291, 294, 3)])
+@pytest.mark.parametrize('case,accepted', [('split', True), ('split-context', True), ('conflict', False),
+                                         ('wait-event', False), ('instance', False), ('record-stream', False)])
+def test_owned_event_operands(work_wait_capture, record, wait, event, case, accepted):
+    db, analyze = work_wait_capture
+    runtime, events, sync = ('CUPTI_ACTIVITY_KIND_' + s for s in ('RUNTIME', 'CUDA_EVENT', 'SYNCHRONIZATION'))
+    for field in ('eventId', 'contextId', 'streamId', 'eventSyncId'):
+        db.execute(f'alter table {runtime} add column {field}')
+    for field in ('eventId', 'eventSyncId'):
+        db.execute(f'alter table {events} add column {field}')
+    db.execute(f'alter table {sync} add column eventSyncId')
+    if record == 310:
+        db.execute(f'insert into {events}(contextId,deviceId,streamId,globalPid,correlationId) values(1,3,22,?,310)', (103<<24,))
+    db.execute(f'update {runtime} set eventId=?,contextId=1,eventSyncId=12 where correlationId=?', (event, record))
+    db.execute(f'update {events} set contextId=?,eventId=?,eventSyncId=? where correlationId=?',
+               (None if case == 'split-context' else 1, 8 if case == 'conflict' else None, None, record))
+    db.execute(f'update {runtime} set eventId=?,eventSyncId=? where correlationId=?',
+               (7 if case == 'wait-event' else event, 13 if case == 'instance' else 12, wait))
+    if case == 'record-stream':
+        db.execute(f'update {runtime} set streamId=99 where correlationId=?', (record,))
+    report = analyze()
+    assert report['complete'] is accepted and len(report['waves'][1]['rows']) == 4
+    assert bool(report['waves'][0].get('rows')) is accepted
+
+
+@pytest.mark.parametrize('mode', ['minimal', 'profile'])
+@pytest.mark.parametrize('value,reason', [(None, 'measure_barrier_exit_ns'), (False, 'invalid post-measure'),
+                                         (-1, 'before all ranks'), (0, None)])
+def test_all_rank_barrier_evidence(tmp_path, monkeypatch, mode, value, reason):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    path = tmp_path / f'{mode}-7.json'
+    doc = json.loads(path.read_bytes())
+    rec = doc['rendezvous']['0']
+    sync = json.loads((tmp_path / f'{mode}-0.json').read_bytes())['waves']['0']['sync_return_ns']
+    if value is None:
+        del rec['measure_barrier_exit_ns']
+    else:
+        rec['measure_barrier_exit_ns'] = value if value is False else sync+value
+    path.write_text(json.dumps(doc)); rehash(tmp_path, path.name)
+    first, sibling = analyze(tmp_path, digest)['waves']
+    if reason:
+        assert reason in first['rejected'] and not first.get('rows')
+    else:
+        assert len(first['rows']) == 1
+    assert len(sibling['rows']) == 4
+
+
+@pytest.mark.parametrize('event,instance,ctx,stamp,result,accepted', [
+    (2, None, 1, 5050, 0, False), (None, 12, 1, 5050, 0, False), (7, 12, 1, 5050, 0, False),
+    (7, 13, 1, 5050, 0, True), (2, 12, 2, 5050, 0, True), (2, 12, 1, 5144, 0, True),
+    (2, 12, 1, 5050, 1, True),
+])
+def test_work_event_destroy_before_query(work_wait_capture, event, instance, ctx, stamp, result, accepted):
+    db, analyze = work_wait_capture
+    runtime = 'CUPTI_ACTIVITY_KIND_RUNTIME'
+    for field in ('eventId', 'eventSyncId', 'contextId'):
+        db.execute(f'alter table {runtime} add column {field}')
+    db.execute(f'update {runtime} set eventId=2, eventSyncId=12, contextId=1 where correlationId=310')
+    db.execute("insert into StringIds values(42,'cudaEventDestroy')")
+    a = after_barrier(stamp)
+    db.execute(f'insert into {runtime} values(?,?,?,?,42,?,?,?,?)',
+               (a, a+1, (103 << 24)+999, 7800, result, event, instance, ctx))
+    assert_two_wave_outcome(analyze(), None if accepted else 'event destroyed before observation')
+
+
+@pytest.mark.parametrize('op', ['cudaMemcpyAsync', 'cudaStreamSynchronize'])
+def test_post_sync_api_requires_measure_barrier(work_wait_capture, op):
+    db, analyze = work_wait_capture
+    db.execute('insert into StringIds values(42,?)', (op,))
+    a = after_barrier(5170)  # After local sync, before this rank's barrier exit.
+    db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,7900,42,0)', (a, a+1, (103<<24)+103))
+    assert_two_wave_outcome(analyze(), 'post-measure CUDA call precedes barrier exit')
+
+
+@pytest.mark.parametrize('stratum', p.REGIMES)
+@pytest.mark.parametrize('count,interiors,delta', [(1, 1, 0), (1, 1, -20), (1, 1, 20), (2, 1, 0),
+                                                  (2, 1, 20), (2, 1, -20), (2, 2, 0), (3, 3, 0)])
+def test_device_witness_matches_stratum(stratum, count, interiors, delta):
+    ht = control(0, 0, 0, mode='profile', after=30_000)
+    spans = [[1000+i*100, 1050+i*100] for i in range(interiors)]
+    kernels = [schedule_kernel(0, i+1, a-10, b+10) for i, (a, b) in enumerate(spans)]
+    if count > interiors:
+        # With a narrow first interior, the second launch can have no guaranteed interior.
+        start = kernels[0]['end_ns']+1 if delta > 0 else kernels[0]['start_ns']-2
+        kernels.append(schedule_kernel(0, count, start, start+1))
+    ep = dict(post=[2, ht['eligible']], release=[10_000, 11_000], gather_start_ns=[10_000, 10_100],
+              post_upper_witness_ns=dict(host=400, eligible=ht['eligible'], submission_fence=500,
+                                         device=spans[-1][0]+delta), host_timing=ht, device=spans, kernels=kernels)
+    if count > 1:
+        clock = export_kernel_clock(ep)
+        mapped = [[clock.gpu(k['start_ns'])[1], clock.gpu(k['end_ns'])[0]] for k in kernels]
+        ep['device'] = [s for s in mapped if s[0] < s[1]]
+        assert len(ep['device']) == interiors
+        ep['post_upper_witness_ns']['device'] = max(s[0] for s in mapped)
+        if delta < 0 or delta > 0 and count == interiors:
+            ep['post_upper_witness_ns']['device'] += delta
+    allowed_count = 2 if stratum in (p.C, p.D) else 1
+    if count <= allowed_count and (delta == 0 or count > interiors and delta > 0):
+        screen.validate_profile_service(ep, 0, stratum=stratum)
+    else:
+        with pytest.raises(ValueError, match='kernel'):
+            screen.validate_profile_service(ep, 0, stratum=stratum)
+
+
+@pytest.mark.parametrize('slot', [0, 5])
+@pytest.mark.parametrize('case', ['absent', 'no-cal0', 'no-bracket', 'early', 'late', 'boundary'])
+def test_cal0_local_chronology_indices(slot, case):
+    from analyze_cp_p2p_benchmark import validate_mode_chronology
+
+    report = hardware_schedule_report()
+    ep = report['waves'][slot]['endpoints'][0]
+    c0, c1 = ep['host_timing']['clock_bounds_ns'][:2]
+    if case == 'absent':
+        del ep['calibration']
+    else:
+        ep['calibration'] = {'no-cal0': {}, 'no-bracket': {'cal0': {}}, 'early': {'cal0': {'raw_ns': [c0-1, c0]}},
+                             'late': {'cal0': {'raw_ns': [c1, c1+1]}}, 'boundary': {'cal0': {'raw_ns': [c0, c1]}}}[case]
+    errors = validate_mode_chronology(report['waves'], 'profile')
+    assert [indices for indices, _ in errors] == ([] if case == 'boundary' else [(slot,)])
+    check_direct_readers(report, None if case == 'boundary' else f'profile chronology {slot}:')
+
+
+@pytest.mark.parametrize('placement', ['activity', 'api', 'split'])
+@pytest.mark.parametrize('at,instance,event,status,reason', [
+    (305, 11, 2, 0, 'already consumed'), (333, 12, 2, 0, 'intervening consumption'),
+    (333, 11, 2, 0, None), (333, 12, 7, 0, None), (333, 12, 2, 1, None),
+    (392, 12, 2, 0, 'intervening consumption of another Work'), (5144, 12, 2, 0, None),
+    (253, 22, 1, 0, None),  # Immediately after the final wait on the c10d prerequisite.
+])
+def test_helper_wait_consumption(work_wait_capture, placement, at, instance, event, status, reason):
+    db, analyze = work_wait_capture
+    runtime, events, sync = ('CUPTI_ACTIVITY_KIND_' + s for s in ('RUNTIME', 'CUDA_EVENT', 'SYNCHRONIZATION'))
+    for table, fields in ((events, ('eventId', 'eventSyncId')), (sync, ('eventSyncId',)),
+                          (runtime, ('eventSyncId', 'contextId', 'eventId', 'streamId'))):
+        for field in fields:
+            db.execute(f'alter table {table} add column {field}')
+    pid = 103 << 24
+    db.execute(f'insert into {events} values(1,3,22,?,310,2,11)', (pid,))
+    db.execute(f'update {sync} set eventSyncId=11 where correlationId=388')
+    db.execute(f'update {events} set eventId=1,eventSyncId=21 where correlationId=246')
+    db.execute(f'update {sync} set eventSyncId=21 where correlationId=250')
+    a = after_barrier(at)
+    db.execute(f'insert into {runtime} values(?,?,?,9001,3,?,?,?,?,99)',
+               (a, a+1, pid+999, status, instance if placement == 'api' else None,
+                None if placement == 'activity' else 1, None if placement == 'activity' else event))
+    db.execute(f'insert into {sync} values(?,?,99,?,9001,?)',
+               (None if placement == 'split' else 1, None if placement == 'split' else event,
+                pid, None if placement == 'api' else instance))
+    assert_two_wave_outcome(analyze(), reason)
+
+
+@pytest.mark.parametrize('api_table', ['RUNTIME', 'DRIVER'])
+@pytest.mark.parametrize('other,name_id,accepted', [(False, None, True), (False, 7, False), (False, 9876, False),
+                                                   (True, 9876, True)])
+def test_record_join_counts_unresolved_names(work_wait_capture, api_table, other, name_id, accepted):
+    db, analyze = work_wait_capture
+    rt = 'CUPTI_ACTIVITY_KIND_RUNTIME'
+    db.execute(f'alter table {rt} add column eventId')
+    db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventId')
+    db.execute(f'update {rt} set eventId=3 where correlationId=261')
+    table = 'CUPTI_ACTIVITY_KIND_' + api_table
+    if table != rt:
+        db.execute(f'create table {table} as select * from {rt} where 0')
+    if name_id is not None:
+        a = after_barrier(258)
+        db.execute(f'insert into {table} values(?,?,?,261,?,0,null)',
+                   (a, a+1, ((150 if other else 103) << 24)+999, name_id))
+    assert_two_wave_outcome(analyze(), None if accepted else 'conflicting event record identity')
+
+
+@pytest.mark.parametrize('corr,stream', [(246, 7), (310, 22), (261, 44), (291, 22),
+                                       (250, 22), (388, 13), (264, 22), (294, 44)])
+@pytest.mark.parametrize('field,value', [('streamId', -7), ('streamId', 99), ('streamId', None),
+                                        ('streamId', 0xffffffff), ('streamId', 'matching'),
+                                        ('contextId', -7), ('deviceId', -7), ('eventId', -7)])
+def test_owned_api_raw_target(work_wait_capture, corr, stream, field, value):
+    db, analyze = work_wait_capture
+    rt = 'CUPTI_ACTIVITY_KIND_RUNTIME'
+    db.execute(f'alter table {rt} add column {field}')
+    db.execute(f'update {rt} set {field}=? where correlationId=?', (stream if value == 'matching' else value, corr))
+    report = analyze()
+    accepted = value not in (-7, 99)
+    assert report['complete'] is accepted
+    assert [len(w.get('rows', ())) for w in report['waves']] == [4 if accepted else 0, 4]
+
+
+@pytest.mark.parametrize('eid,accepted', [(None, True), (0xffffffff, True), (2, True), (7, False), (-7, False)])
+def test_work_record_unavailable_event(work_wait_capture, eid, accepted):
+    db, analyze = work_wait_capture
+    db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventId')
+    db.execute('alter table CUPTI_ACTIVITY_KIND_RUNTIME add column eventId')
+    db.execute('update CUPTI_ACTIVITY_KIND_RUNTIME set eventId=2 where correlationId=310')
+    db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,3,22,?,310,?)', (103 << 24, eid))
+    report = analyze()
+    assert report['complete'] is accepted
+    assert [len(w.get('rows', ())) for w in report['waves']] == [4 if accepted else 0, 4]
+
+
+@pytest.mark.parametrize('mutation', ['absent', 'empty', 'duplicate', 'not-kernel', 'reversed', 'extra-span', 'other-stream'])
+def test_grouped_kernel_evidence(mutation):
+    wave = hardware_schedule_report()['waves'][155]
+    ep = wave['endpoints'][0]
+    if mutation == 'absent':
+        del ep['kernels']
+    elif mutation == 'empty':
+        ep['kernels'] = []
+    elif mutation == 'duplicate':
+        ep['kernels'] *= 2
+    elif mutation == 'other-stream':
+        ep['kernels'].append(dict(ep['kernels'][0], corr=9876, stream=99))
+    elif mutation == 'not-kernel':
+        ep['kernels'][0]['kind'] = 'memcpy'
+    elif mutation == 'reversed':
+        ep['kernels'][0]['end_ns'] = ep['kernels'][0]['start_ns']
+    else:
+        ep['device'] *= 2
+    with pytest.raises(ValueError, match='kernel'):
+        screen.validate_profile_service(ep, wave['trial'], stratum=wave['stratum'])
+
+
+@pytest.mark.parametrize('stratum', [p.C, p.D])
+@pytest.mark.parametrize('delta', [-20, 0, 20])
+def test_fused_price_rebuilt_from_changed_witness(stratum, delta):
+    report = hardware_schedule_report()
+    spec = next(s for s in p.schedule() if s['stratum'] == stratum and s['trial'] == 0)
+    wave = report['waves'][spec['wave_id']]
+    for rank, ep in wave['endpoints'].items():
+        issue = ep['post'][0]-2
+        start = issue + (70 if rank == 0 else 40)
+        ep['kernels'][0]['start_ns'] = start-10
+        ep['kernels'][0].update(api_start=issue+10, api_end=issue+15)
+        ep['device'][0][0] = start
+        ep['post_upper_witness_ns'].update(device=start+(delta if rank == 0 else 0), host=issue+150)
+        ep['post'][1] = min(ep['post_upper_witness_ns'].values())
+    rebuild_wave_diagnostics(spec, wave)
+    report['grouped'] = [row for w in report['waves'] if w['trial'] >= 0 and w['stratum'] in (p.C, p.D)
+                         for row in w.get('rows', ())]
+    check_direct_readers(report, 'device witness contradicts kernel interior' if delta else None)
+
+
+@pytest.mark.parametrize('isolated', [False, True])
+def test_split_group_with_one_surviving_interior(tmp_path, monkeypatch, isolated):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, bidirectional=True, first_pair_only=isolated, two_waves=True)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        # Two ordered PG kernels; the second is shorter than the calibrated clock uncertainty.
+        db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set end=? where correlationId=270', (after_barrier(4800),))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL select ?,?,streamId,globalPid,285,shortName,deviceId,contextId '
+                   'from CUPTI_ACTIVITY_KIND_KERNEL where correlationId=270', (after_barrier(4801), after_barrier(4802)))
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME select ?,?,globalTid,285,nameId,0 '
+                   'from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=270', (after_barrier(285), after_barrier(287)))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete']
+    w = report['waves'][0]
+    ep = w['endpoints'][0]
+    assert len(ep['kernels']) == 2 and len(ep['device']) == 1
+    assert ep['post_upper_witness_ns']['device'] > ep['device'][0][0]
+    screen.validate_profile_service(ep, w['trial'], stratum=w['stratum'])
+    # A distinct correlation alone proves neither which interiors survived nor
+    # the hidden upper bound on the collapsed kernel's start.
+    ep['post_upper_witness_ns']['device'] += 1
+    with pytest.raises(ValueError, match='device witness contradicts kernel interior'):
+        screen.validate_profile_service(ep, w['trial'], stratum=w['stratum'])
+    ep['post_upper_witness_ns']['device'] -= 1
+    ep['device'].clear()
+    with pytest.raises(ValueError, match='device witness contradicts kernel interior'):
+        screen.validate_profile_service(ep, w['trial'], stratum=w['stratum'])
+
+
+@pytest.mark.parametrize('name,dst,accepted', [(42, None, False), (9876, None, False), (None, None, False),
+                                               (None, 1, False), (None, 4, True)])
+def test_unknown_copy_destination(tmp_path, monkeypatch, name, dst, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        pid, t = 100 << 24, after_barrier(1200)
+        db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,'
+                   'contextId,srcDeviceId,dstDeviceId,srcKind,dstKind)')
+        db.execute('insert into TARGET_INFO_CUDA_CONTEXT_INFO values(100,5,3)')
+        db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,51,?,7998,3,5,3,?,2,2)', (t, t+300, pid, dst))
+        db.execute("insert into StringIds values(42, 'cudaMemcpyPeerAsync')")
+        if name is not None:
+            db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,7998,?,0)', (t-50, t-10, pid+999, name))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is accepted and [len(w.get('rows', [])) for w in report['waves']] == [int(accepted), 4]
+
+
+@pytest.mark.parametrize('kind,src,dst,stream,api_stream,accepted', [
+    (2, 2, 0, 7, None, True), (None, 2, 1, 7, 7, True), (None, None, None, 7, None, True),
+    (None, 0, 2, 7, None, False), (2, 0, 2, 7, None, False), (1, 0, 2, 7, None, False),
+    (2, 2, 0, -7, -7, False), (2, 2, 0, 0xffffffff, 0xffffffff, False), (2, 2, 0, 7.0, 7.0, False),
+    (2, 2, 0, 7, 7.0, False), (2, 2, 0, 7, 0xffffffff, True),
+])
+def test_copy_memory_and_stream_bound(tmp_path, monkeypatch, kind, src, dst, stream, api_stream, accepted):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, two_waves=True, first_pair_only=True)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        pid, t = 100 << 24, after_barrier(5195)
+        db.execute('create table CUPTI_ACTIVITY_KIND_MEMCPY(start,end,streamId,globalPid,correlationId,deviceId,'
+                   'contextId,copyKind,srcKind,dstKind)')
+        db.execute('insert into CUPTI_ACTIVITY_KIND_MEMCPY values(?,?,?,?,7900,0,1,?,?,?)',
+                   (t+3, t+8, stream, pid, kind, src, dst))
+        db.execute('create table CUPTI_ACTIVITY_KIND_DRIVER as select *, null as streamId from CUPTI_ACTIVITY_KIND_RUNTIME where 0')
+        db.execute("insert into StringIds values(42,'cuMemcpyDtoHAsync_v2')")
+        db.execute('insert into CUPTI_ACTIVITY_KIND_DRIVER values(?,?,?,7900,42,0,?)', (t, t+1, pid+999, api_stream))
+    rehash(tmp_path, path.name)
+    report = analyze(tmp_path, digest)
+    assert report['complete'] is accepted and [len(w.get('rows', [])) for w in report['waves']] == [int(accepted), 4]
+
+
+@pytest.mark.parametrize('op', ['StreamWaitEvent', 'EventQuery', 'EventSynchronize'])
+@pytest.mark.parametrize('api,activity', [(11, 11), (12, None), (None, 12), (11, 12), (12, 11), (12, 12)])
+@pytest.mark.parametrize('at', [500, 5200])
+def test_helper_observer_instances(work_wait_capture, op, api, activity, at):
+    db, analyze = work_wait_capture
+    events, sync, rt = ('CUPTI_ACTIVITY_KIND_' + k for k in ('CUDA_EVENT', 'SYNCHRONIZATION', 'RUNTIME'))
+    for table, cols in ((events, 'eventId eventSyncId'), (sync, 'eventSyncId'), (rt, 'contextId eventId eventSyncId streamId')):
+        for col in cols.split():
+            db.execute(f'alter table {table} add column {col}')
+    pid, t = 103 << 24, after_barrier(at)
+    db.execute(f'insert into {events} values(1,3,22,?,310,2,11)', (pid,))
+    db.execute(f'update {sync} set eventSyncId=11 where correlationId=388')
+    db.execute('insert into StringIds values(42,?)', ('cuda'+op,))
+    stream = 99 if op == 'StreamWaitEvent' else None
+    db.execute(f'insert into {rt} values(?,?,?,9001,42,0,1,2,?,?)', (t, t+1, pid+999, api, stream))
+    db.execute(f'insert into {sync} values(1,2,?,?,9001,?)', (stream, pid, activity))
+    assert_two_wave_outcome(analyze(), 'intervening consumption of another Work' if at == 500 and 12 in (api, activity) else None)
+
+
+@pytest.mark.parametrize('corr,st', [(310, 22), (261, 44)])
+@pytest.mark.parametrize('act,api,ok', [(None, 'match', True), (0xffffffff, 'match', True), ('match', None, True),
+                                       ('match', 'match', True), ('match', 99, False), (-7, 'match', False), (None, -7, False)])
+def test_record_complementary_stream(work_wait_capture, corr, st, act, api, ok):
+    db, analyze = work_wait_capture
+    events, rt = 'CUPTI_ACTIVITY_KIND_CUDA_EVENT', 'CUPTI_ACTIVITY_KIND_RUNTIME'
+    db.execute(f'alter table {rt} add column streamId')
+    db.execute(f'update {rt} set streamId=? where correlationId=?', (st if api == 'match' else api, corr))
+    if corr == 310:
+        db.execute(f'insert into {events} values(1,3,22,?,310)', (103 << 24,))
+    db.execute(f'update {events} set streamId=? where correlationId=?', (st if act == 'match' else act, corr))
+    report = analyze()
+    assert report['complete'] is ok and [len(w.get('rows', [])) for w in report['waves']] == [4 if ok else 0, 4]
+
+
+@pytest.mark.parametrize('corr,field,expected', [(5092, 'contextId', 1), (5092, 'deviceId', 3), (5092, 'streamId', None),
+                                                (5092, 'eventSyncId', 11), (5050, 'streamId', 7), (5114, 'streamId', 13)])
+@pytest.mark.parametrize('table', ['RUNTIME', 'SYNCHRONIZATION'])
+@pytest.mark.parametrize('value', ['match', -7, 99, None, 0xffffffff])
+def test_tail_operands(work_wait_capture, table, corr, field, expected, value):
+    db, analyze = work_wait_capture
+    tab = 'CUPTI_ACTIVITY_KIND_' + table
+    if field not in {r[1] for r in db.execute(f'pragma table_info({tab})')}:
+        db.execute(f'alter table {tab} add column {field}')
+    if field == 'eventSyncId':
+        db.execute('alter table CUPTI_ACTIVITY_KIND_CUDA_EVENT add column eventSyncId')
+        db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,3,22,?,310,11)', (103 << 24,))
+    db.execute(f'update {tab} set {field}=? where correlationId=?', (expected if value == 'match' else value, corr))
+    ok = value == 'match' or value in (None, 0xffffffff) and (
+        table == 'RUNTIME' or field in ('deviceId', 'eventSyncId') or expected is None)
+    report = analyze()
+    assert report['complete'] is ok and [len(w.get('rows', [])) for w in report['waves']] == [4 if ok else 0, 4]
+
+
+@pytest.mark.parametrize('fault', ['matched', 'optional', 'peer', 'nonexistent', 'record-stream', 'api-stream', 'api-device',
+                                  'wait-stream', 'wait-event', 'wait-instance', 'partial', 'missing', 'reused', 'duplicate-interval'])
+def test_direct_work_binding(fault):
+    report = hardware_schedule_report()
+    wave = report['waves'][155]
+    ep = wave['endpoints'][0]
+    kernel = ep['kernels'][0]
+    rec, wait = ep['completion']['record'], ep['completion']['wait']
+    for obj in (rec, wait):
+        obj['call'].update({k: obj[k] for k in ('stream', 'device', 'context')})
+        obj['call'].update(instance=11, event=wait['event'])
+    if fault == 'optional':
+        rec['call'].update(stream=None, event=0xffffffff)
+        del wait['call']['instance']
+    elif fault in ('peer', 'nonexistent'):
+        kernel['device'] = 1 if fault == 'peer' else 99
+    elif fault == 'record-stream':
+        rec['stream'] = 99
+    elif fault == 'api-stream':
+        rec['call']['stream'] = 99
+    elif fault == 'api-device':
+        wait['call']['device'] = False
+    elif fault == 'wait-stream':
+        wait['stream'] = kernel['stream']
+    elif fault == 'wait-event':
+        wait['event'] += 1
+    elif fault == 'wait-instance':
+        rec['call']['instance'] += 1
+    elif fault == 'partial':
+        ep['completion'] = {'record': {'call': {}}}
+    elif fault == 'missing':
+        del ep['completion']
+    elif fault == 'reused':
+        rec['call']['corr'] = kernel['corr']
+    elif fault == 'duplicate-interval':
+        ep['kernels'].append(dict(kernel, corr=912345))
+        ep['post_upper_witness_ns']['device'] += 20
+    check_direct_readers(report, None if fault in ('matched', 'optional') else 'wave 155 evidence')
+
+
+def test_split_kernel_calibration_replay(tmp_path, monkeypatch):
+    from analyze_cp_p2p_benchmark import analyze
+
+    digest = sql_capture(tmp_path, monkeypatch, bidirectional=True, two_waves=True)
+    path = tmp_path / 'rank0.sqlite'
+    with sqlite3.connect(path) as db:
+        db.execute('insert into CUPTI_ACTIVITY_KIND_KERNEL select start,end,streamId,globalPid,285,shortName,deviceId,contextId '
+                   'from CUPTI_ACTIVITY_KIND_KERNEL where correlationId=270')
+        db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME select ?,?,globalTid,285,nameId,0 '
+                   'from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=270', (after_barrier(285), after_barrier(287)))
+    rehash(tmp_path, path.name)
+    wave, sibling = analyze(tmp_path, digest)['waves']
+    assert 'duplicate SendRecv kernel interval' in wave['rejected'] and sibling['rows']

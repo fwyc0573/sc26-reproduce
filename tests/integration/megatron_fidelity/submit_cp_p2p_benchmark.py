@@ -17,6 +17,7 @@ from cp_p2p_protocol import (
     PAIRS,
     REGIMES,
     SPREAD_NS,
+    capture_policy,
     matched_skew_policy,
     TARGET_TRANSPORT,
     require,
@@ -74,6 +75,7 @@ def plan(marker):
             'submit_cp_p2p_benchmark.py',
             'analyze_cp_p2p_benchmark.py',
             'cp_p2p_profile.py',
+            'evaluate_t05_transport_sensitivity.py',
             'late_peer_profile.py',
             'late_peer_native.py',
             'late_peer_plan.py',
@@ -82,6 +84,13 @@ def plan(marker):
         )
     ]
     sources = timing.task_module_sources(sources)
+    sources.discard((HERE / 't05_spending_approvals.py').resolve())
+    require(
+        (HERE / 't05_spending_evidence.py').resolve() in sources
+        and (HERE / 'evaluate_t05_transport_sensitivity.py').resolve() in sources
+        and (HERE / 't05_spending_approvals.py').resolve() not in sources,
+        'unexpected approval or verifier source binding',
+    )
     upstream = [
         libs / 'torch/distributed/distributed_c10d.py',
         libs / 'transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py',
@@ -94,6 +103,7 @@ def plan(marker):
     sources.update(
         [
             *upstream,
+            timing.ROOT / 'tests/unit_tests/profiler/test_cp_p2p_benchmark.py',
             nccl,
             libs / 'torch/version.py',
             case.configuration,
@@ -112,6 +122,7 @@ def plan(marker):
         strata=list(REGIMES),
         max_post_spread_ns=SPREAD_NS,
         **matched_skew_policy(),
+        capture_policy=capture_policy(),
         min_simultaneous_per_cell=MIN_SIMULTANEOUS_PER_CELL,
         clock_drift_ppm=DRIFT_PPM,
         waves=list(schedule()),
@@ -135,7 +146,8 @@ def plan(marker):
                 *exports,
                 f'export PYTHONPATH={timing.TARGET}',
                 'export PYTHONDONTWRITEBYTECODE=1',
-                'export CUDA_DEVICE_MAX_CONNECTIONS=1 NVTE_ALLOW_NONDETERMINISTIC_ALGO=0 TORCH_NCCL_HIGH_PRIORITY=0',
+                'export CUDA_DEVICE_MAX_CONNECTIONS=1 NVTE_ALLOW_NONDETERMINISTIC_ALGO=0 TORCH_NCCL_HIGH_PRIORITY=0 '
+                'TORCH_NCCL_USE_COMM_NONBLOCKING=0',
                 'for key in ${!NCCL_@}; do unset "$key"; done',
                 'unset TORCH_NCCL_BLOCKING_WAIT',
                 'export ' + shlex.join([f'{k}={v}' for k, v in TARGET_TRANSPORT['environment'].items()]),

@@ -12,12 +12,18 @@ import time
 from unittest.mock import patch
 
 from cp_p2p_protocol import (
+    C,
+    DEADLINE_LEAD_NS,
+    PROBE_SPACING_NS,
+    PROBE_TIME_NS,
     ELEMENTS,
     OFFSETS,
     PAIRS,
     POISON,
     TARGET_TRANSPORT,
+    affinity_request,
     operation_order,
+    probe_limit,
     require,
     schedule,
     tokens,
@@ -28,7 +34,7 @@ def raw():
     return time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
 
 
-def native_nccl_environment():
+def native_process_environment(names):
     # NCCL can install settings from its config files via libc setenv during
     # initialization. Python's os.environ only snapshots the startup environment.
     import ctypes
@@ -38,18 +44,131 @@ def native_nccl_environment():
     for entry in env:
         if entry is None:
             break
-        if entry.startswith(b'NCCL_'):
-            key, value = os.fsdecode(entry).split('=', 1)
+        key, value = os.fsdecode(entry).split('=', 1)
+        if (names is None and key.startswith('NCCL_')) or (names is not None and key in names):
             result[key] = value
     return result
 
 
+def native_nccl_environment():
+    return native_process_environment(None)
+
+
+def checked_launch_environment():
+    key = 'TORCH_NCCL_USE_COMM_NONBLOCKING'
+    environment = {key: os.environ.get(key)}
+    require(environment[key] == '0' and native_process_environment((key,)) == environment,
+            'conflicting NCCL communicator launch mode')
+    return environment
+
+
+def local_cores():
+    cores = {}
+    for cpu in sorted(os.sched_getaffinity(0)):
+        path = Path(f'/sys/devices/system/cpu/cpu{cpu}/topology')
+        key = tuple(int((path / name).read_text()) for name in ('physical_package_id', 'core_id'))
+        cores.setdefault(key, []).append(cpu)
+    return [[*key, cores[key]] for key in sorted(cores)]
+
+
+def pin(cpus):
+    os.sched_setaffinity(0, cpus)  # current thread; threads it creates inherit this mask
+    applied = sorted(os.sched_getaffinity(0))
+    require(applied == cpus, 'could not apply registered CPU affinity')
+    return applied
+
+
+def thread_affinities():
+    masks = {}
+    for tid in os.listdir('/proc/self/task'):
+        try:
+            masks[tid] = sorted(os.sched_getaffinity(int(tid)))
+        except ProcessLookupError:  # exited after enumeration
+            continue
+    require(str(get_native_id()) in masks, 'issuer absent from thread affinity audit')
+    return masks
+
+
+def pin_all_threads(cpus):
+    # A thread born during the first pass may have inherited its parent's old mask.
+    for _ in range(3):
+        for tid in os.listdir('/proc/self/task'):
+            try:
+                os.sched_setaffinity(int(tid), cpus)
+            except ProcessLookupError:
+                continue
+        if all(mask == cpus for mask in thread_affinities().values()):
+            return
+    raise ValueError('could not apply helper affinity to all threads')
+
+
+def validate_thread_snapshot(masks, affinity, issuer_tid):
+    issuer = str(issuer_tid)
+    require(type(issuer_tid) is int and issuer_tid > 0 and isinstance(masks, dict) and issuer in masks,
+            'missing issuer thread affinity')
+    helpers = set(affinity['helpers'])
+    for tid, mask in masks.items():
+        require(isinstance(tid, str) and tid.isascii() and tid.isdecimal() and not tid.startswith('0')
+                and isinstance(mask, list) and mask and all(type(c) is int and c >= 0 for c in mask)
+                and mask == sorted(set(mask)) and
+                (mask == affinity['requested'] if tid == issuer else set(mask) <= helpers),
+                f'invalid issuer/helper thread affinity for TID {tid}')
+
+
+def validate_thread_affinities(affinity, issuer_tid):
+    for key in ('threads_before', 'threads_after'):
+        validate_thread_snapshot(affinity.get(key), affinity, issuer_tid)
+
+
+def rendezvous(dist, rank, payload):
+    dist.barrier()
+    if rank == 0:
+        payload.fill_(raw() + DEADLINE_LEAD_NS)
+    dist.broadcast(payload, src=0)  # preallocated int64 on the Gloo CPU group
+    deadline = payload.item()
+    receipt = raw()
+    while (spin_exit := raw()) < deadline:
+        pass
+    return deadline, receipt, spin_exit
+
+
+def probe_then_sync(work, consumer, limit):
+    polls = []
+    selected = completed = None
+    start = raw()
+    next_poll = start
+    while len(polls) < limit:
+        q = raw()
+        if q >= start + PROBE_TIME_NS:
+            break
+        if q < next_poll:
+            continue
+        completed = work.is_completed()
+        polls.append([q, completed])
+        if completed:
+            break
+        selected = q
+        next_poll = q + PROBE_SPACING_NS
+    sync_entry = raw()
+    consumer.synchronize()
+    after = raw()
+    return dict(probe_start_ns=start, polls=polls, query=selected, completed=completed, poll_count=len(polls),
+                stop_reason='completed' if completed else 'budget_exhausted' if limit else 'no_poll_control',
+                sync_entry_ns=sync_entry, sync_return_ns=after)
+
+
 def capture(directory, mode, registration):
+    rank = int(os.environ['RANK'])
+    affinity = affinity_request(local_cores(), rank)
+    # Leave non-issuer physical cores available when CUDA, Gloo and NCCL create their threads.
+    pin_all_threads(affinity['helpers'])
+    affinity['helpers_applied'] = sorted(os.sched_getaffinity(0))
+    require(affinity['helpers_applied'] == affinity['helpers'], 'could not apply helper affinity')
+    checked_launch_environment()
     import torch
     from torch import cuda, distributed as dist
     from late_peer_native import regime
 
-    rank = int(os.environ['RANK'])
     require(
         rank == int(os.environ['LOCAL_RANK']) and os.environ['WORLD_SIZE'] == '8', 'need one eight-GPU node'
     )
@@ -78,11 +197,13 @@ def capture(directory, mode, registration):
         and os.environ.get('NVTE_ALLOW_NONDETERMINISTIC_ALGO') == '0',
         'rank geometry or deterministic recipe changed',
     )
+    require(type(settings.get('nccl_options_blocking')) is int and settings['nccl_options_blocking'] != 0,
+            'conflicting NCCL communicator options')
     settings.update(
         host=socket.gethostname(),
         time_namespace=os.readlink('/proc/self/ns/time'),
         boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
-        affinity=sorted(os.sched_getaffinity(0)),
+        affinity=affinity,
         nondeterministic='0',
         rank=rank,
         tid=get_native_id(),
@@ -96,7 +217,17 @@ def capture(directory, mode, registration):
     marker = torch.zeros(1, device='cuda', dtype=torch.int32)
     consumer = cuda.Stream(priority=0)
     dist.all_reduce(marker, group=group)  # initialize every communicator before any isolated trial
+    warm_ops = [dist.P2POp(dist.isend, send, peer, group) if op == 'send'
+                else dist.P2POp(dist.irecv, recv, peer, group) for op in operation_order(rank, C, 0)]
+    for work in dist.batch_isend_irecv(warm_ops):
+        work.wait()
     cuda.synchronize()
+    payload = torch.empty((), dtype=torch.int64, device='cpu')
+    dist.barrier()
+    if rank == 0:
+        payload.fill_(0)
+    dist.broadcast(payload, src=0)
+    settings['environment'].update(checked_launch_environment())
     transport = native_nccl_environment()
     debug_file = transport.pop('NCCL_DEBUG_FILE', None)
     require(
@@ -106,32 +237,48 @@ def capture(directory, mode, registration):
     settings.update(
         transport=transport, transport_policy=TARGET_TRANSPORT['name'], nccl_debug_file=debug_file
     )
+    pin_all_threads(affinity['helpers'])
+    affinity['applied'] = pin(affinity['requested'])
     traced = mode == 'profile'
-    record = dict(mode=mode, registration=registration, settings=settings, waves={})
+    record = dict(mode=mode, registration=registration, settings=settings, waves={}, rendezvous={})
     original = dist.ProcessGroup._end_coalescing
+    affinity['threads_before'] = thread_affinities()
+    validate_thread_snapshot(affinity['threads_before'], affinity, settings['tid'])
+
+    def scope(name):
+        return cuda.nvtx.range(f't05:{rank}:{slot}:{name}') if traced else nullcontext()
+
+    def anchor(name):
+        with scope(name):
+            h = raw()
+        anchors[name] = h
+
+    def calibrate(name):
+        lo = raw()
+        with scope(name):
+            marker.add_(1)
+            cuda.synchronize()
+        probes[name] = [lo, raw()]
+
+    if traced:
+        slot = 'baseline'
+        anchors, probes = {}, {}
+        anchor('clock0')
+        calibrate('cal0')
+        anchor('clock1')
+        anchor('clock2')
+        calibrate('held')
+        calibrate('cal1')
+        anchor('clock3')
+        record['baseline_calibration'] = dict(anchors=anchors, probes=probes)
+        dist.barrier()
     for wave in schedule():
         slot = wave['wave_id']
         order = operation_order(rank, wave['stratum'], wave['orientation'])
         active = list(PAIRS[rank // 2]) in wave['groups']
         reads = 'recv' in order
 
-        def scope(name):
-            return cuda.nvtx.range(f't05:{rank}:{slot}:{name}') if traced else nullcontext()
-
         anchors, probes = {}, {}
-
-        def anchor(name):
-            with scope(name):
-                h = raw()
-            anchors[name] = h
-
-        def calibrate(name):
-            lo = raw()
-            with scope(name):
-                marker.add_(1)
-                cuda.synchronize()
-            probes[name] = [lo, raw()]
-
         if active:
             # Scatter into BF16 storage through an int16 view, preserving every transmitted bit.
             values = torch.tensor(tokens(slot, rank), dtype=torch.int16, device='cuda')
@@ -149,66 +296,73 @@ def capture(directory, mode, registration):
                 else dist.P2POp(dist.irecv, recv, peer, group)
                 for op in order
             ]
-        # Preparations finish on *all* ranks before rank 0 publishes a near-future RAW deadline.
-        dist.barrier()
-        deadline = [raw() + 5_000_000 if rank == 0 else None]
-        dist.broadcast_object_list(deadline, src=0)
-        if active:
-            works = []
+        # All allocations, context construction and profile hook installation precede the barrier.
+        with ExitStack() as hooks:
+            if active:
+                works = []
+                ready, post, wait, consume = (scope(name) for name in ('ready', 'post', 'wait', 'consume'))
+                submission = cuda.current_stream()
+                consumer_context = cuda.stream(consumer)
+                source = (recv if reads else send).view(torch.int16)
+                limit = probe_limit(mode, wave['trial'])
 
-            def end(pg, *args, **kwargs):
-                require(pg is group, 'foreign group end')
-                with scope('group_end'):
-                    work = original(pg, *args, **kwargs)
-                works.append(work)
-                return work
+                group_end_scope = scope('group_end') if traced else None
 
-            def scoped_issue(name):
-                issue = getattr(dist.ProcessGroup, name)
+                def end(pg, *args, **kwargs):
+                    require(pg is group, 'foreign group end')
+                    with group_end_scope:
+                        work = original(pg, *args, **kwargs)
+                    works.append(work)
+                    return work
 
-                def observed(pg, *args, **kwargs):
-                    require(pg is group, 'foreign P2P issuer')
-                    with scope('issue.' + name):
-                        return issue(pg, *args, **kwargs)
+                def scoped_issue(name):
+                    issue = getattr(dist.ProcessGroup, name)
+                    issue_scope = scope('issue.' + name)
 
-                return observed
+                    def observed(pg, *args, **kwargs):
+                        require(pg is group, 'foreign P2P issuer')
+                        with issue_scope:
+                            return issue(pg, *args, **kwargs)
 
-            with ExitStack() as hooks:
+                    return observed
+
                 if traced:
                     hooks.enter_context(patch.object(dist.ProcessGroup, '_end_coalescing', end))
                     for name in order:
                         hooks.enter_context(patch.object(dist.ProcessGroup, name, scoped_issue(name)))
-                while raw() < deadline[0]:
-                    pass
+            deadline, receipt, spin_exit = rendezvous(dist, rank, payload)
+            if active:
                 before = raw()
-                with scope('ready'):
+                with ready:
                     marker.add_(1)
-                with scope('post'):
+                with post:
+                    batch_entry = raw()
                     (work,) = dist.batch_isend_irecv(ops)
+                    batch_return = raw()
                 if traced:
-                    require(
-                        len(works) == 1 and work is works[0], 'batch did not return the exact group-end Work'
-                    )
-                # In the minimal pass, a ready submission stream right after batch
-                # return gives a tighter upper post witness without delaying Work.wait.
-                eligible = raw() if not traced and cuda.current_stream().query() else None
-                with cuda.stream(consumer):
-                    with scope('wait'):
+                    require(len(works) == 1 and work is works[0], 'batch did not return the exact group-end Work')
+                # The eligible timestamp follows proof that the submission stream is ready.
+                eligible = raw() if not traced and submission.query() else None
+                with consumer_context:
+                    with wait:
                         work.wait()
-                    with scope('consume'):
-                        # One tiny gather reads the actual received offsets and writes the result.
-                        torch.index_select(
-                            (recv if reads else send).view(torch.int16), 0, offsets, out=result
-                        )
-                # Off the consumer path: bound local queue eligibility in the clean run.
-                # A negative query is a lower witness for this exact Work; success gives no lower witness.
+                    with consume:
+                        torch.index_select(source, 0, offsets, out=result)
+                gather_enqueued = raw()
                 if eligible is None:
-                    cuda.current_stream().synchronize()
+                    submission.synchronize()
                     eligible = raw()
-                query = raw()
-                completed = work.is_completed()
-                consumer.synchronize()
-                after = raw()
+                    path = 'profile_synchronize' if traced else 'query_false_synchronize'
+                else:
+                    path = 'query_true'
+                probe = probe_then_sync(work, consumer, limit)
+        dist.barrier()
+        measure_barrier_exit = raw()
+        record['rendezvous'][slot] = dict(measure_barrier_exit_ns=measure_barrier_exit, deadline_ns=deadline,
+                                          receipt_ns=receipt, spin_exit_ns=spin_exit,
+                                          receipt_slack_ns=deadline - receipt, deadline_missed=receipt >= deadline,
+                                          spin_late_ns=spin_exit - deadline)
+        if active:
             actual = result.tolist()
             if traced:
                 anchor('clock2')
@@ -219,11 +373,16 @@ def capture(directory, mode, registration):
                 anchors=anchors,
                 probes=probes,
                 token=actual,
-                span_ns=[before, after],
+                span_ns=[before, probe['sync_return_ns']],
+                batch_entry_ns=batch_entry, batch_return_ns=batch_return,
+                gather_enqueued_ns=gather_enqueued, eligibility_path=path,
                 eligible=eligible,
-                query=query,
-                completed=completed,
+                **probe,
             )
+        # No rank may prepare its next CUDA buffers until every active rank has drained this wave.
+        dist.barrier()
+    affinity['threads_after'] = thread_affinities()
+    validate_thread_affinities(affinity, settings['tid'])
     with (directory / f'{mode}-{rank}.json').open('x') as f:
         json.dump(record, f)
     dist.destroy_process_group()

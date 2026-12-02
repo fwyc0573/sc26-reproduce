@@ -8,6 +8,16 @@ ELEMENTS = 16_777_216
 SIZE = ELEMENTS * 2
 A, B, C, D = REGIMES = ('one_pair_one_dir', 'four_pairs_one_dir', 'one_pair_bidir', 'four_pairs_bidir')
 SPREAD_NS = 250_000
+DEADLINE_LEAD_NS = 5_000_000
+PROBE_COUNT = 16
+PROBE_TIME_NS = 160_000  # admission budget: an in-flight is_completed() cannot be preempted
+PROBE_SPACING_NS = 10_000
+# Same minimal rank, pair geometry and orientation. Reverse order in the second pair.
+# -5 absorbs first touch. No extra launches, retries, or discarded retained waves.
+WARM_PAIRS = ((-3, -4), (-2, -1))  # (probed trial, no-poll trial)
+PROBE_DELTA_NS = 25_000
+WARM_PAIR_SPREAD_DIFF_NS = PROBE_DELTA_NS
+AFFINITY_POLICY = 'one_issuer_per_physical_core_shared_helper_pool_v1'
 MIN_SIMULTANEOUS_PER_CELL = 8
 MATCHED_SKEW_NS = 250_000  # across trials; SPREAD_NS applies within one B/D wave
 MATCHED_SKEW_RULE = 'joint_common_witness_v1'
@@ -17,6 +27,11 @@ LATE_RELEASE = 'late pair: latest post overlaps earliest release'
 LATE_SPREAD = 'late pair: effective post spread'
 NO_OVERLAP = 'no common device service in four-pair wave'
 SIMULTANEITY_REJECTIONS = frozenset((LATE_RELEASE, LATE_SPREAD, NO_OVERLAP))
+WARM_EXCUSABLE_REJECTIONS = frozenset((
+    'unexplained wait on measured stream',
+    'no ordered local PG prerequisite',
+    'unrelated activity in measured device interval',
+))
 DRIFT_PPM = 500  # rate envelope; inconsistent anchors/held-out observations veto the block
 BASIS = 'both_posts_effective_to_usable_release'
 DIRECTED = 'one charge per matched directed transfer'
@@ -44,6 +59,57 @@ def interval(value, label):
         f'invalid {label} interval in ns',
     )
     return value
+
+
+def capture_policy():
+    return dict(deadline_lead_ns=DEADLINE_LEAD_NS, affinity=AFFINITY_POLICY,
+                measure_barrier='all_ranks_gloo_before_readback_and_clock2',
+                post_start='raw_immediately_before_batch_after_ready_submission',
+                probe_role='exact_work_after_wait_gather_and_submission_eligibility', profile_probe_count=1,
+                probe_count=PROBE_COUNT, probe_time_ns=PROBE_TIME_NS, probe_spacing_ns=PROBE_SPACING_NS,
+                warm_pairs=[list(pair) for pair in WARM_PAIRS],
+                overhead_metric='median_abs_paired_delta_batch_entry_to_sync_return_by_rank_stratum_orientation',
+                overhead_pairs_per_cell=3 * len(WARM_PAIRS), require_four_pair_warm_post_spread=True,
+                warm_pair_max_spread_diff_ns=WARM_PAIR_SPREAD_DIFF_NS, warm_pair_match_eligibility_path=True,
+                warm_pair_arrival_lag='partner_eligible_minus_local_batch_entry_ns',
+                warm_pair_max_arrival_lag_diff_ns=WARM_PAIR_SPREAD_DIFF_NS,
+                warm_coverage_rule='same_eligibility_path_monotone_polls_negatives_and_exhaustion_with_covering_median_v1',
+                max_overhead_ns=PROBE_DELTA_NS)
+
+
+def probe_limit(mode, trial):
+    if mode == 'profile':
+        return 1
+    return 0 if any(trial == sham for _, sham in WARM_PAIRS) else PROBE_COUNT
+
+
+def profile_poll_errors(row, release, *, work_upper_ns=None):
+    """A poll is timestamped before its call; consumer sync entry bounds the call's return."""
+    for q, done in row['polls']:
+        if done and row['sync_entry_ns'] < release[0]:
+            yield 'successful profile poll returned before Work completion'
+        if not done and q > (release[1] if work_upper_ns is None else work_upper_ns):
+            yield 'negative profile poll started after proven Work completion'
+
+
+def affinity_request(cores, rank, *, mock_small_host=False):
+    """cores is the allowed Linux topology: [package, core ID, logical CPUs] in physical order."""
+    require(0 <= rank < 8 and cores, 'invalid issuer topology')
+    keys = []
+    allowed = set()
+    for package, core, cpus in cores:
+        require(type(package) is int and type(core) is int and cpus and
+                all(type(c) is int and c >= 0 for c in cpus) and sorted(set(cpus)) == cpus
+                and not allowed.intersection(cpus), 'invalid physical core mapping')
+        keys.append((package, core))
+        allowed.update(cpus)
+    require(keys == sorted(set(keys)), 'duplicate or unordered physical cores')
+    if len(cores) < 8 and mock_small_host:  # never selected by the hardware worker or artifact reader
+        return dict(policy='mock_small_host', topology=cores, requested=sorted(allowed), helpers=sorted(allowed))
+    require(len(cores) > 8, 'need eight disjoint physical issuer cores plus helper headroom')
+    issuers = [cores[i * len(cores) // 8][2] for i in range(8)]
+    helpers = sorted(allowed.difference(*issuers))  # exclude every SMT sibling of every issuer
+    return dict(policy=AFFINITY_POLICY, topology=cores, requested=[issuers[rank][0]], helpers=helpers)
 
 
 def matched_skew_policy():
@@ -193,7 +259,7 @@ class ClockMap:
         self.anchors = []
         for a, b, h in anchors:
             interval([a, b], 'NVTX clock bracket')
-            require(type(h) is int and (not self.anchors or a > self.anchors[-1][1]), 'unordered RAW anchors')
+            require(type(h) is int and (not self.anchors or a >= self.anchors[-1][1] and a > self.anchors[-1][0]), 'unordered RAW anchors')
             self.anchors.append((a, b, h - b, h - a))
         require(len(anchors) >= 3, 'missing before/during/after RAW anchors')
         for a, b, _, _ in self.anchors:
