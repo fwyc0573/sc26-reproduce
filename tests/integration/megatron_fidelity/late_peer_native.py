@@ -1,18 +1,21 @@
 """Passive forward scopes on real TE/c10d. Only the designated peer can wait at the gate."""
 from collections import Counter
-from contextlib import contextmanager, ExitStack
+from contextlib import contextmanager, ExitStack, nullcontext
 from contextvars import ContextVar
-from functools import wraps
+from dataclasses import dataclass
+from functools import cache, wraps
 from hashlib import sha256
 from importlib.metadata import version
+import math
 import mmap
 import os
 from pathlib import Path
 import sys
+from threading import Condition, Thread
 import time
 from unittest.mock import patch
 
-from late_peer_plan import ENV, PURPOSE, digest, protocol, rank_trials, require, seal, verify_design
+from late_peer_plan import CALIBRATION_PURPOSE, ENV, NCCL_TRANSPORT_ENV, communicator_blocking, digest, protocol, rank_trials, require, seal, verify_design
 
 TE_SOURCE = '4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5'
 
@@ -83,20 +86,187 @@ def regime(torch, group, spec):
     libs = {line.split()[-1] for line in Path('/proc/self/maps').read_text().splitlines() if '/libnccl.so' in line}
     require(len(libs) == 1, 'cannot identify loaded NCCL library')
     lib, = libs
-    transport = {k:os.getenv(k) for k in ('NCCL_P2P_DISABLE','NCCL_P2P_LEVEL','NCCL_SHM_DISABLE','NCCL_IB_DISABLE',
-                 'NCCL_NET','NCCL_PROTO','NCCL_ALGO','NCCL_DEBUG','NCCL_DEBUG_SUBSYS','TORCH_NCCL_HIGH_PRIORITY')}
-    return dict(transport=transport,environment=env, blocking_wait=(env[ENV[1]] or env[ENV[2]] or '0') == '1',
+    transport = {k:os.getenv(k) for k in NCCL_TRANSPORT_ENV}
+    return dict(cpu=cpu_settings(torch),transport=transport,environment=env, blocking_wait=(env[ENV[1]] or env[ENV[2]] or '0') == '1',
                 wait_timeout='kNoTimeout', group_timeout_s=backend.options._timeout.total_seconds(),
-                high_priority=backend.options.is_high_priority_stream, nccl_options_blocking=backend.options.config.blocking,
+                high_priority=backend.options.is_high_priority_stream, nccl_options_blocking=communicator_blocking(backend.options.config.blocking, transport),
                 nccl_build=list(backend.get_build_nccl_version()), nccl_runtime=list(backend.get_runtime_nccl_version()),
                 nccl_library=lib, nccl_sha256=digest(lib), cuda=torch.version.cuda, torch=str(torch.__version__),
                 torch_commit=torch.version.git_version, te=te_version, device=props.name, uuid=str(props.uuid),
                 capability=[props.major, props.minor], pid=os.getpid(), group=dist.get_process_group_ranks(group))
 
 
+def cpu_settings(torch):
+    return dict(omp=os.getenv('OMP_NUM_THREADS'), mkl=os.getenv('MKL_NUM_THREADS'),
+                torch=torch.get_num_threads(), affinity_count=len(os.sched_getaffinity(0)))
+
+
+@cache
+def _loaded_cudart():
+    # Use the runtime that Torch actually loaded (the wheel's library need not be on LD_LIBRARY_PATH).
+    import ctypes
+    paths = {line.split()[-1] for line in Path('/proc/self/maps').read_text().splitlines()
+             if '/libcudart.so.' in line}
+    require(len(paths) == 1, 'cannot identify the loaded CUDA runtime for calibration')
+    lib = ctypes.CDLL(paths.pop())
+    lib.cudaStreamCreateWithFlags.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_uint]
+    lib.cudaStreamDestroy.argtypes = [ctypes.c_void_p]
+    return lib
+
+
 @contextmanager
-def observed(plan, rank, capture, torch, flags, evidence, te):
-    case = verify_design(plan)
+def calibration_stream(cuda, device):
+    """Own a nonblocking stream outside the PyTorch pool, including on exceptional exits."""
+    import ctypes
+    with cuda.device(device):
+        lib = _loaded_cudart()
+        ptr = ctypes.c_void_p()
+        rc = lib.cudaStreamCreateWithFlags(ctypes.byref(ptr), 1)  # cudaStreamNonBlocking
+        require(rc == 0 and ptr.value, f'calibration stream creation failed: {rc}')
+    try:
+        yield cuda.ExternalStream(ptr.value, device=device)
+    finally:
+        with cuda.device(device):
+            rc = lib.cudaStreamDestroy(ptr)
+            require(rc == 0, f'calibration stream destruction failed: {rc}')
+
+
+def raw_ns():
+    return time.clock_gettime_ns(time.CLOCK_MONOTONIC_RAW)
+
+
+def clock_marker(cuda, stream):
+    # The caller owns this stream. No dependency on the model's three streams.
+    lo = raw_ns()
+    cuda._sleep(1)
+    stream.synchronize()
+    return [lo, raw_ns()]
+
+
+def clock_stamp(nvtx, label, read_clock):
+    # Keep formatting, context management and evidence writes outside the RAW bracket.
+    if hasattr(nvtx, 'range_push') and hasattr(nvtx, 'range_pop'):
+        pop = nvtx.range_pop
+        nvtx.range_push(label)
+        try:
+            stamp = read_clock()
+        finally:
+            pop()
+    else:
+        with nvtx.range(label):
+            stamp = read_clock()
+    return stamp
+
+
+@dataclass
+class _ProbeSeries:
+    block: dict
+    index: int = 0
+    finish: tuple | None = None  # (completion query or None, monotonic deadline)
+
+
+class CalibrationSampler:
+    """One marker issuer per rank; a new forward may start while an earlier tail is pending."""
+    def __init__(self, plan, rank, cuda, evidence, stream):
+        self.plan, self.rank, self.cuda, self.stream = plan, rank, cuda, stream
+        self.device = cuda.current_device()
+        self.blocks = evidence.setdefault('calibration', {})
+        evidence['raw_resolution_ns'] = max(1, math.ceil(time.clock_getres(time.CLOCK_MONOTONIC_RAW)*1e9))
+        self.changed = Condition()
+        self.slots = {}
+        self.closing = False
+        self.error = None
+        self.worker = Thread(target=self.collect, name='late-peer-clock')
+
+    def __enter__(self):
+        self.worker.start()
+        return self
+
+    def __exit__(self, typ, exc, tb):
+        with self.changed:
+            self.closing = True
+            self.changed.notify_all()
+        self.worker.join()
+        if self.error is not None and exc is None:
+            raise self.error
+
+    def start(self, slot):
+        with self.changed:
+            require(str(slot) not in self.blocks, 'duplicate calibration slot')
+            self.blocks[str(slot)] = block = {}
+            self.slots[slot] = series = _ProbeSeries(block)
+            self.changed.notify_all()
+            self.changed.wait_for(lambda: series.index or self.error is not None)
+            if self.error is not None:
+                raise self.error
+
+    def finish(self, slot, *, done=None, timeout_s=30.0):
+        # The receiver only hands off a query. All polling and marker fences run on the sampler.
+        with self.changed:
+            self.slots[slot].finish = (done, time.monotonic() + timeout_s)
+            self.changed.notify_all()
+
+    def sample(self, slot, series, kind):
+        name = f'{kind}{series.index}'
+        label = f'{self.plan["purpose"]}|event=calibration|run={self.plan["run"]}|rank={self.rank}|slot={slot}|name={name}'
+        if kind == 'anchor':
+            series.block[name] = clock_stamp(self.cuda.nvtx, label, raw_ns)
+        else:
+            with self.cuda.nvtx.range(label):
+                series.block[name] = clock_marker(self.cuda, self.stream)
+
+    def collect(self):
+        try:
+            with self.cuda.device(self.device), self.cuda.stream(self.stream):
+                while True:
+                    with self.changed:
+                        self.changed.wait_for(lambda: self.slots or self.closing)
+                        if not self.slots:
+                            return
+                        shutting_down = self.closing
+                        pending = [(slot, series, series.finish) for slot, series in self.slots.items()]
+                    for slot, series, finish in pending:
+                        # Completion must precede the final probes, even at sampler teardown.
+                        closing = shutting_down and finish is None
+                        if finish is not None:
+                            done, deadline = finish
+                            closing = done is None or done()
+                            if not closing and time.monotonic() >= deadline:
+                                raise TimeoutError(f'calibration slot {slot}: CUDA join did not finish')
+                        for kind in ('anchor', 'train', 'held'):
+                            self.sample(slot, series, kind)
+                        with self.changed:
+                            series.index += 1
+                            self.changed.notify_all()
+                        if closing:
+                            self.sample(slot, series, 'train')
+                            self.sample(slot, series, 'anchor')
+                            with self.changed:
+                                del self.slots[slot]
+                    # Spacing is a collection target. The reader uses the observed SQL gaps.
+                    with self.changed:
+                        if self.slots:
+                            self.changed.wait(0.00015)
+        except BaseException as exc:
+            with self.changed:
+                self.error = exc
+                self.changed.notify_all()
+
+
+@contextmanager
+def local_calibration(plan, rank, slot, cuda, evidence, *, owned_stream=None):
+    owner = calibration_stream(cuda, cuda.current_device()) if owned_stream is None else nullcontext(owned_stream)
+    with owner as stream, CalibrationSampler(plan, rank, cuda, evidence, stream) as sampler:
+        sampler.start(slot)
+        try:
+            yield
+        finally:
+            sampler.finish(slot)
+
+
+@contextmanager
+def observed(plan, rank, capture, torch, flags, evidence, te, model_report=None):
+    case = verify_design(plan, allow_calibration=plan.get('purpose') == CALIBRATION_PURPOSE)
     wire = protocol(case)
     trials = {(t['step'], t['mb'], t['inv']): t for t in rank_trials(plan, rank)}
     require(capture.timing_mode == 'nvtx' and capture.cp_operands is None, 'needs NVTX only and native Work')
@@ -108,9 +278,12 @@ def observed(plan, rank, capture, torch, flags, evidence, te):
     counts = Counter()
     seen = set()
     fingerprint = None
+    sampler = None
+    read_clock = raw_ns if plan.get('rule') else time.monotonic_ns
+    clock_label = plan['purpose'] + '|event=clock'
 
     def region(event, **fields):
-        label = '|'.join([PURPOSE, 'event='+event, *(f'{k}={v}' for k,v in fields.items())])
+        label = '|'.join([plan['purpose'], 'event='+event, *(f'{k}={v}' for k,v in fields.items())])
         return cuda.nvtx.range(label)
 
     @wraps(original)
@@ -126,22 +299,51 @@ def observed(plan, rank, capture, torch, flags, evidence, te):
             return original(*args, **kwargs)
         require(fingerprint is not None and trial['slot'] not in seen, 'missing warmed regime or duplicate invocation')
         seen.add(trial['slot'])
-        token = active.set(dict(trial=trial))
+        current = dict(trial=trial)
+        token = active.set(current)
+        slot = trial['slot']
         try:
-            with region('invocation', run=plan['run'], rank=rank, trial=seal(trial), slot=trial['slot'],
-                        settings=fingerprint, uid=cmd.cmd_uid, sample=step):
-                with region('clock'):
-                    evidence['clock'][str(trial['slot'])] = time.monotonic_ns()
-                return original(*args, **kwargs)
+            if sampler is not None:
+                sampler.start(slot)
+            done = None
+            try:
+                with region('invocation', run=plan['run'], rank=rank, trial=seal(trial), slot=slot,
+                            settings=fingerprint, uid=cmd.cmd_uid, sample=step):
+                    evidence['clock'][str(slot)] = clock_stamp(cuda.nvtx, clock_label, read_clock)
+                    result = original(*args, **kwargs)
+                if sampler is not None and current.get('join_stream') is not None and hasattr(cuda, 'Event'):
+                    try:
+                        event = cuda.Event()
+                        event.record(current['join_stream'])
+                        done = event.query
+                    except Exception:
+                        pass  # Without an event the reader still requires actual marker coverage.
+                return result
+            finally:
+                if sampler is not None:
+                    sampler.finish(slot, done=done, timeout_s=max(30.0, plan['spec']['signal_timeout_ns'] / 1e9))
         finally:
             active.reset(token)
 
     @wraps(exchange)
     def post(position, send, dst, recv, src, group, batched):
-        nonlocal fingerprint
+        nonlocal fingerprint, sampler
+        layout = None
+        if plan.get('rule') and capture.current is not None and sys._getframe(1).f_code is original.__code__:
+            layout, _ = wire.layout_and_round('forward', sys._getframe(1).f_locals)
+            wire.check_layout(rank, 'native forward dispatch', layout)
         if fingerprint is None and capture.current is not None:
             evidence['settings'] = regime(torch, group, plan['spec'])
+            if plan.get('rule'):
+                owned_stream = stack.enter_context(calibration_stream(cuda, cuda.current_device()))
+                sampler = stack.enter_context(CalibrationSampler(plan, rank, cuda, evidence, owned_stream))
+                from late_peer_plan import check_attention_path, decision_spec_sha256
+                evidence['settings'].update(attention_setting=model_report['attention_setting'], dispatch=layout,
+                                            spec_sha256=decision_spec_sha256(plan['spec']))
+                check_attention_path(case, rank, evidence['settings'])
             fingerprint = seal(evidence['settings'])
+        if layout is not None:
+            require(layout == evidence['settings']['dispatch'], 'changed native attention dispatch')
         current = active.get()
         if current is None:
             return exchange(position, send, dst, recv, src, group, batched)
@@ -184,6 +386,7 @@ def observed(plan, rank, capture, torch, flags, evidence, te):
             return drain(work)
 
     def joined(stream, other):
+        active.get()['join_stream'] = stream
         with region('join'):
             return join(stream, other)
 
@@ -200,9 +403,10 @@ def observed(plan, rank, capture, torch, flags, evidence, te):
 
 
 @contextmanager
-def installed(plan, rank, capture, torch, evidence):
+def installed(plan, rank, capture, torch, evidence, *, model_report=None):
     from transformer_engine.pytorch.attention.dot_product_attention import context_parallel as te
     evidence.update(run=plan['run'], clock={})
     with Path(os.environ['LATE_PEER_SIGNALS']).open('r+b') as stream, mmap.mmap(stream.fileno(), 0) as flags:
-        with observed(plan, rank, capture, torch, flags, evidence, te):
+        with ExitStack() as stack:
+            stack.enter_context(observed(plan, rank, capture, torch, flags, evidence, te, model_report))
             yield

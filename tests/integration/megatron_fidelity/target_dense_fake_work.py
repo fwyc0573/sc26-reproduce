@@ -240,6 +240,7 @@ def main():
     purpose.add_argument("--attention-budget-diagnostic", action="store_true")
     from attention_elapsed_plan import PURPOSES
     purpose.add_argument("--attention-replay", choices=PURPOSES, help="Predeclared report-only attention replay")
+    purpose.add_argument("--regime-screen-plan",type=Path)
     parser.add_argument("--attention-plan", type=Path)
     parser.add_argument("--attention-slot")
     options = parser.parse_args()
@@ -256,10 +257,11 @@ def main():
         require_window(case)
         if options.timing_mode or options.attention_replay or options.attention_budget_diagnostic:
             parser.error('Fit replay requires the strict operand audit')
-    if options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
+    if options.regime_screen_plan or options.attention_replay or options.attention_budget_diagnostic or case.pilot_steps is not None:
         from context_budget_protocol import validate_replay_mode
         try:
-            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic, options.attention_replay)
+            validate_replay_mode(case, options.timing_mode, options.warmup_steps, options.attention_budget_diagnostic, options.attention_replay,
+                                 screen_plan=options.regime_screen_plan)
         except ValueError as error:
             parser.error(str(error))
     if options.rank not in range(case.world):
@@ -269,7 +271,7 @@ def main():
         options.warmup_steps = expected_counts(0, 'off')['warmup_steps']
     native = options.native_directory.resolve()
     native.relative_to(Path("/mnt/codesign-exp/ycfeng"))
-    options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    options.output_directory.resolve().relative_to(Path(os.environ["TMPDIR"]) if options.regime_screen_plan else Path("/mnt/codesign-exp/ycfeng"))
     if not memory_pilot:
         return run_replay(options, case, native, memory_pilot)
 
@@ -291,6 +293,7 @@ def run_replay(options, case, native, memory_pilot):
     measure_memory = options.fit_memory or memory_pilot is not None
     if measure_memory:
         from fit_screen_memory import observe_step
+    screen_path = getattr(options, 'regime_screen_plan', None)
     business_path = native / "business.json"
     if case.context_operands:
         from context_operands import need
@@ -299,7 +302,7 @@ def run_replay(options, case, native, memory_pilot):
     from replay_costs import ReplayCosts
     costs = (ReplayCosts(options.rank, options.timing_mode, options.warmup_steps, _ENTRY_NS, case=case,
                          diagnose=memory_pilot.diagnose if memory_pilot else None)
-             if case.context_operands and not (options.attention_replay or options.attention_budget_diagnostic) else None)
+             if case.context_operands and not (options.attention_replay or options.attention_budget_diagnostic or screen_path) else None)
     read = costs.read if costs is not None else Path.read_bytes
     with costs.bracket(costs.sources) if costs is not None else nullcontext():
         def bound_json(path):
@@ -308,6 +311,10 @@ def run_replay(options, case, native, memory_pilot):
 
         qualified, qualification_sha = bound_json(options.qualification_report)
         business, business_sha = bound_json(business_path)
+        if screen_path:
+            from regime_acquisition import declaration, ref, recorded_case, load
+            screen_plan = declaration(ref(screen_path),case)
+            case = recorded_case(case,business)
         if case.dense_te:
             from probe_target_model_constructors import checked_attention, check_qualified_attention, check_recorded_attention
             checked_attention(case)
@@ -322,7 +329,8 @@ def run_replay(options, case, native, memory_pilot):
         if case.context_operands or case.pilot_steps is not None:
             from context_operands import require_release
             owner_file = case.evidence()['qualification_submission']
-            owner = json.loads(read(owner_file)) if owner_file.is_file() else {}
+            owner = (load(screen_plan['qualification_release']) if screen_path else
+                     json.loads(read(owner_file)) if owner_file.is_file() else {})
             require_release(case, owner, qualification_sha, options.rank)
         if any(row.get('pilot_steps') != case.pilot_steps for row in (qualified, business)):
             raise ValueError('Operand qualification or business belongs to a different pilot window')
@@ -428,6 +436,7 @@ def run_replay(options, case, native, memory_pilot):
             cp = runtime.replay(case, native / "samples/audit/context", business, qualified,
                 business_sha, options.rank, reference, timed=capture is not None, diagnostic_capture=capture if options.attention_budget_diagnostic else None,
                 attention_capture=capture if options.attention_replay else None, attention=options.attention_replay,
+                screen_plan=screen_path, screen_capture=capture if screen_path else None,
                 io_range=replay_range, submitted=[Path(__file__).resolve()])
         cp.memory_pilot = memory_pilot
         observation = cp.installed(audit=audit, capture=capture)
@@ -515,11 +524,21 @@ def run_replay(options, case, native, memory_pilot):
                 scope="Target Dense coarse timing with strict native input replay; accuracy comparison is separate.")
             from probe_target_model_constructors import observe_model_attention
             stage = observe_model_attention(case, report if case.attention_deterministic else {}) if case.dense_te else nullcontext()
-            with stage, capture.installed(entry), replay_dense_steps(native, reference, replay_range,
+            clean = nullcontext()
+            if getattr(options,'regime_screen_plan',None):
+                from regime_acquisition import installed
+                clean = installed(options.regime_screen_plan,case,options.rank,capture,torch,report,
+                                  replay=(qualification_sha,business_sha,audit_sha))
+            pipeline_range = reduction_range = replay_range
+            if screen_path:
+                from regime_acquisition import general_ranges
+                pipeline_range = general_ranges(capture, options.rank, 'pipeline', torch.cuda.nvtx)
+                reduction_range = general_ranges(capture, options.rank, 'reduction', torch.cuda.nvtx)
+            with stage, capture.installed(entry), replay_dense_steps(native, reference, reduction_range,
                     qualification=qualified if case.overlap_grad_reduce else None,
                     scalar_schedule=qualified["scalar_schedule"] if case.pp > 2 and not case.overlap_grad_reduce else None,
                     case=case, native_business=business, costs=costs) as reductions, \
-                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, replay_range) as received, setup_flags, observation, accounting:
+                    replay_pipeline_inputs(native / "samples/audit/pipeline", reference, pipeline_range) as received, setup_flags, observation, accounting, clean:
                 entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,
                                entry.forward_step, get_embedding_ranks=entry.get_embedding_ranks)
             for sample, expected in zip(capture.samples, reference["steps"], strict=True):

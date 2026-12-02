@@ -144,7 +144,7 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
     return rows
 
 
-def task_module_sources(entries, *, include_memory=False):
+def task_module_sources(entries, *, include_memory=False, required_paths=()):
     # These conditional imports run only in the separate fit/marked protocol. Walk
     # them for its owners; a formal replay must not acquire its proof dependencies.
     optional = set() if include_memory else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
@@ -163,7 +163,7 @@ def task_module_sources(entries, *, include_memory=False):
                 names = [node.module]
             for name in names:
                 candidate = Path(__file__).parent / (name.split(".")[0] + ".py")
-                if candidate.stem not in optional and candidate.is_file():
+                if candidate.stem not in optional and (candidate.is_file() or str(candidate) in required_paths):
                     pending.append(candidate)
     return found
 
@@ -710,6 +710,8 @@ def ordinary_capture(report, *, allow_fixture=False):
     from target_timing_cases import MEMORY_PURPOSE as PURPOSE
     require('memory_comparison' not in report and report.get('purpose') != PURPOSE,
             where+': memory pilot is not formal evidence')
+    require('regime_screen' not in report and report.get('purpose') != 'non-acceptance-regime-screen',
+            where+': regime screen is not ordinary timing evidence')
     require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')
     require('attention_replay' not in report, where+': report-only attention replay is not ordinary timing evidence')
     require(report.get('pilot_steps') is None, where+': pilot is not full-window timing evidence')

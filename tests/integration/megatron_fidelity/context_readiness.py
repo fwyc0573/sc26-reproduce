@@ -11,9 +11,11 @@ from dataclasses import dataclass, replace
 from functools import partial
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 from statistics import median
 
+from late_peer_plan import PURPOSE, witness_environment
 from context_budget import digest, forward_execution
 from context_budget_protocol import budget_windows, timing_protocol
 from context_operands import protocol, rank_binding, require_release, seal, source_paths
@@ -26,6 +28,8 @@ FORMAT = 'qualified-cp-local-readiness-v1'
 BASIS = 'wait-free local elapsed increments; transport after both effective posts'
 CLOCK = 'aligned rank-local elapsed nanoseconds'
 DIRECTED = 'one charge per matched directed transfer'
+PEER_FORMAT = 'typed-work-peer-control-v2'
+H800_NCCL_FIELDS = {'torch_commit','cuda','high_priority','nccl_sha256','nccl_build','nccl_runtime','nccl_transport','nccl_options_blocking'}
 DOMAINS = ('H800_SXM', 'cpu-contract')
 
 
@@ -171,6 +175,7 @@ class ReadinessBudget:
     lane_regime: dict
     transport: dict
     domain: str
+    sensitivity_lane: str | None = None
 
     def service(self, edge):
         row = edge.send.launch
@@ -180,7 +185,8 @@ class ReadinessBudget:
         need(key in self.transport, f'no separate service measurement for {key}')
         return self.transport[key]
 
-    def bind_strategy(self, strategy):
+    def bind_strategy(self, strategy, *, lane_alternative=None):
+        need(self.sensitivity_lane in (None, lane_alternative), 'sensitivity requires the same explicit lane alternative')
         return replace(
             strategy,
             roles=readiness_roles,
@@ -188,7 +194,7 @@ class ReadinessBudget:
                 strategy.build,
                 readiness=True,
                 transport_service=self.service,
-                **forward_execution(self.lane_regime),
+                **scheduler_constraints(self.lane_regime, lane_alternative),
             ),
         )
 
@@ -314,8 +320,91 @@ def transport_trials(spec, report, *, stratum=None):
     return {k: v['median_ms'] for k, v in transport_statistics(spec, report, stratum=stratum).items()}
 
 
-def policy(spec, report):
+def scheduler_constraints(regime, lane_alternative=None):
+    if regime.get('format') == PEER_FORMAT:
+        need(all(type(v) is bool for v in regime['peer_holds'].values()), 'unresolved post or host hold')
+        if regime['policy'] is None:
+            need(lane_alternative is not None, 'unresolved lane arbitration; name a sensitivity alternative')
+            need(not regime['serial_sum_falsified'] or lane_alternative == ForwardLanes.INDEPENDENT.value,
+                 'serial sum falsified by measured kernels')
+            regime = dict(regime, policy=ForwardLanes(lane_alternative).value)
+        else:
+            need(lane_alternative in (None, regime['policy']), 'alternative contradicts observed lane policy')
+        need(not regime['ordered_lane_falsified'] or regime['policy'] != ForwardLanes.ORDERED.value,
+             'issue order falsified by observed ready stream')
+    return forward_execution(regime)
+
+
+def require_policy_plan(w):
+    need(w['plan'].get('purpose') == PURPOSE and w['plan'].get('registered_policy_eligible', True) is True,
+         'policy requires a decision capture with frozen registered parameters')
+
+
+def interval_peer_report(witness):
+    """The raw rows *are* the policy inputs. Preserve their errors, types, gaps and repeated triples."""
+    from report_late_peer import INTERVAL_READER, replay
+    need(witness['reader'] == INTERVAL_READER, 'historical witness lacks interval calibration')
+    require_policy_plan(witness)
+    replay(witness)
+    return dict(format=PEER_FORMAT, witness=witness)
+
+
+def checked_forbidden(values):
+    need(isinstance(values, (list, tuple, set, frozenset)) and
+         all(isinstance(v, str) and v and v == v.strip() for v in values),
+         'invalid forbidden inventory: expected a collection of nonempty, trimmed strings')
+    return frozenset(values)
+
+
+def interval_policy(spec, report, *, forbidden=()):
+    from late_peer_plan import CONDITIONS
+    from late_peer_profile import checked_mixed_row
+    from report_late_peer import INTERVAL_READER, replay
+    forbidden = checked_forbidden(forbidden)
+    w = report['witness']
+    need(w['reader'] == INTERVAL_READER and w['plan']['case'] == spec.case.name, 'foreign peer witness or version')
+    require_policy_plan(w)
+    verdicts = replay(w, exclusions={'excluded': sorted(forbidden)} if forbidden else None)
+    need(set(verdicts) == {str(r) for r in range(spec.case.world)}, 'incomplete interval policy ranks')
+    endpoints = {(rank,r['slot']):checked_mixed_row(r) for rank,data in w['ranks'].items() for r in data['invocations']}
+    pairs = {t['slot']: (str(t['receiver']), str(t['peer'])) for t in w['plan']['trials']}
+    trials = []
+    admissible = True
+    for rank,data in verdicts.items():
+        need(len(data['trials']) >= 2, 'missing repeated native controls')
+        for trial in data['trials']:
+            trials.append(trial)
+            admissible &= trial['reason'] is None
+            for name,slot in zip(CONDITIONS,trial['slots']):
+                if name == 'late-peer':
+                    continue
+                for member in pairs[slot]:
+                    r = endpoints.get((member,slot), {})
+                    c = r.get('calibration')
+                    if 'unresolved' in r or not isinstance(c, dict) or type(c.get('host_gpu_error_ns')) is not int:
+                        admissible = False
+                    else:
+                        # Formal early-release control. A straddle is not an early control.
+                        admissible &= r['completion']['upper'] + 2*c['host_gpu_error_ns'] < r['drain']['start']
+    def common(key):
+        values = {t[key] for t in trials}
+        return values.pop() if admissible and len(values)==1 else None
+    falsified = any(rank['serial_sum_falsified'] for rank in verdicts.values())
+    return dict(format=PEER_FORMAT, witness_sha256=w['witness_sha256'],
+                serial_sum_falsified=falsified, serial_policy_qualified=False,
+                ordered_lane_falsified=any(t.get('lane_observation') == 'ready-stream' for t in trials),
+                controls_admissible=admissible,
+                policy=common('lane'),
+                peer_holds=dict(partial_start=common('post_hold'), drain_return=common('host_hold')))
+
+
+def policy(spec, report, *, forbidden=()):
     """A delayed peer separates stream arbitration and host blocking; sham must reproduce baseline."""
+    forbidden = checked_forbidden(forbidden)
+    if 'format' in report:
+        need(report['format'] == PEER_FORMAT, 'unsupported peer control format')
+        return interval_policy(spec, report, forbidden=forbidden)
+    need(not spec.case.attention_deterministic, 'deterministic case requires typed interval peer controls')
     policies = set()
     rows = report['ranks']
     need([r['rank'] for r in rows] == list(range(spec.case.world)), 'incomplete peer policy controls')
@@ -429,7 +518,7 @@ def observations(parent, phase, spec, columns, preload_end, uncertainty):
     return values, markers
 
 
-def project(rank, phase, spec, cells, regime):
+def project(rank, phase, spec, cells, regime, *, lane_alternative=None):
     """Run the same submission/stream graph against already-present data (no native release)."""
     from types import SimpleNamespace
 
@@ -444,7 +533,7 @@ def project(rank, phase, spec, cells, regime):
         return {rank: []}, {rank: []}
 
     inv = {i: dict.fromkeys(range(len(spec.rounds[phase])), True) for i in range(spec.invocations)}
-    p2p_attention(graph, phase, inv, degree=2, post=available, readiness=True, **forward_execution(regime))
+    p2p_attention(graph, phase, inv, degree=2, post=available, readiness=True, **scheduler_constraints(regime,lane_alternative))
     graph.schedule(None, None)
     values = []
     for i, turns in inv.items():
@@ -459,7 +548,8 @@ def project(rank, phase, spec, cells, regime):
     return [ms * 1e6 for ms in values]
 
 
-def evaluate(case, references, qualification, domain, forbidden):
+def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alternative=None):
+    forbidden = checked_forbidden(forbidden)
     need(domain in DOMAINS, 'unknown execution domain')
     training, held = budget_windows(case)
     need((list(training), list(held)) == (list(range(5, 10)), list(range(10, 15))), 'price window changed')
@@ -510,6 +600,30 @@ def evaluate(case, references, qualification, domain, forbidden):
                 'non-acceptance-peer-control': {'ranks'},
                 'directed-link-calibration': {'basis', 'accounting', 'trials'},
             }[purpose]
+            run = row.get('run')
+            need(
+                isinstance(run, str) and run and run == run.strip() and all(run != identity[0] for identity in runs.values()),
+                'missing or reused run identity',
+            )
+            need(run not in forbidden, 'native acceptance run identity in ' + label)
+            shared_reader = False
+            if purpose == 'non-acceptance-peer-control' and row.get('format') == PEER_FORMAT:
+                fields = (fields - {'ranks'}) | {'format', 'witness'}
+                w = row['witness']
+                need(w['plan']['run'] == row['run'], 'foreign peer run')
+                need(row['instrument']['sha256'] == w['reader_source_sha256']['report_late_peer.py'],
+                     'peer instrument does not match the sealed witness reader')
+                reader = Path(__file__).with_name('report_late_peer.py').resolve()
+                reader_sha = row['instrument']['sha256']
+                pins = [(Path(k), v) for k,v in w['plan'].get('source_sha256', {}).items()
+                        if Path(k).name == reader.name]
+                need(len(pins) == 1 and pins[0][0].parts[-4:] == ('tests','integration','megatron_fidelity',reader.name)
+                     and row['instrument']['path'] in (str(pins[0][0]), str(reader)) and pins[0][1] == reader_sha == digest(reader), 'unbound measuring instrument in policy')
+                shared_reader = True
+                for rank in w['ranks']:
+                    measured = witness_environment(w,rank)
+                    need(all(row['environment'].get(k)==v for k,v in measured.items()),
+                         'requested execution environment differs from measured peer witness')
             if purpose == 'directed-link-calibration' and 'selected_stratum' in row:
                 fields.add('selected_stratum')
             need(set(row) == fields, 'unknown measurement field or unbound input lineage in ' + label)
@@ -518,11 +632,11 @@ def evaluate(case, references, qualification, domain, forbidden):
                 isinstance(instrument, dict)
                 and set(instrument) == {'path', 'sha256'}
                 and (
-                    instrument['sha256'] not in forbidden or instrument['sha256'] in identity['sources'].values()
+                    instrument['sha256'] not in forbidden or instrument['sha256'] in identity['sources'].values() or shared_reader
                 ),
                 'unbound measuring instrument in ' + label,
             )
-            need(digest(instrument['path']) == instrument['sha256'], 'changed measuring instrument in ' + label)
+            need(shared_reader or digest(instrument['path']) == instrument['sha256'], 'changed measuring instrument in ' + label)
             evidence[label + '/instrument'] = instrument['sha256']
             need(row.get('purpose') == purpose, 'native acceptance or foreign run purpose in ' + label)
             need(row.get('pilot_steps', 1) is None, 'pilot cannot supply ' + label)
@@ -530,11 +644,6 @@ def evaluate(case, references, qualification, domain, forbidden):
             need(row.get('identity') == identity, 'foreign operands, workload or sources in ' + label)
             # Raw observations only. No opaque fitted-price, acceptance, or prior-budget parent.
             need(row.get('input_sha256') == operands, 'foreign or acceptance-derived input lineage in ' + label)
-            run = row.get('run')
-            need(
-                isinstance(run, str) and run and all(run != identity[0] for identity in runs.values()),
-                'missing or reused run identity',
-            )
             need(integer(row['repetition']) and row['repetition'] >= 0, 'missing measurement repetition')
             runs[label] = [run, row['repetition']]
             env = row.get('environment', {})
@@ -553,12 +662,13 @@ def evaluate(case, references, qualification, domain, forbidden):
                 'driver',
             )
             need(
-                set(env) == set(fields)
-                and all(isinstance(env[k], str) and env[k].strip() for k in fields)
+                set(env) == (set(fields) | H800_NCCL_FIELDS if domain == 'H800_SXM' else set(fields))
+                and all(isinstance(env[k], str) and env[k].strip() for k in env)
                 and (env['backend'].isdecimal() or env['backend'] in ('flash2', 'flash3', 'flash4'))
                 and env['layout'] in ('sbhd', 'bshd')
                 and env['device'] == domain
-                and (domain != 'H800_SXM' or env['torch'] == native['torch']),
+                and (domain != 'H800_SXM' or env['torch'] == native['torch'] and
+                     env['nccl_options_blocking'] in ('0','1','-2147483648') and re.fullmatch('[a-f0-9]{64}', env['nccl_sha256'])),
                 'unresolved backend, layout or execution environment',
             )
             need(environment in (None, env), 'mixed execution environments')
@@ -566,7 +676,10 @@ def evaluate(case, references, qualification, domain, forbidden):
         return row
 
     link = transport_trials(spec, read(references['transport'], 'transport', 'directed-link-calibration'))
-    regime = policy(spec, read(references['policy'], 'policy', 'non-acceptance-peer-control'))
+    regime = policy(spec, read(references['policy'], 'policy', 'non-acceptance-peer-control'), forbidden=forbidden)
+    if lane_alternative is not None:
+        need(regime.get('format')==PEER_FORMAT and regime['policy'] is None, 'alternative requires unresolved typed lanes')
+        scheduler_constraints(regime,lane_alternative)
     train = defaultdict(list)
     holdouts = []
     strict_refs = references['strict']
@@ -646,7 +759,7 @@ def evaluate(case, references, qualification, domain, forbidden):
     for rank, ordinal, phase, mb, observed, uncertainty in holdouts:
         key = rank, phase
         if key not in predicted:
-            predicted[key] = project(rank, phase, spec, cells, regime)
+            predicted[key] = project(rank, phase, spec, cells, regime, lane_alternative=lane_alternative)
         deviation = max(abs(a - b) for a, b in zip(observed, predicted[key], strict=True))
         limit = observed[-1] * timing_protocol()['compute_error_limit']
         need(
@@ -679,22 +792,27 @@ def evaluate(case, references, qualification, domain, forbidden):
         directed_service_ms=[[list(g), s, d, n, p, v] for (g, s, d, n, p), v in sorted(link.items())],
         held_comparisons=comparisons,
     )
-    return summary, ReadinessBudget(cells, {}, regime, link, domain)
+    if lane_alternative is not None:
+        summary.update(sensitivity_lane=ForwardLanes(lane_alternative).value,transferable=False)
+    return summary, ReadinessBudget(cells, {}, regime, link, domain, lane_alternative)
 
 
-def freeze(case, paths, output, *, qualification, domain='H800_SXM', forbidden=()):
+def freeze(case, paths, output, *, qualification, domain='H800_SXM', forbidden=(), lane_alternative=None):
+    forbidden = checked_forbidden(forbidden)
     def ref(path):
         return dict(path=str(Path(path).resolve()), sha256=digest(path))
 
     need(paths.get('transport'), 'separate transport service measurement required')
     refs = {k: [ref(p) for p in v] if k in ('strict', 'local') else ref(v) for k, v in paths.items()}
-    artifact, _ = evaluate(case, refs, qualification, domain, set(forbidden))
+    artifact, _ = evaluate(case, refs, qualification, domain, forbidden,lane_alternative=lane_alternative)
     with Path(output).open('x') as f:
         print(json.dumps(artifact, separators=(',', ':'), allow_nan=False), file=f)
     return digest(output)
 
 
-def read(case, artifact, qualification, forbidden, domain):
+def read(case, artifact, qualification, forbidden, domain, *, lane_alternative=None):
+    forbidden = checked_forbidden(forbidden)
+    need(artifact.get('sensitivity_lane')==lane_alternative, 'sensitivity requires the same explicit lane alternative')
     need(artifact.get('format') == FORMAT, 'unknown price format; qualified local readiness required')
     need(
         artifact.get('basis') == BASIS and 'node_statistic' not in artifact,
@@ -706,7 +824,7 @@ def read(case, artifact, qualification, forbidden, domain):
         artifact.get('held_steps') == list(range(10, 15)) and artifact.get('held_comparisons'),
         'missing held-out evidence',
     )
-    result, bound = evaluate(case, artifact['inputs'], qualification, domain, set(forbidden))
+    result, bound = evaluate(case, artifact['inputs'], qualification, domain, forbidden,lane_alternative=lane_alternative)
     need(result == artifact, 'stored price, identity or held-out evidence does not reproduce')
     return bound
 
@@ -717,12 +835,15 @@ if __name__ == '__main__':
     parser.add_argument('--index', type=Path, required=True)
     parser.add_argument('--qualification-sha256', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--forbidden', type=Path, help='JSON array of forbidden acquisition IDs and digests')
+    parser.add_argument('--lane-alternative',choices=[v.value for v in ForwardLanes])
     args = parser.parse_args()
     print(
         freeze(
             get_case(args.case),
             json.loads(args.index.read_bytes()),
             args.output,
-            qualification=args.qualification_sha256,
+            qualification=args.qualification_sha256, lane_alternative=args.lane_alternative,
+            forbidden=json.loads(args.forbidden.read_bytes()) if args.forbidden else (),
         )
     )

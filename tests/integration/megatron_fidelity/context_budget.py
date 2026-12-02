@@ -35,7 +35,10 @@ def digest(path):
 
 def sha256_stream(f):
     import hashlib
-    return hashlib.file_digest(f, 'sha256').hexdigest()
+    checksum = hashlib.sha256()
+    for chunk in iter(lambda: f.read(1 << 20), b''):
+        checksum.update(chunk)
+    return checksum.hexdigest()
 
 
 def source_classes(case):

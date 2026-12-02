@@ -44,8 +44,13 @@ def budget_windows(case):
     return window[:half], window[half:]
 
 
-def validate_replay_mode(case, mode, warmup, diagnostic, attention=None):
-    if attention is not None:
+def validate_replay_mode(case, mode, warmup, diagnostic, attention=None, *, screen_plan=None):
+    if screen_plan is not None:
+        from regime_acquisition import declaration, ref
+        plan = declaration(ref(screen_plan), case)
+        if diagnostic or attention is not None or mode != 'nvtx' or warmup != plan['warmup_steps']:
+            raise ValueError('Clean replay requires its predeclared NVTX window')
+    elif attention is not None:
         from attention_elapsed_plan import PURPOSES, observer_rules
         registration = observer_rules(case)
         if (diagnostic or case.context_operands != registration['strategy']

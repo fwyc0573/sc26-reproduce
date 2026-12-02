@@ -503,3 +503,45 @@ def test_refuse_at_freeze(contract, tmp_path, fault, source, reason):
     with pytest.raises(ValueError, match=reason):
         cr.freeze(case, paths, output, qualification=bindings[0]['qualification_sha256'], domain='cpu-contract')
     assert not output.exists()
+
+
+@pytest.mark.parametrize('source',['local','transport'])
+def test_measurement_run_exclusions_at_all_budget_entries(contract, tmp_path, source):
+    from analyze_target_dense_q6 import read_formal_budget
+    case, bindings, paths, price, cr = contract
+    q = bindings[0]['qualification_sha256']; row = json.loads(price.read_bytes()); paths=deepcopy(paths)
+    measurement = json.loads((paths[source][0] if source=='local' else paths[source]).read_bytes())
+    def refuse(denied, reason, artifact):
+        with pytest.raises(ValueError,match=reason):
+            cr.freeze(case,paths,tmp_path/'refused',qualification=q,domain='cpu-contract',forbidden=denied)
+        with pytest.raises(ValueError,match=reason): cr.read(case,artifact,q,denied,'cpu-contract')
+        p=write(tmp_path/'candidate.json',artifact)
+        with pytest.raises(ValueError,match=reason):
+            read_formal_budget(case,p,cr.digest(p),q,denied,price_domain='cpu-contract')
+    refuse([measurement['run']], 'native acceptance run identity', row)
+    original = measurement['run']
+    for invalid in (None,'', ' '+original, original+' '):
+        if invalid is None: measurement.pop('run')
+        else: measurement['run']=invalid
+        path=write(tmp_path/'measurement.json',measurement); ref={'path':str(path),'sha256':cr.digest(path)}
+        if source=='local': paths[source][0]=path; row['inputs'][source][0]=ref
+        else: paths[source]=path; row['inputs'][source]=ref
+        refuse([original], 'missing or reused run identity|unknown measurement field', row)
+
+
+def test_interval_budget_needs_both_early_releases():
+    from test_late_peer_intervals import witness, receiver_group, calibrate_trial, reseal
+    from late_peer_rule import interval_verdicts
+    from late_peer_plan import verify_design, protocol
+    from context_readiness import interval_policy
+    w = witness('host'); early, _, sham, _, *_ = receiver_group(w)
+    spec = protocol(verify_design(w['plan']))
+    for receiver in (early, sham):
+        peer = next(r for r in w['ranks']['1']['invocations'] if r['slot'] == receiver['slot'])
+        hi = peer['completion']['upper']; peer['completion']['upper'] = peer['drain']['start']
+        calibrate_trial(peer); reseal(w); w['verdicts'] = interval_verdicts(w)
+        policy = interval_policy(spec, {'witness':w})
+        assert not policy['controls_admissible'] and policy['peer_holds']['drain_return'] is None
+        peer['completion']['upper'] = hi; calibrate_trial(peer)
+    reseal(w); w['verdicts'] = interval_verdicts(w)
+    assert interval_policy(spec, {'witness':w})['peer_holds']['drain_return'] is True

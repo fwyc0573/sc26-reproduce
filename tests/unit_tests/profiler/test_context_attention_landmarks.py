@@ -111,7 +111,8 @@ def timeline(
     spec.invocations = 1
     clock = Device()
     spare_waits = []
-    first_work = SimpleNamespace(wait=lambda: True)
+    consumer_waits = []
+    first_work = SimpleNamespace(wait=lambda: consumer_waits.append(clock.host) or True)
 
     def surplus():
         spare_waits.append(clock.host)
@@ -210,7 +211,7 @@ def timeline(
                     self.io_range,
                     self.preloaded,
                     ep,
-                    native_batch=True,
+                    native_batch=True, elapsed=True,
                     release=self.copy_release,
                 )
 
@@ -277,10 +278,11 @@ def timeline(
     }
     marks = instrument.AttentionLandmarks(cp, cap, clock, dict(purpose=purpose, position=position))
     marks.clock = lambda: round(clock.host * 1e6)
-    cp.io_range = marks.replay_io(cmd_io)
+    bare = purpose == 'marker-free'
+    cp.io_range = cmd_io if bare else marks.replay_io(cmd_io)
     with monkeypatch.context() as patch:
         patch.setattr(wire.torch, 'cuda', clock)
-        with marks.causal_pair(nullcontext(), te, wire, dist, points):
+        with nullcontext() if bare else marks.causal_pair(nullcontext(), te, wire, dist, points):
             for ordinal in range(2):
                 clock.complete = False
                 cp.begin(None)
@@ -293,10 +295,15 @@ def timeline(
                 clock.complete = True
                 clock.host = max(clock.host, *(s.available for s in clock.streams))
                 cp.end()
-    assert marks.high_water[0] >= marks.high_water[1]
+    if purpose in ('marker-free','installed'):
+        cmd = cap.cmd
+        marks.adjusted_ms = cmd.start_event.elapsed_time(cmd.stop_event) - sum(a.elapsed_time(b) for a,b in cmd._replay_intervals)
+        marks.consumer_waits = len(consumer_waits)
+    if not bare:
+        assert marks.high_water[0] >= marks.high_water[1]
     assert len(spare_waits) == len(spec.rounds[phase]) * (handles - 1) * 2
     assert sum(s.waits for s in clock.streams) == 2 * (4 if phase == 'forward' else 5)
-    if purpose == 'installed':
+    if purpose in ('marker-free','installed'):
         return marks
     p = json.loads(json.dumps(marks.steps[0]['parents'][0]))
     rows = reader.decoded(p)
@@ -343,6 +350,13 @@ def test_surplus_fake_drain_and_copy(monkeypatch, phase):
     )
     assert local(one) == local(two)
     assert len(one['waits']) == len(two['waits']) == (1 if phase == 'forward' else 3)
+
+
+def test_elapsed_pair_has_no_surplus_wait_cmd_delta(monkeypatch):
+    results = [timeline(monkeypatch,'forward',extra=0.250,purpose=p) for p in ('marker-free','installed')]
+    assert [m.consumer_waits for m in results] == [2,2]  # one real wait in each of two steps
+    assert results[0].adjusted_ms == results[1].adjusted_ms
+    assert results[0].adjusted_ms - timeline(monkeypatch,'forward',extra=0,purpose='marker-free').adjusted_ms == 0.250
 
 
 def test_delayed_peer_changes_exposure_only(monkeypatch):
@@ -477,8 +491,9 @@ def test_complete_pilot_reader(tmp_path, monkeypatch):
             )
         )
     )
+    cpu_qualification = case.evidence()['cpu_qualification']
     monkeypatch.setattr(
-        type(case), 'evidence', lambda self: dict(qualification=cert, qualification_submission=owner)
+        type(case), 'evidence', lambda self: dict(cpu_qualification=cpu_qualification, qualification=cert, qualification_submission=owner)
     )
     monkeypatch.setattr(reader, 'source_policies', lambda *args: {source: 'gating'})
     for module in (plans, reader):
