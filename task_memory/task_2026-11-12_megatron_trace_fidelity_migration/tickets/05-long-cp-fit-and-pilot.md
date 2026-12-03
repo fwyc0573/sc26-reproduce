@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Adopted the user-approved empirical contract; reopened Criterion3 for explicit contract revalidation. Four unchanged criteria carry forward;2/3/6/7/9 remain pending. |
+| 2026-12-03 | User reopened A CPU measurement preparation; criteria remain 5/9 and new GPU experiments/contract changes still need concrete decisions. |
 | 2026-12-03 | Completed bounded CPU diagnosis without passing additional criteria; clarified that recording case selection and allocation-v1 are already implemented, while measured/formal evidence remains absent. |
 | 2026-12-03 | Preserved Criterion 5 acceptance (5/9); recorded reviewed negative B precision, bounded F031/P2 closure, and the user's deferral of further A capture/control preparation. |
 
@@ -48,7 +50,9 @@ things that must be true before the store is written.
 
 **Status:** in-progress.
 
-**Current state, 2026-12-03:** **5/9 verified. Criterion 5 is accepted.** Track C r12 full verification and the single general-purpose review (`a18486a8`, configured high, `no_findings`) admit all genuine allocation-v1 units: CP1 16/16, maximum 78.938625 minutes; CP2 56/56, maximum 101.032910 minutes, below the 105-minute cap. These are measured-component allocation projections, not formal timing results. Track A's authentic `h800_1128f` analysis remains a Criterion 6 failure: two incomplete warmups, simultaneity 8/9 cells, probe qualification 7/48 and matched skew 14/15; spending width is unknown. Its reviewed negative result is published at `face20a93e885308d38732a88ef4aa2c6bc3ebe9`. Track B r20 CPU/source closure and exact train32 inputs were accepted by the same bounded general-purpose review (`90d8dc62`, high, `no_findings`) and published at `25f53881b8ead418184f0a9810dae91181d2ee9f`; the unique serial 8-H800 calibration `20261202cal01` ran on H800 but Failed at 18:29:52 HKT. The first error is the calibration CUDA runtime lookup (I005); no rank completed or produced calibration blocks. Terminal status and all 1,845 unchanged source hashes are independently verified and released. The bounded CPU repair and independent review passed and were published as B `dad3653`. Fresh `20261203cal02` is independently verified Succeeded (`exp-1203-190149-672917`), with all8 reports complete, all42 archive files authenticated and all1,845 source pins unchanged/released. CPU extraction/recompute and independent measured-result review `678df65d` are complete (`no_findings` for truthful negative publication), published as B `a40e63d`:48/48 slots,96/96 endpoints, but16/16 triples refuse1000ns and37/96 mixed bounds exceed even the provisional250000ns. No clock-v2 or Criterion7 pass follows. Criteria **2, 6, 7 and 9** remain open. **User decision2026-12-03: no additional A capture or transport-control preparation; C6/spending remain unpassed.** The complete fresh B calibration has an independently reviewed mixed-clock insufficiency (I006). A/B/C integration establishes the bounded F031 CPU contract (71 targeted cases,2160 authentic A endpoints unchanged,16/56 historical allocation units admitted). The sole P2 manifest assertion finding was fixed and verified narrowly by `41b44073` after two registered-manifest cases passed; lead accepted its closure. Full joint Criterion2 acceptance is not inferred: the historical A CLI still correctly refuses current-source mismatch. Normal merge/publication and final status are recorded in progress. Preserve published WIP ancestry; append normal development-branch commits without force, leaving the main branch unchanged. See the two dated closure reviews, `check_progress_2026-12-03_resume.md` and latest `progress.md`.
+**Current contract, 2026-12-03 UTC:** the user selected **“按独立实测验收”** after explicit discussion. Compute<=5% and step<=10%, actual qualified measurements, all-rank/untrimmed protocol and freeze-before-held-out rules remain. Independent physical clock precision, complete mechanism classification and independently justified sensitivity width<=5% are no longer hard prerequisites for this empirical route; unknowns remain unknown and each GPU stage still needs explicit scope/resource approval. See `measurement_contract_proposal_2026-12-03.md`. **Current accounting is4/9 carried-forward criteria (1/4/5/8), with2/3/6/7/9 pending.** Criterion3's historical CPU acceptance is real but its changed admission meaning must be revalidated rather than inherited automatically. No new experiment or old physical gate is approved by this count. The earlier rationale and dated evidence below are historical where they describe the superseded prerequisites.
+
+**Previous state before the contract decision, 2026-12-03:** **5/9 verified. Criterion 5 is accepted.** Track C r12 full verification and the single general-purpose review (`a18486a8`, configured high, `no_findings`) admit all genuine allocation-v1 units: CP1 16/16, maximum 78.938625 minutes; CP2 56/56, maximum 101.032910 minutes, below the 105-minute cap. These are measured-component allocation projections, not formal timing results. Track A's authentic `h800_1128f` analysis remains a Criterion 6 failure: two incomplete warmups, simultaneity 8/9 cells, probe qualification 7/48 and matched skew 14/15; spending width is unknown. Its reviewed negative result is published at `face20a93e885308d38732a88ef4aa2c6bc3ebe9`. Track B r20 CPU/source closure and exact train32 inputs were accepted by the same bounded general-purpose review (`90d8dc62`, high, `no_findings`) and published at `25f53881b8ead418184f0a9810dae91181d2ee9f`; the unique serial 8-H800 calibration `20261202cal01` ran on H800 but Failed at 18:29:52 HKT. The first error is the calibration CUDA runtime lookup (I005); no rank completed or produced calibration blocks. Terminal status and all 1,845 unchanged source hashes are independently verified and released. The bounded CPU repair and independent review passed and were published as B `dad3653`. Fresh `20261203cal02` is independently verified Succeeded (`exp-1203-190149-672917`), with all8 reports complete, all42 archive files authenticated and all1,845 source pins unchanged/released. CPU extraction/recompute and independent measured-result review `678df65d` are complete (`no_findings` for truthful negative publication), published as B `a40e63d`:48/48 slots,96/96 endpoints, but16/16 triples refuse1000ns and37/96 mixed bounds exceed even the provisional250000ns. No clock-v2 or Criterion7 pass follows. Criteria **2, 6, 7 and 9** remain open. **Updated user decision2026-12-03: continuous ticket completion is required, and A CPU preparation is reopened through “恢复必要准备”; new GPU experiments need a concrete scale/budget decision. C6/spending remain unpassed.** The complete fresh B calibration has an independently reviewed mixed-clock insufficiency (I006). A/B/C integration establishes the bounded F031 CPU contract (71 targeted cases,2160 authentic A endpoints unchanged,16/56 historical allocation units admitted). The sole P2 manifest assertion finding was fixed and verified narrowly by `41b44073` after two registered-manifest cases passed; lead accepted its closure. Full joint Criterion2 acceptance is not inferred: the historical A CLI still correctly refuses current-source mismatch. Normal merge/publication and final status are recorded in progress. Preserve published WIP ancestry; append normal development-branch commits without force, leaving the main branch unchanged. See the two dated closure reviews, `check_progress_2026-12-03_resume.md` and latest `progress.md`.
 
 **Previous state, 2026-11-29** (historical details retained):
 
@@ -167,11 +171,11 @@ seeing it:
   duration on an aligned clock, measured separately for native and replay. At or above 95% admits a
   device-service price model as a candidate; below it, the elapsed-boundary price stands. This is a
   screen, not proof, and the clipping must be on one clock from one run.
-- **Spending gate:** the conservative width of the predicted whole step, `(largest - smallest) /
-  smallest` across defensible bounds on issue timing, peer release, lane behaviour and link cost,
-  including measurement uncertainty, must be at or below 5%. That reserves headroom against the 10%
-  step target; it does not certify that the interval contains the truth. A bound that was not
-  measured counts as unknown, not as zero.
+- **Spending gate, revised by user decision2026-12-03:** publish uncertainty and any defensible
+  sensitivity interval without replacing missing bounds by zero. A width<=5% is no longer the hard
+  entry requirement for empirical validation. Instead bind the next stage to its exact prepared
+  inputs, approved resources, elapsed/storage limits, retained outputs and stop conditions. Formal
+  accuracy is decided later against the unchanged5%/10% targets, not inferred from budget approval.
 
 - [x] Both long cases are registered through the existing registry with their own frozen arguments,
       evidence identities and cache paths: `dense_te_cp2_s4096` (world 4, TP1/PP2/CP2) and
@@ -179,11 +183,14 @@ seeing it:
       schedule and four-microbatch global batch as the short cases, with sequence and maximum
       positions both 4096. A CPU check shows the derived exchange count and payload size follow from
       the arguments, and that the short cases' receipts refuse the new names.
-- [ ] Every harness path a run actually traverses resolves for both new names, not just the
-      exchange geometry: per-rank allocation bounds for the replay matrix, the marker-free observer,
-      residual attribution, the input/output interval report, per-command worker cost, and the
-      structural readiness probe. Shape-dependent evidence sits behind a registered capability
-      rather than a case name, and the short cases keep their current behaviour and evidence.
+- [ ] Every harness path a run actually traverses resolves for both selected long deterministic
+      cases under the approved empirical contract, not just the exchange geometry: per-rank allocation
+      bounds, the required measurement observer, residual attribution, input/output interval report,
+      per-command worker cost and structural readiness probe. Shape-dependent evidence sits behind
+      registered capabilities, not name parsing; short cases retain their behavior/evidence. Verify
+      the contract on independently sourced CPU inputs now and preserve refusals for absent/foreign
+      actual measurements; do not require Ticket06/07's future formal outputs to test this software
+      path or claim fixtures are measured formal evidence.
 
       Partially satisfied 2026-11-26. Every path that can resolve from the registered case now does:
       per-command worker cost, the structural readiness probe, residual attribution, the input/output
@@ -224,11 +231,17 @@ seeing it:
       CPU diagnosis found no new unresolved interface defect and did not execute these absent
       formal inputs. See `measurement_method_diagnosis.md` for exact paths and evidence classes.
       This clarification does not close full Criterion2 or change the5/9 status.
-- [x] One producer and one reader for the chosen price basis, specified before the data exists and
-      bound to case, operands, sources, role and stream policy, and the pooling-versus-held-out
-      split. Exercised end to end into the formal simulator with independent inputs. A GPU-active
-      union artifact, a relabelled header, a pilot artifact, foreign operands, missing held-out
-      evidence and any price derived from acceptance data all still refuse.
+- [ ] One producer and one reader implement the declared empirical price basis, bound to case,
+      operands, sources, actual observables, roles, measured host issue/transport and explicitly
+      declared policy assumptions. Exercise the path into the formal simulator with independent
+      CPU inputs; bind pooling5–9 and held-out10–14 and freeze before native acceptance is opened.
+      Bare GPU-active unions without required host/issue evidence, relabelled headers, pilots in
+      formal slots, foreign operands, missing held-out evidence and acceptance-derived prices
+      still refuse. Unknown mechanisms are not physical policy certificates; no post hoc winner
+      is selected from candidate assumptions. **Revalidation is pending under the new contract.**
+
+      **Historical CPU price-contract acceptance follows; it is not yet a validation of the revised
+      admission contract.**
 
       **The basis was chosen on 2026-11-26** and is recorded in `requirements.md` under "the price
       basis is chosen": each rank's local readiness for a named action, measured as elapsed
@@ -374,18 +387,20 @@ seeing it:
       forecast already exceeds the registered one-rank bound, which is reason enough not to reuse
       these numbers by analogy. If a measured unit exceeds the cap, the unit is split and the split is
       justified by the measured reader rate rather than chosen to fit.
-- [ ] The 32 MiB peer transfer is measured on the actual topology, isolated and with both real
+- [ ] The 32 MiB peer transfer is measured on the actual topology, isolated and with all four real
       stage pairs posting simultaneously, and the measured cost replaces the extrapolation. The
       effect of the correction on predicted peer release and on the critical path is reported.
       A formal transport receipt cannot be satisfied by the engine's extrapolated figure: the
       point-to-point table ends at 10 MiB and the 32 MiB row nearby belongs to the all-reduce table,
       so the 0.39 ms it returns has an unknown error in an unknown direction. Checked 2026-11-26 on
       finding F007: no record currently claims that price was measured, and that must stay true.
-- [ ] The regime screen and the lane question are settled on matched non-acceptance profiles for
-      all four real context-parallel pairs, with a late-peer and a sham-peer control where the policy is
-      otherwise unresolved. A verified positive intersection between a rank's two owned lane
-      intervals is reported as falsifying the serial sum; zero intersection alone does not establish
-      serial issue under a late peer.
+- [ ] The empirical measurement/model contract names the device/host observables and applicable
+      limitations for all four context-parallel pairs. Candidate lane/post/issue policies are
+      explicit model assumptions, with their treatment fixed before held-out validation. Existing
+      late-peer/sham and regime evidence is retained as diagnostic evidence; unresolved predicates
+      stay unknown and zero observed overlap never proves serial issue. CPU tests reject attempts
+      to label assumptions as physically qualified policy or to enroll the failed clock certificate.
+      Independent clock-v2/complete causal classification is not a prerequisite for this route.
 - [x] A short, separately identified operand recording measures cloud capacity, writer rate and
       reader rate, and is CPU-qualified. It is never promoted to a formal receipt and no pilot hash
       may satisfy a formal slot. (**Verified 2026-11-29 (`op1128a`, `cold2`)**: native H800 2-step
@@ -394,5 +409,9 @@ seeing it:
       passed with `formal_eligible=False`, measuring `41,910.47` / `42,004.87 GiB` cloud available,
       `818.044` / `717.435 MB/s` writer, and `411.236` / `144.500 MB/s` slowest reader rates in
       `test_report_2026-11-29_operand_pilot_bounds_cp1_cp2.md`.)
-- [ ] The spending gate is evaluated and the outcome published as go, resize, or stop with the
-      missing bound named. Opening a formal native acceptance cell is not part of this ticket.
+- [ ] The empirical spending decision is published as go, resize or stop for a specifically named
+      next stage, with prepared inputs, projected resource/storage costs, explicit user approval,
+      retained outcomes and stop conditions. Report sensitivity bounds when justified and unknown
+      when not; do not claim the old<=5% gate passed or populate its physical approval sets. Opening
+      native acceptance cells is not part of this ticket, and no stage approval authorizes all later
+      allocations or automatic retries.

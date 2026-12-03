@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Adopted the narrower empirical claim; I006 remains unresolved physically but no longer blocks that route, and the A initialization repair is CPU-verified. |
+| 2026-12-03 | User reopened A CPU measurement preparation; I004/I006 remain open and new GPU/contract decisions remain separate. |
 | 2026-12-03 | Recorded A's user-deferred negative transport result (I004), verified runtime recovery (I005), and independently reviewed mixed-clock precision blocker (I006). |
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
@@ -15,11 +17,11 @@
 
 ## I006: complete calibration does not establish the required mixed-clock bound
 
-**Status:** open measured blocker, independently reviewed. Owner: Track B / Criterion7. Fresh20261203cal02 acquisition is complete, but that success is not clock acceptance.
+**Status:** unresolved physical-accuracy limitation, independently reviewed. After the user's2026-12-03 empirical-contract decision, independent physical clock precision is no longer a hard prerequisite for that specifically identified route. The failed acquisition certificate remains failed; this issue is not physically solved. Owner: Track B / revised Criterion7 contract and uncertainty disclosure.
 
 Native extraction/recompute agree byte-for-byte:48slots/96endpoints,12perrank and96 certificate pairs; all16 matched triples refuse the frozen1000ns budget. All96 mixed bounds exceed1000ns and37 exceed the provisional250000ns. Max certified same-device/mixed/isolation bounds are57697/25529564/25540582ns. These are conservative error bounds, not observed absolute clock offsets. The report preserves actual bracket/residual/held-out evidence and leaves underlying scheduling causes unknown. See `test_report_2026-12-03_calibration_20261203cal02.md` and `review_calibration_20261203cal02.md`, published on B as `a40e63d`. Review `678df65d` returned `no_findings`; lead acceptance covers truthful negative publication, not any precision/policy gate.
 
-Do not raise the ceiling, register clock-v2, infer Criterion7, or run an unchanged capture from these observations. Complete the current bounded review/publication first. No new GPU work is part of this closeout.
+Do not raise the ceiling, register clock-v2 or infer physical policy qualification. Primary-source and endpoint-feasibility investigations are complete: no supported drop-in certificate was found. The user instead approved the narrower empirical claim in `measurement_contract_proposal_2026-12-03.md`; implement its separate measured-versus-assumed contract without changing the original verdict. No new GPU run follows from that decision alone.
 
 ## I005: calibration cannot identify the loaded CUDA runtime
 
@@ -31,7 +33,7 @@ Do not raise the ceiling, register clock-v2, infer Criterion7, or run an unchang
 
 ## I004: h800_1128f does not establish a qualified 32 MiB transport bound
 
-**Status:** open; blocks Ticket05 Criterion6 and the joint spending decision. **User decision2026-12-03: no additional A capture or transport-control preparation.** Retain the negative result and stop prospective execution; the completed investigation is in `transport_protocol_proposal_2026-12-03.md`. This does not cancel independent B/C CPU closeout. Owner: Track A. The bounded analysis and independent review `680b4b5c` are complete (`no_findings` in the negative report); Track A published result commit is `face20a93e885308d38732a88ef4aa2c6bc3ebe9`.
+**Status:** open; blocks Ticket05 Criterion6 and the joint spending decision. **Updated user decision2026-12-03: A CPU preparation is reopened through “恢复必要准备”; new GPU capture still needs a concrete size/budget decision.** Preserve the negative result and thresholds while preparing the smallest evidence-backed change to the existing host-issued route. The prior investigation is in `transport_protocol_proposal_2026-12-03.md`; `transport_preparation_2026-12-03.md` records the completed fixed30-wave initialization repair. Independent review found only a missing token test assertion; its restoration passes64 cases and detects the injected corruption. This CPU result does not establish improved hardware measurements. The later empirical decision changes auxiliary admission, not the host-issued measurement meaning, wave denominators or floors. No device gate or unchanged recapture is authorized. Owner: Track A. The bounded analysis and independent review `680b4b5c` are complete (`no_findings` in the negative report); Track A published result commit is `face20a93e885308d38732a88ef4aa2c6bc3ebe9`.
 
 **Observed evidence.** Track A's `test_report_2026-12-03_p2p_32mib_h800_1128f.md` and original analysis/evaluator JSONs authenticate all 51 archive members and 70 source pins. Analyzer `complete=false`, rc 2: warmup 0 misses the minimal common deadline by about 44.3 ms on every rank; warmup 30 has no provable positive service lower bound (release lower minus later post upper = -870,912 ns). The B repetition 1/orientation 1 simultaneity cell admits 6/10 against the fixed 8/10 floor. Only 7/48 probe/sham cells have all six required matched warm pairs. The D repetition 2 skew cell matches 5/10; ten wave/pair entries on seven waves have no prediction/approved residual coverage. The evaluator independently authenticates the report and refuses approval: width is unknown, not zero or a measured threshold exceedance.
 

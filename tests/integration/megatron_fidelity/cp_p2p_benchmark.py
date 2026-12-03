@@ -21,6 +21,7 @@ from cp_p2p_protocol import (
     PAIRS,
     POISON,
     TARGET_TRANSPORT,
+    WARM_PAIRS,
     affinity_request,
     operation_order,
     probe_limit,
@@ -246,7 +247,8 @@ def capture(directory, mode, registration):
     validate_thread_snapshot(affinity['threads_before'], affinity, settings['tid'])
 
     def scope(name):
-        return cuda.nvtx.range(f't05:{rank}:{slot}:{name}') if traced else nullcontext()
+        prefix = 't05-init' if initializing else 't05'
+        return cuda.nvtx.range(f'{prefix}:{rank}:{slot}:{name}') if traced else nullcontext()
 
     def anchor(name):
         with scope(name):
@@ -260,127 +262,136 @@ def capture(directory, mode, registration):
             cuda.synchronize()
         probes[name] = [lo, raw()]
 
-    if traced:
-        slot = 'baseline'
-        anchors, probes = {}, {}
-        anchor('clock0')
-        calibrate('cal0')
-        anchor('clock1')
-        anchor('clock2')
-        calibrate('held')
-        calibrate('cal1')
-        anchor('clock3')
-        record['baseline_calibration'] = dict(anchors=anchors, probes=probes)
-        dist.barrier()
-    for wave in schedule():
-        slot = wave['wave_id']
-        order = operation_order(rank, wave['stratum'], wave['orientation'])
-        active = list(PAIRS[rank // 2]) in wave['groups']
-        reads = 'recv' in order
+    # Execute one fixed probe/sham pair per condition before the registered schedule.
+    # Reuse the entire path so lazy consumer and observation setup cannot remain first-use.
+    for initializing in (True, False):
+        phase_record = dict(rank=rank, mode=mode, waves={}, rendezvous={}) if initializing else record
+        if traced and not initializing:
+            slot = 'baseline'
+            anchors, probes = {}, {}
+            anchor('clock0')
+            calibrate('cal0')
+            anchor('clock1')
+            anchor('clock2')
+            calibrate('held')
+            calibrate('cal1')
+            anchor('clock3')
+            record['baseline_calibration'] = dict(anchors=anchors, probes=probes)
+            dist.barrier()
+        for wave in schedule():
+            if initializing and (wave['repetition'] != 0 or wave['trial'] not in WARM_PAIRS[0]):
+                continue
+            slot = wave['wave_id']
+            order = operation_order(rank, wave['stratum'], wave['orientation'])
+            active = list(PAIRS[rank // 2]) in wave['groups']
+            reads = 'recv' in order
 
-        anchors, probes = {}, {}
-        if active:
-            # Scatter into BF16 storage through an int16 view, preserving every transmitted bit.
-            values = torch.tensor(tokens(slot, rank), dtype=torch.int16, device='cuda')
-            send.view(torch.int16).index_copy_(0, offsets, values)
-            recv.view(torch.int16).index_fill_(0, offsets, POISON)
-            result.fill_(POISON)
-            cuda.synchronize()
-            if traced:
-                anchor('clock0')
-                calibrate('cal0')
-                anchor('clock1')
-            ops = [
-                dist.P2POp(dist.isend, send, peer, group)
-                if op == 'send'
-                else dist.P2POp(dist.irecv, recv, peer, group)
-                for op in order
-            ]
-        # All allocations, context construction and profile hook installation precede the barrier.
-        with ExitStack() as hooks:
+            anchors, probes = {}, {}
             if active:
-                works = []
-                ready, post, wait, consume = (scope(name) for name in ('ready', 'post', 'wait', 'consume'))
-                submission = cuda.current_stream()
-                consumer_context = cuda.stream(consumer)
-                source = (recv if reads else send).view(torch.int16)
-                limit = probe_limit(mode, wave['trial'])
-
-                group_end_scope = scope('group_end') if traced else None
-
-                def end(pg, *args, **kwargs):
-                    require(pg is group, 'foreign group end')
-                    with group_end_scope:
-                        work = original(pg, *args, **kwargs)
-                    works.append(work)
-                    return work
-
-                def scoped_issue(name):
-                    issue = getattr(dist.ProcessGroup, name)
-                    issue_scope = scope('issue.' + name)
-
-                    def observed(pg, *args, **kwargs):
-                        require(pg is group, 'foreign P2P issuer')
-                        with issue_scope:
-                            return issue(pg, *args, **kwargs)
-
-                    return observed
-
+                # Scatter into BF16 storage through an int16 view, preserving every transmitted bit.
+                values = torch.tensor(tokens(slot, rank), dtype=torch.int16, device='cuda')
+                send.view(torch.int16).index_copy_(0, offsets, values)
+                recv.view(torch.int16).index_fill_(0, offsets, POISON)
+                result.fill_(POISON)
+                cuda.synchronize()
                 if traced:
-                    hooks.enter_context(patch.object(dist.ProcessGroup, '_end_coalescing', end))
-                    for name in order:
-                        hooks.enter_context(patch.object(dist.ProcessGroup, name, scoped_issue(name)))
-            deadline, receipt, spin_exit = rendezvous(dist, rank, payload)
+                    anchor('clock0')
+                    calibrate('cal0')
+                    anchor('clock1')
+                ops = [
+                    dist.P2POp(dist.isend, send, peer, group)
+                    if op == 'send'
+                    else dist.P2POp(dist.irecv, recv, peer, group)
+                    for op in order
+                ]
+            # All allocations, context construction and profile hook installation precede the barrier.
+            with ExitStack() as hooks:
+                if active:
+                    works = []
+                    ready, post, wait, consume = (scope(name) for name in ('ready', 'post', 'wait', 'consume'))
+                    submission = cuda.current_stream()
+                    consumer_context = cuda.stream(consumer)
+                    source = (recv if reads else send).view(torch.int16)
+                    limit = probe_limit(mode, wave['trial'])
+
+                    group_end_scope = scope('group_end') if traced else None
+
+                    def end(pg, *args, **kwargs):
+                        require(pg is group, 'foreign group end')
+                        with group_end_scope:
+                            work = original(pg, *args, **kwargs)
+                        works.append(work)
+                        return work
+
+                    def scoped_issue(name):
+                        issue = getattr(dist.ProcessGroup, name)
+                        issue_scope = scope('issue.' + name)
+
+                        def observed(pg, *args, **kwargs):
+                            require(pg is group, 'foreign P2P issuer')
+                            with issue_scope:
+                                return issue(pg, *args, **kwargs)
+
+                        return observed
+
+                    if traced:
+                        hooks.enter_context(patch.object(dist.ProcessGroup, '_end_coalescing', end))
+                        for name in order:
+                            hooks.enter_context(patch.object(dist.ProcessGroup, name, scoped_issue(name)))
+                deadline, receipt, spin_exit = rendezvous(dist, rank, payload)
+                if active:
+                    before = raw()
+                    with ready:
+                        marker.add_(1)
+                    with post:
+                        batch_entry = raw()
+                        (work,) = dist.batch_isend_irecv(ops)
+                        batch_return = raw()
+                    if traced:
+                        require(len(works) == 1 and work is works[0], 'batch did not return the exact group-end Work')
+                    # The eligible timestamp follows proof that the submission stream is ready.
+                    eligible = raw() if not traced and submission.query() else None
+                    with consumer_context:
+                        with wait:
+                            work.wait()
+                        with consume:
+                            torch.index_select(source, 0, offsets, out=result)
+                    gather_enqueued = raw()
+                    if eligible is None:
+                        submission.synchronize()
+                        eligible = raw()
+                        path = 'profile_synchronize' if traced else 'query_false_synchronize'
+                    else:
+                        path = 'query_true'
+                    probe = probe_then_sync(work, consumer, limit)
+            dist.barrier()
+            measure_barrier_exit = raw()
+            phase_record['rendezvous'][slot] = dict(measure_barrier_exit_ns=measure_barrier_exit, deadline_ns=deadline,
+                                              receipt_ns=receipt, spin_exit_ns=spin_exit,
+                                              receipt_slack_ns=deadline - receipt, deadline_missed=receipt >= deadline,
+                                              spin_late_ns=spin_exit - deadline)
             if active:
-                before = raw()
-                with ready:
-                    marker.add_(1)
-                with post:
-                    batch_entry = raw()
-                    (work,) = dist.batch_isend_irecv(ops)
-                    batch_return = raw()
+                actual = result.tolist()
                 if traced:
-                    require(len(works) == 1 and work is works[0], 'batch did not return the exact group-end Work')
-                # The eligible timestamp follows proof that the submission stream is ready.
-                eligible = raw() if not traced and submission.query() else None
-                with consumer_context:
-                    with wait:
-                        work.wait()
-                    with consume:
-                        torch.index_select(source, 0, offsets, out=result)
-                gather_enqueued = raw()
-                if eligible is None:
-                    submission.synchronize()
-                    eligible = raw()
-                    path = 'profile_synchronize' if traced else 'query_false_synchronize'
-                else:
-                    path = 'query_true'
-                probe = probe_then_sync(work, consumer, limit)
-        dist.barrier()
-        measure_barrier_exit = raw()
-        record['rendezvous'][slot] = dict(measure_barrier_exit_ns=measure_barrier_exit, deadline_ns=deadline,
-                                          receipt_ns=receipt, spin_exit_ns=spin_exit,
-                                          receipt_slack_ns=deadline - receipt, deadline_missed=receipt >= deadline,
-                                          spin_late_ns=spin_exit - deadline)
-        if active:
-            actual = result.tolist()
-            if traced:
-                anchor('clock2')
-                calibrate('held')
-                calibrate('cal1')
-                anchor('clock3')
-            record['waves'][slot] = dict(
-                anchors=anchors,
-                probes=probes,
-                token=actual,
-                span_ns=[before, probe['sync_return_ns']],
-                batch_entry_ns=batch_entry, batch_return_ns=batch_return,
-                gather_enqueued_ns=gather_enqueued, eligibility_path=path,
-                eligible=eligible,
-                **probe,
-            )
-        # No rank may prepare its next CUDA buffers until every active rank has drained this wave.
-        dist.barrier()
+                    anchor('clock2')
+                    calibrate('held')
+                    calibrate('cal1')
+                    anchor('clock3')
+                phase_record['waves'][slot] = dict(
+                    anchors=anchors,
+                    probes=probes,
+                    token=actual,
+                    span_ns=[before, probe['sync_return_ns']],
+                    batch_entry_ns=batch_entry, batch_return_ns=batch_return,
+                    gather_enqueued_ns=gather_enqueued, eligibility_path=path,
+                    eligible=eligible,
+                    **probe,
+                )
+            # No rank may prepare its next CUDA buffers until every active rank has drained this wave.
+            dist.barrier()
+        if initializing:
+            print('T05 initialization: ' + json.dumps(phase_record), flush=True)
+            dist.barrier()
     affinity['threads_after'] = thread_affinities()
     validate_thread_affinities(affinity, settings['tid'])
     with (directory / f'{mode}-{rank}.json').open('x') as f:

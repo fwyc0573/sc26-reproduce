@@ -1,5 +1,11 @@
 # 01: Dense Transformer Engine control at CP1
 
+## Modification History
+
+| UTC date | Change |
+| --- | --- |
+| 2026-12-03 | Corrected current readiness using the recorded input deletion, missing flag qualification and changed source pins; the remaining short regression requires fresh inputs. |
+
 **What to build:** a registered dense case that trains through Transformer Engine attention instead of
 the local implementation, at one context-parallel rank, and goes the whole way through native capture,
 trace, simulator replay and comparison. Context parallelism is unreachable without Transformer
@@ -28,9 +34,19 @@ ticket 02. The measured report is what ticket 03 needs for attribution.
 `exp-1125-163445-719031` succeeded on 2 H800 the same day; operand qualification and native timing
 are recorded.
 
-The replay matrix is not yet produced. Its prerequisite gate was refusing after the branch
-consolidation generalized the constructor probe, and is now passing again: readiness re-recorded at
-marker `20261126cp1formal4` with 1,707 qualified paths, verified independently of the executor that
+**Current prerequisite state,2026-12-03:** the retained November27 cleanup record reports deletion of
+this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now
+required by replay, and selected readiness source pins differ from current sources. Therefore this
+is **not** a replay-only continuation; fresh native inputs/qualification and current CPU readiness
+are required. Lead verified these decisive local facts after the inventory agent wrote its report
+but ended aborted; no cloud existence query or new readiness certification was performed. See
+`ticket01_replay_prerequisites_2026-12-03.md`. The user's all-ticket instruction reactivates this
+remaining regression without making it a blocker of the long-case line. A new capture budget is
+not yet approved; the old replay-only allowance excludes that additional cost.
+
+**Historical readiness,2026-11-26:** the replay matrix was not yet produced. Its prerequisite gate
+had refused after branch consolidation generalized the constructor probe, then passed after readiness
+was re-recorded at marker `20261126cp1formal4` with 1,707 qualified paths, verified independently of the executor that
 produced it (2026-11-26). The recording order is fixed by the chain itself — the manifest certifies
 the file that names the marker, so the registry edit comes first and the recording certifies that
 content.

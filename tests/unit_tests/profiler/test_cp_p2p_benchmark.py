@@ -2986,42 +2986,54 @@ def test_missing_probe_controls_veto_formal_analysis(tmp_path, monkeypatch):
         screen._transport(report)
 
 
-@pytest.mark.parametrize('stratum', [p.A, p.C])
+@pytest.mark.parametrize('stratum', p.REGIMES)
+@pytest.mark.parametrize('rank', range(8))
 @pytest.mark.parametrize('ready', [True, False])
-def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, ready, stratum):
-    """Exercise the worker in both modes, with a mock group/stream but its real hooks and RAW sampling."""
-    from contextlib import contextmanager, nullcontext
+def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, capsys, ready, rank, stratum):
+    """Run the complete worker path, including fixed initialization, without CUDA."""
+    from contextlib import contextmanager
     from unittest.mock import MagicMock
     import cp_p2p_benchmark as worker
     from analyze_cp_p2p_benchmark import validate_query
     import late_peer_native
 
-    for name, value in dict(RANK='0', LOCAL_RANK='0', WORLD_SIZE='8', NVTE_ALLOW_NONDETERMINISTIC_ALGO='0',
-                            TORCH_NCCL_USE_COMM_NONBLOCKING='0').items():
+    for name, value in dict(RANK=str(rank), LOCAL_RANK=str(rank), WORLD_SIZE='8',
+                            NVTE_ALLOW_NONDETERMINISTIC_ALGO='0', TORCH_NCCL_USE_COMM_NONBLOCKING='0').items():
         monkeypatch.setenv(name, value)
     readlink = os.readlink
     monkeypatch.setattr(os, 'readlink', lambda path, **kw: 'time:[fixture]' if path == '/proc/self/ns/time' else readlink(path, **kw))
     cores = [[0, i, [i]] for i in range(16)]
+    request = p.affinity_request(cores, rank)
+    pair = list(p.PAIRS[rank // 2])
     monkeypatch.setattr(worker, 'local_cores', lambda: cores)
-    # An active isolated trial followed by an idle one: both must rendezvous, only one issues a batch.
-    wave = dict(next(p.schedule()), trial=0, stratum=stratum)
-    token_source = int(stratum == p.C)  # rank zero sends in A and receives from rank one in C
-    monkeypatch.setattr(worker, 'schedule', lambda: [wave, dict(wave, wave_id=1, groups=[[2, 3]])])
-    monkeypatch.setattr(late_peer_native, 'regime', lambda *args: dict(group=[0, 1], high_priority=False,
+    groups = list(map(list, p.PAIRS)) if stratum in (p.B, p.D) else [pair]
+    orientations = range(2) if stratum in (p.A, p.B) else range(1)
+    waves = [dict(wave_id=i, stratum=stratum, groups=groups, orientation=o, repetition=0, trial=t)
+             for i, (o, t) in enumerate((o, t) for o in orientations for t in (-4, -3, 0))]
+    # Idle ranks still rendezvous; a later repetition must never extend initialization.
+    waves.append(dict(waves[-1], wave_id=len(waves), groups=[list(p.PAIRS[(rank // 2 + 1) % 4])],
+                      repetition=1, trial=-3))
+    initialization = [w for w in waves if w['repetition'] == 0 and w['trial'] in p.WARM_PAIRS[0]]
+    expected = initialization + waves
+    monkeypatch.setattr(worker, 'schedule', lambda: iter(waves))
+    monkeypatch.setattr(late_peer_native, 'regime', lambda *args: dict(group=pair, high_priority=False,
                                                                        environment={}, nccl_options_blocking=-2147483648))
+    real_rendezvous = worker.rendezvous
     receipts = []
-    for mode in ('minimal', 'profile'):
-        events = []
+    for mode in ('profile', 'minimal'):
+        events, observations, labels = [], [], []
         now = 0
+        current = None
+        inside_stream = False
+        torch = MagicMock()
+        cuda, dist = torch.cuda, torch.distributed
+        consumer, payload, result = (MagicMock() for _ in range(3))
+        work = None
+
         def clock():
             nonlocal now
             now += 1000
             return now
-
-        torch = MagicMock()
-        cuda, dist = torch.cuda, torch.distributed
-        work, consumer, payload, result = (MagicMock() for _ in range(4))
-        inside_stream = False
 
         @contextmanager
         def consumer_context(stream):
@@ -3031,20 +3043,13 @@ def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, ready, stra
             yield
             inside_stream = False
 
-        def wait():
-            assert inside_stream
-            events.append('wait')
-
-        def gather(source, axis, offsets, *, out):
-            assert inside_stream and out is result and events[-1] == 'wait'
-            buffer = torch.empty_like.return_value if stratum == p.C else torch.zeros.return_value
-            assert source is buffer.view.return_value
-            events.append('gather')
-
-        def poll():
-            assert not inside_stream and 'gather' in events and 'sync' not in events
-            events.append('poll')
-            return events.count('poll') == 2
+        @contextmanager
+        def scope(label):
+            labels.append(label)
+            if label == f't05:{rank}:baseline:clock0':
+                assert len(observations) == len(initialization)
+                assert all(o['events'][-1] == 'readback' for o in observations)
+            yield
 
         class PG:
             def _end_coalescing(self):
@@ -3054,59 +3059,103 @@ def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, ready, stra
             def recv(self):
                 pass
 
-        originals = (PG._end_coalescing, PG.send)
+        originals = (PG._end_coalescing, PG.send, PG.recv)
         group = PG()
+
+        def rendezvous(*args):
+            nonlocal current
+            spec = expected[len(observations)]
+            active = pair in spec['groups']
+            order = p.operation_order(rank, stratum, spec['orientation'])
+            assert (PG._end_coalescing is not originals[0]) is (mode == 'profile' and active)
+            for op, original in zip(('send', 'recv'), originals[1:]):
+                assert (getattr(PG, op) is not original) is (mode == 'profile' and active and op in order)
+            current = dict(spec=spec, events=[])
+            observations.append(current)
+            return real_rendezvous(*args)
+
         def barrier():
-            if 'warm barrier' not in events:
+            if current is None:
                 assert events[-1] == 'warm wait'
                 events.append('warm barrier')
-                return
-            if mode == 'profile' and 'baseline barrier' not in events:
-                assert events[-1] == ('pin', request['requested'])
-                events.append('baseline barrier')
-                return
-            # Both profile hooks must already be installed when the active issuer arrives.
-            hooked = (PG._end_coalescing is not originals[0], PG.send is not originals[1])
-            assert hooked == ((mode == 'profile' and 'batch' not in events),) * 2
-            events.append('barrier')
+            else:
+                events.append('barrier')
 
         def register(t):
-            if events[-1] == 'warm barrier':
-                assert t == 0
+            if current is not None:
+                assert t == now + p.DEADLINE_LEAD_NS
+            else:
+                assert t == 0 and events[-1] == 'warm barrier'
                 events.append('warm fill')
-                return
-            assert events[-1] == 'barrier' and t == now + p.DEADLINE_LEAD_NS
             payload.item.return_value = t
-            events.append('register')
 
         def broadcast(tensor, src):
             nonlocal now
             assert src == 0 and tensor is payload
-            if events[-1] == 'warm fill':
+            if current is None:
+                assert events[-1] == ('warm fill' if rank == 0 else 'warm barrier')
                 events.append('warm broadcast')
-                return
-            assert events[-1] == 'register'
-            now = payload.item() - 3500
-            events.append('broadcast')
+            else:
+                # Nonzero ranks receive the same mocked future deadline from rank zero.
+                if rank != 0:
+                    payload.item.return_value = now + p.DEADLINE_LEAD_NS
+                now = payload.item() - 3500
+
+        def warm_wait():
+            assert not inside_stream and events[-1] == 'warm batch'
+            events.append('warm wait')
 
         def issue(ops):
-            if 'warm batch' not in events:
-                assert events[-1] == 'reduce' and [op[0] for op in ops] == [dist.isend, dist.irecv]
-                assert all(op[2:] == (1, group) for op in ops)
+            nonlocal work
+            if current is None:
+                assert events[-1] == 'reduce'
+                assert [op[0] for op in ops] == [dist.isend if op == 'send' else dist.irecv
+                                               for op in p.operation_order(rank, p.C, 0)]
+                assert all(op[2:] == (rank ^ 1, group) for op in ops)
                 events.append('warm batch')
                 warm_work = MagicMock()
-                warm_work.wait.side_effect = lambda: events.append('warm wait')
+                warm_work.wait.side_effect = warm_wait
                 return [warm_work]
-            assert events[-1] == 'broadcast' and now >= payload.item()
-            events.append('batch')
-            group.send()
-            if stratum == p.C:
-                group.recv()
+            spec = current['spec']
+            order = p.operation_order(rank, stratum, spec['orientation'])
+            assert [op[0] for op in ops] == [dist.isend if op == 'send' else dist.irecv for op in order]
+            assert all(op[2:] == (rank ^ 1, group) for op in ops)
+            assert now >= payload.item()
+            work = MagicMock()
+            current.update(work=work)
+            current['events'].append('batch')
+            work.wait.side_effect = wait
+            work.is_completed.side_effect = poll
+            for op in order:
+                getattr(group, op)()
             return [group._end_coalescing()]
+
+        def wait():
+            assert inside_stream and current['work'] is work
+            current['events'].append('wait')
+
+        def gather(source, axis, offsets, *, out):
+            assert inside_stream and out is result and axis == 0 and current['events'][-1] == 'wait'
+            order = p.operation_order(rank, stratum, current['spec']['orientation'])
+            buffer = torch.empty_like.return_value if 'recv' in order else torch.zeros.return_value
+            assert source is buffer.view.return_value
+            current['events'].append('gather')
+
+        def poll():
+            assert not inside_stream and 'gather' in current['events'] and 'sync' not in current['events']
+            current['events'].append('poll')
+            return current['events'].count('poll') == 2
+
+        def readback():
+            assert current['events'][-1] == 'sync' and events[-1] == 'barrier'
+            current['events'].append('readback')
+            spec = current['spec']
+            source_rank = rank ^ 1 if 'recv' in p.operation_order(rank, stratum, spec['orientation']) else rank
+            return p.tokens(spec['wave_id'], source_rank)
 
         monkeypatch.setitem(sys.modules, 'torch', torch)
         monkeypatch.setattr(worker, 'raw', clock)
-        request = p.affinity_request(cores, 0)
+        monkeypatch.setattr(worker, 'rendezvous', rendezvous)
         monkeypatch.setattr(worker, 'pin_all_threads', lambda cpus: events.append(('pin all', cpus)))
         monkeypatch.setattr(worker.os, 'sched_getaffinity', lambda tid: request['helpers'])
         monkeypatch.setattr(worker, 'thread_affinities', lambda: {str(worker.get_native_id()): request['requested']})
@@ -3124,34 +3173,57 @@ def test_worker_rendezvous_and_consumer_order(tmp_path, monkeypatch, ready, stra
         dist.batch_isend_irecv.side_effect = issue
         cuda.Stream.return_value = consumer
         cuda.stream.side_effect = consumer_context
-        cuda.nvtx.range.side_effect = lambda label: nullcontext()
+        cuda.nvtx.range.side_effect = scope
         cuda.current_stream.return_value.query.return_value = ready
-        work.wait.side_effect = wait
         torch.index_select.side_effect = gather
-        work.is_completed.side_effect = poll
-        consumer.synchronize.side_effect = lambda: events.append('sync')
-        result.tolist.side_effect = lambda: p.tokens(0, token_source) if events[-2:] == ['sync', 'barrier'] else pytest.fail('early token read')
+        consumer.synchronize.side_effect = lambda: current['events'].append('sync')
+        result.tolist.side_effect = readback
         worker.capture(tmp_path, mode, 'fixture')
-        rec = json.loads((tmp_path / f'{mode}-0.json').read_bytes())
-        receipts.append(rec['settings']['affinity'])
-        helpers = ('pin all', request['helpers'])
-        assert events[:9] == [helpers, 'reduce', 'warm batch', 'warm wait', 'warm barrier', 'warm fill',
-                              'warm broadcast', helpers, ('pin', request['requested'])]
-        assert events[events.index('sync') + 1:] == ['barrier', 'barrier', 'barrier', 'register', 'broadcast', 'barrier', 'barrier']
-        assert ('baseline_calibration' in rec) is (mode == 'profile')
+        assert [o['spec'] for o in observations] == expected
+        rec = json.loads((tmp_path / f'{mode}-{rank}.json').read_bytes())
+        initialization_log, = capsys.readouterr().out.splitlines()
+        prefix = 'T05 initialization: '
+        assert initialization_log.startswith(prefix)
+        initial = json.loads(initialization_log.removeprefix(prefix))
+        assert initial['rank'] == rank and initial['mode'] == mode
+        assert set(initial) == {'rank', 'mode', 'waves', 'rendezvous'}
+        assert set(initial['rendezvous']) == {str(w['wave_id']) for w in initialization}
+        assert set(rec['rendezvous']) == {str(w['wave_id']) for w in waves}
+        assert set(rec['waves']) == {str(w['wave_id']) for w in waves if pair in w['groups']}
+        assert set(rec) == {'mode', 'registration', 'settings', 'waves', 'rendezvous'} | (
+            {'baseline_calibration'} if mode == 'profile' else set())
         if mode == 'profile':
             assert list(rec['baseline_calibration']['anchors']) == ['clock0', 'clock1', 'clock2', 'clock3']
             assert list(rec['baseline_calibration']['probes']) == ['cal0', 'held', 'cal1']
-        assert (PG._end_coalescing, PG.send) == originals
-        assert set(rec['waves']) == {'0'} and set(rec['rendezvous']) == {'0', '1'} and events.count('batch') == 1
-        row = rec['waves']['0']
-        validate_query(row, mode, 0)
-        assert row['token'] == p.tokens(0, token_source) and row['query'] == row['polls'][0][0]
-        assert row['eligibility_path'] == ('profile_synchronize' if mode == 'profile' else
-                                           'query_true' if ready else 'query_false_synchronize')
-        rdv = rec['rendezvous']['0']
-        assert rdv['receipt_ns'] < rdv['deadline_ns'] <= rdv['spin_exit_ns'] <= row['span_ns'][0]
-        assert rdv['receipt_slack_ns'] > 0 and not rdv['deadline_missed']
+            init_labels = [x for x in labels if x.startswith(f't05-init:{rank}:')]
+            assert init_labels and all(x in labels for x in (
+                f't05:{rank}:baseline:clock0', f't05:{rank}:0:consume'))
+            assert max(labels.index(x) for x in init_labels) < labels.index(f't05:{rank}:baseline:clock0')
+        assert (PG._end_coalescing, PG.send, PG.recv) == originals
+        helpers = ('pin all', request['helpers'])
+        bootstrap = [helpers, 'reduce', 'warm batch', 'warm wait', 'warm barrier',
+                     *(['warm fill'] if rank == 0 else []), 'warm broadcast', helpers,
+                     ('pin', request['requested'])]
+        assert events[:len(bootstrap)] == bootstrap
+        for i, obs in enumerate(observations):
+            spec = obs['spec']
+            if pair not in spec['groups']:
+                assert not obs['events']
+                continue
+            stored = initial if i < len(initialization) else rec
+            row = stored['waves'][str(spec['wave_id'])]
+            source_rank = rank ^ 1 if 'recv' in p.operation_order(rank, stratum, spec['orientation']) else rank
+            assert row['token'] == p.tokens(spec['wave_id'], source_rank)
+            validate_query(row, mode, spec['trial'])
+            limit = p.probe_limit(mode, spec['trial'])
+            assert obs['events'] == ['batch', 'wait', 'gather', *(['poll'] * min(limit, 2)), 'sync', 'readback']
+            assert row['poll_count'] == min(limit, 2)
+            assert row['eligibility_path'] == ('profile_synchronize' if mode == 'profile' else
+                                               'query_true' if ready else 'query_false_synchronize')
+            rdv = stored['rendezvous'][str(spec['wave_id'])]
+            assert rdv['receipt_ns'] < rdv['deadline_ns'] <= rdv['spin_exit_ns'] <= row['span_ns'][0]
+            assert rdv['receipt_slack_ns'] > 0 and not rdv['deadline_missed']
+        receipts.append(rec['settings']['affinity'])
     assert receipts[0] == receipts[1]
 
 

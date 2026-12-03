@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | User approved empirical outcome acceptance; implement explicit admission contracts while keeping source/numerical checks and per-run resource decisions. |
+| 2026-12-03 | Activated continuous all-ticket execution; superseded the diagnosis-only stop and routed measurement authorization/contract decisions through grilling. |
 | 2026-12-03 | Completed the bounded CPU diagnosis; retained the current measurement contract, identified exact missing evidence and stopped without production or GPU changes. |
 | 2026-12-03 | Began the user-confirmed CPU-only diagnosis in two independent slices; no existing production behavior, control preparation or GPU scope changes. |
 | 2026-12-03 | Finalized the user-agreed CPU-only diagnosis plan after disclosing the AGY timeout; execution, new controls and GPU work remain unstarted. |
@@ -127,7 +129,19 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current execution — 2026-12-03 Ticket 05
+## Current execution — 2026-12-03 continuous ticket completion
+
+**Current user instruction:** continue until all tickets' effective criteria are complete; an intermediate diagnosis or commit is not a stopping point. Use grilling for a real unresolved blocker or material decision, then resume automatically from the answer. The earlier diagnosis-only stop below is historical and superseded.
+
+1. **A preparation accepted on CPU:** `be9ebf7b-d1a4-4e8` implemented fixed30-wave complete-path initialization using the original wave body;73 direct/neighbor cases passed. The single review `351cbcc8-19d3-496` found one omitted token assertion, now restored by the lead;64 affected cases pass and an in-memory corruption correctly fails. See `test_report_2026-12-03_transport_preparation.md`. The proposed next acquisition reuses the full675-wave/mode runner because its retained windows total9.323s; a subset would save little and require a new contract. The one8-H800/15-minute/2-GPU-hour proposal is NOT yet approved.
+2. **Contract direction approved:** primary-source and endpoint-feasibility work found no supported drop-in physical clock certificate. User selected “按独立实测验收”: preserve5%/10%, qualified real measurements, all-rank/untrimmed protocol and frozen-before-held-out prediction; change clock/mechanism/sensitivity admission as specified in `measurement_contract_proposal_2026-12-03.md`. Next implementation follows the inspected `empirical_admission_design_2026-12-03.md`: **price contract -> {real observation/export adapter, staged budget admission} -> prediction freeze/open**. Use the existing registry/readers/scheduler/releases, with serialized ownership of shared files. First slice: `target_timing_cases.py`, `context_readiness.py`, formal price dispatch in `analyze_target_dense_q6.py`, and `test_context_readiness.py`; independent PP4 CPU measurements must traverse the real reader/scheduler and all specified missing/foreign/acceptance-derived inputs must refuse. This revalidates C3 software, not H800 evidence. Production observation/export and explicit freeze-before-native-value-access are still missing capabilities, owned by subsequent slices; formal06/07 outputs are not circular prerequisites for05 software verification.
+3. **Ticket01 fact inventory completed by lead acceptance of retained artifacts:** the agent ended aborted after writing its report; lead verified deletion history, missing dataloader flags and selected changed source pins. It needs fresh native inputs, not an eight-unit replay-only resumption. Prepare new registration/readiness after the shared registry/admission source edits settle; otherwise the new manifest would immediately become stale. Any native recapture/replay budget remains separate.
+4. After required admission code and actual transport evidence are ready, complete Ticket05 under the revised explicit contract. Continue `05 -> {06,07} -> 08 -> 04`; close Ticket03's transferred containment obligation using07, preserving the superseded short-context numerical scope. Finish Ticket01's effective remaining regression/attribution criteria without delaying independent long-case work.
+5. Each completed slice is verified and committed, then the next eligible slice starts. Negative evidence remains negative; no ticket is marked done by declaration, threshold inflation or a repeated report. Ask only unresolved material decisions and concrete GPU budgets, not routine implementation choices already authorized.
+
+Current mainline remains Ticket05. Under the approved revised contract, four criteria1/4/5/8 carry forward;2/3/6/7/9 remain pending, including explicit revalidation of the formerly accepted price contract. No replacement clock ceiling or unbounded GPU budget is assumed. Existing eight-H800 concurrency and105-minute unit limits remain; empirical admission and per-stage budget enforcement must be implemented before dependent formal work.
+
+## Completed diagnosis — 2026-12-03 Ticket 05
 
 **Completed after explicit confirmation:** after disclosure of the single `gemini-4-carbon-high` / `plan` invocation's900-second timeout (exit124, `error: interrupted`, no report or retry), the user first chose CPU-only planning and then said “确认，继续”. The three-step diagnosis below is now complete: [measurement_method_diagnosis.md](measurement_method_diagnosis.md), [verification](test_report_2026-12-03_measurement_method_diagnosis.md). This is the lead's accepted investigation, not an AGY-reviewed route. Existing production/test behavior, transport-control preparation, GPU work, measurement contracts, thresholds and spending approvals remain unchanged.
 
@@ -141,7 +155,7 @@
 
 **Dependency and result:** `{1,2} -> 3` completed in one bounded pass. All96 certificates and4880 probes reproduce; a conditional8,156–121,724ns model envelope is not independently validated precision. No arithmetic bug is demonstrated, and three of16 retained control triples have a separate necessary-condition obstruction. Current-path inventory identifies physical/qualification gaps, not a need to redo allocation registration or the already available recording selector. **Stop disposition:** retain the current contract and negative verdicts; any later conditional-method adoption needs a separate explicit decision and justified clock assumptions. No source repair, new control, review campaign or GPU continuation follows. Formal `05 -> {06,07} -> 08 -> 04` dependencies remain intact; diagnosis completion does not pass Ticket05 or CP2 accuracy.
 
-Authoritative frontier: [ticket 05](tickets/05-long-cp-fit-and-pilot.md), currently **5/9 criteria verified**; dependency graph remains `05 -> {06, 07} -> 08 -> 04`.
+Historical frontier at diagnosis completion: [ticket05](tickets/05-long-cp-fit-and-pilot.md) was **5/9 verified** under the previous contract. The current revised count and execution route are stated above; dependency order remains `05 -> {06,07} -> 08 -> 04`.
 
 - Track A's complete, reviewed negative `h800_1128f` result is published at `face20a9`; Criterion 6 remains failed (I004), not an accepted price. Do not repeat the unchanged acquisition or replace the 0.39 ms extrapolation with a report median.
 - Track C's full r12 verification and same bounded general-purpose review (`a18486a8`, high, `no_findings`) close **Criterion 5**: genuine all-rank `unit_contract` admits 16 CP1 / 56 CP2 units below 105 minutes. Closure `a253154` and queue handoff `cecb5e6` are published without modifying the 206 verified candidate files.

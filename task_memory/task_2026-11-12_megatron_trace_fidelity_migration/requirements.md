@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | User approved empirical outcome acceptance with unchanged 5%/10% targets, replacing physical-clock/mechanism/sensitivity prerequisites with explicit assumptions, held-out validation and staged budget approval. |
+| 2026-12-03 | User requires continuous execution through all tickets and grill-me for real blockers/key decisions; diagnosis-only stop is superseded, while specific scope/resource decisions remain explicit. |
 | 2026-12-03 | User confirmed execution of the agreed CPU-only diagnosis; existing-source analysis and diagnostic outputs are authorized, with no production repair, A control or GPU work. |
 | 2026-12-03 | Recorded the AGY timeout and the user's agreement to a CPU-only next-step plan on the lead's evidence; no implementation or new capture is authorized. |
 | 2026-12-03 | User chose no additional Track A capture/control preparation; preserve its negative result and leave Criterion 6/spending unpassed. |
@@ -844,3 +846,41 @@ The selected option explicitly said: “接受独立审阅尚未完成的限制�
 > 确认，继续
 
 The user confirms execution of the immediately preceding three-step plan: existing-evidence B clock-bound diagnosis and the actual e2e gap inventory in parallel, then one report and disposition. Narrow offline arithmetic and a reusable diagnostic script/new outputs are within scope. This does not authorize edits to existing production source or test behavior, a changed measurement contract/threshold, an A control specification or preparation, GPU work, formal capture, approval registration, or another AGY invocation. Preserve the existing five document edits and two new planning/review records; no accepted historical closure is reopened. Stop after the diagnosis and state any next action needing separate agreement.
+
+### [Original Request] Continuous execution through the tickets, 2026-12-03
+
+> 所以，下一步是什么？你又中断了任务，这是不允许的。你需要不终止地执行，直至tickets都被完成。如果遭遇了无法解决的问题 或者 需要我参与的关键决策，grill-me
+
+This supersedes the prior diagnosis-only stopping boundary. Continue the task through every ticket's effective acceptance criteria, preserving recorded superseded/delegated criteria rather than fabricating short-context passes. An intermediate report, commit, failed measurement, or agent completion is not a reason to end the task. Continue ordinary authorized investigation, in-scope implementation and verification; use the grilling skill for unresolved blockers or material decisions, and keep independent authorized work moving while a dependent decision is pending.
+
+The latest request does not itself select a replacement measurement contract, remove the explicit earlier A control/capture deferral, authorize arbitrary GPU spending, or waive formal dependency/evidence gates. Reconcile those specific decisions explicitly, starting with whether to reopen the measurement route. Existing published/local evidence, the 5/9 status, the 1000ns requirement, the provisional-only 250000ns comparison, empty approvals and original failures remain until new qualified evidence or an explicit approved contract change exists. The first decision is about resuming necessary measurement preparation, not an unchanged retry or retrospective reclassification. Retain the existing eight-H800 concurrency ceiling unless separately changed.
+
+### [Original Request] Reopen A measurement preparation, 2026-12-03
+
+Grilling question: “为完成全部 tickets，是否解除此前 A 的准备禁令，允许恢复必要的测量方案准备？”
+
+User selected:
+
+> 恢复必要准备 (Recommended)
+
+The selected option explicitly says: “解除 A 不准备新控制的限制，先完善并验证测量方案；新 GPU 实验按具体规模和预算另行确认，验收标准不变。”
+
+**Decision:** A CPU preparation and verification are now authorized. Reuse the existing host-issued transport path and address evidence-backed deficiencies; do not replace its measurement meaning with a device gate or reinterpret old failures. A straightforward complete-path initialization repair and its direct CPU regression are in scope if they preserve the existing interface, schedule, Work/consumer semantics and thresholds. Expanded control formats/readers or changed measurement contracts still require their concrete decision. New GPU capture is not yet authorized by this preparation choice; prepare its exact size, resource budget, prerequisites and stop conditions for the next material question. B primary-source clock investigation and Ticket01 local prerequisites continue independently. Do not terminate the overall task when any of these individual slices finishes.
+
+### [Original Request] Adopt empirical outcome acceptance, 2026-12-03 UTC
+
+Grilling question: “是否批准改为上述结果验收路线，并相应调整时钟、机制证明和敏感度支出前置要求，而不改变5%/10%的精度目标？”
+
+User selected:
+
+> 按独立实测验收 (Recommended)
+
+The accompanying explanation explicitly retained compute <=5% and step <=10%, changed the physical-clock/complete-mechanism prerequisite, and replaced mandatory independently justified sensitivity width <=5% before spending with explicit staged resource approval and uncertainty disclosure. The selected description was: “保留计算5%/整步10%；调整相关前置门槛，采用冻结预测、独立实测和分批预算。未知机制与旧失败如实保留。”
+
+**Effective decision:** implement this empirical acceptance route and update the affected ticket/admission contracts explicitly. The scientific claim is agreement with the declared launch-attributed GPU-active observable and matched unprofiled native step observable, not independently proven physical endpoint/SI-time accuracy. The failed1000ns requirement stays a historical failure;250000ns is not approved as a replacement. Unknown mechanism classifications and sensitivity widths remain unknown. Do not infer serial policy, populate the old physical approval sets, or mark the old spending/clock gates passed.
+
+Preserve target685fb8b, deterministic S4096/PP4/CP2 world8 and its matched CP1 world4 control, all-rank/phase/repetition coverage, 5 warmup +10 measured steps x3 repetitions, all samples and failed cells, pricing5–9/held-out10–14, and prediction/method/assumption freeze before native acceptance is opened. No trimming, scaling, placeholder costs, borrowed short-case evidence or post hoc winning-policy selection. Real qualified inputs and transport/compute/issue measurements remain necessary. Multiple declared policies must be handled according to a rule frozen before validation, not selected for agreement afterwards.
+
+This authorizes necessary in-scope admission/consumer/registry changes for the stated contract, not an unrelated refactor or silent generic bypass. Identify and verify the affected interfaces before implementation. Existing source/evidence ownership and exact historical producer inventories remain strict. Keep `t05_spending_evidence.py` and its empty physical approval sets protected unless a later concrete implementation decision explicitly requires their modification; the empirical route must not impersonate their old certificates.
+
+All new GPU operations still require a concrete prepared-input/resource/time/storage budget and explicit approval. No GPU allocation, large formal store, automatic retry, or unbounded cost is approved by this contract decision. `measurement_contract_proposal_2026-12-03.md` records the disclosed changes; implementation and verification remain pending. Continue `05 -> {06,07} -> 08 -> 04`, plus Ticket01's effective remaining regression, until the tickets' revised, explicit criteria are verified.

@@ -1,5 +1,11 @@
 # 08: Long-sequence two-rank prediction, measured and published
 
+## Modification History
+
+| UTC date | Change |
+| --- | --- |
+| 2026-12-03 | Applied the approved empirical acceptance claim while retaining all numerical thresholds, coverage, independence and diagnosed-failure requirements. |
+
 **What to build:** the actual numerical answer the user asked for — a simulated per-rank compute cost
 within 5% and a simulated step time within 10% of the native long-sequence two-rank run, or a
 measured, attributed failure.
@@ -35,11 +41,18 @@ a measurement of this one.
 
 **Status:** blocked
 
-- [ ] Role service, issue and release policy and the exclusion ranges are qualified on the
-      operand-qualified replay, pooled on the first half of the measured steps and tested on the
-      held-out second half, and the prices are frozen before any native acceptance cell is opened.
-      The report states their source and that no native parent interval, no modelled communication
-      and no fitted factor entered them.
+**Approved contract,2026-12-03:** numerical agreement is against the declared launch-attributed
+GPU-active and matched unprofiled native step observables; it does not establish independently bounded
+physical endpoint accuracy. Clock/mechanism/sensitivity unknowns remain explicit. Ticket05 must
+implement the empirical price/admission contract and obtain the applicable staged budget; approval
+of that route alone supplies neither prices nor a formal pass. The old1000ns failure is retained.
+
+- [ ] Role service, host issue and release policy assumptions and the exclusion ranges are bound
+      to the operand-qualified replay and declared observables. Pool prices on5–9 and test on10–14;
+      freeze prices, method and policy-assumption treatment before any native acceptance is opened.
+      Distinguish measured evidence from unknown mechanisms and assumed policies, with no post hoc
+      winning-candidate selection. No native acceptance parent interval, modelled communication or
+      fitted factor enters the prices; physical policy certification is not implied.
 - [ ] The matched per-rank report is published for every rank, phase and repetition, comparing
       replay and native profiled compute independently for total, forward, backward and optimizer,
       with absolute and relative errors and every untrimmed sample. Each verdict uses its own
@@ -48,9 +61,10 @@ a measurement of this one.
       completion, with the predicted and actual values and both error forms.
 - [ ] The report gives, per rank and repetition, the native and replay difference between summed
       GPU activity and the union of active intervals, set beside the long control's values and the
-      registered Transformer Engine cases' values, and states whether same-stage waiting is present.
-      Summed-minus-union measures simultaneous activity, not time spent waiting, and is reported as
-      such.
+      registered Transformer Engine cases' values, and states whether available evidence identifies
+      same-stage waiting or leaves it unknown. Summed-minus-union measures overlap in the declared
+      instrument's activity records, not time spent waiting or independently certified physical
+      overlap, and is reported as such.
 - [ ] Any failure is attributed, using the long control, to either the Transformer Engine baseline
       at this sequence length or the context-parallel addition. An unattributed failure does not
       close this ticket, and a measured failure is a reportable outcome rather than a result to be

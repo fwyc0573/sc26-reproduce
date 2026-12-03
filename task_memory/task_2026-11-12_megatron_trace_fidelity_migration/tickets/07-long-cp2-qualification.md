@@ -1,5 +1,11 @@
 # 07: Long-sequence two-rank operands qualified and replayed exactly
 
+## Modification History
+
+| UTC date | Change |
+| --- | --- |
+| 2026-12-03 | Bound the blocker and sealed-native requirement to the approved empirical route; preserved exact all-eight-rank qualification and transferred containment. |
+
 **What to build:** the structural and arithmetic foundation of the long-sequence two-rank result.
 Every value the native run exchanged across a context-parallel boundary is recorded and bound to the
 long case, single-GPU replay consumes those values in order and reproduces the native run's loss,
@@ -39,7 +45,11 @@ The native timing reference is collected and sealed in this ticket, because the 
 planner needs that release. Its acceptance values are not read while prices are being chosen; that
 separation is what makes the next ticket's comparison meaningful.
 
-**Blocked by:** 05's spending decision.
+**Blocked by:**05's revised empirical preparation and the separately approved budget for this
+stage. The2026-12-03 contract decision removes physical-clock/complete-mechanism and bounded-width
+prerequisites only for the empirical route; it does not waive any source, operand, containment or
+strict numerical criterion below. The native values stay sealed until method, prices, assumptions
+and predictions are frozen; merely validating prices before comparison is insufficient.
 
 Relaxed 2026-11-26 on review `b84469c3` finding F005: this ticket previously also waited on 06's
 measured control, which is not a dependency of anything it does. Qualification reads this case's own

@@ -4,13 +4,18 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Recorded continuous execution, approved empirical contract, completed clock research, accepted A CPU preparation and corrected fresh-input prerequisites; later hardware work remains unapproved. |
 | 2026-12-03 | Archived the subsequently confirmed CPU diagnosis, exact verification and specific evidence gaps; current measurement contract and all gates remain unchanged. |
 | 2026-12-03 | Added the user-agreed CPU-only next-step plan after disclosing the unavailable AGY review; no new implementation or measurement followed. |
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
 ## Overview
 
-The overall migration task remains **in progress**. Ticket 05 advances from **4/9 to 5/9 verified criteria**: the lead accepted Criterion 5 after complete r12 verification and the single independent review. The dependency order remains `05 -> {06, 07} -> 08 -> 04`. No formal operand store or spending approval is authorized by this milestone.
+The overall migration remains **in progress**, and continuous ticket execution is active. The user approved the empirical acceptance route on2026-12-03: retain compute<=5% and step<=10%, real measurements, all-rank coverage and freeze-before-held-out, while explicitly declaring uncertain mechanisms rather than requiring an independent physical-clock certificate or<=5% sensitivity width as experiment prerequisites. Old failures remain failures. Effective Ticket05 accounting is **4/9 carried forward (1/4/5/8), with2/3/6/7/9 pending**; the prior5/9 was valid under the old contract, and C3 now needs software revalidation. Dependency order remains `05 -> {06,07} -> 08 -> 04`, plus01 and03's transferred containment. No new GPU budget or formal store is approved.
+
+Current continuation deliverables are `clock_timestamp_sources_2026-12-03.md`, `clock_endpoint_feasibility_2026-12-03.md`, `measurement_contract_proposal_2026-12-03.md`, `empirical_admission_design_2026-12-03.md`, `ticket01_replay_prerequisites_2026-12-03.md`, `transport_preparation_2026-12-03.md`, `review_transport_preparation_2026-12-03.md`, and `test_report_2026-12-03_transport_preparation.md`, all under this task directory. A's complete-path initialization is CPU-accepted after the sole review omission was repaired (64 affected cases pass; corruption now fails). No improvement on H800 is claimed. Ticket01 needs fresh native inputs, not only replay of its deleted store. The design identifies the missing production observation adapter and prediction-freeze operation; implementation continues next.
+
+**Historical milestone archive below:** it records the then-effective5/9 closure, deferral and diagnosis stop. Those boundaries are superseded by the current decisions above, not rewritten as new measurements.
 
 All paths below are under `task_memory/task_2026-11-12_megatron_trace_fidelity_migration/` in the named worktree. New local assignments used direct general-purpose agents at their actual configured high effort; the already-running A xhigh review was retained. Published WIP ancestry was preserved.
 

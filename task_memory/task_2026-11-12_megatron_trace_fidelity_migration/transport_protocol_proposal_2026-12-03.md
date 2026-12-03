@@ -4,12 +4,15 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | User reopened CPU preparation through grilling; new GPU studies and expanded measurement contracts still require their concrete decisions. |
 | 2026-12-03 | User selected no additional capture: do not prepare a new transport control; proposal retained as historical investigation only. |
 | 2026-12-03 | Recorded one bounded read-only investigation and a prospective control proposal. No existing measurement, criterion, threshold, or approval was changed. |
 
 ## User decision
 
-The user selected **“暂不追加采集”** after reviewing the route options. Do not prepare or implement another A transport control or capture. The options and recommendation below remain historical investigation, not authorization or active work. Preserve the genuine negative result; Criterion6 and spending remain unpassed. B's existing measured-result review and C's integration closeout continue independently.
+**Updated 2026-12-03:** the user now requires continuous ticket completion and selected **“恢复必要准备”** in the focused grilling question. CPU preparation and verification of the existing host-issued route are authorized. Start with the demonstrated missing complete-path initialization and its direct regression; do not assume this fixes posting variability, polls, sham comparability or reference support. A new GPU study still needs an exact scale/budget decision. A device gate or an expanded control format/reader is not implicitly approved. The concrete preparation is tracked in `transport_preparation_2026-12-03.md` and the current plan.
+
+The earlier **“暂不追加采集”** decision and investigation below remain historical evidence; the ban on CPU preparation is superseded, not the original negative result or measurement requirements. Criterion6 and spending remain unpassed.
 
 ## Recommendation and decision boundary
 
