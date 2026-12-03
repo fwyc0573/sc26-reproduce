@@ -35,7 +35,7 @@ Published CPU/source closure: `25f53881b8ead418184f0a9810dae91181d2ee9f` on `ori
 
 ### C — `.worktrees/trace-fidelity-cp2-consolidation`
 
-Published formal closure: `a253154a8340f7b7130a199453f838dab168cb60` on `origin/trace-fidelity-cp2-consolidation`, preserving `3cc09ab9`; main was independently verified unchanged.
+Previous Criterion5 closure: `a253154a8340f7b7130a199453f838dab168cb60`, preserving `3cc09ab9`. Final source integration is `a16b004b0ed9251ac8cce504307d7003821a3d4b`; B's reviewed measurement evidence entered through `2abcc9fb48c7d4060cfc2449261002d06064d828`. That consolidated code/evidence tip was normally published on `origin/trace-fidelity-cp2-consolidation` and remotely verified, with A/B ancestry intact and main unchanged. This final status update is record-only.
 
 - `test_report_2026-12-03_track_c_r12_allocation_v1.md` and `review_track_c_r12_2026-12-03.md`.
 - Genuine all-rank allocation-v1 contracts admit CP1 16/16 units with maximum 78.93862502301843 minutes and CP2 56/56 with maximum 101.0329101965063 minutes, below 105. CP2's 24 over-cap whole repetitions use the measured two-part split.
@@ -48,7 +48,7 @@ Published formal closure: `a253154a8340f7b7130a199453f838dab168cb60` on `origin/
 
 1. B's reviewed negative calibration leaves I006 open. No replacement clock bound, C7 acceptance or new GPU continuation is authorized by this closeout.
 2. **User deferred further A capture/control preparation.** Preserve I004 and `transport_protocol_proposal_2026-12-03.md` as historical investigation, without implementing its proposed controls. Criterion6/spending remain unpassed; no threshold relaxation or selected-wave retry.
-3. Complete normal merge/publication packaging of the accepted bounded C integration and B measurement artifacts; final commit identities belong in progress. Full joint Criterion2 still requires separately established evidence; the authentic endpoint comparison is not full historical A CLI admission. `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
+3. Full joint Criterion2 still requires separately established evidence; the authentic endpoint comparison is not full historical A CLI admission. Accepted bounded consolidation/publication is complete, not a substitute for those remaining criteria. `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
 4. Criteria 2, 6, 7 and 9 remain open; tickets 06/07/08/04 remain blocked. Short-context 01/03 work stays off this critical path.
 
 The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e0848041f63c1f74748`. Private credentials, raw scratch logs, `codex-*` directories, `*cold1*` artifacts and unrelated files are excluded from closure packaging. The unrelated personal Pending job is untouched.

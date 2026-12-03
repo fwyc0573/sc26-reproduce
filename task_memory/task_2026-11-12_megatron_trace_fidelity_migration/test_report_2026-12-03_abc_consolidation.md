@@ -38,4 +38,21 @@ Original independent review `351c139b` raised one P2 for four fixed51 manifest a
 
 **Lead decision:** accept the bounded F031 CPU resolution and P2 closure for normal merge/publication. Do not infer full Criterion2 or any measurement/spending acceptance. The authentic historical A CLI still correctly refuses the merged reader's current-source mismatch; the2160 endpoint comparison is not full CLI admission. A's negative capture, B's negative clock calibration, C5's measured-component bounds and empty approvals remain distinct.
 
-Lead packaging will stage only the twelve scoped resolution/dependant paths and required records, verify syntax/diffs/protected files and credential exclusions, complete the existing merge, then merge B's artifact-only successor `a40e63d` normally. Exact outcomes are recorded below after execution; no broad test rerun is required for artifact-only integration.
+Lead packaging staged47 intended paths, including the twelve scoped resolution/dependant paths and required records. Python3.10.6 parsed all24 staged Python files. Both protected receipts, the unverified `long_fit_pilot2.json`, A-identical spending code, empty approval sets and five checked/four open criteria passed; credential-value/private-key scans and forbidden-path checks passed. The first `git diff --cached --check` refused one extra blank line at the review document's EOF (exit2); removing that blank line alone made the check pass. No production or test behavior changed in this packaging correction.
+
+The existing merge completed as **a16b004b0ed9251ac8cce504307d7003821a3d4b**. B's artifact-only successor entered conflict-free as **2abcc9fb48c7d4060cfc2449261002d06064d828**: exactly10 files, all byte-identical to B, zero test/source difference from a16b004. The index has no unresolved entries and MERGE_HEAD is absent. No broad verification was repeated for artifact-only integration.
+
+Exact Git checks/publication commands, from the repository root with `C=.worktrees/trace-fidelity-cp2-consolidation`:
+
+```bash
+git -C "$C" diff --cached --check
+git -C "$C" ls-files -u
+git -C "$C" commit -m "Merge Track B and reconcile A B C timing and provenance contracts"
+git -C "$C" merge --no-ff a40e63d -m "Merge reviewed negative calibration evidence into consolidation"
+git -C "$C" diff a16b004 HEAD -- tests
+git -C "$C" diff --check 0c01084 HEAD
+git -C "$C" push origin HEAD:refs/heads/trace-fidelity-cp2-consolidation
+git ls-remote --heads origin refs/heads/sc26-ae-functional refs/heads/t05-p2p-32mib refs/heads/t05-late-peer refs/heads/trace-fidelity-cp2-consolidation
+```
+
+Expected: normal ancestry-preserving publication, unchanged main/A/B identities, no prohibited new paths and no tracked working changes. **PASS:** remote C=`2abcc9fb48c7d4060cfc2449261002d06064d828`, B=`a40e63d5a5b8c22c2e08015c897f1e793d0118a6`, A=`face20a93e885308d38732a88ef4aa2c6bc3ebe9`, main=`f43a0510bf2468c615f53e0848041f63c1f74748`. The local main is also unchanged. Original untracked codex/cold1/intermediate files remain on disk and unstaged. A final record-only commit carries this publication evidence; no further GPU work or A-control preparation was performed.
