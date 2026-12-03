@@ -1,0 +1,89 @@
+{
+  "rank": 2,
+  "slot": 20,
+  "certificate": {
+    "span_ns": [
+      48477265253,
+      48504305180
+    ],
+    "host_offset_ns": [
+      29799535820477,
+      29799535831495
+    ],
+    "residual_ns": [
+      -25529563,
+      23485
+    ],
+    "held_slack_ns": [
+      25515235,
+      21
+    ],
+    "gpu_resolution_ns": 2177,
+    "raw_resolution_ns": 1,
+    "host_gpu_error_ns": 25529564,
+    "isolation_error_ns": 25540582
+  },
+  "residual_interval_width_ns": 25553048,
+  "endpoint_span_duration_ns": 27039927,
+  "training_cone_envelope_before_held_slack_and_resolution_ns": [
+    -12151,
+    21287
+  ],
+  "formula": "residual = [min_training_cone - held_slack[0] - gpu_resolution, max_training_cone + held_slack[1] + gpu_resolution]; host_gpu_error = max(abs(residual)) + raw_resolution; isolation_error = host_gpu_error + host_offset_width",
+  "held3": {
+    "gpu_ns": [
+      48504134972,
+      48504135900
+    ],
+    "api_bracket_ns": [
+      48478609764,
+      48504141146
+    ],
+    "kernel": "spin_kernel",
+    "corr": 676184,
+    "launch": {
+      "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+      "rowid": 128155,
+      "start": 48478609764,
+      "end": 48478619037,
+      "tid": 281490294312179,
+      "corr": 676184,
+      "name": "cudaLaunchKernel_v7000",
+      "result": 0
+    },
+    "fence": {
+      "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+      "rowid": 128156,
+      "start": 48478622537,
+      "end": 48504141146,
+      "tid": 281490294312179,
+      "corr": 676198,
+      "name": "cudaStreamSynchronize_v3020",
+      "result": 0
+    },
+    "device": 2,
+    "context": 1,
+    "stream": 169,
+    "raw_ns": [
+      29848014428385,
+      29848039974028
+    ]
+  },
+  "nccl": [
+    {
+      "activity": "kernel",
+      "activity_id": 26785,
+      "stream": 35,
+      "launch_tid": 281490294309777,
+      "correlation_id": 675979,
+      "launch_ns": 48477895903,
+      "start_ns": 48477910515,
+      "end_ns": 48504133437,
+      "api_name": "cuLaunchKernelEx",
+      "api_end": 48477910320,
+      "device": 2,
+      "context": 1,
+      "kernel": "ncclDevKernel_SendRecv"
+    }
+  ]
+}
