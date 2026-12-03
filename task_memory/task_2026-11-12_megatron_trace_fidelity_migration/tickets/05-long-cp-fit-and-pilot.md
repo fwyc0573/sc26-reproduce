@@ -1,5 +1,11 @@
 # 05: Long-sequence fit screen and spending decision
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-03 | Accepted reviewed Track C r12 allocation-v1 evidence and closed Criterion 5 (5/9); retained A's genuine negative result, B calibration and the remaining gates as open. |
+
 **What to build:** the evidence that decides whether the long-sequence context-parallel case can be
 run at all, and at what shape — before any terabyte-scale recording is authorized. At the end of this
 ticket the project either proceeds to tickets 06 to 08 at a named shape, proceeds at a reduced shape,
@@ -41,7 +47,9 @@ things that must be true before the store is written.
 
 **Status:** in-progress.
 
-**Current state, 2026-11-29** (updated from 2026-11-28):
+**Current state, 2026-12-03:** **5/9 verified. Criterion 5 is accepted.** Track C r12 full verification and the single general-purpose review (`a18486a8`, configured high, `no_findings`) admit all genuine allocation-v1 units: CP1 16/16, maximum 78.938625 minutes; CP2 56/56, maximum 101.032910 minutes, below the 105-minute cap. These are measured-component allocation projections, not formal timing results. Track A's authentic `h800_1128f` analysis remains a Criterion 6 failure: two incomplete warmups, simultaneity 8/9 cells, probe qualification 7/48 and matched skew 14/15; spending width is unknown. Its reviewed negative result is published at `face20a93e885308d38732a88ef4aa2c6bc3ebe9`. Track B r20 CPU/source closure and exact train32 inputs were accepted by the same bounded general-purpose review (`90d8dc62`, high, `no_findings`) and published at `25f53881b8ead418184f0a9810dae91181d2ee9f`; the unique serial 8-H800 calibration `20261202cal01` launcher started at 16:32 HKT. No clock-v2 or Criterion 7 result exists yet. Criteria **2, 6, 7 and 9** remain open; A/B/C and F031 reconciliation precede the joint harness and spending decision. Preserve published WIP ancestry; append normal development-branch commits without force, leaving the main branch unchanged. See the two dated closure reviews, `check_progress_2026-12-03_resume.md` and latest `progress.md`.
+
+**Previous state, 2026-11-29** (historical details retained):
 
 - Done: registration of both long cases; the CPU contract for the price basis, with its producer and
   reader built and tested end to end on independent inputs (not yet an H800 price); memory-pilot
@@ -307,13 +315,23 @@ seeing it:
       Historical `long_fit_pilot2.json` remains `unverified` and byte-identical
       (SHA-256 `840f5af5fc046ae5cbce260f8f2c916752050eb5f7e071981c06691a12b607f3`); default-kernel
       and deterministic receipts do not substitute for one another.
-- [ ] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
+- [x] The per-rank, per-unit elapsed allocation bound the formal planner requires is produced by a
       named owner with its own evidence, separate from the memory screen. It covers every rank and
       every unit the long case will actually schedule, including the cold profiled replay and the
       publication step, either from measured components or from a stated and justified equivalence
       between roles, and it stays inside the 105-minute cap. Where a unit exceeds the cap it is split
       on the evidence rather than by assertion. The long case's unit contract accepts every unit
       without borrowing the short one-rank case's numbers. Added 2026-11-26 on review finding F004.
+
+      **Accepted 2026-12-03:** the full r12 verification and independent P/Q relocated consumers
+      reproduce genuine `op1128a/cold2` report bytes and admit all 16 CP1 / 56 CP2 units through
+      `unit_contract`. Maximum bounds are 78.93862502301843 / 101.0329101965063 minutes; CP2's 24
+      over-cap whole repetitions use the measured two-part split. All ranks, publication costs,
+      206 candidate hashes and 19 traces were checked. The 25 known legacy failures/errors match
+      the baseline exactly; they are not relabelled as passing tests. Both reports remain
+      `formal_eligible=false`. Evidence: `test_report_2026-12-03_track_c_r12_allocation_v1.md` and
+      `review_track_c_r12_2026-12-03.md` (`no_findings`). This supersedes the registration-pending
+      statement in the historical November 29 entry below.
 
       **Progress 2026-11-29 (`op1128a`, `cold2`):** `operand_pilot_bounds.py` computed clean
       deterministic bounds with `blockers={}` (`test_report_2026-11-29_operand_pilot_bounds_cp1_cp2.md`):

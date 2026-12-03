@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Recorded resumption from A/B/C checkpoints, explicit non-force publication authorization, and the subsequent switch to direct general-purpose subagents for execution/review. |
 | 2026-11-27 | Recorded the user's adoption of the judging rule for strict replay (memory pilot on the default kernel without gradient equality; numerical qualification on the deterministic kernel if a probe confirms it; no substitution between the two), and the lead decisions that follow review `c08c7635`. |
 | 2026-11-26 | Recorded the user's decision that sequence length 256 is too short to represent real training: calibrate context parallelism at no less than 2048 tokens per rank. |
 | 2026-11-26 | Recorded the revised price source of the context-parallel attention budget (elapsed landmarks in an unprofiled replay) adopted on review `0cc4bf8d`, pending the user's confirmation at the next report. |
@@ -785,3 +786,20 @@ Three further lead decisions follow from the same review, each checked against t
   the lead had asked the user for on the cost backend's alignment guard is no longer needed.
 - **Coverage.** Tickets 06 and 07 are corrected to the real geometry: control ranks 0 to 3, the
   context-parallel-2 case ranks 0 to 7 in four pairs.
+
+### [Original Request] Resume from saved checkpoints, 2026-12-03
+
+> 请从当前本地保存的断点继续推进 `/data/ycfeng/sc26-reproduce` 仓库中的任务 `task_2026-11-12_megatron_trace_fidelity_migration`。
+> 执行方式：细节实现委托给 `codex-implement`，关键决策与核心结果使用 `codex-review`（`xhigh`），并在确认 GitHub 目标仓库后同步最新提交。
+> 防漂移规则：每条 Track 限制在 1 轮有界收口 + 1 次 `xhigh` `codex-review`，只阻塞真实代码/实测/H800 问题；脱离真实 `nsys` 导出的假设性边缘反例记入 `issues.md` 而不反复返工。
+> 补充：第 4 节 GitHub 同步已视为完成（直接推至 origin 即可；后续在 t05-p2p-32mib 生成的 h800_1128f 分析、Track B r20 正式提交与 Track C r12 正式提交需在新 session 收口后按同样方式非强制推送到 origin）。
+
+Explicit continuation scope: analyze completed `h800_1128f`; finish Track C r12 full verification and allocation-v1 Criterion 5; finish Track B r20 verification, then the authorized serial 8-H800 non-preemptible `20261202cal01` calibration, measured v2 clock registration and formal Criterion 7 collection; reconcile A/B/C including F031; register spending evidence only after reviewed measurements exist; close 05 before `{06, 07} -> 08 -> 04`. Preserve protected fixtures and `/data/ycfeng/tmp/codex-review/` reproductions; never stage `codex-*` or `*cold1*`. All platform operations use personal local StepMind Python RJobBackend, and cloud access stays in the personal subtree.
+
+Lead packaging decision from actual remote state: `git ls-remote --heads origin` confirms both WIP checkpoints are already published. Preserve those ancestors and append formal verification/closure commits instead of replacing history, because the user explicitly prohibits force pushes. `origin/sc26-ae-functional` remains unchanged. This changes packaging only, not acceptance.
+
+### [Original Request] Local delegation supplement, 2026-12-03
+
+> ps：在本地 session 你无需调用 codex-implement or codex-review，直接分配subagent/agent进行执行（general purpose）和审阅即可。
+
+For this local session, new implementation and review assignments use direct `general-purpose` subagents instead of the Codex CLI services. Retain the one bounded closure pass plus one review per Track. The local `general-purpose` configuration locks model `custom/gpt-6-astra` and thinking `high`; the requested xhigh override was ignored by the tool, so B/C reviews are recorded as high, not xhigh. The already-running B/C implementation requests and A xhigh review `680b4b5c` are retained to avoid duplicate work; no new Codex CLI request is needed. The lead still owns acceptance, task status, Git publication and serial GPU operations. No measurement threshold, resource limit or dependency changes.

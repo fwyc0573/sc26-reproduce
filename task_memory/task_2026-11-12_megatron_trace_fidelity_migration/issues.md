@@ -1,7 +1,10 @@
 # Issues
 
+## Modification History
+
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Recorded authentic h800_1128f measurement refusals as a Criterion 6 blocker, with no threshold relaxation or automatic recapture. |
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
@@ -9,6 +12,16 @@
 | 2026-11-28 | I003: cause A (`348c552`) verified fixed on real H800 hardware during memory-pilot rung `mp1128a` across both CP1 (`rank1`, `rank2`) and CP2 (`rank2`, `rank4`) interior stages. Deterministic qualification (`cp2-deterministic-qual`) passed CPU verification and entered closure review. |
 | 2026-11-28 | I003 **closed** on real H800 hardware (`test_report_2026-11-28_deterministic_qualification_h800.md`): 29/29 RJobs succeeded with zero restarts; both `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det` released `verdict="fit"` with 16/16 exact zero-tolerance bit-for-bit strict single-GPU replays across both repetitions and interior/boundary stages under `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`. |
 | 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
+
+## I004: h800_1128f does not establish a qualified 32 MiB transport bound
+
+**Status:** open; blocks Ticket 05 Criterion 6 and the joint spending decision, not independent Track B calibration or Track C allocation registration. Owner: Track A. The bounded analysis and independent review `680b4b5c` are complete (`no_findings` in the negative report); Track A published result commit is `face20a93e885308d38732a88ef4aa2c6bc3ebe9`.
+
+**Observed evidence.** Track A's `test_report_2026-12-03_p2p_32mib_h800_1128f.md` and original analysis/evaluator JSONs authenticate all 51 archive members and 70 source pins. Analyzer `complete=false`, rc 2: warmup 0 misses the minimal common deadline by about 44.3 ms on every rank; warmup 30 has no provable positive service lower bound (release lower minus later post upper = -870,912 ns). The B repetition 1/orientation 1 simultaneity cell admits 6/10 against the fixed 8/10 floor. Only 7/48 probe/sham cells have all six required matched warm pairs. The D repetition 2 skew cell matches 5/10; ten wave/pair entries on seven waves have no prediction/approved residual coverage. The evaluator independently authenticates the report and refuses approval: width is unknown, not zero or a measured threshold exceedance.
+
+**Inference limits.** Late receipts and post jitter are measured; an OS/root software cause has not been established. Negative interval subtraction is uncertainty, not negative physical transfer time. First-true observations cannot be repaired by polling later. Valid diagnostic medians do not qualify transport prices or consumer/critical-path deltas.
+
+**Disposition.** Retain the complete negative result and previous 1128e evidence unchanged. Keep the analytical 0.39 ms term labelled extrapolated and the approval registries empty. No selected-wave retries, trimmed samples, relaxed floors, borrowed bounds or unconditional recapture. The single review confirms the negative result and conditions any new acquisition on a concrete prospective protocol change; it does not approve an unchanged retry. Hypothetical non-Nsight edge cases remain deferred and do not drive another review loop.
 
 ## I001: the gradient all-reduce runs on the data-parallel-with-context-parallel group, which the optional placement-aware cost backend does not have
 

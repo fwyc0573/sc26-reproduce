@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Accepted C allocation-v1 Criterion 5 (5/9), completed A/B bounded closure publication and started the unique reviewed B calibration launcher; retain the remaining measured and integration gates. |
 | 2026-11-27 | Corrected the ticket list to the real four-stage geometry: the control is world 4 and the context-parallel-2 case replays on all eight ranks. Issues I001 and I002 no longer gate ticket 08; issue I003 gates the next strict run. |
 | 2026-11-24 | Released the Dense overlap native operands (`20261121b3inputsb`, every pre-registered criterion met); dispatched the qualification/readiness/native-timing chain; opened the Qwen overlap and overlap-simulation slices in their own worktrees. |
 | 2026-11-20 | Refreshed B.3 CPU/runtime verification and made the local `amp_C` fallback explicitly CPU-only; continued independent B.4 entry qualification. |
@@ -122,6 +123,18 @@
 | 2026-11-12 | Fixed the accepted B-stage ceiling at eight concurrent H800 GPUs across all jobs; retained the pending matrix and accuracy decisions. |
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
+
+## Current execution — 2026-12-03 Ticket 05
+
+Authoritative frontier: [ticket 05](tickets/05-long-cp-fit-and-pilot.md), currently **5/9 criteria verified**; dependency graph remains `05 -> {06, 07} -> 08 -> 04`.
+
+- Track A's complete, reviewed negative `h800_1128f` result is published at `face20a9`; Criterion 6 remains failed (I004), not an accepted price. Do not repeat the unchanged acquisition or replace the 0.39 ms extrapolation with a report median.
+- Track C's full r12 verification and same bounded general-purpose review (`a18486a8`, high, `no_findings`) close **Criterion 5**: genuine all-rank `unit_contract` admits 16 CP1 / 56 CP2 units below 105 minutes. Append/publish its closure records without modifying the 206 verified candidate files.
+- Track B's r20 source/CPU closure and exact train32 inputs are accepted and published at `25f5388`. The unique authorized 8-H800 non-preemptible `20261202cal01` launcher started locally after exact-input, output-absence and serial-admission prechecks; preserve its 1,845 pinned sources and local launcher through terminal release. Inspect the actual platform/business result, then obtain the measured-result review before any clock-v2 registration or required regime/lane collection. Source closure alone does not satisfy Criterion 7.
+- Consolidate the three tracks, including F031 A/B compatibility, after calibration and before the joint harness and spending decision. Criteria **2, 6, 7 and 9** remain open. Approval registries remain empty until every required reviewed measurement exists; formal operand stores remain blocked on 05.
+- New execution/reviews use direct `general-purpose` agents (configured high) per the user's supplement. Preserve the completed one-pass/one-review closure evidence; do not start new historical mutation or broad-test review loops.
+- Preserve already-published WIP ancestors (`54dac473`, `3cc09ab9`); append verified closure commits and use normal pushes only to the three development branches of public `origin`. Never change `origin/sc26-ae-functional`.
+- Exact evidence and ownership: [resume checkpoint](check_progress_2026-12-03_resume.md), the dated closure reviews, and latest `progress.md`. Previous dated integration sections below are historical, not current blockers.
 
 ## Current Integration — 2026-11-24 B.3 overlap frontier
 
