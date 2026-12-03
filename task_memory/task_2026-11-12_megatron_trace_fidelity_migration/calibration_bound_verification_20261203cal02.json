@@ -1,0 +1,41 @@
+{
+  "all_four_outputs_byte_identical": true,
+  "output_hashes": {
+    "clock_endpoints.json": "2cf2e8f7fbc1e2aff27cba5b84a874589331ec241498d43ad644e95a26626f89",
+    "clock_held_constraints.json": "bb6621da1c79bd26c519dd472e26cfd98e27f7d195a3b773b6381ef83de65d23",
+    "clock_summary.json": "9e3e2f2b4324219c62f9ca8475652ac6f3680b1a5c164ecf05cf4a124c3ad870",
+    "clock_predicate_precision.json": "ac2c1bcddc6300000d3d5fc1455e9096523537c0183168a969e246deff95fefc"
+  },
+  "selected_identity_checks": 7,
+  "protected_hashes_unchanged": 3,
+  "approval_sets_empty": true,
+  "new_script_syntax": "PASS",
+  "counts": {
+    "endpoints": 96,
+    "endpoint_timestamps": 6720,
+    "all_probes": 4880,
+    "training_probes": 2488,
+    "held_probes": 2392,
+    "original_held_consistent": 2392,
+    "held_overlapping_both_training_intervals": 2392,
+    "held_containing_both_training_intervals": 223,
+    "held_inside_both_training_intervals": 1364,
+    "held_zero_slack": 1368,
+    "held_containing_zero": 2392,
+    "endpoints_with_joint_zero_residual_witness": 96,
+    "endpoints_with_projected_constant_minus_and_plus_2000_ns": 96,
+    "endpoints_with_some_held_interval_inside_both_training_intervals": 92,
+    "dominant_mixed_terms": {
+      "held_slack": 94,
+      "training_cone": 2
+    },
+    "mixed_winning_sides": {
+      "upper": 49,
+      "lower": 47
+    },
+    "original_mixed_exceeds_1000_ns": 96,
+    "conditional_mixed_exceeds_1000_ns": 96,
+    "original_mixed_exceeds_250000_ns": 37,
+    "conditional_mixed_exceeds_250000_ns": 0
+  }
+}

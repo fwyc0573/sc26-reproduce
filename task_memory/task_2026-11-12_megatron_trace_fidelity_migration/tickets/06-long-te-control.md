@@ -1,5 +1,11 @@
 # 06: Long-sequence Transformer Engine control at one context-parallel rank
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-03 | Corrected the blocker description after Criterion5 acceptance: allocation-v1 registration is complete; the final spending decision remains open. |
+
 **What to build:** the same long-sequence training job with context parallelism removed, measured end
 to end, so that a later failure at two context-parallel ranks can be attributed to the
 context-parallel path rather than to the Transformer Engine baseline at this sequence length.
@@ -27,7 +33,7 @@ position table so the comparison is clean. It is diagnostic only. It is **not** 
 same-global-job control, because equal local tokens do not mean equal work: a context-parallel query
 also consumes remote keys, applies corrections, and waits on a peer.
 
-**Blocked by:** 05 (spending gate closure for `dense_te_cp2_s4096_pp4_det`: remaining 32 MiB P2P transport price replacement, deterministic regime/lane screen, and formal `allocation_v1` registration / spending gate evaluation; fit screen, deterministic qualification, price contract, and registration of both long cases are complete).
+**Blocked by:** 05 (spending gate closure for `dense_te_cp2_s4096_pp4_det`: remaining 32 MiB P2P transport price replacement, deterministic regime/lane screen, and final spending gate evaluation; fit screen, deterministic qualification, price contract, registration of both long cases, and formal `allocation_v1` registration are complete).
 
 **Status:** blocked
 

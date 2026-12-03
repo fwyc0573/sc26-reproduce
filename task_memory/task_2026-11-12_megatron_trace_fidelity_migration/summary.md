@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Archived the subsequently confirmed CPU diagnosis, exact verification and specific evidence gaps; current measurement contract and all gates remain unchanged. |
+| 2026-12-03 | Added the user-agreed CPU-only next-step plan after disclosing the unavailable AGY review; no new implementation or measurement followed. |
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
 ## Overview
@@ -50,5 +52,24 @@ Previous Criterion5 closure: `a253154a8340f7b7130a199453f838dab168cb60`, preserv
 2. **User deferred further A capture/control preparation.** Preserve I004 and `transport_protocol_proposal_2026-12-03.md` as historical investigation, without implementing its proposed controls. Criterion6/spending remain unpassed; no threshold relaxation or selected-wave retry.
 3. Full joint Criterion2 still requires separately established evidence; the authentic endpoint comparison is not full historical A CLI admission. Accepted bounded consolidation/publication is complete, not a substitute for those remaining criteria. `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
 4. Criteria 2, 6, 7 and 9 remain open; tickets 06/07/08/04 remain blocked. Short-context 01/03 work stays off this critical path.
+
+## Subsequent next-step planning decision
+
+The user requested AGY review and discussion before a concise next-step plan. One `gemini-4-carbon-high` / `plan` invocation hit the lead's900-second limit, exit124 with `error: interrupted` and no report. No independent findings, retry or model switch followed. The lead disclosed that limitation, and the user selected “先确认 CPU 路线”.
+
+The agreed plan in `plan.md` is one bounded existing-evidence CPU diagnosis: B clock-bound mathematics and downstream precision requirements, plus an independent inventory of actual e2e input/consumer gaps, followed by one justified disposition. It preserves the long CP2 target and all formal criteria. A remains an existing-evidence summary only; no new control is prepared. This is planning agreement, not immediate diagnosis execution, a method/threshold change, another AGY invocation, or GPU/spending authorization. No source/test files were changed in this discussion. Records: `review_next_steps_2026-12-03.md` and `test_report_2026-12-03_next_step_review.md`.
+
+## Subsequently confirmed CPU diagnosis — completed
+
+The user then said “确认，继续”, authorizing the bounded diagnosis, not a production repair or GPU continuation. The lead accepted all three planned deliverables and stopped. No new independent AGY review was obtained.
+
+- `measurement_method_diagnosis.md`: exact clock decomposition, conditional mathematical proof and counterexamples, actual hold/overlap/isolation precision requirements, current consumer/input inventory and one stop disposition.
+- `tests/integration/megatron_fidelity/analysis_calibration_bounds.py` (relative to C root): the only new source file; no existing source/test behavior changes. It reproduced all96 certificates,6720 timestamps and4880 probes. Lead Q/Python3.10.6 execution passed in4.451s; all four outputs are byte-identical to the assignment.
+- `calibration_bound_summary_20261203cal02.json`, `calibration_bound_endpoints_20261203cal02.csv`, `calibration_predicate_precision_20261203cal02.json`, `calibration_bound_verification_20261203cal02.json`: selected reproducible evidence, all96 endpoint rows and original identities.
+- `test_report_2026-12-03_measurement_method_diagnosis.md`, `check_progress_2026-12-03_cpu_diagnosis.md`: commands, verification, retained failures and route check. The inventory agent wrote its report but ended with an aborted-operation error; the lead verified the retained source claims without retry. A whole-class source-identity assumption and the unavailable `/usr/bin/time` wrapper also failed; both are retained and correctly scoped.
+
+Held slack dominates94/96 endpoints. The conditional mixed envelope8,156–121,724ns is a model implication under declared assumptions, not independently validated precision or an approved ceiling. Three of16 control triples have a necessary landmark obstruction that cannot be fixed by reducing a nonnegative error bound. No arithmetic implementation bug was demonstrated. Existing recording selector and allocation registration are recognized as complete; missing long observer/attribution, qualified transport/controls, clean native/replay, approved sensitivity axes and later formal operand/price evidence remain explicit.
+
+**Stop disposition:** retain the present measurement contract, original negatives and5/9 status. Any adoption of a conditional model bound requires a separate contract decision with justified clock assumptions. No new control, capture, threshold, approval entry, cloud upload or remote publication follows. A's deferral and `05 -> {06,07} -> 08 -> 04` remain. This is diagnosis completion, not full Criterion2,6,7,9 or formal e2e acceptance.
 
 The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e0848041f63c1f74748`. Private credentials, raw scratch logs, `codex-*` directories, `*cold1*` artifacts and unrelated files are excluded from closure packaging. The unrelated personal Pending job is untouched.

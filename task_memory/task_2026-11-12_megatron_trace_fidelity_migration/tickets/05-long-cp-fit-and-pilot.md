@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Completed bounded CPU diagnosis without passing additional criteria; clarified that recording case selection and allocation-v1 are already implemented, while measured/formal evidence remains absent. |
 | 2026-12-03 | Preserved Criterion 5 acceptance (5/9); recorded reviewed negative B precision, bounded F031/P2 closure, and the user's deferral of further A capture/control preparation. |
 
 **What to build:** the evidence that decides whether the long-sequence context-parallel case can be
@@ -213,6 +214,16 @@ seeing it:
       singleton modes including profile flush and publication, all inside the 105-minute cap. A rung
       can fit in memory and the planner will still refuse, which was reproduced on the missing
       `rank0/strict` bound. That bound now has its own criterion below.
+
+      **Current-path correction, 2026-12-03:** the earlier three-refusal description is historical.
+      `report_context_io_intervals.report_recording(case_name)` and `--recording --case` already
+      exist; its remaining refusal concerns ordinary released recording/qualification inputs, not
+      a missing selector. Criterion5's all-rank allocation-v1 registration is also accepted. The
+      long case-bound elapsed observer, measured diagnostic bookkeeping/residual attribution and
+      later formal input/ledger evidence remain missing at their actual consumers. The bounded
+      CPU diagnosis found no new unresolved interface defect and did not execute these absent
+      formal inputs. See `measurement_method_diagnosis.md` for exact paths and evidence classes.
+      This clarification does not close full Criterion2 or change the5/9 status.
 - [x] One producer and one reader for the chosen price basis, specified before the data exists and
       bound to case, operands, sources, role and stream policy, and the pooling-versus-held-out
       split. Exercised end to end into the formal simulator with independent inputs. A GPU-active

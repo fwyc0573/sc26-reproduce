@@ -4,6 +4,9 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Completed the bounded CPU diagnosis; retained the current measurement contract, identified exact missing evidence and stopped without production or GPU changes. |
+| 2026-12-03 | Began the user-confirmed CPU-only diagnosis in two independent slices; no existing production behavior, control preparation or GPU scope changes. |
+| 2026-12-03 | Finalized the user-agreed CPU-only diagnosis plan after disclosing the AGY timeout; execution, new controls and GPU work remain unstarted. |
 | 2026-12-03 | Published the independently reviewed negative calibration, retained the user's A deferral, and closed the bounded F031/P2 CPU integration without advancing the remaining Ticket 05 criteria. |
 | 2026-11-27 | Corrected the ticket list to the real four-stage geometry: the control is world 4 and the context-parallel-2 case replays on all eight ranks. Issues I001 and I002 no longer gate ticket 08; issue I003 gates the next strict run. |
 | 2026-11-24 | Released the Dense overlap native operands (`20261121b3inputsb`, every pre-registered criterion met); dispatched the qualification/readiness/native-timing chain; opened the Qwen overlap and overlap-simulation slices in their own worktrees. |
@@ -125,6 +128,18 @@
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
 ## Current execution — 2026-12-03 Ticket 05
+
+**Completed after explicit confirmation:** after disclosure of the single `gemini-4-carbon-high` / `plan` invocation's900-second timeout (exit124, `error: interrupted`, no report or retry), the user first chose CPU-only planning and then said “确认，继续”. The three-step diagnosis below is now complete: [measurement_method_diagnosis.md](measurement_method_diagnosis.md), [verification](test_report_2026-12-03_measurement_method_diagnosis.md). This is the lead's accepted investigation, not an AGY-reviewed route. Existing production/test behavior, transport-control preparation, GPU work, measurement contracts, thresholds and spending approvals remain unchanged.
+
+### Completed plan: one bounded existing-evidence CPU diagnosis
+
+**Goal:** determine what the existing measurements can actually establish for the long deterministic CP2 e2e path, then identify one justified next action. Keep the S4096/CP2/PP4/world8 target, the CP1 control, compute<=5% and step<=10% objectives, all historical negatives and the current approval state unchanged.
+
+1. **B clock-method diagnosis.** Use the retained96 endpoints and their existing marker constraints, without native extraction or SQLite rescans. Decompose the bounds into host mapping, marker extent, training/drift envelope and held-out slack. Map the bounds to the actual hold, overlap and isolation predicates. Test whether any tighter proposed conclusion follows from the retained constraints and declared assumptions; a wide observation is neither a proved clock fault nor permission to remove a guard. Completion: a source/quantity table, the mathematical justification or counterexample for any candidate, and explicit limits for unobserved facts. Do not select a replacement clock ceiling or change the original verdict.
+2. **Actual e2e gap inventory, independent of step1.** Inspect only current long-case consumer paths and existing A/F031 evidence. Classify each remaining need as already established, a demonstrated interface issue, a correct provenance refusal, or a missing measurement. Do not redo allocation registration, accepted suites, or old source-rejection tests. A remains an evidence summary only, not control preparation. Completion: one table linking each missing quantity or rule to the e2e decision it affects and whether new hardware observation is necessary; no invented sensitivity width.
+3. **One disposition and stop.** Combine1 and2 into `measurement_method_diagnosis.md` for this confirmed execution. Either identify a mathematically justified, narrowly scoped candidate correction, or name the specific missing observation and why existing evidence cannot supply it. Report new assumptions and approval needs. Do not continue into source changes, another review campaign, a control specification or capture. Any method/contract change and any future hardware study requires its own explicit decision.
+
+**Dependency and result:** `{1,2} -> 3` completed in one bounded pass. All96 certificates and4880 probes reproduce; a conditional8,156–121,724ns model envelope is not independently validated precision. No arithmetic bug is demonstrated, and three of16 retained control triples have a separate necessary-condition obstruction. Current-path inventory identifies physical/qualification gaps, not a need to redo allocation registration or the already available recording selector. **Stop disposition:** retain the current contract and negative verdicts; any later conditional-method adoption needs a separate explicit decision and justified clock assumptions. No source repair, new control, review campaign or GPU continuation follows. Formal `05 -> {06,07} -> 08 -> 04` dependencies remain intact; diagnosis completion does not pass Ticket05 or CP2 accuracy.
 
 Authoritative frontier: [ticket 05](tickets/05-long-cp-fit-and-pilot.md), currently **5/9 criteria verified**; dependency graph remains `05 -> {06, 07} -> 08 -> 04`.
 

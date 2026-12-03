@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | User confirmed execution of the agreed CPU-only diagnosis; existing-source analysis and diagnostic outputs are authorized, with no production repair, A control or GPU work. |
+| 2026-12-03 | Recorded the AGY timeout and the user's agreement to a CPU-only next-step plan on the lead's evidence; no implementation or new capture is authorized. |
 | 2026-12-03 | User chose no additional Track A capture/control preparation; preserve its negative result and leave Criterion 6/spending unpassed. |
 | 2026-12-03 | Recorded resumption from A/B/C checkpoints, explicit non-force publication authorization, and the subsequent switch to direct general-purpose subagents for execution/review. |
 | 2026-11-27 | Recorded the user's adoption of the judging rule for strict replay (memory pilot on the default kernel without gradient equality; numerical qualification on the deterministic kernel if a probe confirms it; no substitution between the two), and the lead decisions that follow review `c08c7635`. |
@@ -814,3 +816,31 @@ User answer:
 > 暂不追加采集
 
 The selected option explicitly means retaining the verified negative result and **not preparing another transport control**. No new A control/capture or gated substitute is authorized. Criterion 6 and the dependent spending gate remain unpassed; do not close them, lower their thresholds or substitute the extrapolated0.39ms. Preserve the completed proposal as historical investigation, not an active implementation plan. Independent already-running B measurement review and C/F031 integration review/closeout continue. The lead has committed to no new GPU work in this closeout.
+
+### [Original Request] Independent next-step discussion, 2026-12-03
+
+The user explicitly invoked `/data/ycfeng/codex-home/skills/agy-review/SKILL.md`, then requested:
+
+> 探讨分析下一步，达成一致后将你的下一步计划输出给我，清晰简洁思路明确
+
+This authorizes a separate read-only AGY strategy review and discussion, followed by a clear plan after agreement. Use `/home/brainpp/.local/bin/agy --model gemini-4-carbon-high --mode plan --print` with no effort override, silent model fallback or automatic resubmission. This explicit review request supersedes the prior direct-subagent preference for this one review only. It does not authorize implementation, a new capture/control, a changed timing threshold or spending approval. The earlier no-additional-A-capture/control-preparation decision remains in force until explicitly changed. The lead's tentative CPU-first diagnosis route is a discussion option, not an agreed execution plan. Keep findings separate from established facts and obtain the material route decision before finalizing the next-step plan.
+
+### [Original Request] Follow-up route agreement, 2026-12-03
+
+After disclosure that AGY hit the lead's15-minute limit without a report, the lead asked:
+
+> 你同意先按上述 CPU-only 路线确定计划，还是要求先完成 AGY 独立审阅？
+
+The user selected:
+
+> 先确认 CPU 路线 (Recommended)
+
+The selected option explicitly said: “接受独立审阅尚未完成的限制，先确认上述仅使用现有证据的诊断范围，再输出计划；不立即实施或补采。”
+
+**Decision:** finalize one bounded CPU-only diagnosis plan using existing evidence. Its scope is B's clock-bound mathematics and actual downstream precision needs, together with an inventory of real e2e input/consumer gaps. A is summarized from existing evidence only; no transport-control specification, implementation or preparation resumes. The output must identify a justified candidate correction or a specific missing observation and then stop. Agreement is to the route and plan, not immediate execution, a model/threshold/measurement-contract change, source edits, GPU spending or another AGY invocation. The absence of independent AGY findings remains explicit.
+
+### [Original Request] Execute the agreed CPU-only diagnosis, 2026-12-03
+
+> 确认，继续
+
+The user confirms execution of the immediately preceding three-step plan: existing-evidence B clock-bound diagnosis and the actual e2e gap inventory in parallel, then one report and disposition. Narrow offline arithmetic and a reusable diagnostic script/new outputs are within scope. This does not authorize edits to existing production source or test behavior, a changed measurement contract/threshold, an A control specification or preparation, GPU work, formal capture, approval registration, or another AGY invocation. Preserve the existing five document edits and two new planning/review records; no accepted historical closure is reopened. Stop after the diagnosis and state any next action needing separate agreement.

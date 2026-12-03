@@ -1,0 +1,650 @@
+{
+  "purpose": "conditional offline arithmetic diagnosis; not formal acceptance or hardware calibration",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "platform": "Linux-5.10.25-nvidia-gpu-x86_64-with-glibc2.35",
+  "script": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analysis_calibration_bounds.py",
+    "sha256": "d302d089a7213cbbab301edc686633bdc96b7b11b915666a1f33201ce5d73a52"
+  },
+  "clock_source": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/cp_p2p_protocol.py",
+    "sha256": "a84e9ea3bc953b709a8ffae4051bcdabbb07d49529029c9046d8fb09a72cc722",
+    "drift_ppm": 500
+  },
+  "manifest": {
+    "path": "/data/ycfeng/tmp/calibration_20261203cal02/analysis/analysis_artifacts.sha256",
+    "sha256": "ae3e4386f8f27d4c78b14dd151547722ff326dd86a76a439e2193ef3356b632a",
+    "entries": 39
+  },
+  "authenticated_inputs": {
+    "measurements": {
+      "path": "/data/ycfeng/tmp/calibration_20261203cal02/analysis/calibration_measurements_20261203cal02.json",
+      "sha256": "737c223a57884713682034f4d10dd849dc12e89f5fd3e62d76f2a29e7f710085",
+      "bytes": 142945
+    },
+    "constraints": {
+      "path": "/data/ycfeng/tmp/calibration_20261203cal02/analysis/calibration_marker_constraints_20261203cal02.json",
+      "sha256": "221314f8df496cac6f9e204d05bd8060e10a05b36e77a858a8aae2efb322e981",
+      "bytes": 2981958
+    },
+    "witness": {
+      "path": "/data/ycfeng/tmp/calibration_20261203cal02/analysis/target_dense_te_cp2_s4096_pp4_det_late_peer_witness_20261203cal02.json",
+      "sha256": "d3fe0cd08d2e5bbb19c622887589407d850894f48c3a448534aae9f349bcd9c6",
+      "bytes": 14505824
+    },
+    "previous_diagnosis": {
+      "path": "/data/ycfeng/tmp/calibration_20261203cal02/analysis/calibration_clock_bound_diagnosis_20261203cal02.json",
+      "sha256": "e357f4c750af852d1b2266ba44e61bc8834454e6d406d181d5a30077b087c11d",
+      "bytes": 2089
+    }
+  },
+  "counts": {
+    "endpoints": 96,
+    "endpoint_timestamps": 6720,
+    "all_probes": 4880,
+    "training_probes": 2488,
+    "held_probes": 2392,
+    "original_held_consistent": 2392,
+    "held_overlapping_both_training_intervals": 2392,
+    "held_containing_both_training_intervals": 223,
+    "held_inside_both_training_intervals": 1364,
+    "held_zero_slack": 1368,
+    "held_containing_zero": 2392,
+    "endpoints_with_joint_zero_residual_witness": 96,
+    "endpoints_with_projected_constant_minus_and_plus_2000_ns": 96,
+    "endpoints_with_some_held_interval_inside_both_training_intervals": 92,
+    "dominant_mixed_terms": {
+      "held_slack": 94,
+      "training_cone": 2
+    },
+    "mixed_winning_sides": {
+      "upper": 49,
+      "lower": 47
+    },
+    "original_mixed_exceeds_1000_ns": 96,
+    "conditional_mixed_exceeds_1000_ns": 96,
+    "original_mixed_exceeds_250000_ns": 37,
+    "conditional_mixed_exceeds_250000_ns": 0
+  },
+  "distributions": {
+    "host_offset_width_ns": {
+      "count": 96,
+      "min": 4386,
+      "median": 6194.5,
+      "p90_nearest_rank": 9726,
+      "p95_nearest_rank": 11018,
+      "max": 12845
+    },
+    "host_sampler_width_ns": {
+      "count": 96,
+      "min": 1082,
+      "median": 1980.5,
+      "p90_nearest_rank": 5123,
+      "p95_nearest_rank": 6814,
+      "max": 7761
+    },
+    "issuer_translation_width_ns": {
+      "count": 96,
+      "min": 2985,
+      "median": 4110.0,
+      "p90_nearest_rank": 5454,
+      "p95_nearest_rank": 5932,
+      "max": 6644
+    },
+    "issuer_nvtx_width_ns": {
+      "count": 96,
+      "min": 1610,
+      "median": 2598.5,
+      "p90_nearest_rank": 3561,
+      "p95_nearest_rank": 4099,
+      "max": 5066
+    },
+    "gpu_resolution_ns": {
+      "count": 96,
+      "min": 930,
+      "median": 2336.5,
+      "p90_nearest_rank": 4065,
+      "p95_nearest_rank": 4513,
+      "max": 57697
+    },
+    "pre_held_training_width_ns": {
+      "count": 96,
+      "min": 10946,
+      "median": 16309.0,
+      "p90_nearest_rank": 21286,
+      "p95_nearest_rank": 23766,
+      "max": 124932
+    },
+    "training_abs_envelope_ns": {
+      "count": 96,
+      "min": 7165,
+      "median": 10021.5,
+      "p90_nearest_rank": 12560,
+      "p95_nearest_rank": 15733,
+      "max": 64026
+    },
+    "held_added_to_scalar_mixed_ns": {
+      "count": 96,
+      "min": 0,
+      "median": 133337.5,
+      "p90_nearest_rank": 5552432,
+      "p95_nearest_rank": 24709623,
+      "max": 25506099
+    },
+    "host_gpu_error_ns": {
+      "count": 96,
+      "min": 10237,
+      "median": 145648.0,
+      "p90_nearest_rank": 5568961,
+      "p95_nearest_rank": 24722849,
+      "max": 25529564
+    },
+    "isolation_error_ns": {
+      "count": 96,
+      "min": 15066,
+      "median": 151530.0,
+      "p90_nearest_rank": 5581806,
+      "p95_nearest_rank": 24733265,
+      "max": 25540582
+    },
+    "conditional_host_gpu_error_ns": {
+      "count": 96,
+      "min": 8156,
+      "median": 12789.5,
+      "p90_nearest_rank": 16540,
+      "p95_nearest_rank": 18805,
+      "max": 121724
+    },
+    "conditional_isolation_error_ns": {
+      "count": 96,
+      "min": 12554,
+      "median": 18606.5,
+      "p90_nearest_rank": 25210,
+      "p95_nearest_rank": 29374,
+      "max": 126918
+    },
+    "held_slack_lower_ns": {
+      "count": 96,
+      "min": 0,
+      "median": 17237.5,
+      "p90_nearest_rank": 5552432,
+      "p95_nearest_rank": 24709623,
+      "max": 25515235
+    },
+    "held_slack_upper_ns": {
+      "count": 96,
+      "min": 0,
+      "median": 49498.5,
+      "p90_nearest_rank": 155987,
+      "p95_nearest_rank": 301279,
+      "max": 367375
+    },
+    "held_interval_width_ns": {
+      "count": 2392,
+      "min": 9498,
+      "median": 11846.0,
+      "p90_nearest_rank": 22593,
+      "p95_nearest_rank": 60585,
+      "max": 25534808
+    },
+    "all_marker_constant_residual_width_ns": {
+      "count": 96,
+      "min": 9328,
+      "median": 13543.0,
+      "p90_nearest_rank": 16632,
+      "p95_nearest_rank": 17531,
+      "max": 122804
+    },
+    "held_only_constant_residual_width_ns": {
+      "count": 96,
+      "min": 9328,
+      "median": 13551.0,
+      "p90_nearest_rank": 17052,
+      "p95_nearest_rank": 18299,
+      "max": 122804
+    },
+    "active_training_extreme_rate_allowance_ns": {
+      "count": 192,
+      "min": 43,
+      "median": 656.5,
+      "p90_nearest_rank": 2078,
+      "p95_nearest_rank": 3031,
+      "max": 16328
+    }
+  },
+  "worst_original_endpoint": {
+    "rank": 2,
+    "slot": 20,
+    "condition": "late-peer",
+    "role": "receiver",
+    "timestamp_count": 72,
+    "training_count": 6,
+    "held_count": 5,
+    "host_sampler_envelope_ns": [
+      29799535822427,
+      29799535828213
+    ],
+    "host_sampler_width_ns": 5786,
+    "issuer_translation_ns": [
+      -1950,
+      3282
+    ],
+    "issuer_translation_width_ns": 5232,
+    "issuer_nvtx_width_ns": 3561,
+    "host_offset_width_ns": 11018,
+    "marker_max_extent_ns": 2176,
+    "marker_export_rounding_ns": 1,
+    "raw_resolution_ns": 1,
+    "pre_held_training_envelope_ns": [
+      -12151,
+      21287
+    ],
+    "pre_held_training_width_ns": 33438,
+    "training_abs_envelope_ns": 21287,
+    "training_extreme_lower": {
+      "timestamp_ns": 48504133437,
+      "interval_ns": [
+        -12151,
+        7853
+      ],
+      "lower": {
+        "anchor": "api:train5",
+        "anchor_interval_ns": [
+          -9256,
+          4958
+        ],
+        "max_distance_ns": 5787525,
+        "rate_allowance_ns": 2894,
+        "raw_rounding_ns": 1,
+        "lower_ns": -12151,
+        "upper_ns": 7853
+      },
+      "upper": {
+        "anchor": "api:train5",
+        "anchor_interval_ns": [
+          -9256,
+          4958
+        ],
+        "max_distance_ns": 5787525,
+        "rate_allowance_ns": 2894,
+        "raw_rounding_ns": 1,
+        "lower_ns": -12151,
+        "upper_ns": 7853
+      }
+    },
+    "training_extreme_upper": {
+      "timestamp_ns": 48477265253,
+      "interval_ns": [
+        -10156,
+        21287
+      ],
+      "lower": {
+        "anchor": "api:train2",
+        "anchor_interval_ns": [
+          -9778,
+          21801
+        ],
+        "max_distance_ns": 752877,
+        "rate_allowance_ns": 377,
+        "raw_rounding_ns": 1,
+        "lower_ns": -10156,
+        "upper_ns": 22179
+      },
+      "upper": {
+        "anchor": "api:train5",
+        "anchor_interval_ns": [
+          -9256,
+          4958
+        ],
+        "max_distance_ns": 32655709,
+        "rate_allowance_ns": 16328,
+        "raw_rounding_ns": 1,
+        "lower_ns": -25585,
+        "upper_ns": 21287
+      }
+    },
+    "raw_only_held_slack_ns": [
+      25522328,
+      168530
+    ],
+    "mixed_winning_side": "lower",
+    "mixed_additive_contributions_ns": {
+      "training_cone": 12151,
+      "held_slack": 25515235,
+      "outer_marker_allowance": 2177,
+      "raw_rounding": 1
+    },
+    "dominant_mixed_term": "held_slack",
+    "held_added_to_scalar_mixed_ns": 25506099,
+    "conditional_residual_ns": [
+      -14328,
+      23464
+    ],
+    "conditional_host_gpu_error_ns": 23465,
+    "conditional_isolation_error_ns": 34483,
+    "all_marker_constant_residual_interval_ns": [
+      -8666,
+      4744
+    ],
+    "held_only_constant_residual_interval_ns": [
+      -8666,
+      4744
+    ],
+    "held_containing_both_training_intervals": 1,
+    "held_inside_both_training_intervals": 2,
+    "held_zero_slack_count": 2,
+    "held_max_slack_markers": [
+      [
+        "held3"
+      ],
+      [
+        "held4"
+      ]
+    ],
+    "host_offset_ns": [
+      29799535820477,
+      29799535831495
+    ],
+    "residual_ns": [
+      -25529563,
+      23485
+    ],
+    "held_slack_ns": [
+      25515235,
+      21
+    ],
+    "drift_ppm": 500,
+    "gpu_resolution_ns": 2177,
+    "same_device_error_ns": 2177,
+    "host_gpu_error_ns": 25529564,
+    "isolation_error_ns": 25540582
+  },
+  "worst_conditional_endpoint": {
+    "rank": 4,
+    "slot": 11,
+    "condition": "undisturbed",
+    "role": "peer",
+    "timestamp_count": 70,
+    "training_count": 6,
+    "held_count": 5,
+    "host_sampler_envelope_ns": [
+      29800344005676,
+      29800344007635
+    ],
+    "host_sampler_width_ns": 1959,
+    "issuer_translation_ns": [
+      -1601,
+      1634
+    ],
+    "issuer_translation_width_ns": 3235,
+    "issuer_nvtx_width_ns": 1990,
+    "host_offset_width_ns": 5194,
+    "marker_max_extent_ns": 57696,
+    "marker_export_rounding_ns": 1,
+    "raw_resolution_ns": 1,
+    "pre_held_training_envelope_ns": [
+      -64026,
+      60906
+    ],
+    "pre_held_training_width_ns": 124932,
+    "training_abs_envelope_ns": 64026,
+    "training_extreme_lower": {
+      "timestamp_ns": 46984783125,
+      "interval_ns": [
+        -64026,
+        60906
+      ],
+      "lower": {
+        "anchor": "api:train2",
+        "anchor_interval_ns": [
+          -63473,
+          69513
+        ],
+        "max_distance_ns": 1102920,
+        "rate_allowance_ns": 552,
+        "raw_rounding_ns": 1,
+        "lower_ns": -64026,
+        "upper_ns": 70066
+      },
+      "upper": {
+        "anchor": "api:train0",
+        "anchor_interval_ns": [
+          -65091,
+          60010
+        ],
+        "max_distance_ns": 1788200,
+        "rate_allowance_ns": 895,
+        "raw_rounding_ns": 1,
+        "lower_ns": -65987,
+        "upper_ns": 60906
+      }
+    },
+    "training_extreme_upper": {
+      "timestamp_ns": 46984783125,
+      "interval_ns": [
+        -64026,
+        60906
+      ],
+      "lower": {
+        "anchor": "api:train2",
+        "anchor_interval_ns": [
+          -63473,
+          69513
+        ],
+        "max_distance_ns": 1102920,
+        "rate_allowance_ns": 552,
+        "raw_rounding_ns": 1,
+        "lower_ns": -64026,
+        "upper_ns": 70066
+      },
+      "upper": {
+        "anchor": "api:train0",
+        "anchor_interval_ns": [
+          -65091,
+          60010
+        ],
+        "max_distance_ns": 1788200,
+        "rate_allowance_ns": 895,
+        "raw_rounding_ns": 1,
+        "lower_ns": -65987,
+        "upper_ns": 60906
+      }
+    },
+    "raw_only_held_slack_ns": [
+      1703490,
+      163451
+    ],
+    "mixed_winning_side": "lower",
+    "mixed_additive_contributions_ns": {
+      "training_cone": 64026,
+      "held_slack": 1702746,
+      "outer_marker_allowance": 57697,
+      "raw_rounding": 1
+    },
+    "dominant_mixed_term": "held_slack",
+    "held_added_to_scalar_mixed_ns": 1702746,
+    "conditional_residual_ns": [
+      -121723,
+      118603
+    ],
+    "conditional_host_gpu_error_ns": 121724,
+    "conditional_isolation_error_ns": 126918,
+    "all_marker_constant_residual_interval_ns": [
+      -62908,
+      59896
+    ],
+    "held_only_constant_residual_interval_ns": [
+      -62908,
+      59896
+    ],
+    "held_containing_both_training_intervals": 1,
+    "held_inside_both_training_intervals": 2,
+    "held_zero_slack_count": 2,
+    "held_max_slack_markers": [
+      [
+        "held3"
+      ],
+      [
+        "held2"
+      ]
+    ],
+    "host_offset_ns": [
+      29800344004075,
+      29800344009269
+    ],
+    "residual_ns": [
+      -1824469,
+      174303
+    ],
+    "held_slack_ns": [
+      1702746,
+      55700
+    ],
+    "drift_ppm": 500,
+    "gpu_resolution_ns": 57697,
+    "same_device_error_ns": 57697,
+    "host_gpu_error_ns": 1824470,
+    "isolation_error_ns": 1829664
+  },
+  "weak_interval_counterexample": {
+    "probe": {
+      "rank": 2,
+      "slot": 20,
+      "name": "held3",
+      "condition": "late-peer",
+      "gpu_ns": [
+        48504134972,
+        48504135900
+      ],
+      "raw_constraint_ns": [
+        -25536976,
+        16472
+      ],
+      "api_constraint_ns": [
+        -25527385,
+        7423
+      ],
+      "intersection_ns": [
+        -25527385,
+        7423
+      ],
+      "width_ns": 25534808,
+      "training_at_start_ns": [
+        -12150,
+        7852
+      ],
+      "training_at_end_ns": [
+        -12150,
+        7852
+      ],
+      "original_consistency": true,
+      "overlaps_both_training_intervals": true,
+      "contains_both_training_intervals": false,
+      "inside_both_training_intervals": false,
+      "slack_ns": [
+        25515235,
+        0
+      ],
+      "contains_zero": true,
+      "gpu_extent_ns": 928,
+      "api_bracket_width_ns": 25531382,
+      "raw_bracket_width_ns": 25545643,
+      "launch_to_gpu_start_ns": 25525208,
+      "gpu_end_to_fence_return_ns": 5246
+    },
+    "possible_values_in_this_interval_ns": [
+      0,
+      -25000000
+    ],
+    "limitation": "Both values fit this held interval alone; -25ms violates the training/drift cone. Neither is an observed residual."
+  },
+  "per_condition": {
+    "late-peer": {
+      "host_gpu_error_ns": {
+        "count": 32,
+        "min": 17139,
+        "median": 630333.5,
+        "p90_nearest_rank": 24837902,
+        "p95_nearest_rank": 25161939,
+        "max": 25529564
+      },
+      "conditional_host_gpu_error_ns": {
+        "count": 32,
+        "min": 8299,
+        "median": 12715.0,
+        "p90_nearest_rank": 16529,
+        "p95_nearest_rank": 20868,
+        "max": 23465
+      },
+      "held_added_to_scalar_mixed_ns": {
+        "count": 32,
+        "min": 8840,
+        "median": 618641.5,
+        "p90_nearest_rank": 24820851,
+        "p95_nearest_rank": 25150898,
+        "max": 25506099
+      }
+    },
+    "sham": {
+      "host_gpu_error_ns": {
+        "count": 32,
+        "min": 10237,
+        "median": 136903.0,
+        "p90_nearest_rank": 1318427,
+        "p95_nearest_rank": 1661908,
+        "max": 1742164
+      },
+      "conditional_host_gpu_error_ns": {
+        "count": 32,
+        "min": 8156,
+        "median": 12496.5,
+        "p90_nearest_rank": 16333,
+        "p95_nearest_rank": 16727,
+        "max": 22461
+      },
+      "held_added_to_scalar_mixed_ns": {
+        "count": 32,
+        "min": 0,
+        "median": 125101.0,
+        "p90_nearest_rank": 1303531,
+        "p95_nearest_rank": 1649732,
+        "max": 1728267
+      }
+    },
+    "undisturbed": {
+      "host_gpu_error_ns": {
+        "count": 32,
+        "min": 11744,
+        "median": 140191.5,
+        "p90_nearest_rank": 1433433,
+        "p95_nearest_rank": 1824470,
+        "max": 2454694
+      },
+      "conditional_host_gpu_error_ns": {
+        "count": 32,
+        "min": 8783,
+        "median": 13103.5,
+        "p90_nearest_rank": 16946,
+        "p95_nearest_rank": 18805,
+        "max": 121724
+      },
+      "held_added_to_scalar_mixed_ns": {
+        "count": 32,
+        "min": 904,
+        "median": 129060.0,
+        "p90_nearest_rank": 1414628,
+        "p95_nearest_rank": 1771572,
+        "max": 2440093
+      }
+    }
+  },
+  "necessary_predicates_summary": {
+    "control_endpoint_comparisons": 32,
+    "control_endpoint_obstructions_at_any_nonnegative_error": 3,
+    "max_control_landmark_difference_ns": 2546515,
+    "device_endpoints": 96,
+    "within_frozen_device_budget": 7,
+    "endpoints_with_pair_margin_above_twice_recorded_device_error": 0,
+    "eligible_endpoints_with_such_pair": 0
+  }
+}
