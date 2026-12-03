@@ -1,0 +1,6509 @@
+{
+  "purpose": "native-late-peer-calibration",
+  "policy_eligible": false,
+  "witness_file_sha256": "d3fe0cd08d2e5bbb19c622887589407d850894f48c3a448534aae9f349bcd9c6",
+  "witness_seal": "02bedfad5f88039d78bc16be20b10afbdc2674970eecc3cf7ade651801fa7c82",
+  "extraction_recompute_equal": true,
+  "planned_slots": 48,
+  "observed_slots": 48,
+  "expected_endpoints": 96,
+  "observed_endpoints": 96,
+  "device_owned_endpoints": 96,
+  "mixed_certificates": 96,
+  "unresolved_count": 0,
+  "calibration_refusal_count": 0,
+  "same_device_error": {
+    "count": 96,
+    "min_ns": 930,
+    "median_ns": 2336.5,
+    "max_ns": 57697,
+    "at_most_1000ns": 7,
+    "at_most_provisional_250000ns": 96
+  },
+  "host_gpu_error": {
+    "count": 96,
+    "min_ns": 10237,
+    "median_ns": 145648.0,
+    "max_ns": 25529564,
+    "at_most_1000ns": 0,
+    "at_most_provisional_250000ns": 59
+  },
+  "isolation_error": {
+    "count": 96,
+    "min_ns": 15066,
+    "median_ns": 151530.0,
+    "max_ns": 25540582,
+    "at_most_1000ns": 0,
+    "at_most_provisional_250000ns": 59
+  },
+  "held_slack_lower": {
+    "count": 96,
+    "min_ns": 0,
+    "median_ns": 17237.5,
+    "max_ns": 25515235
+  },
+  "held_slack_upper": {
+    "count": 96,
+    "min_ns": 0,
+    "median_ns": 49498.5,
+    "max_ns": 367375
+  },
+  "issuer_clock_bracket_width": {
+    "count": 96,
+    "min_ns": 1610,
+    "median_ns": 2598.5,
+    "max_ns": 5066
+  },
+  "host_offset_width": {
+    "count": 96,
+    "min_ns": 4386,
+    "median_ns": 6194.5,
+    "max_ns": 12845
+  },
+  "endpoint_stamp_total": 6720,
+  "per_condition": {
+    "undisturbed": {
+      "same_device_error": {
+        "count": 32,
+        "min_ns": 961,
+        "median_ns": 2561.5,
+        "max_ns": 57697,
+        "at_most_1000ns": 2,
+        "at_most_provisional_250000ns": 32
+      },
+      "host_gpu_error": {
+        "count": 32,
+        "min_ns": 11744,
+        "median_ns": 140191.5,
+        "max_ns": 2454694,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 24
+      },
+      "isolation_error": {
+        "count": 32,
+        "min_ns": 19360,
+        "median_ns": 145996.0,
+        "max_ns": 2461523,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 24
+      }
+    },
+    "late-peer": {
+      "same_device_error": {
+        "count": 32,
+        "min_ns": 930,
+        "median_ns": 2113.0,
+        "max_ns": 4065,
+        "at_most_1000ns": 2,
+        "at_most_provisional_250000ns": 32
+      },
+      "host_gpu_error": {
+        "count": 32,
+        "min_ns": 17139,
+        "median_ns": 630333.5,
+        "max_ns": 25529564,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 15
+      },
+      "isolation_error": {
+        "count": 32,
+        "min_ns": 22701,
+        "median_ns": 636928.0,
+        "max_ns": 25540582,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 15
+      }
+    },
+    "sham": {
+      "same_device_error": {
+        "count": 32,
+        "min_ns": 930,
+        "median_ns": 2272.5,
+        "max_ns": 4897,
+        "at_most_1000ns": 3,
+        "at_most_provisional_250000ns": 32
+      },
+      "host_gpu_error": {
+        "count": 32,
+        "min_ns": 10237,
+        "median_ns": 136903.0,
+        "max_ns": 1742164,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 20
+      },
+      "isolation_error": {
+        "count": 32,
+        "min_ns": 15066,
+        "median_ns": 142078.5,
+        "max_ns": 1748336,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 20
+      }
+    }
+  },
+  "ranks": {
+    "0": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "receiver": 6,
+        "peer": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 993,
+        "median_ns": 1297.0,
+        "max_ns": 3905,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 13371,
+        "median_ns": 55735.5,
+        "max_ns": 24837902,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 8
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 19537,
+        "median_ns": 62894.5,
+        "max_ns": 24844632,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 8
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 5001,
+        "median_ns": 6363.0,
+        "max_ns": 11915
+      },
+      "training_markers": 323,
+      "held_out_markers": 311,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "device_uuid": "d3f2588c-916a-7a22-4883-cf3852533fbe",
+      "pid": 930,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "1": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "peer": 6,
+        "receiver": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 930,
+        "median_ns": 2737.5,
+        "max_ns": 4385,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 42918,
+        "median_ns": 945862.5,
+        "max_ns": 25161939,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 5
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 48830,
+        "median_ns": 952612.0,
+        "max_ns": 25169373,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 5
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 5403,
+        "median_ns": 6485.5,
+        "max_ns": 8056
+      },
+      "training_markers": 293,
+      "held_out_markers": 281,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "device_uuid": "e87f8ef0-b5b7-31a5-f80e-3881e3cb974d",
+      "pid": 889,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "2": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "receiver": 6,
+        "peer": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 961,
+        "median_ns": 1313.0,
+        "max_ns": 3617,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 21982,
+        "median_ns": 107520.0,
+        "max_ns": 25529564,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 10
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 29315,
+        "median_ns": 113252.5,
+        "max_ns": 25540582,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 10
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 5490,
+        "median_ns": 6860.5,
+        "max_ns": 11018
+      },
+      "training_markers": 312,
+      "held_out_markers": 300,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "device_uuid": "ae5dd5cf-6e5a-80da-20a2-a724b4fe5348",
+      "pid": 913,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "3": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "peer": 6,
+        "receiver": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 993,
+        "median_ns": 3201.5,
+        "max_ns": 5249,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 22340,
+        "median_ns": 291935.0,
+        "max_ns": 6656327,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 6
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 27909,
+        "median_ns": 298591.0,
+        "max_ns": 6667275,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 6
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 5368,
+        "median_ns": 6314.5,
+        "max_ns": 10948
+      },
+      "training_markers": 307,
+      "held_out_markers": 295,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "device_uuid": "449153eb-8ad1-cd49-a128-ddb3b5eaab71",
+      "pid": 940,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "4": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "receiver": 6,
+        "peer": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 930,
+        "median_ns": 2833.0,
+        "max_ns": 57697,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 16976,
+        "median_ns": 88545.5,
+        "max_ns": 5568961,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 9
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 21904,
+        "median_ns": 93676.5,
+        "max_ns": 5581806,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 9
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 4398,
+        "median_ns": 5268.0,
+        "max_ns": 12845
+      },
+      "training_markers": 314,
+      "held_out_markers": 302,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "device_uuid": "ad365c00-ce58-f07f-3aea-d0e9e5e3dc5f",
+      "pid": 937,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "5": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "peer": 6,
+        "receiver": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 961,
+        "median_ns": 2561.0,
+        "max_ns": 4193,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 21763,
+        "median_ns": 151296.0,
+        "max_ns": 5394435,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 8
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 26149,
+        "median_ns": 156798.5,
+        "max_ns": 5405206,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 8
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 4386,
+        "median_ns": 5764.5,
+        "max_ns": 10771
+      },
+      "training_markers": 313,
+      "held_out_markers": 301,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "device_uuid": "7466ba4a-2ffd-6428-94af-c13cfb38b050",
+      "pid": 926,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "6": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "receiver": 6,
+        "peer": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 993,
+        "median_ns": 3153.0,
+        "max_ns": 5601,
+        "at_most_1000ns": 1,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 38237,
+        "median_ns": 1246679.0,
+        "max_ns": 24936505,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 3
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 43743,
+        "median_ns": 1256166.0,
+        "max_ns": 24942195,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 3
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 5203,
+        "median_ns": 6195.0,
+        "max_ns": 11717
+      },
+      "training_markers": 308,
+      "held_out_markers": 296,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "device_uuid": "8837cfe7-6171-4d74-502b-f1e20487b526",
+      "pid": 934,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 11,
+        "classified": 1
+      }
+    },
+    "7": {
+      "expected_endpoints": 12,
+      "observed_endpoints": 12,
+      "conditions": {
+        "undisturbed": 4,
+        "late-peer": 4,
+        "sham": 4
+      },
+      "roles": {
+        "peer": 6,
+        "receiver": 6
+      },
+      "same_device_error": {
+        "count": 12,
+        "min_ns": 1057,
+        "median_ns": 1617.0,
+        "max_ns": 3169,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 12
+      },
+      "host_gpu_error": {
+        "count": 12,
+        "min_ns": 10237,
+        "median_ns": 94472.5,
+        "max_ns": 5639536,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 10
+      },
+      "isolation_error": {
+        "count": 12,
+        "min_ns": 15066,
+        "median_ns": 101552.5,
+        "max_ns": 5649605,
+        "at_most_1000ns": 0,
+        "at_most_provisional_250000ns": 10
+      },
+      "host_offset_width": {
+        "count": 12,
+        "min_ns": 4413,
+        "median_ns": 5642.5,
+        "max_ns": 10069
+      },
+      "training_markers": 318,
+      "held_out_markers": 306,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "device_uuid": "a8d4880e-e812-0b48-534b-ce235be1c837",
+      "pid": 922,
+      "trial_refusals": {
+        "host/device clock error exceeds budget": 2
+      },
+      "endpoint_refusals": {
+        "missing or over-budget same-device calibration": 12
+      }
+    }
+  },
+  "marker_groups": {
+    "training": {
+      "gpu_extent_ns": {
+        "count": 2488,
+        "min_ns": 895,
+        "median_ns": 927.0,
+        "max_ns": 5248
+      },
+      "api_bracket_width_ns": {
+        "count": 2488,
+        "min_ns": 8122,
+        "median_ns": 9777.0,
+        "max_ns": 25261224
+      },
+      "raw_bracket_width_ns": {
+        "count": 2488,
+        "min_ns": 9750,
+        "median_ns": 12320.5,
+        "max_ns": 41146086
+      },
+      "launch_to_gpu_start_ns": {
+        "count": 2488,
+        "min_ns": 4960,
+        "median_ns": 6318.0,
+        "max_ns": 25245138
+      },
+      "gpu_end_to_fence_return_ns": {
+        "count": 2488,
+        "min_ns": 2223,
+        "median_ns": 2525.5,
+        "max_ns": 315377
+      },
+      "fence_duration_ns": {
+        "count": 2488,
+        "min_ns": 1748,
+        "median_ns": 4641.0,
+        "max_ns": 25253271
+      },
+      "causal_residual_constraint_lower": {
+        "count": 2488,
+        "min_ns": -25248147,
+        "median_ns": -8119.5,
+        "max_ns": -6264
+      },
+      "causal_residual_constraint_upper": {
+        "count": 2488,
+        "min_ns": 3190,
+        "median_ns": 4338.0,
+        "max_ns": 318322
+      }
+    },
+    "held_out": {
+      "gpu_extent_ns": {
+        "count": 2392,
+        "min_ns": 895,
+        "median_ns": 897.0,
+        "max_ns": 57696
+      },
+      "api_bracket_width_ns": {
+        "count": 2392,
+        "min_ns": 7990,
+        "median_ns": 9162.0,
+        "max_ns": 25531382
+      },
+      "raw_bracket_width_ns": {
+        "count": 2392,
+        "min_ns": 9478,
+        "median_ns": 10944.5,
+        "max_ns": 25545643
+      },
+      "launch_to_gpu_start_ns": {
+        "count": 2392,
+        "min_ns": 4815,
+        "median_ns": 5805.0,
+        "max_ns": 25525208
+      },
+      "gpu_end_to_fence_return_ns": {
+        "count": 2392,
+        "min_ns": 2184,
+        "median_ns": 2453.5,
+        "max_ns": 369943
+      },
+      "fence_duration_ns": {
+        "count": 2392,
+        "min_ns": 1752,
+        "median_ns": 4708.0,
+        "max_ns": 25518609
+      },
+      "causal_residual_constraint_lower": {
+        "count": 2392,
+        "min_ns": -25527385,
+        "median_ns": -7567.0,
+        "max_ns": -6043
+      },
+      "causal_residual_constraint_upper": {
+        "count": 2392,
+        "min_ns": 3157,
+        "median_ns": 4291.5,
+        "max_ns": 370968
+      }
+    }
+  },
+  "launch_names": {
+    "cudaLaunchKernel_v7000": 4880
+  },
+  "fence_names": {
+    "cudaStreamSynchronize_v3020": 4880
+  },
+  "failed_marker_api_results": 0,
+  "interventions": [
+    {
+      "receiver": 0,
+      "peer": 1,
+      "slots": [
+        0,
+        16,
+        32
+      ],
+      "delay_raw_ns": [
+        25061155,
+        25062537
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25096587,
+        25108834
+      ],
+      "remaining_interval_width_ns": 12247,
+      "baseline_opportunity_raw_ns": [
+        2083685,
+        2154896
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 0,
+      "peer": 1,
+      "slots": [
+        2,
+        18,
+        34
+      ],
+      "delay_raw_ns": [
+        25061137,
+        25062768
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25070075,
+        25079911
+      ],
+      "remaining_interval_width_ns": 9836,
+      "baseline_opportunity_raw_ns": [
+        1580304,
+        1610654
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 1,
+      "peer": 0,
+      "slots": [
+        1,
+        17,
+        33
+      ],
+      "delay_raw_ns": [
+        25065659,
+        25067114
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25081543,
+        25092335
+      ],
+      "remaining_interval_width_ns": 10792,
+      "baseline_opportunity_raw_ns": [
+        973364,
+        1954635
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 1,
+      "peer": 0,
+      "slots": [
+        3,
+        19,
+        35
+      ],
+      "delay_raw_ns": [
+        25066784,
+        25068069
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25099483,
+        25109699
+      ],
+      "remaining_interval_width_ns": 10216,
+      "baseline_opportunity_raw_ns": [
+        2157156,
+        2267241
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 2,
+      "peer": 3,
+      "slots": [
+        4,
+        20,
+        36
+      ],
+      "delay_raw_ns": [
+        25066665,
+        25068440
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25874671,
+        25886127
+      ],
+      "remaining_interval_width_ns": 11456,
+      "baseline_opportunity_raw_ns": [
+        1675606,
+        1722777
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 2,
+      "peer": 3,
+      "slots": [
+        6,
+        22,
+        38
+      ],
+      "delay_raw_ns": [
+        25059861,
+        25061285
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25064141,
+        25074565
+      ],
+      "remaining_interval_width_ns": 10424,
+      "baseline_opportunity_raw_ns": [
+        1662386,
+        1811843
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 3,
+      "peer": 2,
+      "slots": [
+        5,
+        21,
+        37
+      ],
+      "delay_raw_ns": [
+        25073995,
+        25076091
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25084921,
+        25095868
+      ],
+      "remaining_interval_width_ns": 10947,
+      "baseline_opportunity_raw_ns": [
+        2179003,
+        2438279
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 3,
+      "peer": 2,
+      "slots": [
+        7,
+        23,
+        39
+      ],
+      "delay_raw_ns": [
+        25061315,
+        25063177
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25093842,
+        25104639
+      ],
+      "remaining_interval_width_ns": 10797,
+      "baseline_opportunity_raw_ns": [
+        1593288,
+        1767986
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 4,
+      "peer": 5,
+      "slots": [
+        8,
+        24,
+        40
+      ],
+      "delay_raw_ns": [
+        25065722,
+        25067579
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25083604,
+        25096230
+      ],
+      "remaining_interval_width_ns": 12626,
+      "baseline_opportunity_raw_ns": [
+        1822059,
+        1971980
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 4,
+      "peer": 5,
+      "slots": [
+        10,
+        26,
+        42
+      ],
+      "delay_raw_ns": [
+        25057779,
+        25059618
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25065906,
+        25074245
+      ],
+      "remaining_interval_width_ns": 8339,
+      "baseline_opportunity_raw_ns": [
+        2041818,
+        2181344
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 5,
+      "peer": 4,
+      "slots": [
+        9,
+        25,
+        41
+      ],
+      "delay_raw_ns": [
+        25060256,
+        25061669
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25060358,
+        25070075
+      ],
+      "remaining_interval_width_ns": 9717,
+      "baseline_opportunity_raw_ns": [
+        1278929,
+        1621881
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 5,
+      "peer": 4,
+      "slots": [
+        11,
+        27,
+        43
+      ],
+      "delay_raw_ns": [
+        25058735,
+        25060175
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25082191,
+        25091822
+      ],
+      "remaining_interval_width_ns": 9631,
+      "baseline_opportunity_raw_ns": [
+        1599045,
+        1752440
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 6,
+      "peer": 7,
+      "slots": [
+        12,
+        28,
+        44
+      ],
+      "delay_raw_ns": [
+        25057024,
+        25058497
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25062493,
+        25073990
+      ],
+      "remaining_interval_width_ns": 11497,
+      "baseline_opportunity_raw_ns": [
+        1020482,
+        3489636
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 6,
+      "peer": 7,
+      "slots": [
+        14,
+        30,
+        46
+      ],
+      "delay_raw_ns": [
+        25061556,
+        25062846
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25071275,
+        25080325
+      ],
+      "remaining_interval_width_ns": 9050,
+      "baseline_opportunity_raw_ns": [
+        1100617,
+        2551430
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 7,
+      "peer": 6,
+      "slots": [
+        13,
+        29,
+        45
+      ],
+      "delay_raw_ns": [
+        25058663,
+        25060293
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25081969,
+        25090489
+      ],
+      "remaining_interval_width_ns": 8520,
+      "baseline_opportunity_raw_ns": [
+        1546978,
+        1806354
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    },
+    {
+      "receiver": 7,
+      "peer": 6,
+      "slots": [
+        15,
+        31,
+        47
+      ],
+      "delay_raw_ns": [
+        25121258,
+        25122692
+      ],
+      "remaining_at_receiver_post_raw_ns": [
+        25157100,
+        25167013
+      ],
+      "remaining_interval_width_ns": 9913,
+      "baseline_opportunity_raw_ns": [
+        1391465,
+        1475872
+      ],
+      "isolated": false,
+      "sham_passed": null,
+      "reason": "host/device clock error exceeds budget"
+    }
+  ],
+  "endpoints": [
+    {
+      "rank": 0,
+      "slot": 0,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1153,
+      "host_gpu_error_ns": 56739,
+      "isolation_error_ns": 63578,
+      "residual_ns": [
+        -11284,
+        56738
+      ],
+      "held_slack_ns": [
+        900,
+        51803
+      ],
+      "host_offset_ns": [
+        29800130208558,
+        29800130215397
+      ],
+      "host_offset_width_ns": 6839,
+      "endpoint_count": 70,
+      "span_ns": [
+        47095940786,
+        47099085291
+      ],
+      "anchor_count": 11,
+      "training_count": 11,
+      "held_out_count": 10,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 3197,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1420605,
+      "last_work_to_last_probe_ns": 528862
+    },
+    {
+      "rank": 0,
+      "slot": 1,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2625,
+      "host_gpu_error_ns": 13371,
+      "isolation_error_ns": 19537,
+      "residual_ns": [
+        -12645,
+        13370
+      ],
+      "held_slack_ns": [
+        179,
+        4989
+      ],
+      "host_offset_ns": [
+        29800130209261,
+        29800130215427
+      ],
+      "host_offset_width_ns": 6166,
+      "endpoint_count": 70,
+      "span_ns": [
+        47106250470,
+        47108190074
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2640,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 632767,
+      "last_work_to_last_probe_ns": 342463
+    },
+    {
+      "rank": 0,
+      "slot": 2,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1153,
+      "host_gpu_error_ns": 18246,
+      "isolation_error_ns": 23529,
+      "residual_ns": [
+        -9884,
+        18245
+      ],
+      "held_slack_ns": [
+        1025,
+        13037
+      ],
+      "host_offset_ns": [
+        29800130209812,
+        29800130215095
+      ],
+      "host_offset_width_ns": 5283,
+      "endpoint_count": 70,
+      "span_ns": [
+        47114589116,
+        47116656119
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2366,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 791710,
+      "last_work_to_last_probe_ns": 295263
+    },
+    {
+      "rank": 0,
+      "slot": 3,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3105,
+      "host_gpu_error_ns": 29590,
+      "isolation_error_ns": 34591,
+      "residual_ns": [
+        -18991,
+        29589
+      ],
+      "held_slack_ns": [
+        5929,
+        20644
+      ],
+      "host_offset_ns": [
+        29800130210343,
+        29800130215344
+      ],
+      "host_offset_width_ns": 5001,
+      "endpoint_count": 70,
+      "span_ns": [
+        47123006233,
+        47124916631
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2238,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 618750,
+      "last_work_to_last_probe_ns": 293279
+    },
+    {
+      "rank": 0,
+      "slot": 16,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3425,
+      "host_gpu_error_ns": 5668184,
+      "isolation_error_ns": 5680099,
+      "residual_ns": [
+        -5668183,
+        176854
+      ],
+      "held_slack_ns": [
+        5651938,
+        155987
+      ],
+      "host_offset_ns": [
+        29800130228315,
+        29800130240230
+      ],
+      "host_offset_width_ns": 11915,
+      "endpoint_count": 72,
+      "span_ns": [
+        47743079990,
+        47769275270
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2935,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 768094,
+      "last_work_to_last_probe_ns": 5913200
+    },
+    {
+      "rank": 0,
+      "slot": 17,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1377,
+      "host_gpu_error_ns": 136796,
+      "isolation_error_ns": 143356,
+      "residual_ns": [
+        -19922,
+        136795
+      ],
+      "held_slack_ns": [
+        10397,
+        131365
+      ],
+      "host_offset_ns": [
+        29800130231603,
+        29800130238163
+      ],
+      "host_offset_width_ns": 6560,
+      "endpoint_count": 76,
+      "span_ns": [
+        47775313084,
+        47804770088
+      ],
+      "anchor_count": 119,
+      "training_count": 119,
+      "held_out_count": 118,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 3190,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27710389,
+      "last_work_to_last_probe_ns": 339647
+    },
+    {
+      "rank": 0,
+      "slot": 18,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3905,
+      "host_gpu_error_ns": 24837902,
+      "isolation_error_ns": 24844632,
+      "residual_ns": [
+        -24837901,
+        144920
+      ],
+      "held_slack_ns": [
+        24820851,
+        130394
+      ],
+      "host_offset_ns": [
+        29800130232493,
+        29800130239223
+      ],
+      "host_offset_width_ns": 6730,
+      "endpoint_count": 72,
+      "span_ns": [
+        47811844728,
+        47837978639
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2206,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 680063,
+      "last_work_to_last_probe_ns": 5585873
+    },
+    {
+      "rank": 0,
+      "slot": 19,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1217,
+      "host_gpu_error_ns": 339091,
+      "isolation_error_ns": 346063,
+      "residual_ns": [
+        -20151,
+        339090
+      ],
+      "held_slack_ns": [
+        10632,
+        333987
+      ],
+      "host_offset_ns": [
+        29800130233805,
+        29800130240777
+      ],
+      "host_offset_width_ns": 6972,
+      "endpoint_count": 76,
+      "span_ns": [
+        47843700992,
+        47873135664
+      ],
+      "anchor_count": 121,
+      "training_count": 121,
+      "held_out_count": 120,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 3521,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27711543,
+      "last_work_to_last_probe_ns": 355263
+    },
+    {
+      "rank": 0,
+      "slot": 32,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 993,
+      "host_gpu_error_ns": 54732,
+      "isolation_error_ns": 62211,
+      "residual_ns": [
+        -11446,
+        54731
+      ],
+      "held_slack_ns": [
+        2372,
+        49406
+      ],
+      "host_offset_ns": [
+        29800130264948,
+        29800130272427
+      ],
+      "host_offset_width_ns": 7479,
+      "endpoint_count": 72,
+      "span_ns": [
+        48809892498,
+        48812122908
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 3754,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 843326,
+      "last_work_to_last_probe_ns": 380255
+    },
+    {
+      "rank": 0,
+      "slot": 33,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1441,
+      "host_gpu_error_ns": 48367,
+      "isolation_error_ns": 54456,
+      "residual_ns": [
+        -13989,
+        48366
+      ],
+      "held_slack_ns": [
+        2520,
+        41505
+      ],
+      "host_offset_ns": [
+        29800130265293,
+        29800130271382
+      ],
+      "host_offset_width_ns": 6089,
+      "endpoint_count": 72,
+      "span_ns": [
+        48819269719,
+        48821801146
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2903,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 912446,
+      "last_work_to_last_probe_ns": 601567
+    },
+    {
+      "rank": 0,
+      "slot": 34,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1025,
+      "host_gpu_error_ns": 28637,
+      "isolation_error_ns": 34406,
+      "residual_ns": [
+        -10145,
+        28636
+      ],
+      "held_slack_ns": [
+        292,
+        23476
+      ],
+      "host_offset_ns": [
+        29800130265953,
+        29800130271722
+      ],
+      "host_offset_width_ns": 5769,
+      "endpoint_count": 72,
+      "span_ns": [
+        48831391578,
+        48833665939
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2594,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 875550,
+      "last_work_to_last_probe_ns": 434015
+    },
+    {
+      "rank": 0,
+      "slot": 35,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1025,
+      "host_gpu_error_ns": 372475,
+      "isolation_error_ns": 377920,
+      "residual_ns": [
+        -11038,
+        372474
+      ],
+      "held_slack_ns": [
+        1331,
+        367375
+      ],
+      "host_offset_ns": [
+        29800130266366,
+        29800130271811
+      ],
+      "host_offset_width_ns": 5445,
+      "endpoint_count": 72,
+      "span_ns": [
+        48839905332,
+        48841889814
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          0
+        ]
+      ],
+      "sampler_tids": [
+        281490579524709
+      ],
+      "issuer_tid": 281490579522466,
+      "issuer_clock_bracket_width_ns": 2479,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 635423,
+      "last_work_to_last_probe_ns": 321919
+    },
+    {
+      "rank": 1,
+      "slot": 0,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3713,
+      "host_gpu_error_ns": 104691,
+      "isolation_error_ns": 112747,
+      "residual_ns": [
+        -22474,
+        104690
+      ],
+      "held_slack_ns": [
+        7759,
+        93865
+      ],
+      "host_offset_ns": [
+        29787163713008,
+        29787163721064
+      ],
+      "host_offset_width_ns": 8056,
+      "endpoint_count": 66,
+      "span_ns": [
+        60062432307,
+        60064955461
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 3878,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1118883,
+      "last_work_to_last_probe_ns": 387266
+    },
+    {
+      "rank": 1,
+      "slot": 1,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2498,
+      "host_gpu_error_ns": 843239,
+      "isolation_error_ns": 849957,
+      "residual_ns": [
+        -843238,
+        135057
+      ],
+      "held_slack_ns": [
+        830095,
+        121918
+      ],
+      "host_offset_ns": [
+        29787163713796,
+        29787163720514
+      ],
+      "host_offset_width_ns": 6718,
+      "endpoint_count": 66,
+      "span_ns": [
+        60071523625,
+        60073714665
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2751,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 700547,
+      "last_work_to_last_probe_ns": 386401
+    },
+    {
+      "rank": 1,
+      "slot": 2,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2369,
+      "host_gpu_error_ns": 142311,
+      "isolation_error_ns": 148137,
+      "residual_ns": [
+        -29428,
+        142310
+      ],
+      "held_slack_ns": [
+        15949,
+        134164
+      ],
+      "host_offset_ns": [
+        29787163714735,
+        29787163720561
+      ],
+      "host_offset_width_ns": 5826,
+      "endpoint_count": 66,
+      "span_ns": [
+        60079707036,
+        60082223232
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2751,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 843234,
+      "last_work_to_last_probe_ns": 488929
+    },
+    {
+      "rank": 1,
+      "slot": 3,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4385,
+      "host_gpu_error_ns": 71962,
+      "isolation_error_ns": 77658,
+      "residual_ns": [
+        -71961,
+        35418
+      ],
+      "held_slack_ns": [
+        55016,
+        22308
+      ],
+      "host_offset_ns": [
+        29787163714825,
+        29787163720521
+      ],
+      "host_offset_width_ns": 5696,
+      "endpoint_count": 66,
+      "span_ns": [
+        60087903914,
+        60090453973
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2403,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 624098,
+      "last_work_to_last_probe_ns": 1230020
+    },
+    {
+      "rank": 1,
+      "slot": 16,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 930,
+      "host_gpu_error_ns": 119629,
+      "isolation_error_ns": 127192,
+      "residual_ns": [
+        -11600,
+        119628
+      ],
+      "held_slack_ns": [
+        2237,
+        114992
+      ],
+      "host_offset_ns": [
+        29787163734616,
+        29787163742179
+      ],
+      "host_offset_width_ns": 7563,
+      "endpoint_count": 72,
+      "span_ns": [
+        60708338156,
+        60736849765
+      ],
+      "anchor_count": 107,
+      "training_count": 107,
+      "held_out_count": 106,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 3493,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27153545,
+      "last_work_to_last_probe_ns": 426721
+    },
+    {
+      "rank": 1,
+      "slot": 17,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1025,
+      "host_gpu_error_ns": 25161939,
+      "isolation_error_ns": 25169373,
+      "residual_ns": [
+        -25161938,
+        8348
+      ],
+      "held_slack_ns": [
+        25150898,
+        0
+      ],
+      "host_offset_ns": [
+        29787163736107,
+        29787163743541
+      ],
+      "host_offset_width_ns": 7434,
+      "endpoint_count": 68,
+      "span_ns": [
+        60743029804,
+        60769834899
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2521,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 661473,
+      "last_work_to_last_probe_ns": 6548946
+    },
+    {
+      "rank": 1,
+      "slot": 18,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3105,
+      "host_gpu_error_ns": 42918,
+      "isolation_error_ns": 48830,
+      "residual_ns": [
+        -27166,
+        42917
+      ],
+      "held_slack_ns": [
+        13576,
+        34005
+      ],
+      "host_offset_ns": [
+        29787163737788,
+        29787163743700
+      ],
+      "host_offset_width_ns": 5912,
+      "endpoint_count": 72,
+      "span_ns": [
+        60776508857,
+        60805443595
+      ],
+      "anchor_count": 121,
+      "training_count": 121,
+      "held_out_count": 120,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2821,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27630570,
+      "last_work_to_last_probe_ns": 830274
+    },
+    {
+      "rank": 1,
+      "slot": 19,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3969,
+      "host_gpu_error_ns": 1048486,
+      "isolation_error_ns": 1055267,
+      "residual_ns": [
+        -1048485,
+        37117
+      ],
+      "held_slack_ns": [
+        1032127,
+        25617
+      ],
+      "host_offset_ns": [
+        29787163738813,
+        29787163745594
+      ],
+      "host_offset_width_ns": 6781,
+      "endpoint_count": 68,
+      "span_ns": [
+        60811656474,
+        60838224650
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2481,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 778434,
+      "last_work_to_last_probe_ns": 1883045
+    },
+    {
+      "rank": 1,
+      "slot": 32,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1953,
+      "host_gpu_error_ns": 1661908,
+      "isolation_error_ns": 1669890,
+      "residual_ns": [
+        -1661907,
+        142225
+      ],
+      "held_slack_ns": [
+        1649732,
+        134951
+      ],
+      "host_offset_ns": [
+        29787163768969,
+        29787163776951
+      ],
+      "host_offset_width_ns": 7982,
+      "endpoint_count": 68,
+      "span_ns": [
+        61774387474,
+        61777470208
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 3562,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 796482,
+      "last_work_to_last_probe_ns": 1157379
+    },
+    {
+      "rank": 1,
+      "slot": 33,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2433,
+      "host_gpu_error_ns": 1742164,
+      "isolation_error_ns": 1748336,
+      "residual_ns": [
+        -1742163,
+        49675
+      ],
+      "held_slack_ns": [
+        1728267,
+        39902
+      ],
+      "host_offset_ns": [
+        29787163770055,
+        29787163776227
+      ],
+      "host_offset_width_ns": 6172,
+      "endpoint_count": 68,
+      "span_ns": [
+        61783338099,
+        61786991930
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2516,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1152035,
+      "last_work_to_last_probe_ns": 947586
+    },
+    {
+      "rank": 1,
+      "slot": 34,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3105,
+      "host_gpu_error_ns": 1631408,
+      "isolation_error_ns": 1636811,
+      "residual_ns": [
+        -1631407,
+        16704
+      ],
+      "held_slack_ns": [
+        1616136,
+        7016
+      ],
+      "host_offset_ns": [
+        29787163770960,
+        29787163776363
+      ],
+      "host_offset_width_ns": 5403,
+      "endpoint_count": 68,
+      "span_ns": [
+        61796197559,
+        61799096474
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2508,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 624770,
+      "last_work_to_last_probe_ns": 1208931
+    },
+    {
+      "rank": 1,
+      "slot": 35,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2977,
+      "host_gpu_error_ns": 1318427,
+      "isolation_error_ns": 1324680,
+      "residual_ns": [
+        -1318426,
+        125193
+      ],
+      "held_slack_ns": [
+        1303531,
+        115810
+      ],
+      "host_offset_ns": [
+        29787163770756,
+        29787163777009
+      ],
+      "host_offset_width_ns": 6253,
+      "endpoint_count": 68,
+      "span_ns": [
+        61804753226,
+        61807360848
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        171
+      ],
+      "model_streams": [
+        7,
+        27,
+        39
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          1
+        ]
+      ],
+      "sampler_tids": [
+        281489891658854
+      ],
+      "issuer_tid": 281489891656569,
+      "issuer_clock_bracket_width_ns": 2625,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 651330,
+      "last_work_to_last_probe_ns": 1159332
+    },
+    {
+      "rank": 2,
+      "slot": 4,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1057,
+      "host_gpu_error_ns": 23816,
+      "isolation_error_ns": 32134,
+      "residual_ns": [
+        -23815,
+        20961
+      ],
+      "held_slack_ns": [
+        14478,
+        15935
+      ],
+      "host_offset_ns": [
+        29799535796172,
+        29799535804490
+      ],
+      "host_offset_width_ns": 8318,
+      "endpoint_count": 70,
+      "span_ns": [
+        47730115092,
+        47732528386
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 5066,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1110074,
+      "last_work_to_last_probe_ns": 406238
+    },
+    {
+      "rank": 2,
+      "slot": 5,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1345,
+      "host_gpu_error_ns": 158123,
+      "isolation_error_ns": 164196,
+      "residual_ns": [
+        -18755,
+        158122
+      ],
+      "held_slack_ns": [
+        9155,
+        152297
+      ],
+      "host_offset_ns": [
+        29799535796775,
+        29799535802848
+      ],
+      "host_offset_width_ns": 6073,
+      "endpoint_count": 70,
+      "span_ns": [
+        47738946455,
+        47741087529
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 2865,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 679581,
+      "last_work_to_last_probe_ns": 376479
+    },
+    {
+      "rank": 2,
+      "slot": 6,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 961,
+      "host_gpu_error_ns": 138072,
+      "isolation_error_ns": 143855,
+      "residual_ns": [
+        -9018,
+        138071
+      ],
+      "held_slack_ns": [
+        236,
+        132329
+      ],
+      "host_offset_ns": [
+        29799535797141,
+        29799535802924
+      ],
+      "host_offset_width_ns": 5783,
+      "endpoint_count": 70,
+      "span_ns": [
+        47747396856,
+        47749616051
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 2734,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 860380,
+      "last_work_to_last_probe_ns": 350046
+    },
+    {
+      "rank": 2,
+      "slot": 7,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3617,
+      "host_gpu_error_ns": 58351,
+      "isolation_error_ns": 63841,
+      "residual_ns": [
+        -20294,
+        58350
+      ],
+      "held_slack_ns": [
+        6463,
+        47805
+      ],
+      "host_offset_ns": [
+        29799535797570,
+        29799535803060
+      ],
+      "host_offset_width_ns": 5490,
+      "endpoint_count": 70,
+      "span_ns": [
+        47755867088,
+        47757827763
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 2603,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 614078,
+      "last_work_to_last_probe_ns": 330206
+    },
+    {
+      "rank": 2,
+      "slot": 20,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2177,
+      "host_gpu_error_ns": 25529564,
+      "isolation_error_ns": 25540582,
+      "residual_ns": [
+        -25529563,
+        23485
+      ],
+      "held_slack_ns": [
+        25515235,
+        21
+      ],
+      "host_offset_ns": [
+        29799535820477,
+        29799535831495
+      ],
+      "host_offset_width_ns": 11018,
+      "endpoint_count": 72,
+      "span_ns": [
+        48477265253,
+        48504305180
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 3561,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 780989,
+      "last_work_to_last_probe_ns": 5614886
+    },
+    {
+      "rank": 2,
+      "slot": 21,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1281,
+      "host_gpu_error_ns": 69194,
+      "isolation_error_ns": 77275,
+      "residual_ns": [
+        -20511,
+        69193
+      ],
+      "held_slack_ns": [
+        10765,
+        63230
+      ],
+      "host_offset_ns": [
+        29799535821405,
+        29799535829486
+      ],
+      "host_offset_width_ns": 8081,
+      "endpoint_count": 76,
+      "span_ns": [
+        48510054064,
+        48539687522
+      ],
+      "anchor_count": 117,
+      "training_count": 117,
+      "held_out_count": 116,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 4276,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27735555,
+      "last_work_to_last_probe_ns": 461342
+    },
+    {
+      "rank": 2,
+      "slot": 22,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1921,
+      "host_gpu_error_ns": 24722849,
+      "isolation_error_ns": 24733265,
+      "residual_ns": [
+        -24722848,
+        80542
+      ],
+      "held_slack_ns": [
+        24709623,
+        70447
+      ],
+      "host_offset_ns": [
+        29799535822755,
+        29799535833171
+      ],
+      "host_offset_width_ns": 10416,
+      "endpoint_count": 72,
+      "span_ns": [
+        48546489970,
+        48572619080
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 3078,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 706557,
+      "last_work_to_last_probe_ns": 5582727
+    },
+    {
+      "rank": 2,
+      "slot": 23,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1249,
+      "host_gpu_error_ns": 21982,
+      "isolation_error_ns": 29315,
+      "residual_ns": [
+        -20192,
+        21981
+      ],
+      "held_slack_ns": [
+        10217,
+        16252
+      ],
+      "host_offset_ns": [
+        29799535824357,
+        29799535831690
+      ],
+      "host_offset_width_ns": 7333,
+      "endpoint_count": 76,
+      "span_ns": [
+        48578346570,
+        48608186102
+      ],
+      "anchor_count": 117,
+      "training_count": 117,
+      "held_out_count": 116,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 3820,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27885922,
+      "last_work_to_last_probe_ns": 488158
+    },
+    {
+      "rank": 2,
+      "slot": 36,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2049,
+      "host_gpu_error_ns": 22622,
+      "isolation_error_ns": 30711,
+      "residual_ns": [
+        -22621,
+        21291
+      ],
+      "held_slack_ns": [
+        10476,
+        12217
+      ],
+      "host_offset_ns": [
+        29799535852214,
+        29799535860303
+      ],
+      "host_offset_width_ns": 8089,
+      "endpoint_count": 72,
+      "span_ns": [
+        49446024317,
+        49448348546
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 4099,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 790844,
+      "last_work_to_last_probe_ns": 410495
+    },
+    {
+      "rank": 2,
+      "slot": 37,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1281,
+      "host_gpu_error_ns": 163322,
+      "isolation_error_ns": 169710,
+      "residual_ns": [
+        -11689,
+        163321
+      ],
+      "held_slack_ns": [
+        2190,
+        157344
+      ],
+      "host_offset_ns": [
+        29799535852918,
+        29799535859306
+      ],
+      "host_offset_width_ns": 6388,
+      "endpoint_count": 72,
+      "span_ns": [
+        49454974496,
+        49457108164
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 3062,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 718845,
+      "last_work_to_last_probe_ns": 383870
+    },
+    {
+      "rank": 2,
+      "slot": 38,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1025,
+      "host_gpu_error_ns": 148985,
+      "isolation_error_ns": 154923,
+      "residual_ns": [
+        -9808,
+        148984
+      ],
+      "held_slack_ns": [
+        291,
+        143714
+      ],
+      "host_offset_ns": [
+        29799535853266,
+        29799535859204
+      ],
+      "host_offset_width_ns": 5938,
+      "endpoint_count": 72,
+      "span_ns": [
+        49463491794,
+        49465805987
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 3032,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 878716,
+      "last_work_to_last_probe_ns": 376990
+    },
+    {
+      "rank": 2,
+      "slot": 39,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2753,
+      "host_gpu_error_ns": 76968,
+      "isolation_error_ns": 82650,
+      "residual_ns": [
+        -13193,
+        76967
+      ],
+      "held_slack_ns": [
+        948,
+        66872
+      ],
+      "host_offset_ns": [
+        29799535853550,
+        29799535859232
+      ],
+      "host_offset_width_ns": 5682,
+      "endpoint_count": 72,
+      "span_ns": [
+        49472076776,
+        49474148104
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          2
+        ]
+      ],
+      "sampler_tids": [
+        281490294312179
+      ],
+      "issuer_tid": 281490294309777,
+      "issuer_clock_bracket_width_ns": 2635,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 634333,
+      "last_work_to_last_probe_ns": 388446
+    },
+    {
+      "rank": 3,
+      "slot": 4,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3841,
+      "host_gpu_error_ns": 1317783,
+      "isolation_error_ns": 1325459,
+      "residual_ns": [
+        -1317782,
+        61313
+      ],
+      "held_slack_ns": [
+        1303013,
+        49492
+      ],
+      "host_offset_ns": [
+        29800308598236,
+        29800308605912
+      ],
+      "host_offset_width_ns": 7676,
+      "endpoint_count": 66,
+      "span_ns": [
+        46955574871,
+        46958489192
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 3336,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1128505,
+      "last_work_to_last_probe_ns": 356253
+    },
+    {
+      "rank": 3,
+      "slot": 5,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 5249,
+      "host_gpu_error_ns": 156191,
+      "isolation_error_ns": 163177,
+      "residual_ns": [
+        -156190,
+        99544
+      ],
+      "held_slack_ns": [
+        137386,
+        85262
+      ],
+      "host_offset_ns": [
+        29800308598947,
+        29800308605933
+      ],
+      "host_offset_width_ns": 6986,
+      "endpoint_count": 66,
+      "span_ns": [
+        46964465353,
+        46967154255
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 3151,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 671868,
+      "last_work_to_last_probe_ns": 1147416
+    },
+    {
+      "rank": 3,
+      "slot": 6,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 993,
+      "host_gpu_error_ns": 182391,
+      "isolation_error_ns": 189332,
+      "residual_ns": [
+        -10319,
+        182390
+      ],
+      "held_slack_ns": [
+        1246,
+        176934
+      ],
+      "host_offset_ns": [
+        29800308599261,
+        29800308606202
+      ],
+      "host_offset_width_ns": 6941,
+      "endpoint_count": 66,
+      "span_ns": [
+        46974383194,
+        46977020184
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 3153,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1041210,
+      "last_work_to_last_probe_ns": 376093
+    },
+    {
+      "rank": 3,
+      "slot": 7,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3969,
+      "host_gpu_error_ns": 156509,
+      "isolation_error_ns": 162767,
+      "residual_ns": [
+        -15606,
+        156508
+      ],
+      "held_slack_ns": [
+        788,
+        145230
+      ],
+      "host_offset_ns": [
+        29800308599646,
+        29800308605904
+      ],
+      "host_offset_width_ns": 6258,
+      "endpoint_count": 66,
+      "span_ns": [
+        46983558388,
+        46985766906
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2753,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 738236,
+      "last_work_to_last_probe_ns": 388062
+    },
+    {
+      "rank": 3,
+      "slot": 20,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1729,
+      "host_gpu_error_ns": 111328,
+      "isolation_error_ns": 117557,
+      "residual_ns": [
+        -111327,
+        104797
+      ],
+      "held_slack_ns": [
+        101692,
+        98423
+      ],
+      "host_offset_ns": [
+        29800308623752,
+        29800308629981
+      ],
+      "host_offset_width_ns": 6229,
+      "endpoint_count": 72,
+      "span_ns": [
+        47705173285,
+        47732524491
+      ],
+      "anchor_count": 114,
+      "training_count": 114,
+      "held_out_count": 113,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2738,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 26068026,
+      "last_work_to_last_probe_ns": 319453
+    },
+    {
+      "rank": 3,
+      "slot": 21,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3009,
+      "host_gpu_error_ns": 6656327,
+      "isolation_error_ns": 6667275,
+      "residual_ns": [
+        -6656326,
+        22953
+      ],
+      "held_slack_ns": [
+        6640782,
+        10899
+      ],
+      "host_offset_ns": [
+        29800308623045,
+        29800308633993
+      ],
+      "host_offset_width_ns": 10948,
+      "endpoint_count": 68,
+      "span_ns": [
+        47738699056,
+        47765307310
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2118,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 779707,
+      "last_work_to_last_probe_ns": 6840820
+    },
+    {
+      "rank": 3,
+      "slot": 22,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3201,
+      "host_gpu_error_ns": 22340,
+      "isolation_error_ns": 27909,
+      "residual_ns": [
+        -16973,
+        22339
+      ],
+      "held_slack_ns": [
+        4590,
+        13009
+      ],
+      "host_offset_ns": [
+        29800308626504,
+        29800308632073
+      ],
+      "host_offset_width_ns": 5569,
+      "endpoint_count": 72,
+      "span_ns": [
+        47772247157,
+        47800839485
+      ],
+      "anchor_count": 121,
+      "training_count": 121,
+      "held_out_count": 120,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2760,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27232274,
+      "last_work_to_last_probe_ns": 305150
+    },
+    {
+      "rank": 3,
+      "slot": 23,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3202,
+      "host_gpu_error_ns": 921576,
+      "isolation_error_ns": 927793,
+      "residual_ns": [
+        -921575,
+        66528
+      ],
+      "held_slack_ns": [
+        907712,
+        56588
+      ],
+      "host_offset_ns": [
+        29800308627150,
+        29800308633367
+      ],
+      "host_offset_width_ns": 6217,
+      "endpoint_count": 68,
+      "span_ns": [
+        47807040580,
+        47833747833
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2417,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 855387,
+      "last_work_to_last_probe_ns": 1206968
+    },
+    {
+      "rank": 3,
+      "slot": 36,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3329,
+      "host_gpu_error_ns": 401479,
+      "isolation_error_ns": 407850,
+      "residual_ns": [
+        -401478,
+        18605
+      ],
+      "held_slack_ns": [
+        387222,
+        8453
+      ],
+      "host_offset_ns": [
+        29800308655349,
+        29800308661720
+      ],
+      "host_offset_width_ns": 6371,
+      "endpoint_count": 68,
+      "span_ns": [
+        48671363610,
+        48674273611
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 3133,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 763292,
+      "last_work_to_last_probe_ns": 1195001
+    },
+    {
+      "rank": 3,
+      "slot": 37,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2241,
+      "host_gpu_error_ns": 589583,
+      "isolation_error_ns": 595642,
+      "residual_ns": [
+        -589582,
+        135925
+      ],
+      "held_slack_ns": [
+        574778,
+        126886
+      ],
+      "host_offset_ns": [
+        29800308655451,
+        29800308661510
+      ],
+      "host_offset_width_ns": 6059,
+      "endpoint_count": 68,
+      "span_ns": [
+        48680295909,
+        48683194546
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2153,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 664507,
+      "last_work_to_last_probe_ns": 1195193
+    },
+    {
+      "rank": 3,
+      "slot": 38,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3073,
+      "host_gpu_error_ns": 708261,
+      "isolation_error_ns": 714936,
+      "residual_ns": [
+        -708260,
+        109478
+      ],
+      "held_slack_ns": [
+        693914,
+        98364
+      ],
+      "host_offset_ns": [
+        29800308655437,
+        29800308662112
+      ],
+      "host_offset_width_ns": 6675,
+      "endpoint_count": 68,
+      "span_ns": [
+        48688985868,
+        48691902619
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2254,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 629884,
+      "last_work_to_last_probe_ns": 1541270
+    },
+    {
+      "rank": 3,
+      "slot": 39,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4225,
+      "host_gpu_error_ns": 153381,
+      "isolation_error_ns": 158749,
+      "residual_ns": [
+        -153380,
+        12044
+      ],
+      "held_slack_ns": [
+        137830,
+        240
+      ],
+      "host_offset_ns": [
+        29800308656164,
+        29800308661532
+      ],
+      "host_offset_width_ns": 5368,
+      "endpoint_count": 68,
+      "span_ns": [
+        48697598606,
+        48700238822
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          3
+        ]
+      ],
+      "sampler_tids": [
+        281490747297010
+      ],
+      "issuer_tid": 281490747294636,
+      "issuer_clock_bracket_width_ns": 2242,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 603708,
+      "last_work_to_last_probe_ns": 941146
+    },
+    {
+      "rank": 4,
+      "slot": 8,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1569,
+      "host_gpu_error_ns": 75732,
+      "isolation_error_ns": 81455,
+      "residual_ns": [
+        -71885,
+        75731
+      ],
+      "held_slack_ns": [
+        61737,
+        69782
+      ],
+      "host_offset_ns": [
+        29800344003144,
+        29800344008867
+      ],
+      "host_offset_width_ns": 5723,
+      "endpoint_count": 70,
+      "span_ns": [
+        46959105271,
+        46961407852
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2894,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 821952,
+      "last_work_to_last_probe_ns": 549600
+    },
+    {
+      "rank": 4,
+      "slot": 9,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4449,
+      "host_gpu_error_ns": 81206,
+      "isolation_error_ns": 86340,
+      "residual_ns": [
+        -33902,
+        81205
+      ],
+      "held_slack_ns": [
+        18526,
+        69421
+      ],
+      "host_offset_ns": [
+        29800344003550,
+        29800344008684
+      ],
+      "host_offset_width_ns": 5134,
+      "endpoint_count": 70,
+      "span_ns": [
+        46967157214,
+        46969275212
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2238,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 614209,
+      "last_work_to_last_probe_ns": 539553
+    },
+    {
+      "rank": 4,
+      "slot": 10,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2401,
+      "host_gpu_error_ns": 95885,
+      "isolation_error_ns": 101013,
+      "residual_ns": [
+        -95884,
+        40970
+      ],
+      "held_slack_ns": [
+        84880,
+        33306
+      ],
+      "host_offset_ns": [
+        29800344003772,
+        29800344008900
+      ],
+      "host_offset_width_ns": 5128,
+      "endpoint_count": 70,
+      "span_ns": [
+        46974920838,
+        46977366637
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2047,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 902016,
+      "last_work_to_last_probe_ns": 577472
+    },
+    {
+      "rank": 4,
+      "slot": 11,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 57697,
+      "host_gpu_error_ns": 1824470,
+      "isolation_error_ns": 1829664,
+      "residual_ns": [
+        -1824469,
+        174303
+      ],
+      "held_slack_ns": [
+        1702746,
+        55700
+      ],
+      "host_offset_ns": [
+        29800344004075,
+        29800344009269
+      ],
+      "host_offset_width_ns": 5194,
+      "endpoint_count": 70,
+      "span_ns": [
+        46983064882,
+        46985963757
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 1990,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 580544,
+      "last_work_to_last_probe_ns": 984512
+    },
+    {
+      "rank": 4,
+      "slot": 24,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4001,
+      "host_gpu_error_ns": 5568961,
+      "isolation_error_ns": 5581806,
+      "residual_ns": [
+        -5568960,
+        12774
+      ],
+      "held_slack_ns": [
+        5552432,
+        478
+      ],
+      "host_offset_ns": [
+        29800344029320,
+        29800344042165
+      ],
+      "host_offset_width_ns": 12845,
+      "endpoint_count": 72,
+      "span_ns": [
+        47810185633,
+        47836404395
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 4513,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 809824,
+      "last_work_to_last_probe_ns": 5760384
+    },
+    {
+      "rank": 4,
+      "slot": 25,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2049,
+      "host_gpu_error_ns": 19271,
+      "isolation_error_ns": 24613,
+      "residual_ns": [
+        -13966,
+        19270
+      ],
+      "held_slack_ns": [
+        3908,
+        12604
+      ],
+      "host_offset_ns": [
+        29800344032606,
+        29800344037948
+      ],
+      "host_offset_width_ns": 5342,
+      "endpoint_count": 76,
+      "span_ns": [
+        47842253328,
+        47870673649
+      ],
+      "anchor_count": 120,
+      "training_count": 120,
+      "held_out_count": 119,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2345,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27180833,
+      "last_work_to_last_probe_ns": 298304
+    },
+    {
+      "rank": 4,
+      "slot": 26,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3937,
+      "host_gpu_error_ns": 5514901,
+      "isolation_error_ns": 5524627,
+      "residual_ns": [
+        -5514900,
+        57605
+      ],
+      "held_slack_ns": [
+        5498830,
+        46158
+      ],
+      "host_offset_ns": [
+        29800344032114,
+        29800344041840
+      ],
+      "host_offset_width_ns": 9726,
+      "endpoint_count": 72,
+      "span_ns": [
+        47876631714,
+        47902749485
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2108,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 584640,
+      "last_work_to_last_probe_ns": 5761120
+    },
+    {
+      "rank": 4,
+      "slot": 27,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1313,
+      "host_gpu_error_ns": 63735,
+      "isolation_error_ns": 69342,
+      "residual_ns": [
+        -10490,
+        63734
+      ],
+      "held_slack_ns": [
+        2012,
+        58513
+      ],
+      "host_offset_ns": [
+        29800344034685,
+        29800344040292
+      ],
+      "host_offset_width_ns": 5607,
+      "endpoint_count": 76,
+      "span_ns": [
+        47908618954,
+        47937334328
+      ],
+      "anchor_count": 121,
+      "training_count": 121,
+      "held_out_count": 120,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 3190,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27408737,
+      "last_work_to_last_probe_ns": 291424
+    },
+    {
+      "rank": 4,
+      "slot": 40,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3265,
+      "host_gpu_error_ns": 162534,
+      "isolation_error_ns": 170078,
+      "residual_ns": [
+        -19157,
+        162533
+      ],
+      "held_slack_ns": [
+        6096,
+        153064
+      ],
+      "host_offset_ns": [
+        29800344059103,
+        29800344066647
+      ],
+      "host_offset_width_ns": 7544,
+      "endpoint_count": 72,
+      "span_ns": [
+        48674721797,
+        48676657834
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 4326,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 718848,
+      "last_work_to_last_probe_ns": 308768
+    },
+    {
+      "rank": 4,
+      "slot": 41,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1345,
+      "host_gpu_error_ns": 16976,
+      "isolation_error_ns": 21904,
+      "residual_ns": [
+        -13294,
+        16975
+      ],
+      "held_slack_ns": [
+        4209,
+        11451
+      ],
+      "host_offset_ns": [
+        29800344059957,
+        29800344064885
+      ],
+      "host_offset_width_ns": 4928,
+      "endpoint_count": 72,
+      "span_ns": [
+        48682651709,
+        48684459145
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2487,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 602304,
+      "last_work_to_last_probe_ns": 286784
+    },
+    {
+      "rank": 4,
+      "slot": 42,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 930,
+      "host_gpu_error_ns": 119128,
+      "isolation_error_ns": 123526,
+      "residual_ns": [
+        -119127,
+        14482
+      ],
+      "held_slack_ns": [
+        110972,
+        9831
+      ],
+      "host_offset_ns": [
+        29800344060305,
+        29800344064703
+      ],
+      "host_offset_width_ns": 4398,
+      "endpoint_count": 72,
+      "span_ns": [
+        48690378267,
+        48692269955
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2161,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 742688,
+      "last_work_to_last_probe_ns": 259649
+    },
+    {
+      "rank": 4,
+      "slot": 43,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4897,
+      "host_gpu_error_ns": 78658,
+      "isolation_error_ns": 83343,
+      "residual_ns": [
+        -54205,
+        78657
+      ],
+      "held_slack_ns": [
+        37666,
+        66073
+      ],
+      "host_offset_ns": [
+        29800344060613,
+        29800344065298
+      ],
+      "host_offset_width_ns": 4685,
+      "endpoint_count": 72,
+      "span_ns": [
+        48699555730,
+        48702000009
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          4
+        ]
+      ],
+      "sampler_tids": [
+        281490696965532
+      ],
+      "issuer_tid": 281490696962985,
+      "issuer_clock_bracket_width_ns": 2038,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 578016,
+      "last_work_to_last_probe_ns": 734816
+    },
+    {
+      "rank": 5,
+      "slot": 8,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1313,
+      "host_gpu_error_ns": 170570,
+      "isolation_error_ns": 177704,
+      "residual_ns": [
+        -10726,
+        170569
+      ],
+      "held_slack_ns": [
+        830,
+        164599
+      ],
+      "host_offset_ns": [
+        29800063514218,
+        29800063521352
+      ],
+      "host_offset_width_ns": 7134,
+      "endpoint_count": 66,
+      "span_ns": [
+        47240878122,
+        47242832042
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 3111,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 772128,
+      "last_work_to_last_probe_ns": 331360
+    },
+    {
+      "rank": 5,
+      "slot": 9,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2081,
+      "host_gpu_error_ns": 321401,
+      "isolation_error_ns": 326759,
+      "residual_ns": [
+        -18519,
+        321400
+      ],
+      "held_slack_ns": [
+        7351,
+        314266
+      ],
+      "host_offset_ns": [
+        29800063515171,
+        29800063520529
+      ],
+      "host_offset_width_ns": 5358,
+      "endpoint_count": 66,
+      "span_ns": [
+        47248817350,
+        47250564474
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2113,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 605857,
+      "last_work_to_last_probe_ns": 320768
+    },
+    {
+      "rank": 5,
+      "slot": 10,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3072,
+      "host_gpu_error_ns": 166703,
+      "isolation_error_ns": 171694,
+      "residual_ns": [
+        -18364,
+        166702
+      ],
+      "held_slack_ns": [
+        5141,
+        157473
+      ],
+      "host_offset_ns": [
+        29800063515484,
+        29800063520475
+      ],
+      "host_offset_width_ns": 4991,
+      "endpoint_count": 66,
+      "span_ns": [
+        47256602405,
+        47258673931
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2084,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 899968,
+      "last_work_to_last_probe_ns": 287776
+    },
+    {
+      "rank": 5,
+      "slot": 11,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3073,
+      "host_gpu_error_ns": 135889,
+      "isolation_error_ns": 141903,
+      "residual_ns": [
+        -14235,
+        135888
+      ],
+      "held_slack_ns": [
+        640,
+        126784
+      ],
+      "host_offset_ns": [
+        29800063515453,
+        29800063521467
+      ],
+      "host_offset_width_ns": 6014,
+      "endpoint_count": 66,
+      "span_ns": [
+        47265391006,
+        47267592375
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2428,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 727649,
+      "last_work_to_last_probe_ns": 372160
+    },
+    {
+      "rank": 5,
+      "slot": 24,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1793,
+      "host_gpu_error_ns": 86297,
+      "isolation_error_ns": 93577,
+      "residual_ns": [
+        -30840,
+        86296
+      ],
+      "held_slack_ns": [
+        20322,
+        79674
+      ],
+      "host_offset_ns": [
+        29800063541976,
+        29800063549256
+      ],
+      "host_offset_width_ns": 7280,
+      "endpoint_count": 72,
+      "span_ns": [
+        48088299567,
+        48117868236
+      ],
+      "anchor_count": 120,
+      "training_count": 120,
+      "held_out_count": 119,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2838,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 28295442,
+      "last_work_to_last_probe_ns": 370592
+    },
+    {
+      "rank": 5,
+      "slot": 25,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1985,
+      "host_gpu_error_ns": 5394435,
+      "isolation_error_ns": 5405206,
+      "residual_ns": [
+        -5394434,
+        18773
+      ],
+      "held_slack_ns": [
+        5381400,
+        10225
+      ],
+      "host_offset_ns": [
+        29800063542170,
+        29800063552941
+      ],
+      "host_offset_width_ns": 10771,
+      "endpoint_count": 68,
+      "span_ns": [
+        48124037550,
+        48150275420
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2332,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 751008,
+      "last_work_to_last_probe_ns": 5544163
+    },
+    {
+      "rank": 5,
+      "slot": 26,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 961,
+      "host_gpu_error_ns": 132334,
+      "isolation_error_ns": 137527,
+      "residual_ns": [
+        -13633,
+        132333
+      ],
+      "held_slack_ns": [
+        4553,
+        127271
+      ],
+      "host_offset_ns": [
+        29800063545413,
+        29800063550606
+      ],
+      "host_offset_width_ns": 5193,
+      "endpoint_count": 72,
+      "span_ns": [
+        48155917401,
+        48184252547
+      ],
+      "anchor_count": 115,
+      "training_count": 115,
+      "held_out_count": 114,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2139,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 26975761,
+      "last_work_to_last_probe_ns": 435808
+    },
+    {
+      "rank": 5,
+      "slot": 27,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4065,
+      "host_gpu_error_ns": 1064181,
+      "isolation_error_ns": 1070963,
+      "residual_ns": [
+        -1064180,
+        51551
+      ],
+      "held_slack_ns": [
+        1047908,
+        40023
+      ],
+      "host_offset_ns": [
+        29800063545924,
+        29800063552706
+      ],
+      "host_offset_width_ns": 6782,
+      "endpoint_count": 68,
+      "span_ns": [
+        48190532419,
+        48216852903
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2326,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 717600,
+      "last_work_to_last_probe_ns": 1387137
+    },
+    {
+      "rank": 5,
+      "slot": 40,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4193,
+      "host_gpu_error_ns": 89977,
+      "isolation_error_ns": 97288,
+      "residual_ns": [
+        -22041,
+        89976
+      ],
+      "held_slack_ns": [
+        5709,
+        78368
+      ],
+      "host_offset_ns": [
+        29800063570269,
+        29800063577580
+      ],
+      "host_offset_width_ns": 7311,
+      "endpoint_count": 68,
+      "span_ns": [
+        48953675059,
+        48956231427
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 3482,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 867553,
+      "last_work_to_last_probe_ns": 571745
+    },
+    {
+      "rank": 5,
+      "slot": 41,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3329,
+      "host_gpu_error_ns": 77568,
+      "isolation_error_ns": 83083,
+      "residual_ns": [
+        -77567,
+        47569
+      ],
+      "held_slack_ns": [
+        63366,
+        37413
+      ],
+      "host_offset_ns": [
+        29800063571096,
+        29800063576611
+      ],
+      "host_offset_width_ns": 5515,
+      "endpoint_count": 68,
+      "span_ns": [
+        48961998722,
+        48964090312
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2331,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 602048,
+      "last_work_to_last_probe_ns": 567489
+    },
+    {
+      "rank": 5,
+      "slot": 42,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1090,
+      "host_gpu_error_ns": 319616,
+      "isolation_error_ns": 324600,
+      "residual_ns": [
+        -9194,
+        319615
+      ],
+      "held_slack_ns": [
+        448,
+        314788
+      ],
+      "host_offset_ns": [
+        29800063571884,
+        29800063576868
+      ],
+      "host_offset_width_ns": 4984,
+      "endpoint_count": 68,
+      "span_ns": [
+        48970656764,
+        48974974419
+      ],
+      "anchor_count": 13,
+      "training_count": 13,
+      "held_out_count": 12,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2588,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1500064,
+      "last_work_to_last_probe_ns": 361728
+    },
+    {
+      "rank": 5,
+      "slot": 43,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3041,
+      "host_gpu_error_ns": 21763,
+      "isolation_error_ns": 26149,
+      "residual_ns": [
+        -12543,
+        21762
+      ],
+      "held_slack_ns": [
+        0,
+        12871
+      ],
+      "host_offset_ns": [
+        29800063572326,
+        29800063576712
+      ],
+      "host_offset_width_ns": 4386,
+      "endpoint_count": 68,
+      "span_ns": [
+        48981565092,
+        48983304718
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        169
+      ],
+      "model_streams": [
+        7,
+        27,
+        35
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          5
+        ]
+      ],
+      "sampler_tids": [
+        281490512416155
+      ],
+      "issuer_tid": 281490512413598,
+      "issuer_clock_bracket_width_ns": 2252,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 579361,
+      "last_work_to_last_probe_ns": 289025
+    },
+    {
+      "rank": 6,
+      "slot": 12,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3649,
+      "host_gpu_error_ns": 2454694,
+      "isolation_error_ns": 2461523,
+      "residual_ns": [
+        -2454693,
+        11466
+      ],
+      "held_slack_ns": [
+        2440093,
+        380
+      ],
+      "host_offset_ns": [
+        29800291064344,
+        29800291071173
+      ],
+      "host_offset_width_ns": 6829,
+      "endpoint_count": 70,
+      "span_ns": [
+        47050669823,
+        47054590420
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2912,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 890683,
+      "last_work_to_last_probe_ns": 1301144
+    },
+    {
+      "rank": 6,
+      "slot": 13,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3329,
+      "host_gpu_error_ns": 1784800,
+      "isolation_error_ns": 1790607,
+      "residual_ns": [
+        -1784799,
+        29014
+      ],
+      "held_slack_ns": [
+        1771572,
+        19113
+      ],
+      "host_offset_ns": [
+        29800291065499,
+        29800291071306
+      ],
+      "host_offset_width_ns": 5807,
+      "endpoint_count": 70,
+      "span_ns": [
+        47060307562,
+        47064695893
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2210,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 693147,
+      "last_work_to_last_probe_ns": 368158
+    },
+    {
+      "rank": 6,
+      "slot": 14,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 5601,
+      "host_gpu_error_ns": 1433433,
+      "isolation_error_ns": 1438780,
+      "residual_ns": [
+        -1433432,
+        14701
+      ],
+      "held_slack_ns": [
+        1414628,
+        48
+      ],
+      "host_offset_ns": [
+        29800291065549,
+        29800291070896
+      ],
+      "host_offset_width_ns": 5347,
+      "endpoint_count": 70,
+      "span_ns": [
+        47071008453,
+        47073835650
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2106,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 638109,
+      "last_work_to_last_probe_ns": 1146329
+    },
+    {
+      "rank": 6,
+      "slot": 15,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 4513,
+      "host_gpu_error_ns": 281508,
+      "isolation_error_ns": 286972,
+      "residual_ns": [
+        -281507,
+        14063
+      ],
+      "held_slack_ns": [
+        265604,
+        1710
+      ],
+      "host_offset_ns": [
+        29800291065806,
+        29800291071270
+      ],
+      "host_offset_width_ns": 5464,
+      "endpoint_count": 70,
+      "span_ns": [
+        47079412190,
+        47082107921
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2082,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 593404,
+      "last_work_to_last_probe_ns": 943387
+    },
+    {
+      "rank": 6,
+      "slot": 28,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3105,
+      "host_gpu_error_ns": 5676070,
+      "isolation_error_ns": 5687787,
+      "residual_ns": [
+        -5676069,
+        32690
+      ],
+      "held_slack_ns": [
+        5661273,
+        21143
+      ],
+      "host_offset_ns": [
+        29800291093860,
+        29800291105577
+      ],
+      "host_offset_width_ns": 11717,
+      "endpoint_count": 72,
+      "span_ns": [
+        48000442240,
+        48026573490
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2775,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 661053,
+      "last_work_to_last_probe_ns": 5921662
+    },
+    {
+      "rank": 6,
+      "slot": 29,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3649,
+      "host_gpu_error_ns": 78281,
+      "isolation_error_ns": 83484,
+      "residual_ns": [
+        -19096,
+        78280
+      ],
+      "held_slack_ns": [
+        5720,
+        68337
+      ],
+      "host_offset_ns": [
+        29800291097607,
+        29800291102810
+      ],
+      "host_offset_width_ns": 5203,
+      "endpoint_count": 76,
+      "span_ns": [
+        48032616532,
+        48061146843
+      ],
+      "anchor_count": 120,
+      "training_count": 120,
+      "held_out_count": 119,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2172,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27199367,
+      "last_work_to_last_probe_ns": 387359
+    },
+    {
+      "rank": 6,
+      "slot": 30,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1666,
+      "host_gpu_error_ns": 24936505,
+      "isolation_error_ns": 24942195,
+      "residual_ns": [
+        -24936504,
+        9244
+      ],
+      "held_slack_ns": [
+        24924542,
+        0
+      ],
+      "host_offset_ns": [
+        29800291098370,
+        29800291104060
+      ],
+      "host_offset_width_ns": 5690,
+      "endpoint_count": 72,
+      "span_ns": [
+        48067291155,
+        48093418552
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2089,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 574588,
+      "last_work_to_last_probe_ns": 6341181
+    },
+    {
+      "rank": 6,
+      "slot": 31,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3201,
+      "host_gpu_error_ns": 38237,
+      "isolation_error_ns": 43743,
+      "residual_ns": [
+        -13295,
+        38236
+      ],
+      "held_slack_ns": [
+        901,
+        29166
+      ],
+      "host_offset_ns": [
+        29800291099742,
+        29800291105248
+      ],
+      "host_offset_width_ns": 5506,
+      "endpoint_count": 76,
+      "span_ns": [
+        48099861984,
+        48129384072
+      ],
+      "anchor_count": 124,
+      "training_count": 124,
+      "held_out_count": 123,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2321,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 28222241,
+      "last_work_to_last_probe_ns": 291710
+    },
+    {
+      "rank": 6,
+      "slot": 44,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2304,
+      "host_gpu_error_ns": 1244920,
+      "isolation_error_ns": 1256106,
+      "residual_ns": [
+        -1244919,
+        13905
+      ],
+      "held_slack_ns": [
+        1222459,
+        1981
+      ],
+      "host_offset_ns": [
+        29800291118772,
+        29800291129958
+      ],
+      "host_offset_width_ns": 11186,
+      "endpoint_count": 72,
+      "span_ns": [
+        48764957049,
+        48769934089
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2893,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 727037,
+      "last_work_to_last_probe_ns": 5519457
+    },
+    {
+      "rank": 6,
+      "slot": 45,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 993,
+      "host_gpu_error_ns": 41073,
+      "isolation_error_ns": 49556,
+      "residual_ns": [
+        -23135,
+        41072
+      ],
+      "held_slack_ns": [
+        6409,
+        32110
+      ],
+      "host_offset_ns": [
+        29800291119948,
+        29800291128431
+      ],
+      "host_offset_width_ns": 8483,
+      "endpoint_count": 72,
+      "span_ns": [
+        48775861221,
+        48779004085
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2225,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 672124,
+      "last_work_to_last_probe_ns": 2609426
+    },
+    {
+      "rank": 6,
+      "slot": 46,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2401,
+      "host_gpu_error_ns": 542041,
+      "isolation_error_ns": 548624,
+      "residual_ns": [
+        -542040,
+        19928
+      ],
+      "held_slack_ns": [
+        527267,
+        10047
+      ],
+      "host_offset_ns": [
+        29800291121275,
+        29800291127858
+      ],
+      "host_offset_width_ns": 6583,
+      "endpoint_count": 72,
+      "span_ns": [
+        48789503903,
+        48792265451
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 1931,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 658876,
+      "last_work_to_last_probe_ns": 1276376
+    },
+    {
+      "rank": 6,
+      "slot": 47,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2401,
+      "host_gpu_error_ns": 1248438,
+      "isolation_error_ns": 1256226,
+      "residual_ns": [
+        -1248437,
+        59736
+      ],
+      "held_slack_ns": [
+        1234502,
+        49505
+      ],
+      "host_offset_ns": [
+        29800291120837,
+        29800291128625
+      ],
+      "host_offset_width_ns": 7788,
+      "endpoint_count": 72,
+      "span_ns": [
+        48797691032,
+        48800225470
+      ],
+      "anchor_count": 6,
+      "training_count": 6,
+      "held_out_count": 5,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          6
+        ]
+      ],
+      "sampler_tids": [
+        281490646634081
+      ],
+      "issuer_tid": 281490646631334,
+      "issuer_clock_bracket_width_ns": 2125,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 671996,
+      "last_work_to_last_probe_ns": 1207001
+    },
+    {
+      "rank": 7,
+      "slot": 12,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1153,
+      "host_gpu_error_ns": 11744,
+      "isolation_error_ns": 19360,
+      "residual_ns": [
+        -10725,
+        11743
+      ],
+      "held_slack_ns": [
+        1807,
+        6337
+      ],
+      "host_offset_ns": [
+        29799759121554,
+        29799759129170
+      ],
+      "host_offset_width_ns": 7616,
+      "endpoint_count": 66,
+      "span_ns": [
+        47585469142,
+        47587550977
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 3013,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 799903,
+      "last_work_to_last_probe_ns": 313151
+    },
+    {
+      "rank": 7,
+      "slot": 13,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1473,
+      "host_gpu_error_ns": 150333,
+      "isolation_error_ns": 156056,
+      "residual_ns": [
+        -106364,
+        150332
+      ],
+      "held_slack_ns": [
+        96726,
+        144498
+      ],
+      "host_offset_ns": [
+        29799759122711,
+        29799759128434
+      ],
+      "host_offset_width_ns": 5723,
+      "endpoint_count": 66,
+      "span_ns": [
+        47594178058,
+        47596473014
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2519,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 861567,
+      "last_work_to_last_probe_ns": 300959
+    },
+    {
+      "rank": 7,
+      "slot": 14,
+      "condition": "undisturbed",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1761,
+      "host_gpu_error_ns": 130444,
+      "isolation_error_ns": 135915,
+      "residual_ns": [
+        -10341,
+        130443
+      ],
+      "held_slack_ns": [
+        352,
+        124003
+      ],
+      "host_offset_ns": [
+        29799759123157,
+        29799759128628
+      ],
+      "host_offset_width_ns": 5471,
+      "endpoint_count": 66,
+      "span_ns": [
+        47604649640,
+        47606743859
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2458,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 784703,
+      "last_work_to_last_probe_ns": 310239
+    },
+    {
+      "rank": 7,
+      "slot": 15,
+      "condition": "undisturbed",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1826,
+      "host_gpu_error_ns": 72688,
+      "isolation_error_ns": 77202,
+      "residual_ns": [
+        -10183,
+        72687
+      ],
+      "held_slack_ns": [
+        22,
+        65990
+      ],
+      "host_offset_ns": [
+        29799759123800,
+        29799759128314
+      ],
+      "host_offset_width_ns": 4514,
+      "endpoint_count": 66,
+      "span_ns": [
+        47613092831,
+        47614986507
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2351,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 614560,
+      "last_work_to_last_probe_ns": 293760
+    },
+    {
+      "rank": 7,
+      "slot": 28,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1153,
+      "host_gpu_error_ns": 78665,
+      "isolation_error_ns": 85544,
+      "residual_ns": [
+        -29268,
+        78664
+      ],
+      "held_slack_ns": [
+        20895,
+        73650
+      ],
+      "host_offset_ns": [
+        29799759153324,
+        29799759160203
+      ],
+      "host_offset_width_ns": 6879,
+      "endpoint_count": 72,
+      "span_ns": [
+        48530612023,
+        48559545144
+      ],
+      "anchor_count": 113,
+      "training_count": 113,
+      "held_out_count": 112,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 3137,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27612995,
+      "last_work_to_last_probe_ns": 329728
+    },
+    {
+      "rank": 7,
+      "slot": 29,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2274,
+      "host_gpu_error_ns": 5639536,
+      "isolation_error_ns": 5649605,
+      "residual_ns": [
+        -5639535,
+        25222
+      ],
+      "held_slack_ns": [
+        5626465,
+        16657
+      ],
+      "host_offset_ns": [
+        29799759153222,
+        29799759163291
+      ],
+      "host_offset_width_ns": 10069,
+      "endpoint_count": 68,
+      "span_ns": [
+        48565901461,
+        48592108482
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2182,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 778656,
+      "last_work_to_last_probe_ns": 5761914
+    },
+    {
+      "rank": 7,
+      "slot": 30,
+      "condition": "late-peer",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1121,
+      "host_gpu_error_ns": 17139,
+      "isolation_error_ns": 22701,
+      "residual_ns": [
+        -17138,
+        12502
+      ],
+      "held_slack_ns": [
+        8840,
+        7527
+      ],
+      "host_offset_ns": [
+        29799759156000,
+        29799759161562
+      ],
+      "host_offset_width_ns": 5562,
+      "endpoint_count": 72,
+      "span_ns": [
+        48597980811,
+        48626571240
+      ],
+      "anchor_count": 120,
+      "training_count": 120,
+      "held_out_count": 119,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2752,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 27035235,
+      "last_work_to_last_probe_ns": 319360
+    },
+    {
+      "rank": 7,
+      "slot": 31,
+      "condition": "late-peer",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 3169,
+      "host_gpu_error_ns": 3735341,
+      "isolation_error_ns": 3744623,
+      "residual_ns": [
+        -3735340,
+        310991
+      ],
+      "held_slack_ns": [
+        3721638,
+        301279
+      ],
+      "host_offset_ns": [
+        29799759156108,
+        29799759165390
+      ],
+      "host_offset_width_ns": 9282,
+      "endpoint_count": 68,
+      "span_ns": [
+        48634153286,
+        48660374716
+      ],
+      "anchor_count": 7,
+      "training_count": 7,
+      "held_out_count": 6,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2912,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 866079,
+      "last_work_to_last_probe_ns": 3977820
+    },
+    {
+      "rank": 7,
+      "slot": 44,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1057,
+      "host_gpu_error_ns": 110280,
+      "isolation_error_ns": 117561,
+      "residual_ns": [
+        -110279,
+        10921
+      ],
+      "held_slack_ns": [
+        101342,
+        5947
+      ],
+      "host_offset_ns": [
+        29799759177641,
+        29799759184922
+      ],
+      "host_offset_width_ns": 7281,
+      "endpoint_count": 68,
+      "span_ns": [
+        49300599175,
+        49302883669
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 3460,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 973151,
+      "last_work_to_last_probe_ns": 289120
+    },
+    {
+      "rank": 7,
+      "slot": 45,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 2945,
+      "host_gpu_error_ns": 124821,
+      "isolation_error_ns": 129234,
+      "residual_ns": [
+        -124820,
+        82565
+      ],
+      "held_slack_ns": [
+        112372,
+        72813
+      ],
+      "host_offset_ns": [
+        29799759179461,
+        29799759183874
+      ],
+      "host_offset_width_ns": 4413,
+      "endpoint_count": 68,
+      "span_ns": [
+        49309486048,
+        49313153004
+      ],
+      "anchor_count": 12,
+      "training_count": 12,
+      "held_out_count": 11,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 1610,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 1189471,
+      "last_work_to_last_probe_ns": 1165247
+    },
+    {
+      "rank": 7,
+      "slot": 46,
+      "condition": "sham",
+      "role": "peer",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1920,
+      "host_gpu_error_ns": 10237,
+      "isolation_error_ns": 15066,
+      "residual_ns": [
+        -10236,
+        7959
+      ],
+      "held_slack_ns": [
+        0,
+        1485
+      ],
+      "host_offset_ns": [
+        29799759179791,
+        29799759184620
+      ],
+      "host_offset_width_ns": 4829,
+      "endpoint_count": 68,
+      "span_ns": [
+        49323104222,
+        49325117263
+      ],
+      "anchor_count": 9,
+      "training_count": 9,
+      "held_out_count": 8,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2552,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 772991,
+      "last_work_to_last_probe_ns": 333631
+    },
+    {
+      "rank": 7,
+      "slot": 47,
+      "condition": "sham",
+      "role": "receiver",
+      "device_ownership_proven": true,
+      "unresolved": null,
+      "calibration_refusal": null,
+      "same_device_error_ns": 1345,
+      "host_gpu_error_ns": 17325,
+      "isolation_error_ns": 21892,
+      "residual_ns": [
+        -17324,
+        13159
+      ],
+      "held_slack_ns": [
+        8249,
+        7708
+      ],
+      "host_offset_ns": [
+        29799759180039,
+        29799759184606
+      ],
+      "host_offset_width_ns": 4567,
+      "endpoint_count": 68,
+      "span_ns": [
+        49331229877,
+        49333118120
+      ],
+      "anchor_count": 8,
+      "training_count": 8,
+      "held_out_count": 7,
+      "marker_streams": [
+        173
+      ],
+      "model_streams": [
+        7,
+        27,
+        43
+      ],
+      "marker_context_devices": [
+        [
+          1,
+          7
+        ]
+      ],
+      "sampler_tids": [
+        281490445307488
+      ],
+      "issuer_tid": 281490445304730,
+      "issuer_clock_bracket_width_ns": 2254,
+      "other_dependency_count": 0,
+      "first_probe_to_first_work_ns": 592255,
+      "last_work_to_last_probe_ns": 280992
+    }
+  ],
+  "largest_held_launch_to_gpu_gap": {
+    "rank": 2,
+    "slot": 20,
+    "condition": "late-peer",
+    "name": "held3",
+    "kind": "held_out",
+    "gpu_extent_ns": 928,
+    "api_bracket_width_ns": 25531382,
+    "raw_bracket_width_ns": 25545643,
+    "launch_to_gpu_start_ns": 25525208,
+    "gpu_end_to_fence_return_ns": 5246,
+    "fence_duration_ns": 25518609,
+    "causal_residual_constraint_ns": [
+      -25527385,
+      7423
+    ],
+    "launch_result": 0,
+    "fence_result": 0,
+    "launch_name": "cudaLaunchKernel_v7000",
+    "fence_name": "cudaStreamSynchronize_v3020",
+    "device": 2,
+    "context": 1,
+    "stream": 169,
+    "tid": 281490294312179
+  },
+  "largest_training_launch_to_gpu_gap": {
+    "rank": 3,
+    "slot": 21,
+    "condition": "late-peer",
+    "name": "train4",
+    "kind": "training",
+    "gpu_extent_ns": 927,
+    "api_bracket_width_ns": 25261224,
+    "raw_bracket_width_ns": 25273486,
+    "launch_to_gpu_start_ns": 25245138,
+    "gpu_end_to_fence_return_ns": 15159,
+    "fence_duration_ns": 25253271,
+    "causal_residual_constraint_ns": [
+      -25248147,
+      18168
+    ],
+    "launch_result": 0,
+    "fence_result": 0,
+    "launch_name": "cudaLaunchKernel_v7000",
+    "fence_name": "cudaStreamSynchronize_v3020",
+    "device": 3,
+    "context": 1,
+    "stream": 169,
+    "tid": 281490747297010
+  },
+  "largest_marker_gpu_extent": {
+    "rank": 4,
+    "slot": 11,
+    "condition": "undisturbed",
+    "name": "held4",
+    "kind": "held_out",
+    "gpu_extent_ns": 57696,
+    "api_bracket_width_ns": 66611,
+    "raw_bracket_width_ns": 69012,
+    "launch_to_gpu_start_ns": 6510,
+    "gpu_end_to_fence_return_ns": 2405,
+    "fence_duration_ns": 60967,
+    "causal_residual_constraint_ns": [
+      -64207,
+      60102
+    ],
+    "launch_result": 0,
+    "fence_result": 0,
+    "launch_name": "cudaLaunchKernel_v7000",
+    "fence_name": "cudaStreamSynchronize_v3020",
+    "device": 4,
+    "context": 1,
+    "stream": 169,
+    "tid": 281490696965532
+  }
+}

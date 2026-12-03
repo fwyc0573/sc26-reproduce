@@ -1,0 +1,482 @@
+{
+  "0": {
+    "process_id": 930,
+    "global_pid": 281490579521536,
+    "device": 0,
+    "context": 1,
+    "private_stream": 171,
+    "expected_marker_count": 634,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        634
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        171,
+        4294967295,
+        634
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        930,
+        1,
+        0
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        48,
+        9485433792,
+        43299582419
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10416641875,
+        10443791295
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        16,
+        54109954461,
+        55901914599
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "00be81a61ea81d4c52794e9bf83ef167709c0c6f94a332af59dab0c7c379d3b8"
+  },
+  "1": {
+    "process_id": 889,
+    "global_pid": 281489891655680,
+    "device": 1,
+    "context": 1,
+    "private_stream": 171,
+    "expected_marker_count": 574,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        574
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        171,
+        4294967295,
+        574
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        889,
+        1,
+        1
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        48,
+        22474985851,
+        56265336809
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        23383117678,
+        23424651581
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        16,
+        67091802824,
+        68864008073
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "eadc2f0a78961ffc4ec3ff2d119be28bc824e415dfd9bb5492689e2926390b82"
+  },
+  "2": {
+    "process_id": 913,
+    "global_pid": 281490294308864,
+    "device": 2,
+    "context": 1,
+    "private_stream": 169,
+    "expected_marker_count": 612,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        612
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        169,
+        4294967295,
+        612
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        913,
+        1,
+        2
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        44,
+        10122062193,
+        43895282752
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        11011012966,
+        11050157934
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        12,
+        54520090494,
+        56762249338
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "2acbc2a0d3a9be5c76bccb72bcea4541e06b8b5674d1f0b1e9fbe80c754ca7c0"
+  },
+  "3": {
+    "process_id": 940,
+    "global_pid": 281490747293696,
+    "device": 3,
+    "context": 1,
+    "private_stream": 169,
+    "expected_marker_count": 602,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        602
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        169,
+        4294967295,
+        602
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        940,
+        1,
+        3
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        44,
+        9328551724,
+        43121955618
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10238251310,
+        10282843307
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        12,
+        53747362829,
+        55937951414
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "fa8e8f747f918c37c442f64c6a72e4863e09b585b700e1b696b0c8185d32cec0"
+  },
+  "4": {
+    "process_id": 937,
+    "global_pid": 281490696962048,
+    "device": 4,
+    "context": 1,
+    "private_stream": 169,
+    "expected_marker_count": 616,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        616
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        169,
+        4294967295,
+        616
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        937,
+        1,
+        4
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        44,
+        9292188093,
+        43085925760
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10202756016,
+        10241926562
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        12,
+        53711704549,
+        55952987782
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "d48892cfe2c7b8bef9d9e38f40d877a82fd0ed5052be64a41ac8b9dadae7545a"
+  },
+  "5": {
+    "process_id": 926,
+    "global_pid": 281490512412672,
+    "device": 5,
+    "context": 1,
+    "private_stream": 169,
+    "expected_marker_count": 614,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        614
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        169,
+        4294967295,
+        614
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        926,
+        1,
+        5
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        44,
+        9594414390,
+        43365774474
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10483208010,
+        10526244710
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        12,
+        53992636870,
+        56190766097
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "adb3721849dbb28a2f94a43baf7139db8aff36dda5dc21501794c1dc88f25206"
+  },
+  "6": {
+    "process_id": 934,
+    "global_pid": 281490646630400,
+    "device": 6,
+    "context": 1,
+    "private_stream": 173,
+    "expected_marker_count": 604,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        604
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        173,
+        4294967295,
+        604
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        934,
+        1,
+        6
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        48,
+        9371313708,
+        43138635921
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10255722950,
+        10294268783
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        16,
+        53947366892,
+        56009361616
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "f585a0f0c9e21b76df572fcbbb13b335a70615a30e48cc07374ca0e5371d697c"
+  },
+  "7": {
+    "process_id": 922,
+    "global_pid": 281490445303808,
+    "device": 7,
+    "context": 1,
+    "private_stream": 173,
+    "expected_marker_count": 624,
+    "all_private_stream_kernel_names": [
+      [
+        "spin_kernel",
+        624
+      ]
+    ],
+    "memory_activity_counts": {
+      "CUPTI_ACTIVITY_KIND_MEMCPY": 0,
+      "CUPTI_ACTIVITY_KIND_MEMSET": 0
+    },
+    "synchronization_rows": [
+      [
+        3,
+        0,
+        1,
+        173,
+        4294967295,
+        624
+      ]
+    ],
+    "context_device_mapping": [
+      [
+        922,
+        1,
+        7
+      ]
+    ],
+    "runtime_stream_lifecycle_inventory": [
+      [
+        "cudaStreamCreateWithFlags_v5000",
+        0,
+        48,
+        9879183058,
+        43669937144
+      ],
+      [
+        "cudaStreamCreateWithPriority_v5050",
+        0,
+        128,
+        10787640913,
+        10834704177
+      ],
+      [
+        "cudaStreamDestroy_v5050",
+        0,
+        16,
+        54484235913,
+        56495065367
+      ]
+    ],
+    "lifecycle_limit": "Runtime rows identify calls, not stream handles; the private handle lifecycle is source-established.",
+    "sqlite_sha256_before_after": "d83e82456f0084f96adf74d48151b76fa5f3e2fff143c4f94ab692d5839749ef"
+  }
+}
