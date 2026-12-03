@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-03 | Recorded authentic h800_1128f measurement refusals as a Criterion 6 blocker, with no threshold relaxation or automatic recapture. |
+| 2026-12-03 | Recorded A's genuine transport refusals (I004) and B's authentic CUDA runtime lookup failure (I005); thresholds and failed artifacts remain unchanged. |
 | 2026-11-26 | First record. Two group-vocabulary defects found in the four-stage context-parallel capture: the gradient all-reduce and the embedding all-reduce both carry labels that name a different parallelism than the group they actually run on. |
 | 2026-11-26 | Added I003: every strict single-GPU replay child of the memory screen fails at four pipeline stages, with the candidate causes the lead could rule out from local evidence. |
 | 2026-11-26 | I003 root causes recorded from the children's full logs: interior stages skip training because the replay does not deliver rank 0's train flag; boundary stages are refused because native gradients are not repeatable between runs at this sequence length. |
@@ -12,6 +12,14 @@
 | 2026-11-28 | I003: cause A (`348c552`) verified fixed on real H800 hardware during memory-pilot rung `mp1128a` across both CP1 (`rank1`, `rank2`) and CP2 (`rank2`, `rank4`) interior stages. Deterministic qualification (`cp2-deterministic-qual`) passed CPU verification and entered closure review. |
 | 2026-11-28 | I003 **closed** on real H800 hardware (`test_report_2026-11-28_deterministic_qualification_h800.md`): 29/29 RJobs succeeded with zero restarts; both `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det` released `verdict="fit"` with 16/16 exact zero-tolerance bit-for-bit strict single-GPU replays across both repetitions and interior/boundary stages under `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`. |
 | 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
+
+## I005: calibration cannot identify the loaded CUDA runtime
+
+**Status:** CPU repair accepted/published as `dad3653`; GPU calibration validation remains open. Track B owns the fresh `20261203cal02` continuation. It blocks clock-v2/Criterion7, not the already-accepted C Criterion5. This is a real H800 failure, not a hypothetical fixture edge case or a reason to reopen the full r20 closure review.
+
+**Observed:** `20261202cal01`, RJob `exp-1203-163835-999870`, ran on `gpu-h800-0260` and Failed at 10:29:52 UTC, container/owner exit 1 and zero restarts. Ranks 0/1 first report `ValueError: Late peer: cannot identify the loaded CUDA runtime for calibration` from `_loaded_cudart`'s `len(paths) == 1` check. Six other ranks subsequently hit the 600,000-ms NCCL store timeout. All eight reports are incomplete, with zero calibration blocks; no profile inventory or clock bound exists. The retained cuDNN warning explicitly names both `libcudart.so.12` and `.13`; the absolute CUDA-12 path/origin remains unknown. Actual CPU co-loading reproduces the exception, while Torch's dependency-scoped symbols remain CUDA 13. Agent `23880ef8` repaired only that lookup and added the direct call-seam regression: two expected pre-fix failures, three post-fix P passes, actual single/dual-runtime probes green. Review `dffade09` covers this new two-file repair only; GPU stream/calibration correctness still awaits a fresh run.
+
+**Evidence and disposition:** [calibration failure report](test_report_2026-12-03_calibration_failure_20261202cal01.md), 18/18 authentic cloud diagnostics, complete scoped platform RCA queries and 1,845/1,845 source hashes independently rechecked after release. Both launcher PIDs exited; the failed plan/receipt and all original logs are preserved. Agent `23880ef8` owns actual CPU red/green reproduction and the smallest runtime-resolution repair. No library installation, timeout adjustment, protocol/threshold change or unchanged GPU retry. Fix review is bounded to this new measured blocker; the earlier A/B/C closure evidence remains accepted within its stated limits.
 
 ## I004: h800_1128f does not establish a qualified 32 MiB transport bound
 
