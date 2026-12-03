@@ -15,7 +15,7 @@ def require(ok, detail):
         raise ValueError('CP budget: ' + detail)
 
 
-def launch_ownership(enclosing, explicit_commands, uid_uses, prefix, diagnostic, step, ordinal, pid, tid, correlation):
+def launch_ownership(enclosing, explicit_commands, uid_uses, prefix, diagnostic, step, ordinal, pid, tid, correlation, *, bookkeeping=()):
     """Validate every owning phase before selecting a classification at the innermost entered CMD."""
     def contains(outer, inner):
         return outer['start'] <= inner['start'] and inner['end'] <= outer['end']
@@ -66,19 +66,26 @@ def launch_ownership(enclosing, explicit_commands, uid_uses, prefix, diagnostic,
                     and (f['rank'], f['stage'], f['iter']) == coordinate
                     and step['start'] <= r['start'] and r['end'] <= step['end'])
         if observed and f['phase'] == 'comm' and f['op'] in ('all_reduce', 'broadcast'):
-            if not owner and not (not parent and tid == step['tid'] and io and contains(r, io)):
+            if not owner and not (not parent and tid == step['tid'] and
+                                  ((io and contains(r, io)) or f['cmd_uid'] in bookkeeping)):
                 conflict(f'collective lacks an entered issuer or standalone replay I/O: {f}')
             if owner is parent:
                 if child:
                     conflict('multiple phase-only collective identities')
                 child = r
+        elif (observed and diagnostic.get('standalone_pp') and not parent and tid == step['tid']
+              and f['op'] == '_communicate' and f['phase'] == 'comm' and not child):
+            child = r
         elif (observed and not parent and tid == step['tid'] and f['op'] == 'optimizer_step'
               and f['phase'] == 'compute' and f['state'] == 'None'):
             applicable.append(r)  # The capture labels zero_grad without entering a command.
         else:
             conflict(f'phase {f}, parent {owner and owner["fields"]}')
-    if io and (io['text'] != f'scaling_replay_io|rank={diagnostic["rank"]}' or (not parent and tid != step['tid'])):
-        conflict('replay I/O without rank and launch-thread provenance')
+    if io:
+        rank_label = f'scaling_replay_io|rank={diagnostic["rank"]}'
+        labeled_screen_cut = diagnostic.get('mode') == 'replay' and io['text'].startswith(rank_label + '|step=')
+        if (io['text'] != rank_label and not labeled_screen_cut) or (not parent and tid != step['tid']):
+            conflict('replay I/O without rank and launch-thread provenance')
     operation = {k: child['fields'][k] for k in ('op', 'cmd_uid')} if child else None
     return parent, io or child or launch_phase(applicable), operation
 
@@ -88,7 +95,7 @@ def role_at(role, i, count):
 
 
 class CausalPairInvocation:
-    def __init__(self, phase, marks, where, *, report_only=False):
+    def __init__(self, phase, marks, where, *, report_only=False, allow_missing_forward_drain=False):
         self.report_only = report_only
         self.lane_scopes_complete = True
         self.phase, self.where = phase, where
@@ -103,8 +110,9 @@ class CausalPairInvocation:
                 require(index not in table, f'{where}: duplicate logical {f["event"]} {index}')
                 table[index] = m
         rounds = set(range(1 if phase == 'forward' else 2))
-        require(self.posts.keys() == self.drains.keys() == rounds, f'{where}: incomplete posts/drains')
-        for index in rounds:
+        require(self.posts.keys() == rounds and (self.drains.keys() == rounds or
+                allow_missing_forward_drain and phase == 'forward' and not self.drains), f'{where}: incomplete posts/drains')
+        for index in self.drains:
             require(self.posts[index]['end'] <= self.drains[index]['start'], f'{where}: reversed drain {index}')
         if phase == 'forward':
             self.lane_scopes_complete = [(i, s) for _, _, i, s in self.lanes] == [(0, 0), (1, 1), (1, 0), (2, 1)]
@@ -122,6 +130,12 @@ class CausalPairInvocation:
         lane = self.lane(row['launch_ns'])
         if lane is not None and lane[0] != 1:
             self.streams[row['stream']].add(lane[1])
+
+    def observe_known_stream(self, stream, slot):
+        require(not (self.streams.get(stream, set()) - {slot}) and
+                not any(slot in slots and other != stream for other, slots in self.streams.items()),
+                f'{self.where}: conflicting stream {stream} for slot {slot}')
+        self.streams[stream].add(slot)
 
     def role(self, row):
         t = row['launch_ns']

@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-03 | Recorded conflict-free A integration and 47 targeted CPU passes; B integration and F031 remain pending. |
+| 2026-12-03 | Recorded A's47 targeted passes and the reviewed B/F031 resolution, including the sole P2 remediation and narrow verification; retained all measurement/source-admission limits. |
 
 ## Stage A into C
 
@@ -30,6 +30,12 @@ Packaging guard found sixteen historical `codex-*` files already tracked in A th
 
 The only C file pinned by active B successor calibration is the historical structural submission receipt ending `20261126cp2s4096pp4detinputs.json`, SHA-256 `123126f250989b1710b5874bef3d4468a21adc05c75fe6d5f52ee3d7cdd40228`; it must remain unchanged through all integration stages. B worktree itself is not edited by this work.
 
-## Remaining acceptance
+## Stage B into C — bounded lead acceptance
 
-Merge reviewed B successor `dad3653`, preserve both sides of the eight overlapping helper/replay files and their direct callers, run the bounded checks listed in `integration_f031.md`, then review the combined change. Do not claim F031, Criterion2 or joint acceptance from Stage A alone. C5's historical measurement acceptance, A's genuine negative result and all empty spending approval sets remain unchanged.
+The existing merge is `git merge --no-ff --no-commit dad3653`, started from A merge `45da2ed`; it was not aborted or replaced. Executor `05f0fb59` resolved the eight actual overlapping files and four direct dependants/tests, preserving both caller timing meanings and exact historical provenance. `test_report_2026-12-03_f031_integration.md` records the exact P/Q commands and results:71 distinct cases,2160/2160 authentic A endpoint comparisons and unchanged CP1/CP2 allocation admission16/56. The long pilot's actual release/qualification path was exercised; a generic short positive does not substitute for that evidence.
+
+Original independent review `351c139b` raised one P2 for four fixed51 manifest assertions, without another evidenced core-contract defect. Its attempted check hit the genuine old-marker guard first; preserve that failure. Executor `ecf72e75` changed only those test assertions and scoped test-local output isolation. The existing Q command for `test_registered_run_freezes_complete_reader_manifest` passed both parameters in8.76s; four static/positive expression checks passed. New narrow verifier `41b44073` inspected only that finding after the original reviewer's session expired and found it resolved. It did not rerun historical mutation cases or the combined review.
+
+**Lead decision:** accept the bounded F031 CPU resolution and P2 closure for normal merge/publication. Do not infer full Criterion2 or any measurement/spending acceptance. The authentic historical A CLI still correctly refuses the merged reader's current-source mismatch; the2160 endpoint comparison is not full CLI admission. A's negative capture, B's negative clock calibration, C5's measured-component bounds and empty approvals remain distinct.
+
+Lead packaging will stage only the twelve scoped resolution/dependant paths and required records, verify syntax/diffs/protected files and credential exclusions, complete the existing merge, then merge B's artifact-only successor `a40e63d` normally. Exact outcomes are recorded below after execution; no broad test rerun is required for artifact-only integration.

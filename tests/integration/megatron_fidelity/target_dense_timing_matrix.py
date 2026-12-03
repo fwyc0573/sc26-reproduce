@@ -870,6 +870,8 @@ def ordinary_capture(report, *, allow_fixture=False):
     from target_timing_cases import MEMORY_PURPOSE as PURPOSE
     require('memory_comparison' not in report and report.get('purpose') != PURPOSE,
             where+': memory pilot is not formal evidence')
+    require('regime_screen' not in report and report.get('purpose') != 'non-acceptance-regime-screen',
+            where+': regime screen is not ordinary timing evidence')
     require('budget_diagnostic' not in report, where+': budget diagnostic is not ordinary timing evidence')
     require('attention_replay' not in report, where+': report-only attention replay is not ordinary timing evidence')
     require(not report.get('operand_pilot') and report.get('formal_eligible') is not False,

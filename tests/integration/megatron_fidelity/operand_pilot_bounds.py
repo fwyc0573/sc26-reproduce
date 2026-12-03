@@ -292,7 +292,9 @@ def verify_worker_sources(case, sources, inputs_sha, checkout, *, worker_marker,
 
     require(all(any(Path(p).is_relative_to(base) for p in native_pins) for base in shared) and
             shared_pins(local_sources) == shared_pins(native_pins) and
-            all(str(p) in local_sources for p in pilot_sources(case)) and
+            # The exact sealed cold2 inventory describes the historical producer, not
+            # imports subsequently added to this reader. New producers need the live closure.
+            (historical_cold2 or all(str(p) in local_sources for p in pilot_sources(case))) and
             local_sources.get(str(case.configuration)) == native_pins.get(checkout.recorded_source(case.configuration)) and
             all(local_sources.get(str(files[k])) == digest for k, digest in inputs_sha.items()),
             'Incomplete or changed cold worker source freeze')

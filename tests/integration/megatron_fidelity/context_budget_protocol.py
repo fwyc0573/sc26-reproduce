@@ -44,13 +44,20 @@ def budget_windows(case):
     return window[:half], window[half:]
 
 
-def validate_replay_mode(case, mode, warmup, diagnostic, attention=None, *, operand_pilot=False):
+def validate_replay_mode(case, mode, warmup, diagnostic, attention=None, *, operand_pilot=False, screen_plan=None):
+    if operand_pilot and screen_plan is not None:
+        raise ValueError('Operand pilot and clean screen are separate replay purposes')
     if operand_pilot:
         from operand_pilot_protocol import pilot_case
         from target_dense_timing_matrix import MODES
         if (case.recording_marker is None or pilot_case(case.name, case.recording_marker) != case or diagnostic or attention is not None or
                 not ((mode is None and warmup is None) or (mode in MODES and warmup == 1))):
             raise ValueError('Operand probe requires a deterministic two-step pilot and one timed warmup')
+    elif screen_plan is not None:
+        from regime_acquisition import declaration, ref
+        plan = declaration(ref(screen_plan), case)
+        if diagnostic or attention is not None or mode != 'nvtx' or warmup != plan['warmup_steps']:
+            raise ValueError('Clean replay requires its predeclared NVTX window')
     elif attention is not None:
         from attention_elapsed_plan import PURPOSES, observer_rules
         registration = observer_rules(case)

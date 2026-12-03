@@ -53,22 +53,27 @@ def main(*, fit_window=None, timing_case=None):
     parser.add_argument("--recording-marker")
     parser.add_argument("--record-overlap-events", action="store_true")
     parser.add_argument("--late-peer-plan", type=Path)
+    parser.add_argument('--regime-screen-plan', type=Path)
     options, training_args = parser.parse_known_args()
+    if options.regime_screen_plan and (options.timing_mode!='nvtx' or not options.case or options.late_peer_plan
+            or options.prepare_only or options.audit_work or options.record_overlap_events or fit_window or timing_case
+            or options.recording_marker is not None or options.memory_marker is not None):
+        parser.error('Clean screen requires its own named native NVTX capture')
     peer_plan = None
     if options.late_peer_plan is not None:
-        from late_peer_plan import verify_design
+        from late_peer_plan import CALIBRATION_PURPOSE, verify_design
         peer_plan = json.loads(options.late_peer_plan.read_bytes())
-        peer_case = verify_design(peer_plan)
+        peer_case = verify_design(peer_plan, allow_calibration=peer_plan.get('purpose') == CALIBRATION_PURPOSE)
         if (options.case != peer_case.name or options.warmup_steps != peer_plan['warmup_steps']
                 or options.timing_mode != "nvtx" or options.audit_work or options.prepare_only
                 or options.record_overlap_events or training_args != peer_plan['arguments']):
             parser.error("Late peer plan needs its registered case, arguments and separate native NVTX window")
-    if options.pilot_steps is not None and not (options.case and options.audit_work):
-        parser.error("Pilot window requires a named untimed native operand audit")
+    if options.pilot_steps is not None and not (options.case and (options.audit_work or options.regime_screen_plan)):
+        parser.error("Pilot window requires a named operand audit or a predeclared clean screen")
     if options.record_overlap_events and not any(
             argument == "--overlap-grad-reduce" for argument in training_args):
         parser.error("Overlap event observation requires --overlap-grad-reduce")
-    if options.case and not (options.prepare_only or options.audit_work or options.timing_mode == "on" or peer_plan):
+    if options.case and not (options.prepare_only or options.audit_work or options.timing_mode == "on" or peer_plan or options.regime_screen_plan):
         parser.error("A timing case is only valid for CPU preparation, operand audit or a structural trace")
     if options.audit_work and (options.prepare_only or options.timing_mode != "off"):
         parser.error("Work audit requires timing-mode off and actual native execution")
@@ -83,6 +88,11 @@ def main(*, fit_window=None, timing_case=None):
     if options.case:
         from target_timing_cases import get_case, training_arguments
         case = get_case(options.case).operand_window(options.pilot_steps, memory_marker=options.memory_marker, recording_marker=options.recording_marker)
+        if options.regime_screen_plan:
+            from regime_acquisition import declaration, ref
+            plan = declaration(ref(options.regime_screen_plan), case)
+            if options.warmup_steps != plan['warmup_steps']:
+                parser.error('Native warmup differs from clean acquisition plan')
         if not (options.prepare_only or options.audit_work or case.dense_te and case.cp > 1):
             parser.error("A named structural trace requires a dense context-parallel TE case")
         if case.configuration is None or (not peer_plan and training_args != training_arguments(case, None)):
@@ -216,7 +226,8 @@ def main(*, fit_window=None, timing_case=None):
             json.dump(report | {"source_sha256": {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in identity_paths}}, stream, indent=2)
         print("TARGET_NATIVE_CPU_READY", destination, flush=True)
         return 0
-    options.output_directory.resolve().relative_to(Path("/mnt/codesign-exp/ycfeng"))
+    output_root = Path(os.environ['TMPDIR']) if options.regime_screen_plan or peer_plan and peer_plan.get('rule') else Path('/mnt/codesign-exp/ycfeng')
+    options.output_directory.resolve().relative_to(output_root.resolve())
     cmd_module = load_module("target_coarse_cmd", root / "megatron/profiler/cmd.py")
     capture_module = load_module("target_coarse_capture", root / "megatron/profiler/core020_capture.py")
     if options.audit_work:
@@ -255,10 +266,20 @@ def main(*, fit_window=None, timing_case=None):
             if options.audit_work and case and case.recording_marker is not None:
                 from operand_pilot_costs import native_writes
                 stack.enter_context(native_writes(capture.directory, capture.report.setdefault('operand_writes', {})))
+            if options.regime_screen_plan:
+                import regime_acquisition
+                # Bind the files actually imported by this native process to the released target inventory.
+                for name, expected in zip(regime_acquisition.TARGET_MODULES, regime_acquisition.target_files(target)):
+                    if Path(importlib.import_module(name).__file__).resolve() != expected:
+                        raise ValueError('Clean capture imported a foreign target module: ' + name)
+                    identity_paths.append(expected)
+                identity_paths.append(Path(regime_acquisition.__file__))
+                stack.enter_context(regime_acquisition.installed(options.regime_screen_plan,case,args.rank,capture,torch,report))
             if peer_plan is not None:
                 import late_peer_native
                 report['late_peer'] = {}
-                stack.enter_context(late_peer_native.installed(peer_plan, args.rank, capture, torch, report['late_peer']))
+                stack.enter_context(late_peer_native.installed(peer_plan, args.rank, capture, torch,
+                                                              report['late_peer'], model_report=report))
             if fit_window is not None:
                 stack.enter_context(observe_step(case, args.rank, args, model_cfg.transformer, report, options.output_directory))
             entry.pretrain(full_cfg, entry.train_valid_test_datasets_provider, ModelType.encoder_or_decoder,

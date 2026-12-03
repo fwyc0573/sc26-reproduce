@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | User chose no additional Track A capture/control preparation; preserve its negative result and leave Criterion 6/spending unpassed. |
 | 2026-12-03 | Recorded resumption from A/B/C checkpoints, explicit non-force publication authorization, and the subsequent switch to direct general-purpose subagents for execution/review. |
 | 2026-11-27 | Recorded the user's adoption of the judging rule for strict replay (memory pilot on the default kernel without gradient equality; numerical qualification on the deterministic kernel if a probe confirms it; no substitution between the two), and the lead decisions that follow review `c08c7635`. |
 | 2026-11-26 | Recorded the user's decision that sequence length 256 is too short to represent real training: calibrate context parallelism at no less than 2048 tokens per rank. |
@@ -803,3 +804,13 @@ Lead packaging decision from actual remote state: `git ls-remote --heads origin`
 > ps：在本地 session 你无需调用 codex-implement or codex-review，直接分配subagent/agent进行执行（general purpose）和审阅即可。
 
 For this local session, new implementation and review assignments use direct `general-purpose` subagents instead of the Codex CLI services. Retain the one bounded closure pass plus one review per Track. The local `general-purpose` configuration locks model `custom/gpt-6-astra` and thinking `high`; the requested xhigh override was ignored by the tool, so B/C reviews are recorded as high, not xhigh. The already-running B/C implementation requests and A xhigh review `680b4b5c` are retained to avoid duplicate work; no new Codex CLI request is needed. The lead still owns acceptance, task status, Git publication and serial GPU operations. No measurement threshold, resource limit or dependency changes.
+
+### [Original Request] Track A prospective-route decision, 2026-12-03
+
+Question: “A 的后续 CPU 方案采用哪种测量路线？新 control 的固定规模和 GPU 预算会另行列明，不会据此直接重采。” Options were preserving host-issued service, changing to a device gate, or no additional capture.
+
+User answer:
+
+> 暂不追加采集
+
+The selected option explicitly means retaining the verified negative result and **not preparing another transport control**. No new A control/capture or gated substitute is authorized. Criterion 6 and the dependent spending gate remain unpassed; do not close them, lower their thresholds or substitute the extrapolated0.39ms. Preserve the completed proposal as historical investigation, not an active implementation plan. Independent already-running B measurement review and C/F031 integration review/closeout continue. The lead has committed to no new GPU work in this closeout.

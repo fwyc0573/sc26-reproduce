@@ -4,59 +4,59 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-03 | 校准真实失败后完成 RCA/source release，I005 CPU 修复进入定向审阅；纠正 F031 必须等待校准成功的错误依赖。 |
-| 2026-12-03 | C5 已验收为 5/9，A/B/C closure 已发布；此前 reviewer 重复 broad suite 的 D1 偏离已停止。 |
+| 2026-12-03 | 核对 B 负结果发布、A 暂停追加决定及 F031/P2 接受；当前仅剩正常合并和发布收口。 |
+| 2026-12-03 | 先前 S1 过强依赖与 D1 重复 broad suite 已纠正；保留历史记录，不重开测试。 |
 
 **汇总：** PASS 1｜BLOCKED/FAILED/SKIPPED 4｜TODO 3
 
 | 子任务 | 状态 | 简要依据 |
 | --- | --- | --- |
-| 01 短序列 TE 对照 | TODO | 非长序列关键路径；仍有未完成矩阵。 |
-| 02 CP2 结构 | PASS | ticket 02 明确 done，已有 H800 和 simulator 结构证据。 |
-| 03 短序列数值记录 | TODO | 缩减范围后的 Criterion 4 仍开放。 |
-| 05 长序列准入 | TODO | 5/9；C5 不变，校准失败/I005 已定位，2/6/7/9 未完成。 |
-| 06 长序列 CP1 | BLOCKED | 依赖 05 spending decision。 |
-| 07 长序列 CP2 qualification | BLOCKED | 依赖 05 spending decision。 |
-| 08 长序列预测 | BLOCKED | 依赖 06、07 和 05 price admission。 |
-| 04 CP4 | BLOCKED | 依赖 08。 |
+| 01 短序列 TE 对照 | TODO | 非长序列关键路径，仍有未完成矩阵。 |
+| 02 CP2 结构 | PASS | ticket02 done，已有 H800 与 simulator 结构证据。 |
+| 03 短序列数值记录 | TODO | 缩减范围后的 Criterion4 开放。 |
+| 05 长序列准入 | TODO | 5/9；C5 已接受。B 负结果已审阅发布，F031/P2 有界 CPU 收口已接受；2/6/7/9仍开放。 |
+| 06 长序列 CP1 | BLOCKED | 依赖05 spending decision。 |
+| 07 长序列 CP2 qualification | BLOCKED | 依赖05 spending decision。 |
+| 08 长序列预测 | BLOCKED | 依赖06、07及05 price admission。 |
+| 04 CP4 | BLOCKED | 依赖08。 |
 
 ## 2. 偏离检测
 
-**结论：** 未偏移，正常推进；发现并纠正了文档中的过强依赖，尚未因此开始重复等待。
-**检测窗口：** `cecb5e6` 队列交接至本次失败取证、CPU 修复及 F031 定向调查｜**当前前沿：** I005 修复审阅/新校准准备，F031 CPU consolidation；A I004 仍开放。
+**结论：** 未偏移，正常推进。
+**检测窗口：** 上次新校准成功及 A 合并检查至 B 实测发布/P2 接受｜**当前前沿：** C 正常合并、证据整合及发布；不追加采集。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 只验证真实故障的三个回归与实际动态库符号；没有重跑 r20/r12 broad suite。 |
-| D2 细节反复重试 | CLEAR | CPU 复现按已记录的多 runtime 假设区分原因；尚未重提 GPU，没有用 timeout 或阈值调整掩盖错误。 |
-| D3 支线问题修补 | CLEAR | I005 直接阻止 Criterion7 校准；F031 是原始续作要求。 |
-| D4 可并行任务停滞 | CLEAR | source release 后，I005 修复与 F031 定向调查已并行；最终合并只等待稳定 B 修复提交，不等待测量成功。 |
-| D5 超范围镀金 | CLEAR | 生产修复仅替换库解析机制；不安装依赖、不扩充协议/registry。 |
-| D6 分析空转 | CLEAR | 已取得真实双 runtime 警告、CPU red/green 和最小代码修复；F031 调查已输出明确文件/契约清单后停止。 |
-| D7 路线违背 | CLEAR | 保留失败产物、5/9 状态和空 approval sets；不启动 formal store，不改变主分支。 |
+| D1 工具打磨 | CLEAR | F031 限于真实冲突/直接依赖；唯一 P2 修复只跑两项测试和表达式检查，核验没有重复执行。 |
+| D2 细节反复重试 | CLEAR | 提取首次60s超时保留；实际无索引查询成本支持一次300s原命令，132.73s完成。没有再捕获、调阈值或反复换方案。 |
+| D3 支线问题修补 | CLEAR | 实测、共享契约和证据耐久归档均属05收口；没有清理无关服务或遗留问题。 |
+| D4 可并行任务停滞 | CLEAR | B 实测/发布与 C 整合/P2 并行；A 调查完成后按用户决定停止。 |
+| D5 超范围镀金 | CLEAR | 只修真实契约和旧断言；保留精确历史库存，不增加通用兼容路径。 |
+| D6 分析空转 | CLEAR | B 已发布a40e63d，56文件归档完成；C finding 已接受，下一步直接合并而非再审阅。 |
+| D7 路线违背 | CLEAR | A 暂不追加且不准备新control；无新GPU，审批集为空，05仍5/9，主分支不改动。 |
 
-**文档检查：** S1：plan 的“after calibration”若解释为等待成功，会错误串行化 F031；`5c48027a` 通过实际 caller/reader/source walker 证明 CPU integration 只需 source release 和稳定提交。S5：旧 Pending/launcher-active 状态已被真实 Failed/exit1/source-released 取代。其余 S2/S3/S4/S6 未发现新缺陷；I005 已明确归属 Ticket05/TrackB。
-**归因：** 本窗口无执行 HIT；S1/S5 已在下一轮等待前纠正。此前 D1 执行偏离保持已纠正，不重启历史审阅。
+**文档检查：** S5：summary/ticket/plan 曾仍称实测审阅 pending，issues 的 I005/I006 未区分已修复与新精度失败；已同步为实际结果、A 用户决定和 P2 disposition。S1/S2/S3/S4/S6 未发现新缺陷。1000ns失败和250000ns不足是已记录的测量 blocker，不授权改验收阈值。
+**归因：** 本窗口无执行 HIT；S5 同步已应用。此前 D1 纠正持续有效。
 
 ## 3. 纠正建议
 
-**分支：** B：spec/tickets 存在局部文档缺陷，先更新文档再继续。
+**分支：** B：局部现态记录过期，更新文档后继续。
 
 **文档更新（先执行）：**
-1. `plan.md` 当前前沿：将 F031 的前置条件限定为 source release/稳定 B 提交，允许与隔离的 B 校准并行；不改测量准入条件（可直接执行，已应用）。
-2. `issues.md`、`progress.md`、ticket05、`summary.md`：更新真实失败/释放与 I005；原始失败和旧审批历史不改写（可直接执行，已应用）。
+1. `plan.md`、`summary.md`、ticket05：写入 B 已审阅发布、P2 有界接受与 A 暂停决定（可直接执行，已完成）。
+2. `issues.md`、`progress.md`：关闭 I005 的采集故障，保留 I006 精度失败及所有原失败；明确未执行的历史 mutation 场景（可直接执行，已完成）。
 
-**需停止的偏离行为：** 无；禁止将新真实故障扩展为第二轮完整 r20/r12 复验。
+**需停止的偏离行为：** 无。已经足够支持本轮收口，不追加测试或控制准备。
 
 **接下去的路线：**
-1. 完成 I005 两文件修复的定向审阅、保留旧失败并正常提交 → CPU/CODE READY 后才准备不同 marker 的同规格 8-H800 校准。
-2. 并行：按 A 再 B 顺序在 C consolidation ‖ 隔离 B worktree 的新校准；先确认 integration 将改变的文件不在新 plan pins 中；已知唯一 C pin 是不可改动的历史 structural receipt。合并保留两类用途、原 C5 contract、双方因果/owner 检查，以实际 caller 和定向 tests 验收。
-3. 校准实际完成及实测审阅后再注册 clock-v2/推进 Criterion7；只有所有必需实测与联合 contract 完成后才能评估 spending。
+1. Lead 显式 stage 已接受路径，完成现有 B merge，再正常整合 B a40e63d → 完成标志：无未解决 index entries，受保护文件不变，无禁入文件。
+2. 同步最终记录并正常 push C → 完成标志：远端最终分支包含 A/B 源码和报告，主分支与 A/B 已发布 refs 保持正确。
+3. 本轮到此停止；05→{06,07}→08→04不变。未来继续需要解决实测/联合 harness 门槛，不得把负结果发布当成验收通过。
 
-**暂缓事项：** 假设性 SQLite 边例留在 `issues.md`；01/03 非关键余项不插入本轮。
+**暂缓事项：** A 后续控制/采集、B 精度方法与独立正式/clean/lane 证据、完整 Criterion2/9，以及非关键01/03余项，见 `issues.md` 和 ticket05；本轮不扩展。
 
 ## 4. 最值得关注的 3 点
 
-1. `20261202cal01` 没有任何 calibration block；两种 CUDA runtime 的合法共存触发了错误的全进程唯一性要求。CPU 修复不等于真实 GPU 校准通过。
-2. 18/18 失败诊断文件和 1,845/1,845 原 source hashes 已验证，launcher/replica 均终止。不能把随后 `Job Stop` 当作失败发起原因。
-3. F031 不是补五个 import 就结束：A/B 的 wait/use 时间语义、instance history 和 B/C 的两个用途及 source walker 都要保留；无需为这项 CPU 工作等待校准成功。
+1. B48slots/96endpoints真实完整，但16/16 triples拒绝1000ns、37/96 mixed bounds超过临时250000ns；25529564ns是保守不确定性上界，不是测得的绝对时钟偏移。
+2. F031的71项定向检查、2160 endpoints和16/56 units支持有界整合；唯一P2已核验解决，不应重开历史大套件。完整A CLI仍因当前源码不匹配而拒绝。
+3. 用户明确不追加A采集/控制准备。C6/C7/spending仍不通过，审批集为空，不能启动后续正式存储。

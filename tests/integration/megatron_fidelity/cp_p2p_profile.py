@@ -15,6 +15,7 @@ from late_peer_profile import (
     calls,
     columns,
     compatible_wait_times,
+    check_wait_api_use,
     contained,
     context_device,
     cupti_times,
@@ -561,7 +562,7 @@ class Profile:
                         if observation not in entries:
                             entries.append(observation)
                     for inst in instances:
-                        index.producers[ctx, inst].add(corr)
+                        index.producers[ctx, inst].add(observation)
                         index.instance_events[ctx, inst].update(events)
                 if unique:
                     index.instances[corr].update(instances)
@@ -612,7 +613,7 @@ class Profile:
             need(reported in (None, 0, dev), 'CUDA event device contradicts its process/context')
             return ctx, dev, stream, eid
 
-    def _owned_record(self, rec, wait, stream, reason, *, use_start=None):
+    def _owned_record(self, rec, wait, stream, reason, *, api_use_start=None):
         call = wait['call']
         ctx, dev, event = (wait[k] for k in ('context', 'device', 'event'))
         for api in (rec, call):
@@ -632,7 +633,8 @@ class Profile:
         instances = {api['instance'] for api in (rec, call) if api.get('instance') is not None}
         require(len(instances) <= 1, 'wait identifies a different event recording instance')
         self._event_lifetime(rec, wait, call)
-        self.recordings.prove_source(rec, wait, use_start=use_start)
+        check_wait_api_use(rec, wait, api_use_start=api_use_start)
+        self.recordings.prove_source(rec, wait)
 
     def _work_chain(self, group, drain, kernels, apis, use):
         # The captured Work.wait is nonblocking. Use the reconciled record-side observations
@@ -648,7 +650,7 @@ class Profile:
         wait = wait_activity(self.conn, pid, call, 'ambiguous drain wait activity')
         require((wait['context'], wait['device'], wait['stream']) == (ctx, dev, use['stream']),
                 'drain does not wait on consuming stream')
-        self._owned_record(rec, wait, pg, 'wrong grouped Work record stream', use_start=use['api_start'])
+        self._owned_record(rec, wait, pg, 'wrong grouped Work record stream', api_use_start=use['api_start'])
         lo, hi = max(rec['start'], max(k['end_ns'] for k in kernels)), use['start_ns']
         successor = None
         for act in self.streams[ctx, dev, pg]:
@@ -666,7 +668,7 @@ class Profile:
                             break
         for api in draining:
             if 'Synchronize' in api['name']:
-                for c, d, e, st, _ in sync_activities(self.conn, pid, api):
+                for c, d, e, st in sync_activities(self.conn, pid, api):
                     if (c, d) == (ctx, dev) and (('EventSynchronize' in api['name'] and e == wait['event']) or
                             ('StreamSynchronize' in api['name'] and st in (pg, use['stream']) and api['start'] >= call['end']) or
                             'DeviceSynchronize' in api['name'] or 'CtxSynchronize' in api['name']):
@@ -770,7 +772,7 @@ class Profile:
         if instances:
             inst, = instances
             if inst > 0:
-                require(not recordings.producers[ctx, inst] - {corr} and not recordings.instance_events[ctx, inst] - {event},
+                require(not recordings.producers[ctx, inst] - {(corr, rec['tid'], rec['start'], rec['end'])} and not recordings.instance_events[ctx, inst] - {event},
                         'conflicting producer or event for Work query recording instance')
                 require(all(t is not None and t >= rec['start'] for t in recordings.consumptions[ctx, inst]),
                         'Work query recording instance already consumed or of unresolved age')

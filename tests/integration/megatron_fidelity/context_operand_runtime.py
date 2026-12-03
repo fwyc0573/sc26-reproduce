@@ -55,12 +55,11 @@ class CopyCompletion:
         result = work.wait(*args, **kwargs)
         if result is False and self.exchange is not None:
             need(False, self.exchange['destination_rank'], self.exchange, 'consumer wait failed')
-        if self.exchange is not None and torch.device(self.device).type == 'cuda':
-            need(self.ready is not None, self.exchange['destination_rank'], self.exchange,
-                 'consumer has no copy completion event')
         if self.ready is not None:
             consumer = torch.cuda.current_stream(self.device)
             consumer.wait_event(self.ready)
+        elif self.exchange is not None and torch.device(self.device).type == 'cuda':
+            need(False, self.exchange['destination_rank'], self.exchange, 'consumer has no copy completion event')
         if self.on_consume is not None:
             self.on_consume()
             self.on_consume = None
@@ -78,8 +77,15 @@ class OrderedWork:
         return getattr(self.work, name)
 
 
+def single_native_work(works, exchange):
+    # Retire the extra fake handles once, before TE can iterate or revisit the batch.
+    for work in works[1:]:
+        need(work.wait() is not False, exchange['destination_rank'], exchange, 'surplus fake Work failed')
+    return works[:1]
+
+
 def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, *, native_batch=False, release=None,
-                 on_consume=None):
+                 on_consume=None, elapsed=False):
     with torch.no_grad(), io_range():
         if destination.is_cuda:
             producer = torch.cuda.current_stream(destination.device)
@@ -87,12 +93,11 @@ def ordered_copy(destination, block, works, io_range, preloaded, exchange=None, 
             block.record_stream(producer)
         destination.copy_(block)
         ready = (release(producer) if release else producer.record_event()) if destination.is_cuda else None
-    if native_batch:
-        # The qualified native batch has one logical Work. Complete surplus fake Works
-        # during restoration, once, before TE can iterate or revisit the returned list.
-        for work in works[1:]:
-            need(work.wait() is not False, exchange['destination_rank'], exchange, 'surplus fake Work failed')
-        works = works[:1]
+        if native_batch and not elapsed:
+            works = single_native_work(works, exchange)
+    if native_batch and elapsed:
+        # All elapsed controls charge surplus waits after copy I/O, including marker-free.
+        works = single_native_work(works, exchange)
     completion = CopyCompletion(destination.device, ready, exchange, on_consume)
     return [OrderedWork(work, completion) for work in works]
 
@@ -106,21 +111,23 @@ class ContextOperands:
         self.io_range, self.device = io_range, torch.device(device)
         self.capture = load_module('cp_boundary', Path(__file__).resolve().parents[3] / 'megatron/profiler/core020_capture.py')
         self.memory_pilot = None
-        self.native_batch = False
+        self.native_batch = self.clean_screen = self.elapsed = False
         self.copy_release = self.preload_release = None
         self.ordinal, self.active, self.parent = 0, False, None
 
     @classmethod
     def replay(cls, case, directory, business, qualified, business_sha, rank, reference, *, timed, submitted=(),
-               diagnostic_capture=None, attention_capture=None, attention=None, operand_capture=None, **kwargs):
-        if (timed and case.pilot_steps is not None) or attention is not None:
+               diagnostic_capture=None, attention_capture=None, attention=None, operand_capture=None, screen_plan=None, screen_capture=None, **kwargs):
+        if (timed and case.pilot_steps is not None) or attention is not None or screen_plan is not None:
             from context_budget_protocol import validate_replay_mode
             capture = diagnostic_capture if attention is None else attention_capture
+            if screen_plan is not None:
+                capture = screen_capture
             if operand_capture is not None:
                 capture = operand_capture
             validate_replay_mode(case, getattr(capture, 'timing_mode', 'timed') if timed else None,
                                  getattr(capture, 'warmup_steps', None), diagnostic_capture is not None, attention,
-                                 operand_pilot=operand_capture is not None)
+                                 operand_pilot=operand_capture is not None, screen_plan=screen_plan)
         manifest, drift = admit(case, business, qualified, business_sha, rank, submitted)
         need(reference.get('logical_rank') == rank and reference.get('case') == case.name and
              len(reference['steps']) == case.steps, rank, 'manifest binding', 'wrong rank audit')
@@ -131,10 +138,14 @@ class ContextOperands:
             for sample in reference['steps']:
                 need(all(all(row['layout'].get(k) == v for k, v in layout.items()) for row in sample['context_exchanges']),
                      rank, 'dispatch registration', 'no TE dispatch sites for this qualified layout/backend')
+        if attention is not None or screen_plan is not None:
+            for sample in reference['steps']:
                 counts = sample['context_writer']['batch_handle_counts']
                 batches = len(sample['context_exchanges']) // 2  # one send and one receive
                 need(counts == {'1': batches}, rank, 'native Work inventory', f'expected one Work per batch: {counts}')
             replay.native_batch = True
+            replay.clean_screen = screen_plan is not None
+            replay.elapsed = attention is not None
         replay.harness_source_drift = {'context_native': drift}
         return replay
 
@@ -176,6 +187,26 @@ class ContextOperands:
                 if ep['comm_func'] == 'irecv' or self.mode == 'strict':
                     wanted.append(row)
             self.preload(wanted)
+            if self.clean_screen:
+                from regime_acquisition import CP_PARTS, cp_label
+                # check_step already validated every registered coordinate and both layouts.
+                # Bind immutable rows, staged blocks and range names before entering a CMD.
+                self.prepared = {}
+                for row in rows:
+                    ep = row['endpoint']
+                    parent = ep['pass'], ep['microbatch']
+                    batches = self.prepared.setdefault(parent, {})
+                    coord = ep['invocation'], ep['round']
+                    batch = batches.setdefault(coord, [])
+                    key = block_name(ep), ep['comm_func']
+                    batch.append((row, key))
+                for parent, batches in self.prepared.items():
+                    ready = []
+                    for coord, batch in batches.items():
+                        recv, = [key for row, key in batch if key[1] == 'irecv']
+                        labels = tuple(cp_label(self.rank, self.ordinal, *parent, *coord, part) for part in CP_PARTS)
+                        ready.append((batch, recv, labels))
+                    self.prepared[parent] = iter(ready)
         self.active = True
 
     def preload(self, wanted):
@@ -202,7 +233,8 @@ class ContextOperands:
         need(mb < self.case.microbatches and self.parent is None, self.rank, (self.ordinal, phase, mb), 'excess parent')
         self.counts[phase] += 1
         self.parent = self.spec.parent(self.capture, phase, self.rank, self.members)
-        self.expected = iter(self.spec.expected(self.rank, self.ordinal, phase, mb))
+        self.expected = (self.prepared.pop((phase, mb)) if self.clean_screen else
+                         iter(self.spec.expected(self.rank, self.ordinal, phase, mb)))
         self.microbatch = mb
         try:
             yield
@@ -214,7 +246,43 @@ class ContextOperands:
     def primitives(self):
         return self.spec.intercept(self.capture, self.group, self.exchange)
 
+    def clean_exchange(self, execute, endpoints, primitive):
+        try:
+            rows, recv, (validate, restore, retire) = next(self.expected)
+        except (AttributeError, StopIteration) as exc:
+            raise ValueError(f'CP rank {self.rank} step {self.ordinal}: unexpected clean replay exchange') from exc
+        region = torch.cuda.nvtx.range
+        with region(validate):
+            need(self.parent is not None, self.rank, self.ordinal, 'post outside registered training parent')
+            self.spec.check_post(self.rank, self.ordinal, primitive, endpoints)
+            def observe(phase, frame):
+                nonlocal layout, turn
+                layout, turn = self.spec.layout_and_round(phase, frame)
+            layout = turn = None
+            live = self.parent.records(endpoints, primitive, observe)
+            for (_, ep), (_, tensor, _), (row, key) in zip(live, endpoints, rows, strict=True):
+                expected = row['endpoint']
+                ep.update(step=self.ordinal, microbatch=self.microbatch, role=expected['role'])
+                need(ep == expected and turn == ep['round'] and layout == row['layout'],
+                     self.rank, ep, 'changed qualified endpoint, round or dispatch')
+                if key == recv:
+                    dest = tensor
+                else:
+                    self.native.pop(key)
+
+        works = execute()  # Real transport post; never part of a restore cut.
+        with region(restore):
+            need(bool(works), self.rank, self.ordinal, 'transport returned no work')
+            def consumed():
+                # CopyCompletion calls this only after the consumer's actual wait and dependency.
+                with region(retire):
+                    self.native.pop(recv)
+            return ordered_copy(dest, self.blocks.pop(recv), works, nullcontext, self.preloaded,
+                                self.native[recv]['endpoint'], native_batch=True, on_consume=consumed)
+
     def exchange(self, execute, endpoints, primitive):
+        if self.clean_screen:
+            return self.clean_exchange(execute, endpoints, primitive)
         where = (self.ordinal, getattr(self.parent, 'phase', None), getattr(self, 'microbatch', None), primitive)
         self.spec.check_post(self.rank, where, primitive, endpoints)
         need(self.parent is not None, self.rank, where, 'post outside registered training parent')
@@ -272,7 +340,7 @@ class ContextOperands:
         consume = (partial(self.consume_destination, key, ref(dest)) if self.memory_pilot is not None
                    else partial(self.native.pop, key))
         return ordered_copy(dest, self.blocks.pop(key), works, self.io_range, self.preloaded, ep,
-                            native_batch=self.native_batch, release=self.copy_release,
+                            native_batch=self.native_batch, release=self.copy_release, elapsed=self.elapsed,
                             on_consume=consume)
 
     def consume_destination(self, key, destination):
