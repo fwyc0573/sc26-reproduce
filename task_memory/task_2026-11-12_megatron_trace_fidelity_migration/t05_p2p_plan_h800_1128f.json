@@ -1,0 +1,10570 @@
+{
+  "format": "t05-p2p-v1",
+  "case": "dense_te_cp2_s4096_pp4_det",
+  "marker": "h800_1128f",
+  "elements": 16777216,
+  "dtype": "bfloat16",
+  "groups": [
+    [
+      0,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      6,
+      7
+    ]
+  ],
+  "offsets": [
+    0,
+    1,
+    8388607,
+    8388608,
+    16777214,
+    16777215
+  ],
+  "strata": [
+    "one_pair_one_dir",
+    "four_pairs_one_dir",
+    "one_pair_bidir",
+    "four_pairs_bidir"
+  ],
+  "max_post_spread_ns": 250000,
+  "matched_skew_rule": "joint_common_witness_v1",
+  "matched_skew_ns": 250000,
+  "matched_skew_reference_pool": "all_retained_admitted_same_pair_dir_direct_across_reps",
+  "min_matched_skew_per_cell": 8,
+  "capture_policy": {
+    "deadline_lead_ns": 5000000,
+    "affinity": "one_issuer_per_physical_core_shared_helper_pool_v1",
+    "measure_barrier": "all_ranks_gloo_before_readback_and_clock2",
+    "post_start": "raw_immediately_before_batch_after_ready_submission",
+    "probe_role": "exact_work_after_wait_gather_and_submission_eligibility",
+    "profile_probe_count": 1,
+    "probe_count": 16,
+    "probe_time_ns": 160000,
+    "probe_spacing_ns": 10000,
+    "warm_pairs": [
+      [
+        -3,
+        -4
+      ],
+      [
+        -2,
+        -1
+      ]
+    ],
+    "overhead_metric": "median_abs_paired_delta_batch_entry_to_sync_return_by_rank_stratum_orientation",
+    "overhead_pairs_per_cell": 6,
+    "require_four_pair_warm_post_spread": true,
+    "warm_pair_max_spread_diff_ns": 25000,
+    "warm_pair_match_eligibility_path": true,
+    "warm_pair_arrival_lag": "partner_eligible_minus_local_batch_entry_ns",
+    "warm_pair_max_arrival_lag_diff_ns": 25000,
+    "warm_coverage_rule": "same_eligibility_path_monotone_polls_negatives_and_exhaustion_with_covering_median_v1",
+    "max_overhead_ns": 25000
+  },
+  "min_simultaneous_per_cell": 8,
+  "clock_drift_ppm": 500,
+  "waves": [
+    {
+      "wave_id": 0,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 1,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 2,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 3,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 4,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 5,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 6,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 7,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 8,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 9,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 10,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 11,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 12,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 13,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 14,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 15,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 16,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 17,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 18,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 19,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 20,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 21,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 22,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 23,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 24,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 25,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 26,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 27,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 28,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 29,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 30,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 31,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 32,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 33,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 34,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 35,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 36,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 37,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 38,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 39,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 40,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 41,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 42,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 43,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 44,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 45,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 46,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 47,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 48,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 49,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 50,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 51,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 52,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 53,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 54,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 55,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 56,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 57,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 58,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 59,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 60,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 61,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 62,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 63,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 64,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 65,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 66,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 67,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 68,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 69,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 70,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 71,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 72,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 73,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 74,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 75,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 76,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 77,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 78,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 79,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 80,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 81,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 82,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 83,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 84,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 85,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 86,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 87,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 88,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 89,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 90,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 91,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 92,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 93,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 94,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 95,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 96,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 97,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 98,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 99,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 100,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 101,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 102,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 103,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 104,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 105,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 106,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 107,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 108,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 109,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 110,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 111,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 112,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 113,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 114,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 115,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 116,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 117,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 118,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 119,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 120,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 121,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 122,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 123,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 124,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 125,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 126,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 127,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 128,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 129,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 130,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 131,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 132,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 133,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 134,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 135,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 136,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 137,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 138,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 139,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 140,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 141,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 142,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 143,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 144,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 145,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 146,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 147,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 148,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 149,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 150,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 151,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 152,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 153,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 154,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 155,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 156,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 157,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 158,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 159,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 160,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 161,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 162,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 163,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 164,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 165,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 166,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 167,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 168,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 169,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 170,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 171,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 172,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 173,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 174,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 175,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 176,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 177,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 178,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 179,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 180,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 181,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 182,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 183,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 184,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 185,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 186,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 187,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 188,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 189,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 190,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 191,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 192,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 193,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 194,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 195,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 196,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 197,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 198,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 199,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 200,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 201,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 202,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 203,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 204,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 205,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 206,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 207,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 208,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 209,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 210,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -5
+    },
+    {
+      "wave_id": 211,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -4
+    },
+    {
+      "wave_id": 212,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -3
+    },
+    {
+      "wave_id": 213,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -2
+    },
+    {
+      "wave_id": 214,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": -1
+    },
+    {
+      "wave_id": 215,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 0
+    },
+    {
+      "wave_id": 216,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 1
+    },
+    {
+      "wave_id": 217,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 2
+    },
+    {
+      "wave_id": 218,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 3
+    },
+    {
+      "wave_id": 219,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 4
+    },
+    {
+      "wave_id": 220,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 5
+    },
+    {
+      "wave_id": 221,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 6
+    },
+    {
+      "wave_id": 222,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 7
+    },
+    {
+      "wave_id": 223,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 8
+    },
+    {
+      "wave_id": 224,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 0,
+      "trial": 9
+    },
+    {
+      "wave_id": 225,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 226,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 227,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 228,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 229,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 230,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 231,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 232,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 233,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 234,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 235,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 236,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 237,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 238,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 239,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 240,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 241,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 242,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 243,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 244,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 245,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 246,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 247,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 248,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 249,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 250,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 251,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 252,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 253,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 254,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 255,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 256,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 257,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 258,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 259,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 260,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 261,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 262,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 263,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 264,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 265,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 266,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 267,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 268,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 269,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 270,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 271,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 272,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 273,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 274,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 275,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 276,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 277,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 278,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 279,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 280,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 281,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 282,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 283,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 284,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 285,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 286,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 287,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 288,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 289,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 290,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 291,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 292,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 293,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 294,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 295,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 296,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 297,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 298,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 299,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 300,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 301,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 302,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 303,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 304,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 305,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 306,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 307,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 308,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 309,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 310,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 311,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 312,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 313,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 314,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 315,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 316,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 317,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 318,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 319,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 320,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 321,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 322,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 323,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 324,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 325,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 326,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 327,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 328,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 329,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 330,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 331,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 332,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 333,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 334,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 335,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 336,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 337,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 338,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 339,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 340,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 341,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 342,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 343,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 344,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 345,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 346,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 347,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 348,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 349,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 350,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 351,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 352,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 353,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 354,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 355,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 356,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 357,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 358,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 359,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 360,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 361,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 362,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 363,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 364,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 365,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 366,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 367,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 368,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 369,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 370,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 371,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 372,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 373,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 374,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 375,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 376,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 377,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 378,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 379,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 380,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 381,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 382,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 383,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 384,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 385,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 386,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 387,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 388,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 389,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 390,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 391,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 392,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 393,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 394,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 395,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 396,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 397,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 398,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 399,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 400,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 401,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 402,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 403,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 404,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 405,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 406,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 407,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 408,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 409,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 410,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 411,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 412,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 413,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 414,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 415,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 416,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 417,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 418,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 419,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 420,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 421,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 422,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 423,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 424,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 425,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 426,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 427,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 428,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 429,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 430,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 431,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 432,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 433,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 434,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 435,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -5
+    },
+    {
+      "wave_id": 436,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -4
+    },
+    {
+      "wave_id": 437,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -3
+    },
+    {
+      "wave_id": 438,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -2
+    },
+    {
+      "wave_id": 439,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": -1
+    },
+    {
+      "wave_id": 440,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 0
+    },
+    {
+      "wave_id": 441,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 1
+    },
+    {
+      "wave_id": 442,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 2
+    },
+    {
+      "wave_id": 443,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 3
+    },
+    {
+      "wave_id": 444,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 4
+    },
+    {
+      "wave_id": 445,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 5
+    },
+    {
+      "wave_id": 446,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 6
+    },
+    {
+      "wave_id": 447,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 7
+    },
+    {
+      "wave_id": 448,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 8
+    },
+    {
+      "wave_id": 449,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 1,
+      "trial": 9
+    },
+    {
+      "wave_id": 450,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 451,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 452,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 453,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 454,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 455,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 456,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 457,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 458,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 459,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 460,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 461,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 462,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 463,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 464,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 465,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 466,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 467,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 468,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 469,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 470,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 471,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 472,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 473,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 474,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 475,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 476,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 477,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 478,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 479,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 480,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 481,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 482,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 483,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 484,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 485,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 486,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 487,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 488,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 489,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 490,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 491,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 492,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 493,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 494,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 495,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 496,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 497,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 498,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 499,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 500,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 501,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 502,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 503,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 504,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 505,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 506,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 507,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 508,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 509,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 510,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 511,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 512,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 513,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 514,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 515,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 516,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 517,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 518,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 519,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 520,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 521,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 522,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 523,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 524,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 525,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 526,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 527,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 528,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 529,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 530,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 531,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 532,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 533,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 534,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 535,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 536,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 537,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 538,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 539,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 540,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 541,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 542,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 543,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 544,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 545,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 546,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 547,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 548,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 549,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 550,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 551,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 552,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 553,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 554,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 555,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 556,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 557,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 558,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 559,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 560,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 561,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 562,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 563,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 564,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 565,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 566,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 567,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 568,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 569,
+      "stratum": "one_pair_one_dir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 570,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 571,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 572,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 573,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 574,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 575,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 576,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 577,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 578,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 579,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 580,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 581,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 582,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 583,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 584,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 585,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 586,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 587,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 588,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 589,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 590,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 591,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 592,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 593,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 594,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 595,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 596,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 597,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 598,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 599,
+      "stratum": "four_pairs_one_dir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 1,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 600,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 601,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 602,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 603,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 604,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 605,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 606,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 607,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 608,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 609,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 610,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 611,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 612,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 613,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 614,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 615,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 616,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 617,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 618,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 619,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 620,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 621,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 622,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 623,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 624,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 625,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 626,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 627,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 628,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 629,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          2,
+          3
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 630,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 631,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 632,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 633,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 634,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 635,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 636,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 637,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 638,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 639,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 640,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 641,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 642,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 643,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 644,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          4,
+          5
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 645,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 646,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 647,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 648,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 649,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 650,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 651,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 652,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 653,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 654,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 655,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 656,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 657,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 658,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 659,
+      "stratum": "one_pair_bidir",
+      "groups": [
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    },
+    {
+      "wave_id": 660,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -5
+    },
+    {
+      "wave_id": 661,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -4
+    },
+    {
+      "wave_id": 662,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -3
+    },
+    {
+      "wave_id": 663,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -2
+    },
+    {
+      "wave_id": 664,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": -1
+    },
+    {
+      "wave_id": 665,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 0
+    },
+    {
+      "wave_id": 666,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 1
+    },
+    {
+      "wave_id": 667,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 2
+    },
+    {
+      "wave_id": 668,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 3
+    },
+    {
+      "wave_id": 669,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 4
+    },
+    {
+      "wave_id": 670,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 5
+    },
+    {
+      "wave_id": 671,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 6
+    },
+    {
+      "wave_id": 672,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 7
+    },
+    {
+      "wave_id": 673,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 8
+    },
+    {
+      "wave_id": 674,
+      "stratum": "four_pairs_bidir",
+      "groups": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "orientation": 0,
+      "repetition": 2,
+      "trial": 9
+    }
+  ],
+  "modes": [
+    "minimal",
+    "profile"
+  ],
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/t05_p2p_h800_1128f",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "cpu": 64,
+  "gpu": 8,
+  "memory_gb": 256,
+  "mounts": [
+    "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+  ],
+  "quota": "codesign",
+  "tag": "H800",
+  "nccl_library": "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2",
+  "transport_policy": {
+    "name": "H800_SXM-intranode-NVLink-P2P",
+    "environment": {
+      "NCCL_P2P_LEVEL": "NVL",
+      "NCCL_DEBUG": "INFO",
+      "NCCL_DEBUG_SUBSYS": "INIT,GRAPH,P2P,ENV"
+    }
+  },
+  "source_sha256": {
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2": "1c8618b866734cbdd5401715d6178be763ece283b7f808ecf86dedab211162c1",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/distributed/distributed_c10d.py": "796ffcd9664734a85c0045a1657cbecf282142744eed15ee8ca300cccdd06803",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/version.py": "323d35171ef1184f1d7db3bbd1f3d3e227e0e826be8fd52200778346e17c873f",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/transformer_engine/pytorch/attention/dot_product_attention/context_parallel.py": "4e2b1d2fa2786d6527a0d1aeeec922fd5731b4c29d63e944fdb81d4513c421c5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_te_cp2_s4096_pp4_exchanges_20261126cp2s4096pp4inputs_plan.json": "24a8765d47d9c92b5d063fbd107908b04fe7e825b266ef447ec327694ac1603a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/analyze_cp_p2p_benchmark.py": "44ffb8b3ee46d7d17cfcf5d651bfd3459a3aa5bfbf3286252bbead4e526420df",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "607c4bf963a22c9f2f76f27be563a92517868d369c15996a21a914d841259b2c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "f03080789f1a4a1a3cdd58faf6d27d8f62749c4c747b36ecb36217d306f21555",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "57c65e7876e2dcd44a62adff8555d668ac60c082c70b0cb000f8ff021824322e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/attention_dispatch_sites.py": "85ecdad765a2de8c5c562735e2126a7ffdc20c07cb3fef58ba224693ebbdd4b6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/attention_elapsed_plan.py": "838fc8ff8349a143d553f4bb2104e801322f3f807475dc6d4b767a603a994ec3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/capture_target_native.py": "d7398ba16fc8d82041b3af5a12962b0bb92783a9793547d523e53f5a87f33bcb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/compare_old_dense_simulation.py": "5db10b6b96b7485f9ec81993b47bc040f476b8ee7de2aae7ae5b555c8f078452",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_attention_landmarks.py": "0123a851ff8b9b04cf1b8004e54598c482f3435989a1e08e52b567dcc19d2528",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_budget.py": "6231aba05917705f24cde4c5b9a70665fd5750424a15baefe8f5a6b6178e4ec3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_budget_analysis.py": "e49c2f20c7db7fed78a6e94ce3f71a29d9c169789760d54bd583a0f14cc282ef",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_budget_diagnostic.py": "917817bdbb1fedf0e6d48338b02f7cc6fade5a32838098bcd58fbb4790ccd149",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_budget_protocol.py": "2b5ebcc93fec36008376f949eb5d9db025fd6b7e61d346595f167087a78c1d12",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_exchanges.py": "f5595df6b49fb689b6931773670b9d7578302d973663f5f0612c5dd8adba52ac",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_operand_runtime.py": "2dcb3b404903d7478652e89fcd6113df69143e35359fcb8db9ec1a08da0abfc4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_operands.py": "835330f9f0f83f435186252fd19840d5ed1fc043cd61f5e5165b4b221a8d0bd5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_readiness.py": "388553067d3fdf9c95838bbb47619683b6bd1d297bccf2820955f1e98d3868d3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/context_replay_completion.py": "9164ecdbb35987727510f2702186c71bd633db41567ff8842531af50c31bd659",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/cp_p2p_benchmark.py": "5e764563f7054d2ca24f25acf3598c38d3f6726428f9a20ef76c95a2e69f5f83",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/cp_p2p_profile.py": "f728557954869b76baff16146e0b4723ee469ff3e1137e740a9a812e744d2ecc",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/cp_p2p_protocol.py": "a84e9ea3bc953b709a8ffae4051bcdabbb07d49529029c9046d8fb09a72cc722",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/evaluate_t05_transport_sensitivity.py": "07aedae6d2c633e458a151620db61b8f3bba5ac50d002dda40a6c5696a754bf3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/fit_screen_memory.py": "02fcc2aae9ecfef8dfaa89e5f9c1d3c4f26d177c6a9c639e7d66ac29cd4dcb82",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/frozen_cases/dense_te_cp2_s4096_pp4_det.json": "876741af4e4a07818cbe91ab01923a5b8c66d75b388f78d46abea9350a1750c5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/late_peer_native.py": "e6dcc8e35fea8a3dee5c5af7675debc0c323e58ea3d3b69a2e37cff664dd9617",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/late_peer_plan.py": "3a622912bf0e806e4ca1c44d6ddabfe40d668765be1979b27ed994e8df19c672",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/late_peer_profile.py": "f9dabac01aa82f0d5fabd5624cffe11a2ec14b3b5a94a8c65a96d7933867b121",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py": "6507c5923f921d7b2968b1d1402ff56a59015b965926e7207dfc4480a93a28c5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/prepare_target_overlap_cpu.py": "35ec8854df7789a033a40eb06a18440701ba753ad9fe0b1d1852a1d3331831a5",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/probe_target_model_constructors.py": "0153abfcb76b1e8da7077efce9087100204e870f0e3c1b14f0e2d81a0a27e78b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py": "1e18f6de096c39f5488a8b289353864427e4feb9bdbcf4e5ffd29540773e2273",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/replay_costs.py": "6ca927ffa6aadc7bbfbabf5dff96d419f9bdec216ab8853c33224db89a258fb2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/run_cp_p2p_benchmark.py": "49ba244c69b84ee82d3a951a7e9b522a7f679545c735960a0d4977161e7089df",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/run_old_dense_native_controls.py": "7a3b307bd5770ed360480465c3aa0ebbf76f3807ed0b9201eb3b75398f65710e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "72b1d312199eb9e97de91060dd6aebd7f06753025ecc91cc5c7e427aefc10bf9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/run_target_qwen_native_work.py": "445f27a389abead1d9978c44ecea641ed0f20613ff9b926c13fbf47dbf227e15",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/simulate_trace_step.py": "3538d7f489efded6969c9d90a652a21b2bb5449e93dacfaae7e5cdc805c6362b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_cp_p2p_benchmark.py": "009c8ffe1eef5cdc24da0d4baa3ffb0a819fbe7df660dea1ec455ae628b07832",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_qwen_parallel_capture.py": "4cbd34125b745fbb5372fd5802fd932fe97268baa78eec2df0c701eefac2819b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py": "738caa7123829bfea1290ddea981fc90d2141a1d87a1d4a0461406b7a06f8044",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": "6fd4d2a51575abff98369fa865d6773be603b572338243196cccf9cc3af2639a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_target_native_timing.py": "0ba6cb0242f1e3ccfd7f61da0e332af8fbec01b87e3f9335582108bd26639158",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/submit_target_overlap_operands.py": "bad032b931f01325c72b7c8490c65909b9d47289073376b126db55269e661d28",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/t05_spending_evidence.py": "6b2e2c44f95d4512a98a7a8b960c8faddb677b744ebbe539322f8906d834d018",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dataloader_flags.py": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dense_fake_work.py": "d733b3689cbc59e862b10b39f1436b3ef359ad2d94beddf79f7de7687c10cb28",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dense_q6.py": "53606b4040754688343378c7cdf1aa55ee4649490a6dadb58f4e0cf8011853b8",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dense_replay.py": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dense_residuals.py": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "6bb98f5029d261af0b3bcc802a110e45605cea8b86c6f29395a0c2441f7728cd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_moe_work_audit.py": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_qwen_work_audit.py": "a5c357e4d465ff6d23caccd2f0712a9d405bd21a3b6fe3a8c89368ccb79a4651",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_reduction_capture.py": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_timing_admission.py": "048a948b00073a592ea9fefbba417a107150eb6318dde94f053c96cb16bb8b8c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_timing_cases.py": "f1ce4e5af70aa11f3735826745286fe1eb611afcb192400bac99cd20e7edf698",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_timing_release.py": "5206524f72e6f5eec8da9f7766fde92d5e2c7e0e64af0022d08e7a72922a2cfe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/target_work_audit.py": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/integration/megatron_fidelity/tensor_difference.py": "fcf133c16e4ad50286fa64d6a9480715a970136f47af1f3ba3ce39f4006c530f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/performance/analyze_nsys_cmd_kernel_breakdown.py": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de",
+    "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/tests/unit_tests/profiler/test_cp_p2p_benchmark.py": "2236b14b2bfdcfe0cec06849017c9c59a5c1e6f2eb1538894815e600bb2b3103"
+  },
+  "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/t05-p2p-32mib/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/t05_p2p_plan_h800_1128f.json",
+  "recipe": "set -euo pipefail\numask 022\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport PYTHONDONTWRITEBYTECODE=1\nexport CUDA_DEVICE_MAX_CONNECTIONS=1 NVTE_ALLOW_NONDETERMINISTIC_ALGO=0 TORCH_NCCL_HIGH_PRIORITY=0 TORCH_NCCL_USE_COMM_NONBLOCKING=0\nfor key in ${!NCCL_@}; do unset \"$key\"; done\nunset TORCH_NCCL_BLOCKING_WAIT\nexport NCCL_P2P_LEVEL=NVL NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,P2P,ENV\nexport OMP_NUM_THREADS=8 MKL_NUM_THREADS=8"
+}

@@ -1,0 +1,61 @@
+{
+  "observed_at": "2026-12-03T07:31:24.719531+00:00",
+  "name": "exp-1202-170524-902198",
+  "creator": "i-fengyicheng",
+  "preemptible": "no",
+  "queue": "codesign-default",
+  "status": {
+    "phase": "Succeeded",
+    "reason": "RJobSucceeded",
+    "message": "RJob succeeded",
+    "taskStatuses": {
+      "default": {
+        "succeeded": 1,
+        "taskStage": "stepmind-task-stage-1"
+      }
+    },
+    "finishTime": "2026-12-02T23:58:48Z",
+    "taskStage": "stepmind-task-stage-1"
+  },
+  "tasks": {
+    "default": {
+      "replicas": 1,
+      "filestore": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "containers": [
+        {
+          "name": "default",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "resources": {
+            "limits": {
+              "cpu": "64",
+              "memory": "250Gi",
+              "nvidia.com/gpu": "8"
+            },
+            "requests": {
+              "cpu": "64",
+              "memory": "250Gi",
+              "nvidia.com/gpu": "8"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "local_host": "kun-workspace-vgen2",
+  "local_nfs_ip": "100.96.128.195",
+  "active_personal_jobs": [
+    {
+      "name": "exp-1202-150811-760082",
+      "phase": "Pending"
+    }
+  ],
+  "personal_job_count": 322,
+  "source_hash_count": 70,
+  "source_hashes_unchanged": true,
+  "source_hash_mismatches": [],
+  "inventory_sha256": "6ec4bba34509be60919c459406a586bea6436791393a0c7d83e7b65a0ce76be2",
+  "inventory_file_count": 51,
+  "inventory_hashes_verified": true,
+  "plan_sha256": "f3bc25009f128ef5e5c37a7bcfe876df14d1559f15466aadf2ff791955c14252",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/t05_p2p_h800_1128f"
+}

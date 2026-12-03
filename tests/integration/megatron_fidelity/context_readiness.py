@@ -61,6 +61,7 @@ def implementation(case):
             *(k for k, v in gating.items() if v == 'gating'),
             h / 'context_operand_runtime.py',
             h / 'context_budget_protocol.py',
+            h / 'cp_p2p_protocol.py',
             Path(__file__),
             core / 'context_attention.py',
             core / 'context_trace.py',
@@ -192,9 +193,12 @@ class ReadinessBudget:
         )
 
 
-def transport_trials(spec, report):
+def transport_statistics(spec, report, *, stratum=None):
+    from cp_p2p_protocol import A, B, service_interval, simultaneous
+
     need(
-        report.get('basis') == 'both_posts_effective_to_usable_release' and report.get('accounting') == DIRECTED,
+        report.get('basis') == 'both_posts_effective_to_usable_release'
+        and report.get('accounting') == DIRECTED,
         'transport requires separate service trials; an inclusive exchange span is not transport service',
     )
     keys = {
@@ -208,7 +212,31 @@ def transport_trials(spec, report):
         for r in range(spec.case.world)
     }
     values = defaultdict(list)
-    for row in report['trials']:
+    waves = defaultdict(list)
+    rows = report['trials']
+
+    def label(r):
+        need('regime' not in r or r.get('stratum', r['regime']) == r['regime'], 'conflicting transport strata')
+        return r.get('stratum', r.get('regime', 'legacy'))
+
+    strata = {label(r) for r in rows}
+    need(rows, 'no transport trials')
+    if 'selected_stratum' in report:
+        need(
+            report['selected_stratum'] in (A, B) and stratum in (None, report['selected_stratum']),
+            'conflicting selected stratum',
+        )
+        stratum = report['selected_stratum']
+    need(
+        all(r.get('grouped_completion') is False for r in rows) and strata <= {'legacy', A, B},
+        'grouped completion or unknown stratum cannot price directed service',
+    )
+    need(stratum is not None or len(strata) == 1, 'mixed contention strata require explicit selection')
+    selected = stratum if stratum is not None else next(iter(strata))
+    need(selected in strata and not ('legacy' in strata and len(strata) > 1), 'unregistered transport stratum')
+    for row in rows:
+        if label(row) != selected:
+            continue
         key = transport_key(row['group'], row['src'], row['dst'], row['bytes'], row['primitive'])
         need(key in keys, 'transport group, direction, extent or primitive differs')
         need(
@@ -218,20 +246,72 @@ def transport_trials(spec, report):
             and row.get('grouped_completion') is False,
             'transport must identify directed usable release and both effective posts on one clock',
         )
-        posts = row['posts_ns']
-        end = row['release_ns']
-        need(
-            len(posts) == 2 and all(map(integer, posts)) and integer(end) and end > max(posts),
-            'invalid link trial times',
-        )
-        error = row.get('alignment_error_ns')
-        need(
-            integer(error) and 0 <= error < end - max(posts),
-            'transport clock uncertainty spans the service interval',
-        )
-        values[key].append((end - max(posts)) / 1e6)
+        if selected != 'legacy':
+            stats = service_interval(
+                row['post_bounds_ns'],
+                row['release_bounds_ns'],
+                duration=row.get('duration_ns'),
+                error=row.get('error_ns'),
+            )
+            need(
+                all(row.get(k, stats[k]) == stats[k] for k in ('lower_ns', 'upper_ns')),
+                'exported service interval differs from effective posts and release',
+            )
+            # An exporter may declare extra error beyond clock/endpoint uncertainty.
+            d, e = stats['duration_ns'], stats['error_ns']
+            stats.update(lower_ns=min(stats['lower_ns'], d - e), upper_ns=max(stats['upper_ns'], d + e))
+            if selected == B:
+                need(integer(row.get('wave_id')), 'missing wave identity')
+                waves[row['wave_id']].append(dict(row, stratum=selected))
+        else:
+            need(
+                set(row)
+                == {
+                    'group',
+                    'src',
+                    'dst',
+                    'bytes',
+                    'primitive',
+                    'clock',
+                    'start',
+                    'end',
+                    'grouped_completion',
+                    'posts_ns',
+                    'release_ns',
+                    'alignment_error_ns',
+                }
+                and spec.case.name != 'dense_te_cp2_s4096_pp4_det',
+                'unlabelled or unknown transport trial schema',
+            )
+            posts, end = row['posts_ns'], row['release_ns']
+            need(
+                len(posts) == 2 and all(map(integer, posts)) and integer(end) and end > max(posts),
+                'invalid link trial times',
+            )
+            d, e = end - max(posts), row.get('alignment_error_ns')
+            need(integer(e) and 0 <= e < d, 'transport clock uncertainty spans the service interval')
+            stats = dict(lower_ns=d - e, duration_ns=d, upper_ns=d + e, error_ns=e)
+        values[key].append(dict(raw=row, **stats))
+    for wave in waves.values():
+        simultaneous(wave, B)
     need(values.keys() == keys, 'missing separate transport service measurement for a directed transfer')
-    return {key: median(times) for key, times in values.items()}
+    result = {}
+    for key, trials in values.items():
+        ds = [t['duration_ns'] / 1e6 for t in trials]
+        result[key] = dict(
+            stratum=selected,
+            trials=trials,
+            min_ms=min(ds),
+            median_ms=median(ds),
+            max_ms=max(ds),
+            lower_ms=min(t['lower_ns'] for t in trials) / 1e6,
+            upper_ms=max(t['upper_ns'] for t in trials) / 1e6,
+        )
+    return result
+
+
+def transport_trials(spec, report, *, stratum=None):
+    return {k: v['median_ms'] for k, v in transport_statistics(spec, report, stratum=stratum).items()}
 
 
 def policy(spec, report):
@@ -430,6 +510,8 @@ def evaluate(case, references, qualification, domain, forbidden):
                 'non-acceptance-peer-control': {'ranks'},
                 'directed-link-calibration': {'basis', 'accounting', 'trials'},
             }[purpose]
+            if purpose == 'directed-link-calibration' and 'selected_stratum' in row:
+                fields.add('selected_stratum')
             need(set(row) == fields, 'unknown measurement field or unbound input lineage in ' + label)
             instrument = row['instrument']
             need(
