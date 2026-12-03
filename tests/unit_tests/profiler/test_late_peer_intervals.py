@@ -830,6 +830,59 @@ def test_local_clock_producer_drives_sql_reader_at_frozen_scale(queued_tail, mon
     with pytest.raises(ValueError,match='fences a measured lane'):read()
 
 
+@pytest.mark.parametrize('body_fails', [False, True])
+def test_calibration_stream_resolves_torch_dependency_with_multiple_runtimes(monkeypatch, body_fails):
+    import ctypes
+    from contextlib import nullcontext
+    from late_peer_native import _loaded_cudart, calibration_stream
+
+    extension = '/fixture/torch/_C.so'
+    monkeypatch.setitem(sys.modules, 'torch', SimpleNamespace(_C=SimpleNamespace(__file__=extension)))
+    read_text = Path.read_text
+    def mapped_runtimes(path, *args, **kwargs):
+        if str(path) == '/proc/self/maps':
+            return ('1000-2000 r-xp 0 00:01 1 /fixture/torch/libcudart.so.13\n'
+                    '3000-4000 r-xp 0 00:01 2 /fixture/other/libcudart.so.12\n')
+        return read_text(path, *args, **kwargs)
+    monkeypatch.setattr(Path, 'read_text', mapped_runtimes)
+
+    calls = []
+    def create(out, flags):
+        assert flags == 1
+        ctypes.cast(out, ctypes.POINTER(ctypes.c_void_p))[0] = 99
+        calls.append('create')
+        return 0
+    def destroy(ptr):
+        assert ptr.value == 99
+        calls.append('destroy')
+        return 0
+    lib = SimpleNamespace(cudaStreamCreateWithFlags=create, cudaStreamDestroy=destroy)
+    def load(path):
+        assert path == extension
+        calls.append('resolve')
+        return lib
+    monkeypatch.setattr(ctypes, 'CDLL', load)
+    def external(ptr, device):
+        assert (ptr, device) == (99, 7)
+        calls.append('external')
+        return ptr
+    cuda = SimpleNamespace(device=lambda _: nullcontext(), ExternalStream=external)
+    _loaded_cudart.cache_clear()
+    try:
+        expected = pytest.raises(RuntimeError, match='body failed') if body_fails else nullcontext()
+        with expected:
+            with calibration_stream(cuda, 7) as stream:
+                assert stream == 99
+                assert create.argtypes == [ctypes.POINTER(ctypes.c_void_p), ctypes.c_uint]
+                assert destroy.argtypes == [ctypes.c_void_p]
+                calls.append('body')
+                if body_fails:
+                    raise RuntimeError('body failed')
+        assert calls == ['resolve', 'create', 'external', 'body', 'destroy']
+    finally:
+        _loaded_cudart.cache_clear()
+
+
 def test_exclusive_calibration_survives_pytorch_pool_wrap(monkeypatch):
     import ctypes
     from contextlib import nullcontext

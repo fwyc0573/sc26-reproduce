@@ -103,12 +103,10 @@ def cpu_settings(torch):
 
 @cache
 def _loaded_cudart():
-    # Use the runtime that Torch actually loaded (the wheel's library need not be on LD_LIBRARY_PATH).
     import ctypes
-    paths = {line.split()[-1] for line in Path('/proc/self/maps').read_text().splitlines()
-             if '/libcudart.so.' in line}
-    require(len(paths) == 1, 'cannot identify the loaded CUDA runtime for calibration')
-    lib = ctypes.CDLL(paths.pop())
+    import torch
+    # Resolve through Torch's dependencies; other CUDA runtimes may also be mapped.
+    lib = ctypes.CDLL(torch._C.__file__)
     lib.cudaStreamCreateWithFlags.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_uint]
     lib.cudaStreamDestroy.argtypes = [ctypes.c_void_p]
     return lib
