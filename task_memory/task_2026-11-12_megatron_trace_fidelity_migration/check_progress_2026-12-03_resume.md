@@ -54,4 +54,4 @@
 
 1. `h800_1128f` 身份真实但 Criterion 6 失败：两个 warmup 不完整、同时提交 8/9、probe 7/48、skew 14/15；不能以较低诊断中位数替代合格价格。
 2. train32 的四个文件已由 native CPU 流程生成并独占发布；注册路径的 32/4/4 样本及完整索引已验证，未把输入准备转移到 GPU。
-3. C5 的 CP2 最大预测 allocation 为 101.033 分钟，仅余约 3.97 分钟；它不是正式 runtime 测量。校准 launcher 已启动，但尚不能声称 GPU 作业成功或 Criterion 7 完成。
+3. C5 的 CP2 最大预测 allocation 为 101.033 分钟，仅余约 3.97 分钟，不是正式 runtime 测量。校准作业 `exp-1203-163835-999870` 已创建，但截至 08:54Z 仍因 CPU quota 35<64 排队；launcher 保持存活，不能声称 GPU 执行或 Criterion 7 完成。
