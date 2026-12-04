@@ -8,6 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 from statistics import median
 import sqlite3
 import subprocess
@@ -43,6 +44,18 @@ def write_json(path, value):
     with Path(path).open("x") as output:
         os.fchmod(output.fileno(), 0o644)
         output.write(json.dumps(value, indent=2, allow_nan=False) + "\n")
+
+
+def json_sha256(value):
+    def normalize(item):
+        if isinstance(item, dict):
+            return {str(key): normalize(value) for key, value in item.items()}
+        if isinstance(item, (list, tuple)):
+            return [normalize(value) for value in item]
+        return item
+
+    raw = json.dumps(normalize(value), sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return hashlib.sha256(raw).hexdigest()
 
 
 def sha256(path):
@@ -475,7 +488,8 @@ def bind_structural_sample(case, lines_by_rank, reports, traces, repetition, ord
             **({"budget_ref": budget} if context_mode == "budget_diagnostic" else {"compute_costs": costs}), **context_spec(case, spec, expected, arguments)}
 
 
-def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, ordinal, budget, *, price_domain='H800_SXM'):
+def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, ordinal, budget, *,
+                        price_domain='H800_SXM', candidate=None):
     """Join only selected attempts, in their original ordinal, before rebasing counters."""
     from probe_target_model_constructors import expected_control
     from target_timing_cases import training_arguments
@@ -513,8 +527,13 @@ def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, o
     spec = ranks[0]["context_attention"]
     if any(row["context_attention"] != spec for row in ranks):
         raise ValueError("Ranks disagree about the resolved context attention configuration")
+    budget_ref = dict(budget)
+    if candidate is not None:
+        timing.require(isinstance(candidate, str) and candidate,
+                       'CP formal simulation requires an explicit declared budget candidate')
+        budget_ref['candidate'] = candidate
     return {"context_mode": "formal", "case": case.name, "repetition": repetition, "ordinal": ordinal, "ranks": ranks,
-            "budget_ref": budget, **context_spec(case, spec, expected, arguments)}
+            "budget_ref": budget_ref, **context_spec(case, spec, expected, arguments)}
 
 
 def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=(), price_domain='H800_SXM', candidate=None):
@@ -541,31 +560,39 @@ def formal_budget(case, path, checksum, qualification, forbidden=(), *, submitte
     return dict(path=str(Path(path).resolve()), sha256=checksum, qualification_sha256=qualification)
 
 
-def checked_budget(case, binding, inputs, *, submitted=(), price_domain='H800_SXM'):
+def checked_budget(case, binding, inputs, *, submitted=(), price_domain='H800_SXM', candidate=None):
     timing.require(isinstance(binding, dict) and set(binding) == {'path', 'sha256', 'qualification_sha256'},
                    'CP analysis needs a frozen budget file and digest; placeholders refused')
     timing.require(set(inputs.context_bindings) == set(range(case.world)) and all(
         row['qualification_sha256'] == binding['qualification_sha256'] for row in inputs.context_bindings.values()),
         'Budget is not for all four selected operand releases')
     return read_formal_budget(case, binding['path'], binding['sha256'], binding['qualification_sha256'],
-                              set(inputs.expected.values()) | set(inputs.sources.values()), submitted=submitted, price_domain=price_domain)
+                              set(inputs.expected.values()) | set(inputs.sources.values()), submitted=submitted,
+                              price_domain=price_domain, candidate=candidate)
 
 
 def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output, python=PYTHON, case="dense",
                     *, context_mode=None, context_reports=None, attention_costs=None, attention_budget=None,
-                    selected_inputs=None, selected_rows=None):
+                    selected_inputs=None, selected_rows=None, candidate=None):
     case = get_case(case)
     if case.context_operands:
         if context_mode == 'formal':
             timing.require(mode == 'event_on' and selected_inputs and selected_rows and attention_budget
                            and attention_costs is None and context_reports is None,
                            'CP numerical simulation requires released on traces and a frozen budget; placeholders refused')
-            checked_budget(case, attention_budget, selected_inputs)
+            timing.require(isinstance(candidate, str) and candidate,
+                           'CP formal simulation requires an explicit declared budget candidate')
+            checked_budget(case, attention_budget, selected_inputs, candidate=candidate)
         else:
             timing.require(context_mode in ('structural', 'budget_diagnostic') and actual_ms is None
                            and selected_inputs is None and selected_rows is None,
                            'Declare structural or budget_diagnostic CP replay without a native timing comparison; placeholders refused')
-    directory = output / mode / f"repetition{repetition}_sample{ordinal}"
+    base = output
+    if candidate is not None:
+        timing.require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}', candidate) is not None,
+                       'Invalid empirical candidate name')
+        base = base / f'candidate_{candidate}'
+    directory = base / mode / f"repetition{repetition}_sample{ordinal}"
     traces, schedule = prepare_sample(lines_by_rank, directory, case)
     destination = directory / "simulation.json"
     command = [python, "-B", str(Path(__file__).with_name("simulate_trace_step.py")),
@@ -575,7 +602,8 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
     if case.context_operands:
         path = directory / 'context_attention.json'
         if context_mode == 'formal':
-            spec = bind_context_sample(case, selected_inputs, selected_rows, lines_by_rank, traces, repetition, ordinal, attention_budget)
+            spec = bind_context_sample(case, selected_inputs, selected_rows, lines_by_rank, traces, repetition, ordinal,
+                                       attention_budget, candidate=candidate)
         else:
             spec = bind_structural_sample(case, lines_by_rank, context_reports, traces, repetition, ordinal,
                                           attention_costs, attention_budget, context_mode=context_mode)
@@ -599,10 +627,349 @@ def simulate_sample(mode, repetition, ordinal, lines_by_rank, actual_ms, output,
                 if op.get("trace_metadata", {}).get("trace_event_type") == "ddp_grad_comm")
             if expected != observed or any(count != 1 for count in observed.values()):
                 raise ValueError(f"Simulated bucket UIDs differ from source trace on rank {rank['rank']}")
-    return {"mode": mode, "repetition": repetition, "ordinal": ordinal, "actual_ms": actual_ms,
+    return {"mode": mode, "candidate": candidate, "repetition": repetition, "ordinal": ordinal, "actual_ms": actual_ms,
             "predicted_ms": simulation["distributed_step_ms"], "command": command,
             "simulation": str(destination), "simulation_sha256": sha256(destination)}
 
+
+
+def prediction_candidates(case, attention_budget, inputs, submitted=()):
+    if not case.context_operands:
+        timing.require(attention_budget is None, 'CP1 predictions cannot carry a CP price or policy')
+        return [{'name': None, 'policy': None, 'holdout_passed': True}]
+    bound = checked_budget(case, attention_budget, inputs, submitted=submitted)
+    declared = list(bound.candidates or {})
+    timing.require(declared, 'Empirical CP budget has no declared candidates')
+    budget = json.loads(Path(attention_budget['path']).read_bytes())
+    method_names = [row['name'] for row in budget['method']['policies']]
+    candidate_rows = {row['policy']['name']: row for row in budget['candidates']}
+    timing.require(method_names == declared and list(candidate_rows) == declared,
+                   'Empirical budget candidate inventory differs from its frozen method')
+    return [{'name': name, 'policy': candidate_rows[name]['policy'],
+             'holdout_passed': candidate_rows[name]['passed']} for name in declared]
+
+
+def prediction_sample_inventory(candidates):
+    return [{'candidate': candidate['name'], 'repetition': repetition, 'ordinal': ordinal}
+            for candidate in candidates for repetition in (0, 1, 2) for ordinal in range(5, 15)]
+
+
+def prediction_manifest(path, expected_sha256, *, case=None, matrix_sha256=None,
+                        replay_release_sha256=None, source_sha256=None, attention_budget=None,
+                        require_all_succeeded=False):
+    path = Path(path)
+    raw = path.read_bytes()
+    actual_sha256 = hashlib.sha256(raw).hexdigest()
+    timing.require(actual_sha256 == expected_sha256, 'Prediction manifest changed after comparison plan preparation')
+    manifest = json.loads(raw)
+    timing.require(manifest.get('schema_version') == 1, 'Unknown prediction manifest schema')
+    timing.require(manifest.get('manifest_sealed') is True, 'Prediction manifest is not sealed')
+    timing.require(manifest.get('execution_completed') is True, 'Prediction execution did not complete')
+    if case is not None:
+        timing.require(manifest.get('case') == case, 'Prediction manifest belongs to another case')
+    if matrix_sha256 is not None:
+        timing.require(manifest.get('matrix_sha256') == matrix_sha256, 'Prediction manifest uses another replay matrix')
+    if replay_release_sha256 is not None:
+        timing.require(manifest.get('replay_release_sha256') == replay_release_sha256,
+                       'Prediction manifest uses another replay release')
+    if source_sha256 is not None:
+        timing.require(manifest.get('source_sha256') == source_sha256,
+                       'Prediction method, price, input or source identity changed after prediction')
+    if attention_budget is not None:
+        timing.require(manifest.get('attention_budget') == attention_budget,
+                       'Prediction price binding changed after prediction')
+        budget = json.loads(Path(attention_budget['path']).read_bytes())
+        expected_method = {
+            'sha256': budget['method_sha256'],
+            'policy_names': [row['name'] for row in budget['method']['policies']],
+        }
+        timing.require(manifest.get('method') == expected_method,
+                       'Prediction method changed after prediction')
+        expected_candidates = {row['policy']['name']: row for row in budget['candidates']}
+        for candidate in manifest.get('candidates', []):
+            expected = expected_candidates.get(candidate.get('name'))
+            timing.require(expected is not None
+                           and candidate.get('policy') == expected['policy']
+                           and candidate.get('holdout_passed') is expected['passed'],
+                           'Prediction candidate policy changed after prediction')
+    outputs = manifest.get('outputs')
+    timing.require(isinstance(outputs, dict) and outputs, 'Prediction manifest has no sealed outputs')
+    for filename, checksum in outputs.items():
+        timing.require(Path(filename).is_file() and sha256(filename) == checksum,
+                       'Prediction output changed after it was sealed: ' + filename)
+    prediction_link = manifest.get('prediction')
+    timing.require(isinstance(prediction_link, dict) and prediction_link.get('path') in outputs
+                   and prediction_link.get('sha256') == outputs[prediction_link['path']],
+                   'Prediction payload is not bound by its manifest')
+    payload = read_json(prediction_link['path'])
+    timing.require(payload.get('case') == manifest.get('case')
+                   and payload.get('sample_inventory') == manifest.get('sample_inventory'),
+                   'Prediction payload inventory differs from its manifest')
+    candidates = manifest.get('candidates')
+    timing.require(isinstance(candidates, list) and candidates, 'Prediction manifest has no candidate inventory')
+    expected_inventory = prediction_sample_inventory(candidates)
+    timing.require(manifest.get('sample_inventory') == expected_inventory,
+                   'Prediction manifest omitted or duplicated a candidate/sample cell')
+    cells = payload.get('cells')
+    timing.require(isinstance(cells, list) and len(cells) == len(expected_inventory),
+                   'Prediction payload omitted candidate/sample results')
+    identities = []
+    for cell, identity in zip(cells, expected_inventory, strict=True):
+        actual_identity = {key: cell.get(key) for key in ('candidate', 'repetition', 'ordinal')}
+        timing.require(actual_identity == identity, 'Prediction cell order or identity differs from its manifest')
+        identities.append(actual_identity)
+        status = cell.get('status')
+        if status == 'PREDICTED':
+            link = cell.get('simulation')
+            timing.require(isinstance(link, dict) and link.get('path') in outputs
+                           and link.get('sha256') == outputs[link['path']]
+                           and isinstance(cell.get('predicted_ms'), (int, float)),
+                           'Successful prediction cell is not output-bound')
+        else:
+            timing.require(status in ('FAILED', 'INCOMPLETE_INPUT') and cell.get('failure'),
+                           'Failed prediction cell lacks a retained failure reason')
+    timing.require(identities == expected_inventory, 'Prediction cell inventory is not exact')
+    timing.require(manifest.get('prediction_inventory_complete') is True,
+                   'Prediction manifest does not certify a complete inventory')
+    all_cells_succeeded = all(cell.get('status') == 'PREDICTED' for cell in cells)
+    timing.require(manifest.get('all_cells_succeeded') is all_cells_succeeded,
+                   'Prediction manifest success flag disagrees with its cells')
+    if require_all_succeeded:
+        timing.require(all_cells_succeeded, 'Formal comparison requires every prediction cell to succeed')
+    return manifest, payload
+
+
+def seal_predictions(output, plan, payload, candidates):
+    output = Path(output)
+    payload_path = output / 'prediction.json'
+    write_json(payload_path, payload)
+    outputs = {str(payload_path): sha256(payload_path)}
+    for cell in payload['cells']:
+        if cell['status'] == 'PREDICTED':
+            link = cell['simulation']
+            outputs[link['path']] = link['sha256']
+    attention_budget = plan.get('attention_budget')
+    method = None
+    if attention_budget:
+        budget = json.loads(Path(attention_budget['path']).read_bytes())
+        method = {'sha256': budget['method_sha256'], 'policy_names': [row['name'] for row in budget['method']['policies']]}
+    inventory = prediction_sample_inventory(candidates)
+    cells = payload['cells']
+    inventory_complete = ([{key: cell.get(key) for key in ('candidate', 'repetition', 'ordinal')} for cell in cells]
+                          == inventory)
+    manifest = {
+        'schema_version': 1,
+        'manifest_sealed': True,
+        'case': plan['case'],
+        'matrix_sha256': plan['matrix_sha256'],
+        'replay_release_sha256': json_sha256(plan['replay_release']),
+        'source_sha256': plan['source_sha256'],
+        'input_sha256': payload['input_sha256'],
+        'attention_budget': attention_budget,
+        'method': method,
+        'candidates': candidates,
+        'sample_inventory': inventory,
+        'prediction_inventory_complete': inventory_complete,
+        'all_cells_succeeded': inventory_complete and all(cell['status'] == 'PREDICTED' for cell in cells),
+        'execution_completed': True,
+        'prediction': {'path': str(payload_path), 'sha256': outputs[str(payload_path)]},
+        'outputs': dict(sorted(outputs.items())),
+    }
+    manifest_path = output / 'prediction_manifest.json'
+    write_json(manifest_path, manifest)
+    return manifest_path, sha256(manifest_path), manifest
+
+
+def predict_empirical(inputs, matrix, output, plan, fake_policy=None):
+    case = get_case(plan['case'])
+    timing.require(case.acceptance_contract is not None,
+                   'Freeze-before-open prediction is registered only for the empirical CP1/CP2 cases')
+    case_options = {} if case.name == 'dense' else {'case': case.name}
+    submitted = plan['source_sha256']
+    attention_budget = plan.get('attention_budget')
+    candidates = prediction_candidates(case, attention_budget, inputs, submitted=submitted)
+    fake_residual_policy = inputs.json(fake_policy) if fake_policy else None
+    output = Path(output)
+    exports = output / 'exports'
+    exports.mkdir(parents=True, exist_ok=True)
+    selected = {}
+    for repetition in (0, 1, 2):
+        selected[repetition] = {mode: [row for row in matrix['commands']
+                                      if row['repetition'] == repetition and row['mode'] == mode]
+                                for mode in ('on', 'on_nvtx')}
+        for mode in ('on', 'on_nvtx'):
+            if sorted(row['rank'] for row in selected[repetition][mode]) != list(range(case.world)):
+                raise ValueError(f'Prediction requires all {case.world} ranks for rep{repetition} {mode}')
+
+    traces = {}
+    elapsed_events = {}
+    fake_repetitions = []
+    limitations = []
+    for repetition in (0, 1, 2):
+        fake_ranks = []
+        for rank in range(case.world):
+            on_row = next(row for row in selected[repetition]['on'] if row['rank'] == rank)
+            on_business, on_traces = capture_samples(inputs, on_row['rank_business'], on_row['trace'], rank, 'on', case.name)
+            if sorted(on_traces) != list(range(5, 15)):
+                raise ValueError(f'Prediction input lacks ten event-on samples for rep{repetition} rank{rank}')
+            for ordinal, lines in on_traces.items():
+                traces.setdefault((repetition, ordinal), {})[rank] = lines
+            elapsed_events[repetition, rank] = [event_totals(sample, **case_options)
+                                                 for sample in on_business['samples'][5:]]
+
+            profile_row = next(row for row in selected[repetition]['on_nvtx'] if row['rank'] == rank)
+            capture_samples(inputs, profile_row['rank_business'], profile_row['trace'], rank, 'on_nvtx', case.name)
+            analysis = observed_profile(inputs, profile_row['profile'], None,
+                exports / f'repetition{repetition}_rank{rank}_on_nvtx.sqlite')
+            if any(f'|rank={rank}|' not in step['label'] for step in analysis['steps']):
+                raise ValueError('Fake profile rank differs from the matrix identity')
+            summary = summarize_steps(analysis, 5, 10, case.world, residual_kind='fake',
+                                     residual_policy=fake_residual_policy, **case_options)
+            rank_summary = next(row for row in summary['ranks'] if row['rank'] == rank)
+            if (len(analysis['steps']) != 15
+                    or sorted(int(step['label'].split('sample=')[1]) for step in analysis['steps']) != list(range(15))):
+                raise ValueError('Fake profile does not cover all fifteen capture samples')
+            fake_ranks.append({**rank_summary, 'orphan_correlation_count': summary['orphan_correlation_count']})
+        fake_repetitions.append({
+            'repetition': repetition,
+            'ranks': fake_ranks,
+            'complete_steps': all(len(rank['samples']) == 10 for rank in fake_ranks),
+            'orphan_correlation_count': sum(rank['orphan_correlation_count'] for rank in fake_ranks),
+            'qualified_compute': all(sample['qualified'] for rank in fake_ranks for sample in rank['samples'])
+                                 and all(rank['orphan_correlation_count'] == 0 for rank in fake_ranks),
+        })
+
+    cells = []
+    for candidate in candidates:
+        candidate_name = candidate['name']
+        for repetition in (0, 1, 2):
+            selected_rows = selected[repetition]['on']
+            for ordinal in range(5, 15):
+                ranks = traces.get((repetition, ordinal), {})
+                identity = {'candidate': candidate_name, 'repetition': repetition, 'ordinal': ordinal}
+                if set(ranks) != set(range(case.world)):
+                    cells.append({**identity, 'status': 'INCOMPLETE_INPUT',
+                                  'failure': {'type': 'IncompleteInput', 'message': 'Not every rank supplied an event-on trace'}})
+                    continue
+                options = {}
+                if case.context_operands:
+                    options.update(context_mode='formal', attention_budget=attention_budget,
+                                   selected_inputs=inputs, selected_rows=selected_rows, candidate=candidate_name)
+                try:
+                    result = simulate_sample('event_on', repetition, ordinal, ranks, None,
+                                             output / 'simulations', case=case.name, **options)
+                    cells.append({**identity, 'status': 'PREDICTED', 'predicted_ms': result['predicted_ms'],
+                                  'simulation': {'path': result['simulation'], 'sha256': result['simulation_sha256']}})
+                except (ValueError, RuntimeError) as failure:
+                    cells.append({**identity, 'status': 'FAILED',
+                                  'failure': {'type': type(failure).__name__, 'message': str(failure)}})
+
+    explanatory = []
+    for repetition in (0, 1, 2):
+        fake_run = next(row for row in fake_repetitions if row['repetition'] == repetition)
+        for rank in range(case.world):
+            fake_rank = next(row for row in fake_run['ranks'] if row['rank'] == rank)
+            for phase in PHASES:
+                active = median(sample['compute']['active_ms'] if phase == 'total'
+                                else sample['phases'][phase]['active_ms'] for sample in fake_rank['samples'])
+                elapsed = median(sample[phase] for sample in elapsed_events[repetition, rank])
+                explanatory.append({'comparison': 'Unprofiled CMD event vs on_nvtx active',
+                                    'repetition': repetition, 'rank': rank, 'phase': phase,
+                                    **error(active, elapsed, 0.05), 'diagnostic_only': True})
+
+    payload = {
+        'schema_version': 1,
+        'case': case.name,
+        'fake_compute': {'repetitions': fake_repetitions},
+        'explanatory_compute': explanatory,
+        'cells': cells,
+        'sample_inventory': prediction_sample_inventory(candidates),
+        'input_sha256': dict(sorted(inputs.sources.items())),
+        'limitations': limitations,
+    }
+    manifest_path, manifest_sha256, manifest = seal_predictions(output, plan, payload, candidates)
+    return {'prediction_manifest': str(manifest_path), 'prediction_manifest_sha256': manifest_sha256,
+            'prediction_inventory_complete': manifest['prediction_inventory_complete'],
+            'all_cells_succeeded': manifest['all_cells_succeeded'],
+            'prediction_complete': manifest['prediction_inventory_complete'] and manifest['all_cells_succeeded'],
+            'prediction_candidates': candidates, 'simulation_samples': [cell for cell in cells if cell['status'] == 'PREDICTED'],
+            'simulation_failures': [cell for cell in cells if cell['status'] != 'PREDICTED'],
+            'limitations': limitations}
+
+
+def compare_frozen_predictions(inputs, matrix, native, actual_steps, prediction, manifest, *, case_name):
+    case = get_case(case_name)
+    timing.require(manifest.get('all_cells_succeeded') is True,
+                   'Formal comparison requires an all-succeeded prediction manifest')
+    timing.require(all(cell.get('status') == 'PREDICTED' for cell in prediction['cells']),
+                   'Formal comparison cannot consume failed or incomplete prediction cells')
+    case_options = {} if case.name == 'dense' else {'case': case.name}
+    compute = compare_compute(native, prediction['fake_compute'], (0, 1, 2), **case_options)
+    candidate_results = []
+    combined_rows = []
+    combined_descriptive = []
+    for candidate in manifest['candidates']:
+        name = candidate['name']
+        cells = [dict(cell, actual_ms=actual_steps[cell['repetition'], cell['ordinal']])
+                 for cell in prediction['cells'] if cell['candidate'] == name]
+        complete = all(cell['status'] == 'PREDICTED' for cell in cells)
+        if complete:
+            predicted_rows = [{'mode': 'event_on', 'candidate': name, 'repetition': cell['repetition'],
+                               'ordinal': cell['ordinal'], 'actual_ms': cell['actual_ms'],
+                               'predicted_ms': cell['predicted_ms']}
+                              for cell in cells]
+            steps = compare_steps(predicted_rows, (0, 1, 2), **case_options)
+        else:
+            steps = {'rows': [], 'descriptive': [], 'complete': False, 'passed': False}
+        candidate_results.append({'candidate': name, 'policy': candidate['policy'],
+                                  'complete': complete and steps['complete'], 'passed': steps['passed'],
+                                  'cells': cells, 'steps': steps})
+        for row in steps['rows']:
+            combined_rows.append({**row, 'candidate': name})
+        for row in steps['descriptive']:
+            combined_descriptive.append({**row, 'candidate': name})
+    steps = {'rows': combined_rows, 'descriptive': combined_descriptive,
+             'complete': bool(candidate_results) and all(row['complete'] for row in candidate_results),
+             'passed': bool(candidate_results) and all(row['passed'] for row in candidate_results)}
+    return {'compute': compute, 'steps': steps, 'step_candidates': candidate_results,
+            'simulation_samples': prediction['cells'], 'simulation_failures': [
+                cell for cell in prediction['cells'] if cell['status'] != 'PREDICTED'],
+            'explanatory_compute': prediction['explanatory_compute'],
+            'limitations': list(prediction.get('limitations', []))}
+
+
+def write_acceptance_opening(path, *, prediction_manifest_sha256, native_reference_sha256,
+                             replay_selection_sha256, comparison_plan_sha256):
+    record = {
+        'schema_version': 1,
+        'opened_at': datetime.now(timezone.utc).isoformat(),
+        'prediction_manifest_sha256': prediction_manifest_sha256,
+        'native_reference_sha256': native_reference_sha256,
+        'replay_selection_sha256': replay_selection_sha256,
+        'comparison_plan_sha256': comparison_plan_sha256,
+    }
+    write_json(path, record)
+    return {**record, 'path': str(Path(path)), 'sha256': sha256(path)}
+
+
+def read_acceptance_opening(path, expected, *, expected_sha256=None):
+    path = Path(path)
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    if expected_sha256 is not None:
+        timing.require(digest == expected_sha256, 'Acceptance opening changed after it was written')
+    record = json.loads(raw)
+    timing.require(record.get('schema_version') == 1, 'Unknown acceptance opening schema')
+    for key in ('prediction_manifest_sha256', 'native_reference_sha256',
+                'replay_selection_sha256', 'comparison_plan_sha256'):
+        timing.require(record.get(key) == expected[key],
+                       'Acceptance opening binding changed: ' + key)
+    return {
+        'path': str(path),
+        'sha256': digest,
+        **{key: record[key] for key in ('prediction_manifest_sha256', 'native_reference_sha256',
+                                        'replay_selection_sha256', 'comparison_plan_sha256')},
+    }
 
 def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2), *, attention_budget=None, submitted=()):
     case = get_case(matrix.get("case", "dense"))
@@ -787,7 +1154,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-plan", type=Path)
     parser.add_argument("--plan-sha256")
-    parser.add_argument("--kind", choices=("native", "formal", "preview", "admission"), default="preview")
+    parser.add_argument("--kind", choices=("native", "formal", "predict", "preview", "admission"), default="preview")
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--native-marker")
     parser.add_argument("--matrix", type=Path)
@@ -831,8 +1198,8 @@ def main():
     selection = None
     budget = None
     if case.context_operands:
-        timing.require(options.kind in ('admission', 'formal'), 'CP numerical analysis requires a released replay and an independent price freeze')
-    if options.kind in ("formal", "admission"):
+        timing.require(options.kind in ('admission', 'formal', 'predict'), 'CP numerical analysis requires a released replay and an independent price freeze')
+    if options.kind in ("formal", "admission", "predict"):
         expected = plan["matrix_sha256"] if plan else options.matrix_sha256
         timing.require(expected, "Replay analysis needs the frozen matrix SHA-256")
         release = MatrixRelease(plan["matrix"] if plan else options.matrix, expected, cloud=True, locate=inputs.resolve)
@@ -869,7 +1236,21 @@ def main():
         if case.overlap_grad_reduce:
             report["limitations"].append("Overlap structural timings are descriptive; native NVTX launch markers follow the capture launch timestamp and are used as per-bucket clock anchors. Native GPU compute intervals and simulated coarse compute spans have different granularity; no calibrated clock-alignment error or structural tolerance is inferred.")
             report["limitations"].append("Legacy Dense native residual allowances are not reused for overlap; unexplained native work prevents compute qualification.")
-        if options.kind not in ("native", "admission"):
+        prediction = None
+        prediction_manifest_data = None
+        if options.kind == "formal" and case.acceptance_contract is not None:
+            binding = plan.get("prediction_manifest") if plan else None
+            timing.require(isinstance(binding, dict) and binding.get("path") and binding.get("sha256"),
+                           "Empirical comparison requires a sealed prediction manifest")
+            prediction_manifest_data, prediction = prediction_manifest(
+                binding["path"], binding["sha256"], case=case.name,
+                matrix_sha256=plan["matrix_sha256"] if plan else options.matrix_sha256,
+                replay_release_sha256=json_sha256(selection),
+                source_sha256=plan.get("prediction_source_sha256") if plan else None,
+                attention_budget=(plan.get("attention_budget") if plan else None),
+                require_all_succeeded=True)
+            report["prediction_manifest"] = binding
+        if options.kind not in ("native", "admission", "predict"):
             business_path = TASK / "target_dense_native_off_business_20261118ac.json"
             verified_path = TASK / "target_dense_native_off_verified_20261118af.json"
             if case.name != "dense":
@@ -877,6 +1258,7 @@ def main():
                 verified_path = TASK / f"{case.prefix}_native_timing_verified_{native_marker}.json"
             actual, reference = native_steps(inputs, business_path, verified_path, **case_options)
             report["native_step_reference"] = reference
+        native = None
         if options.kind in ("native", "formal"):
             directory = CLOUD_BASE / "target_dense_native_nvtx_20261119dw"
             if case.name != "dense":
@@ -886,11 +1268,36 @@ def main():
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
             report.update(analyze_admission(inputs, matrix, output, **({"attention_budget": budget} if budget else {})))
+        elif options.kind == "predict":
+            policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
+            if budget:
+                report['attention_budget'] = budget
+            report.update(predict_empirical(inputs, matrix, output, plan or {
+                'case': case.name, 'matrix_sha256': options.matrix_sha256,
+                'replay_release': selection, 'source_sha256': inputs.sources,
+                'attention_budget': budget}, policy))
+            report["prediction_complete"] = report["prediction_complete"] and not report["simulation_failures"]
         elif options.kind == "formal":
             policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             if budget:
                 report['attention_budget'] = budget
-            report.update(analyze_formal(inputs, matrix, native, actual, output, policy, **({'attention_budget': budget, 'submitted': plan['source_sha256'] if plan else ()} if budget else {})))
+            if case.acceptance_contract is not None:
+                opening_path = output / 'acceptance-opening.json'
+                opening_bindings = {
+                    'prediction_manifest_sha256': plan['prediction_manifest']['sha256'],
+                    'native_reference_sha256': json_sha256({'native': native, 'steps': actual}),
+                    'replay_selection_sha256': json_sha256(selection),
+                    'comparison_plan_sha256': options.plan_sha256 or sha256(options.job_plan),
+                }
+                opening_written = write_acceptance_opening(opening_path, **opening_bindings)
+                opening = read_acceptance_opening(opening_path, opening_bindings,
+                                                  expected_sha256=opening_written['sha256'])
+                report['acceptance_opening'] = opening
+                report.update(compare_frozen_predictions(inputs, matrix, native, actual, prediction,
+                                                         prediction_manifest_data, case_name=case.name))
+            else:
+                report.update(analyze_formal(inputs, matrix, native, actual, output, policy,
+                    **({'attention_budget': budget, 'submitted': plan['source_sha256'] if budget else ()} if budget else {})))
             report["q6_complete"] = report["compute"]["complete"] and report["steps"]["complete"]
             report["q6_passed"] = report["compute"]["passed"] and report["steps"]["passed"]
             if case.overlap_grad_reduce:

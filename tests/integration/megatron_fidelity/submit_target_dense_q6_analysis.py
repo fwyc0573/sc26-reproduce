@@ -11,7 +11,8 @@ import shlex
 import socket
 import stat
 
-from analyze_target_dense_q6 import CLOUD_BASE, PYTHON, ROOT, TASK, read_json, sha256, write_json
+from analyze_target_dense_q6 import (CLOUD_BASE, PYTHON, ROOT, TASK, json_sha256, prediction_manifest,
+                                     read_json, sha256, write_json)
 import target_dense_timing_matrix as timing
 from target_timing_release import MatrixRelease
 from target_timing_cases import CASES, get_case
@@ -35,7 +36,7 @@ def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="de
                           matrix=None, matrix_sha256=None):
     case = get_case(case)
     native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
-    if kind in ("formal", "admission"):
+    if kind in ("formal", "predict", "admission"):
         timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
         path = matrix or Path(task) / f"{case.prefix}_timing_plan_{matrix_marker}.json"
         release = MatrixRelease(path, matrix_sha256)
@@ -86,7 +87,12 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     if kind == "admission":
         files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
         return sorted(files)
-    if case.name != "dense":
+    if kind == "predict" and case.acceptance_contract is not None:
+        if fake_policy:
+            files.add(fake_policy)
+            files.update(Path(filename).resolve() for filename in read_json(fake_policy)["source_sha256"])
+        return sorted(files)
+    if case.name != "dense" and not (kind == "predict" and case.acceptance_contract is not None):
         for suffix in ("plan", "business", "verified"):
             files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
         native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
@@ -122,7 +128,8 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
 
 
 def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, matrix_sha256=None, *,
-                 attention_budget=None, attention_budget_sha256=None):
+                 attention_budget=None, attention_budget_sha256=None,
+                 prediction_manifest_path=None, prediction_manifest_sha256=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
     task = Path(task).resolve()
@@ -139,9 +146,12 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
         raise ValueError("Analysis cannot change the accepted Q6 protocol")
     selection = None
     budget = {}
+    if kind == 'predict':
+        timing.require(case.acceptance_contract is not None,
+                       'Freeze-before-open prediction is registered only for the empirical CP1/CP2 cases')
     if case.context_operands:
-        timing.require(kind in ('admission', 'formal'), 'CP numerical analysis requires a released replay and an independent price freeze')
-    if kind in ("formal", "admission"):
+        timing.require(kind in ('admission', 'formal', 'predict'), 'CP numerical analysis requires a released replay and an independent price freeze')
+    if kind in ("formal", "admission", "predict"):
         timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
         release = MatrixRelease(matrix, matrix_sha256)
         selection = release.resolve(kind, native_marker)
@@ -153,25 +163,49 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
         prerequisites = list(map(Path, selection["chain"]))
     else:
         prerequisites = require_prerequisites(kind, task, matrix_data["marker"], **case_options)
-    prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.name == "dense"
-                  else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
-    if kind == "admission" and case.name != "dense":
-        prior_path = case.evidence(task)["native_submission"]
-    prior = read_json(prior_path)
+    if kind == "predict" and case.acceptance_contract is not None:
+        prior = {"image": IMAGE}
+    else:
+        prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.name == "dense"
+                      else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+        if kind == "admission" and case.name != "dense":
+            prior_path = case.evidence(task)["native_submission"]
+        prior = read_json(prior_path)
     if prior["image"] != IMAGE:
         raise ValueError("Analysis image differs from the company digest used by dl")
-    output = CLOUD_BASE / (case.prefix + "_q6_" + marker)
-    plan_path = task / f"{case.prefix}_q6_plan_{marker}.json"
-    receipt_path = task / f"{case.prefix}_q6_submission_{marker}.json"
-    local_report = task / f"{case.prefix}_q6_analysis_{marker}.json"
+    stage_marker = f'predict_{marker}' if kind == 'predict' else marker
+    output = CLOUD_BASE / (case.prefix + "_q6_" + stage_marker)
+    plan_path = task / f"{case.prefix}_q6_plan_{stage_marker}.json"
+    receipt_path = task / f"{case.prefix}_q6_submission_{stage_marker}.json"
+    local_report = task / f"{case.prefix}_q6_analysis_{stage_marker}.json"
     for path in (plan_path, receipt_path, local_report):
         if path.exists():
             raise ValueError("Analysis marker already has local evidence; use a new marker: " + str(path))
+    if output.exists():
+        raise ValueError("Analysis output already exists; use a new marker: " + str(output))
     hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, **case_options)}
     if selection:
         hashes.update(selection["chain"])
+        hashes.update(selection["artifacts"])
     if budget:
         hashes[budget['attention_budget']['path']] = budget['attention_budget']['sha256']
+    prediction_binding = None
+    prediction_sources = None
+    if kind == 'predict':
+        prediction_binding = {'path': str(output / 'prediction_manifest.json'), 'sha256': None}
+    elif kind == 'formal' and case.acceptance_contract is not None:
+        timing.require(prediction_manifest_path and prediction_manifest_sha256,
+                       'Empirical comparison requires a sealed prediction manifest and digest')
+        from analyze_target_dense_q6 import prediction_manifest as verify_prediction_manifest
+        verify_prediction_manifest(prediction_manifest_path, prediction_manifest_sha256, case=case.name,
+            matrix_sha256=matrix_sha256, replay_release_sha256=json_sha256(selection),
+            source_sha256=None, attention_budget=(budget.get('attention_budget')))
+        prediction_binding = {'path': str(Path(prediction_manifest_path).resolve()),
+                              'sha256': prediction_manifest_sha256}
+        prediction_sources = dict(json.loads(Path(prediction_manifest_path).read_text())['source_sha256'])
+        timing.require(all(hashes.get(path) == digest for path, digest in prediction_sources.items()),
+                       'Prediction source closure is not preserved by the formal comparison plan')
+        hashes[prediction_binding['path']] = prediction_manifest_sha256
     verify_sources(hashes)
     return {**budget, "matrix_sha256": matrix_sha256, "replay_release": selection,"schema_version": 1, "created_at": datetime.now(timezone.utc).isoformat(),
             "case": case.name, "native_marker": native_marker,
@@ -181,8 +215,11 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
             "image": IMAGE, "gpu": 0, "cpu": 4, "mem_gb": 64, "replicas": 1,
             "mounts": MOUNTS, "prerequisites": [str(path) for path in prerequisites],
             "fake_residual_policy": str(fake_policy.resolve()) if fake_policy else None,
+            "prediction_manifest": prediction_binding,
+            "prediction_source_sha256": prediction_sources,
+            "acceptance_opening": str(output / 'acceptance-opening.json') if kind == 'formal' and case.acceptance_contract else None,
             "source_sha256": hashes,
-            "scope": "CPU attribution and unchanged-simulator comparison only; no GPU allocation, trimming or scaling."}
+            "scope": "CPU prediction or source-bound comparison only; no GPU allocation, trimming or scaling."}
 
 
 def worker_command(plan, plan_hash):
@@ -270,7 +307,7 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
     verify_sources(plan["source_sha256"])
     case = get_case(plan.get("case", "dense"))
     case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
-    require_prerequisites(plan["kind"], Path(plan["task_directory"]), plan["matrix_marker"], matrix=plan["matrix"],
+    require_prerequisites(plan['kind'], Path(plan["task_directory"]), plan["matrix_marker"], matrix=plan["matrix"],
                           matrix_sha256=plan["matrix_sha256"], **case_options)
     write_json(plan["plan_path"], plan)
     receipt = {**plan, "plan_sha256": plan_hash, "command": command,
@@ -325,7 +362,7 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kind", choices=("native", "formal", "admission"), required=True)
+    parser.add_argument("--kind", choices=("native", "formal", "predict", "admission"), required=True)
     parser.add_argument("--marker", required=True)
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--native-marker")
@@ -333,14 +370,19 @@ def main():
     parser.add_argument("--matrix-sha256")
     parser.add_argument("--attention-budget", type=Path)
     parser.add_argument("--attention-budget-sha256")
+    parser.add_argument("--prediction-manifest", type=Path)
+    parser.add_argument("--prediction-manifest-sha256")
     parser.add_argument("--fake-residual-policy", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case)
     matrix = options.matrix or timing.TASK / f"{case.prefix}_timing_plan_{case.marker}.json"
     timing.require(read_json(matrix).get("case", "dense") == case.name, "Requested case differs from matrix")
-    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy, native_marker=options.native_marker, matrix_sha256=options.matrix_sha256,
-                        attention_budget=options.attention_budget, attention_budget_sha256=options.attention_budget_sha256)
+    plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy,
+                        native_marker=options.native_marker, matrix_sha256=options.matrix_sha256,
+                        attention_budget=options.attention_budget, attention_budget_sha256=options.attention_budget_sha256,
+                        prediction_manifest_path=options.prediction_manifest,
+                        prediction_manifest_sha256=options.prediction_manifest_sha256)
     from steptron.exp.base_exp import ResourceConfig
     from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
     from steptron.utils.stepmind_control import RJobWorkers

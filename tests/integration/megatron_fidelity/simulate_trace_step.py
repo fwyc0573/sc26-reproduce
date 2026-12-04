@@ -147,13 +147,15 @@ def context_prices(case, spec, *, price_domain='H800_SXM'):
     if mode not in ('formal', 'budget_diagnostic'):
         raise ValueError('Declare CP context_mode: structural, formal or budget_diagnostic')
     ref = spec.get('budget_ref')
-    if 'compute_costs' in spec or not isinstance(ref, dict) or set(ref) != {'path', 'sha256', 'qualification_sha256'}:
+    if ('compute_costs' in spec or not isinstance(ref, dict)
+            or set(ref) not in ({'path', 'sha256', 'qualification_sha256'},
+                               {'path', 'sha256', 'qualification_sha256', 'candidate'})):
         raise ValueError('CP budget replay requires independently frozen prices; placeholders refused')
     if mode == 'formal':
         from analyze_target_dense_q6 import read_formal_budget
         return read_formal_budget(case, ref['path'], ref['sha256'], ref['qualification_sha256'],
                                   forbidden={v for row in spec.get('ranks', []) for k,v in row.items() if k.endswith('_sha256')},
-                                  price_domain=price_domain)
+                                  price_domain=price_domain, candidate=ref.get('candidate'))
     from context_budget import bound_budget
     return bound_budget(case, ref['path'], ref['sha256'], qualification=ref['qualification_sha256'], formal=False)
 

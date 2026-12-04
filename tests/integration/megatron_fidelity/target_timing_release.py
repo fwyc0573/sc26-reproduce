@@ -192,24 +192,42 @@ class MatrixRelease:
         return initial_sha
 
     def context_binding(self, rank):
+        """Return operand/readiness identity without opening native timing evidence."""
         if not self.case.context_operands:
             return None
         from context_operands import admit, rank_binding, require_release
         files = self.case.evidence(timing.TASK)
         hashes = self.plan['source_sha256']
+
         def frozen(key):
             path = files[key]
             return self.read(path, hashes[str(path)])
-        native = frozen('native_business')
-        qualified = frozen('qualification')
-        checksum = hashes[str(files['qualification'])]
-        require_release(self.case, frozen('qualification_submission'), checksum, rank)
-        admit(self.case, native, qualified, hashes[str(files['native_business'])], rank, hashes)
-        row = native['ranks'][rank]
+
+        # These are the separately published operand capture and wire qualification
+        # records.  They are required to bind CP replay inputs, but are distinct from
+        # the native acceptance timing/profile/business readers in prerequisite_evidence.
+        native_operands = frozen('native_business')
+        qualified_operands = frozen('qualification')
+        qualification_sha256 = hashes[str(files['qualification'])]
+        require_release(self.case, frozen('qualification_submission'), qualification_sha256, rank)
+        admit(self.case, native_operands, qualified_operands,
+              hashes[str(files['native_business'])], rank, hashes)
+
+        readiness_path = self.plan.get('prerequisite_evidence', {}).get('replay_readiness')
+        if readiness_path is not None:
+            readiness_sha256 = hashes.get(str(readiness_path))
+            require(readiness_sha256, 'Replay readiness is absent from the matrix source closure')
+            readiness = self.read(readiness_path, readiness_sha256)
+            require(readiness.get('case') == self.case.name and readiness.get('passed') is True
+                    and readiness.get('execution_completed') is True,
+                    'Replay readiness is not the published case-bound CPU gate')
+
+        row = native_operands['ranks'][rank]
         inputs = self.plan['rank_inputs'][str(rank)]
         require((inputs['audit'], inputs['audit_sha256']) == (row['report'], row['report_sha256']),
                 'Frozen rank input differs from qualified native audit')
-        binding = rank_binding(self.case, rank, qualified, files['qualification'], checksum, row)
+        binding = rank_binding(self.case, rank, qualified_operands, files['qualification'],
+                               qualification_sha256, row)
         producer = str(Path(__file__).with_name('target_dense_fake_work.py').resolve())
         binding['sources'][producer] = hashes[producer]
         return binding
@@ -334,29 +352,45 @@ class MatrixRelease:
             placements[unit] = self.linked(link, path)["placement"]
         return {**self.identity(rank), "units": links, "placements": placements}
 
-    def matrix(self):
+    def matrix(self, *, include_native=True):
         ranks = []
         for rank in range(self.case.world):
             path = self.file("rank", rank)
             require(self.read(path) == self.rank(rank), "Rank manifest membership differs from releases")
             ranks.append({"path": str(path), "sha256": self.chain[str(path)]})
-        native = self.plan["prerequisite_evidence"]["native_timing_reference"]
-        references = {k: ref(v) for k, v in native.items() if k != "marker"}
         qualification = ref(self.case.evidence(timing.TASK)["qualification"])
-        require(all(self.plan["source_sha256"].get(link["path"]) == link["sha256"] for link in
-                    (*references.values(), qualification)), "Changed native or qualification reference")
-        return {**self.identity(), "ranks": ranks, "native": references,
-                "native_marker": native["marker"], "qualification": qualification, "artifacts": dict(sorted(self.artifacts.items()))}
+        require(self.plan["source_sha256"].get(qualification["path"]) == qualification["sha256"],
+                "Changed operand qualification reference")
+        result = {**self.identity(), "ranks": ranks, "qualification": qualification,
+                  "artifacts": dict(sorted(self.artifacts.items()))}
+        if include_native:
+            native = self.plan["prerequisite_evidence"]["native_timing_reference"]
+            references = {k: ref(v) for k, v in native.items() if k != "marker"}
+            require(all(self.plan["source_sha256"].get(link["path"]) == link["sha256"] for link in
+                        references.values()), "Changed native timing reference")
+            result.update(native=references, native_marker=native["marker"])
+        return result
 
     def resolve(self, kind, native_marker):
         commands, placements = [], {}
-        if kind == "formal":
+        if kind in ("formal", "predict"):
             release = self.read(self.file("matrix"))
             self.identified(release)
-            require(native_marker == release["native_marker"] and release == self.matrix(), "Matrix release or native reference differs")
-            for link in (*release["native"].values(), release["qualification"]):
-                require(self.plan["source_sha256"].get(link["path"]) == link["sha256"], "Native or qualification freeze differs")
-                self.chain[link["path"]] = link["sha256"]
+            if kind == "formal":
+                require(native_marker == release["native_marker"] and release == self.matrix(),
+                        "Matrix release or native reference differs")
+                for link in (*release["native"].values(), release["qualification"]):
+                    require(self.plan["source_sha256"].get(link["path"]) == link["sha256"],
+                            "Native or qualification freeze differs")
+                    self.chain[link["path"]] = link["sha256"]
+            else:
+                # Prediction validates the released replay and operand/readiness
+                # identity, while deliberately excluding native acceptance timing.
+                expected = self.matrix(include_native=False)
+                for key, value in expected.items():
+                    require(release.get(key) == value, "Matrix or operand release differs")
+                qualification = expected["qualification"]
+                self.chain[qualification["path"]] = qualification["sha256"]
         else:
             require(kind == "admission", "Unknown replay read scope")
         for rank in range(self.case.world):

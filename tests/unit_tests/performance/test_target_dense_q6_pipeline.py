@@ -2,6 +2,7 @@
 
 import importlib
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -110,3 +111,154 @@ def test_complete_released_attempts_feed_formal_comparison(analysis, replay, tmp
     assert len(result["compute"]["rows"]) == 24 and len(result["simulation_samples"]) == 90
     assert result["compute"]["passed"] and result["steps"]["passed"]
     assert all(row["relative_error"] == 0 for row in result["compute"]["rows"])
+
+
+def test_prediction_manifest_seals_inventory_but_formal_requires_all_cells(analysis, tmp_path):
+    candidates = [{'name': None, 'policy': None, 'holdout_passed': True}]
+    inventory = analysis.prediction_sample_inventory(candidates)
+    payload = {
+        'schema_version': 1,
+        'case': 'dense_te_cp1_s4096_pp4_det',
+        'fake_compute': {'repetitions': []},
+        'explanatory_compute': [],
+        'cells': [{**identity, 'status': 'FAILED',
+                   'failure': {'type': 'RuntimeError', 'message': 'retained simulator refusal'}}
+                  for identity in inventory],
+        'sample_inventory': inventory,
+        'input_sha256': {},
+        'limitations': ['diagnostic failure retained'],
+    }
+    plan = {
+        'case': payload['case'],
+        'matrix_sha256': 'm' * 64,
+        'replay_release': {'commands': [], 'chain': {}, 'artifacts': {}},
+        'source_sha256': {},
+        'attention_budget': None,
+    }
+    manifest_path, manifest_sha256, manifest = analysis.seal_predictions(tmp_path, plan, payload, candidates)
+
+    assert manifest['manifest_sealed'] is True
+    assert manifest['prediction_inventory_complete'] is True
+    assert manifest['execution_completed'] is True
+    assert manifest['all_cells_succeeded'] is False
+    loaded_manifest, loaded_payload = analysis.prediction_manifest(
+        manifest_path, manifest_sha256, case=payload['case'],
+        matrix_sha256=plan['matrix_sha256'],
+        replay_release_sha256=analysis.json_sha256(plan['replay_release']))
+    assert loaded_manifest == manifest and loaded_payload == payload
+    with pytest.raises(ValueError, match='every prediction cell to succeed'):
+        analysis.prediction_manifest(
+            manifest_path, manifest_sha256, case=payload['case'],
+            matrix_sha256=plan['matrix_sha256'],
+            replay_release_sha256=analysis.json_sha256(plan['replay_release']),
+            require_all_succeeded=True)
+
+
+def test_candidate_simulations_use_disjoint_output_directories(analysis, monkeypatch, tmp_path):
+    def prepare(lines_by_rank, directory, case):
+        directory.mkdir(parents=True, exist_ok=False)
+        traces = directory / 'traces'
+        schedule = directory / 'schedule'
+        traces.mkdir()
+        schedule.mkdir()
+        return traces, schedule
+
+    def run(command, **kwargs):
+        report = Path(command[command.index('--report') + 1])
+        report.write_text('{"execution_completed": true, "backend": "analytical", "distributed_step_ms": 1.0}\n')
+        return SimpleNamespace(returncode=0)
+
+    monkeypatch.setattr(analysis, 'prepare_sample', prepare)
+    monkeypatch.setattr(analysis.subprocess, 'run', run)
+    rows = {rank: [] for rank in range(4)}
+    first = analysis.simulate_sample('event_on', 0, 5, rows, None, tmp_path,
+                                     case='dense', candidate='lane_a')
+    second = analysis.simulate_sample('event_on', 0, 5, rows, None, tmp_path,
+                                      case='dense', candidate='lane_b')
+    assert Path(first['simulation']).parent.parent.parent.name == 'candidate_lane_a'
+    assert Path(second['simulation']).parent.parent.parent.name == 'candidate_lane_b'
+    assert first['simulation'] != second['simulation']
+
+
+def test_prediction_aggregates_real_orphan_counts_and_unqualifies_compute(analysis, monkeypatch, tmp_path):
+    case = type('Case', (), {
+        'name': 'dense', 'world': 1, 'context_operands': None,
+        'acceptance_contract': 'empirical-launch-active-v1', 'family': 'dense',
+    })()
+    monkeypatch.setattr(analysis, 'get_case', lambda name='dense': case)
+    matrix = {'commands': [
+        {'repetition': repetition, 'rank': 0, 'mode': mode,
+         'rank_business': (repetition, mode), 'trace': (repetition, mode),
+         'profile': (repetition, mode)}
+        for repetition in range(3) for mode in ('on', 'on_nvtx')
+    ]}
+
+    def capture(inputs, business, trace, rank, mode, case_name):
+        return ({'samples': [{'ordinal': ordinal} for ordinal in range(15)]},
+                {ordinal: [f'rank:{rank}:sample={ordinal}'] for ordinal in range(5, 15)})
+
+    def profile(inputs, identity, database, destination):
+        repetition, mode = identity
+        return {'steps': [
+            {'label': f'dense_native_sample|rank=0|sample={ordinal}', 'rank': 0}
+            for ordinal in range(15)
+        ], 'repetition': repetition, 'mode': mode}
+
+    def summarize(observed, *args, **kwargs):
+        orphan_count = observed['repetition'] + 1
+        samples = [{
+            'ordinal': ordinal, 'qualified': True,
+            'compute': {'active_ms': 2.0},
+            'phases': {phase: {'active_ms': 1.0} for phase in ('forward', 'backward', 'optimizer')},
+        } for ordinal in range(5, 15)]
+        return {'ranks': [{'rank': 0, 'samples': samples}],
+                'orphan_correlation_count': orphan_count}
+
+    monkeypatch.setattr(analysis, 'capture_samples', capture)
+    monkeypatch.setattr(analysis, 'observed_profile', profile)
+    monkeypatch.setattr(analysis, 'summarize_steps', summarize)
+    monkeypatch.setattr(analysis, 'event_totals', lambda sample, **kwargs: {
+        'total': 2.0, 'forward': 1.0, 'backward': 1.0, 'optimizer': 0.0})
+    monkeypatch.setattr(analysis, 'simulate_sample', lambda *args, **kwargs: {
+        'predicted_ms': 1.0,
+        'simulation': str(tmp_path / 'simulation.json'),
+        'simulation_sha256': '0' * 64,
+    })
+    inputs = type('Inputs', (), {'sources': {}})()
+    result = analysis.predict_empirical(inputs, matrix, tmp_path / 'prediction', {
+        'case': case.name, 'matrix_sha256': 'm' * 64,
+        'replay_release': {'commands': [], 'chain': {}, 'artifacts': {}},
+        'source_sha256': {}, 'attention_budget': None})
+
+    payload = analysis.read_json(Path(result['prediction_manifest']).with_name('prediction.json'))
+    repetitions = payload['fake_compute']['repetitions']
+    assert [row['orphan_correlation_count'] for row in repetitions] == [1, 2, 3]
+    assert [row['ranks'][0]['orphan_correlation_count'] for row in repetitions] == [1, 2, 3]
+    assert all(row['qualified_compute'] is False for row in repetitions)
+    assert result['prediction_complete'] is True
+
+
+def test_acceptance_opening_digest_and_bindings_are_rechecked(analysis, tmp_path):
+    bindings = {
+        'prediction_manifest_sha256': 'p' * 64,
+        'native_reference_sha256': 'n' * 64,
+        'replay_selection_sha256': 'r' * 64,
+        'comparison_plan_sha256': 'c' * 64,
+    }
+    path = tmp_path / 'acceptance-opening.json'
+    written = analysis.write_acceptance_opening(path, **bindings)
+    loaded = analysis.read_acceptance_opening(path, bindings, expected_sha256=written['sha256'])
+    assert loaded['path'] == str(path)
+    assert loaded['sha256'] == written['sha256']
+    path.write_text(path.read_text().replace('"prediction_manifest_sha256": "' + 'p' * 64,
+                                             '"prediction_manifest_sha256": "' + 'q' * 64))
+    with pytest.raises(ValueError, match='Acceptance opening changed'):
+        analysis.read_acceptance_opening(path, bindings, expected_sha256=written['sha256'])
+
+
+def test_formal_comparison_rejects_retained_failed_prediction_cells(analysis):
+    with pytest.raises(ValueError, match='all-succeeded prediction manifest'):
+        analysis.compare_frozen_predictions(
+            None, {}, None, {},
+            {'cells': [{'status': 'FAILED'}]},
+            {'all_cells_succeeded': False}, case_name='dense')

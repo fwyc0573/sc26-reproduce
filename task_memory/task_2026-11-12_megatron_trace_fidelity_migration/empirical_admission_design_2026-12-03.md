@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-04 | Completed Slice4 prediction sealing/opening on CPU/mock inputs; the remaining Ticket05 criteria stay open under the existing approval boundary. |
 | 2026-12-04 | Reconciled the implementation handoff after Slice2 CPU export/reader verification; Slice4 prediction sealing is the next software step. |
 | 2026-12-04 | Recorded Slice3 staged admission verification and routed the next software step to Slice2; production approvals remain empty. |
 | 2026-12-04 | Recorded Slice1 CPU-only completion and routed the next work to the disjoint Slice2 and Slice3 software slices; acquisition-contract decision remains separate. |
@@ -246,7 +247,7 @@ Protected physical tests can be run by the lead after the concurrent warmup revi
 
 ## 9. Checkpoint and implementation handoff
 
-Current implementation checkpoint, 2026-12-04: Slice1 price-contract software verification, Slice3 staged admission, and Slice2 raw CPU observation export/source reopening are complete. Slice4 prediction sealing and acceptance opening are the next software frontier. Actual H800 transport and formal timing evidence remain gated on their own approvals. Keep I007 separate and preserve the registered A acquisition contract.
+Current implementation checkpoint, 2026-12-04: Slice1 price-contract software verification, Slice3 staged admission, Slice2 raw CPU observation export/source reopening, and Slice4 prediction sealing/acceptance opening are complete on CPU/mock inputs. Actual H800 transport and formal timing evidence remain gated on their own approvals. Keep I007 separate and preserve the registered A acquisition contract.
 
 Dependency order for implementation is `Slice1 -> {Slice2, Slice3} -> Slice4`, with serialized ownership for any shared source file. CPU software preparation can proceed now. Actual transport collection and later measured formal evidence depend on their own resource approvals. Subsequent05 closure enables06 and07 without requiring their results in advance;08 still needs both measured foundations.
 
@@ -254,6 +255,6 @@ Dependency order for implementation is `Slice1 -> {Slice2, Slice3} -> Slice4`, w
 
 **Slice3 completion, 2026-12-04:** the shared validator is enforced at the CP transport, native timing, operand and replay submission seams. The focused CPU budget, source/plan binding, concurrency/serialization and physical-refusal checks passed; details are in `test_report_2026-12-04_staged_budget_admission_slice3.md`. The production approval registry remains empty; no platform submission occurred.
 
-**Next implementation route:** implement Slice4 prediction sealing and acceptance opening through the existing analysis plan and release chain. Predict every declared candidate and sample while native acceptance values remain unopened; bind the prediction manifest into the source-bound comparison plan; reject changed predictions or methods; retain failed and incomplete candidate results. Preserve comparison arithmetic and the separate compute/step observables. GPU measurement and budget approval remain separately gated.
+**Next implementation route:** continue with the remaining Ticket05 criteria 2/6/7/9 through their existing source, input, transport and approval boundaries. Slice4 now predicts every declared candidate and sample before native acceptance values are opened; its manifest is bound into the source-bound comparison plan, changed predictions or methods are rejected, and failed/incomplete cells are retained. Preserve comparison arithmetic and the separate compute/step observables. GPU measurement and budget approval remain separately gated.
 
 **Real unresolved authorization:** the proposed8-H800/15-minute A acquisition, and every later GPU stage, are not yet approved. Missing genuine transport/local-observer/strict/formal artifacts are future work, not discretionary design choices. No additional route-selection question is necessary before this first implementation slice.

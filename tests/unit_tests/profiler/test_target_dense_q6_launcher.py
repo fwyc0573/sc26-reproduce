@@ -242,3 +242,91 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     plan = module.prepare_plan("native", "rel", Path("matrix.json"), Path("."), fake_rel)
     assert all(Path(key).is_absolute() for key in plan["source_sha256"])
     assert str(policy.resolve()) in plan["source_sha256"]
+
+
+def test_prediction_prerequisites_use_prediction_release_scope(launcher, monkeypatch, tmp_path):
+    calls = []
+    case = launcher.get_case('dense')
+
+    class Release:
+        def __init__(self, path, expected):
+            self.case = case
+            self.marker = 'matrix'
+
+        def resolve(self, kind, native_marker):
+            calls.append(kind)
+            return {'chain': {str(tmp_path / 'replay.json'): 'a' * 64}}
+
+    monkeypatch.setattr(launcher, 'MatrixRelease', Release)
+    result = launcher.require_prerequisites(
+        'predict', tmp_path, 'matrix', case='dense', matrix=tmp_path / 'matrix.json',
+        matrix_sha256='m' * 64)
+    assert calls == ['predict']
+    assert result == [tmp_path / 'replay.json']
+
+
+def test_prediction_source_files_exclude_native_acceptance_readers(launcher, tmp_path):
+    matrix = tmp_path / 'matrix.json'
+    matrix.write_text('{}')
+    importlib.reload(launcher)
+    files = launcher.source_files(
+        'predict', tmp_path, matrix, case='dense_te_cp1_s4096_pp4_det')
+    names = {path.name for path in files}
+    assert not any(name.startswith('target_dense_te_cp1_s4096_pp4_det_native_timing_')
+                   for name in names)
+    assert 'target_timing_release.py' in names
+
+
+def test_formal_plan_extends_prediction_closure_with_native_sources(launcher, monkeypatch, tmp_path):
+    case_name = 'dense_te_cp1_s4096_pp4_det'
+    case = launcher.get_case(case_name)
+    matrix = tmp_path / 'matrix.json'
+    matrix.write_text(json.dumps({
+        'case': case_name, 'marker': 'matrix',
+        'protocol': {'warmup_steps': 5, 'measured_steps': 10, 'repetitions': 3,
+                     'compute_error_limit': 0.05, 'simulated_step_error_limit': 0.10,
+                     'trimming': False, 'scaling': False},
+    }))
+    (tmp_path / f'{case.prefix}_native_timing_submission_{case.native_timing_marker}.json').write_text(
+        json.dumps({'image': launcher.IMAGE}))
+    base = tmp_path / 'replay_source.py'
+    native = tmp_path / 'native_acceptance.py'
+    base.write_text('replay')
+    native.write_text('native')
+    replay_path = tmp_path / 'replay.json'
+    artifact_path = tmp_path / 'artifact.json'
+    prediction_manifest = tmp_path / 'prediction_manifest.json'
+    prediction_sources = {
+        str(base): launcher.sha256(base),
+        str(replay_path): 'a' * 64,
+        str(artifact_path): 'b' * 64,
+    }
+    prediction_manifest.write_text(json.dumps({'source_sha256': prediction_sources}))
+    cloud = tmp_path / 'cloud'
+    monkeypatch.setattr(launcher, 'CLOUD_BASE', cloud)
+    monkeypatch.setattr(launcher, 'verify_sources', lambda hashes: None)
+    monkeypatch.setattr(launcher, 'source_files',
+                        lambda kind, *args, **kwargs: [base] if kind == 'predict' else [base, native])
+
+    class Release:
+        def __init__(self, path, expected):
+            self.plan = {'case': case_name}
+
+        def resolve(self, kind, native_marker):
+            return {'commands': [], 'placements': {},
+                    'chain': {str(replay_path): 'a' * 64},
+                    'artifacts': {str(artifact_path): 'b' * 64}}
+
+    monkeypatch.setattr(launcher, 'MatrixRelease', Release)
+    import analyze_target_dense_q6
+    monkeypatch.setattr(analyze_target_dense_q6, 'prediction_manifest', lambda *args, **kwargs: ({}, {}))
+    prediction_plan = launcher.prepare_plan(
+        'predict', 'pred', matrix, tmp_path, matrix_sha256='m' * 64)
+    formal_plan = launcher.prepare_plan(
+        'formal', 'formal', matrix, tmp_path, native_marker=case.native_timing_marker,
+        matrix_sha256='m' * 64,
+        prediction_manifest_path=prediction_manifest,
+        prediction_manifest_sha256=launcher.sha256(prediction_manifest))
+    assert str(native) not in prediction_plan['source_sha256']
+    assert str(native) in formal_plan['source_sha256']
+    assert formal_plan['prediction_source_sha256'] == prediction_sources

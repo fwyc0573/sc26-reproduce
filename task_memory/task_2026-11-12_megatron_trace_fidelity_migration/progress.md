@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Completed Slice4 prediction sealing/opening implementation and CPU/mock verification; Ticket05 remains 5/9 and the next route is the remaining gated criteria. |
 | 2026-12-04 | Slice2 self-check passed drift review, corrected the stale Slice4 handoff, and recorded the sole active software frontier before publication. |
 | 2026-12-04 | Completed Slice2 CPU exporter/reader verification (70 contract +51 preservation tests); recorded the report and moved the software frontier to Slice4. |
 | 2026-12-04 | Verified remote publication of `2e8eb5b`; `git ls-remote` matched the GitHub branch SHA. |
@@ -10276,3 +10277,13 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Status and limits:** Ticket05 remains **5/9** (criteria2/6/7/9 open). The fixture contains312 local cells,2,880 parents and720 CPU byte-copy trials; this is not H800/NCCL evidence and does not pass numerical accuracy, physical clock or spending gates. `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
 - **Self-check:** `check_progress_2026-12-04_slice2_completion.md` records the Slice2 completion checkpoint. D1–D7 are clear; S5 identified the stale Slice2 handoff in `empirical_admission_design_2026-12-03.md`, corrected in place. Slice4 is the only unblocked software frontier; Ticket01 capture remains blocked on separate GPU approval and cap enforcement.
 - **Next route:** commit only Slice2 code/tests and its task records, push normally to `origin/trace-fidelity-cp2-consolidation`, verify the remote SHA, then implement Slice4 prediction sealing.
+
+### 2026-12-04 — Slice4 prediction sealing/opening verified on CPU/mock inputs
+
+- **Completed — prediction closure:** prediction now resolves the replay release, qualified operands/readiness, empirical price/policy, simulator and source identity without reading native acceptance timing. Formal comparison plans append native acceptance sources only after prediction is sealed, and verify that the prediction source digest is unchanged.
+- **Completed — candidate/sample coverage:** CP1 rejects a CP price or policy; CP2 enumerates every declared candidate. Each candidate has a disjoint simulation output directory and a complete inventory of three repetitions by ten measured ordinals. `PREDICTED`, `FAILED` and `INCOMPLETE_INPUT` cells remain in the sealed payload; formal comparison refuses any failed or incomplete cell.
+- **Completed — sealing/integrity:** the prediction manifest records method, price/policy, replay matrix, source and input bindings, candidate/sample inventory, output digests, `manifest_sealed`, `prediction_inventory_complete`, `all_cells_succeeded` and `execution_completed`. Acceptance opening is written and re-read with SHA-256 checks for the opening, prediction manifest, native reference, replay selection and comparison plan.
+- **Completed — attribution guard:** prediction aggregates the actual `summarize_steps()` orphan count and marks compute unqualified when orphan correlations remain. The existing compute/step comparison arithmetic and separate observables are preserved.
+- **Verification:** `/data/ycfeng/envs/megatron-core020-cu130/bin/python -m pytest -q -p no:cacheprovider tests/unit_tests/performance/test_target_dense_q6_pipeline.py tests/unit_tests/performance/test_target_dense_q6.py tests/unit_tests/profiler/test_target_dense_q6_launcher.py` passed **60 tests in3.89s** on the resumed run; the prior recorded acceptance run passed **60 tests in3.83s**. The four changed integration modules passed `py_compile`, and `git diff --check` passed. Exact commands and limits are in `test_report_2026-12-04_prediction_sealing_slice4.md`.
+- **Limits/status:** this is CPU/mock source-binding and refusal evidence only. No GPU, H800 transport price, native acceptance timing, formal accuracy result, physical clock certificate, production approval or `CAPTURE_RELEASES`/`BOUNDS_APPROVALS` entry was added. Ticket05 remains **5/9** with criteria2/6/7/9 open.
+- **Self-check/route:** `check_progress_2026-12-04_slice4_prediction_sealing.md` records D1–D7 clear and S1–S6 clear. The next route is the remaining Ticket05 software/measured criteria under their existing input and approval boundaries; keep Ticket01/06/07/08 blocked where their recorded prerequisites remain unmet.
