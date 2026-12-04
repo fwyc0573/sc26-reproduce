@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Slice3 CPU admission checks pass with an empty production budget registry and no GPU work. |
+| 2026-12-04 | Revalidated Ticket05 Criterion3 empirical price software contract on independent CPU fixtures; retained hardware and other Ticket05 gates as open. |
 | 2026-12-03 | User approved empirical outcome acceptance with unchanged 5%/10% targets, replacing physical-clock/mechanism/sensitivity prerequisites with explicit assumptions, held-out validation and staged budget approval. |
 | 2026-12-03 | User requires continuous execution through all tickets and grill-me for real blockers/key decisions; diagnosis-only stop is superseded, while specific scope/resource decisions remain explicit. |
 | 2026-12-03 | User confirmed execution of the agreed CPU-only diagnosis; existing-source analysis and diagnostic outputs are authorized, with no production repair, A control or GPU work. |
@@ -65,6 +67,16 @@ The explicitly supplied `grill-with-docs` skill calls for using `grilling` and `
 ```text
 ps：开设新的worktree branch进行优化和操作，及时commit
 ```
+
+## [Original Request] Resumption and remote progress sync — 2026-12-04
+
+```text
+resuem the task and continue. 及时同步推送进度到remote github
+```
+
+**[Original Request] Follow-up:** `补充：请你将最新进度推送到remote github` — push the current verified checkpoint to the authorized development branch before continuing.
+
+Resume the active Ticket05/software continuation and promptly push verified, task-scoped progress to the already authorized `origin/trace-fidelity-cp2-consolidation` branch. Keep `origin/sc26-ae-functional` unchanged. The previously recorded ordinary non-force push authority remains in effect. Preserve the current eight-GPU task ceiling, but this message does not approve any GPU allocation; the production staged budget registry stays empty until a concrete budget is explicitly approved.
 
 ## [Original Request] Q1 Answer
 
@@ -883,4 +895,4 @@ Preserve target685fb8b, deterministic S4096/PP4/CP2 world8 and its matched CP1 w
 
 This authorizes necessary in-scope admission/consumer/registry changes for the stated contract, not an unrelated refactor or silent generic bypass. Identify and verify the affected interfaces before implementation. Existing source/evidence ownership and exact historical producer inventories remain strict. Keep `t05_spending_evidence.py` and its empty physical approval sets protected unless a later concrete implementation decision explicitly requires their modification; the empirical route must not impersonate their old certificates.
 
-All new GPU operations still require a concrete prepared-input/resource/time/storage budget and explicit approval. No GPU allocation, large formal store, automatic retry, or unbounded cost is approved by this contract decision. `measurement_contract_proposal_2026-12-03.md` records the disclosed changes; implementation and verification remain pending. Continue `05 -> {06,07} -> 08 -> 04`, plus Ticket01's effective remaining regression, until the tickets' revised, explicit criteria are verified.
+All new GPU operations still require a concrete prepared-input/resource/time/storage budget and explicit approval. No GPU allocation, large formal store, automatic retry, or unbounded cost is approved by this contract decision. `measurement_contract_proposal_2026-12-03.md` records the disclosed changes; The Slice1 empirical price contract and public scheduler path passed CPU software verification on 2026-12-04; this does not establish an H800 price or pass Ticket05 Criteria2/6/7/9. Continue `05 -> {06,07} -> 08 -> 04`, plus Ticket01's effective remaining regression, until the tickets' revised, explicit criteria are verified.

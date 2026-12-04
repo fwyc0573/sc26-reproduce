@@ -4,6 +4,9 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Compiled all16 changed/untracked Python files with Python3.10.6, completed Slice3 records and self-check, and queued the Slice2 CPU adapter. |
+| 2026-12-04 | Re-ran Slice3 budget and cross-launcher checks, recorded the report, kept approvals empty, and queued Slice2 observation/export. |
+| 2026-12-04 | Re-ran Slice1 empirical and preservation checks, accepted Criterion3 software revalidation (5/9), recorded the dated report, and resumed at staged budget admission. |
 | 2026-12-03 | Accepted A CPU initialization after one review/fix; implemented approved ticket clauses, recorded clock/design/prerequisite findings and continued empirical software implementation. |
 | 2026-12-03 | Resumed continuous all-ticket execution after explicit user correction; diagnosis-only stop superseded, first measurement-route decision pending. |
 | 2026-12-03 | Completed CPU-only diagnosis and lead verification: exact96-certificate reproduction, conditional-proof limits, independent control obstruction and current-path gaps; no formal gates changed. |
@@ -10241,3 +10244,21 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Pending — actual measurements and permission:** one changed full A acquisition is proposed at8H800/15 worker-start minutes/2GPU-hours, not approved. The subset would save only estimated6.215s of a9.323s scheduled body while requiring a new schedule/reader. Exact preflight, staged resource binding and user approval precede any submission. No GPU/auth/platform/cloud operation, retry or large store was started.
 - **Self-check:** `check_progress_2026-12-03_empirical_preparation.md` maps all eight tickets. Corrected S5 stale clauses/counts and the potential S1 circular C3 edge using the already approved decision. Continue directly to the new price-contract software slice; do not reopen physical-clock research or accepted historical closure suites. A failed read of a guessed Ticket04 filename returned ENOENT; directory enumeration identified and read the actual `04-cp4-ring-distinct-peers.md`, with no content change. Packaging preflight passed all22 intended paths, three protected hashes, empty physical approvals and retention of90 unrelated untracked paths. The first whitespace check found one extra final blank line in this log (exit2); that line was removed before staging, without a source change.
 
+
+
+### 2026-12-04 — Slice1 empirical price contract revalidated; staged admission is next
+
+- **Completed — Slice1 acceptance:** reviewed the current reader, source reopening, candidate binding and scheduler test path. The resumed focused run passed 33 empirical/scheduler checks in 164.78s and 51 preservation checks in 63.19s. The target CPU pipeline probe completed all8 ranks. The final empirical artifact reproduced312 local cells,2,880 parents and720 CPU transport trials; all240 declared median holdout cells passed while one of960 microbatch diagnostics remains recorded as a failure.
+- **Observed causal check:** adding20ms peer delay kept local readiness and the frozen price unchanged, while exposed wait and the PP successor each increased20ms. This is an ASSUMED CPU software graph check, not H800 timing.
+- **Preservation:** selected historical gates passed; the protected exchange submission, `long_fit_pilot2.json` and `t05_spending_evidence.py` hashes remained `123126f2…`, `840f5af5…` and `6b2e2c44…`; `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty. No source/evidence hash or old physical refusal was changed.
+- **Decision/status:** mark the effective CPU software part of Ticket05 Criterion3 PASS. Overall Ticket05 is5/9 (criteria1/3/4/5/8);2/6/7/9 remain open. No H800 price, formal accuracy result, physical clock certificate, sensitivity pass or GPU approval follows.
+- **Commands/environment:** see `test_report_2026-12-04_empirical_price_contract_slice1.md`. The exact runner, Python versions, bounded `systemd-run` commands, logs, node IDs and PASS conditions are recorded there.
+- **Next route:** implement Slice3 staged budget admission at the real submission seams with an empty production approval table, then advance Slice2 CPU observation/export work. I007's A acquisition environment conflict remains a decision boundary for changes to that registered contract; independent software work continues. Slice4 follows both.
+
+
+### 2026-12-04 — Slice3 staged resource admission verified
+
+- **Completed — Slice3 software checks:** the exact-plan staged budget validator is wired into CP transport acquisition, native timing, overlap operand and strict replay submission. The approval document binds plan and contract digests, sources, case/marker, resources, allocation inventory and `/mnt/codesign-exp/ycfeng` output path. The production approval registry is empty.
+- **Verification:** `test_report_2026-12-04_staged_budget_admission_slice3.md` records the exact commands and environment. The budget suite passed9 tests; cross-launcher plan/source, replay dependency, concurrency and serialization checks passed33; physical approval and negative-result preservation checks passed29. `git diff --check` passed. Python3.10.6 compiled all16 modified or untracked Python files under the fidelity integration and profiler unit-test directories.
+- **Limits:** all checks are CPU tests with mocked resource serialization. They do not submit to StepMind, measure H800 behavior, or check actual cloud-volume consumption. Ticket05 remains5/9; criteria2/6/7/9 remain open.
+- **Next:** publish this verified checkpoint, then implement Slice2's CPU empirical observation/export adapter. Keep host and device clocks separate and leave I007's registered A acquisition unchanged. Slice4 prediction sealing follows Slice2.

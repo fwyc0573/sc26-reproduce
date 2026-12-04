@@ -21,7 +21,7 @@ from context_budget_protocol import budget_windows, timing_protocol
 from context_operands import protocol, rank_binding, require_release, seal, source_paths
 from src.core.context_attention import AttentionGraph, ForwardLanes, cell_key, p2p_attention, readiness_roles
 from target_dense_timing_matrix import PYTHON, TARGET
-from target_timing_cases import ROOT, get_case, training_arguments
+from target_timing_cases import ACCEPTANCE_CONTRACTS, ROOT, get_case, training_arguments
 from target_timing_release import strict_content
 
 FORMAT = 'qualified-cp-local-readiness-v1'
@@ -31,6 +31,22 @@ DIRECTED = 'one charge per matched directed transfer'
 PEER_FORMAT = 'typed-work-peer-control-v2'
 H800_NCCL_FIELDS = {'torch_commit','cuda','high_priority','nccl_sha256','nccl_build','nccl_runtime','nccl_transport','nccl_options_blocking'}
 DOMAINS = ('H800_SXM', 'cpu-contract')
+EMPIRICAL_FORMAT = 'empirical-cp-readiness-v1'
+EMPIRICAL_INPUT = 'empirical-action-observations-v1'
+EMPIRICAL_BASIS = 'separate measured work and host issue intervals; assumed graph composition'
+EMPIRICAL_ASSUMPTIONS = {
+    'status': 'ASSUMED',
+    'work': 'role active union is graph service, not an inclusive elapsed span',
+    'host': 'each measured host segment is charged once to its named issue action',
+    'composition': 'semantic dependencies connect separate clocks; no physical alignment asserted',
+    'transport': 'selected directed timestamp duration is graph service after both model posts',
+    'unmodelled': 'post residual and traffic discrepancy are not priced; uncertainty remains unknown',
+}
+EMPIRICAL_CLOCKS = {
+    'cpu-contract': {'host': 'perf_counter_ns', 'device': 'thread_time_ns', 'transport': 'perf_counter_ns'},
+    'H800_SXM': {'host': 'perf_counter_ns', 'device': 'cuda-event-relative-ns', 'transport': 'nsys-device-ns'},
+}
+
 
 
 def need(ok, message):
@@ -176,6 +192,11 @@ class ReadinessBudget:
     transport: dict
     domain: str
     sensitivity_lane: str | None = None
+    candidates: dict | None = None
+
+    def for_candidate(self, name):
+        need(self.candidates is not None and name in self.candidates, 'undeclared empirical candidate')
+        return self.candidates[name]
 
     def service(self, edge):
         row = edge.send.launch
@@ -186,6 +207,7 @@ class ReadinessBudget:
         return self.transport[key]
 
     def bind_strategy(self, strategy, *, lane_alternative=None):
+        need(not self.candidates or len(self.candidates) == 1, 'select each declared empirical candidate explicitly')
         need(self.sensitivity_lane in (None, lane_alternative), 'sensitivity requires the same explicit lane alternative')
         return replace(
             strategy,
@@ -548,15 +570,260 @@ def project(rank, phase, spec, cells, regime, *, lane_alternative=None):
     return [ms * 1e6 for ms in values]
 
 
+def empirical_identity(identity):
+    """Fresh reader pins never expand a historical operand producer's inventory."""
+    h = Path(__file__).parent
+    return dict(identity, sources=identity['sources'] | {
+        name: digest(h / name) for name in ('target_timing_cases.py', 'analyze_target_dense_q6.py', 'context_budget.py')
+    })
+
+
+def empirical_declaration(case, identity, operands, domain, environment, policies, acceptance_runs):
+    """Declare before acquisition; each raw acquisition must bind these exact bytes."""
+    need(case.acceptance_contract in ACCEPTANCE_CONTRACTS, 'unknown acceptance contract')
+    need(domain in DOMAINS and case.cp == 2 and case == get_case(case.name), 'wrong empirical price case or domain')
+    train, held = budget_windows(case)
+    return dict(
+        format='empirical-method-v1', contract=case.acceptance_contract,
+        contract_definition=ACCEPTANCE_CONTRACTS[case.acceptance_contract], case=case.name,
+        identity=identity, operand_release=operands, domain=domain, environment=environment,
+        clocks=EMPIRICAL_CLOCKS[domain], units='ns', protocol=timing_protocol(),
+        training_steps=list(train), held_steps=list(held), ranks=list(range(case.world)),
+        phases=list(protocol(case).rounds), policies=policies, assumptions=EMPIRICAL_ASSUMPTIONS,
+        estimator='median per rank/phase/action over repetitions and ordinals5-9; no trimming',
+        holdout='each rank/repetition/ordinal10-14/phase: median over microbatches; host and work errors <=5% of observed host+work; retain every sample error',
+        transport_strata=['isolated', 'simultaneous-four-pair'], selected_stratum='simultaneous-four-pair',
+        acceptance_runs=acceptance_runs,
+        physical_observations=dict(cross_clock_error_ns=None, lane=None,
+                                   peer_holds=dict(partial_start=None, drain_return=None), sensitivity_width=None),
+    )
+
+
+def empirical_parent(parent, phase, spec):
+    """Reconstruct only within-clock durations. Never subtract a host from a device timestamp."""
+    need(set(parent) == {'phase', 'mb', 'host_ns', 'device_ns', 'host_actions', 'device_actions', 'restores'},
+         'unknown empirical parent fields or missing action inventory')
+    host = pair(parent['host_ns'], 'host parent')
+    device = pair(parent['device_ns'], 'device parent')
+    columns = schema(phase, spec.invocations)
+    issues = [(i, r) for i, r, *_ in columns if r.startswith('issue.')]
+    work = [(i, r, lane) for i, r, _, _, lane, _ in columns if not r.startswith('issue.')]
+    need([(r[0], r[1]) for r in parent['host_actions']] == issues, 'missing or duplicate host action')
+    need([(r[0], r[1]) for r in parent['device_actions']] == [(i, r) for i, r, _ in work],
+         'missing or duplicate device role')
+    values = []
+    previous = host[0]
+    for i, role, start, stop in parent['host_actions']:
+        pair([start, stop], role)
+        need(start == previous and stop <= host[1], 'unmeasured host gap or action outside host parent')
+        values.append((role, (stop - start) / 1e6))
+        previous = stop
+    need(previous == host[1], 'unmeasured trailing host gap')
+    lanes = {}
+    starts = {}
+    for (i, role, lane), (_, _, intervals) in zip(work, parent['device_actions']):
+        need(intervals, 'missing measured device activity')
+        intervals = [pair(v, role) for v in intervals]
+        need(all(device[0] <= a < b <= device[1] for a, b in intervals)
+             and all(a[1] <= b[0] for a, b in zip(intervals, intervals[1:])),
+             'invalid within-domain role activity')
+        need(intervals[0][0] >= lanes.get(lane, device[0]), 'device stream roles overlap')
+        lanes[lane] = intervals[-1][1]
+        starts[i, role] = intervals[0][0]
+        values.append((role, sum(b - a for a, b in intervals) / 1e6))
+    expected = [(i, b) for i in range(spec.invocations) for b in range(len(spec.rounds[phase]))]
+    need([(r[0], r[1]) for r in parent['restores']] == expected, 'missing qualified restore/first-use evidence')
+    for i, b, start, stop, use in parent['restores']:
+        pair([start, stop], 'device restore')
+        consumer = 'partial.1' if phase == 'forward' else f'correction.{b}'
+        need(integer(use) and stop <= device[0] <= use == starts[i, consumer],
+             'restore must precede device work and measured first use')
+    return values
+
+
+def evaluate_empirical(case, spec, references, qualification, domain, forbidden,
+                       identity, qualified, native, operands, read_input):
+    need(domain == 'cpu-contract' or not (qualified.get('cpu_contract_fixture') or native.get('cpu_contract_fixture')),
+         'CPU operand fixture cannot price native acceptance')
+    method = read_input(references['method'], 'method')
+    method_sha = references['method']['sha256']
+    need(method_sha not in forbidden, 'native acceptance data among method inputs')
+    need(method == empirical_declaration(case, identity, operands, domain, method.get('environment'),
+                                        method.get('policies'), method.get('acceptance_runs')),
+         'wrong empirical contract, method, source, domain or holdout inventory')
+    excluded = method['acceptance_runs']
+    need(isinstance(excluded, list) and excluded and len(set(excluded)) == len(excluded)
+         and checked_forbidden(excluded), 'missing predeclared native acceptance identities')
+    policies = method['policies']
+    need(isinstance(policies, list) and policies, 'missing predeclared policies')
+    names = []
+    for policy_row in policies:
+        need(set(policy_row) == {'name', 'status', 'policy', 'peer_holds'} and policy_row['status'] == 'ASSUMED',
+             'model policies must be explicitly ASSUMED')
+        name = policy_row['name']
+        need(isinstance(name, str) and name.strip() == name and name and name not in names,
+             'duplicate or unnamed policy')
+        names.append(name)
+        need(set(policy_row['peer_holds']) == {'partial_start', 'drain_return'}
+             and all(type(v) is bool for v in policy_row['peer_holds'].values()), 'unresolved assumed holds')
+        forward_execution(policy_row)
+    reps = range(timing_protocol()['repetitions'])
+    train, held = budget_windows(case)
+    expected_clocks = method['clocks']
+
+    def acquisition(ref, label, purpose):
+        row = read_input(ref, label, purpose)
+        need(row['format'] == EMPIRICAL_INPUT and row['method_sha256'] == method_sha,
+             'relabelled input or changed pre-acquisition method/policy')
+        need(row['clocks'] == expected_clocks and row['environment'] == method['environment'],
+             'wrong empirical clocks or environment')
+        need(row['run'] not in excluded and ref['sha256'] not in excluded,
+             'predeclared native acceptance lineage in ' + label)
+        return row
+
+    strict_refs, locals_ = references['strict'], references['local']
+    need(len(strict_refs) == case.world and len(locals_) == case.world * len(reps),
+         'missing or duplicate empirical rank/repetition evidence')
+    bindings = {}
+    for rank, ref in enumerate(strict_refs):
+        strict = read_input(ref, f'strict/{rank}')
+        paths = [p for p, sha in strict['source_sha256'].items() if sha == qualification]
+        need(len(paths) == 1, 'strict replay used foreign operands')
+        binding = rank_binding(case, rank, qualified, paths[0], qualification, native['ranks'][rank])
+        strict_content(case, rank, strict, binding)
+        need(all(digest(p) == sha for p, sha in binding['sources'].items()), 'changed raw qualified operand source')
+        bindings[rank] = binding
+    pooled = defaultdict(list)
+    samples = []
+    instruments = set()
+    for index, ref in enumerate(locals_):
+        rank, rep = divmod(index, len(reps))
+        row = acquisition(ref, f'local/{rank}/{rep}', 'empirical-local-replay')
+        instruments.add(row['instrument']['sha256'])
+        need((row['rank'], row['repetition']) == (rank, rep), 'duplicate or missing rank/repetition')
+        need(row['strict_sha256'] == strict_refs[rank]['sha256'], 'missing matched strict replay')
+        need([s['ordinal'] for s in row['steps']] == list(range(case.steps)),
+             'missing or duplicate warmup/pooling/held-out ordinal')
+        previous = None
+        for step in row['steps']:
+            ordinal = step['ordinal']
+            need(set(step) == {'ordinal', 'inventory', 'preload_ns', 'validation_ns', 'parents'}
+                 and step['inventory'] == bindings[rank]['context_steps'][ordinal], 'foreign operand inventory')
+            a, b = pair(step['preload_ns'], 'host preload')
+            c, d = pair(step['validation_ns'], 'host validation')
+            need(a <= b <= c <= d and (previous is None or previous <= a), 'host preload/validation order')
+            parents = step['parents']
+            need(sorted((p['phase'], p['mb']) for p in parents) ==
+                 sorted((phase, mb) for phase in spec.rounds for mb in range(case.microbatches)),
+                 'missing or duplicate phase/microbatch')
+            spans = sorted(pair(p['host_ns'], 'host parent') for p in parents)
+            need(d <= spans[0][0] and all(a[1] <= b[0] for a, b in zip(spans, spans[1:])),
+                 'preload, validation or another parent entered host work')
+            previous = spans[-1][1]
+            for parent in parents:
+                phase = parent['phase']
+                values = empirical_parent(parent, phase, spec)
+                samples.append(dict(rank=rank, repetition=rep, ordinal=ordinal, phase=phase,
+                                    mb=parent['mb'], values=[list(v) for v in values]))
+                if ordinal in train:
+                    for role, ms in values:
+                        pooled[cell_key(*divmod(rank, case.cp), phase, role)].append(ms)
+    need(len(instruments) == 1, 'mixed local measuring instruments')
+    cells = {k: median(v) for k, v in pooled.items()}
+    link = acquisition(references['transport'], 'transport', 'empirical-directed-transport')
+    need(link['operand_use'] == 'not-consumed-independent-transport' and link['accounting'] == DIRECTED,
+         'transport must bind its independent acquisition, not claim replay operand consumption')
+    keys = {transport_key(spec.members(r), r, r ^ 1, spec.elements * 2, 'batch_isend_irecv')
+            for r in range(case.world)}
+    trials = defaultdict(list)
+    seen = set()
+    for row in link['trials']:
+        need(set(row) == {'group', 'src', 'dst', 'bytes', 'primitive', 'stratum', 'repetition', 'ordinal',
+                          'service_ns', 'host_issue_ns', 'host_wait_ns', 'completed', 'instrument_primitive'},
+             'missing transport action, direction or extent')
+        key = transport_key(row['group'], row['src'], row['dst'], row['bytes'], row['primitive'])
+        slot = (row['stratum'], row['repetition'], row['ordinal'], key)
+        need(key in keys and row['stratum'] in method['transport_strata']
+             and integer(row['repetition']) and row['repetition'] in reps
+             and integer(row['ordinal']) and row['ordinal'] in range(case.steps) and slot not in seen, 'foreign or duplicate transport cell')
+        seen.add(slot)
+        need(row['completed'] is True and row['instrument_primitive'] ==
+             ('cpu-byte-copy' if domain == 'cpu-contract' else 'batch_isend_irecv'), 'unqualified transport trial')
+        start, stop = pair(row['service_ns'], 'transport device service')
+        issue = pair(row['host_issue_ns'], 'transport host issue')
+        wait = pair(row['host_wait_ns'], 'transport host wait')
+        need(start < stop and issue[0] < issue[1] <= wait[0] <= wait[1], 'absent transport host action or service')
+        if row['stratum'] == method['selected_stratum'] and row['ordinal'] in train:
+            trials[key].append((stop - start) / 1e6)
+    need(len(seen) == len(keys) * len(reps) * case.steps * len(method['transport_strata']),
+         'missing transport rank/repetition/ordinal/stratum')
+    services = {key: median(values) for key, values in trials.items()}
+    comparisons = []
+    limit = timing_protocol()['compute_error_limit']
+    for sample in samples:
+        if sample['ordinal'] not in held:
+            continue
+        actual = [sum(ms for role, ms in sample['values'] if role.startswith('issue.') == host)
+                  for host in (True, False)]
+        predicted = [sum(cells[cell_key(*divmod(sample['rank'], case.cp), sample['phase'], role)]
+                         for role, _ in sample['values'] if role.startswith('issue.') == host)
+                     for host in (True, False)]
+        errors = [abs(a - p) for a, p in zip(actual, predicted)]
+        comparisons.append(dict(**{k: sample[k] for k in ('rank', 'repetition', 'ordinal', 'phase', 'mb')},
+                                actual_ms=actual, predicted_ms=predicted, absolute_error_ms=errors,
+                                relative_error=[e / a if a else None for e, a in zip(errors, actual)],
+                                passed=sum(actual) > 0 and max(errors) <= limit * sum(actual)))
+    by_cell = defaultdict(list)
+    for comparison in comparisons:
+        key = tuple(comparison[k] for k in ('rank', 'repetition', 'ordinal', 'phase'))
+        by_cell[key].append(comparison)
+    held_cells = []
+    for key, rows in by_cell.items():
+        actual = [median(r['actual_ms'][i] for r in rows) for i in (0, 1)]
+        predicted = [median(r['predicted_ms'][i] for r in rows) for i in (0, 1)]
+        errors = [abs(a - p) for a, p in zip(actual, predicted)]
+        held_cells.append(dict(zip(('rank', 'repetition', 'ordinal', 'phase'), key),
+                               actual_ms=actual, predicted_ms=predicted, absolute_error_ms=errors,
+                               relative_error=[e / a if a else None for e, a in zip(errors, actual)],
+                               passed=sum(actual) > 0 and max(errors) <= limit * sum(actual)))
+    candidates = []
+    budgets = {}
+    for policy_row in policies:
+        # Graph predictions are assumptions, not observed mixed-clock endpoint comparisons.
+        projected = [[r, phase, project(r, phase, spec, cells, policy_row)]
+                     for r in range(case.world) for phase in spec.rounds]
+        candidates.append(dict(policy=policy_row, diagnostic_projection_ns=projected,
+                               held_comparisons=comparisons, held_cells=held_cells,
+                               passed=all(c['passed'] for c in held_cells)))
+        budgets[policy_row['name']] = ReadinessBudget(cells, {}, policy_row, services, domain)
+    summary = dict(format=EMPIRICAL_FORMAT, basis=EMPIRICAL_BASIS, case=case.name,
+                   contract=case.acceptance_contract, method_sha256=method_sha, method=method,
+                   pilot_steps=None, synthetic_fixture=domain == 'cpu-contract', domain=domain,
+                   transferable=all(c['passed'] for c in candidates), qualification_sha256=qualification,
+                   identity=identity, operand_release=operands, inputs=references,
+                   accounting=DIRECTED, cells=cells, samples=samples, candidates=candidates,
+                   physical_observations=method['physical_observations'],
+                   directed_service_ms=[[list(g), s, d, n, p, v] for (g, s, d, n, p), v in sorted(services.items())])
+    bound = ReadinessBudget(cells, {}, policies[0], services, domain, candidates=budgets)
+    return summary, bound
+
+
 def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alternative=None):
     forbidden = checked_forbidden(forbidden)
     need(domain in DOMAINS, 'unknown execution domain')
     training, held = budget_windows(case)
     need((list(training), list(held)) == (list(range(5, 10)), list(range(10, 15))), 'price window changed')
+    empirical = case.acceptance_contract is not None
+    if empirical:
+        need(case.acceptance_contract in ACCEPTANCE_CONTRACTS, 'unknown acceptance contract')
+        need(case == get_case(case.name) and case.cp == 2, 'empirical CP prices require the registered CP2 case; CP1 has no CP transport')
+        need(lane_alternative is None, 'empirical policies must be declared, not sensitivity overrides')
     spec = protocol(case)
     identity, qualified, native, operands = released(case, qualification)
+    if empirical:
+        identity = empirical_identity(identity)
     need(
-        set(references) == {'local', 'strict', 'transport', 'policy'} and references.get('transport'),
+        set(references) == ({'local', 'strict', 'transport', 'method'} if empirical else {'local', 'strict', 'transport', 'policy'}) and references.get('transport'),
         'separate transport service measurement required alongside local, strict and policy evidence',
     )
     runs = {}
@@ -599,6 +866,8 @@ def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alte
                 },
                 'non-acceptance-peer-control': {'ranks'},
                 'directed-link-calibration': {'basis', 'accounting', 'trials'},
+                'empirical-local-replay': {'format', 'method_sha256', 'rank', 'strict_sha256', 'clocks', 'steps'},
+                'empirical-directed-transport': {'format', 'method_sha256', 'clocks', 'accounting', 'trials', 'operand_use'},
             }[purpose]
             run = row.get('run')
             need(
@@ -643,7 +912,8 @@ def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alte
             need(row.get('domain') == domain, 'CPU contract evidence cannot price native acceptance')
             need(row.get('identity') == identity, 'foreign operands, workload or sources in ' + label)
             # Raw observations only. No opaque fitted-price, acceptance, or prior-budget parent.
-            need(row.get('input_sha256') == operands, 'foreign or acceptance-derived input lineage in ' + label)
+            lineage = {} if purpose == 'empirical-directed-transport' else operands
+            need(row.get('input_sha256') == lineage, 'foreign or acceptance-derived input lineage in ' + label)
             need(integer(row['repetition']) and row['repetition'] >= 0, 'missing measurement repetition')
             runs[label] = [run, row['repetition']]
             env = row.get('environment', {})
@@ -675,6 +945,9 @@ def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alte
             environment = env
         return row
 
+    if empirical:
+        return evaluate_empirical(case, spec, references, qualification, domain, forbidden,
+                                  identity, qualified, native, operands, read)
     link = transport_trials(spec, read(references['transport'], 'transport', 'directed-link-calibration'))
     regime = policy(spec, read(references['policy'], 'policy', 'non-acceptance-peer-control'), forbidden=forbidden)
     if lane_alternative is not None:
@@ -813,6 +1086,15 @@ def freeze(case, paths, output, *, qualification, domain='H800_SXM', forbidden=(
 def read(case, artifact, qualification, forbidden, domain, *, lane_alternative=None):
     forbidden = checked_forbidden(forbidden)
     need(artifact.get('sensitivity_lane')==lane_alternative, 'sensitivity requires the same explicit lane alternative')
+    if case.acceptance_contract is not None:
+        need(artifact.get('format') == EMPIRICAL_FORMAT and artifact.get('basis') == EMPIRICAL_BASIS,
+             'unknown empirical price format or relabelled physical/union artifact')
+        need(artifact.get('case') == case.name and artifact.get('domain') == domain,
+             'wrong empirical case or domain')
+        result, bound = evaluate(case, artifact['inputs'], qualification, domain, forbidden)
+        need(result == artifact, 'stored empirical price, method, policy or holdout does not reproduce')
+        need(result['transferable'], 'declared empirical candidate failed diagnostic holdouts')
+        return bound
     need(artifact.get('format') == FORMAT, 'unknown price format; qualified local readiness required')
     need(
         artifact.get('basis') == BASIS and 'node_statistic' not in artifact,

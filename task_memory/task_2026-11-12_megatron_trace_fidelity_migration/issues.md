@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Rechecked I007 against the registered recipe and platform rule; source-level clearing is confirmed, while the previously cited archived rank sample was unavailable for this resume and is not treated as newly verified. |
+| 2026-12-03 | Found a concrete A preflight conflict: its closed NCCL environment erases platform values; changing that registered acquisition/reader contract awaits a focused user decision. |
 | 2026-12-03 | Adopted the narrower empirical claim; I006 remains unresolved physically but no longer blocks that route, and the A initialization repair is CPU-verified. |
 | 2026-12-03 | User reopened A CPU measurement preparation; I004/I006 remain open and new GPU/contract decisions remain separate. |
 | 2026-12-03 | Recorded A's user-deferred negative transport result (I004), verified runtime recovery (I005), and independently reviewed mixed-clock precision blocker (I006). |
@@ -14,6 +16,14 @@
 | 2026-11-28 | I003: cause A (`348c552`) verified fixed on real H800 hardware during memory-pilot rung `mp1128a` across both CP1 (`rank1`, `rank2`) and CP2 (`rank2`, `rank4`) interior stages. Deterministic qualification (`cp2-deterministic-qual`) passed CPU verification and entered closure review. |
 | 2026-11-28 | I003 **closed** on real H800 hardware (`test_report_2026-11-28_deterministic_qualification_h800.md`): 29/29 RJobs succeeded with zero restarts; both `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det` released `verdict="fit"` with 16/16 exact zero-tolerance bit-for-bit strict single-GPU replays across both repetitions and interior/boundary stages under `NVTE_ALLOW_NONDETERMINISTIC_ALGO=0`. |
 | 2026-11-27 | I003: cause A repaired on CPU (`348c552`); cause B located by the one-card probe as the default attention backward at 4,096 tokens, repeatable under the deterministic setting (`c9c923f`). |
+
+## I007: A's closed environment conflicts with preserving platform NCCL settings
+
+**Status:** pending acquisition-contract decision; no new GPU work. Owner: A preparation before its next budget request. This is outside the accepted initialization-only review, not a defect in its wave-body repair.
+
+`submit_cp_p2p_benchmark.py::plan` clears every `NCCL_*` variable, then supplies exactly the three entries in `cp_p2p_protocol.TARGET_TRANSPORT`. The worker and analyzer require that exact three-entry environment. The platform rule requires preserving injected NCCL values for distributed jobs, so this recipe conflicts with the current platform rule at source level. A previous note cited `archive/samples/rank0.json:127` with `NCCL_IB_DISABLE="0"`; that archived sample was not present in the resumed workspace and has not been re-opened in this checkpoint. Do not treat that specific sample value as newly verified. In either case, the recipe alone does not prove a latency effect or invalidate all old observations.
+
+Simply removing the unset loop would leave the worker/reader refusing preserved extra settings; allowing arbitrary unbound settings would weaken provenance. Recommended change: preserve platform values, explicitly record and bind the actual communication environment and observed intranode route through the existing A plan/worker/reader, and require compatibility with subsequent native measurements before using its prices. Do not overwrite a conflicting inherited value; refuse if required observation or route evidence cannot be collected. Keep measurement meaning, Work/consumer identity, thresholds, all waves and historical negatives unchanged. This needs an explicit change to the registered acquisition contract, separate from GPU spending. Alternative: defer A acquisition while independent empirical software work proceeds.
 
 ## I006: complete calibration does not establish the required mixed-clock bound
 

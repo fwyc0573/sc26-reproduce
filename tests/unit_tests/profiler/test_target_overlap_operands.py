@@ -101,6 +101,10 @@ def reader(client, name, replicas=False):
 def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(modules, tmp_path, name, world):
     path = qualification(modules, name, tmp_path)
     plan = modules.submit.prepare_plan(name, path, tmp_path)
+    admission = INTEGRATION / "target_timing_admission.py"
+    approval_table = INTEGRATION / "target_timing_resource_approvals.py"
+    assert str(admission) in plan["source_sha256"]
+    assert str(approval_table) not in plan["source_sha256"]
     assert plan["gpu"] == world and plan["cpu"] == 8 * world and plan["memory_gb"] == 256
     assert len(plan["commands"]) == 1
     assert plan["marker"] == modules.cases.get_case(name).native_marker
@@ -127,7 +131,7 @@ def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(module
     assert "active-node" in json.dumps(payload["template"]["spec"]["affinity"])
     assert not Path(plan["plan_path"]).exists() and not Path(plan["receipt_path"]).exists()
     if world == 8:
-        with pytest.raises(ValueError, match="Eight-GPU"):
+        with pytest.raises(ValueError, match="No unique registered staged budget"):
             modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, reader,
                 worker_entry="run_target_overlap_operands.py", release=modules.submit.release_operands)
 

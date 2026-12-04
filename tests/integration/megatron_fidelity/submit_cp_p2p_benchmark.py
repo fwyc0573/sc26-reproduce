@@ -1,11 +1,13 @@
 """Register a four-regime acquisition. Only --execute loads the StepMind client."""
 
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
 import shlex
+import socket
 
 from context_operands import protocol
 from cp_p2p_protocol import (
@@ -81,10 +83,13 @@ def plan(marker):
             'late_peer_plan.py',
             'analyze_nsys_launches.py',
             'context_readiness.py',
+            'target_timing_admission.py',
+            'submit_target_dense_timing_matrix.py',
         )
     ]
     sources = timing.task_module_sources(sources)
     sources.discard((HERE / 't05_spending_approvals.py').resolve())
+    sources.discard((HERE / 'target_timing_resource_approvals.py').resolve())
     require(
         (HERE / 't05_spending_evidence.py').resolve() in sources
         and (HERE / 'evaluate_t05_transport_sensitivity.py').resolve() in sources
@@ -111,6 +116,8 @@ def plan(marker):
             timing.ROOT / 'tests/performance/analyze_nsys_cmd_kernel_breakdown.py',
         ]
     )
+    require(not path.exists() and not (timing.TASK / f't05_p2p_submission_{marker}.json').exists(),
+            'Transport marker already has a plan or submission receipt')
     return dict(
         format='t05-p2p-v1',
         case=CASE,
@@ -137,8 +144,11 @@ def plan(marker):
         tag='H800',
         nccl_library=str(nccl),
         transport_policy=TARGET_TRANSPORT,
+        resource_stage='transport_acquisition',
+        resource_allocation_id='whole',
         source_sha256={str(p): timing.sha256(p) for p in sorted(sources)},
         plan_path=str(path),
+        receipt_path=str(timing.TASK / f't05_p2p_submission_{marker}.json'),
         recipe='\n'.join(
             [
                 'set -euo pipefail',
@@ -168,42 +178,84 @@ def main():
     if args.plan_only:
         print(json.dumps(p, sort_keys=True, indent=2))
         return 0
+    from target_timing_admission import (
+        admission_lock, reserve_staged_budget, require_staged_budget, verify_staged_config,
+        verify_staged_serialized_resources, wait_with_staged_budget,
+    )
+    require(all(timing.verify_hashes(p['source_sha256']).values()), 'Transport acquisition sources changed')
+    timing.verify_readable(p['source_sha256'])
+    authorization = require_staged_budget(p, p['resource_stage'], p['resource_allocation_id'], 0, timing.TASK)
+    timing.write_json(p['plan_path'], p, exclusive=True)
     require(os.getenv('STEPMIND_BACKEND') == 'rjob', 'execute needs personal StepMind RJobBackend')
+    from brainpp.rjob.struct import Task
     from steptron.exp.base_exp import ResourceConfig
-    from steptron.utils.stepmind import spawn_tasks
+    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+    from steptron.utils.stepmind_control import RJobWorkers
+    from submit_target_dense_timing_matrix import (
+        account_gpus, excluded_node_templates, exclusions_serialized,
+        inspect_job, require_admission, serialize_job,
+    )
+    from target_timing_admission import repository
 
     cfg = ResourceConfig(
-        cpu=p['cpu'],
-        gpu=p['gpu'],
-        mem_gb=p['memory_gb'],
-        replica=1,
-        image=p['image'],
-        positive_tags=[p['tag']],
-        extra_requirements=[],
-        custom_resources=[],
-        mounts=p['mounts'],
-        envs={},
-        command='{COMMAND}',
-        pull_code=False,
-        preemptible=False,
+        cpu=p['cpu'], gpu=p['gpu'], mem_gb=p['memory_gb'], replica=1, image=p['image'],
+        positive_tags=[p['tag']], extra_requirements=[], custom_resources=[], mounts=p['mounts'],
+        envs={}, command='{COMMAND}', pull_code=False, preemptible=False,
         task_specs={'default': {'is_critical': True}},
     )
-    timing.write_json(p['plan_path'], p, exclusive=True)
-    entry = shlex.join(
-        [
-            timing.PYTHON,
-            '-Bu',
-            str(HERE / 'run_cp_p2p_benchmark.py'),
-            p['plan_path'],
-            timing.sha256(p['plan_path']),
-        ]
-    )
-    command = shlex.join(['/bin/bash', '-c', p['recipe'] + '\nexec ' + entry])
-    os.chdir('/data/ycfeng')
-    os.environ['EXP_ID'] = 't05-p2p'
-    spawn_tasks(
-        cfg, command=command, charged_group='codesign', use_image=True, code_mount_point='/data/ycfeng'
-    )
+    verify_staged_config(cfg, authorization)
+    entry = shlex.join([timing.PYTHON, '-Bu', str(HERE / 'run_cp_p2p_benchmark.py'),
+                        p['plan_path'], timing.sha256(p['plan_path'])])
+    client = get_rjob_client()
+    lock, directories = repository()
+    with admission_lock(lock):
+        audit = account_gpus(client, timing.TASK, requested=p['gpu'], reader=inspect_job)
+        require_admission(audit)
+        with excluded_node_templates(Task, audit['excluded_nodes']):
+            serialized = serialize_job(RJob, cfg, ['/bin/bash', '-c', p['recipe'] + '\nexec ' + entry])
+        payload = serialized['spec']['taskSpecs']['default']
+        require(exclusions_serialized(payload['template']['spec'].get('affinity', {}), audit['excluded_nodes']),
+                'Transport acquisition node exclusions were not serialized')
+        verify_staged_serialized_resources(payload, authorization)
+        staged_reservation = reserve_staged_budget(p, p['resource_stage'], p['resource_allocation_id'], 0,
+                                                    directories, timing.TASK, client=client, reader=inspect_job)
+        receipt = {**p, 'created_at': datetime.now(timezone.utc).isoformat(),
+            'command': ['/bin/bash', '-c', p['recipe'] + '\nexec ' + entry], 'gpu_admission': audit,
+            'staged_budget_reservation': staged_reservation, 'gpu': 0, 'reservation': True,
+            'freeze_released': False, 'expected_nfs': f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng"}
+        timing.write_json(p['receipt_path'], receipt, exclusive=True)
+    previous_wait = RJobWorkers.wait
+
+    def wait(workers):
+        return wait_with_staged_budget(workers, previous_wait, p['receipt_path'], receipt,
+                                       staged_reservation, client, inspect_job)
+
+    RJobWorkers.wait = wait
+    previous_cwd, previous_exp = Path.cwd(), os.environ.get('EXP_ID')
+    owner_exit_code = 0
+    try:
+        os.chdir('/data/ycfeng')
+        os.environ['EXP_ID'] = 't05-p2p'
+        with excluded_node_templates(Task, audit['excluded_nodes']):
+            result = spawn_tasks(cfg, command=shlex.join(receipt['command']), charged_group='codesign',
+                                 use_image=True, code_mount_point='/data/ycfeng')
+        if type(result) is int:
+            owner_exit_code = result
+    except BaseException:
+        owner_exit_code = 1
+        raise
+    finally:
+        RJobWorkers.wait = previous_wait
+        os.chdir(previous_cwd)
+        if previous_exp is None:
+            os.environ.pop('EXP_ID', None)
+        else:
+            os.environ['EXP_ID'] = previous_exp
+        receipt['owner_exit_code'] = owner_exit_code
+        receipt['source_hashes_unchanged'] = all(timing.verify_hashes(p['source_sha256']).values())
+        timing.write_json(p['receipt_path'], receipt)
+    require(owner_exit_code == 0 and receipt.get('terminal', {}).get('phase') == 'Succeeded',
+            'Transport owner/release failed; inspect submission receipt')
     return 0
 
 

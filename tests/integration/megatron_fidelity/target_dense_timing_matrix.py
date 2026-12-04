@@ -793,9 +793,12 @@ def replay_protocol():
             "compute_error_limit": 0.05, "simulated_step_error_limit": 0.10}
 
 
-def replay_resources(policy):
-    return {"gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
-            "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
+def replay_resources(policy, *, include_mounts=False):
+    resources = {"gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
+                 "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
+    if include_mounts:
+        resources["mounts"] = list(registry.CLOUD_MOUNTS)
+    return resources
 
 
 def _matrix_prerequisites(case, paths):
@@ -815,8 +818,10 @@ def prepare_matrix(case="dense", marker=None):
             (case.marker, case.native_timing_marker), "Use a fresh replay marker")
     cloud = CLOUD / f"{case.prefix}_timing_{marker}"
     paths, evidence = _matrix_prerequisites(case, source_paths(case))
-    paths = sorted(set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
-        ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")]))
+    paths = set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
+        ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")])
+    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
+    paths = sorted(paths)
     files = case.evidence(TASK)
     native = json.loads(files["native_business"].read_text())
     qualification = json.loads(files["qualification"].read_text())
@@ -830,11 +835,12 @@ def prepare_matrix(case="dense", marker=None):
         require(initial["model_optimizer_rng_scheduler_exact"] and all(
             initial[field] == row["initial_state"][field] for field in ("path", "bytes")), "Unqualified initial state")
         inputs[str(rank)] = {"audit": row["report"], "audit_sha256": row["report_sha256"], "initial": initial}
-    return {"schema_version": 3, "created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
+    return {"schema_version": 4, "created_at": datetime.now(timezone.utc).isoformat(), "case": case.name,
         "status": "prepared_not_submitted", "submitted": False, "marker": marker,
+        "resource_stage": "replay_unit",
         "cloud_directory": str(cloud), "commands": commands, "prerequisite_evidence": evidence,
         "units": units, "policy": copy.deepcopy(policy), "rank_inputs": inputs,
-        "protocol": replay_protocol(), "resources": replay_resources(policy),
+        "protocol": replay_protocol(), "resources": replay_resources(policy, include_mounts=True),
         "source_sha256": hashes,
         "source_aliases": {str(case.native_directory() / "business.json"): str(files["native_business"]),
             str(case.qualification_directory() / "qualification.json"): str(files["qualification"])},
@@ -847,7 +853,7 @@ def prepare_matrix(case="dense", marker=None):
 
 
 def validate_matrix(matrix):
-    require(matrix.get("schema_version") in (2, 3), "Replay requires a released-unit matrix")
+    require(matrix.get("schema_version") in (2, 3, 4), "Replay requires a released-unit matrix")
     case = get_case(matrix["case"])
     marker = matrix["marker"]
     require(re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in (case.marker, case.native_timing_marker)
@@ -856,7 +862,8 @@ def validate_matrix(matrix):
     policy, _ = registered_policy(version)
     require(matrix["schema_version"] == 2 or policy.get("version") == version, "Missing versioned allocation policy")
     require(matrix["units"] == unit_contract(case, version) and matrix["policy"] == policy, "Unit freeze differs from registry")
-    require(matrix["protocol"] == replay_protocol() and matrix["resources"] == replay_resources(policy),
+    expected_resources = replay_resources(policy, include_mounts=matrix["schema_version"] >= 4)
+    require(matrix["protocol"] == replay_protocol() and matrix["resources"] == expected_resources,
             "Matrix protocol or resources differ from registry")
     expected = [row for rank in range(case.world) for row in rank_commands(matrix["cloud_directory"], rank, case)]
     require(matrix["commands"] == expected and len({row["directory"] for row in expected}) == len(expected),

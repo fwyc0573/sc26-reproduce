@@ -4,6 +4,9 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-04 | Recorded Slice3 staged admission verification and routed the next software step to Slice2; production approvals remain empty. |
+| 2026-12-04 | Recorded Slice1 CPU-only completion and routed the next work to the disjoint Slice2 and Slice3 software slices; acquisition-contract decision remains separate. |
+| 2026-12-03 | Lead corrected the A submission call-site: plan/main use spawn_tasks directly, not the native timing executor. |
 | 2026-12-03 | Read-only implementation handoff for the user-approved empirical acceptance route; distinguishes software preparation, subsequent measured evidence, and separately approved resources. |
 
 ## 1. Decision and scope
@@ -140,7 +143,7 @@ An approval for transport acquisition cannot authorize a formal operand store, n
 
 ### Call sites
 
-- A acquisition: `H/submit_cp_p2p_benchmark.py::prepare` produces the frozen plan and calls `submit_target_native_timing.py::execute`. Put the shared permission check before that executor's platform use; wire the A plan's explicit purpose/contract, not a case-name heuristic.
+- A acquisition: `H/submit_cp_p2p_benchmark.py::plan` produces the frozen plan; its `main` constructs `ResourceConfig` and calls `spawn_tasks` directly. It does **not** call the native timing executor. Put the shared permission check and reservation at this actual A call site before platform use. The lead verified this correction during preparation; resource admission must not assume the native executor already covers A.
 - Formal operands: `H/submit_target_overlap_operands.py::prepare_plan` / its execution path through the native executor. Stage identity distinguishes ordinary fifteen-step operands from diagnostics/pilots.
 - Native timing: `H/submit_target_native_timing.py::prepare_plan/execute`.
 - Replay units: `H/target_dense_timing_matrix.py::prepare_matrix/validate_matrix` bind method identity; `H/submit_target_dense_timing_matrix.py::main/reserve` enforce approval before platform use and under the existing lock.
@@ -152,9 +155,7 @@ At design time the proposed full A acquisition is **8 H800 for15 minutes, maximu
 
 ## 7. Ticket05 honesty and dependency order
 
-**Criterion3 requires revalidation.** Its checked2026-11-26 result proves the old CPU v1 producer/reader contract, including physical local-boundary interpretation and its old policy admission. The empirical route changes both interpretation and admission. Keep that historical pass, but mark the effective empirical C3 software criterion pending until the new producer/reader path passes independently sourced CPU integration and refusal tests.
-
-Do not inherit “5/9” as the effective empirical count. At minimum, the new meaning of C3 must be re-counted alongside the lead's revised C2/C6/C7/C9 clauses. This design does not assign a replacement count before that revision and verification exist.
+**Criterion3 software revalidation passed on 2026-12-04.** The checked2026-11-26 result remains the historical v1 contract result; the new effective result is recorded in `test_report_2026-12-04_empirical_price_contract_slice1.md`. Independent CPU observations passed the new producer/reader, scheduler and refusal checks. The effective count is **5/9 verified (1/3/4/5/8)**; criteria2/6/7/9 remain open. This does not establish H800 prices or formal timing acceptance.
 
 Avoid a circular dependency:
 
@@ -244,10 +245,14 @@ Protected physical tests can be run by the lead after the concurrent warmup revi
 
 ## 9. Checkpoint and implementation handoff
 
-Self-check against the approved route: interface/gate mapping is complete; source/test implementation and measured evidence are pending. No repeated clock investigation, historical96-endpoint recomputation, hardware work, or warmup review was undertaken. D1/D2/D3/D5/D6/D7 show no route drift in this bounded design assignment; D4 is outside this slice's ownership and the lead is already running the independent warmup review. The relevant document defects are stale historical ticket/plan counts and clauses (S5), and a possible false backward dependency if revised C3 demands future formal06/07 outputs (S1). Apply the explicit latest Q&A and stage separation above; the lead is already updating authoritative records. No new scope decision is needed to implement the recommended interface.
+Checkpoint at implementation start: Slice1 Criterion3 software revalidation and Slice3 staged admission are complete with CPU evidence. Slice2 empirical observation/export is the current frontier; actual H800 transport and later formal timing evidence remain gated on their own approvals. Keep I007 separate and preserve the registered A acquisition contract while implementing the CPU adapter.
 
 Dependency order for implementation is `Slice1 -> {Slice2, Slice3} -> Slice4`, with serialized ownership for any shared source file. CPU software preparation can proceed now. Actual transport collection and later measured formal evidence depend on their own resource approvals. Subsequent05 closure enables06 and07 without requiring their results in advance;08 still needs both measured foundations.
 
-**Exact first assignment:** implement Slice1 in the four source/test ownership paths listed above, with the deterministic PP4 CPU fixture, explicit empirical method/policy declaration, strict raw-input re-opening, and the existing real scheduler. Do not implement resource registration, change protected physical evidence, or touch the warmup slice in that assignment. Stop its code scope when its stated positive/negative acceptance passes, record that effective C3 has been revalidated as software only, then hand its stable format to the observation adapter and budget owners.
+**Slice1 completion, 2026-12-04:** the empirical declaration, public reader, candidate binding and existing PP4 scheduler passed the specified positive and refusal checks on independent CPU observations, with the selected preservation suite. The lead accepted the effective Criterion3 software revalidation; the exact run and limits are in `test_report_2026-12-04_empirical_price_contract_slice1.md`. This does not supply an H800 price, close Ticket05, or change physical approval registries.
+
+**Slice3 completion, 2026-12-04:** the shared validator is enforced at the CP transport, native timing, operand and replay submission seams. The focused CPU budget, source/plan binding, concurrency/serialization and physical-refusal checks passed; details are in `test_report_2026-12-04_staged_budget_admission_slice3.md`. The production approval registry remains empty; no platform submission occurred.
+
+**Next implementation route:** implement the Slice2 empirical observation/export adapter with CPU observations, complete action inventory checks and refusal behavior. Preserve separate host/device clocks and leave I007's registered A acquisition contract unchanged. Slice4 prediction sealing/opening follows Slice2. GPU measurement and budget approval remain separately gated.
 
 **Real unresolved authorization:** the proposed8-H800/15-minute A acquisition, and every later GPU stage, are not yet approved. Missing genuine transport/local-observer/strict/formal artifacts are future work, not discretionary design choices. No additional route-selection question is necessary before this first implementation slice.

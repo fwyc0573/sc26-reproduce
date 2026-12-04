@@ -264,6 +264,8 @@ def test_plan_parity_and_schedule():
         'run_cp_p2p_benchmark.py', 'evaluate_t05_transport_sensitivity.py', 't05_spending_evidence.py'))]:
         assert plan['source_sha256'][str(path)] == screen.sha256(path)
     assert str(H / 't05_spending_approvals.py') not in plan['source_sha256']
+    assert str(H / 'target_timing_admission.py') in plan['source_sha256']
+    assert str(H / 'target_timing_resource_approvals.py') not in plan['source_sha256']
     assert 'TORCH_NCCL_USE_COMM_NONBLOCKING=0' in plan['recipe']
     assert plan['gpu'] == 8 and plan['quota'] == 'codesign' and plan['elements'] * 2 == 33554432
     assert plan['transport_policy'] == p.TARGET_TRANSPORT and '${!NCCL_@}' in plan['recipe']

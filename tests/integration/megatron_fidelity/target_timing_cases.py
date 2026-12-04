@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 TASK = ROOT / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
 CLOUD = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112")
 IMAGE = "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4"
+CLOUD_MOUNTS = ("juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",)
 RECORDING_PURPOSE = 'deterministic-operand-measurement'
 RECORDING_CASES = ('dense_te_cp1_s4096_pp4_det', 'dense_te_cp2_s4096_pp4_det')
 REGISTERED_OPERAND_RECORDING_OWNERS = {
@@ -19,6 +20,18 @@ REGISTERED_OPERAND_RECORDING_OWNERS = {
     ('dense_te_cp2_s4096_pp4_det', 'op1128a'): 'ae0ac6baf93b9f333368c3fc81804bc1b2bf36e9dead5eb5489b41a7ae26f80b',
 }
 MEMORY_PURPOSE = 'strict-replay-memory-pilot'
+
+# Observable definitions, not a physical certificate or resource authorization.
+ACCEPTANCE_CONTRACTS = {
+    'empirical-launch-active-v1': {
+        'cases': ['dense_te_cp1_s4096_pp4_det', 'dense_te_cp2_s4096_pp4_det'],
+        'compute': 'profiled replay versus launch-attributed native GPU-active union, total and each phase',
+        'step': 'event-on scheduler versus matched unprofiled native rank-maximum step',
+        'policy_treatment': 'all declared candidates must pass; no held-out winner selection',
+        'physical_clock_certified': False,
+        'sensitivity_width_required': False,
+    },
+}
 
 
 def check_operand_identity(case, *records):
@@ -95,6 +108,7 @@ class TimingCase:
     fit_depth: int | None = None
 
     recording_marker: str | None = None
+    acceptance_contract: str | None = None
 
     @property
     def recording_identity(self):
@@ -309,7 +323,9 @@ for cp in (1, 2):
         name = f"dense_te_cp{cp}_s4096_pp4{suffix}"
         marker = f"20261126cp{cp}s4096pp4{suffix.lstrip('_')}"
         case = replace(dense_te_case(name, 4 * cp, cp, marker, pp=4),
-                       fit_depth=depth, attention_deterministic=deterministic)
+                       fit_depth=depth, attention_deterministic=deterministic,
+                       acceptance_contract=next((key for key, contract in ACCEPTANCE_CONTRACTS.items()
+                                                 if name in contract['cases']), None))
         if cp > 1:
             case = replace(case, context_operands="p2p_causal_bf16_cp2",
                            argument_qualification=f"{case.prefix}_exchange_cpu_{case.native_marker}.json",

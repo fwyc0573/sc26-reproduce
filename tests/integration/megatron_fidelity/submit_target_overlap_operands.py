@@ -10,6 +10,7 @@ from prepare_target_overlap_cpu import prepared_rank_matches
 from release_target_dense_timing_matrix import verify_release
 from run_target_overlap_operands import capture_command
 from submit_target_dense_timing_matrix import inspect_job, worktree_roots
+from target_timing_admission import require_staged_budget
 from submit_target_native_timing import MOUNTS, execute
 import target_dense_timing_matrix as timing
 from target_timing_cases import CASES, IMAGE, get_case, recorded_window, training_arguments, worker_recipe
@@ -219,6 +220,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         paths.update(cp_paths)
     case = window
     arguments = training_arguments(case, None)
+    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
     timing.verify_readable(paths)
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
     stem = f"{native_stem}_{case.native_marker}"
@@ -230,7 +232,11 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     if case.deterministic_backward:
         # Preserve the established Qwen deterministic train_step runtime.
         recipe += "export CUBLAS_WORKSPACE_CONFIG=:4096:8\n"
+    resource_stage = ("structural_exchange_capture" if exchanges else
+                      "operand_diagnostic" if (pilot_steps is not None or window.recording_marker is not None
+                          or window.is_memory_pilot or window.operand_purpose) else "formal_operands")
     plan = {**case.recording_identity, "case": case.name, "marker": case.native_marker, "target_commit": TARGET_COMMIT,
+        "resource_stage": resource_stage, "resource_allocation_id": "whole",
         "target_source": str(timing.TARGET), "image": IMAGE, "gpu": case.world, "cpu": 8 * case.world,
         "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
         "cpu_qualification": str(qualification_path), "qualification_sha256": timing.sha256(qualification_path),
@@ -351,12 +357,9 @@ def main():
         plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
         print(json.dumps(plan, indent=2))
         return 0
-    from brainpp.rjob.struct import Task
-    from steptron.exp.base_exp import ResourceConfig
-    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
-    from steptron.utils.stepmind_control import RJobWorkers
-
     if options.release_owner_exit_code is not None:
+        timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+        from steptron.utils.stepmind import get_rjob_client
         case = get_case(options.case).operand_window(options.pilot_steps, recording_marker=options.recording_marker)
         path = (timing.TASK / f"{case.prefix}_exchanges_submission_{case.native_marker}.json"
                 if options.capture_exchanges else case.evidence()["native_submission"])
@@ -364,9 +367,18 @@ def main():
         result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
         timing.write_json(path, receipt)
     else:
-        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges, pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
+        plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges,
+                            pilot_steps=options.pilot_steps, recording_marker=options.recording_marker)
+        authorization = None if options.dry_run else require_staged_budget(
+            plan, plan["resource_stage"], plan["resource_allocation_id"], 0, timing.TASK)
+        timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+        from brainpp.rjob.struct import Task
+        from steptron.exp.base_exp import ResourceConfig
+        from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+        from steptron.utils.stepmind_control import RJobWorkers
         result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
-            get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands)
+            get_rjob_client(), worker_entry="run_target_overlap_operands.py", release=release_operands,
+            staged_authorization=authorization)
     print(json.dumps(result, indent=2))
     return 2 if result.get("gpu_admission", {}).get("blockers") else 0
 

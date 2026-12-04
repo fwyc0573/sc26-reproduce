@@ -11,7 +11,11 @@ import subprocess
 import time
 
 import target_dense_timing_matrix as timing
-from target_timing_admission import admission_lock, audit_jobs, repository
+import target_timing_admission as resource_admission
+from target_timing_admission import (
+    admission_lock, audit_jobs, repository, reserve_staged_budget, require_staged_budget,
+    verify_staged_config, verify_staged_serialized_resources,
+)
 from target_timing_release import MatrixRelease, attempt_rows, utc
 from target_timing_cases import socket_path, worker_recipe
 
@@ -234,7 +238,7 @@ def preview(release, rank, unit, attempt, audit):
             "limit_minutes": timing.elapsed_limit(release.plan["policy"]), "dependency": release.plan["units"][key]["dependency"]}
 
 
-def reserve(release, key, client, reader, lock, directories, serialize):
+def reserve(release, key, client, reader, lock, directories, serialize, staged_authorization=None):
     path = release.file("submission", *key)
     with admission_lock(lock):
         timing.require(not path.exists() and not release.file("unit", *key[:2]).exists(), "Unit or attempt already claimed")
@@ -246,10 +250,18 @@ def reserve(release, key, client, reader, lock, directories, serialize):
         payload = serialize(command, audit['excluded_nodes'])
         checks = serialized_checks(payload, release.plan, audit['excluded_nodes'], audit['blockers'])
         require_admission(audit)
+        allocation_id = f"rank{key[0]}/{key[1]}"
+        staged_reservation = reserve_staged_budget(release.plan, "replay_unit", allocation_id, key[2],
+                                                   directories, release.path.parent, client=client, reader=reader)
+        if staged_authorization is not None:
+            timing.require(staged_authorization["approval_sha256"] == staged_reservation["approval_sha256"],
+                           "Staged resource approval changed before reservation")
+        verify_staged_serialized_resources(payload, staged_reservation)
         report = {**release.identity(*key), "created_at": utc(), "gpu": 1, "reservation": True,
                   "matrix": str(release.path), "source_sha256": release.plan["source_sha256"],
                   "loss": loss, "dependency": dependency, "image": release.plan["policy"]["runtime"]["image"],
-                  "gpu_admission": audit, "excluded_nodes": audit["excluded_nodes"], "command": command, **checks,
+                  "gpu_admission": audit, "staged_budget_reservation": staged_reservation,
+                  "excluded_nodes": audit["excluded_nodes"], "command": command, **checks,
                   "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng"}
         timing.write_json(path, report, exclusive=True)
     return path, report
@@ -275,6 +287,9 @@ def main():
     timing.require(args.dry_run or release.path == timing.TASK / f"{release.case.prefix}_timing_plan_{release.marker}.json",
                    "Live submissions require canonical task plan")
     timing.verify_readable([release.path, *plan["source_sha256"]])
+    allocation_id = f"rank{args.rank}/{args.unit}"
+    staged_authorization = require_staged_budget(plan, "replay_unit", allocation_id, args.attempt,
+                                                  release.path.parent)
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use the real StepMind RJob environment")
     from brainpp.rjob.struct import Task
     from steptron.exp.base_exp import ResourceConfig
@@ -285,8 +300,9 @@ def main():
     resources = plan["resources"]
     config = ResourceConfig(cpu=resources["cpu"], gpu=resources["gpu"], mem_gb=resources["memory_mi"]//1000,
         replica=resources["replicas"], image=plan["policy"]["runtime"]["image"], positive_tags=resources["positive_tags"],
-        extra_requirements=[], custom_resources=[], mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"],
+        extra_requirements=[], custom_resources=[], mounts=resources["mounts"],
         envs={}, command="{COMMAND}", pull_code=False, preemptible=False, task_specs={"default": {"is_critical": True}})
+    verify_staged_config(config, staged_authorization)
 
     def serialize(command, excluded):
         with excluded_node_templates(Task, excluded):
@@ -300,19 +316,16 @@ def main():
             projection = preview(release, *key, audit)
             payload = serialize(projection['command'], audit['excluded_nodes'])
             checks = serialized_checks(payload, plan, audit['excluded_nodes'], audit['blockers'])
+            verify_staged_serialized_resources(payload, staged_authorization)
         print(json.dumps({**projection, **checks, 'dry_run': True, 'excluded_nodes': audit['excluded_nodes'],
                           'absent_jobs': audit['absent_jobs'], 'gpu_admission': audit}, indent=2), flush=True)
         return 2 if audit['blockers'] else 0
-    path, report = reserve(release, key, client, inspect_job, lock, directories, serialize)
+    path, report = reserve(release, key, client, inspect_job, lock, directories, serialize, staged_authorization)
     previous_wait = RJobWorkers.wait
 
-    def wait(workers):
-        report["name"] = workers.rjob.meta.name
-        job, _ = inspect_job(client, report["name"])
-        report["uid"] = job["metadata"]["uid"]
-        timing.write_json(path, report)
+    def await_replica(workers, name):
         while True:
-            job, replicas = inspect_job(client, report["name"], replicas=True)
+            job, replicas = inspect_job(client, name, replicas=True)
             timing.require(job["metadata"]["uid"] == report["uid"], "Owner UID changed")
             if replicas:
                 replica, = replicas
@@ -321,8 +334,11 @@ def main():
                 break
             timing.require(job["status"]["phase"] in timing.LIVE_PHASES, "Owner terminated without replica")
             time.sleep(2)
-        print("TIMING_UNIT_SUBMITTED", key, report["name"], flush=True)
-        return previous_wait(workers)
+        print("TIMING_UNIT_SUBMITTED", key, name, flush=True)
+
+    def wait(workers):
+        return resource_admission.wait_with_staged_budget(workers, previous_wait, path, report,
+            report["staged_budget_reservation"], client, inspect_job, before_wait=await_replica)
 
     RJobWorkers.wait = wait
     os.chdir("/data/ycfeng")

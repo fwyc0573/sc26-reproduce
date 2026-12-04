@@ -517,7 +517,7 @@ def bind_context_sample(case, inputs, rows, lines_by_rank, traces, repetition, o
             "budget_ref": budget, **context_spec(case, spec, expected, arguments)}
 
 
-def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=(), price_domain='H800_SXM'):
+def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=(), price_domain='H800_SXM', candidate=None):
     """Resolve one content-bound price before opening comparison cells. Native callers use H800 only."""
     from context_readiness import read
     timing.require(path and checksum and qualification, 'CP analysis requires a separately frozen attention budget and SHA-256')
@@ -532,7 +532,8 @@ def read_formal_budget(case, path, checksum, qualification, forbidden=(), *, sub
                    budget.get('synthetic_fixture') is (price_domain == 'cpu-contract'),
                    'Budget is not held-out-qualified ordinary evidence for the selected operand release')
     timing.require(budget.get('format') != 'qualified-cp-role-medians-v5', 'GPU-active union budgets cannot price elapsed CP work')
-    return read(case, budget, qualification, forbidden, price_domain)
+    bound = read(case, budget, qualification, forbidden, price_domain)
+    return bound.for_candidate(candidate) if candidate is not None else bound
 
 
 def formal_budget(case, path, checksum, qualification, forbidden=(), *, submitted=()):

@@ -888,9 +888,10 @@ def strict_reports(modules, case, rank):
 
 
 def serialized_unit(command, excluded):
-    from target_timing_cases import IMAGE
+    from target_timing_cases import CLOUD_MOUNTS, IMAGE
     return {"replicas": 1, "positiveTags": ["H800"], "template": {"spec": {
-        "containers": [{"image": IMAGE, "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}],
+        "containers": [{"image": IMAGE, "mounts": list(CLOUD_MOUNTS),
+            "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}],
         "affinity": {"nodeAffinity": {"requiredDuringSchedulingIgnoredDuringExecution": {"nodeSelectorTerms": [
             {"matchFields": [dict(key="metadata.name", operator="NotIn", values=[node]) for node in excluded]}]}}}}}}
 
@@ -901,6 +902,7 @@ def replay(monkeypatch, tmp_path):
     timing = importlib.import_module("target_dense_timing_matrix")
     cases = importlib.import_module("target_timing_cases")
     launch = importlib.import_module("submit_target_dense_timing_matrix")
+    admission = importlib.import_module("target_timing_admission")
     worker = importlib.import_module("run_target_dense_timing_matrix")
     seal = importlib.import_module("release_target_dense_timing_matrix")
     protocol = importlib.import_module("target_timing_release")
@@ -941,6 +943,14 @@ def replay(monkeypatch, tmp_path):
     monkeypatch.setattr(timing, "verify_readable", lambda *_: None)
     monkeypatch.setattr(worker, "socket_path", lambda p: "socket")
     plan = timing.prepare_matrix(case, "fresh")
+    resources = admission.plan_resource_identity(plan, "replay_unit")
+    test_authorization = {"approval_sha256": "a" * 64, "plan_sha256": admission.canonical_sha256(plan),
+        "stage": "replay_unit", "resources": resources, "max_concurrent_gpu": 8,
+        "max_submission_count": 256, "max_gpu_minutes": 1000000, "max_cpu_minutes": 10000000,
+        "max_storage_bytes": 1000000000, "gpu": resources["gpu"], "gpu_minutes": 1,
+        "cpu_minutes": resources["cpu"], "storage_bytes": 1, "max_elapsed_minutes": 1}
+    monkeypatch.setattr(launch, "reserve_staged_budget", lambda *args, **kwargs: dict(test_authorization))
+    monkeypatch.setattr(launch, "require_staged_budget", lambda *args, **kwargs: dict(test_authorization))
     path = task / f"{case.prefix}_timing_plan_fresh.json"
     timing.write_json(path, plan)
     def opened():
@@ -1069,6 +1079,15 @@ def test_elapsed_admission(modules, monkeypatch, minutes):
     else:
         with pytest.raises(ValueError, match="estimate|bound"):
             modules.timing.prepare_matrix(case, "new")
+
+
+def test_replay_plan_binds_admission_validator_but_not_approval_registry(replay, monkeypatch):
+    admission = INTEGRATION / "target_timing_admission.py"
+    approval_table = INTEGRATION / "target_timing_resource_approvals.py"
+    monkeypatch.setattr(replay.timing, "task_module_sources", lambda _entries: {admission, approval_table})
+    plan = replay.timing.prepare_matrix(replay.case, "admission-source-binding")
+    assert str(admission) in plan["source_sha256"]
+    assert str(approval_table) not in plan["source_sha256"]
 
 
 @pytest.mark.parametrize("fault", ["missing", "rank", "matrix", "runtime", "alias", "audit", "stopped"])

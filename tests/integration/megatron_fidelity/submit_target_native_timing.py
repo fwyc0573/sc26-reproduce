@@ -1,6 +1,7 @@
 """Source-bound native off/NVTX timing with shared receipt accounting and isolation."""
 
 import argparse
+from contextlib import nullcontext
 from datetime import datetime, timezone
 import json
 import os
@@ -9,15 +10,20 @@ import shlex
 import socket
 
 from release_target_dense_timing_matrix import verify_release
+import target_timing_admission as resource_admission
+from target_timing_admission import (
+    admission_lock, repository, reserve_staged_budget, require_staged_budget,
+    verify_staged_config, verify_staged_serialized_resources,
+)
 from submit_target_dense_timing_matrix import (
     account_gpus, container_evidence, excluded_node_templates, exclusions_serialized,
     inspect_job, require_admission, serialize_job,
 )
 import target_dense_timing_matrix as timing
-from target_timing_cases import CASES, IMAGE, get_case, socket_path, training_arguments, worker_recipe
+from target_timing_cases import CLOUD_MOUNTS, CASES, IMAGE, get_case, socket_path, training_arguments, worker_recipe
 
 
-MOUNTS = ["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"]
+MOUNTS = list(CLOUD_MOUNTS)
 
 
 def native_commands(case, business, cloud):
@@ -67,11 +73,14 @@ def prepare_plan(case, marker, task=None):
         Path(__file__).with_name("run_target_native_timing.py"),
         Path(__file__).with_name("capture_target_native_timing.py"),
     ]))
-    paths = sorted(set(paths))
+    paths = set(paths)
+    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
+    paths = sorted(paths)
     timing.verify_readable(paths)
     plan = {"case": case.name, "marker": marker, "image": IMAGE, "gpu": case.world,
         "cpu": 8 * case.world, "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
         "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3},
+        "resource_stage": "native_timing", "resource_allocation_id": "whole",
         "commands": native_commands(case, business, cloud), "configuration_matching": evidence,
         "source_sha256": {str(path): timing.sha256(path) for path in paths},
         "plan_path": str(task / f"{case.prefix}_native_timing_plan_{marker}.json"),
@@ -141,42 +150,56 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
 
 
 def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spawn, client, reader=inspect_job,
-            *, worker_entry="run_target_native_timing.py", release=release_native):
+            *, worker_entry="run_target_native_timing.py", release=release_native, staged_authorization=None):
     timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
     timing.require(all(timing.verify_hashes(plan["source_sha256"]).values()), "Native timing sources changed")
     timing.verify_readable(plan["source_sha256"])
-    audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
+    authorization = None if dry_run else require_staged_budget(
+        plan, plan["resource_stage"], plan["resource_allocation_id"], 0, Path(plan["receipt_path"]).parent)
+    if staged_authorization is not None:
+        timing.require(staged_authorization["approval_sha256"] == authorization["approval_sha256"],
+                       "Staged resource approval changed before executor entry")
     command = ["/bin/bash", "-c", plan["recipe"] + "exec " + shlex.join([
         timing.PYTHON, "-u", str(Path(__file__).with_name(worker_entry)), "--plan", plan["plan_path"]])]
     config = resource_type(cpu=plan["cpu"], gpu=plan["gpu"], mem_gb=plan["memory_gb"], replica=1,
         image=plan["image"], positive_tags=["H800"], extra_requirements=[], custom_resources=[],
         mounts=plan["mounts"], envs={}, command="{COMMAND}", pull_code=False, preemptible=False,
         task_specs={"default": {"is_critical": True}})
-    with excluded_node_templates(task_type, audit["excluded_nodes"]):
-        serialized = serialize_job(job_type, config, command)
-    payload = serialized["spec"]["taskSpecs"]["default"]
-    affinity = payload["template"]["spec"].get("affinity", {})
-    timing.require(exclusions_serialized(affinity, audit["excluded_nodes"]), "Native serialized exclusions missing")
-    timing.require(payload["replicas"] == 1 and "H800" in payload.get("positiveTags", []), "Native resources/tags changed")
-    resources = payload["template"]["spec"]["containers"][0]["resources"]
-    timing.require(all(float(values.get("nvidia.com/gpu", 0)) == plan["gpu"] for values in resources.values()),
-        "Native serialized GPU count changed")
-    if dry_run:
-        return {"dry_run": True, "job_created": False, "plan": plan, "serialized_task": payload,
-            "command": command, "gpu_admission": audit}
-    require_admission(audit)
-    timing.write_json(plan["plan_path"], plan, exclusive=True)
-    receipt = dict(plan, created_at=datetime.now(timezone.utc).isoformat(), command=command,
-        matrix=plan["plan_path"], matrix_sha256=timing.sha256(plan["plan_path"]), gpu_admission=audit,
-        excluded_nodes=audit["excluded_nodes"], workers=1,
-        expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng", freeze_released=False)
-    timing.write_json(plan["receipt_path"], receipt, exclusive=True)
+    if authorization is not None:
+        verify_staged_config(config, authorization)
+    lock, directories = repository() if not dry_run else (None, [])
+    context = admission_lock(lock) if not dry_run else nullcontext()
+    with context:
+        audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
+        with excluded_node_templates(task_type, audit["excluded_nodes"]):
+            serialized = serialize_job(job_type, config, command)
+        payload = serialized["spec"]["taskSpecs"]["default"]
+        affinity = payload["template"]["spec"].get("affinity", {})
+        timing.require(exclusions_serialized(affinity, audit["excluded_nodes"]), "Native serialized exclusions missing")
+        timing.require(payload["replicas"] == 1 and "H800" in payload.get("positiveTags", []), "Native resources/tags changed")
+        resources = payload["template"]["spec"]["containers"][0]["resources"]
+        timing.require(all(float(values.get("nvidia.com/gpu", 0)) == plan["gpu"] for values in resources.values()),
+            "Native serialized GPU count changed")
+        if dry_run:
+            return {"dry_run": True, "job_created": False, "plan": plan, "serialized_task": payload,
+                "command": command, "gpu_admission": audit}
+        require_admission(audit)
+        verify_staged_serialized_resources(payload, authorization)
+        staged_reservation = reserve_staged_budget(plan, plan["resource_stage"], plan["resource_allocation_id"], 0,
+                                                    directories, Path(plan["receipt_path"]).parent,
+                                                    client=client, reader=reader)
+        timing.write_json(plan["plan_path"], plan, exclusive=True)
+        receipt = dict(plan, created_at=datetime.now(timezone.utc).isoformat(), command=command,
+            matrix=plan["plan_path"], matrix_sha256=timing.sha256(plan["plan_path"]), gpu_admission=audit,
+            staged_budget_reservation=staged_reservation, excluded_nodes=audit["excluded_nodes"], workers=1,
+            expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng", freeze_released=False,
+            gpu=0, reservation=True)
+        timing.write_json(plan["receipt_path"], receipt, exclusive=True)
     original_wait = workers_type.wait
 
     def wait(workers):
-        receipt["name"] = workers.rjob.meta.name
-        timing.write_json(plan["receipt_path"], receipt)
-        return original_wait(workers)
+        return resource_admission.wait_with_staged_budget(workers, original_wait, plan["receipt_path"], receipt,
+                                                           staged_reservation, client, reader)
 
     workers_type.wait = wait
     previous_cwd, previous_exp = Path.cwd(), os.environ.get("EXP_ID")
@@ -221,13 +244,9 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)
     options = parser.parse_args()
-    timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
-    from brainpp.rjob.struct import Task
-    from steptron.exp.base_exp import ResourceConfig
-    from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
-    from steptron.utils.stepmind_control import RJobWorkers
-
     if options.release_owner_exit_code is not None:
+        timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+        from steptron.utils.stepmind import get_rjob_client
         case = get_case(options.case)
         path = timing.TASK / f"{case.prefix}_native_timing_submission_{options.marker}.json"
         receipt = json.loads(path.read_text())
@@ -235,7 +254,15 @@ def main():
         timing.write_json(path, receipt)
     else:
         plan = prepare_plan(options.case, options.marker)
-        result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks, get_rjob_client())
+        authorization = None if options.dry_run else require_staged_budget(
+            plan, plan["resource_stage"], plan["resource_allocation_id"], 0, timing.TASK)
+        timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")
+        from brainpp.rjob.struct import Task
+        from steptron.exp.base_exp import ResourceConfig
+        from steptron.utils.stepmind import RJob, get_rjob_client, spawn_tasks
+        from steptron.utils.stepmind_control import RJobWorkers
+        result = execute(plan, options.dry_run, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks,
+                         get_rjob_client(), staged_authorization=authorization)
     print(json.dumps(result, indent=2))
     return 2 if result.get("gpu_admission", {}).get("blockers") else 0
 

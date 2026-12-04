@@ -2,6 +2,7 @@
 
 from collections import Counter
 from copy import deepcopy
+from hashlib import sha256 as sha256_bytes
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,14 @@ from threading import Event, Thread
 from time import perf_counter_ns
 
 import pytest
+
+
+@pytest.fixture(autouse=True)
+def cpu_scheduler_environment(monkeypatch):
+    monkeypatch.setenv('SIMULATOR_HARDWARE_TYPE', 'cpu')
+    monkeypatch.setenv('SIMULATOR_CC_BACKEND', 'analytical')
+    monkeypatch.setenv('CUDA_VISIBLE_DEVICES', '')
+
 
 def write(path, data):
     path.write_text(json.dumps(data, separators=(',', ':')))
@@ -234,13 +243,13 @@ def contract(tmp_path_factory, request):
     return case, bindings, paths, price, cr
 
 
-def selected_sample(directory, case, bindings, late):
+def selected_sample(directory, case, bindings, late, *, structure=None):
     """Build a complete released-on *shape* from the existing independent structural trace fixture."""
     from analyze_target_dense_q6 import Inputs, capture_samples, sha256
     from test_context_attention_simulation import native_sample
 
     directory.mkdir()
-    lines, sidecars = native_sample(directory / 'structure')
+    lines, sidecars = native_sample(directory / 'structure') if structure is None else structure
     inputs = Inputs(directory)
     inputs.context_bindings = bindings
     selected = []
@@ -260,9 +269,12 @@ def selected_sample(directory, case, bindings, late):
                     raw = re.sub(
                         r'\bbatch_id=(\d+)', lambda m: f'batch_id={int(m[1]) + (i - 5) * width}', line, count=1
                     )
-                    raw = raw.replace('cmd_uid=', f'cmd_uid=s{i}_', 1)
+                    uid = 'cmd-' + sha256_bytes(f'{i}:{rank}:{line}'.encode()).hexdigest()[:12]
+                    raw = re.sub(r'cmd_uid=[^,)]*', 'cmd_uid=' + uid, raw, count=1)
+                    if 'group_kind=pp' in raw:
+                        raw = re.sub(r'\bduration=[\d.]+', 'duration=0.0', raw, count=1)
                     if late and rank == 1 and name == 'get_batch' and i == 5 and 'batch_id=0,' in raw:
-                        raw = raw.replace('duration=0.1,', 'duration=20.1,', 1)
+                        raw = re.sub(r'\bduration=([\d.]+)', lambda m: f'duration={float(m[1]) + 20.0}', raw, count=1)
                     mapping[line] = raw
                     trace.append(raw)
                 for cmd in base:
@@ -545,3 +557,484 @@ def test_interval_budget_needs_both_early_releases():
         peer['completion']['upper'] = hi; calibrate_trial(peer)
     reseal(w); w['verdicts'] = interval_verdicts(w)
     assert interval_policy(spec, {'witness':w})['peer_holds']['drain_return'] is True
+
+
+def cpu_observed_parent(phase, n, mb):
+    """Actual host queue submissions and a separate CPU worker's thread-time observations.
+
+    The workload runs hashing for at least 100 us of thread CPU time per action.
+    This is an independent CPU experiment, not a TE/H800 timing surrogate.
+    """
+    from queue import Queue
+    from time import thread_time_ns
+    import gc
+    import context_readiness as cr
+
+    columns = cr.schema(phase, n)
+    pending = Queue()
+    result = {}
+    payload = b'cpu-contract-work' * 64
+
+    def worker():
+        restores = []
+        for inv in range(n):
+            for turn in range(1 if phase == 'forward' else 2):
+                start = thread_time_ns()
+                restored = bytearray(payload)
+                assert restored == payload
+                restores.append([inv, turn, start, thread_time_ns()])
+        start = thread_time_ns()
+        actions = []
+        for _ in range(sum(not r.startswith('issue.') for _, r, *_ in columns)):
+            inv, role = pending.get()
+            a = thread_time_ns()
+            while thread_time_ns() - a < 100_000:
+                sha256_bytes(payload).digest()
+            actions.append([inv, role, [[a, thread_time_ns()]]])
+        result.update(device_ns=[start, thread_time_ns()], device_actions=actions)
+        starts = {(i, role): intervals[0][0] for i, role, intervals in actions}
+        result['restores'] = [r + [starts[r[0], 'partial.1' if phase == 'forward' else f'correction.{r[1]}']]
+                              for r in restores]
+
+    thread = Thread(target=worker)
+    actions = []
+    # Keep fixture collector garbage collection outside the observed host submission window.
+    # No sample is retried or excluded; all queue operations remain inside the brackets.
+    collecting = gc.isenabled()
+    gc.disable()
+    start = previous = perf_counter_ns()
+    for inv, role, *_ in columns:
+        if not role.startswith('issue.'):
+            continue
+        action = role.removeprefix('issue.')
+        if not action.startswith('post.') and action != 'join':
+            pending.put((inv, action))
+        else:
+            # Real host bookkeeping for a semantic post/join, without blocking on the worker.
+            result.setdefault('issued', []).append((inv, action))
+        stop = perf_counter_ns()
+        actions.append([inv, role, previous, stop])
+        previous = stop
+    if collecting:
+        gc.enable()
+    thread.start()
+    thread.join()
+    result.pop('issued')
+    return dict(phase=phase, mb=mb, host_ns=[start, previous], host_actions=actions, **result)
+
+
+@pytest.fixture(scope='module')
+def empirical_contract(tmp_path_factory, request):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from types import SimpleNamespace
+    import context_readiness as cr
+    import target_timing_cases as cases
+    from context_operands import rank_binding
+    from probe_target_model_constructors import expected_control
+    from target_dense_fake_work import comparison_fields
+    from test_pp4_simulator_intake import structural_sample
+
+    patch = pytest.MonkeyPatch()
+    request.addfinalizer(patch.undo)
+    patch.syspath_prepend(str(Path(__file__).parent))
+    case = cases.get_case('dense_te_cp2_s4096_pp4_det')
+    spec = cr.protocol(case)
+    directory = tmp_path_factory.mktemp('empirical')
+    files = case.evidence(directory)
+    original_evidence = cases.TimingCase.evidence
+    patch.setattr(cases.TimingCase, 'evidence',
+                  lambda self, *a, **k: files if self.name == case.name else original_evidence(self, *a, **k))
+    args = cases.training_arguments(case, None)
+    setting = dict(environment='0', torch_deterministic=False, modules=[True] * spec.invocations)
+    native = dict(case=case.name, pilot_steps=None, qualified_native_operands=True,
+                  configuration_sha256=cr.digest(case.configuration), target_commit='685fb8b', torch='CPU fixture',
+                  cpu_contract_fixture=True, attention_setting={k: v for k, v in setting.items() if k != 'modules'},
+                  commands=[dict(case=case.name, command=['--timing-mode', 'off', '--audit-work'], training_arguments=args)],
+                  ranks=[])
+    states = []
+    for rank in range(case.world):
+        # Independently execute native/replay scalar state evolution; qualification is CPU-only.
+        def evolve():
+            value = rank
+            history = []
+            for ordinal in range(case.steps):
+                value = (value * 13 + ordinal) % 65521
+                history.append(value)
+            return history
+        native_values, replay_values = evolve(), evolve()
+        assert native_values == replay_values
+        audit = write(directory / f'audit{rank}.json', dict(rank=rank, native=native_values, replay=replay_values))
+        states.append(native_values)
+        native['ranks'].append(dict(rank=rank, report=str(audit), report_sha256=cr.digest(audit),
+                                    attention_setting=setting, steps=[dict(reductions=1) for _ in native_values]))
+    write(files['native_business'], native)
+    manifest = dict(case=case.name, pilot_steps=None, native_business_sha256=cr.digest(files['native_business']),
+                    sources={str(p): cr.digest(p) for p, kind in cr.source_paths(
+                        case, cr.TARGET, Path(cr.PYTHON).parents[1] / 'lib/python3.12/site-packages').items() if kind == 'gating'},
+                    ranks=[dict(rank=r, audit_sha256=native['ranks'][r]['report_sha256'],
+                                steps=[cr.seal([r, i, v]) for i, v in enumerate(states[r])]) for r in range(case.world)])
+    reductions = []
+    for ordinal in range(case.steps):
+        for stage in range(case.pp):
+            members = list(case.stage_ranks(stage))
+            inputs = [states[r][ordinal] for r in members]
+            observed = sum(inputs)
+            reconstructed = inputs[0] + inputs[1]
+            reductions.append(dict(step=ordinal, members=members, peer_ordinals=[0, 0], op='SUM',
+                                   original_inputs_exact=inputs == [states[r][ordinal] for r in members],
+                                   completed_outputs_exact=observed == reconstructed))
+    qualified = dict(case=case.name, pilot_steps=None, passed=True, execution_completed=True,
+                     cpu_contract_fixture=True, native_business_sha256=cr.digest(files['native_business']),
+                     context_manifest=manifest, reductions=reductions, attention_settings=[setting] * case.world,
+                     initial_states=[dict(rank=r, model_optimizer_rng_scheduler_exact=True) for r in range(case.world)])
+    write(files['qualification'], qualified)
+    qsha = cr.digest(files['qualification'])
+    write(files['qualification_submission'], dict(case=case.name, pilot_steps=None, freeze_released=True,
+        owner_exit_code=0, terminal=dict(phase='Succeeded'), qualification_sha256=qsha))
+    identity, _, _, roots = cr.released(case, qsha)
+    identity = cr.empirical_identity(identity)
+    environment = dict(device='cpu-contract', topology='CPU byte-copy, four logical PP stage pairs', torch='CPU fixture',
+                       te='not executed', backend='1', layout='sbhd', connections='1', blocking_wait='queue',
+                       stream_priorities='equal', host_placement='one issuer/worker per parent; collector GC outside host window',
+                       threads='1', driver='none')
+    policies = [dict(name='declared-independent', status='ASSUMED', policy=cr.ForwardLanes.INDEPENDENT.value,
+                     peer_holds=dict(partial_start=False, drain_return=False))]
+    method = cr.empirical_declaration(case, identity, roots, 'cpu-contract', environment, policies,
+                                     ['sealed-native-off', 'sealed-native-profile'])
+    paths = dict(method=write(directory / 'method.json', method), strict=[], local=[])
+    multi_method = deepcopy(method)
+    multi_method['policies'].append(dict(name='declared-ordered', status='ASSUMED', policy=cr.ForwardLanes.ORDERED.value,
+                                        peer_holds=dict(partial_start=False, drain_return=False)))
+    multi_method_path = write(directory / 'method-all-candidates.json', multi_method)
+    multi_paths = dict(method=multi_method_path, strict=paths['strict'], local=[])
+    method_sha = cr.digest(paths['method'])
+    def header(run, purpose, rep):
+        return dict(identity=identity, domain='cpu-contract', environment=environment, run=run, purpose=purpose,
+                    pilot_steps=None, repetition=rep, input_sha256=roots if purpose == 'empirical-local-replay' else {},
+                    instrument=dict(path=__file__, sha256=cr.digest(__file__)), format=cr.EMPIRICAL_INPUT,
+                    clocks=method['clocks'], method_sha256=method_sha)
+    bindings = {}
+    for rank in range(case.world):
+        binding = rank_binding(case, rank, qualified, str(files['qualification']), qsha, native['ranks'][rank])
+        bindings[rank] = binding
+        initial, fields = comparison_fields(case)
+        exact = all(a == b for a, b in zip(states[rank], json.loads(Path(native['ranks'][rank]['report']).read_bytes())['replay']))
+        strict = dict(case=case.name, rank=rank, pilot_steps=None, recorded_state_steps=15, passed=exact,
+                      execution_completed=True, source_sha256=binding['sources'],
+                      qualification_sha256=qsha, context_manifest_sha256=binding['context_manifest_sha256'],
+                      context_attention=binding['context_attention'], arguments=args,
+                      resolved_configuration=expected_control(case), attention_setting=setting,
+                      pipeline_receives=case.steps * case.pipeline_receives_per_step(rank),
+                      comparison=dict(exact=exact, initial_fields_equal=dict.fromkeys(initial, exact),
+                                      steps=[dict(ordinal=i, exact=exact, fields_equal=dict.fromkeys(fields, exact)) for i in range(15)]))
+        strict_path = write(directory / f'strict{rank}.json', strict)
+        paths['strict'].append(strict_path)
+        for rep in range(3):
+            steps = []
+            for ordinal in range(case.steps):
+                a = perf_counter_ns()
+                restored = bytearray(bytes([states[rank][ordinal] % 256]))
+                b = perf_counter_ns()
+                assert restored[0] == states[rank][ordinal] % 256
+                c = perf_counter_ns()
+                parents = [cpu_observed_parent(phase, spec.invocations, mb)
+                           for phase in spec.rounds for mb in range(case.microbatches)]
+                steps.append(dict(ordinal=ordinal, inventory=binding['context_steps'][ordinal],
+                                  preload_ns=[a, b], validation_ns=[b, c], parents=parents))
+            ledger = dict(**header(f'cpu-empirical-r{rank}-rep{rep}', 'empirical-local-replay', rep),
+                          rank=rank, strict_sha256=cr.digest(strict_path), steps=steps)
+            paths['local'].append(write(directory / f'local{rank}rep{rep}.json', ledger))
+            # Both methods were declared before this same raw CPU acquisition.
+            multi_paths['local'].append(write(directory / f'all-local{rank}rep{rep}.json',
+                                              dict(ledger, method_sha256=cr.digest(multi_method_path))))
+    # Actual 32 MiB copies in every directed slot. CPU primitive is disclosed separately
+    # from the logical batched pair primitive used by the simulator.
+    payload = bytes(range(256)) * (spec.elements * 2 // 256)
+    destinations = [bytearray(len(payload)) for _ in range(case.world)]
+    trials = []
+    with ThreadPoolExecutor(max_workers=case.world) as workers:
+        for stratum in method['transport_strata']:
+            for rep in range(3):
+                for ordinal in range(case.steps):
+                    barrier = Barrier(case.world) if stratum == 'simultaneous-four-pair' else None
+                    def transfer(rank):
+                        if barrier:
+                            barrier.wait()
+                        issue = perf_counter_ns()
+                        src, dst = memoryview(payload), memoryview(destinations[rank])
+                        posted = perf_counter_ns()
+                        start = perf_counter_ns()
+                        dst[:] = src
+                        stop = perf_counter_ns()
+                        wait = perf_counter_ns()
+                        completed = destinations[rank] == payload
+                        returned = perf_counter_ns()
+                        return dict(group=spec.members(rank), src=rank, dst=rank ^ 1, bytes=len(payload),
+                            primitive='batch_isend_irecv', instrument_primitive='cpu-byte-copy', stratum=stratum,
+                            repetition=rep, ordinal=ordinal, service_ns=[start, stop], host_issue_ns=[issue, posted],
+                            host_wait_ns=[wait, returned], completed=completed)
+                    trials.extend(workers.map(transfer, range(case.world)) if barrier else map(transfer, range(case.world)))
+    paths['transport'] = write(directory / 'transport.json', dict(
+        **header('cpu-empirical-transport', 'empirical-directed-transport', 0), accounting=cr.DIRECTED,
+        operand_use='not-consumed-independent-transport', trials=trials))
+    multi_paths['transport'] = write(directory / 'all-transport.json', dict(
+        json.loads(paths['transport'].read_bytes()), method_sha256=cr.digest(multi_method_path)))
+    price = directory / 'price.json'
+    cr.freeze(case, paths, price, qualification=qsha, domain='cpu-contract')
+    multi_price = directory / 'all-candidates-price.json'
+    cr.freeze(case, multi_paths, multi_price, qualification=qsha, domain='cpu-contract')
+    # Reuse the real target 1F1B schedule probe; only the independent trace fixture's
+    # resolved deterministic case identity changes, not its PP4 command ordering.
+    import sys
+    with patch.context() as runtime:
+        runtime.setattr(sys, 'executable', cr.PYTHON)
+        runtime.setenv('PYTHONPATH', os.pathsep.join(p for p in os.environ['PYTHONPATH'].split(os.pathsep)
+                       if not p.endswith('/megatron-fidelity-cpu-venv/lib/python3.10/site-packages')))
+        _, _, lines, reports = structural_sample.__wrapped__(SimpleNamespace(param=2), tmp_path_factory)
+    for path in reports.values():
+        row = json.loads(path.read_bytes())
+        row.update(case=case.name, arguments=args, resolved_configuration=expected_control(case), attention_setting=setting)
+        write(path, row)
+    return case, bindings, paths, price, cr, (lines, reports), multi_price
+
+
+def test_empirical_contract_reopens_all_rank_measured_inputs(empirical_contract):
+    from statistics import median
+    from collections import defaultdict
+    from analyze_target_dense_q6 import read_formal_budget
+    from target_timing_cases import CASES
+    case, bindings, paths, price, cr, _, multi_price = empirical_contract
+    artifact = json.loads(price.read_bytes())
+    bound = read_formal_budget(case, price, cr.digest(price), bindings[0]['qualification_sha256'],
+                               ['sealed-native-off', 'sealed-native-profile'], price_domain='cpu-contract')
+    values = defaultdict(list)
+    parents = 0
+    for path in paths['local']:
+        row = json.loads(path.read_bytes())
+        for step in row['steps']:
+            for parent in step['parents']:
+                parents += 1
+                if step['ordinal'] not in range(5, 10):
+                    continue
+                for _, role, a, b in parent['host_actions']:
+                    values[cr.cell_key(*divmod(row['rank'], case.cp), parent['phase'], role)].append((b-a)/1e6)
+                for _, role, intervals in parent['device_actions']:
+                    values[cr.cell_key(*divmod(row['rank'], case.cp), parent['phase'], role)].append(sum(b-a for a,b in intervals)/1e6)
+    assert bound.cells == {k: median(v) for k, v in values.items()}
+    assert parents == len(artifact['samples']) == 8 * 3 * 15 * 2 * 4
+    assert len(artifact['candidates'][0]['held_comparisons']) == 8 * 3 * 5 * 2 * 4
+    assert len(artifact['candidates'][0]['held_cells']) == 8 * 3 * 5 * 2
+    assert artifact['candidates'][0]['passed'] and artifact['transferable']
+    assert artifact['physical_observations'] == artifact['method']['physical_observations']
+    assert artifact['physical_observations']['cross_clock_error_ns'] is None
+    assert all(v is None for v in artifact['physical_observations']['peer_holds'].values())
+    assert artifact['candidates'][0]['policy']['status'] == 'ASSUMED'
+    transport = defaultdict(list)
+    raw_transport = json.loads(paths['transport'].read_bytes())
+    assert len(raw_transport['trials']) == 8 * 3 * 15 * 2
+    for row in raw_transport['trials']:
+        if row['stratum'] == 'simultaneous-four-pair' and row['ordinal'] in range(5, 10):
+            key = cr.transport_key(row['group'], row['src'], row['dst'], row['bytes'], row['primitive'])
+            transport[key].append((row['service_ns'][1] - row['service_ns'][0]) / 1e6)
+    assert bound.transport == {k: median(v) for k, v in transport.items()}
+    assert {name for name, case in CASES.items() if case.acceptance_contract} == {
+        'dense_te_cp1_s4096_pp4_det', 'dense_te_cp2_s4096_pp4_det'}
+    print('Empirical CPU contract:', len(bound.cells), 'cells,', parents, 'parents,', len(raw_transport['trials']), 'transport trials')
+
+
+def test_empirical_peer_delay_changes_wait_not_frozen_price(empirical_contract, tmp_path):
+    from analyze_target_dense_q6 import bind_context_sample, checked_budget, prepare_sample
+    from simulate_trace_step import simulate
+    case, bindings, _, price, cr, structure, _ = empirical_contract
+    original = price.read_bytes()
+    ref = dict(path=str(price), sha256=cr.digest(price), qualification_sha256=bindings[0]['qualification_sha256'])
+    observed = []
+    for late in (False, True):
+        run = tmp_path / str(late)
+        inputs, rows, lines = selected_sample(run, case, bindings, late, structure=structure)
+        bound = checked_budget(case, ref, inputs, price_domain='cpu-contract')
+        traces, schedule = prepare_sample(lines, run / 'prepared', case)
+        context = bind_context_sample(case, inputs, rows, lines, traces, 0, 5, ref, price_domain='cpu-contract')
+        result = simulate(traces, schedule, world_size=8, local_size=8, pp_size=4, tp_size=1, exp_size=1,
+                          microbatches=4, case=case, context_sample=write(run / 'sample.json', context),
+                          price_domain='cpu-contract')
+        assert result['execution_completed'] and result['attention']['no_pending_work']
+        attention = result['attention']
+        nodes = {n['id']: n for n in attention['nodes']}
+        prefix = 'rep0/sample5/forward/mb0/cp0,1'
+        wait = nodes[prefix + '/r0/inv0/block1/partial_attention']
+        successor = next(op['join_time'] for op in result['ranks'][0]['communication']
+                         if op['name'] == 'send_forward' and op['batch_id'] == 0)
+        views = Counter(op['transfer_id'] for rank in result['ranks'] for op in rank['communication'] if op['group_kind'] == 'cp')
+        assert len(views) == len(attention['transfers']) == 768 and set(views.values()) == {2}
+        consumed = set()
+        for node in nodes.values():
+            role = node.get('budget_role') or node.get('issue_role')
+            if role:
+                key = cr.cell_key(*divmod(node['rank'], 2), node['phase'], role)
+                assert node['duration_ms'] == bound.cells[key]
+                consumed.add(key)
+        assert consumed == bound.cells.keys()
+        for edge in attention['transfers']:
+            src, dst = edge['prediction_group']
+            launch = edge['endpoints'][0]['launch']
+            key = cr.transport_key(launch['group_ranks'], src, dst, launch['payload_bytes'], launch['primitive'])
+            assert edge['duration_ms'] == bound.transport[key]
+            assert edge['ready_ms'] == max(nodes[k]['finish_ms'] for k in edge['predecessors'])
+        assert price.read_bytes() == original
+        observed.append((wait['local_readiness_ms'], wait['exposed_wait_ms'], successor))
+    assert observed[1][0] == observed[0][0]
+    assert observed[1][1] > observed[0][1] and observed[1][2] > observed[0][2]
+    print('CPU empirical (local readiness, exposed wait, PP successor), ms:', observed)
+
+
+@pytest.mark.parametrize('fault', [
+    'v1 relabel', 'v5 relabel', 'contract', 'case', 'domain', 'host action', 'host gap',
+    'direction', 'extent', 'pilot', 'foreign qualification', 'source drift', 'raw drift',
+    'acceptance lineage', 'acceptance run', 'acceptance digest', 'declared acceptance',
+    'duplicate rank', 'missing rank', 'duplicate repetition', 'missing repetition',
+    'duplicate ordinal', 'missing ordinal', 'numeric cell', 'host numeric cell', 'transport numeric cell',
+    'assumed as measured', 'physical hold', 'cp1',
+])
+def test_empirical_contract_refuses_relabelled_or_missing_measurements(empirical_contract, tmp_path, fault):
+    from analyze_target_dense_q6 import read_formal_budget
+    case, bindings, paths, price, cr, _, multi_price = empirical_contract
+    artifact = json.loads(price.read_bytes())
+    qualification = bindings[0]['qualification_sha256']
+    forbidden = []
+    expected = 'empirical|contract|relabelled|ordinary|reproduce|missing|duplicate|foreign|changed|acceptance|unknown|pilot|ASSUMED|unmeasured|direction|extent'
+    if fault == 'v1 relabel':
+        artifact = dict(format=cr.EMPIRICAL_FORMAT, basis=cr.BASIS, case=case.name, domain='cpu-contract')
+    elif fault == 'v5 relabel':
+        artifact = dict(format=cr.EMPIRICAL_FORMAT, basis='gpu-active', case=case.name, domain='cpu-contract')
+    elif fault == 'case':
+        artifact['case'] = 'dense_te_cp2'
+    elif fault == 'domain':
+        artifact['domain'] = 'H800_SXM'
+    elif fault == 'foreign qualification':
+        qualification = 'e' * 64
+    elif fault == 'cp1':
+        case = cr.get_case('dense_te_cp1_s4096_pp4_det')
+        artifact['case'] = case.name
+    elif fault in ('numeric cell', 'host numeric cell'):
+        key = next(k for k in artifact['cells'] if ('issue.' in k) == (fault == 'host numeric cell'))
+        artifact['cells'][key] += 1
+    elif fault == 'transport numeric cell':
+        artifact['directed_service_ms'][0][-1] += 1
+    elif fault == 'acceptance digest':
+        forbidden = [artifact['inputs']['local'][0]['sha256']]
+    elif fault in ('missing rank', 'missing repetition'):
+        del artifact['inputs']['local'][:3 if fault == 'missing rank' else 1]
+    else:
+        kind = 'method' if fault in ('contract', 'assumed as measured', 'physical hold') else (
+            'transport' if fault in ('direction', 'extent') else 'local')
+        original = artifact['inputs'][kind][0] if kind == 'local' else artifact['inputs'][kind]
+        row = json.loads(Path(original['path']).read_bytes())
+        if fault == 'contract':
+            row['contract'] = 'unregistered'
+        elif fault == 'assumed as measured':
+            row['policies'][0]['status'] = 'QUALIFIED'
+        elif fault == 'physical hold':
+            row['physical_observations']['peer_holds']['partial_start'] = False
+        elif fault == 'host action':
+            row['steps'][0]['parents'][0]['host_actions'].pop()
+        elif fault == 'host gap':
+            row['steps'][0]['parents'][0]['host_actions'][1][2] += 1
+        elif fault in ('direction', 'extent'):
+            row['trials'][0].pop('dst' if fault == 'direction' else 'bytes')
+        elif fault == 'pilot':
+            row['pilot_steps'] = 2
+        elif fault == 'source drift':
+            row['identity']['sources']['context_readiness.py'] = 'e' * 64
+        elif fault == 'acceptance lineage':
+            row['input_sha256']['native_acceptance'] = 'e' * 64
+        elif fault == 'acceptance run':
+            forbidden = [row['run']]
+        elif fault == 'declared acceptance':
+            row['run'] = 'sealed-native-off'
+        elif fault == 'duplicate rank':
+            row['rank'] = 1
+        elif fault == 'duplicate repetition':
+            row['repetition'] = 1
+        elif fault == 'duplicate ordinal':
+            row['steps'][1]['ordinal'] = 0
+        elif fault == 'missing ordinal':
+            row['steps'].pop()
+        elif fault == 'raw drift':
+            row['steps'][0]['parents'][0]['device_actions'][0][2][0][1] += 1
+        changed = write(tmp_path / 'raw.json', row)
+        ref = dict(path=str(changed), sha256=original['sha256'] if fault == 'raw drift' else cr.digest(changed))
+        if kind == 'local':
+            artifact['inputs'][kind][0] = ref
+        else:
+            artifact['inputs'][kind] = ref
+    with pytest.raises(ValueError, match=expected):
+        cr.read(case, artifact, qualification, forbidden, 'cpu-contract')
+    # The public dispatcher must refuse before any acceptance values are requested too.
+    candidate = write(tmp_path / 'price.json', artifact)
+    with pytest.raises(ValueError):
+        read_formal_budget(case, candidate, cr.digest(candidate), qualification, forbidden, price_domain='cpu-contract')
+
+
+def test_empirical_policy_set_is_frozen_before_holdout(empirical_contract, tmp_path):
+    case, bindings, paths, price, cr, _, multi_price = empirical_contract
+    original = json.loads(multi_price.read_bytes())
+    qsha = bindings[0]['qualification_sha256']
+    bound = cr.read(case, original, qsha, [], 'cpu-contract')
+    assert list(bound.candidates) == [p['name'] for p in original['method']['policies']]
+    assert len(original['candidates']) == 2 and all(c['passed'] for c in original['candidates'])
+    from src.core.context_attention import ATTENTION_STRATEGIES
+    with pytest.raises(ValueError, match='each declared empirical candidate'):
+        bound.bind_strategy(ATTENTION_STRATEGIES['p2p'])
+    for candidate in original['candidates']:
+        policy = candidate['policy']
+        selected = bound.for_candidate(policy['name'])
+        selected.bind_strategy(ATTENTION_STRATEGIES['p2p'])
+        assert candidate['diagnostic_projection_ns'] == [
+            [rank, phase, cr.project(rank, phase, cr.protocol(case), selected.cells, policy)]
+            for rank in range(case.world) for phase in cr.protocol(case).rounds]
+    for change in ('candidate result', 'candidate deletion', 'method policy', 'holdout inventory', 'holdout result'):
+        artifact = deepcopy(original)
+        if change == 'candidate result':
+            artifact['candidates'][0]['passed'] = False
+        elif change == 'candidate deletion':
+            artifact['candidates'].clear()
+        elif change == 'method policy':
+            artifact['method']['policies'][0]['policy'] = cr.ForwardLanes.ORDERED.value
+        elif change == 'holdout inventory':
+            artifact['method']['held_steps'].pop()
+        elif change == 'holdout result':
+            artifact['candidates'][0]['held_comparisons'].pop()
+        with pytest.raises(ValueError, match='does not reproduce'):
+            cr.read(case, artifact, qsha, [], 'cpu-contract')
+    # A replacement declaration cannot reuse acquisitions bound to the old declaration,
+    # even if the caller recalculates the new method's checksum.
+    method = deepcopy(original['method'])
+    method['policies'].pop()
+    changed = write(tmp_path / 'changed-method.json', method)
+    refs = deepcopy(original['inputs'])
+    refs['method'] = dict(path=str(changed), sha256=cr.digest(changed))
+    with pytest.raises(ValueError, match='pre-acquisition method/policy'):
+        cr.evaluate(case, refs, qsha, 'cpu-contract')
+    # A numerically failing held-out cell is retained, with its original policy and all
+    # other cells. Freeze publishes a negative diagnostic rather than dropping the cell.
+    raw = json.loads(Path(original['inputs']['local'][0]['path']).read_bytes())
+    for parent in raw['steps'][10]['parents']:
+        if parent['phase'] == 'forward':
+            final = parent['device_actions'][-1][2][-1]
+            final[1] += 100_000_000
+            parent['device_ns'][1] += 100_000_000
+    changed = write(tmp_path / 'losing-observation.json', raw)
+    refs = deepcopy(original['inputs'])
+    refs['local'][0] = dict(path=str(changed), sha256=cr.digest(changed))
+    failed, _ = cr.evaluate(case, refs, qsha, 'cpu-contract')
+    assert not failed['transferable'] and len(failed['candidates']) == 2
+    assert not any(candidate['passed'] for candidate in failed['candidates'])
+    assert len(failed['samples']) == len(original['samples'])
+    assert failed['method']['policies'] == original['method']['policies']
+    assert failed['physical_observations'] == original['physical_observations']
+    failed['candidates'][0]['passed'] = True
+    failed['transferable'] = True
+    with pytest.raises(ValueError, match='does not reproduce'):
+        cr.read(case, failed, qsha, [], 'cpu-contract')

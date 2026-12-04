@@ -181,6 +181,9 @@ def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monk
     assert "export OMP_NUM_THREADS=8\n" in plan["recipe"] and "export MKL_NUM_THREADS=8\n" in plan["recipe"]
     assert plan["image"] == modules.cases.IMAGE and not Path(plan["plan_path"]).exists()
     assert len(plan["source_sha256"]) > 1 and all(modules.timing.verify_hashes(plan["source_sha256"]).values())
+    admission = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+    assert str(admission / "target_timing_admission.py") in plan["source_sha256"]
+    assert str(admission / "target_timing_resource_approvals.py") not in plan["source_sha256"]
     commands = plan["commands"]
     assert [row["mode"] for row in commands] == ["off"] * 3 + ["nvtx"] * 3
     assert [row["repetition"] for row in commands] == [0, 1, 2] * 2
@@ -192,10 +195,10 @@ def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monk
         assert argv[argv.index("--timing-mode") + 2:] == modules.cases.training_arguments(case, business)
     assert bool(result["gpu_admission"]["blockers"]) is bool(committed)
     if committed:
-        with pytest.raises(ValueError, match="Eight-GPU"):
-            modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, platform_reader)
         for term in payload["template"]["spec"]["affinity"]["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]["nodeSelectorTerms"]:
             assert term["matchFields"] == [{"key": "metadata.name", "operator": "NotIn", "values": ["active-node"]}]
+        with pytest.raises(ValueError, match="No unique registered staged budget"):
+            modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, platform_reader)
 
 
 @pytest.mark.parametrize("case", QWEN)
