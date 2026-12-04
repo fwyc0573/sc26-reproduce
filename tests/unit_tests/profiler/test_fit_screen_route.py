@@ -240,7 +240,7 @@ def test_formal_consumers_refuse_produced_long_screen(actual_receipt, tmp_path, 
         with pytest.raises(ValueError, match='pilot input is not formal evidence'):
             route.record_plan(case,path,tmp_path)
     elif consumer == 'cpu_readiness':
-        with pytest.raises(ValueError, match='formal CPU gates required'):
+        with pytest.raises(ValueError, match='CP rank all exchange readiness: wrong pilot window in CPU readiness'):
             validate_control_readiness(case,receipt,path)
     elif consumer == 'released_qualification':
         with pytest.raises(ValueError, match='not the released CPU wire report'):
@@ -565,6 +565,7 @@ def test_marked_argument_reference_requires_original_cpu_release(cp, tmp_path, m
     owner = json.loads(source['native_submission'].read_bytes())
     owner.update(receipt_path=str(released['native_submission']), local_report=str(released['native_business']),
                  verified_path=str(released['native_verified']), cpu_qualification=str(args),
+                 qualification_sha256=timing.sha256(args),
                  source_sha256={str(args):timing.sha256(args)})
     timing.write_json(released['native_submission'], owner)
     monkeypatch.setattr(timing, 'TASK', tmp_path)
@@ -1066,7 +1067,8 @@ def test_standalone_default_dense_te_cpu_preparation(tmp_path):
            '--output-directory', str(output), '--timing-mode', 'off', '--warmup-steps', '5', '--prepare-only',
            '--prepare-cache-directory', str(tmp_path/'cache'), '--device-capability', '9', '0', *training_arguments(case, None)]
     env = dict(os.environ, RANK='0', WORLD_SIZE=str(case.world), LOCAL_RANK='0', CUDA_DEVICE_MAX_CONNECTIONS='1',
-               CUDA_VISIBLE_DEVICES='', NVTE_ALLOW_NONDETERMINISTIC_ALGO='1')
+               CUDA_VISIBLE_DEVICES='', NVTE_ALLOW_NONDETERMINISTIC_ALGO='1',
+               PYTHONPATH=os.pathsep.join(filter(None, (str(timing.TARGET), str(H), os.environ.get('PYTHONPATH')))))
     env.pop('FIDELITY_NATIVE_TIMING_CASE', None)
     completed = subprocess.run(cmd, cwd=tmp_path, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     assert completed.returncode == 0, completed.stdout[-4000:]
