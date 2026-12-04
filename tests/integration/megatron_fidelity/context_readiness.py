@@ -33,6 +33,8 @@ H800_NCCL_FIELDS = {'torch_commit','cuda','high_priority','nccl_sha256','nccl_bu
 DOMAINS = ('H800_SXM', 'cpu-contract')
 EMPIRICAL_FORMAT = 'empirical-cp-readiness-v1'
 EMPIRICAL_INPUT = 'empirical-action-observations-v1'
+EMPIRICAL_LOCAL_RAW = 'empirical-local-cpu-observations-v1'
+EMPIRICAL_TRANSPORT_RAW = 'empirical-transport-cpu-observations-v1'
 EMPIRICAL_BASIS = 'separate measured work and host issue intervals; assumed graph composition'
 EMPIRICAL_ASSUMPTIONS = {
     'status': 'ASSUMED',
@@ -605,12 +607,15 @@ def empirical_parent(parent, phase, spec):
          'unknown empirical parent fields or missing action inventory')
     host = pair(parent['host_ns'], 'host parent')
     device = pair(parent['device_ns'], 'device parent')
-    columns = schema(phase, spec.invocations)
-    issues = [(i, r) for i, r, *_ in columns if r.startswith('issue.')]
-    work = [(i, r, lane) for i, r, _, _, lane, _ in columns if not r.startswith('issue.')]
+    host_inventory, work_inventory = empirical_action_inventory(phase, spec.invocations)
+    issues = [(i, r) for i, r in host_inventory]
+    required_work = {(i, r) for i, r, _ in work_inventory if r not in ('before', 'between', 'after')}
+    allowed_work = {(i, r) for i, r, _ in work_inventory}
     need([(r[0], r[1]) for r in parent['host_actions']] == issues, 'missing or duplicate host action')
-    need([(r[0], r[1]) for r in parent['device_actions']] == [(i, r) for i, r, _ in work],
-         'missing or duplicate device role')
+    device_keys = [(r[0], r[1]) for r in parent['device_actions']]
+    need(len(device_keys) == len(set(device_keys)) and required_work <= set(device_keys)
+         and set(device_keys) <= allowed_work, 'missing, duplicate or nonexistent device role')
+    work = [row for row in work_inventory if (row[0], row[1]) in set(device_keys)]
     values = []
     previous = host[0]
     for i, role, start, stop in parent['host_actions']:
@@ -639,6 +644,295 @@ def empirical_parent(parent, phase, spec):
         need(integer(use) and stop <= device[0] <= use == starts[i, consumer],
              'restore must precede device work and measured first use')
     return values
+
+
+def empirical_action_inventory(phase, invocations):
+    """Map edge activity to the invocation that owns it in context_budget_analysis."""
+    from context_budget_analysis import role_at
+
+    def owner_invocation(index, role):
+        if role == 'before':
+            assigned = 0
+        elif role == 'after':
+            assigned = invocations - 1
+        else:
+            assigned = index
+        if role in ('before', 'between', 'after'):
+            need(role_at(role, assigned, invocations),
+                 f'{role} activity has no owning invocation')
+        else:
+            need(0 <= assigned < invocations, 'action has no owning invocation')
+        return assigned
+
+    host, work = [], []
+    for index, role, _, _, lane, _ in schema(phase, invocations):
+        if role.startswith('issue.'):
+            action = role.removeprefix('issue.')
+            host.append((owner_invocation(index, action), role))
+        else:
+            work.append((owner_invocation(index, role), role, lane))
+    need(len(host) == len(set(host)) and len({(i, r) for i, r, _ in work}) == len(work),
+         'duplicate empirical action inventory')
+    return host, work
+
+
+def empirical_export_parent(raw, phase, spec, *, rank, step):
+    """Normalize raw CPU host brackets and context_budget_analysis-owned activities."""
+    need(set(raw) == {'phase', 'mb', 'host_ns', 'device_ns', 'host_actions', 'activities', 'restores'}
+         and raw['phase'] == phase, 'wrong empirical raw parent or phase')
+    host_inventory, work_inventory = empirical_action_inventory(phase, spec.invocations)
+    host_order = {key: index for index, key in enumerate(host_inventory)}
+    work_order = {(invocation, role): index
+                  for index, (invocation, role, _) in enumerate(work_inventory)}
+    allowed_host = set(host_inventory)
+    allowed_work = {(i, role): lane for i, role, lane in work_inventory}
+    host_actions = []
+    seen_host = set()
+    need(isinstance(raw['host_actions'], list), 'missing empirical raw host actions')
+    for row in raw['host_actions']:
+        need(set(row) == {'budget_owner', 'start_ns', 'end_ns'}, 'unknown raw host action fields')
+        owner = row['budget_owner']
+        need(isinstance(owner, dict) and set(owner) == {'rank', 'step', 'phase', 'mb', 'invocation', 'role'}
+             and integer(owner['invocation']) and isinstance(owner['role'], str)
+             and (owner['rank'], owner['step'], owner['phase'], owner['mb'])
+             == (rank, step, phase, raw['mb']), 'wrong empirical host action source owner')
+        key = owner['invocation'], owner['role']
+        need(key in allowed_host and key not in seen_host, 'missing, duplicate or foreign host action')
+        pair([row['start_ns'], row['end_ns']], 'raw host action')
+        need(row['start_ns'] <= row['end_ns'], 'reversed raw host action')
+        seen_host.add(key)
+        host_actions.append([key[0], key[1], row['start_ns'], row['end_ns']])
+    host_actions.sort(key=lambda row: host_order[(row[0], row[1])])
+    need([(row[0], row[1]) for row in host_actions] == host_inventory,
+         'missing or duplicate host action')
+
+    grouped = defaultdict(list)
+    logical_streams = {}
+    physical_streams = {}
+    need(isinstance(raw['activities'], list), 'missing classified empirical activity')
+    for row in raw['activities']:
+        need(set(row) == {'budget_owner', 'stream', 'start_ns', 'end_ns'},
+             'unknown classified activity fields')
+        owner = row['budget_owner']
+        need(isinstance(owner, dict) and set(owner) == {'rank', 'step', 'phase', 'mb', 'invocation', 'role'}
+             and integer(owner['invocation']) and isinstance(owner['role'], str)
+             and (owner['rank'], owner['step'], owner['phase'], owner['mb'])
+             == (rank, step, phase, raw['mb']), 'wrong empirical activity source owner')
+        key = owner['invocation'], owner['role']
+        need(key in allowed_work, 'nonexistent work action in empirical activity inventory')
+        interval = [row['start_ns'], row['end_ns']]
+        pair(interval, 'raw device activity')
+        need(interval[0] < interval[1], 'empty raw device activity')
+        need(type(row['stream']) in (int, str) and row['stream'] != '', 'missing activity stream owner')
+        lane = allowed_work[key]
+        need(lane not in logical_streams or logical_streams[lane] == row['stream'],
+             'one empirical work lane has multiple source streams')
+        need(row['stream'] not in physical_streams or physical_streams[row['stream']] == lane,
+             'one source stream owns multiple empirical work lanes')
+        logical_streams[lane] = row['stream']
+        physical_streams[row['stream']] = lane
+        grouped[key].append(interval)
+
+    required_work = {(i, role) for i, role, _ in work_inventory if role not in ('before', 'between', 'after')}
+    need(required_work <= grouped.keys(), 'missing required classified work action')
+    device_actions = []
+    for key in sorted(grouped, key=work_order.__getitem__):
+        intervals = sorted(grouped[key])
+        device_actions.append([key[0], key[1], intervals])
+
+    restores = []
+    seen_restores = set()
+    need(isinstance(raw['restores'], list), 'missing qualified restore/first-use evidence')
+    for row in raw['restores']:
+        need(set(row) == {'budget_owner', 'block', 'start_ns', 'end_ns', 'first_use_ns'},
+             'unknown raw restore fields')
+        owner = row['budget_owner']
+        need(isinstance(owner, dict) and set(owner) == {'rank', 'step', 'phase', 'mb', 'invocation', 'role'}
+             and integer(owner['invocation']) and isinstance(owner['role'], str)
+             and (owner['rank'], owner['step'], owner['phase'], owner['mb'], owner['role'])
+             == (rank, step, phase, raw['mb'], 'restore'), 'wrong empirical restore source owner')
+        need(integer(row['block']), 'invalid qualified restore block')
+        key = owner['invocation'], row['block']
+        need(0 <= key[0] < spec.invocations and key[1] in range(len(spec.rounds[phase]))
+             and key not in seen_restores, 'duplicate or foreign qualified restore')
+        restores.append([key[0], key[1], row['start_ns'], row['end_ns'], row['first_use_ns']])
+        seen_restores.add(key)
+    restores.sort(key=lambda row: (row[0], row[1]))
+    normalized = dict(phase=phase, mb=raw['mb'], host_ns=raw['host_ns'], device_ns=raw['device_ns'],
+                     host_actions=host_actions, device_actions=device_actions, restores=restores)
+    empirical_parent(normalized, phase, spec)
+    return normalized
+
+
+def _source_ref(path):
+    path = Path(path).resolve()
+    return dict(path=str(path), sha256=digest(path))
+
+
+def _read_source(ref, expected_format):
+    need(isinstance(ref, dict) and set(ref) == {'path', 'sha256'}
+         and isinstance(ref['path'], str) and Path(ref['path']).is_absolute()
+         and isinstance(ref['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', ref['sha256']),
+         'missing empirical raw source reference')
+    raw = Path(ref['path']).read_bytes()
+    need(sha256(raw).hexdigest() == ref['sha256'], 'changed empirical raw source')
+    value = json.loads(raw)
+    need(isinstance(value, dict) and value.get('format') == expected_format,
+         'wrong empirical raw source format')
+    return value
+
+
+def _instrument(value):
+    need(isinstance(value, dict) and set(value) == {'path', 'sha256'}
+         and digest(value['path']) == value['sha256'], 'changed empirical measuring instrument')
+    return value
+
+
+def _local_from_raw(case, raw, method, method_sha, source):
+    need(raw.get('format') == EMPIRICAL_LOCAL_RAW, 'wrong empirical local observation format')
+    required = {'format', 'owner', 'identity', 'domain', 'environment', 'clocks', 'run', 'repetition',
+                'rank', 'strict_sha256', 'input_sha256', 'instrument', 'method_sha256', 'steps'}
+    need(set(raw) == required, 'unknown or missing empirical local source fields')
+    owner = raw['owner']
+    expected_owner = dict(case=case.name, rank=raw['rank'], repetition=raw['repetition'], run=raw['run'],
+                          method_sha256=method_sha, strict_sha256=raw['strict_sha256'],
+                          qualification_sha256=method['identity']['qualification_sha256'],
+                          manifest_sha256=method['identity']['manifest_sha256'])
+    need(owner == expected_owner and raw['method_sha256'] == method_sha,
+         'wrong empirical local source owner or method')
+    need(raw['identity'] == method['identity'] and raw['domain'] == method['domain']
+         and raw['environment'] == method['environment'] and raw['clocks'] == method['clocks'],
+         'wrong empirical local identity, environment or clock domains')
+    need(raw['domain'] == 'cpu-contract' and raw['clocks'] == EMPIRICAL_CLOCKS['cpu-contract'],
+         'CPU observation clocks must remain separate')
+    need(integer(raw['rank']) and raw['rank'] in range(case.world)
+         and integer(raw['repetition']) and raw['repetition'] in range(timing_protocol()['repetitions'])
+         and isinstance(raw['run'], str) and raw['run'], 'invalid empirical local owner coordinates')
+    instrument = _instrument(raw['instrument'])
+    spec = protocol(case)
+    need([row.get('ordinal') for row in raw['steps']] == list(range(case.steps)),
+         'missing or duplicate empirical local ordinal')
+    steps = []
+    for step_row in raw['steps']:
+        need(set(step_row) == {'ordinal', 'inventory', 'preload_ns', 'validation_ns', 'parents'},
+             'unknown empirical raw step fields')
+        parents = step_row['parents']
+        expected_parents = [(phase, mb) for phase in spec.rounds for mb in range(case.microbatches)]
+        need([(p.get('phase'), p.get('mb')) for p in parents] == expected_parents,
+             'missing or duplicate empirical raw parent inventory')
+        normalized = [empirical_export_parent(p, p['phase'], spec, rank=raw['rank'], step=step_row['ordinal'])
+                      for p in parents]
+        steps.append(dict(ordinal=step_row['ordinal'], inventory=step_row['inventory'],
+                          preload_ns=step_row['preload_ns'], validation_ns=step_row['validation_ns'],
+                          parents=normalized))
+    return dict(identity=raw['identity'], domain=raw['domain'], environment=raw['environment'], run=raw['run'],
+                purpose='empirical-local-replay', pilot_steps=None, repetition=raw['repetition'],
+                input_sha256=raw['input_sha256'], instrument=instrument, format=EMPIRICAL_INPUT,
+                clocks=raw['clocks'], method_sha256=method_sha, rank=raw['rank'],
+                strict_sha256=raw['strict_sha256'], steps=steps, source=source)
+
+
+def _transport_from_raw(case, raw, method, method_sha, source):
+    need(raw.get('format') == EMPIRICAL_TRANSPORT_RAW, 'wrong empirical transport acquisition format')
+    required = {'format', 'case', 'identity', 'domain', 'environment', 'clocks', 'run', 'method_sha256',
+                'instrument', 'owner', 'accounting', 'operand_use', 'complete', 'trials'}
+    need(set(raw) == required, 'unknown or missing empirical transport acquisition fields')
+    expected_owner = dict(format='cpu-transport-owner-v1', case=case.name, run=raw['run'],
+                          method_sha256=method_sha, rank_inventory=list(range(case.world)),
+                          primitive='cpu-byte-copy', accounting=DIRECTED)
+    need(raw['owner'] == expected_owner and raw['method_sha256'] == method_sha,
+         'wrong empirical transport acquisition owner or method')
+    need(raw['case'] == case.name and raw['identity'] == method['identity']
+         and raw['domain'] == method['domain'] == 'cpu-contract'
+         and raw['environment'] == method['environment'] and raw['clocks'] == method['clocks']
+         and raw['clocks'] == EMPIRICAL_CLOCKS['cpu-contract'],
+         'wrong empirical transport identity, environment or clock domains')
+    need(raw['accounting'] == DIRECTED and raw['operand_use'] == 'not-consumed-independent-transport',
+         'grouped or operand-derived transport cannot price directed service')
+    need(raw['complete'] is True, 'failed required transport acquisition cells')
+    instrument = _instrument(raw['instrument'])
+    spec = protocol(case)
+    expected_keys = {transport_key(spec.members(rank), rank, rank ^ 1, spec.elements * 2, 'batch_isend_irecv')
+                     for rank in range(case.world)}
+    reps = range(timing_protocol()['repetitions'])
+    steps = range(case.steps)
+    strata = method['transport_strata']
+    stratum_order = {name: index for index, name in enumerate(strata)}
+    raw_trial_fields = ('owner', 'group', 'src', 'dst', 'bytes', 'primitive', 'stratum', 'repetition',
+                        'ordinal', 'service_ns', 'host_issue_ns', 'host_wait_ns', 'completed',
+                        'instrument_primitive', 'grouped_completion')
+    trial_fields = ('group', 'src', 'dst', 'bytes', 'primitive', 'stratum', 'repetition', 'ordinal',
+                    'service_ns', 'host_issue_ns', 'host_wait_ns', 'completed', 'instrument_primitive')
+    trials = []
+    seen = set()
+    need(isinstance(raw['trials'], list), 'missing transport acquisition trials')
+    for row in raw['trials']:
+        need(set(row) == set(raw_trial_fields), 'missing transport action, direction or extent')
+        need(isinstance(row['group'], list) and all(integer(rank) for rank in row['group'])
+             and integer(row['src']) and integer(row['dst']) and integer(row['bytes'])
+             and isinstance(row['primitive'], str), 'invalid transport action, direction or extent')
+        need(isinstance(row['stratum'], str) and row['stratum'] in strata
+             and integer(row['repetition']) and row['repetition'] in reps
+             and integer(row['ordinal']) and row['ordinal'] in steps,
+             'foreign or duplicate transport action')
+        key = transport_key(row['group'], row['src'], row['dst'], row['bytes'], row['primitive'])
+        slot = row['stratum'], row['repetition'], row['ordinal'], key
+        expected_trial_owner = dict(run=raw['run'], case=case.name, rank=row['src'], repetition=row['repetition'],
+                                    ordinal=row['ordinal'], stratum=row['stratum'], group=row['group'],
+                                    src=row['src'], dst=row['dst'], bytes=row['bytes'], primitive=row['primitive'])
+        need(row['owner'] == expected_trial_owner, 'wrong transport trial source owner')
+        need(key in expected_keys and slot not in seen, 'foreign or duplicate transport action')
+        need(row['grouped_completion'] is False, 'grouped completion cannot substitute for directed transfer')
+        service = pair(row['service_ns'], 'transport service')
+        issue = pair(row['host_issue_ns'], 'transport host issue')
+        wait = pair(row['host_wait_ns'], 'transport host wait')
+        need(service[0] < service[1] and issue[0] < issue[1] <= service[0] < service[1] <= wait[0] < wait[1],
+             'duplicate or unordered transport wait charge')
+        need(row['completed'] is True and row['instrument_primitive'] == 'cpu-byte-copy',
+             'unqualified CPU transport action')
+        seen.add(slot)
+        trials.append({field: row[field] for field in trial_fields})
+    need(len(seen) == len(expected_keys) * len(reps) * len(steps) * len(strata),
+         'missing required transport acquisition cells')
+    trials.sort(key=lambda row: (stratum_order[row['stratum']], row['repetition'], row['ordinal'],
+                                 row['src'], row['dst']))
+    return dict(identity=raw['identity'], domain=raw['domain'], environment=raw['environment'], run=raw['run'],
+                purpose='empirical-directed-transport', pilot_steps=None, repetition=0, input_sha256={},
+                instrument=instrument, format=EMPIRICAL_INPUT, clocks=raw['clocks'],
+                method_sha256=method_sha, accounting=raw['accounting'], operand_use=raw['operand_use'],
+                trials=trials, source=source)
+
+
+def export_empirical_local(case, raw_path, method_path, output_path):
+    method_sha, method = raw_json(method_path)
+    source = _source_ref(raw_path)
+    raw = _read_source(source, EMPIRICAL_LOCAL_RAW)
+    result = _local_from_raw(case, raw, method, method_sha, source)
+    with Path(output_path).open('x') as stream:
+        json.dump(result, stream, separators=(',', ':'), allow_nan=False)
+    return digest(output_path)
+
+
+def export_empirical_transport(case, raw_path, method_path, output_path):
+    method_sha, method = raw_json(method_path)
+    source = _source_ref(raw_path)
+    raw = _read_source(source, EMPIRICAL_TRANSPORT_RAW)
+    result = _transport_from_raw(case, raw, method, method_sha, source)
+    with Path(output_path).open('x') as stream:
+        json.dump(result, stream, separators=(',', ':'), allow_nan=False)
+    return digest(output_path)
+
+
+def _verify_empirical_export(case, row, method, method_sha, purpose):
+    source = row.get('source')
+    expected_format = (EMPIRICAL_LOCAL_RAW if purpose == 'empirical-local-replay'
+                       else EMPIRICAL_TRANSPORT_RAW)
+    raw = _read_source(source, expected_format)
+    if purpose == 'empirical-local-replay':
+        reproduced = _local_from_raw(case, raw, method, method_sha, source)
+    else:
+        reproduced = _transport_from_raw(case, raw, method, method_sha, source)
+    need(row == reproduced, f'{purpose} does not reproduce from its raw source')
 
 
 def evaluate_empirical(case, spec, references, qualification, domain, forbidden,
@@ -675,6 +969,7 @@ def evaluate_empirical(case, spec, references, qualification, domain, forbidden,
         row = read_input(ref, label, purpose)
         need(row['format'] == EMPIRICAL_INPUT and row['method_sha256'] == method_sha,
              'relabelled input or changed pre-acquisition method/policy')
+        _verify_empirical_export(case, row, method, method_sha, purpose)
         need(row['clocks'] == expected_clocks and row['environment'] == method['environment'],
              'wrong empirical clocks or environment')
         need(row['run'] not in excluded and ref['sha256'] not in excluded,
@@ -866,8 +1161,8 @@ def evaluate(case, references, qualification, domain, forbidden=(), *, lane_alte
                 },
                 'non-acceptance-peer-control': {'ranks'},
                 'directed-link-calibration': {'basis', 'accounting', 'trials'},
-                'empirical-local-replay': {'format', 'method_sha256', 'rank', 'strict_sha256', 'clocks', 'steps'},
-                'empirical-directed-transport': {'format', 'method_sha256', 'clocks', 'accounting', 'trials', 'operand_use'},
+                'empirical-local-replay': {'format', 'method_sha256', 'rank', 'strict_sha256', 'clocks', 'steps', 'source'},
+                'empirical-directed-transport': {'format', 'method_sha256', 'clocks', 'accounting', 'trials', 'operand_use', 'source'},
             }[purpose]
             run = row.get('run')
             need(

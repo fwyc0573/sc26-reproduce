@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Slice2 CPU observation export passed; Slice4 prediction sealing is the next software step, while Ticket05 remains5/9 and production approvals are empty. |
+| 2026-12-04 | Completed Slice2 CPU observation export and source-reopening reader checks; Ticket05 remains5/9, with production approvals empty. |
 | 2026-12-04 | Verified Slice3 staged admission on CPU; production approvals remain empty and Slice2 is next. |
 | 2026-12-04 | Revalidated the effective empirical Criterion3 software contract on CPU; effective count is5/9, with2/6/7/9 still open. |
 | 2026-12-03 | Adopted the user-approved empirical contract; reopened Criterion3 for explicit contract revalidation. Four unchanged criteria carry forward;2/3/6/7/9 remain pending. |

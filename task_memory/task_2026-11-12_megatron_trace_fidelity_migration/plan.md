@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Self-check corrected the stale Slice2 implementation handoff; Slice4 is the current software frontier, with Ticket01 hardware work still awaiting approval. |
+| 2026-12-04 | Completed Slice2 CPU observation export and source-reopening reader checks; the next software frontier is Slice4 prediction sealing. |
 | 2026-12-04 | Re-ran and recorded Slice3 staged admission checks across the four live submission seams; production approvals remain empty and Slice2 is next. |
 | 2026-12-04 | Accepted the Slice1 CPU-only empirical price revalidation as Ticket05 Criterion3; advanced the effective count to5/9 and selected staged budget admission as the next software slice. |
 | 2026-12-03 | User approved empirical outcome acceptance; implement explicit admission contracts while keeping source/numerical checks and per-run resource decisions. |
@@ -137,8 +139,8 @@
 
 1. **Slice1 complete; Ticket05 Criterion3 revalidated on CPU.** The empirical method, source-bound reader, explicit candidate binding and real PP4 scheduler passed the focused software and preservation checks recorded in `test_report_2026-12-04_empirical_price_contract_slice1.md`. Effective Ticket05 count is **5/9** (criteria1/3/4/5/8); criteria2/6/7/9 remain open. This is not H800 price or numerical acceptance evidence.
 2. **Slice3 staged admission is CPU-verified.** The content-bound validator is enforced at CP transport, native timing, operand and replay submission seams. The focused suite and existing source/resource/lock regressions pass; approval-table membership is excluded from frozen plan hashes while validator code remains source-bound. The production staged budget registry remains empty, so no real submission is admitted.
-3. **Current software frontier: Slice2 empirical observation/export adapter.** Implement CPU observation normalization/export and refusal behavior over the existing host landmark and launch-attribution evidence. Preserve separate host/device clocks and keep I007's registered NCCL environment unchanged. Do not infer H800 measurements from CPU fixtures.
-4. Then complete Slice4 prediction sealing/opening and the effective Ticket05 criteria. Continue `05 -> {06,07} -> 08 -> 04` and Ticket01's remaining effective regression criteria. No later ticket is marked complete from software fixtures alone.
+3. **Slice2 empirical observation/export adapter completed on CPU.** Owner-tagged raw local/transport observations export deterministically, and the formal reader reopens the raw sources and reproduces the normalized inputs. The full contract module passed70 tests and selected preservation checks passed51 tests; details are in `test_report_2026-12-04_empirical_observation_export_slice2.md`. This is CPU software evidence only; no H800 price or accuracy claim follows.
+4. **Current software frontier: Slice4 prediction sealing/opening.** Wire explicit candidate selection through prediction and formal simulation, then complete the effective Ticket05 criteria. Continue `05 -> {06,07} -> 08 -> 04` and Ticket01's remaining effective regression criteria. No later ticket is marked complete from software fixtures alone.
 
 The user authorized ordinary non-force pushes of verified continuation commits to `origin/trace-fidelity-cp2-consolidation`. Keep `origin/sc26-ae-functional` unchanged. GPU submissions still require a concrete prepared-input/resource/time/storage proposal and explicit approval; none is authorized by this checkpoint.
 

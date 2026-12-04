@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Slice2 self-check passed drift review, corrected the stale Slice4 handoff, and recorded the sole active software frontier before publication. |
+| 2026-12-04 | Completed Slice2 CPU exporter/reader verification (70 contract +51 preservation tests); recorded the report and moved the software frontier to Slice4. |
 | 2026-12-04 | Verified remote publication of `2e8eb5b`; `git ls-remote` matched the GitHub branch SHA. |
 | 2026-12-04 | Compiled all16 changed/untracked Python files with Python3.10.6, completed Slice3 records and self-check, and queued the Slice2 CPU adapter. |
 | 2026-12-04 | Re-ran Slice3 budget and cross-launcher checks, recorded the report, kept approvals empty, and queued Slice2 observation/export. |
@@ -10264,3 +10266,13 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Limits:** all checks are CPU tests with mocked resource serialization. They do not submit to StepMind, measure H800 behavior, or check actual cloud-volume consumption. Ticket05 remains5/9; criteria2/6/7/9 remain open.
 - **Published:** commit `2e8eb5b0c2d70e10adce522344198cd17a7f46ca` was pushed with ordinary fast-forward to `origin/trace-fidelity-cp2-consolidation`; `git ls-remote` returned the same SHA. The unrelated untracked evidence and `codex-*` directories were left untouched.
 - **Next:** publish this verified checkpoint, then implement Slice2's CPU empirical observation/export adapter. Keep host and device clocks separate and leave I007's registered A acquisition unchanged. Slice4 prediction sealing follows Slice2.
+
+
+### 2026-12-04 — Slice2 empirical observation/export completed on CPU
+
+- **Completed — raw CPU exporter and reader:** added owner-tagged local and transport raw observation formats, deterministic normalization, exact host-action/work inventories and directed service validation. The formal reader now reopens each raw source, checks its digest, reruns the exporter and rejects normalized-value edits even when the edited file is rebound. Host `perf_counter_ns`, work `thread_time_ns` and the separately declared transport clock remain distinct.
+- **Verification:** the complete `test_context_readiness.py` module passed **70 tests in330.24s** (one existing DeprecationWarning); selected refusal, source/operand and approval-preservation nodes passed **51 tests in67.40s**. The eight-rank PP4 CPU schedule probe passed. `python3.10 -m py_compile`, `git diff --check`, the empty production approval registry assertion and all three protected SHA-256 checks passed. Exact commands, environment and logs are in `test_report_2026-12-04_empirical_observation_export_slice2.md`.
+- **Observed boundary:** a draft peer-delay test attempted to run a multi-candidate price without selecting a candidate and was correctly refused (`select each declared empirical candidate explicitly`). Per-candidate whole-simulation selection/sealing belongs to Slice4, so this duplicate cross-slice test was removed without changing simulator behavior. The existing single-candidate peer-delay scheduler regression passed as part of the70-test module; Slice1's empirical peer-delay evidence remains recorded. The initial failed test output was captured in-session; no separate failure log was retained.
+- **Status and limits:** Ticket05 remains **5/9** (criteria2/6/7/9 open). The fixture contains312 local cells,2,880 parents and720 CPU byte-copy trials; this is not H800/NCCL evidence and does not pass numerical accuracy, physical clock or spending gates. `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
+- **Self-check:** `check_progress_2026-12-04_slice2_completion.md` records the Slice2 completion checkpoint. D1–D7 are clear; S5 identified the stale Slice2 handoff in `empirical_admission_design_2026-12-03.md`, corrected in place. Slice4 is the only unblocked software frontier; Ticket01 capture remains blocked on separate GPU approval and cap enforcement.
+- **Next route:** commit only Slice2 code/tests and its task records, push normally to `origin/trace-fidelity-cp2-consolidation`, verify the remote SHA, then implement Slice4 prediction sealing.

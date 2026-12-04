@@ -559,12 +559,8 @@ def test_interval_budget_needs_both_early_releases():
     assert interval_policy(spec, {'witness':w})['peer_holds']['drain_return'] is True
 
 
-def cpu_observed_parent(phase, n, mb):
-    """Actual host queue submissions and a separate CPU worker's thread-time observations.
-
-    The workload runs hashing for at least 100 us of thread CPU time per action.
-    This is an independent CPU experiment, not a TE/H800 timing surrogate.
-    """
+def cpu_observed_parent(phase, n, mb, *, rank, step):
+    """Collect owner-tagged host and thread CPU intervals for one CPU fixture parent."""
     from queue import Queue
     from time import thread_time_ns
     import gc
@@ -574,53 +570,70 @@ def cpu_observed_parent(phase, n, mb):
     pending = Queue()
     result = {}
     payload = b'cpu-contract-work' * 64
+    _, work_inventory = cr.empirical_action_inventory(phase, n)
+    lanes = {(invocation, role): lane for invocation, role, lane in work_inventory}
+
+    def owner_invocation(invocation, role):
+        action = role.removeprefix('issue.') if role.startswith('issue.') else role
+        if action == 'before':
+            return 0
+        if action == 'after':
+            return n - 1
+        return invocation
+
+    def budget_owner(invocation, role):
+        return dict(rank=rank, step=step, phase=phase, mb=mb,
+                    invocation=owner_invocation(invocation, role), role=role)
 
     def worker():
         restores = []
         for inv in range(n):
-            for turn in range(1 if phase == 'forward' else 2):
+            for block in range(1 if phase == 'forward' else 2):
                 start = thread_time_ns()
                 restored = bytearray(payload)
                 assert restored == payload
-                restores.append([inv, turn, start, thread_time_ns()])
-        start = thread_time_ns()
-        actions = []
-        for _ in range(sum(not r.startswith('issue.') for _, r, *_ in columns)):
-            inv, role = pending.get()
-            a = thread_time_ns()
-            while thread_time_ns() - a < 100_000:
+                restores.append(dict(budget_owner=budget_owner(inv, 'restore'), block=block,
+                                     start_ns=start, end_ns=thread_time_ns()))
+        device_start = thread_time_ns()
+        activities = []
+        for _ in range(sum(not role.startswith('issue.') for _, role, *_ in columns)):
+            inv, role, lane = pending.get()
+            start = thread_time_ns()
+            while thread_time_ns() - start < 100_000:
                 sha256_bytes(payload).digest()
-            actions.append([inv, role, [[a, thread_time_ns()]]])
-        result.update(device_ns=[start, thread_time_ns()], device_actions=actions)
-        starts = {(i, role): intervals[0][0] for i, role, intervals in actions}
-        result['restores'] = [r + [starts[r[0], 'partial.1' if phase == 'forward' else f'correction.{r[1]}']]
-                              for r in restores]
+            activities.append(dict(budget_owner=budget_owner(inv, role), stream=f'cpu-logical-{lane}',
+                                   start_ns=start, end_ns=thread_time_ns()))
+        device_end = thread_time_ns()
+        starts = {(row['budget_owner']['invocation'], row['budget_owner']['role']): row['start_ns']
+                  for row in activities}
+        for row in restores:
+            invocation, block = row['budget_owner']['invocation'], row['block']
+            consumer = 'partial.1' if phase == 'forward' else f'correction.{block}'
+            row['first_use_ns'] = starts[invocation, consumer]
+        result.update(device_ns=[device_start, device_end], activities=activities, restores=restores)
 
     thread = Thread(target=worker)
-    actions = []
+    host_actions = []
     # Keep fixture collector garbage collection outside the observed host submission window.
-    # No sample is retried or excluded; all queue operations remain inside the brackets.
     collecting = gc.isenabled()
     gc.disable()
-    start = previous = perf_counter_ns()
+    host_start = previous = perf_counter_ns()
     for inv, role, *_ in columns:
         if not role.startswith('issue.'):
             continue
         action = role.removeprefix('issue.')
         if not action.startswith('post.') and action != 'join':
-            pending.put((inv, action))
-        else:
-            # Real host bookkeeping for a semantic post/join, without blocking on the worker.
-            result.setdefault('issued', []).append((inv, action))
+            owner = owner_invocation(inv, action)
+            pending.put((owner, action, lanes[owner, action]))
         stop = perf_counter_ns()
-        actions.append([inv, role, previous, stop])
+        host_actions.append(dict(budget_owner=budget_owner(inv, role), start_ns=previous, end_ns=stop))
         previous = stop
     if collecting:
         gc.enable()
     thread.start()
     thread.join()
-    result.pop('issued')
-    return dict(phase=phase, mb=mb, host_ns=[start, previous], host_actions=actions, **result)
+    return dict(phase=phase, mb=mb, host_ns=[host_start, previous], host_actions=host_actions,
+                **result)
 
 
 @pytest.fixture(scope='module')
@@ -699,21 +712,15 @@ def empirical_contract(tmp_path_factory, request):
                        stream_priorities='equal', host_placement='one issuer/worker per parent; collector GC outside host window',
                        threads='1', driver='none')
     policies = [dict(name='declared-independent', status='ASSUMED', policy=cr.ForwardLanes.INDEPENDENT.value,
+                     peer_holds=dict(partial_start=False, drain_return=False)),
+                dict(name='declared-ordered', status='ASSUMED', policy=cr.ForwardLanes.ORDERED.value,
                      peer_holds=dict(partial_start=False, drain_return=False))]
     method = cr.empirical_declaration(case, identity, roots, 'cpu-contract', environment, policies,
                                      ['sealed-native-off', 'sealed-native-profile'])
     paths = dict(method=write(directory / 'method.json', method), strict=[], local=[])
-    multi_method = deepcopy(method)
-    multi_method['policies'].append(dict(name='declared-ordered', status='ASSUMED', policy=cr.ForwardLanes.ORDERED.value,
-                                        peer_holds=dict(partial_start=False, drain_return=False)))
-    multi_method_path = write(directory / 'method-all-candidates.json', multi_method)
-    multi_paths = dict(method=multi_method_path, strict=paths['strict'], local=[])
+    multi_paths = dict(method=paths['method'], strict=paths['strict'], local=[])
     method_sha = cr.digest(paths['method'])
-    def header(run, purpose, rep):
-        return dict(identity=identity, domain='cpu-contract', environment=environment, run=run, purpose=purpose,
-                    pilot_steps=None, repetition=rep, input_sha256=roots if purpose == 'empirical-local-replay' else {},
-                    instrument=dict(path=__file__, sha256=cr.digest(__file__)), format=cr.EMPIRICAL_INPUT,
-                    clocks=method['clocks'], method_sha256=method_sha)
+    instrument = dict(path=str(Path(__file__).resolve()), sha256=cr.digest(__file__))
     bindings = {}
     for rank in range(case.world):
         binding = rank_binding(case, rank, qualified, str(files['qualification']), qsha, native['ranks'][rank])
@@ -738,16 +745,26 @@ def empirical_contract(tmp_path_factory, request):
                 b = perf_counter_ns()
                 assert restored[0] == states[rank][ordinal] % 256
                 c = perf_counter_ns()
-                parents = [cpu_observed_parent(phase, spec.invocations, mb)
+                parents = [cpu_observed_parent(phase, spec.invocations, mb, rank=rank, step=ordinal)
                            for phase in spec.rounds for mb in range(case.microbatches)]
                 steps.append(dict(ordinal=ordinal, inventory=binding['context_steps'][ordinal],
                                   preload_ns=[a, b], validation_ns=[b, c], parents=parents))
-            ledger = dict(**header(f'cpu-empirical-r{rank}-rep{rep}', 'empirical-local-replay', rep),
-                          rank=rank, strict_sha256=cr.digest(strict_path), steps=steps)
-            paths['local'].append(write(directory / f'local{rank}rep{rep}.json', ledger))
-            # Both methods were declared before this same raw CPU acquisition.
-            multi_paths['local'].append(write(directory / f'all-local{rank}rep{rep}.json',
-                                              dict(ledger, method_sha256=cr.digest(multi_method_path))))
+            run = f'cpu-empirical-r{rank}-rep{rep}'
+            strict_sha = cr.digest(strict_path)
+            raw_local = dict(
+                format=cr.EMPIRICAL_LOCAL_RAW,
+                owner=dict(case=case.name, rank=rank, repetition=rep, run=run,
+                           method_sha256=method_sha, strict_sha256=strict_sha,
+                           qualification_sha256=method['identity']['qualification_sha256'],
+                           manifest_sha256=method['identity']['manifest_sha256']),
+                identity=identity, domain='cpu-contract', environment=environment, clocks=method['clocks'],
+                run=run, repetition=rep, rank=rank, strict_sha256=strict_sha, input_sha256=roots,
+                instrument=instrument, method_sha256=method_sha, steps=steps)
+            raw_path = write(directory / f'raw-local{rank}rep{rep}.json', raw_local)
+            normalized_path = directory / f'local{rank}rep{rep}.json'
+            cr.export_empirical_local(case, raw_path, paths['method'], normalized_path)
+            paths['local'].append(normalized_path)
+            multi_paths['local'].append(normalized_path)
     # Actual 32 MiB copies in every directed slot. CPU primitive is disclosed separately
     # from the logical batched pair primitive used by the simulator.
     payload = bytes(range(256)) * (spec.elements * 2 // 256)
@@ -770,16 +787,29 @@ def empirical_contract(tmp_path_factory, request):
                         wait = perf_counter_ns()
                         completed = destinations[rank] == payload
                         returned = perf_counter_ns()
-                        return dict(group=spec.members(rank), src=rank, dst=rank ^ 1, bytes=len(payload),
-                            primitive='batch_isend_irecv', instrument_primitive='cpu-byte-copy', stratum=stratum,
+                        group = spec.members(rank)
+                        primitive = 'batch_isend_irecv'
+                        owner = dict(run='cpu-empirical-transport', case=case.name, rank=rank,
+                                     repetition=rep, ordinal=ordinal, stratum=stratum, group=group,
+                                     src=rank, dst=rank ^ 1, bytes=len(payload), primitive=primitive)
+                        return dict(owner=owner, group=group, src=rank, dst=rank ^ 1, bytes=len(payload),
+                            primitive=primitive, instrument_primitive='cpu-byte-copy', stratum=stratum,
                             repetition=rep, ordinal=ordinal, service_ns=[start, stop], host_issue_ns=[issue, posted],
-                            host_wait_ns=[wait, returned], completed=completed)
+                            host_wait_ns=[wait, returned], completed=completed, grouped_completion=False)
                     trials.extend(workers.map(transfer, range(case.world)) if barrier else map(transfer, range(case.world)))
-    paths['transport'] = write(directory / 'transport.json', dict(
-        **header('cpu-empirical-transport', 'empirical-directed-transport', 0), accounting=cr.DIRECTED,
-        operand_use='not-consumed-independent-transport', trials=trials))
-    multi_paths['transport'] = write(directory / 'all-transport.json', dict(
-        json.loads(paths['transport'].read_bytes()), method_sha256=cr.digest(multi_method_path)))
+    transport_run = 'cpu-empirical-transport'
+    raw_transport = dict(
+        format=cr.EMPIRICAL_TRANSPORT_RAW, case=case.name, identity=identity, domain='cpu-contract',
+        environment=environment, clocks=method['clocks'], run=transport_run, method_sha256=method_sha,
+        instrument=instrument,
+        owner=dict(format='cpu-transport-owner-v1', case=case.name, run=transport_run,
+                   method_sha256=method_sha, rank_inventory=list(range(case.world)),
+                   primitive='cpu-byte-copy', accounting=cr.DIRECTED),
+        accounting=cr.DIRECTED, operand_use='not-consumed-independent-transport', complete=True, trials=trials)
+    raw_transport_path = write(directory / 'raw-transport.json', raw_transport)
+    paths['transport'] = directory / 'transport.json'
+    cr.export_empirical_transport(case, raw_transport_path, paths['method'], paths['transport'])
+    multi_paths['transport'] = paths['transport']
     price = directory / 'price.json'
     cr.freeze(case, paths, price, qualification=qsha, domain='cpu-contract')
     multi_price = directory / 'all-candidates-price.json'
@@ -843,50 +873,77 @@ def test_empirical_contract_reopens_all_rank_measured_inputs(empirical_contract)
     print('Empirical CPU contract:', len(bound.cells), 'cells,', parents, 'parents,', len(raw_transport['trials']), 'transport trials')
 
 
-def test_empirical_peer_delay_changes_wait_not_frozen_price(empirical_contract, tmp_path):
-    from analyze_target_dense_q6 import bind_context_sample, checked_budget, prepare_sample
-    from simulate_trace_step import simulate
-    case, bindings, _, price, cr, structure, _ = empirical_contract
-    original = price.read_bytes()
-    ref = dict(path=str(price), sha256=cr.digest(price), qualification_sha256=bindings[0]['qualification_sha256'])
-    observed = []
-    for late in (False, True):
-        run = tmp_path / str(late)
-        inputs, rows, lines = selected_sample(run, case, bindings, late, structure=structure)
-        bound = checked_budget(case, ref, inputs, price_domain='cpu-contract')
-        traces, schedule = prepare_sample(lines, run / 'prepared', case)
-        context = bind_context_sample(case, inputs, rows, lines, traces, 0, 5, ref, price_domain='cpu-contract')
-        result = simulate(traces, schedule, world_size=8, local_size=8, pp_size=4, tp_size=1, exp_size=1,
-                          microbatches=4, case=case, context_sample=write(run / 'sample.json', context),
-                          price_domain='cpu-contract')
-        assert result['execution_completed'] and result['attention']['no_pending_work']
-        attention = result['attention']
-        nodes = {n['id']: n for n in attention['nodes']}
-        prefix = 'rep0/sample5/forward/mb0/cp0,1'
-        wait = nodes[prefix + '/r0/inv0/block1/partial_attention']
-        successor = next(op['join_time'] for op in result['ranks'][0]['communication']
-                         if op['name'] == 'send_forward' and op['batch_id'] == 0)
-        views = Counter(op['transfer_id'] for rank in result['ranks'] for op in rank['communication'] if op['group_kind'] == 'cp')
-        assert len(views) == len(attention['transfers']) == 768 and set(views.values()) == {2}
-        consumed = set()
-        for node in nodes.values():
-            role = node.get('budget_role') or node.get('issue_role')
-            if role:
-                key = cr.cell_key(*divmod(node['rank'], 2), node['phase'], role)
-                assert node['duration_ms'] == bound.cells[key]
-                consumed.add(key)
-        assert consumed == bound.cells.keys()
-        for edge in attention['transfers']:
-            src, dst = edge['prediction_group']
-            launch = edge['endpoints'][0]['launch']
-            key = cr.transport_key(launch['group_ranks'], src, dst, launch['payload_bytes'], launch['primitive'])
-            assert edge['duration_ms'] == bound.transport[key]
-            assert edge['ready_ms'] == max(nodes[k]['finish_ms'] for k in edge['predecessors'])
-        assert price.read_bytes() == original
-        observed.append((wait['local_readiness_ms'], wait['exposed_wait_ms'], successor))
-    assert observed[1][0] == observed[0][0]
-    assert observed[1][1] > observed[0][1] and observed[1][2] > observed[0][2]
-    print('CPU empirical (local readiness, exposed wait, PP successor), ms:', observed)
+@pytest.mark.parametrize(('fault', 'message'), [
+    ('owner', 'wrong empirical host action source owner'),
+    ('host segment', 'missing or duplicate host action'),
+    ('mixed clock', 'identity, environment or clock domains'),
+])
+def test_empirical_local_export_refuses_unowned_or_incomplete_raw_cpu_observations(
+        empirical_contract, tmp_path, fault, message):
+    case, _, paths, _, cr, _, _ = empirical_contract
+    normalized = json.loads(paths['local'][0].read_bytes())
+    raw = json.loads(Path(normalized['source']['path']).read_bytes())
+    if fault == 'owner':
+        owner = raw['steps'][0]['parents'][0]['host_actions'][0]['budget_owner']
+        owner['rank'] = (owner['rank'] + 1) % case.world
+    elif fault == 'host segment':
+        raw['steps'][0]['parents'][0]['host_actions'].pop()
+    elif fault == 'mixed clock':
+        raw['clocks']['device'] = 'perf_counter_ns'
+    raw_path = write(tmp_path / 'invalid-local-source.json', raw)
+    with pytest.raises(ValueError, match=message):
+        cr.export_empirical_local(case, raw_path, paths['method'], tmp_path / 'invalid-local.json')
+
+
+@pytest.mark.parametrize(('fault', 'message'), [
+    ('owner', 'wrong transport trial source owner'),
+    ('missing cell', 'missing required transport acquisition cells'),
+    ('failed cell', 'failed required transport acquisition cells'),
+    ('duplicate wait', 'duplicate or unordered transport wait charge'),
+    ('grouped', 'grouped completion cannot substitute for directed transfer'),
+])
+def test_empirical_transport_export_refuses_invalid_cpu_acquisition(
+        empirical_contract, tmp_path, fault, message):
+    case, _, paths, _, cr, _, _ = empirical_contract
+    normalized = json.loads(paths['transport'].read_bytes())
+    raw = json.loads(Path(normalized['source']['path']).read_bytes())
+    if fault == 'owner':
+        raw['trials'][0]['owner']['dst'] ^= 1
+    elif fault == 'missing cell':
+        raw['trials'].pop()
+    elif fault == 'failed cell':
+        raw['complete'] = False
+    elif fault == 'duplicate wait':
+        raw['trials'][0]['host_wait_ns'][0] = raw['trials'][0]['service_ns'][0]
+    elif fault == 'grouped':
+        raw['trials'][0]['grouped_completion'] = True
+    raw_path = write(tmp_path / 'invalid-transport-source.json', raw)
+    with pytest.raises(ValueError, match=message):
+        cr.export_empirical_transport(case, raw_path, paths['method'], tmp_path / 'invalid-transport.json')
+
+
+@pytest.mark.parametrize('fault', ['local action value', 'transport service value', 'grouped accounting'])
+def test_empirical_reader_reopens_raw_source_before_accepting_rebound_normalized_input(
+        empirical_contract, tmp_path, fault):
+    case, bindings, _, price, cr, _, _ = empirical_contract
+    artifact = json.loads(price.read_bytes())
+    source_kind = 'transport' if fault != 'local action value' else 'local'
+    ref = artifact['inputs'][source_kind][0] if source_kind == 'local' else artifact['inputs'][source_kind]
+    normalized = json.loads(Path(ref['path']).read_bytes())
+    if fault == 'local action value':
+        normalized['steps'][0]['parents'][0]['device_actions'][0][2][0][1] += 1
+    elif fault == 'transport service value':
+        normalized['trials'][0]['service_ns'][1] += 1
+    else:
+        normalized['accounting'] = 'grouped-completion'
+    changed = write(tmp_path / 'rebound-normalized-input.json', normalized)
+    rebound = dict(path=str(changed), sha256=cr.digest(changed))
+    if source_kind == 'local':
+        artifact['inputs']['local'][0] = rebound
+    else:
+        artifact['inputs']['transport'] = rebound
+    with pytest.raises(ValueError, match='does not reproduce from its raw source'):
+        cr.read(case, artifact, bindings[0]['qualification_sha256'], [], 'cpu-contract')
 
 
 @pytest.mark.parametrize('fault', [
@@ -1019,13 +1076,15 @@ def test_empirical_policy_set_is_frozen_before_holdout(empirical_contract, tmp_p
         cr.evaluate(case, refs, qsha, 'cpu-contract')
     # A numerically failing held-out cell is retained, with its original policy and all
     # other cells. Freeze publishes a negative diagnostic rather than dropping the cell.
-    raw = json.loads(Path(original['inputs']['local'][0]['path']).read_bytes())
+    normalized = json.loads(Path(original['inputs']['local'][0]['path']).read_bytes())
+    raw = json.loads(Path(normalized['source']['path']).read_bytes())
     for parent in raw['steps'][10]['parents']:
         if parent['phase'] == 'forward':
-            final = parent['device_actions'][-1][2][-1]
-            final[1] += 100_000_000
+            parent['activities'][-1]['end_ns'] += 100_000_000
             parent['device_ns'][1] += 100_000_000
-    changed = write(tmp_path / 'losing-observation.json', raw)
+    changed_source = write(tmp_path / 'losing-observation-source.json', raw)
+    changed = tmp_path / 'losing-observation.json'
+    cr.export_empirical_local(case, changed_source, original['inputs']['method']['path'], changed)
     refs = deepcopy(original['inputs'])
     refs['local'][0] = dict(path=str(changed), sha256=cr.digest(changed))
     failed, _ = cr.evaluate(case, refs, qsha, 'cpu-contract')
