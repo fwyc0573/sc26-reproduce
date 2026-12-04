@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-04 | Verified remote publication of `2e8eb5b`; `git ls-remote` matched the GitHub branch SHA. |
 | 2026-12-04 | Compiled all16 changed/untracked Python files with Python3.10.6, completed Slice3 records and self-check, and queued the Slice2 CPU adapter. |
 | 2026-12-04 | Re-ran Slice3 budget and cross-launcher checks, recorded the report, kept approvals empty, and queued Slice2 observation/export. |
 | 2026-12-04 | Re-ran Slice1 empirical and preservation checks, accepted Criterion3 software revalidation (5/9), recorded the dated report, and resumed at staged budget admission. |
@@ -10261,4 +10262,5 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Completed — Slice3 software checks:** the exact-plan staged budget validator is wired into CP transport acquisition, native timing, overlap operand and strict replay submission. The approval document binds plan and contract digests, sources, case/marker, resources, allocation inventory and `/mnt/codesign-exp/ycfeng` output path. The production approval registry is empty.
 - **Verification:** `test_report_2026-12-04_staged_budget_admission_slice3.md` records the exact commands and environment. The budget suite passed9 tests; cross-launcher plan/source, replay dependency, concurrency and serialization checks passed33; physical approval and negative-result preservation checks passed29. `git diff --check` passed. Python3.10.6 compiled all16 modified or untracked Python files under the fidelity integration and profiler unit-test directories.
 - **Limits:** all checks are CPU tests with mocked resource serialization. They do not submit to StepMind, measure H800 behavior, or check actual cloud-volume consumption. Ticket05 remains5/9; criteria2/6/7/9 remain open.
+- **Published:** commit `2e8eb5b0c2d70e10adce522344198cd17a7f46ca` was pushed with ordinary fast-forward to `origin/trace-fidelity-cp2-consolidation`; `git ls-remote` returned the same SHA. The unrelated untracked evidence and `codex-*` directories were left untouched.
 - **Next:** publish this verified checkpoint, then implement Slice2's CPU empirical observation/export adapter. Keep host and device clocks separate and leave I007's registered A acquisition unchanged. Slice4 prediction sealing follows Slice2.
