@@ -90,7 +90,7 @@ def test_two_stage_cases_stay_registered_outside_ladder(cp, suffix):
         fit_case(name)
 
 
-def test_unknown_unregistered_and_missing_readback():
+def test_unknown_unregistered_and_missing_readback(tmp_path):
     with pytest.raises(ValueError, match='Unregistered target timing case'):
         read_shape('not_registered')
     with pytest.raises(ValueError, match='not a registered memory fit rung'):
@@ -105,7 +105,7 @@ def test_unknown_unregistered_and_missing_readback():
     with pytest.raises(ValueError, match='cannot read back frozen argument --num-layers'):
         fit_argument_readback(case, args)
     with pytest.raises(ValueError, match='missing native_business for pilot2'):
-        check_pilot_operands(case.name)
+        check_pilot_operands(case.name, task=tmp_path)
 
 
 def test_private_output_refuses_before_any_probe(tmp_path):

@@ -280,7 +280,7 @@ def test_native_formal_audit_barrier(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(sys, 'argv', [capture.__file__, *argv])
     with pytest.raises(SystemExit):
         capture.main()
-    assert 'requires a named untimed native operand audit' in capsys.readouterr().err
+    assert 'requires a named operand audit or a predeclared clean screen' in capsys.readouterr().err
     with pytest.raises(SystemExit):
         run_capture([*argv, '--audit-work'])
     assert 'cannot enable work audit' in capsys.readouterr().err
@@ -682,8 +682,14 @@ def test_sibling_evidence_refusals(cp, det, tmp_path, monkeypatch):
             wire.admit(target, record, {}, 'a'*64, 0)
         with pytest.raises(ValueError, match='foreign qualification case'):
             wire.rank_binding(target, 0, record | {'context_manifest':record}, ref, timing.sha256(ref), {})
-        with pytest.raises(ValueError, match='price belongs to another case'):
-            readiness.read(target, record | dict(format=readiness.FORMAT, basis=readiness.BASIS), 'a'*64, (), 'H800_SXM')
+        if target.acceptance_contract is not None:
+            artifact = record | dict(format=readiness.EMPIRICAL_FORMAT, basis=readiness.EMPIRICAL_BASIS)
+            message = 'wrong empirical case or domain'
+        else:
+            artifact = record | dict(format=readiness.FORMAT, basis=readiness.BASIS)
+            message = 'price belongs to another case'
+        with pytest.raises(ValueError, match=message):
+            readiness.read(target, artifact, 'a'*64, (), 'H800_SXM')
         with pytest.raises(ValueError, match='wrong case or rank'):
             price.strict_receipt(target, ref, dict(rank=0, budget_diagnostic={}))
         with pytest.raises(ValueError, match='wrong case or placeholder'):

@@ -1328,7 +1328,8 @@ def test_prospective_policy_leaves_frozen_unit_bounds_intact(replay, monkeypatch
         timing.validate_matrix(forged)
     # Pre-versioned plans resolve only against the historical registry.
     legacy, _ = timing.registered_policy('schema-2')
-    old = dict(old, schema_version=2, policy=legacy, units=timing.unit_contract(replay.case, 'schema-2'))
+    old = dict(old, schema_version=2, policy=legacy, units=timing.unit_contract(replay.case, 'schema-2'),
+               resources=timing.replay_resources(legacy, include_mounts=False))
     timing.validate_matrix(old)
     with pytest.raises(ValueError, match='freeze differs'):
         timing.validate_matrix(dict(old, policy={**legacy, 'limit_minutes': 116}))

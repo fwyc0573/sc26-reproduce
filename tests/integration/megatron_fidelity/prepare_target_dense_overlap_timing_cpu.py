@@ -31,7 +31,9 @@ def source_paths(case, target, probe_scripts, *, include_memory=False):
     paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture], include_memory=include_memory))
     paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
-    paths.update(timing.ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
+    paths.update(timing.ROOT / "megatron/profiler" / name for name in (
+        "core020_capture.py", "cp_primitives.py", "cmd.py"
+    ))
     paths.add(case.configuration.resolve())
     return sorted(path.resolve() for path in paths)
 
