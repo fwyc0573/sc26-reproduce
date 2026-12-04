@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Separated CP replay primitives from native capture imports; verified fresh import and preservation suites, reproduced the native I/O/replay baseline limitation, and prepared the Criterion2 route. |
 | 2026-12-04 | Completed Slice4 prediction sealing/opening implementation and CPU/mock verification; Ticket05 remains 5/9 and the next route is the remaining gated criteria. |
 | 2026-12-04 | Slice2 self-check passed drift review, corrected the stale Slice4 handoff, and recorded the sole active software frontier before publication. |
 | 2026-12-04 | Completed Slice2 CPU exporter/reader verification (70 contract +51 preservation tests); recorded the report and moved the software frontier to Slice4. |
@@ -10287,3 +10288,13 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Verification:** `/data/ycfeng/envs/megatron-core020-cu130/bin/python -m pytest -q -p no:cacheprovider tests/unit_tests/performance/test_target_dense_q6_pipeline.py tests/unit_tests/performance/test_target_dense_q6.py tests/unit_tests/profiler/test_target_dense_q6_launcher.py` passed **60 tests in3.89s** on the resumed run; the prior recorded acceptance run passed **60 tests in3.83s**. The four changed integration modules passed `py_compile`, and `git diff --check` passed. Exact commands and limits are in `test_report_2026-12-04_prediction_sealing_slice4.md`.
 - **Limits/status:** this is CPU/mock source-binding and refusal evidence only. No GPU, H800 transport price, native acceptance timing, formal accuracy result, physical clock certificate, production approval or `CAPTURE_RELEASES`/`BOUNDS_APPROVALS` entry was added. Ticket05 remains **5/9** with criteria2/6/7/9 open.
 - **Self-check/route:** `check_progress_2026-12-04_slice4_prediction_sealing.md` records D1–D7 clear and S1–S6 clear. The next route is the remaining Ticket05 software/measured criteria under their existing input and approval boundaries; keep Ticket01/06/07/08 blocked where their recorded prerequisites remain unmet.
+
+### 2026-12-05 — CP replay import seam and native harness baseline
+
+- **Completed — CP seam:** commit `fb90c73e14e346ccad70843dbcdce6883d94a494` extracted `ExchangeParent` and `intercept_cp` into `megatron/profiler/cp_primitives.py`, which has no Megatron training imports. `core020_capture.py` loads the primitives dynamically; `context_operand_runtime.py` loads the primitives eagerly and the native capture module lazily. Capture, budget, operand and timing source manifests now pin `cp_primitives.py`.
+- **Verification:** `/data/ycfeng/envs/megatron-core020-cu130/bin/python` (Python `3.12.13`, Torch `2.11.0+cu130`) passed `25` long-context/exchange tests in `29.55s`, `289` timing/regime preservation tests with `19` warnings in `95.10s`, and the fresh-import regression in `2.43s`. `py_compile` and `git diff --check` passed.
+- **Native baseline limitation:** the focused native I/O/replay command produced `18 failed, 13 passed, 21 warnings` in `6.90s`; the same command in read-only archive `/data/ycfeng/tmp/cp2-baseline-917e628.OaB5mR` produced `18 failed, 13 passed, 21 warnings` in `6.71s`. The 13 interval failures hit the partially initialized pipeline import for `get_forward_backward_func`; the 5 replay-cost failures hit missing `unwrap_model` from `megatron.core.utils`. The two native files have identical SHA-256 values across checkout and baseline.
+- **Disposition:** this is evidence that the current native I/O/replay harness has a pre-existing import/API mismatch. Criterion2 stays open; no compatibility fallback, copied native symbol or native pipeline import edit was added. Ticket05 remains `5/9` (1/3/4/5/8 verified; 2/6/7/9 open), with `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` empty.
+- **Publication:** the code commit was already remotely verified at `origin/trace-fidelity-cp2-consolidation`; this checkpoint adds only the dated task records and will be pushed as a separate fast-forward commit.
+
+See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress_2026-12-05_criterion2_import_or_harness.md`.
