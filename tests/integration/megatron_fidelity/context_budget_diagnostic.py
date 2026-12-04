@@ -113,7 +113,8 @@ def budget_source_paths(case, target, packages):
     # the ordered operand copy. Rank captures must use the same instrument.
     instrument = {Path(__file__), h / 'context_operand_runtime.py', h / 'target_dense_fake_work.py',
                   h / 'target_dense_replay.py', h.parents[2] / 'megatron/profiler/cmd.py',
-                  h.parents[2] / 'megatron/profiler/core020_capture.py'}
+                  h.parents[2] / 'megatron/profiler/core020_capture.py',
+                  h.parents[2] / 'megatron/profiler/cp_primitives.py'}
     return dict.fromkeys(reported, 'reported') | source_paths(case, target, packages) | dict.fromkeys(instrument, 'instrument')
 
 

@@ -239,6 +239,32 @@ def run_gloo(directory, world, kind):
     return [json.loads((directory / f'rank{r}.json').read_text()) for r in range(world)]
 
 
+
+def test_cp_primitives_fresh_import_does_not_load_training():
+    """The replay seam must remain importable without the native training stack."""
+    code = f"""
+import importlib.util
+import sys
+from pathlib import Path
+
+path = Path({str(ROOT / 'megatron/profiler/cp_primitives.py')!r})
+spec = importlib.util.spec_from_file_location('cp_primitives_fresh', path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+assert module.ExchangeParent.__module__ == 'cp_primitives_fresh'
+assert module.intercept_cp.__module__ == 'cp_primitives_fresh'
+assert not any(name == 'megatron.training' or name.startswith('megatron.training.')
+               for name in sys.modules)
+print('CP_PRIMITIVES_FRESH_IMPORT_PASS')
+"""
+    env = dict(os.environ)
+    env.pop('PYTHONPATH', None)
+    result = subprocess.run([sys.executable, '-c', code], cwd=ROOT, env=env,
+                            text=True, capture_output=True, check=False)
+    assert result.returncode == 0, result.stderr
+    assert 'CP_PRIMITIVES_FRESH_IMPORT_PASS' in result.stdout
+
+
 @pytest.mark.parametrize('world', [2, 4])
 def test_cp_primitives(world, tmp_path):
     sys.path.insert(0, str(INTEGRATION))

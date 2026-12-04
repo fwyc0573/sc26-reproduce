@@ -24,7 +24,8 @@ def load_module(name, path):
 def rank_sources(root, target, case):
     integration = root / 'tests/integration/megatron_fidelity'
     paths = [integration / 'capture_target_native.py', root / 'megatron/profiler/cmd.py',
-             root / 'megatron/profiler/core020_capture.py', root / 'megatron/profiler/core020_process_groups.py',
+             root / 'megatron/profiler/core020_capture.py', root / 'megatron/profiler/cp_primitives.py',
+             root / 'megatron/profiler/core020_process_groups.py',
              target / 'pretrain_gpt.py', target / 'megatron/training/training.py',
              target / 'megatron/core/pipeline_parallel/schedules.py']
     if case is not None and case.dense_te and case.cp > 1:

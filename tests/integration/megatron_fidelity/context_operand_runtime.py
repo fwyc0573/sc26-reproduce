@@ -14,6 +14,51 @@ from weakref import ref
 import torch
 
 from capture_target_native import load_module
+
+
+class _CaptureBoundary:
+    """Expose CP primitives eagerly and native capture attributes lazily."""
+
+    _primitive_names = frozenset(("ExchangeParent", "intercept_cp"))
+
+    def __init__(self):
+        object.__setattr__(self, "_primitives", load_module(
+            "cp_primitives", Path(__file__).resolve().parents[3] / "megatron/profiler/cp_primitives.py"
+        ))
+        object.__setattr__(self, "_native", None)
+
+    def _native_module(self):
+        native = object.__getattribute__(self, "_native")
+        if native is None:
+            native = load_module(
+                "cp_native_capture", Path(__file__).resolve().parents[3] / "megatron/profiler/core020_capture.py"
+            )
+            object.__setattr__(self, "_native", native)
+        return native
+
+    def __getattr__(self, name):
+        primitives = object.__getattribute__(self, "_primitives")
+        if name in self._primitive_names:
+            return getattr(primitives, name)
+        return getattr(self._native_module(), name)
+
+    def __setattr__(self, name, value):
+        if name in ("_primitives", "_native"):
+            object.__setattr__(self, name, value)
+        elif name in self._primitive_names:
+            setattr(object.__getattribute__(self, "_primitives"), name, value)
+        else:
+            setattr(self._native_module(), name, value)
+
+    def __delattr__(self, name):
+        if name in self._primitive_names:
+            delattr(object.__getattribute__(self, "_primitives"), name)
+        else:
+            delattr(self._native_module(), name)
+
+
+def load_cp_boundary():
+    return _CaptureBoundary()
 from context_operands import admit, block_name, check_step, need, protocol, read_block
 
 
@@ -109,7 +154,7 @@ class ContextOperands:
         self.directory, self.mode = Path(directory), mode
         self.manifest, self.reference = manifest, reference
         self.io_range, self.device = io_range, torch.device(device)
-        self.capture = load_module('cp_boundary', Path(__file__).resolve().parents[3] / 'megatron/profiler/core020_capture.py')
+        self.capture = load_cp_boundary()
         self.memory_pilot = None
         self.native_batch = self.clean_screen = self.elapsed = False
         self.copy_release = self.preload_release = None

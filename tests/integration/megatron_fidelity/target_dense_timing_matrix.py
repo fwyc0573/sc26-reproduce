@@ -282,7 +282,7 @@ def source_paths(case="dense", task=None):
             f"qualify_target_{case.family}_operands.py", "submit_target_dense_overlap_qualification.py",
             "run_target_dense_overlap_qualification.py", "prepare_target_dense_overlap_timing_cpu.py",
             "probe_target_gradient_buckets.py", "capture_target_native.py"))
-        paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
+        paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
         paths.update(path for path in evidence.values() if path is not None and Path(path).is_file())
         business = json.loads(evidence["native_business"].read_text())
         paths.add(Path(business["configuration_report"]))
@@ -298,7 +298,7 @@ def source_paths(case="dense", task=None):
         paths.update(integration / name for name in (
             "target_timing_cases.py", "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
             "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py"))
-        paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
+        paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
         paths.update(evidence.values())
         business = json.loads(evidence["native_business"].read_text())
         paths.add(Path(business["configuration_report"]))
@@ -310,7 +310,7 @@ def source_paths(case="dense", task=None):
     paths.update(integration / name for name in (
         "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
         "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "target_timing_cases.py"))
-    paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py"))
+    paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
     paths.update(ORIGINAL / name for name in (
         "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
         "target_dense_operand_qualification_submission_1115fo.json",
