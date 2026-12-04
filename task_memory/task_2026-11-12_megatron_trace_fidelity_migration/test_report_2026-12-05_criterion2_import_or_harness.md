@@ -5,12 +5,23 @@
 | Date | Change |
 | --- | --- |
 | 2026-12-05 | Recorded CP primitive fresh-import verification and the matching native I/O/replay baseline limitation. |
+| 2026-12-05 | Corrected the initial checkout-first native harness diagnosis with target-first verification: native I/O/replay passed 31 tests; the complete harness remains open because of stale source-bound fixtures and contracts. |
 
 ## Result and scope
 
 The CP replay boundary was separated from the native capture module. [megatron/profiler/cp_primitives.py](../../megatron/profiler/cp_primitives.py) now contains `ExchangeParent` and `intercept_cp` and imports only `torch` plus Python standard-library modules. `core020_capture.py` loads those primitives dynamically. `context_operand_runtime.py` exposes the primitives immediately and loads the full native capture module only when a native capture attribute is requested. The capture, budget, operand and timing source manifests include `cp_primitives.py` so source identity remains complete.
 
-This report verifies the software seam and records the current native I/O/replay harness boundary. It does not close Ticket05 Criterion2: the full native I/O/replay path still fails at existing import/API mismatches.
+This report verifies the software seam and records the current native I/O/replay harness boundary. It does not close Ticket05 Criterion2: the complete target-first harness still has unresolved source-bound fixtures and contract failures.
+
+## Correction — 2026-12-05 target-first verification
+
+The initial `18 failed, 13 passed` native I/O/replay result recorded below used checkout-first imports. The checkout's `megatron` package was imported before the pinned target, and the read-only archive was exercised with the same import order. That run is retained as historical execution evidence, but it does not establish a native import/API defect.
+
+The corrected environment puts `/data/ycfeng/tmp/megatron-target-685fb8b` first on `PYTHONPATH`, runs from a scratch directory, sets `PYTHONSAFEPATH=1`, disables automatic pytest plugins, clears `CUDA_VISIBLE_DEVICES`, and uses `--import-mode=importlib --noconftest`. The focused `test_context_io_intervals.py` plus `test_replay_costs.py` command then produced **31 passed in 9.05s**. `get_forward_backward_func` and `unwrap_model` therefore resolve in the supported target-first path.
+
+The complete target-first harness used the eight recorded long-context and timing suites. The current branch produced **553 passed, 11 failed, 17 errors, 117 warnings in 255.22s**. The read-only baseline archive under the same target-first environment produced **548 passed, 15 failed, 17 errors, 1 skipped, 118 warnings in 248.61s**. Every current-branch failure also appears in the baseline; the four baseline-only failures are archive/path artifacts, including missing `.git` metadata and frozen absolute paths. The current CP seam also restores two long-context command-path tests.
+
+The remaining failures are therefore not evidence of a CP seam regression. The main classes are stale source-bound CPU readiness receipts, historical path-dependent fixtures, and stale test contracts. Criterion2 remains open because the selected long deterministic cases still need fresh, source-bound, consumable inputs across every required harness path.
 
 ## Environment
 
@@ -67,7 +78,7 @@ git diff --check
 
 Expected: all changed Python files compile and the working diff has no whitespace errors. Observed: both commands exited `0`. PASS.
 
-### Native I/O/replay baseline
+### Initial checkout-first native I/O/replay run (historical, superseded diagnosis)
 
 ```bash
 /data/ycfeng/envs/megatron-core020-cu130/bin/python -m pytest -q -p no:cacheprovider \
@@ -85,11 +96,11 @@ Observed failure classes:
 - The 5 `test_replay_costs.py` failures fail to import `unwrap_model` from `megatron.core.utils` through `target_work_audit.py`.
 - The corresponding native files have identical SHA-256 values in the current checkout and the baseline archive: `megatron/core/pipeline_parallel/__init__.py` is `7bfa8dc88043cb4096fa4ccac4bc28d6e32459d09a5573d5cb5b341841f4c1be`; `megatron/core/utils.py` is `71d856fbdf32bfaafe114c6565b63543b0df62b39b27d5dfa388e9613bacca33`.
 
-The inference supported by these observations is that the native I/O/replay failures are a pre-existing checkout/harness import/API mismatch reproduced in the baseline archive. The CP seam itself is verified independently by the fresh-import and preservation suites. Criterion2 remains open until every harness path used by the selected long deterministic cases resolves with supported native inputs; no fallback, duplicated native implementation or fabricated API symbol was added.
+The initial checkout-first comparison was insufficient to support a native import/API defect claim. The CP seam itself is verified independently by the fresh-import and preservation suites; the corrected target-first result and full-harness status are recorded above. No fallback, duplicated native implementation or fabricated API symbol was added.
 
 ## Status and limits
 
-- Ticket05 remains **5/9 verified**: Criteria 1, 3, 4, 5 and 8 are verified; Criteria 2, 6, 7 and 9 remain open.
+- Ticket05 remains **5/9 verified**: Criteria 1, 3, 4, 5 and 8 are verified; Criteria 2, 6, 7 and 9 remain open. Criterion2 is still blocked by the unresolved target-first harness inputs/contracts, while its focused native I/O/replay import path now passes 31 tests.
 - `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remain empty.
 - No H800 transport price, formal native acceptance timing, compute/step accuracy result, physical clock certificate or spending approval was produced.
 - No GPU/RJob was started.

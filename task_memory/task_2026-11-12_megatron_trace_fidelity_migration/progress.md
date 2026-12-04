@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-12-05 | Separated CP replay primitives from native capture imports; verified fresh import and preservation suites, reproduced the native I/O/replay baseline limitation, and prepared the Criterion2 route. |
+| 2026-12-05 | Corrected the checkout-first Criterion2 diagnosis with target-first verification: focused native I/O/replay passed 31 tests; complete current/baseline harness results show no CP seam regression, but Criterion2 remains open. |
 | 2026-12-04 | Completed Slice4 prediction sealing/opening implementation and CPU/mock verification; Ticket05 remains 5/9 and the next route is the remaining gated criteria. |
 | 2026-12-04 | Slice2 self-check passed drift review, corrected the stale Slice4 handoff, and recorded the sole active software frontier before publication. |
 | 2026-12-04 | Completed Slice2 CPU exporter/reader verification (70 contract +51 preservation tests); recorded the report and moved the software frontier to Slice4. |
@@ -10298,3 +10299,10 @@ Before merging, direct StepMind Python inspection (`i-fengyicheng`, `shai-core`)
 - **Publication:** the code commit was already remotely verified at `origin/trace-fidelity-cp2-consolidation`; this checkpoint adds only the dated task records and will be pushed as a separate fast-forward commit.
 
 See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress_2026-12-05_criterion2_import_or_harness.md`.
+
+### 2026-12-05 — Target-first correction to the Criterion2 diagnosis
+
+- **Correction:** the preceding `18 failed, 13 passed` native I/O/replay comparison used checkout-first imports. It loaded the worktree's `megatron` package before the fixed target and repeated that order in the baseline archive. That evidence cannot establish a native import/API mismatch.
+- **Correct environment:** `/data/ycfeng/tmp/megatron-target-685fb8b` was first on `PYTHONPATH`; the command ran from scratch CWD with `PYTHONSAFEPATH=1`, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`, empty `CUDA_VISIBLE_DEVICES`, `--import-mode=importlib`, and `--noconftest`. The focused native I/O/replay command passed **31 tests in 9.05s**.
+- **Full target-first harness:** current branch **553 passed / 11 failed / 17 errors / 117 warnings / 255.22s**; read-only baseline **548 passed / 15 failed / 17 errors / 1 skipped / 118 warnings / 248.61s**. All 11 current failures reproduce in baseline. Baseline-only failures are explained by archive `.git`/absolute-path artifacts, and the CP seam restores two long-context command-path tests.
+- **RCA and disposition:** the remaining failures are stale source-bound CPU fixtures, historical path-dependent inputs, and stale test contracts. The CP seam has no demonstrated regression. Criterion2 remains open until every required long deterministic harness path consumes fresh, source-bound inputs. No fallback, copied native symbol, fabricated API, threshold change, or GPU/RJob was introduced.
