@@ -15,7 +15,7 @@ The earlier `553 passed / 11 failed / 17 errors / 117 warnings` result is retain
 
 ## Exact r7 command and environment
 
-Scratch CWD:
+Validation-time scratch CWD (removed after the run was recorded):
 
 ```text
 /data/ycfeng/tmp/cp2-criterion2-harness-20261205-r7
@@ -71,7 +71,7 @@ Observed output:
 581 passed, 0 failed, 0 errors, 0 skipped, 117 warnings in 240.62s (0:04:00)
 ```
 
-The retained log and JUnit XML are:
+The validation-time log and JUnit XML were:
 
 ```text
 /data/ycfeng/tmp/cp2-criterion2-harness-20261205-r7/criterion2.log
@@ -80,13 +80,13 @@ The retained log and JUnit XML are:
 
 The JUnit XML records `tests="581"`, `failures="0"`, `errors="0"` and `skipped="0"`.
 
-The focused follow-up fix verification passed **4 tests in 12.16s**. Its retained log is:
+The focused follow-up fix verification passed **4 tests in 12.16s**. Its validation-time log was:
 
 ```text
 /data/ycfeng/tmp/cp2-criterion2-focused-20261205-r5/focused.log
 ```
 
-The earlier focused target-first native I/O/replay verification also remains recorded as **31 passed in 9.05s** in the preceding Criterion2 report.
+The earlier focused target-first native I/O/replay verification also remains recorded as **31 passed in 9.05s** in the preceding Criterion2 report. The scratch files named above are historical execution paths and are no longer present.
 
 ## Source-bound input validation consumed by r7
 

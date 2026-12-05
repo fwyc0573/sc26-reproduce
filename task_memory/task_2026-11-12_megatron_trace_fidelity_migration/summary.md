@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Recorded the follow-up removal of two completed task scratch directories with exact process/open-file and disk-space evidence; Criterion6/9 status and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Published the 27-directory cleanup report at `7b9da2d2cc4310ff67bb543cf4fb95aa8c454a5e`; verified the remote development ref and unchanged main ref. |
@@ -48,6 +49,15 @@ All paths below are under `task_memory/task_2026-11-12_megatron_trace_fidelity_m
 - Source-bound CPU readiness passed for the short `dense_te_cp1` case and six PP4 cases. Fourteen records cover seven readiness files and seven CPU receipts; independent validation checked1,724 unique paths, including1,653 target assets, against the fixed target commit.
 - Detailed evidence: `test_report_2026-12-05_ticket01_cpu_readiness.md`. The source pins and durable records remain in the worktree after scratch cleanup. Formal replay, new native inputs and matched comparison remain open.
 - Seven completed scratch directories were removed after active-file checks, releasing 352,935,936 allocated bytes (about 336.6 MiB).
+
+
+### Criterion2 r7 scratch cleanup and Criterion6/9 CPU route — 2026-12-05
+
+- The completed r7 harness and focused follow-up scratch trees were removed after process, readable descriptor and `lsof` checks. Four files were deleted, releasing `96,383` logical bytes and `106,496` allocated bytes; `/data` availability increased by `106,496` bytes.
+- The durable r7 result remains `581 passed, 0 failed, 0 errors, 0 skipped, 117 warnings in 240.62s`, with the focused follow-up at `4 tests in 12.16s`. The validation-time command, log and JUnit paths are historical references; the evidence is preserved in task reports and records.
+- The fixed target runtime, current source-bound readiness/receipt JSONs, registered plans/results, OP1128A provenance, calibration evidence and empty approval registries were preserved.
+- `criterion6_criterion9_cpu_route_proposal_2026-12-05.md` records the bounded CPU-only route. Criterion6 remains FAILED/open because the qualified 32 MiB H800 transport measurement and current worker/storage upper bounds are absent; Criterion9 remains TODO/open because no reviewed go/resize/stop decision or explicit approval exists.
+
 
 
 ### Criterion6 current-source audit and cleanup — 2026-12-05
