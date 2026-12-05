@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Corrected the later scratch-path state: r2/r3 were validation-time scratch and were removed after the r7 consumers finished; durable source-bound records remain. |
 | 2026-12-05 | Refreshed all six PP4 long-case readiness and CPU receipt manifests against the fixed target commit; independently verified every recorded source hash. |
 
 ## Result and scope
@@ -66,7 +67,7 @@ cp_primitives_sha256=68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053e
 ALL_OK=True
 ```
 
-The script and log are retained at `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3/`. The earlier refresh evidence at `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2/` and this `r3` directory must remain until the formal consumers finish reading the inputs.
+At validation time, the script and log were stored at `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3/`, with earlier evidence at `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2/`. The r2/r3 scratch directories were later removed after the r7 consumers finished; the 12 source-bound records and this report remain. See `test_report_2026-12-05_task_index_cleanup.md` for the cleanup evidence.
 
 ## Relation to the target-first harness
 

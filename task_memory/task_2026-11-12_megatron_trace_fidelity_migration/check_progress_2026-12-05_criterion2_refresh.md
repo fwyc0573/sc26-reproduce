@@ -1,5 +1,12 @@
 # Check Progress — Criterion2 source-bound readiness refresh, 2026-12-05
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-05 | Corrected the historical cleanup instruction after r2/r3 validation scratch was removed following the r7 consumer run. |
+
+
 ## 1. 规划完成情况
 
 **汇总：** PASS 5｜BLOCKED/FAILED/SKIPPED 5｜TODO 2
@@ -48,7 +55,7 @@
 2. Ticket05 Criterion2：run the complete target-first harness from scratch CWD with the refreshed six-case inputs → 完成标志：every selected long deterministic harness path consumes readable, current source-bound inputs and each remaining failure is fixed or attributed without fallback.
 3. 并行：Ticket05 Criteria 6/7/9 CPU preparation ‖ Ticket01 fresh-input prerequisite, subject to their existing approval and resource boundaries.
 
-**暂缓事项：** none; retain `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2` and `r3` until formal consumers finish.
+**暂缓事项：** none; r2/r3 validation scratch was removed after the r7 consumers finished; durable source-bound records remain. See `test_report_2026-12-05_task_index_cleanup.md`.
 
 ## 4. 最值得关注的 3 点
 

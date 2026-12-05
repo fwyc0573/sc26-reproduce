@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Removed two completed task scratch directories after process, `/proc/*/fd`, and `lsof` checks; released 1,198,625 logical bytes, 7,454,720 allocated bytes, and observed a 7,872,512-byte `/data` available-space increase. |
 | 2026-12-05 | Removed 27 inactive historical review scratch directories, observed a 3,199,098,880-byte `/data` free-space increase, and published the cleanup record at `7b9da2d`. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
@@ -10321,7 +10322,7 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 
 - **Completed — six-case refresh:** refreshed the `generic_readiness.json` and CPU receipt inputs for `dense_te_cp1_s4096_pp4`, `dense_te_cp1_s4096_pp4_l28`, `dense_te_cp2_s4096_pp4`, `dense_te_cp2_s4096_pp4_l28`, `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4`. All records report `passed=true` and bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268` from `/data/ycfeng/tmp/megatron-target-685fb8b`.
 - **Source closure:** each generic readiness record contains `1712` source pins. CP1 CPU receipts contain `1661`; CP2 CPU receipts contain `1662`. All 12 records pin `megatron/profiler/cp_primitives.py` at SHA-256 `68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b`.
-- **Independent validation:** the source validator read 12 records and 1722 unique source paths, verified source existence and every recorded SHA-256, and returned `ALL_OK=True`. The script/log are retained under `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3/`; `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2/` is also retained for formal consumers.
+- **Independent validation:** the source validator read 12 records and 1722 unique source paths, verified source existence and every recorded SHA-256, and returned `ALL_OK=True`. The validation script/log were stored under `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3/` during the source refresh; both r2/r3 scratch directories were later removed after the r7 consumers finished. Durable source-bound records remain; see `test_report_2026-12-05_task_index_cleanup.md`.
 - **Contract updates:** source-manifest generation now includes `cp_primitives.py`; the empty-task, native-audit, CP2 empirical-schema and schema-2 replay-resource test contracts were updated to current semantics. No fallback, copied native symbol, threshold change, GPU/RJob or approval entry was added.
 - **Pre-r7 status:** the focused target-first native I/O/replay path remained `31 passed in 9.05s`; the complete target-first harness was `553 passed / 11 failed / 17 errors / 117 warnings` on the current branch and `548 passed / 15 failed / 17 errors / 1 skipped / 118 warnings` in the baseline. Criterion2 was still open pending a complete rerun consuming the refreshed inputs across all required long deterministic paths. Ticket05 was `5/9` with Criteria `2/6/7/9` open; `CAPTURE_RELEASES` and `BOUNDS_APPROVALS` remained empty. This pre-r7 status is superseded by the next section.
 - **Next at that point:** run static checks, commit the explicit refresh files and task records, push `trace-fidelity-cp2-consolidation`, verify the remote SHA, then rerun the complete target-first harness from scratch CWD and update the failure classification. The rerun and status update are recorded below.
@@ -10388,6 +10389,16 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Preservation:** formal measurement inputs, source-bound readiness/receipt JSONs, registered plans/results, calibration negative evidence, current target runtime and task records remain intact. No bulk `/data/ycfeng/tmp` cleanup, GPU/RJob operation, approval change or main-branch change occurred.
 - **Verification:** no test suite was run because this step changed only protected filesystem scratch; the exact checks and acceptance results are in `test_report_2026-12-05_task_scratch_cleanup_followup.md`.
 - **Self-check:** `check_progress_2026-12-05_task_scratch_cleanup_followup.md` finds D1–D7 and S1–S6 clear. Ticket05 remains 7/9; Criterion6 is FAILED/open, Criterion9 is TODO/open, and the next route remains CPU/source preparation under the existing no-new-capture boundary.
+
+
+### 2026-12-05 — Task index cleanup and stale-path correction
+
+- **Completed — guarded cleanup:** removed the two completed task-created index files `/data/ycfeng/tmp/trace_fidelity_tmp_refs_20261205.txt` and `/data/ycfeng/tmp/trace_fidelity_task_files_20261205.txt`. Both were direct regular files under `/data/ycfeng/tmp`; process command-line, readable `/proc/*/fd`, and `lsof 4.93.2` checks found no references before removal.
+- **Disk evidence:** the first file measured 233,059,628 logical bytes and 233,062,400 allocated bytes; the second measured 303,436 logical bytes and 307,200 allocated bytes. The cleanup observed a 233,369,600-byte `/data` available-space increase. Both paths are absent after removal.
+- **Preservation:** this was filesystem-only cleanup. Source code, registered readiness/source-pin JSONs, measurement plans/results, target runtime, calibration evidence, formal reports and task history were preserved. No test suite, GPU/RJob, approval-registry or cloud-volume operation was performed.
+- **Stale-path correction:** the Criterion2 r2/r3 validation scratch directories were used through source validation and the r7 harness, then removed after consumers finished. Their durable 12 source-bound records remain. `test_report_2026-12-05_criterion2_source_bound_refresh.md`, `test_report_2026-12-05_criterion2_harness_refresh.md`, `summary.md`, `tickets/05-long-cp-fit-and-pilot.md` and the earlier Criterion2 checkpoint now describe those paths as historical validation scratch rather than retained files.
+- **Current state:** Ticket05 remains 7/9; Criterion6 is FAILED/open and Criterion9 is TODO/open. Ticket01 CPU readiness is complete, but fresh native inputs/qualification, formal replay and matched comparison remain open. The OP1128A pilot remains refused for formal reuse because 26 current source pins differ.
+- **Self-check:** `check_progress_2026-12-05_task_index_cleanup.md` records D1–D7, S1–S6, the S5 correction and the publication route.
 
 
 ### 2026-12-05 — OP1128A source identity audit

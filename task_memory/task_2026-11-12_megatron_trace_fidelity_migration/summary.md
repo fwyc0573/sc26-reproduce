@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Recorded the follow-up removal of two completed task scratch directories with exact process/open-file and disk-space evidence; Criterion6/9 status and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Published the 27-directory cleanup report at `7b9da2d2cc4310ff67bb543cf4fb95aa8c454a5e`; verified the remote development ref and unchanged main ref. |
 | 2026-12-05 | Completed and source-validated Ticket01 CPU readiness, removed seven completed task scratch directories (352,935,936 allocated bytes), and verified publication at remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`. |
@@ -34,7 +35,7 @@ On 2026-12-05, CP replay primitives were separated from the native capture impor
 The `18 failed, 13 passed` result above is retained as historical execution evidence but was produced by checkout-first imports. The corrected target-first environment puts `/data/ycfeng/tmp/megatron-target-685fb8b` before the worktree, runs from scratch CWD with safe-path/plugin isolation, and passes the focused native I/O/replay suite (**31 passed in 9.05s**). The pre-refresh complete target-first harness was **553 passed / 11 failed / 17 errors / 117 warnings** on the current branch and **548 passed / 15 failed / 17 errors / 1 skipped / 118 warnings** in the read-only baseline. All current failures reproduced in the baseline; the remaining issues were stale source-bound fixtures, historical archive/path artifacts and stale test contracts. This pre-refresh status was superseded after the source-bound refresh by the r7 result recorded below; the CP seam has no demonstrated regression.
 
 
-The six active PP4 long cases have refreshed source-bound readiness and CPU inputs. Each generic readiness record has `1712` source pins; CP1 CPU receipts have `1661`; CP2 CPU receipts have `1662`. All 12 records bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, pin `cp_primitives.py` at `68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b`, and passed independent source validation over `1722` unique paths (`ALL_OK=True`). Evidence: `test_report_2026-12-05_criterion2_source_bound_refresh.md`; retained scratch: `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2` and `/data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3`. The r7 complete harness consumed this refresh and passed; the detailed PASS is recorded below.
+The six active PP4 long cases have refreshed source-bound readiness and CPU inputs. Each generic readiness record has `1712` source pins; CP1 CPU receipts have `1661`; CP2 CPU receipts have `1662`. All 12 records bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, pin `cp_primitives.py` at `68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b`, and passed independent source validation over `1722` unique paths (`ALL_OK=True`). Evidence: `test_report_2026-12-05_criterion2_source_bound_refresh.md`. The r2/r3 scratch paths existed during validation and r7 consumption, then were removed after their consumers finished; the 12 durable source-bound records remain. The r7 complete harness consumed this refresh and passed; the detailed PASS is recorded below.
 
 **Historical milestone archive below:** it records the then-effective5/9 closure, deferral and diagnosis stop. Those boundaries are superseded by the current decisions above, not rewritten as new measurements.
 
@@ -123,6 +124,14 @@ Held slack dominates94/96 endpoints. The conditional mixed envelope8,156–121,7
 **Historical stop disposition (2026-12-03):** retain the then-current measurement contract, original negatives and5/9 status. Any adoption of a conditional model bound requires a separate contract decision with justified clock assumptions. No new control, capture, threshold or approval entry followed from that diagnosis. A's deferral and `05 -> {06,07} -> 08 -> 04` remained. The later r7 harness supersedes the historical Criterion2 status; Criteria6,7,9 and formal end-to-end acceptance remain open.
 
 The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e0848041f63c1f74748`. Private credentials, raw scratch logs, `codex-*` directories, `*cold1*` artifacts and unrelated files are excluded from closure packaging. The unrelated personal Pending job is untouched.
+
+
+### Task index cleanup and stale-path correction — 2026-12-05
+
+- Removed `/data/ycfeng/tmp/trace_fidelity_tmp_refs_20261205.txt` and `/data/ycfeng/tmp/trace_fidelity_task_files_20261205.txt` after exact parent, process, `/proc/*/fd` and `lsof` checks. Their combined footprint was 233,363,064 logical bytes and 233,369,600 allocated bytes; the cleanup observed the same `/data` available-space increase.
+- This was filesystem-only cleanup. Durable readiness/source-pin JSONs, registered plans/results, the target runtime, calibration negative evidence, reports and task history were preserved. No test suite, GPU/RJob or approval operation was added.
+- The Criterion2 r2/r3 validation scratch directories were consumed by source validation and r7 before removal. Current reports and Ticket05 records now state that they were validation-time scratch, rather than claiming they remain retained. See `test_report_2026-12-05_task_index_cleanup.md` and `check_progress_2026-12-05_task_index_cleanup.md`.
+- Ticket05 remains 7/9; Criterion6 remains FAILED/open and Criterion9 remains TODO/open.
 
 
 ### OP1128A source identity audit — 2026-12-05

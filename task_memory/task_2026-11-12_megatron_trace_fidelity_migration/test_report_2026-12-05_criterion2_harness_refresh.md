@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Corrected the later scratch-path state: r2/r3 were validation-time scratch and were removed after the r7 consumers finished; durable source-bound records remain. |
 | 2026-12-05 | Re-ran the complete Criterion2 target-first harness after the source-bound refresh; all eight required suites passed and Criterion2 was accepted for the CPU/source/harness contract. |
 
 ## Result and scope
@@ -97,17 +98,19 @@ The six-case refresh was independently validated before this rerun:
 - `megatron/profiler/cp_primitives.py` pinned to SHA-256 `68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b`;
 - validator result: `ALL_OK=True`.
 
-The source validation script and log remain under:
+During validation, the source validation script and log were under:
 
 ```text
 /data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r3/
 ```
 
-The earlier refresh scratch is retained at:
+The earlier refresh scratch was:
 
 ```text
 /data/ycfeng/tmp/cp2-criterion2-refresh-20261205-r2/
 ```
+
+Both r2/r3 scratch directories were removed after the r7 consumers finished; the durable source-bound records remain. Cleanup evidence is in `test_report_2026-12-05_task_index_cleanup.md`.
 
 ## Status after r7
 
