@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Recorded the dual-interpreter Criterion6 plan-only audit (75/75 source pins, 1,410 loops), guarded cleanup of its three temporary outputs, and the unchanged CPU-only gate boundary. |
 | 2026-12-05 | Recorded guarded empirical/transport scratch cleanup and its checkpoint; the CPU-only Criterion6/9 route and all task gates remain unchanged. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch (106,496 allocated bytes) and recorded the bounded Criterion6/9 CPU route; preserved durable evidence and the no-new-capture boundary. |
@@ -672,3 +673,10 @@ The user-requested cleanup is complete. Thirty-seven exact completed scratch tar
 Durable task reports, source-bound CP1/CP2 provenance, registered inputs and results, retained negative calibration evidence, the final empirical/preservation evidence and `run_q.sh` were preserved. This was filesystem-only cleanup, so no test suite was run. The detailed report and route checkpoint are `test_report_2026-12-05_empirical_transport_scratch_cleanup.md` and `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md`.
 
 The dependency graph and gates are unchanged: `05 -> {06, 07} -> 08 -> 04`; Ticket05 is 7/9, Criterion6 is FAILED/open, Criterion9 is TODO/open, and Ticket01's fresh native inputs/qualification, formal replay and matched comparison remain open. Continue with CPU/source evidence preparation under the no-new-capture and no-new-approval boundary.
+
+## Criterion6 current-source plan audit and temporary-output cleanup — 2026-12-06
+
+- Ran `submit_cp_p2p_benchmark.py --marker c6_cpu_resume_20261206 --plan-only` with host Python 3.10.6 and the fixed-target Python 3.12.13. The outputs were byte-identical at 179,431 bytes with SHA-256 `036a61371aaf14bcddd87f672963398eaa0ec64073ea8490279261cc27aa617b`; all 75 source pins matched.
+- The plan describes candidate metadata only: `dense_te_cp2_s4096_pp4_det`, 8 H800, 64 CPU, 256 GiB, `codesign`, 675 waves per mode plus 30 initialization waves per mode, 1,410 loops total. The plan and submission receipt paths were absent, so no platform side effect occurred.
+- Removed the three audit outputs after ownership, direct-parent, non-symlink, process-command-line, `/proc/*/fd` and exact-file `lsof` checks passed. The cleanup removed 900,120 logical bytes and 905,216 allocated bytes; `/data` available space increased by 905,216 bytes.
+- Criterion6 remains FAILED/open because the audit does not establish qualified 32 MiB H800 transport, worker-runtime or current output-storage upper bounds. Criterion9 remains TODO/open; no GPU/RJob or approval entry was added. Evidence: `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`; route check: `check_progress_2026-12-06_criterion6_plan_audit_and_cleanup.md`.

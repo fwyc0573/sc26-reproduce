@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Archived the dual-interpreter Criterion6 source audit and exact temporary-output cleanup; no hardware or approval status changed. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
@@ -169,3 +170,10 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - The initial shell inventory attempt failed before deletion because `du`, `tail` and `awk` were unresolved in that invocation; the guarded absolute-path Python cleanup then passed all guards and removed only the five listed files.
 - Historical outcomes remain in durable reports. Source-bound readiness/receipt JSONs, registered plans/results, target runtime, calibration evidence, OP1128A provenance and empty approval registries were preserved.
 - Ticket05 remains `7/9`; Criterion6 remains `FAILED/open`; Criterion9 remains `TODO/open`; the next route remains CPU-only until a concrete hardware/resource decision is authorized.
+
+### Criterion6 current-source plan audit and cleanup — 2026-12-06
+
+- The dual-interpreter plan-only audit for marker `c6_cpu_resume_20261206` produced identical 179,431-byte output under Python 3.10.6 and 3.12.13. SHA-256 is `036a61371aaf14bcddd87f672963398eaa0ec64073ea8490279261cc27aa617b`; all 75 source pins match.
+- The result contains candidate metadata for 8 H800 / 64 CPU / 256 GiB / `codesign`, 675 waves per mode and 1,410 loops including initialization. No plan or submission receipt was written.
+- Three temporary audit outputs were removed after exact active-use checks. Cleanup released 900,120 logical bytes and 905,216 allocated bytes; `/data` available space increased by 905,216 bytes.
+- This remains source/preflight evidence only. Ticket05 is 7/9; Criterion6 is FAILED/open, Criterion9 is TODO/open, and the no-new-capture/no-new-approval boundary is unchanged. Full evidence is in `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`.

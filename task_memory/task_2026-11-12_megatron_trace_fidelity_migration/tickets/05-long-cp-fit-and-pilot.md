@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Recorded current-source Criterion6 plan parity and guarded cleanup of three validation outputs; the transport/runtime/storage evidence gap and Criterion9 TODO remain open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; Criterion6/9 and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
@@ -455,3 +456,10 @@ seeing it:
 The user-requested cleanup removed 37 exact completed transport and empirical-contract scratch targets after current-user ownership, direct-parent containment, non-symlink, process-command-line, readable `/proc/*/fd` and `lsof` checks. The selected paths are absent after deletion. The operation removed `2,453,944,094` logical bytes and `2,462,998,528` allocated bytes, with an observed `/data` available-space increase of `2,464,272,384` bytes.
 
 This filesystem-only step preserved the task reports, source-bound readiness and provenance JSONs, registered inputs/results, retained failed-clock evidence, final empirical/preservation evidence and `run_q.sh`. No test suite, GPU/RJob, approval entry or new capture/control was added. Criterion6 remains FAILED/open because the qualified 32 MiB H800 transport measurement and current worker-runtime/output-storage upper bounds are absent; Criterion9 remains TODO/open because no reviewed go/resize/stop decision or explicit approval exists. Evidence and the route checkpoint are `test_report_2026-12-05_empirical_transport_scratch_cleanup.md` and `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md`.
+
+### Criterion6 current-source plan audit and cleanup — 2026-12-06
+
+- Host Python 3.10.6 and fixed-target Python 3.12.13 produced byte-identical plan-only output for marker `c6_cpu_resume_20261206`: 179,431 bytes, SHA-256 `036a61371aaf14bcddd87f672963398eaa0ec64073ea8490279261cc27aa617b`, with 75/75 source pins matching.
+- The candidate schedule remains 675 waves per mode plus 30 initialization waves per mode, 1,410 loops total, for candidate metadata of 8 H800 / 64 CPU / 256 GiB / `codesign`. No plan or receipt was created.
+- Three temporary outputs were removed after exact ownership, containment and active-use checks; 900,120 logical bytes and 905,216 allocated bytes were released.
+- This audit does not satisfy Criterion6 full acceptance. Qualified 32 MiB transport evidence and current worker-runtime/output-storage upper bounds remain absent, so Criterion6 is FAILED/open and Criterion9 is TODO/open. Evidence: `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`.

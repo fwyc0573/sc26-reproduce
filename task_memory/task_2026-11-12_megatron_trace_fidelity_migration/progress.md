@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Completed and recorded the current-source Criterion6 plan-only audit under Python 3.10.6 and 3.12.13; cleaned three unreferenced temporary outputs and preserved Criterion6 FAILED/open and Criterion9 TODO/open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
@@ -10436,3 +10437,11 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Verification:** no test suite was run because this step changed only completed filesystem scratch. The exact target set, guards, footprint and filesystem limits are recorded in `test_report_2026-12-05_empirical_transport_scratch_cleanup.md`.
 - **Status:** Ticket05 remains **7/9 verified** for Criteria 1, 2, 3, 4, 5, 7 and 8; Criterion6 remains **FAILED/open** and Criterion9 remains **TODO/open**. Ticket01 source-bound CPU readiness remains complete, while fresh native inputs/qualification, formal replay and matched comparison remain open. No GPU/RJob, new Track A capture/control, approval entry, force-push or main-branch change occurred.
 - **Self-check:** `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md` finds D1–D7 and S1–S6 clear and routes the task back to CPU/source evidence preparation under the existing boundaries.
+
+### 2026-12-06 — Criterion6 dual-interpreter plan audit and cleanup
+
+- **Current-source audit:** ran `tests/integration/megatron_fidelity/submit_cp_p2p_benchmark.py --marker c6_cpu_resume_20261206 --plan-only` under host Python 3.10.6 and `/data/ycfeng/envs/megatron-core020-cu130/bin/python` Python 3.12.13. The two outputs were byte-identical at 179,431 bytes with SHA-256 `036a61371aaf14bcddd87f672963398eaa0ec64073ea8490279261cc27aa617b`; all 75/75 source pins matched.
+- **Plan-only scope:** the candidate remains `dense_te_cp2_s4096_pp4_det`, 8 H800 / 64 CPU / 256 GiB / `codesign`, with 675 registered waves per mode and 30 initialization waves per mode, 1,410 loops total. `plan_path` and `receipt_path` were absent, so no plan, receipt, platform call or cloud output was created.
+- **Guarded cleanup:** deleted exactly three regular, non-symlink files under `/data/ycfeng/tmp` after process-command-line, readable `/proc/*/fd`, and exact-file `lsof` checks returned no references. The files totaled 900,120 logical bytes and 905,216 allocated bytes; observed `/data` available-space increase was 905,216 bytes.
+- **Status:** this proves current source identity and plan reproducibility only. Criterion6 remains FAILED/open because qualified transport, worker-runtime and output-storage upper bounds are absent; Criterion9 remains TODO/open. No GPU/RJob, approval registry change, new Track A capture/control or main-branch change occurred.
+- **Evidence:** `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`; self-check: `check_progress_2026-12-06_criterion6_plan_audit_and_cleanup.md`.
