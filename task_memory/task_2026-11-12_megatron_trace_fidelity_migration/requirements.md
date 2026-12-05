@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Criterion7 software contract and Criterion6 CPU preflight were reviewed without GPU work. |
 | 2026-12-04 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Slice3 CPU admission checks pass with an empty production budget registry and no GPU work. |
 | 2026-12-04 | Revalidated Ticket05 Criterion3 empirical price software contract on independent CPU fixtures; retained hardware and other Ticket05 gates as open. |
 | 2026-12-03 | User approved empirical outcome acceptance with unchanged 5%/10% targets, replacing physical-clock/mechanism/sensitivity prerequisites with explicit assumptions, held-out validation and staged budget approval. |
@@ -77,6 +78,16 @@ resuem the task and continue. 及时同步推送进度到remote github
 **[Original Request] Follow-up:** `补充：请你将最新进度推送到remote github` — push the current verified checkpoint to the authorized development branch before continuing.
 
 Resume the active Ticket05/software continuation and promptly push verified, task-scoped progress to the already authorized `origin/trace-fidelity-cp2-consolidation` branch. Keep `origin/sc26-ae-functional` unchanged. The previously recorded ordinary non-force push authority remains in effect. Preserve the current eight-GPU task ceiling, but this message does not approve any GPU allocation; the production staged budget registry stays empty until a concrete budget is explicitly approved.
+
+## [Original Request] Continue and push current progress — 2026-12-05
+
+```text
+resuem the task and continue. 及时同步推送进度到remote github
+补充：请你将最新进度推送到remote github
+continue
+```
+
+Continue the active task from `trace-fidelity-cp2-consolidation` and promptly publish verified task-scoped progress to `origin/trace-fidelity-cp2-consolidation`. Keep `origin/sc26-ae-functional` unchanged and use ordinary non-force pushes. This request does not approve GPU allocation. Under the accepted empirical contract, Criterion7's software contract may pass while the historical physical-clock failure remains explicit; compute and step accuracy thresholds remain unchanged.
 
 ## [Original Request] Q1 Answer
 

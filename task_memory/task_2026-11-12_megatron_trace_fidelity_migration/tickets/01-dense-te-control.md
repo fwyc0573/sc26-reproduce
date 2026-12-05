@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-05 | Reconciled the partial CPU preparation: dataset/cache and local runtime checks passed, while source-bound readiness needs a fresh publication under new evidence identities; this can proceed without GPU allocation. |
 | 2026-12-03 | Corrected current readiness using the recorded input deletion, missing flag qualification and changed source pins; the remaining short regression requires fresh inputs. |
 
 **What to build:** a registered dense case that trains through Transformer Engine attention instead of
@@ -43,6 +44,14 @@ but ended aborted; no cloud existence query or new readiness certification was p
 `ticket01_replay_prerequisites_2026-12-03.md`. The user's all-ticket instruction reactivates this
 remaining regression without making it a blocker of the long-case line. A new capture budget is
 not yet approved; the old replay-only allowance excludes that additional cost.
+
+**CPU readiness route,2026-12-05:** the independent dataset/cache-content and local runtime asset
+checks were completed on 2026-12-03 (`ticket01_cpu_preparation_2026-12-03.md`). The source-bound
+readiness publication itself was not refreshed after later source changes. Register fresh native,
+operand and readiness identities first, then run the existing
+`prepare_target_dense_overlap_timing_cpu.py --case dense_te_cp1` path. This CPU-only prerequisite
+can proceed without GPU approval. It does not establish that the historical cloud store is present,
+replace the missing dataloader flag qualification, or authorize fresh native capture and replay.
 
 **Historical readiness,2026-11-26:** the replay matrix was not yet produced. Its prerequisite gate
 had refused after branch consolidation generalized the constructor probe, then passed after readiness

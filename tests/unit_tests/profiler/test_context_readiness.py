@@ -946,6 +946,22 @@ def test_empirical_reader_reopens_raw_source_before_accepting_rebound_normalized
         cr.read(case, artifact, bindings[0]['qualification_sha256'], [], 'cpu-contract')
 
 
+def test_empirical_contract_refuses_failed_clock_certificate(empirical_contract, tmp_path):
+    case, bindings, _, price, cr, _, _ = empirical_contract
+    artifact = json.loads(price.read_bytes())
+    method_ref = artifact['inputs']['method']
+    method = json.loads(Path(method_ref['path']).read_bytes())
+    method['physical_observations']['failed_clock_certificate'] = {
+        'run': '20261203cal02',
+        'verdict': 'FAILED',
+    }
+    changed_method = write(tmp_path / 'method-with-failed-clock-certificate.json', method)
+    artifact['inputs']['method'] = dict(path=str(changed_method), sha256=cr.digest(changed_method))
+
+    with pytest.raises(ValueError, match='wrong empirical contract, method'):
+        cr.read(case, artifact, bindings[0]['qualification_sha256'], [], 'cpu-contract')
+
+
 @pytest.mark.parametrize('fault', [
     'v1 relabel', 'v5 relabel', 'contract', 'case', 'domain', 'host action', 'host gap',
     'direction', 'extent', 'pilot', 'foreign qualification', 'source drift', 'raw drift',

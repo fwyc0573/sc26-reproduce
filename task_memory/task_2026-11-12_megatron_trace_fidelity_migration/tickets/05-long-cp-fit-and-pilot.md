@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Criterion7 software contract passed: assumptions and clock domains are explicit, held-out policy is frozen, and a failed clock certificate is refused; physical clock evidence remains failed/unknown. Ticket05 is 7/9. |
 | 2026-12-05 | Completed r7 target-first Criterion2 harness refresh: 581 passed with 0 failures, errors or skips; Criterion2 is PASS and Ticket05 is 6/9 verified. |
 | 2026-12-05 | CP replay primitive import seam passed CPU verification; native I/O/replay import/API mismatch reproduced in the checkout and baseline archive, so Criterion2 remains open. |
 | 2026-12-05 | Corrected that diagnosis: checkout-first ordering caused the apparent import/API mismatch; target-first native I/O/replay passed 31 tests, while the complete harness remains open on stale source-bound fixtures and contracts. |
@@ -59,7 +60,7 @@ things that must be true before the store is written.
 
 **Status:** in-progress.
 
-**Current contract, 2026-12-03 UTC:** the user selected **“按独立实测验收”** after explicit discussion. Compute<=5% and step<=10%, actual qualified measurements, all-rank/untrimmed protocol and freeze-before-held-out rules remain. Independent physical clock precision, complete mechanism classification and independently justified sensitivity width<=5% are no longer hard prerequisites for this empirical route; unknowns remain unknown and each GPU stage still needs explicit scope/resource approval. See `measurement_contract_proposal_2026-12-03.md`. **Current accounting is6/9 verified criteria (1/2/3/4/5/8), with6/7/9 pending.** Criterion3 was revalidated as a CPU software contract only on 2026-12-04; Slice4 prediction sealing/opening was verified on CPU/mock inputs on 2026-12-04. Neither result provides an H800 price or formal accuracy evidence. No new experiment or old physical gate is approved by this count. The earlier rationale and dated evidence below are historical where they describe the superseded prerequisites.
+**Current contract, updated 2026-12-05:** the user selected **“按独立实测验收”** after explicit discussion. Compute<=5% and step<=10%, actual qualified measurements, all-rank/untrimmed protocol and freeze-before-held-out rules remain. Independent physical clock precision, complete mechanism classification and independently justified sensitivity width<=5% are not hard prerequisites for this empirical route; unknowns remain unknown and each GPU stage still needs explicit scope/resource approval. See `measurement_contract_proposal_2026-12-03.md`. **Current accounting is7/9 verified criteria (1/2/3/4/5/7/8), with Criterion6 FAILED/open and Criterion9 TODO/open.** Criterion3's empirical price software contract was revalidated on 2026-12-04. Criterion7's software contract passed on 2026-12-05: policy assumptions remain `ASSUMED`, host/device domains stay separate, policies are frozen before held-out validation, and failed clock certificates are refused. The physical calibration remains failed/unknown and is retained as evidence; this Criterion7 software pass does not claim a portable physical clock bound, H800 transport price or formal accuracy result. The earlier rationale and dated evidence below are historical where they describe superseded prerequisites.
 
 **Initial checkout-first record, 2026-12-05 (historical; superseded below):** the CP replay primitives now import without `megatron.training`, and the source manifests pin the extracted primitive module. The first focused native I/O/replay run still failed with `get_forward_backward_func` and `unwrap_model` import/API errors in both the current checkout and a read-only baseline archive. This directly motivated the Criterion2 seam check, but the checkout-first import order made the API conclusion invalid. See `test_report_2026-12-05_criterion2_import_or_harness.md`.
 
@@ -412,13 +413,19 @@ seeing it:
       point-to-point table ends at 10 MiB and the 32 MiB row nearby belongs to the all-reduce table,
       so the 0.39 ms it returns has an unknown error in an unknown direction. Checked 2026-11-26 on
       finding F007: no record currently claims that price was measured, and that must stay true.
-- [ ] The empirical measurement/model contract names the device/host observables and applicable
+- [x] The empirical measurement/model contract names the device/host observables and applicable
       limitations for all four context-parallel pairs. Candidate lane/post/issue policies are
       explicit model assumptions, with their treatment fixed before held-out validation. Existing
       late-peer/sham and regime evidence is retained as diagnostic evidence; unresolved predicates
       stay unknown and zero observed overlap never proves serial issue. CPU tests reject attempts
       to label assumptions as physically qualified policy or to enroll the failed clock certificate.
       Independent clock-v2/complete causal classification is not a prerequisite for this route.
+      **Software contract PASS, 2026-12-05:** Slice1/Slice2/Slice4 records establish the policy,
+      separate clock domains and freeze-before-held-out clauses; the targeted failed-certificate
+      regression passed `1` test (`70` deselected). The physical result is still negative:
+      `20261203cal02` refused all `16/16` matched triples at `1000 ns`, with `37/96` mixed bounds
+      above the provisional `250000 ns`. Preserve that physical-clock failure/unknown; it is not an
+      acceptance prerequisite under the current empirical route.
 - [x] A short, separately identified operand recording measures cloud capacity, writer rate and
       reader rate, and is CPU-qualified. It is never promoted to a formal receipt and no pilot hash
       may satisfy a formal slot. (**Verified 2026-11-29 (`op1128a`, `cold2`)**: native H800 2-step
