@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
@@ -10425,3 +10426,13 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Command-path failure:** the initial shell inventory command exited `127` when that invocation could not resolve `du`, `tail` and `awk`; it stopped before deletion. The guarded `/usr/bin/python3` implementation repeated all checks and completed the deletion.
 - **Preservation:** durable Criterion2 reports retain the historical outcomes; source-bound readiness/receipt JSONs, registered plans/results, target runtime, OP1128A provenance, calibration evidence and empty approval registries remain untouched.
 - **Route:** Ticket05 remains `7/9`; Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and the CPU-only route continues without a new GPU plan, submission receipt or approval. Evidence: `test_report_2026-12-05_candidate_validation_log_cleanup.md` and `check_progress_2026-12-05_candidate_validation_log_cleanup.md`.
+
+
+### 2026-12-05 — Empirical and transport scratch cleanup
+
+- **Completed — guarded cleanup:** removed 37 exact completed task scratch targets: the three transport preparation trees under `/data/ycfeng/tmp` and the completed empirical-contract attempts, preservation/pytest scratch, old logs/text outputs, resume outputs, probe outputs, and obsolete helper files under `/data/ycfeng/tmp/empirical_price_contract_20261203`. Each target passed current-user ownership, direct-parent containment, non-symlink, process-command-line, readable `/proc/*/fd`, and `lsof -nP +D` checks before deletion. Every selected target is absent afterward.
+- **Disk evidence:** the deletion removed `2,453,944,094` logical bytes and `2,462,998,528` allocated bytes. `/data` available bytes changed from `198,131,765,248` to `200,596,037,632`, an observed increase of `2,464,272,384` bytes.
+- **Preservation:** `empirical_price_contract_2026-12-03.md`, CP1/CP2 native-input, operand-qualification and wire-measurement provenance, the two durable operand-measurement directories, the retained Criterion7 failed-clock evidence, `final_empirical`, `final_preservation` and `run_q.sh` remain present. No source-bound evidence, registered plan/result, calibration evidence, approval registry or formal input was deleted.
+- **Verification:** no test suite was run because this step changed only completed filesystem scratch. The exact target set, guards, footprint and filesystem limits are recorded in `test_report_2026-12-05_empirical_transport_scratch_cleanup.md`.
+- **Status:** Ticket05 remains **7/9 verified** for Criteria 1, 2, 3, 4, 5, 7 and 8; Criterion6 remains **FAILED/open** and Criterion9 remains **TODO/open**. Ticket01 source-bound CPU readiness remains complete, while fresh native inputs/qualification, formal replay and matched comparison remain open. No GPU/RJob, new Track A capture/control, approval entry, force-push or main-branch change occurred.
+- **Self-check:** `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md` finds D1–D7 and S1–S6 clear and routes the task back to CPU/source evidence preparation under the existing boundaries.

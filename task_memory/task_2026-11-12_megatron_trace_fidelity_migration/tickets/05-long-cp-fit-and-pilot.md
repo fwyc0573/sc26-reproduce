@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; Criterion6/9 and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
@@ -447,3 +448,10 @@ seeing it:
       when not; do not claim the old<=5% gate passed or populate its physical approval sets. Opening
       native acceptance cells is not part of this ticket, and no stage approval authorizes all later
       allocations or automatic retries.
+
+
+## Empirical and transport scratch cleanup — 2026-12-05
+
+The user-requested cleanup removed 37 exact completed transport and empirical-contract scratch targets after current-user ownership, direct-parent containment, non-symlink, process-command-line, readable `/proc/*/fd` and `lsof` checks. The selected paths are absent after deletion. The operation removed `2,453,944,094` logical bytes and `2,462,998,528` allocated bytes, with an observed `/data` available-space increase of `2,464,272,384` bytes.
+
+This filesystem-only step preserved the task reports, source-bound readiness and provenance JSONs, registered inputs/results, retained failed-clock evidence, final empirical/preservation evidence and `run_q.sh`. No test suite, GPU/RJob, approval entry or new capture/control was added. Criterion6 remains FAILED/open because the qualified 32 MiB H800 transport measurement and current worker-runtime/output-storage upper bounds are absent; Criterion9 remains TODO/open because no reviewed go/resize/stop decision or explicit approval exists. Evidence and the route checkpoint are `test_report_2026-12-05_empirical_transport_scratch_cleanup.md` and `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md`.

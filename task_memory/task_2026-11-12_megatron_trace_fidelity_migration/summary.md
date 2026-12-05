@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
@@ -107,6 +108,15 @@ Previous Criterion5 closure: `a253154a8340f7b7130a199453f838dab168cb60`, preserv
 - Their combined footprint was 1,198,625 logical bytes and 7,454,720 allocated bytes. The cleanup measured `/data` available bytes rising from 198,026,158,080 to 198,034,030,592, an observed increase of 7,872,512 bytes.
 - Durable readiness/source-pin JSONs, registered measurement plans/results, calibration negative evidence, the fixed target runtime, reports and task history were preserved. No GPU/RJob or approval registry operation was added.
 - Evidence is in `test_report_2026-12-05_task_scratch_cleanup_followup.md`; route correction is in `check_progress_2026-12-05_task_scratch_cleanup_followup.md`. Ticket05 remains 7/9, Criterion6 remains FAILED/open and Criterion9 remains TODO/open.
+
+
+### Empirical and transport scratch cleanup — 2026-12-05
+
+- The requested guarded cleanup removed 37 exact completed task scratch targets: three transport preparation trees and the completed empirical-contract attempt, preservation, pytest, resume, probe, old-log, old-text and obsolete-helper outputs. Ownership, direct-parent containment, non-symlink, process-command-line, readable `/proc/*/fd` and `lsof` checks passed before removal; all selected targets are absent afterward.
+- The cleanup removed `2,453,944,094` logical bytes and `2,462,998,528` allocated bytes. `/data` available bytes increased from `198,131,765,248` to `200,596,037,632`, an observed delta of `2,464,272,384` bytes.
+- Durable task reports, source-bound provenance, registered plans/results, retained failed-clock evidence, the final empirical/preservation evidence and `run_q.sh` were preserved. No test suite was run because the step changed only filesystem scratch.
+- Evidence: `test_report_2026-12-05_empirical_transport_scratch_cleanup.md`; route check: `check_progress_2026-12-05_empirical_transport_scratch_cleanup.md`.
+- Ticket05 remains 7/9, Criterion6 remains FAILED/open and Criterion9 remains TODO/open. Ticket01 source-bound CPU readiness remains complete; fresh native inputs/qualification, formal replay and matched comparison remain open. No GPU/RJob or approval registry entry was added.
 
 ## Remaining work and limits
 
