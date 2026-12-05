@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Recorded the read-only remote native-input visibility audit and confirmed that retained `op1128a` pilot stores do not provide current formal inputs or Criterion6 evidence. |
 | 2026-12-06 | Recorded current-source Criterion6 plan parity and guarded cleanup of three validation outputs; the transport/runtime/storage evidence gap and Criterion9 TODO remain open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; Criterion6/9 and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
@@ -463,3 +464,10 @@ This filesystem-only step preserved the task reports, source-bound readiness and
 - The candidate schedule remains 675 waves per mode plus 30 initialization waves per mode, 1,410 loops total, for candidate metadata of 8 H800 / 64 CPU / 256 GiB / `codesign`. No plan or receipt was created.
 - Three temporary outputs were removed after exact ownership, containment and active-use checks; 900,120 logical bytes and 905,216 allocated bytes were released.
 - This audit does not satisfy Criterion6 full acceptance. Qualified 32 MiB transport evidence and current worker-runtime/output-storage upper bounds remain absent, so Criterion6 is FAILED/open and Criterion9 is TODO/open. Evidence: `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`.
+
+### Remote native-input visibility audit — 2026-12-06
+
+- The local cloud mount is absent, so the read-only personal-user inspection used `/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112`.
+- The two expected CP1 formal native-input stores are absent from that task root. The retained CP1 and CP2 `op1128a` stores are visible pilot artifacts only: 144 / 101,295,196,575 logical bytes and 1,822 / 252,522,766,167 logical bytes respectively, with two pilot steps and `formal_eligible=false` in both business records.
+- The current-source audit found 26 changed repository pins among 1,892 unique pilot pins. Pilot data remains preserved but cannot be used as formal current-source input.
+- Criterion6 remains FAILED/open because the plan-only parity result does not supply qualified 32 MiB transport, worker-runtime or current output-storage upper bounds. Criterion9 remains TODO/open; no GPU/RJob, cloud write/delete or approval entry was added. Evidence: `test_report_2026-12-06_remote_native_input_visibility_audit.md`.

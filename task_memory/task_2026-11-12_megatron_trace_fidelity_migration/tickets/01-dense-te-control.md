@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-06 | Confirmed through the read-only remote task-root audit that CP1 formal native-input stores are absent; retained `op1128a` pilot stores cannot satisfy the fresh formal-input requirement. |
 | 2026-12-05 | Completed source-bound CPU readiness for the short case and six PP4 cases; formal replay, fresh native inputs and matched comparison remain open. |
 | 2026-12-05 | Reconciled the partial CPU preparation: dataset/cache and local runtime checks passed, while source-bound readiness needs a fresh publication under new evidence identities; this can proceed without GPU allocation. |
 | 2026-12-03 | Corrected current readiness using the recorded input deletion, missing flag qualification and changed source pins; the remaining short regression requires fresh inputs. |
@@ -34,7 +35,10 @@ ticket 02. The measured report is what ticket 03 needs for attribution.
 
 **Status:** in-progress — registration, the 2026-11-25 native operand capture (`exp-1125-163445-719031`), operand qualification and native timing are recorded. Fresh source-bound CPU readiness passed on 2026-12-05. Formal simulator replay and the matched numerical report remain open.
 
-**Current prerequisite state,2026-12-05:** the retained November27 cleanup record reports deletion of this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now required by replay, so fresh native inputs and qualification remain necessary. The December5 source-bound CPU readiness is complete as documented below; it does not restore the deleted store or replace that qualification. See `ticket01_replay_prerequisites_2026-12-03.md`. This regression remains off the long-case critical path. A new capture budget is not approved; the old replay-only allowance excludes that additional cost.
+**Current prerequisite state,2026-12-06:** the retained November27 cleanup record reports deletion of this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now required by replay, so fresh native inputs and qualification remain necessary. The December5 source-bound CPU readiness is complete as documented below; it does not restore the deleted store or replace that qualification. See `ticket01_replay_prerequisites_2026-12-03.md`. This regression remains off the long-case critical path. A new capture budget is not approved; the old replay-only allowance excludes that additional cost.
+
+
+**Remote visibility audit,2026-12-06:** the personal cloud task root does not contain either expected CP1 formal native-input store (`target_dense_te_cp1_native_inputs_20261125cp1inputs` or `target_dense_te_cp1_native_inputs_20261126cp1formal4`). The retained CP1/CP2 `op1128a` stores are two-step pilot artifacts with `formal_eligible=false`, and 26 of 1,892 unique pilot source pins differ from the current tree. They remain historical evidence and cannot satisfy this ticket's fresh formal-input, qualification or replay requirements. Evidence: `test_report_2026-12-06_remote_native_input_visibility_audit.md`.
 
 **CPU readiness completed,2026-12-05:** after registering native marker `20261205cp1`, operand identity
 `20261205cp1operands` and readiness identity `20261205cp1readiness`, the existing

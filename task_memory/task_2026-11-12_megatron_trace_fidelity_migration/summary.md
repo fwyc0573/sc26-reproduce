@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Archived the remote native-input visibility audit: missing CP1 formal stores and pilot-only `op1128a` provenance are confirmed; no hardware or approval status changed. |
 | 2026-12-06 | Archived the dual-interpreter Criterion6 source audit and exact temporary-output cleanup; no hardware or approval status changed. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
@@ -177,3 +178,11 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - The result contains candidate metadata for 8 H800 / 64 CPU / 256 GiB / `codesign`, 675 waves per mode and 1,410 loops including initialization. No plan or submission receipt was written.
 - Three temporary audit outputs were removed after exact active-use checks. Cleanup released 900,120 logical bytes and 905,216 allocated bytes; `/data` available space increased by 905,216 bytes.
 - This remains source/preflight evidence only. Ticket05 is 7/9; Criterion6 is FAILED/open, Criterion9 is TODO/open, and the no-new-capture/no-new-approval boundary is unchanged. Full evidence is in `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`.
+
+### Remote native-input visibility audit — 2026-12-06
+
+- The local cloud mount `/mnt/codesign-exp` is absent. Read-only SSH inspection used `/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112` as the personal task root.
+- The two CP1 formal native-input stores expected by Ticket01 are absent: `target_dense_te_cp1_native_inputs_20261125cp1inputs` and `target_dense_te_cp1_native_inputs_20261126cp1formal4`.
+- The retained CP1 and CP2 `op1128a` pilot stores remain visible at 144 files / 101,295,196,575 logical bytes and 1,822 files / 252,522,766,167 logical bytes. Their business records bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, report two pilot steps and `formal_eligible=false`.
+- The current-source audit found 26 changed repository pins among 1,892 unique pilot pins. Formal reuse is refused; fresh current-source formal inputs remain required.
+- Ticket01 is still in progress, Ticket05 remains 7/9, Criterion6 is FAILED/open and Criterion9 is TODO/open. No GPU/RJob, cloud write/delete, approval change or new capture/control occurred. Full evidence is in `test_report_2026-12-06_remote_native_input_visibility_audit.md`.

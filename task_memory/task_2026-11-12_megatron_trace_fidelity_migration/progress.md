@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Completed the read-only remote native-input visibility audit; confirmed missing CP1 formal stores, refused `op1128a` formal reuse, and kept Ticket01/Ticket05 gates unchanged. |
 | 2026-12-06 | Completed and recorded the current-source Criterion6 plan-only audit under Python 3.10.6 and 3.12.13; cleaned three unreferenced temporary outputs and preserved Criterion6 FAILED/open and Criterion9 TODO/open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
 | 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
@@ -10445,3 +10446,11 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Guarded cleanup:** deleted exactly three regular, non-symlink files under `/data/ycfeng/tmp` after process-command-line, readable `/proc/*/fd`, and exact-file `lsof` checks returned no references. The files totaled 900,120 logical bytes and 905,216 allocated bytes; observed `/data` available-space increase was 905,216 bytes.
 - **Status:** this proves current source identity and plan reproducibility only. Criterion6 remains FAILED/open because qualified transport, worker-runtime and output-storage upper bounds are absent; Criterion9 remains TODO/open. No GPU/RJob, approval registry change, new Track A capture/control or main-branch change occurred.
 - **Evidence:** `test_report_2026-12-06_criterion6_plan_audit_and_cleanup.md`; self-check: `check_progress_2026-12-06_criterion6_plan_audit_and_cleanup.md`.
+
+### 2026-12-06 — Remote native-input visibility audit
+
+- **Read-only remote check completed:** `/mnt/codesign-exp` is absent locally, so the personal-user SSH inspection used `/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112` as the authoritative task root for this round.
+- **Formal-input blocker confirmed:** `target_dense_te_cp1_native_inputs_20261125cp1inputs` and `target_dense_te_cp1_native_inputs_20261126cp1formal4` are absent from the remote task root. Ticket01 therefore still needs fresh formal native inputs and qualification before formal replay and matched comparison.
+- **Pilot provenance preserved:** CP1 `op1128a` has 144 files / 101,295,196,575 logical bytes and CP2 `op1128a` has 1,822 files / 252,522,766,167 logical bytes. Both business records state `pilot_steps=2`, completed execution, qualified operands and `formal_eligible=false`; both bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`.
+- **Formal-reuse refusal confirmed:** 26 repository hashes differ among 1,892 unique pilot pins under the current source tree. The pilot stores remain valid historical pilot evidence but cannot be copied, relabeled or upgraded into formal current-source inputs.
+- **Status and route:** Ticket01 remains TODO; Ticket05 remains 7/9 with Criterion6 FAILED/open and Criterion9 TODO/open; no GPU/RJob, cloud write/delete, approval change or new capture/control occurred. Evidence is `test_report_2026-12-06_remote_native_input_visibility_audit.md`; the self-check is `check_progress_2026-12-06_remote_native_input_visibility_audit.md`.
