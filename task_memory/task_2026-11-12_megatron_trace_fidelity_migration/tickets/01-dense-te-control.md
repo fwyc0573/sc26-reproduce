@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-05 | Completed source-bound CPU readiness for the short case and six PP4 cases; formal replay, fresh native inputs and matched comparison remain open. |
 | 2026-12-05 | Reconciled the partial CPU preparation: dataset/cache and local runtime checks passed, while source-bound readiness needs a fresh publication under new evidence identities; this can proceed without GPU allocation. |
 | 2026-12-03 | Corrected current readiness using the recorded input deletion, missing flag qualification and changed source pins; the remaining short regression requires fresh inputs. |
 
@@ -31,27 +32,17 @@ ticket 02. The measured report is what ticket 03 needs for attribution.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** in-progress — registration and CPU qualification done 2026-11-25; native operand capture
-`exp-1125-163445-719031` succeeded on 2 H800 the same day; operand qualification and native timing
-are recorded.
+**Status:** in-progress — registration, the 2026-11-25 native operand capture (`exp-1125-163445-719031`), operand qualification and native timing are recorded. Fresh source-bound CPU readiness passed on 2026-12-05. Formal simulator replay and the matched numerical report remain open.
 
-**Current prerequisite state,2026-12-03:** the retained November27 cleanup record reports deletion of
-this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now
-required by replay, and selected readiness source pins differ from current sources. Therefore this
-is **not** a replay-only continuation; fresh native inputs/qualification and current CPU readiness
-are required. Lead verified these decisive local facts after the inventory agent wrote its report
-but ended aborted; no cloud existence query or new readiness certification was performed. See
-`ticket01_replay_prerequisites_2026-12-03.md`. The user's all-ticket instruction reactivates this
-remaining regression without making it a blocker of the long-case line. A new capture budget is
-not yet approved; the old replay-only allowance excludes that additional cost.
+**Current prerequisite state,2026-12-05:** the retained November27 cleanup record reports deletion of this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now required by replay, so fresh native inputs and qualification remain necessary. The December5 source-bound CPU readiness is complete as documented below; it does not restore the deleted store or replace that qualification. See `ticket01_replay_prerequisites_2026-12-03.md`. This regression remains off the long-case critical path. A new capture budget is not approved; the old replay-only allowance excludes that additional cost.
 
-**CPU readiness route,2026-12-05:** the independent dataset/cache-content and local runtime asset
-checks were completed on 2026-12-03 (`ticket01_cpu_preparation_2026-12-03.md`). The source-bound
-readiness publication itself was not refreshed after later source changes. Register fresh native,
-operand and readiness identities first, then run the existing
-`prepare_target_dense_overlap_timing_cpu.py --case dense_te_cp1` path. This CPU-only prerequisite
-can proceed without GPU approval. It does not establish that the historical cloud store is present,
-replace the missing dataloader flag qualification, or authorize fresh native capture and replay.
+**CPU readiness completed,2026-12-05:** after registering native marker `20261205cp1`, operand identity
+`20261205cp1operands` and readiness identity `20261205cp1readiness`, the existing
+`prepare_target_dense_overlap_timing_cpu.py --case dense_te_cp1` path passed and published source-bound
+records. The short case and six PP4 cases have14 independently verified readiness/receipt records
+covering 1,724 unique source paths, including 1,653 target assets. See
+`test_report_2026-12-05_ticket01_cpu_readiness.md`. This verifies CPU preparation only; fresh native
+inputs/qualification, formal replay and the matched report remain open, and no GPU operation is authorized.
 
 **Historical readiness,2026-11-26:** the replay matrix was not yet produced. Its prerequisite gate
 had refused after branch consolidation generalized the constructor probe, then passed after readiness

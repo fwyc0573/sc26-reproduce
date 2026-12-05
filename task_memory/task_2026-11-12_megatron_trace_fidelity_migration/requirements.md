@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | User requested cleanup of task smoke/history scratch and prompt publication of the latest verified GitHub progress; durable evidence and the main branch remain protected. |
 | 2026-12-05 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Criterion7 software contract and Criterion6 CPU preflight were reviewed without GPU work. |
 | 2026-12-04 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Slice3 CPU admission checks pass with an empty production budget registry and no GPU work. |
 | 2026-12-04 | Revalidated Ticket05 Criterion3 empirical price software contract on independent CPU fixtures; retained hardware and other Ticket05 gates as open. |
@@ -88,6 +89,15 @@ continue
 ```
 
 Continue the active task from `trace-fidelity-cp2-consolidation` and promptly publish verified task-scoped progress to `origin/trace-fidelity-cp2-consolidation`. Keep `origin/sc26-ae-functional` unchanged and use ordinary non-force pushes. This request does not approve GPU allocation. Under the accepted empirical contract, Criterion7's software contract may pass while the historical physical-clock failure remains explicit; compute and step accuracy thresholds remain unchanged.
+
+## [Original Request] Scratch cleanup and latest-progress publication — 2026-12-05
+
+```text
+ps：及时清理当前task产生的smoke文件和过去的历史记录，释放磁盘空间。
+补充：请你将最新进度推送到remote github
+```
+
+Remove completed, reproducible task scratch after confirming no active process uses it. Preserve durable task reports, readiness/source-pin JSONs, registered case evidence and accepted historical findings. Commit and ordinarily push the current verified continuation to `origin/trace-fidelity-cp2-consolidation`; keep `origin/sc26-ae-functional` unchanged. This request does not approve GPU work.
 
 ## [Original Request] Q1 Answer
 

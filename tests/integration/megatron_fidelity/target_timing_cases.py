@@ -303,8 +303,9 @@ def dense_te_case(name, world, cp, marker, *, pp=2):
         cp=cp, timing_stem=stem, transformer_impl="transformer_engine")
 
 
-for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261125cp1"),
-                     marker="20261126cp1formal4", released_timing_marker="20261125cp1formal"),
+for case in (replace(dense_te_case("dense_te_cp1", 2, 1, "20261205cp1"),
+                     released_timing_marker="20261125cp1formal",
+                     operand_readiness="target_dense_te_cp1_timing_cpu_20261205cp1readiness.json"),
              replace(dense_te_case("dense_te_cp2", 4, 2, "20261125cp2"),
                      context_operands="p2p_causal_bf16_cp2",
                      diagnostic_bookkeeping="cp2_pilot_bookkeeping",
@@ -369,7 +370,7 @@ def fit_cpu_paths(name, *, memory_marker=None, recording_marker=None):
     if recording_marker is not None:
         directory = directory / 'operand-measurement' / recording_marker
     else:
-        directory = directory / "screen-memory-v1" / window.memory_marker if window.is_memory_pilot else directory / "screen-v4"
+        directory = directory / "screen-memory-v1" / window.memory_marker if window.is_memory_pilot else directory / "screen-v5"
     return case.evidence(directory)["cpu_qualification"], directory / "generic_readiness.json"
 
 
