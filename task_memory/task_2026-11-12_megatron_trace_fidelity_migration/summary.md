@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Recorded the follow-up removal of two completed task scratch directories with exact process/open-file and disk-space evidence; Criterion6/9 status and the no-new-capture boundary remain unchanged. |
 | 2026-12-05 | Published the 27-directory cleanup report at `7b9da2d2cc4310ff67bb543cf4fb95aa8c454a5e`; verified the remote development ref and unchanged main ref. |
 | 2026-12-05 | Completed and source-validated Ticket01 CPU readiness, removed seven completed task scratch directories (352,935,936 allocated bytes), and verified publication at remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`. |
 | 2026-12-05 | Corrected stale Criterion7 wording and the Ticket01 CPU-readiness route; the independent readiness step can proceed without GPU approval. |
@@ -86,6 +87,14 @@ Previous Criterion5 closure: `a253154a8340f7b7130a199453f838dab168cb60`, preserv
 - Independent P/Q relocated consumers reproduced the complete report bytes without opening producer, CUDA or cloud paths. Review verdict: `no_findings`; **Criterion 5 accepted**. These are measured-component allocation projections, not measured formal 15-step runtime; `formal_eligible=false` remains intact.
 
 - F031 consolidation preserves A first-use API START versus B first dependent DEVICE START, strict reader closure and the exact original cold2 producer binding. `test_report_2026-12-03_f031_integration.md` records71 distinct targeted passes,2160/2160 authentic A endpoint comparisons and continued16/56 unit admission. Original review `351c139b` raised one P2 for stale manifest assertions; executor `ecf72e75` fixed it with two registered-manifest passes (8.76s) and four static expression checks. Narrow verifier `41b44073` found it resolved without rerunning historical suites. Lead accepted this bounded CPU integration and finding closure. The original old-marker refusal and full historical A source-mismatch refusal remain explicit, not reclassified as passes.
+
+
+### Task scratch cleanup follow-up — 2026-12-05
+
+- The requested guarded cleanup removed `/data/ycfeng/tmp/agy_cp2_next_steps_20261203` and `/data/ycfeng/tmp/agy-review-3def12a4`. Both were completed task scratch, had no active process or open-file references, and are absent after removal.
+- Their combined footprint was 1,198,625 logical bytes and 7,454,720 allocated bytes. The cleanup measured `/data` available bytes rising from 198,026,158,080 to 198,034,030,592, an observed increase of 7,872,512 bytes.
+- Durable readiness/source-pin JSONs, registered measurement plans/results, calibration negative evidence, the fixed target runtime, reports and task history were preserved. No GPU/RJob or approval registry operation was added.
+- Evidence is in `test_report_2026-12-05_task_scratch_cleanup_followup.md`; route correction is in `check_progress_2026-12-05_task_scratch_cleanup_followup.md`. Ticket05 remains 7/9, Criterion6 remains FAILED/open and Criterion9 remains TODO/open.
 
 ## Remaining work and limits
 

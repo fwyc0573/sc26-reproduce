@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed two completed task scratch directories after process, `/proc/*/fd`, and `lsof` checks; released 1,198,625 logical bytes, 7,454,720 allocated bytes, and observed a 7,872,512-byte `/data` available-space increase. |
 | 2026-12-05 | Removed 27 inactive historical review scratch directories, observed a 3,199,098,880-byte `/data` free-space increase, and published the cleanup record at `7b9da2d`. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
 | 2026-12-05 | Refreshed Criterion6 plan-only identity (75/75 current pins), recorded cleanup of 173 historical Codex records; no GPU work was started. |
@@ -10378,3 +10379,12 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Preservation:** only the 27 historical review scratch directories under `/data/ycfeng/tmp/codex-review` were removed. The task worktree's readiness, source pins, registered inputs, measurements and durable history remain intact.
 - **Route:** Ticket05 remains7/9, Criterion6 FAILED/open and Criterion9 TODO/open. The 2026-12-03 no-additional-Track-A-capture/control decision remains effective; no GPU work or approval entry was added. Full evidence is in `test_report_2026-12-05_historical_review_scratch_cleanup.md` and `check_progress_2026-12-05_historical_review_scratch_cleanup.md`.
 - **GitHub publication:** `git push origin HEAD:refs/heads/trace-fidelity-cp2-consolidation` published cleanup commit `7b9da2d2cc4310ff67bb543cf4fb95aa8c454a5e`; `git ls-remote` matched it and kept `origin/sc26-ae-functional` at `f43a0510bf2468c615f53e0848041f63c1f74748`.
+
+
+### 2026-12-05 — Task scratch cleanup follow-up
+
+- **Completed — guarded cleanup:** removed `/data/ycfeng/tmp/agy_cp2_next_steps_20261203` and `/data/ycfeng/tmp/agy-review-3def12a4` after confirming task ownership, direct-parent containment, non-symlink paths, no matching process command lines, no readable `/proc/*/fd` references, and no `lsof 4.93.2` rows. Both paths are absent after removal.
+- **Disk evidence:** the two trees contained 262 directories, 1,749 files and 53 links, totaling 1,198,625 logical bytes and 7,454,720 allocated bytes. `/data` available bytes were 198,026,158,080 before and 198,034,030,592 after, an observed increase of 7,872,512 bytes.
+- **Preservation:** formal measurement inputs, source-bound readiness/receipt JSONs, registered plans/results, calibration negative evidence, current target runtime and task records remain intact. No bulk `/data/ycfeng/tmp` cleanup, GPU/RJob operation, approval change or main-branch change occurred.
+- **Verification:** no test suite was run because this step changed only protected filesystem scratch; the exact checks and acceptance results are in `test_report_2026-12-05_task_scratch_cleanup_followup.md`.
+- **Self-check:** `check_progress_2026-12-05_task_scratch_cleanup_followup.md` finds D1–D7 and S1–S6 clear. Ticket05 remains 7/9; Criterion6 is FAILED/open, Criterion9 is TODO/open, and the next route remains CPU/source preparation under the existing no-new-capture boundary.
