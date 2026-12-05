@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-05 | Removed 27 inactive historical review scratch directories under `/data/ycfeng/tmp/codex-review`; recorded exact disk-space and open-file evidence. |
+| 2026-12-05 | Published the 27-directory cleanup report at `7b9da2d2cc4310ff67bb543cf4fb95aa8c454a5e`; verified the remote development ref and unchanged main ref. |
 | 2026-12-05 | Completed and source-validated Ticket01 CPU readiness, removed seven completed task scratch directories (352,935,936 allocated bytes), and verified publication at remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`. |
 | 2026-12-05 | Corrected stale Criterion7 wording and the Ticket01 CPU-readiness route; the independent readiness step can proceed without GPU approval. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
