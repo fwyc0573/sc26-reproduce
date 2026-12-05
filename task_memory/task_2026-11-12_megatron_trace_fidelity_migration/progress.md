@@ -4,7 +4,8 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-05 | Refreshed Criterion6 plan-only identity (75/75 current pins), recorded cleanup of 173 historical Codex records, and prepared a task-scoped non-force publication; no GPU work was started. |
+| 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
+| 2026-12-05 | Refreshed Criterion6 plan-only identity (75/75 current pins), recorded cleanup of 173 historical Codex records; no GPU work was started. |
 | 2026-12-05 | Verified and removed seven completed task scratch directories (352,935,936 allocated bytes), published Ticket01 CPU readiness, and confirmed remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`; the main branch is unchanged. |
 | 2026-12-05 | Re-ran the focused Criterion7 failed-certificate refusal after resumption; 1 passed and the failed physical-clock evidence remains explicit. |
 | 2026-12-05 | Criterion7 software contract passed after failed-clock-certificate refusal regression; audited Criterion6 CPU preflight identity and retained its failed hardware status. Ticket05 is 7/9. |
@@ -10365,3 +10366,5 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Runtime/storage evidence:** the candidate remains8 H800/64 CPU/256 GiB on `codesign`. No worker-runtime upper bound or current output-storage measurement exists. The prior `h800_1128f` archive is not an upper bound because it lacks the current initialization waves. Criterion6 remains FAILED/open, Criterion9 TODO/open, and the production approval registry empty.
 - **Cleanup:** the two prior Criterion6 scratch directories are absent; the prior cleanup record reports717,836 logical and720,896 allocated bytes released. The worktree contains173 deleted historical `codex-implement-*`/`codex-review-*` records totaling1,818,607 logical blob bytes. These deletions remove checkout files but preserve Git history. Current registered operand/readiness JSONs and measurement results remain untouched. The prior open-file/process check found no live references before cleanup, and the current scan found no remaining Criterion6 scratch directory.
 - **Decision boundary:** the user's2026-12-03 decision not to prepare another Track A capture/control remains in force. This continuation does not create a GPU plan, receipt, or new acquisition.
+
+- **Remote publication verified:** `git push origin HEAD:refs/heads/trace-fidelity-cp2-consolidation` published `6452a1ad719877e38c97595d45345d6fde6f8324`. `git ls-remote` returned the same development-branch SHA and left `origin/sc26-ae-functional` at `f43a0510bf2468c615f53e0848041f63c1f74748`.

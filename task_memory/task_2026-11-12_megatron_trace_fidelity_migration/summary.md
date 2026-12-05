@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-12-05 | Completed and source-validated Ticket01 CPU readiness, removed seven completed task scratch directories (352,935,936 allocated bytes), and verified publication at remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`. |
 | 2026-12-05 | Corrected stale Criterion7 wording and the Ticket01 CPU-readiness route; the independent readiness step can proceed without GPU approval. |
+| 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
 | 2026-12-05 | Refreshed the Criterion6 current-source plan-only audit (75/75 pins), recorded 173 historical-session deletions and prior scratch cleanup, and preserved the no-new-Track-A-capture decision. |
 | 2026-12-05 | Archived Criterion7 software-contract PASS and Criterion6 CPU preflight audit; Ticket05 is 7/9 with the physical clock failure, Criterion6 failure and Criterion9 TODO retained. |
 | 2026-12-05 | Archived the r7 target-first Criterion2 harness PASS: 581 tests passed with no failures, errors or skips; Ticket05 is 6/9 verified and Criteria6/7/9 remain open. |

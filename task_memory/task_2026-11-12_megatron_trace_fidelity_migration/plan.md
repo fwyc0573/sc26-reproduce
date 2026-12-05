@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
 | 2026-12-05 | Refreshed the Criterion6 plan-only audit against current sources (75/75 pins); cleared Criterion6 scratch, recorded historical-session cleanup, and preserved the no-new-Track-A-capture decision. |
 | 2026-12-05 | Completed Ticket01 source-bound CPU readiness; cleared the independent CPU frontier and advanced the next local step to Criterion6 resource/time/storage preparation. |
 | 2026-12-05 | Corrected the stalled-frontier audit: Ticket01 source-bound CPU readiness is independent of Criterion6 budget preparation and is the next CPU task after registering fresh evidence identities. |
