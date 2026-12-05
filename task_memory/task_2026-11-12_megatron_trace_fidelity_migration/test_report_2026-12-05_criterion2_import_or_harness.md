@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-12-05 | Recorded CP primitive fresh-import verification and the matching native I/O/replay baseline limitation. |
 | 2026-12-05 | Corrected the initial checkout-first native harness diagnosis with target-first verification: native I/O/replay passed 31 tests; the complete harness remains open because of stale source-bound fixtures and contracts. |
+| 2026-12-05 | Marked the checkout-first native I/O/replay logs as removed validation-time scratch after their outcomes were copied into this report. |
 
 ## Result and scope
 
@@ -86,15 +87,17 @@ Expected: all changed Python files compile and the working diff has no whitespac
   tests/unit_tests/profiler/test_replay_costs.py
 ```
 
-Observed in the current checkout: **18 failed, 13 passed, 21 warnings in 6.90s**. This is a retained baseline limitation, not a Criterion2 pass. The log is `/data/ycfeng/tmp/cp2-cp-primitives-native-io-replay-20261205.log`.
+Observed in the current checkout: **18 failed, 13 passed, 21 warnings in 6.90s**. This is a retained baseline limitation, not a Criterion2 pass. The validation-time log was `/data/ycfeng/tmp/cp2-cp-primitives-native-io-replay-20261205.log`; it was removed after the result was copied into this report.
 
-The same command in the read-only baseline archive `/data/ycfeng/tmp/cp2-baseline-917e628.OaB5mR` produced **18 failed, 13 passed, 21 warnings in 6.71s**. Its log is `/data/ycfeng/tmp/cp2-baseline-917e628-native-io-replay-20261205.log`.
+The same command in the read-only baseline archive `/data/ycfeng/tmp/cp2-baseline-917e628.OaB5mR` produced **18 failed, 13 passed, 21 warnings in 6.71s**. Its validation-time log was `/data/ycfeng/tmp/cp2-baseline-917e628-native-io-replay-20261205.log`; it was removed after the result was copied into this report.
 
 Observed failure classes:
 
 - The 13 `test_context_io_intervals.py` failures reach a partially initialized `megatron.core.pipeline_parallel` and fail to import `get_forward_backward_func`.
 - The 5 `test_replay_costs.py` failures fail to import `unwrap_model` from `megatron.core.utils` through `target_work_audit.py`.
 - The corresponding native files have identical SHA-256 values in the current checkout and the baseline archive: `megatron/core/pipeline_parallel/__init__.py` is `7bfa8dc88043cb4096fa4ccac4bc28d6e32459d09a5573d5cb5b341841f4c1be`; `megatron/core/utils.py` is `71d856fbdf32bfaafe114c6565b63543b0df62b39b27d5dfa388e9613bacca33`.
+
+The two checkout-first logs were validation-time scratch and were removed after their outcomes were recorded; cleanup evidence is in `test_report_2026-12-05_candidate_validation_log_cleanup.md`.
 
 The initial checkout-first comparison was insufficient to support a native import/API defect claim. The CP seam itself is verified independently by the fresh-import and preservation suites; the corrected target-first result and full-harness status are recorded above. No fallback, duplicated native implementation or fabricated API symbol was added.
 

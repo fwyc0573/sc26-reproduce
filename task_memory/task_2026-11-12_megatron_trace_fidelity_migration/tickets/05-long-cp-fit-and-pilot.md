@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Removed 27 inactive historical review scratch directories; exact cleanup and disk-space evidence is retained in the dated task report. |

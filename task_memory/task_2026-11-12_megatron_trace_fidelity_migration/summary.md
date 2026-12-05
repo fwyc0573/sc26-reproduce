@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Recorded the follow-up removal of two completed task scratch directories with exact process/open-file and disk-space evidence; Criterion6/9 status and the no-new-capture boundary remain unchanged. |
@@ -151,3 +152,10 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - All 1892 pinned paths exist, but 26 repository source hashes changed after the pilot. The current source-bound consumer must therefore refuse formal replay reuse; the pilot is preserved as historical evidence.
 - No cloud, GPU/RJob, acceptance timing, simulator, approval registry, or source code was changed. Criterion6 remains open for missing runtime/storage bounds and Criterion9 remains TODO.
 - Evidence: `test_report_2026-12-05_op1128a_source_identity_audit.md`.
+
+### Candidate Criterion2 validation-log cleanup — 2026-12-05
+
+- Removed five completed validation-time logs after ownership, process, readable descriptor and `lsof` checks. The cleanup removed `140,709` logical bytes and released `151,552` allocated bytes.
+- The initial shell inventory attempt failed before deletion because `du`, `tail` and `awk` were unresolved in that invocation; the guarded absolute-path Python cleanup then passed all guards and removed only the five listed files.
+- Historical outcomes remain in durable reports. Source-bound readiness/receipt JSONs, registered plans/results, target runtime, calibration evidence, OP1128A provenance and empty approval registries were preserved.
+- Ticket05 remains `7/9`; Criterion6 remains `FAILED/open`; Criterion9 remains `TODO/open`; the next route remains CPU-only until a concrete hardware/resource decision is authorized.

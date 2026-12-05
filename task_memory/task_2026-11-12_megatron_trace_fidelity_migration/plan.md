@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch (106,496 allocated bytes) and recorded the bounded Criterion6/9 CPU route; preserved durable evidence and the no-new-capture boundary. |
 | 2026-12-05 | Removed 27 inactive historical review scratch directories (3,199,098,880-byte observed free-space increase); preserved the no-new-capture decision. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
@@ -655,3 +656,9 @@ Two corrections this design round made to the project's own stated position, bot
   described the engine as it stood before ticket 02 extended the parallel-dimension table and the
   endpoint matching, and it is preserved as the record of why that work was done. It is not a
   statement about the engine's current behaviour, and no later claim should cite it as one.
+
+## Candidate Criterion2 validation-log cleanup — 2026-12-05
+
+Five completed validation-time logs were removed from `/data/ycfeng/tmp` after exact ownership, direct-parent, non-symlink, process command-line, readable `/proc/*/fd`, and `lsof` checks. The files totaled `140,709` logical bytes and `151,552` allocated bytes; `/data` available bytes increased by `151,552`. The first shell inventory attempt exited `127` before deletion because that invocation could not resolve `du`, `tail` and `awk`; the guarded `/usr/bin/python3` cleanup then completed successfully.
+
+The logs' outcomes remain in durable Criterion2 reports. Formal source-bound records, registered plans/results, the fixed target runtime, calibration evidence, OP1128A provenance and empty approval registries were preserved. The route remains CPU-only for Criterion6/9 evidence preparation; no GPU plan, submission receipt or approval was created. Full evidence is in `test_report_2026-12-05_candidate_validation_log_cleanup.md` and the matching checkpoint.

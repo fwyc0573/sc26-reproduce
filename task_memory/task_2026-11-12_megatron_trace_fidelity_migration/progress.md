@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed five completed Criterion2 validation logs after ownership, process, `/proc/*/fd`, and `lsof` checks; released 151,552 allocated bytes and preserved durable reports. |
 | 2026-12-05 | Removed completed Criterion2 r7 harness/focused scratch after process, `/proc/*/fd` and `lsof` checks; released 106,496 allocated bytes and recorded the bounded Criterion6/9 CPU route. |
 | 2026-12-05 | Removed two completed task-created index files after process, `/proc/*/fd`, and `lsof` checks; released 233,369,600 allocated bytes and corrected stale Criterion2 scratch-path records. |
 | 2026-12-05 | Removed two completed task scratch directories after process, `/proc/*/fd`, and `lsof` checks; released 1,198,625 logical bytes, 7,454,720 allocated bytes, and observed a 7,872,512-byte `/data` available-space increase. |
@@ -10416,3 +10417,11 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Preservation:** the r7 result (`581 passed, 0 failed, 0 errors, 0 skipped, 117 warnings in 240.62s`) and focused follow-up (`4 tests in 12.16s`) remain recorded in durable task reports. The fixed target runtime, source-bound readiness/receipt JSONs, registered plans/results, OP1128A provenance, calibration evidence and empty approval registries remain intact.
 - **CPU-only route:** `criterion6_criterion9_cpu_route_proposal_2026-12-05.md` records the missing qualified 32 MiB H800 transport measurement, current worker-runtime upper bound and current output-storage upper bound. Criterion6 remains FAILED/open and Criterion9 remains TODO/open; no GPU plan, submission receipt or approval was created.
 - **Self-check:** `check_progress_2026-12-05_r7_scratch_cleanup.md` finds D1–D7 and S1–S6 clear and routes the task to bounded evidence preparation until a specific hardware/resource decision is authorized.
+
+### 2026-12-05 — Candidate Criterion2 validation-log cleanup
+
+- **Completed — guarded cleanup:** removed five completed Criterion2 validation logs: the current and read-only-baseline checkout-first native I/O/replay logs, the regime-screen log, the timing-cases log and the long-context log. Ownership, exact direct-parent containment, non-symlink status, process command lines, readable `/proc/*/fd` references and exact-file `lsof` checks passed before deletion.
+- **Disk evidence:** the files contained `140,709` logical bytes and `151,552` allocated bytes. `/data` available bytes increased from `198,644,899,840` to `198,645,051,392`, an observed delta of `151,552`.
+- **Command-path failure:** the initial shell inventory command exited `127` when that invocation could not resolve `du`, `tail` and `awk`; it stopped before deletion. The guarded `/usr/bin/python3` implementation repeated all checks and completed the deletion.
+- **Preservation:** durable Criterion2 reports retain the historical outcomes; source-bound readiness/receipt JSONs, registered plans/results, target runtime, OP1128A provenance, calibration evidence and empty approval registries remain untouched.
+- **Route:** Ticket05 remains `7/9`; Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and the CPU-only route continues without a new GPU plan, submission receipt or approval. Evidence: `test_report_2026-12-05_candidate_validation_log_cleanup.md` and `check_progress_2026-12-05_candidate_validation_log_cleanup.md`.
