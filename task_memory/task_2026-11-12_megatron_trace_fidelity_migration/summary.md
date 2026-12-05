@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed 27 inactive historical review scratch directories under `/data/ycfeng/tmp/codex-review`; recorded exact disk-space and open-file evidence. |
 | 2026-12-05 | Completed and source-validated Ticket01 CPU readiness, removed seven completed task scratch directories (352,935,936 allocated bytes), and verified publication at remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`. |
 | 2026-12-05 | Corrected stale Criterion7 wording and the Ticket01 CPU-readiness route; the independent readiness step can proceed without GPU approval. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
@@ -48,6 +49,8 @@ All paths below are under `task_memory/task_2026-11-12_megatron_trace_fidelity_m
 
 
 ### Criterion6 current-source audit and cleanup — 2026-12-05
+
+- A subsequent requested cleanup removed 27 inactive review scratch directories from `/data/ycfeng/tmp/codex-review`; the immediate filesystem available-space increase was 3,199,098,880 bytes. Process and `lsof` checks found no target references/open files. All registered and durable task evidence was preserved. See `test_report_2026-12-05_historical_review_scratch_cleanup.md`.
 
 - The fresh dual-interpreter plan-only output is 179,431 bytes with SHA-256 `843c0d92d0ae6de650705ec0e5dab5137c7ee937c4c03e4d964713946e42b413`; all75 source pins match and neither a plan nor submission receipt was written. This verifies preflight identity only.
 - The candidate schedule contains1,410 wave loops. No measured worker-runtime or output-storage upper bound is available, so Criterion6 remains FAILED/open and Criterion9 TODO/open.

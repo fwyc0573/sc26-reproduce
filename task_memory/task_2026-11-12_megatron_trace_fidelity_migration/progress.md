@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-05 | Removed 27 inactive historical review scratch directories after process/open-file checks; observed a 3,199,098,880-byte `/data` free-space increase and preserved durable task evidence. |
 | 2026-12-05 | Published the refreshed Criterion6 audit and task-history cleanup as `6452a1ad719877e38c97595d45345d6fde6f8324`; verified the remote development ref and unchanged main ref `f43a0510bf2468c615f53e0848041f63c1f74748`. |
 | 2026-12-05 | Refreshed Criterion6 plan-only identity (75/75 current pins), recorded cleanup of 173 historical Codex records; no GPU work was started. |
 | 2026-12-05 | Verified and removed seven completed task scratch directories (352,935,936 allocated bytes), published Ticket01 CPU readiness, and confirmed remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`; the main branch is unchanged. |
@@ -10368,3 +10369,11 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Decision boundary:** the user's2026-12-03 decision not to prepare another Track A capture/control remains in force. This continuation does not create a GPU plan, receipt, or new acquisition.
 
 - **Remote publication verified:** `git push origin HEAD:refs/heads/trace-fidelity-cp2-consolidation` published `6452a1ad719877e38c97595d45345d6fde6f8324`. `git ls-remote` returned the same development-branch SHA and left `origin/sc26-ae-functional` at `f43a0510bf2468c615f53e0848041f63c1f74748`.
+
+### 2026-12-05 — Historical review scratch cleanup
+
+- **Target identity:** the 27 removed directories were derived by intersecting UUIDs in the task-history deletions from commit `6452a1a` with exact direct children of `/data/ycfeng/tmp/codex-review`; no other temp directory was selected.
+- **Reference checks:** process command-line scan found no target UUID. `/proc` denied 114 fd directories, including 12 same-UID session/service processes; `lsof 4.93.2` scanned all 27 target subtrees and reported no open target files. Its warnings concerned unrelated `virtiofs` and `nsfs` mounts.
+- **Disk evidence:** before deletion the targets contained 38,558 directories and 219,689 files/links, totaling 2,411,923,717 logical bytes and 3,176,914,944 allocated bytes. The guarded deletion removed all 27 paths. `/data` available bytes rose by 3,199,098,880 during the operation; the parent now has309 direct directories, down from336.
+- **Preservation:** only the 27 historical review scratch directories under `/data/ycfeng/tmp/codex-review` were removed. The task worktree's readiness, source pins, registered inputs, measurements and durable history remain intact.
+- **Route:** Ticket05 remains7/9, Criterion6 FAILED/open and Criterion9 TODO/open. The 2026-12-03 no-additional-Track-A-capture/control decision remains effective; no GPU work or approval entry was added. Full evidence is in `test_report_2026-12-05_historical_review_scratch_cleanup.md` and `check_progress_2026-12-05_historical_review_scratch_cleanup.md`.
