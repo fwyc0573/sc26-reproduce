@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture and passed the focused CPU source/approval/budget checks; this does not add H800 transport, runtime/storage or spending evidence. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit and confirmed that retained `op1128a` pilot stores do not provide current formal inputs or Criterion6 evidence. |
 | 2026-12-06 | Recorded current-source Criterion6 plan parity and guarded cleanup of three validation outputs; the transport/runtime/storage evidence gap and Criterion9 TODO remain open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; Criterion6/9 and the no-new-capture boundary remain unchanged. |
@@ -471,3 +472,10 @@ This filesystem-only step preserved the task reports, source-bound readiness and
 - The two expected CP1 formal native-input stores are absent from that task root. The retained CP1 and CP2 `op1128a` stores are visible pilot artifacts only: 144 / 101,295,196,575 logical bytes and 1,822 / 252,522,766,167 logical bytes respectively, with two pilot steps and `formal_eligible=false` in both business records.
 - The current-source audit found 26 changed repository pins among 1,892 unique pilot pins. Pilot data remains preserved but cannot be used as formal current-source input.
 - Criterion6 remains FAILED/open because the plan-only parity result does not supply qualified 32 MiB transport, worker-runtime or current output-storage upper bounds. Criterion9 remains TODO/open; no GPU/RJob, cloud write/delete or approval entry was added. Evidence: `test_report_2026-12-06_remote_native_input_visibility_audit.md`.
+
+
+### CPU gate fixture repair and verification — 2026-12-06
+
+The relocated-checkout approval fixture was repaired after the red loop showed that `TRACE_PARSER` still pointed to the original worktree while `ROOT` had moved to the temporary checkout. The parser is now copied into the temporary checkout and rebound before the real recursive source walk runs. The production containment logic and approval/source-drift contract are unchanged.
+
+The repaired approval regression passed `2` nodes; selected P2P source/reopen checks passed `9` nodes; and staged-budget checks passed `9` nodes. The validation scratch was removed after exact ownership, containment, symlink, process-command-line, `/proc/*/fd` and `lsof` checks, releasing `18,907,136` allocated bytes. This does not establish the missing H800 transport, worker-runtime or output-storage evidence, so Criterion6 remains FAILED/open and Criterion9 remains TODO/open. Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`.

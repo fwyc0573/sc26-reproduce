@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Completed the CPU gate fixture repair and focused verification; source identity is now tested from a complete relocated checkout, while Criterion6/9 and Ticket01 evidence boundaries remain unchanged. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit: CP1 formal stores are absent, retained `op1128a` stores are pilot-only, and the CPU/source-only route remains open. |
 | 2026-12-06 | Recorded the dual-interpreter Criterion6 plan-only audit (75/75 source pins, 1,410 loops), guarded cleanup of its three temporary outputs, and the unchanged CPU-only gate boundary. |
 | 2026-12-05 | Recorded guarded empirical/transport scratch cleanup and its checkpoint; the CPU-only Criterion6/9 route and all task gates remain unchanged. |
@@ -690,3 +691,10 @@ The dependency graph and gates are unchanged: `05 -> {06, 07} -> 08 -> 04`; Tick
 - The current-source audit found 26 changed repository pins among 1,892 unique pilot pins. These stores remain historical pilot evidence and cannot be copied, relabeled, upgraded or used as formal current-source inputs.
 - Ticket01 remains TODO with fresh formal native inputs/qualification, formal replay and matched comparison open. Ticket05 remains 7/9, Criterion6 FAILED/open and Criterion9 TODO/open. The route remains CPU/source evidence preparation with no new GPU/RJob, cloud write/delete or approval entry.
 - Durable evidence is `test_report_2026-12-06_remote_native_input_visibility_audit.md`; the corresponding self-check is `check_progress_2026-12-06_remote_native_input_visibility_audit.md`.
+
+
+## CPU gate fixture repair and verification — 2026-12-06
+
+The source-bound approval regression initially failed because its relocated-checkout fixture copied the integration harness but omitted the path-loaded `megatron-sim-engine/src/core/megatron_trace.py` parser and left `TRACE_PARSER` bound to the original worktree. The fixture now copies and rebinds that parser under the temporary `ROOT`; the production source containment logic remains unchanged.
+
+The repaired red loop passed `2` nodes, the selected P2P source/reopen checks passed `9` nodes, and the complete staged-budget check passed `9` nodes. The test scratch root was then removed after ownership, direct-parent, symlink, process-command-line, `/proc/*/fd` and `lsof` checks. This verifies the CPU/source path only. Criterion6 still lacks qualified 32 MiB H800 transport, worker-runtime and current output-storage upper bounds; Criterion9 remains TODO/open; Ticket01 still lacks fresh formal native inputs/qualification, formal replay and matched comparison. Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; route check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.

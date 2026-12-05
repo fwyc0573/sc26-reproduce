@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture, passed the red loop plus 9 P2P and 9 staged-budget checks, removed 18,907,136 allocated bytes of test scratch, and preserved all hardware/approval gates. |
 | 2026-12-06 | Completed the read-only remote native-input visibility audit; confirmed missing CP1 formal stores, refused `op1128a` formal reuse, and kept Ticket01/Ticket05 gates unchanged. |
 | 2026-12-06 | Completed and recorded the current-source Criterion6 plan-only audit under Python 3.10.6 and 3.12.13; cleaned three unreferenced temporary outputs and preserved Criterion6 FAILED/open and Criterion9 TODO/open. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
@@ -10454,3 +10455,13 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Pilot provenance preserved:** CP1 `op1128a` has 144 files / 101,295,196,575 logical bytes and CP2 `op1128a` has 1,822 files / 252,522,766,167 logical bytes. Both business records state `pilot_steps=2`, completed execution, qualified operands and `formal_eligible=false`; both bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`.
 - **Formal-reuse refusal confirmed:** 26 repository hashes differ among 1,892 unique pilot pins under the current source tree. The pilot stores remain valid historical pilot evidence but cannot be copied, relabeled or upgraded into formal current-source inputs.
 - **Status and route:** Ticket01 remains TODO; Ticket05 remains 7/9 with Criterion6 FAILED/open and Criterion9 TODO/open; no GPU/RJob, cloud write/delete, approval change or new capture/control occurred. Evidence is `test_report_2026-12-06_remote_native_input_visibility_audit.md`; the self-check is `check_progress_2026-12-06_remote_native_input_visibility_audit.md`.
+
+
+### 2026-12-06 — CPU gate fixture repair, verification and cleanup
+
+- **Reproduced and diagnosed:** the two `test_approvals_advance_without_rebinding_frozen_originals` nodes failed with `Source escapes local checkout` because the fixture relocated `ROOT` without relocating the path-loaded `TRACE_PARSER`. The production containment check was correct; the fixture was incomplete.
+- **Repair:** the test now copies `megatron-sim-engine/src/core/megatron_trace.py` into the temporary checkout and rebinds `submit.timing.TRACE_PARSER` after saving the original path. No production source behavior changed.
+- **Verification:** the original red loop passed `2` tests in `24.07s`; the selected P2P source/reopen checks passed `9` tests in `8.53s`; `test_target_timing_budget.py` passed `9` tests in `0.18s`; `git diff --check` passed. The initial missing-`--basetemp` parent setup issue was corrected before these final runs.
+- **Cleanup:** guarded removal of `/data/ycfeng/tmp/trace-fidelity-cpu-gates-20261206` found no external command-line, `/proc/*/fd` or `lsof` references and removed `312` files, `37` directories and `16` symlinks: `18,200,377` logical bytes and `18,907,136` allocated bytes. The first checker self-matched its target argument and deleted nothing; the second checker excluded itself and completed safely.
+- **Status:** this is CPU/mock/source verification only. Ticket05 remains `7/9`; Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and Ticket01 still needs fresh formal native inputs/qualification, formal replay and matched comparison. No GPU/RJob, cloud write/delete, approval change, threshold change or main-branch update occurred.
+- **Evidence:** `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; self-check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.

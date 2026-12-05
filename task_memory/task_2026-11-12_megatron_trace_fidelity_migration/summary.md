@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-06 | Archived the CPU gate fixture repair, 2+9+9 passing checks, guarded removal of 18,907,136 allocated bytes, and the unchanged 7/9, Criterion6/9 and Ticket01 limits. |
 | 2026-12-06 | Archived the remote native-input visibility audit: missing CP1 formal stores and pilot-only `op1128a` provenance are confirmed; no hardware or approval status changed. |
 | 2026-12-06 | Archived the dual-interpreter Criterion6 source audit and exact temporary-output cleanup; no hardware or approval status changed. |
 | 2026-12-05 | Recorded guarded removal of 37 completed empirical and transport scratch targets; released 2,462,998,528 allocated bytes and preserved durable evidence and the CPU-only route. |
@@ -186,3 +187,11 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - The retained CP1 and CP2 `op1128a` pilot stores remain visible at 144 files / 101,295,196,575 logical bytes and 1,822 files / 252,522,766,167 logical bytes. Their business records bind target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, report two pilot steps and `formal_eligible=false`.
 - The current-source audit found 26 changed repository pins among 1,892 unique pilot pins. Formal reuse is refused; fresh current-source formal inputs remain required.
 - Ticket01 is still in progress, Ticket05 remains 7/9, Criterion6 is FAILED/open and Criterion9 is TODO/open. No GPU/RJob, cloud write/delete, approval change or new capture/control occurred. Full evidence is in `test_report_2026-12-06_remote_native_input_visibility_audit.md`.
+
+
+### CPU gate fixture repair and verification — 2026-12-06
+
+- The source-bound approval fixture now relocates and rebinds the path-loaded `TRACE_PARSER` together with the temporary `ROOT`. The original red loop passed `2` tests in `24.07s`; selected P2P source/reopen checks passed `9` tests in `8.53s`; staged-budget checks passed `9` tests in `0.18s`.
+- The first cleanup checker self-matched its command-line target and performed no deletion. A guarded `/tmp` checker then found no external process, descriptor or `lsof` references and removed `312` files, `37` directories and `16` symlinks, releasing `18,907,136` allocated bytes.
+- This is CPU/mock/source evidence only. Ticket05 remains `7/9`, Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and Ticket01 still needs fresh formal native inputs/qualification, formal replay and matched comparison. No GPU/RJob, cloud write/delete, approval change or main-branch update occurred.
+- Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; self-check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.

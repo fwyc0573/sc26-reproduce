@@ -3276,12 +3276,18 @@ def test_approvals_advance_without_rebinding_frozen_originals(tmp_path, monkeypa
     for path in H.glob('*.py'):
         shutil.copyfile(path, src / path.name)
     monkeypatch.setattr(submit, 'HERE', src)
+    original_root = submit.timing.ROOT
+    original_trace_parser = submit.timing.TRACE_PARSER
     monkeypatch.setattr(submit.timing, '__file__', str(src / 'target_dense_timing_matrix.py'))
-    harness = Path(__file__).resolve().relative_to(submit.timing.ROOT)
+    harness = Path(__file__).resolve().relative_to(original_root)
     for rel in (harness, Path('tests/performance/analyze_nsys_cmd_kernel_breakdown.py')):
         (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(submit.timing.ROOT / rel, tmp_path / rel)
+        shutil.copyfile(original_root / rel, tmp_path / rel)
+    relocated_trace_parser = tmp_path / original_trace_parser.relative_to(original_root)
+    relocated_trace_parser.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(original_trace_parser, relocated_trace_parser)
     monkeypatch.setattr(submit.timing, 'ROOT', tmp_path)
+    monkeypatch.setattr(submit.timing, 'TRACE_PARSER', relocated_trace_parser)
     registry = src / 't05_spending_approvals.py'
 
     def install_registry(bounds):
