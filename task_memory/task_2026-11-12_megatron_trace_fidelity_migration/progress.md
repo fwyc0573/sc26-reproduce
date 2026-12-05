@@ -4,7 +4,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-05 | Verified and removed seven completed task scratch directories (352,935,936 allocated bytes), published Ticket01 CPU readiness status, and prepared a fast-forward GitHub progress push. |
+| 2026-12-05 | Verified and removed seven completed task scratch directories (352,935,936 allocated bytes), published Ticket01 CPU readiness, and confirmed remote commit `70856085c96341fe7ec1d612eea6f8de37eb09ba`; the main branch is unchanged. |
 | 2026-12-05 | Re-ran the focused Criterion7 failed-certificate refusal after resumption; 1 passed and the failed physical-clock evidence remains explicit. |
 | 2026-12-05 | Criterion7 software contract passed after failed-clock-certificate refusal regression; audited Criterion6 CPU preflight identity and retained its failed hardware status. Ticket05 is 7/9. |
 | 2026-12-05 | Completed the r7 target-first Criterion2 harness refresh: 581 passed with 0 failures, errors or skips; Criterion2 is PASS and Ticket05 is 6/9 verified. |
@@ -10355,3 +10355,4 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Route correction:** the previous current-state paragraph still called Ticket01 CPU readiness the next task after that readiness had passed. This checkpoint updates `plan.md`, `summary.md` and `tickets/01-dense-te-control.md`; the Ticket01 ticket remains in progress because native inputs/qualification, formal replay and the matched report are open. Criterion6 resource/time/storage preparation is now the next CPU frontier; GPU submission remains unauthorized.
 - **Working-tree boundary:** pre-existing `codex-*` deletions and ten previously untracked paths were preserved and excluded from this checkpoint. Only this step's readiness records, case registry change, report and task records will be committed.
 - **Self-check:** `check_progress_2026-12-05_ticket01_readiness_and_cleanup.md` records the ticket status, confirms no active drift, identifies and corrects the stale current-state wording (S5), and routes next to the CPU-only Criterion6 resource/time/storage proposal.
+- **GitHub publication:** commit `70856085c96341fe7ec1d612eea6f8de37eb09ba` was pushed normally to `origin/trace-fidelity-cp2-consolidation`; `git ls-remote` returned the same SHA. `origin/sc26-ae-functional` remained `f43a0510bf2468c615f53e0848041f63c1f74748`.
