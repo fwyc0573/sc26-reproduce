@@ -123,3 +123,12 @@ Held slack dominates94/96 endpoints. The conditional mixed envelope8,156–121,7
 **Historical stop disposition (2026-12-03):** retain the then-current measurement contract, original negatives and5/9 status. Any adoption of a conditional model bound requires a separate contract decision with justified clock assumptions. No new control, capture, threshold or approval entry followed from that diagnosis. A's deferral and `05 -> {06,07} -> 08 -> 04` remained. The later r7 harness supersedes the historical Criterion2 status; Criteria6,7,9 and formal end-to-end acceptance remain open.
 
 The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e0848041f63c1f74748`. Private credentials, raw scratch logs, `codex-*` directories, `*cold1*` artifacts and unrelated files are excluded from closure packaging. The unrelated personal Pending job is untouched.
+
+
+### OP1128A source identity audit — 2026-12-05
+
+- Audited the 18 retained CP1/CP2 `op1128a` records against target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268` and the current worktree.
+- The pilot records are internally valid for their declared two-step purpose: native and qualification owners succeeded, source paths are present, and both cases remain `formal_eligible=false`.
+- All 1892 pinned paths exist, but 26 repository source hashes changed after the pilot. The current source-bound consumer must therefore refuse formal replay reuse; the pilot is preserved as historical evidence.
+- No cloud, GPU/RJob, acceptance timing, simulator, approval registry, or source code was changed. Criterion6 remains open for missing runtime/storage bounds and Criterion9 remains TODO.
+- Evidence: `test_report_2026-12-05_op1128a_source_identity_audit.md`.

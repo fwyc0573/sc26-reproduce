@@ -10388,3 +10388,11 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Preservation:** formal measurement inputs, source-bound readiness/receipt JSONs, registered plans/results, calibration negative evidence, current target runtime and task records remain intact. No bulk `/data/ycfeng/tmp` cleanup, GPU/RJob operation, approval change or main-branch change occurred.
 - **Verification:** no test suite was run because this step changed only protected filesystem scratch; the exact checks and acceptance results are in `test_report_2026-12-05_task_scratch_cleanup_followup.md`.
 - **Self-check:** `check_progress_2026-12-05_task_scratch_cleanup_followup.md` finds D1–D7 and S1–S6 clear. Ticket05 remains 7/9; Criterion6 is FAILED/open, Criterion9 is TODO/open, and the next route remains CPU/source preparation under the existing no-new-capture boundary.
+
+
+### 2026-12-05 — OP1128A source identity audit
+
+- **Completed — bounded provenance audit:** checked 18 retained `op1128a` records for `dense_te_cp1_s4096_pp4_det` and `dense_te_cp2_s4096_pp4_det` against target commit `685fb8bd970185e9ac3283fe32a5d6667bf4b268`. All records retain the two-step pilot scope and `formal_eligible=false`; native and qualification lifecycle checks pass.
+- **Current-source result:** all 1892 unique pinned paths exist locally, but 26 SHA-256 values differ from the pilot records. The changed set is entirely repository code (one `megatron/profiler` file and 25 `tests/integration/megatron_fidelity` files); no environment mismatch or missing source path was observed.
+- **Decision:** retain `op1128a` as valid pilot evidence and refuse formal replay reuse under the current source tree. Do not copy, relabel, or tolerance-adjust the pilot. A fresh source-bound 15-step native input/qualification identity remains required before formal Ticket01 work.
+- **Scope:** this audit performed no cloud read, GPU/RJob operation, formal timing opening, simulator run, or approval change. Criterion6 remains FAILED/open because worker-runtime and output-storage upper bounds are absent; Criterion9 remains TODO/open. Full evidence is in `test_report_2026-12-05_op1128a_source_identity_audit.md`.
