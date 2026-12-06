@@ -1,5 +1,12 @@
 # 04: CP4 ring with distinct peers
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-07 | Placed CP4 after the Phase M gate and long CP2 prediction; preserved its distinct-peer acceptance criteria. |
+
+
 **What to build:** the same dense case at four context-parallel ranks, world eight, which is the first
 configuration that can actually establish a general ring. At two ranks a rank's send peer and its
 receive peer are the same process, so a simulator that picks the wrong neighbour, models the ring as

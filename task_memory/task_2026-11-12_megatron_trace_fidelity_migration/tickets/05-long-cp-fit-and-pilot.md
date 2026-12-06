@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Split the active work into 05a fit/readiness and CPU admission, 05b one bounded H800 transport measurement, and 05c static staged budget admission; 05b is a direct dependency of Ticket08 only. |
 | 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture and passed the focused CPU source/approval/budget checks; this does not add H800 transport, runtime/storage or spending evidence. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit and confirmed that retained `op1128a` pilot stores do not provide current formal inputs or Criterion6 evidence. |
 | 2026-12-06 | Recorded current-source Criterion6 plan parity and guarded cleanup of three validation outputs; the transport/runtime/storage evidence gap and Criterion9 TODO remain open. |
@@ -47,6 +48,25 @@ GPU-minutes. It cannot establish that replay of that shape fits, that a price ca
 consumed, or that the predicted step is insensitive to what is still unknown. Those are the three
 things that must be true before the store is written.
 
+**Active decomposition and dependency contract (2026-12-07):**
+
+- **05a — fit/readiness and CPU admission:** retain the existing long-case fit screen, deterministic
+  qualification, source-bound readiness, replay allocation bounds and CPU contract checks. This work
+  establishes whether the named long cases are technically ready; it does not produce a formal H800
+  transport price.
+- **05b — bounded empirical CP2 P2P measurement:** run one `32 MiB` CP2 transport measurement on
+  `8 H800` GPUs, with a hard `20 minute` wall-clock limit, at most `3 H800-hours`, at most `20 GiB`
+  of retained storage, and at most one replacement when the platform itself fails. A business or data
+  failure does not trigger a blind retry. The result must preserve structured strict-probe, simultaneity
+  and uncertainty observations, including a truthful negative result when a gate is not met.
+- **05c — staged budget ledger and resource admission:** keep the static resource ledger, per-stage
+  limits, stop conditions and admission checks separate from the empirical transport result.
+
+The active graph is `MG -> {05a, 05c, 06, 07}`, then `05a + 05c + MG -> 05b`, and
+`{05b, 06, 07} -> 08`. Therefore 05b is a dependency of Ticket08 only; Ticket06 and Ticket07 do
+not wait for the 05b transport price. Across 05b, 06 and 07, active GPU use must remain at or below
+`TASK_GPU_LIMIT = 8`.
+
 **Three facts that make this ticket necessary, each verified on review `d682dd8d`:**
 
 - Single-GPU replay stages every receive for a step on device before compute. At 4096 that is
@@ -65,9 +85,12 @@ things that must be true before the store is written.
   acceptance can consume, independently of how busy the device turns out to be. Renaming the
   header passes the first guard and fails the second.
 
-**Blocked by:** None (can start immediately; the registration and contract work is CPU-only).
+**Active dependencies:** `MG` is required before formal Phase C resource execution. CPU/source
+  work in 05a and 05c may proceed within their own scope; 05b additionally requires 05a, 05c and
+  `MG`. Ticket06 and Ticket07 do not depend on 05b.
 
-**Status:** in-progress.
+**Status:** in-progress — 05a and 05c are active CPU/source work; 05b remains a separately bounded
+H800 measurement; the parent ticket is not complete until its applicable sub-ticket criteria are met.
 
 **Current contract, updated 2026-12-05:** the user selected **“按独立实测验收”** after explicit discussion. Compute<=5% and step<=10%, actual qualified measurements, all-rank/untrimmed protocol and freeze-before-held-out rules remain. Independent physical clock precision, complete mechanism classification and independently justified sensitivity width<=5% are not hard prerequisites for this empirical route; unknowns remain unknown and each GPU stage still needs explicit scope/resource approval. See `measurement_contract_proposal_2026-12-03.md`. **Current accounting is7/9 verified criteria (1/2/3/4/5/7/8), with Criterion6 FAILED/open and Criterion9 TODO/open.** Criterion3's empirical price software contract was revalidated on 2026-12-04. Criterion7's software contract passed on 2026-12-05: policy assumptions remain `ASSUMED`, host/device domains stay separate, policies are frozen before held-out validation, and failed clock certificates are refused. The physical calibration remains failed/unknown and is retained as evidence; this Criterion7 software pass does not claim a portable physical clock bound, H800 transport price or formal accuracy result. The requested cleanup on 2026-12-05 also removed 27 inactive historical review scratch directories; the measured `/data` available-space increase was 3,199,098,880 bytes (see `test_report_2026-12-05_historical_review_scratch_cleanup.md`). The earlier rationale and dated evidence below are historical where they describe superseded prerequisites. The fresh 2026-12-05 Criterion6 plan-only audit matches across Python3.10.6 and3.12.13, validates75/75 current source pins, and creates no registered plan or receipt; its output hash is `843c0d92d0ae6de650705ec0e5dab5137c7ee937c4c03e4d964713946e42b413`. This establishes source identity only. Runtime/storage caps remain unsupported by measurement, and the user’s2026-12-03 decision against further Track A capture/control preparation remains effective.
 

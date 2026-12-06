@@ -4,8 +4,31 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Recorded consensus deferrals: full-size distributed Stage A/P6A comparison, small-size slowdown injection, and final P7 skill closure remain outside the current gates. |
 | 2026-11-26 | Added: released evidence is bound to the absolute path of the checkout that produced it. |
 | 2026-11-25 | First record: context-parallel extensions deliberately left out of the planned `p2p` spine. |
+
+## Deferred after the 2026-12-07 consensus
+
+The following work is explicitly outside the active Wave 0-4 route and must not be used as an
+implicit dependency for Phase M or the first Phase C CP cases:
+
+- Full-size distributed Stage A/P6A real-reference comparison for `gpt175b` and `qwen3_a30b`.
+  B.4 one-GPU fake capture plus offline simulator consumption is required in Phase M, but it is
+  labelled functional/offline smoke evidence and does not establish distributed timing fidelity.
+- Small-size slowdown injection. The Phase M overlap contract is validated with the existing native
+  bucket layout, simulator overlap scheduling, and the `5%`/`10%` acceptance semantics; a new
+  slowdown asset is not fabricated to close that gate.
+- Final P7 skill closure and completion archive. The migration experience can be recorded during the
+  waves, but the final skill package waits for the Phase M gate, MG source freeze, Phase C CP1/CP2
+  evidence, and CP4 result.
+- The CP extensions already described below: CP with gradient overlap, CP combined with sequence
+  parallelism, Qwen MoE at CP2, alternative communication types, hierarchical or cross-node CP,
+  distributed optimizer behavior, and dynamic context parallelism. Each requires its own case
+  identity, source closure, and qualification decision.
+
+These are deferrals, not failures. They do not change the required five-case Phase M baseline or the
+long CP1/CP2/CP4 route.
 
 ## Context-parallel extensions beyond the `p2p` spine
 

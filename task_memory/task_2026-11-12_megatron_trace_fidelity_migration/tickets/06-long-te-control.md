@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Rebased the dependency on `MG` and this ticket's own readiness/budget prerequisites; Ticket01 is historical and 05b is not a blocker. |
 | 2026-12-03 | Applied the approved empirical contract and reopened price-contract verification; all-rank control evidence and thresholds remain unchanged. |
 | 2026-12-03 | Corrected the blocker description after Criterion5 acceptance: allocation-v1 registration is complete; the final spending decision remains open. |
 
@@ -34,16 +35,12 @@ position table so the comparison is clean. It is diagnostic only. It is **not** 
 same-global-job control, because equal local tokens do not mean equal work: a context-parallel query
 also consumes remote keys, applies corrections, and waits on a peer.
 
-**Blocked by:**05's revised empirical preparation and applicable staged resource approval:
-real32MiB transport evidence, explicit price/method/policy contracts and their software verification
-remain pending. Fit, deterministic qualification and allocation-v1 evidence remain accepted within
-their original scope. Physical clock/mechanism certification and a proved<=5% sensitivity width are
-not hard prerequisites on the approved route; their historical failures/unknowns are not passes.
-The new claim is agreement with declared launch-attributed GPU-active and matched unprofiled native
-step observables, not independently certified physical endpoint accuracy. Freeze this control's
-method and predictions before opening its native acceptance values, just as for CP2.
+**Blocked by:** `MG` (the Phase M legacy gate and shared source freeze), plus this ticket's own
+source/readiness prerequisites and its separately staged resource budget. It does not depend on 05b
+and does not wait for the CP2 transport price. The control's method and predictions must be frozen
+before its native acceptance values are opened.
 
-**Status:** blocked
+**Status:** blocked pending `MG` and the ticket's own readiness/budget prerequisites.
 
 - [ ] The long control case is captured, qualified and replayed end to end: fifteen-step native
       operand recording, CPU qualification of every initial state, pipeline boundary, reduction

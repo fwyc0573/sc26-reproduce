@@ -1,5 +1,12 @@
 # 03: CP2 operands qualified and compared
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-07 | Closed the ticket as a scoped short-sequence pilot/history item and transferred long criteria 4-8 to Tickets06-08. |
+
+
 **What to build:** the numerical result for the two-rank context-parallel case. Single-GPU replay must
 receive the same values the native run exchanged, the matched-work audit must accept the
 context-parallel shape, and the per-rank comparison must be published and either pass its thresholds
@@ -86,7 +93,8 @@ Decisions after the first real diagnostic profile (`codex-review` `0cc4bf8d`, ve
   it is relied on, and one verified lane overlap falsifies the serial sum.
 - No budget is frozen from GPU-active unions. No factor is fitted to native durations.
 
-**Blocked by:** 02, and 01's published measurement.
+**Active dependency:** none for the retained short-context historical record. Its long-shape
+criteria are superseded by Tickets06–08 and start after `MG`; it does not depend on or block Ticket01.
 
 **Status:** narrowed to the short-context record on 2026-11-26. Criteria 1, 2 and 3 are closed with
 formal H800 evidence: fifteen-step recording, CPU qualification and four full-window strict replays

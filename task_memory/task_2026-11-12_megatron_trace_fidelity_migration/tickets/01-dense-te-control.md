@@ -4,16 +4,17 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-07 | Superseded by the Phase M to Phase C topology: retain only the short `seq=256` result as historical/regression evidence; formal long-shape CP1 control is owned by Ticket06, and this ticket has no downstream blocking edge. |
 | 2026-12-06 | Confirmed through the read-only remote task-root audit that CP1 formal native-input stores are absent; retained `op1128a` pilot stores cannot satisfy the fresh formal-input requirement. |
 | 2026-12-05 | Completed source-bound CPU readiness for the short case and six PP4 cases; formal replay, fresh native inputs and matched comparison remain open. |
 | 2026-12-05 | Reconciled the partial CPU preparation: dataset/cache and local runtime checks passed, while source-bound readiness needs a fresh publication under new evidence identities; this can proceed without GPU allocation. |
 | 2026-12-03 | Corrected current readiness using the recorded input deletion, missing flag qualification and changed source pins; the remaining short regression requires fresh inputs. |
 
-**What to build:** a registered dense case that trains through Transformer Engine attention instead of
-the local implementation, at one context-parallel rank, and goes the whole way through native capture,
-trace, simulator replay and comparison. Context parallelism is unreachable without Transformer
-Engine, so every later ticket's error is only attributable if a Transformer Engine case at the same
-shape has already been measured on its own.
+**Historical scope only:** this ticket records the short `seq=256` Transformer Engine control at
+`CP=1` for historical and regression evidence. It is superseded as the formal control for the long
+context-parallel work. The formal long-shape CP1 control is owned by Ticket06. The deleted short `447`
+GiB store is not recreated or promoted, and this ticket does not block Ticket03, Ticket06, Ticket07,
+or Ticket08.
 
 The case is dense, BF16, causal, one tensor-parallel rank, two pipeline stages, one expert-parallel
 rank, one data-parallel rank, no sequence parallelism, no distributed optimizer and no gradient
@@ -28,19 +29,23 @@ stage, and cannot exhibit same-stage waiting by construction. It therefore does 
 context-parallel tickets can pass: two context-parallel ranks are the first shape here in which two
 ranks of one stage wait on each other inside attention, and that risk is first measured in ticket 03.
 
-The ticket has two parts with different dependants. Registration and CPU qualification unblock
-ticket 02. The measured report is what ticket 03 needs for attribution.
+The historical ticket once described registration, CPU qualification and a measured report as
+inputs to Tickets02 and03. That dependency wording is superseded. Those records remain historical
+context only; the active long-shape route starts from the Phase M gate and uses Ticket06/07/08 for its
+formal control, qualification and prediction criteria.
 
-**Blocked by:** None (can start immediately).
+**Active dependency:** none. This superseded ticket has no downstream blocking edge.
 
-**Status:** in-progress — registration, the 2026-11-25 native operand capture (`exp-1125-163445-719031`), operand qualification and native timing are recorded. Fresh source-bound CPU readiness passed on 2026-12-05. Formal simulator replay and the matched numerical report remain open.
+**Status:** superseded — retain the short `seq=256` registration, CPU preparation, receipts and
+historical evidence for regression and attribution context. Do not schedule new formal capture, replay or
+matched numerical work under this ticket.
 
-**Current prerequisite state,2026-12-06:** the retained November27 cleanup record reports deletion of this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now required by replay, so fresh native inputs and qualification remain necessary. The December5 source-bound CPU readiness is complete as documented below; it does not restore the deleted store or replace that qualification. See `ticket01_replay_prerequisites_2026-12-03.md`. This regression remains off the long-case critical path. A new capture budget is not approved; the old replay-only allowance excludes that additional cost.
+**Historical prerequisite state,2026-12-06:** the retained November27 cleanup record reports deletion of this case's447-GiB native operand store. Its old qualification lacks the dataloader flag send now required by replay, so fresh native inputs and qualification remain necessary. The December5 source-bound CPU readiness is complete as documented below; it does not restore the deleted store or replace that qualification. See `ticket01_replay_prerequisites_2026-12-03.md`. This regression remains off the long-case critical path. A new capture budget is not approved; the old replay-only allowance excludes that additional cost.
 
 
 **Remote visibility audit,2026-12-06:** the personal cloud task root does not contain either expected CP1 formal native-input store (`target_dense_te_cp1_native_inputs_20261125cp1inputs` or `target_dense_te_cp1_native_inputs_20261126cp1formal4`). The retained CP1/CP2 `op1128a` stores are two-step pilot artifacts with `formal_eligible=false`, and 26 of 1,892 unique pilot source pins differ from the current tree. They remain historical evidence and cannot satisfy this ticket's fresh formal-input, qualification or replay requirements. Evidence: `test_report_2026-12-06_remote_native_input_visibility_audit.md`.
 
-**CPU readiness completed,2026-12-05:** after registering native marker `20261205cp1`, operand identity
+**Historical CPU readiness,2026-12-05:** after registering native marker `20261205cp1`, operand identity
 `20261205cp1operands` and readiness identity `20261205cp1readiness`, the existing
 `prepare_target_dense_overlap_timing_cpu.py --case dense_te_cp1` path passed and published source-bound
 records. The short case and six PP4 cases have14 independently verified readiness/receipt records
@@ -71,10 +76,11 @@ consumer needs it.
 - [x] The case is registered with its own name, its own evidence paths and a context-parallel
       dimension of one; no existing case's configuration, evidence identity, coarse operation counts
       or published results change.
-- [x] Native capture runs on its own fresh evidence and the resolved configuration is read back from
-      the run rather than assumed: Transformer Engine attention actually selected, sequence
-      parallelism actually off, one context-parallel rank.
-- [ ] The trace replays through the formal simulator entry point and the step simulates to
+- [x] Historical native capture and resolved configuration evidence record Transformer Engine
+      attention, sequence parallelism off, and one context-parallel rank.
+- [ ] Historical formal replay was never completed; this remains an open historical regression
+      item and is not an active prerequisite for the long CP route. The trace replays through the formal
+      simulator entry point and the step simulates to
       completion, with the pipeline payload bytes matching between native send, native receive and
       the simulator.
 - [ ] The matched per-rank numerical report is published for every rank and repetition under the

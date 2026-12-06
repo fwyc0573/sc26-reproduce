@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
 | 2026-12-06 | Completed the CPU gate fixture repair and focused verification; source identity is now tested from a complete relocated checkout, while Criterion6/9 and Ticket01 evidence boundaries remain unchanged. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit: CP1 formal stores are absent, retained `op1128a` stores are pilot-only, and the CPU/source-only route remains open. |
 | 2026-12-06 | Recorded the dual-interpreter Criterion6 plan-only audit (75/75 source pins, 1,410 loops), guarded cleanup of its three temporary outputs, and the unchanged CPU-only gate boundary. |
@@ -147,7 +148,133 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Current execution — 2026-12-05 continuous ticket completion
+## Authoritative execution plan after the 2026-12-07 consensus
+
+This section is the active plan. Older integration sections below are preserved as historical
+execution snapshots and do not define the current dependency graph.
+
+### Goal and gates
+
+The migration has two gates in order:
+
+1. **Phase M:** prove that the existing simulation contract still works on the pinned
+   Megatron-Core `core_v0.20.0` source with CP disabled. This establishes the migrated baseline for
+   DP, EP, PP, and TP before any CP-specific claim.
+2. **Phase C:** add and validate CP on top of the frozen Phase M source. CP capture/hijack and
+   simulator-engine behavior are admitted only after MG closes the legacy baseline and freezes the
+   shared source closure.
+
+Every formal comparison keeps the existing per-case/per-rank thresholds: compute total and
+forward/backward/optimizer compute each at most `5%` relative error, and simulated end-to-end step
+time at most `10%`. A measured failure remains a result with RCA.
+
+### Wave 0: documentation and ticket topology
+
+Update only the task records needed to make the two-stage plan executable. Record D1-D5, close the
+stale Ticket01 dependency edges, narrow Ticket03 to its short historical scope, split Ticket05 into
+05a/05b/05c, and mark the deferred work explicitly. Do not change code or evidence in this wave.
+
+### Wave 1: CPU/source preparation and shared-code fixes
+
+Resolve the four blockers identified by the converged reviews before the shared source freeze:
+
+- support and validate `H800_SXM` empirical exports while rejecting CPU-contract and synthetic
+  fixtures as formal H800 evidence; make the analyzer disclose failed strict probes and uncertainty
+  under `empirical-launch-active-v1`;
+- register `allocation-v1` per-unit bounds for all five Phase M cases and route non-CP cases away
+  from CP operand-pilot receipts; define overlap residual policies when native traces show residuals;
+- preserve `TASK_GPU_LIMIT = 8` and add orchestration that never exceeds eight active GPUs; and
+- add bounded offline simulator consumption for B.4 full-size single-GPU fake stage traces, labelled
+  `single_gpu_fake_capture_stage_replicated_offline_sim_smoke` with `formal_timing_fidelity = false`.
+
+Run focused CPU tests and static source-identity checks for each package. Commit Wave 1 separately
+from Wave 0.
+
+### Wave 2: Phase M formal validation
+
+Phase M is pinned to `core_v0.20.0 @ 685fb8bd970185e9ac3283fe32a5d6667bf4b268`, with CP disabled,
+and must cover exactly these five cases:
+
+- `dense`
+- `expert_replicas`
+- `tensor_parallel`
+- `dense_overlap`
+- `expert_replicas_overlap`
+
+M1 through M4 are the acceptance slices:
+
+- **M1 — capture and identity:** capture/hijack behavior, resolved runtime/source identity, source
+  hashes, and CP-disabled case resolution.
+- **M2 — communication metadata:** DP/EP/PP/TP group membership, operation metadata, per-unit
+  `allocation-v1` registration, and native bucket layout for both default and overlap cases.
+- **M3 — replay and matched execution:** CPU qualification, strict replay, native/fake matched
+  execution, and complete-rank checks under the existing `5%`/`10%` protocol.
+- **M4 — simulator and B.4:** simulator replay for all five cases, default and overlap scheduling,
+  independent Phase M gate report, plus one-GPU fake capture and offline simulator consumption for
+  full-size `gpt175b` and `qwen3_a30b`.
+
+`dense_overlap` and `expert_replicas_overlap` are must-have Phase M contracts. They must not be
+silently excluded because the CP phase uses gradient-reduce overlap disabled.
+
+### MG — Phase M legacy gate and shared source freeze
+
+MG closes only when M1-M4 have independent evidence, all five cases have source-bound identity and
+complete acceptance results, overlap uses `allocation-v1` without cleanpolicy truncation, and the B.4
+offline smoke is explicitly scoped as functional evidence. MG then freezes the shared source hashes
+used by Phase C. Any source-hash-bound formal capture after MG must use that frozen closure.
+
+### Wave 3: Phase C formal CP acquisition
+
+After MG, prepare the CP line:
+
+- **05a** continues fit/readiness and CPU admission.
+- **05c** produces the static staged budget ledger and resource admission.
+- **05b** performs one bounded `32 MiB` CP2 P2P empirical measurement on `8 H800` GPUs only after
+  the shared source freeze. Its limits are `20 minutes`, `3 H800-hours`, `20 GiB` storage, and at
+  most one platform-failure replacement. It blocks Ticket08 only.
+- **06** owns the formal long CP1 control after MG and its own budget prerequisites.
+- **07** owns formal long CP2 qualification after MG and its own budget prerequisites; it does not
+  wait for 05b.
+
+The active GPU total across 05b, 06, and 07 must stay at or below eight. Schedule them exclusively
+or use smaller jobs whose aggregate active allocation remains within the ceiling.
+
+### Wave 4: prediction, CP4, skills, and archive
+
+After 05b, 06, and 07 provide their own required evidence, Ticket08 freezes prices and predictions,
+opens the matched long CP2 comparison, and records pass or diagnosed failure. Ticket04 then validates
+CP4 distinct-peer behavior on the accepted route. Final P7 skill closure and the English archive wait
+until all required Phase M and Phase C evidence is complete.
+
+### Active dependency graph
+
+```text
+P3/P4 prerequisite
+    -> M1/M2/M3/M4
+    -> MG
+    -> {05a, 05c, 06, 07}
+    -> 05b (after 05a/05c and MG)
+    -> {05b, 06, 07} -> 08 -> 04
+```
+
+The graph shows technical eligibility. The eight-GPU ceiling separately constrains scheduling.
+Ticket01 and Ticket03 are historical short-context records and have no active edge into 02, 06, 07,
+or 08. Ticket02 is a Phase C structural CP ticket; its historical completion does not replace the
+Phase M gate.
+
+### Cross-cutting D1 rule
+
+Qwen3 MoE Q6 remains `FAIL` with RCA. Repair the orphan optimizer-step identity and diagnose host
+inflation before rerunning affected cases; use at most two root-cause repair rounds, preserve the
+existing thresholds, and never hide the failure with a factor or tolerance change.
+
+### Explicit deferrals
+
+Full-size distributed Stage A/P6A real-reference comparison, small-size slowdown injection, and
+final P7 skill closure remain deferred until the Phase M and Phase C gates above are complete. The
+long-lived CP extensions in `future.md` remain deferred unless a later scope decision opens them.
+
+## Historical execution snapshot — 2026-12-05 continuous ticket completion
 
 **Current user instruction:** continue through the tickets and push verified progress to the authorized `origin` development branch. Preserve the accepted 5% compute / 10% step targets, historical negative evidence, and staged GPU approval boundary.
 
@@ -313,7 +440,7 @@ Full-size CPU configuration admission covers8 GPT-175B and32 Qwen representative
 
 Execution worktree: `trace-fidelity-core020-port`, recovered HEAD `230c221`. Read [resume checkpoint](check_progress_2026-11-17_resume.md) and [verification report](test_report_2026-11-17_resume_checkpoint.md) first. Both CPU readers from1117ah have failed; live platform state is Stopped/RJobFailed, saved containers exit1. Their receipt freeze_released flags remain false, pending independent identity/release verification. Target Qwen native is Succeeded. Next is CPU reduction RCA, followed by qualified strict fake; do not wait on historical Running text below. All earlier frontier paragraphs are historical snapshots.
 
-## Current Scope
+## Historical scope snapshot (superseded by the authoritative plan above)
 
 The user confirmed “continue” after the concrete B-stage direction was shared. The interview is complete; measurement diagnosis and migration validation are in progress. No tickets were requested.
 
@@ -346,7 +473,7 @@ Historical Dense checkpoint1115bb (superseded by current frontier and completed1
 
 Historical P5b checkpoint1115ix, November15,2026: native Dense publication and CPU input qualification are complete and independently released. Rank0 strictfake isRunning as exp-1115-072942-375493/owner57413 after unchanged source preflight;1663sources frozen, CUDA arithmetic/state remains unqualified. Target Qwen native8GPU still waits for oldDense1GPU resource release. The subsequently completed target communication measurement is recorded in1115jj; do not resubmit that completed benchmark. OldDense4294 remainsRunning with366frozen sources; preserve its inputs and source paths. P4 corrected default analytical thirty-step comparison independently passes every sample<=10%, aggregate1.376305180% and worst7.728178859%; originaldefault15.589188%/rawforward7.121256% remain baseline failure evidence. Compute/overlap/targetfullfake/B/A/P7 acceptance remains unfinished.
 
-## Dependencies
+## Historical dependencies (superseded by the authoritative plan above)
 
 The target group bootstrap and native input/work audit depend on P5a and the qualified target runtime, so they can advance while Dense P3/P4 captures run. It changes no source read by that GPU job. The final capture port still incorporates verified P4 timer and communication corrections before P6B acceptance. The implementation dependency is therefore {P3/P4 correction, P5b group bootstrap} -> P5b capture/communication integration -> P6B -> separately scoped P6A -> P7. This scheduling refinement changes no user decision or acceptance criterion.
 

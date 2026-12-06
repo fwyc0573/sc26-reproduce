@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-07 | Made the active dependency explicit: Ticket08 requires 05b, 06 and 07; Ticket01 has no blocking edge. |
 | 2026-12-03 | Applied the approved empirical acceptance claim while retaining all numerical thresholds, coverage, independence and diagnosed-failure requirements. |
 
 **What to build:** the actual numerical answer the user asked for — a simulated per-rank compute cost
@@ -37,15 +38,17 @@ control already failed exactly here, with 7.931 ms of native backward overlap ag
 replay and an active-time error above 10%. That is a demonstrated mechanism in a different case, not
 a measurement of this one.
 
-**Blocked by:** 06, 07, and a working formal price admission from 05.
+**Blocked by:** 05b, 06 and 07. Ticket05's 05a/05c work is upstream of 05b, while 05b is the
+only Ticket05 sub-ticket that directly blocks this prediction ticket. Ticket01 is historical and has
+no blocking edge.
 
-**Status:** blocked
+**Status:** blocked pending 05b, 06 and 07.
 
 **Approved contract,2026-12-03:** numerical agreement is against the declared launch-attributed
 GPU-active and matched unprofiled native step observables; it does not establish independently bounded
-physical endpoint accuracy. Clock/mechanism/sensitivity unknowns remain explicit. Ticket05 must
-implement the empirical price/admission contract and obtain the applicable staged budget; approval
-of that route alone supplies neither prices nor a formal pass. The old1000ns failure is retained.
+physical endpoint accuracy. Clock/mechanism/sensitivity unknowns remain explicit. Ticket05b must supply the bounded empirical price/admission result and the applicable staged budget;
+that result alone supplies neither the long control nor the CP2 qualification needed for this ticket.
+The old1000ns failure is retained.
 
 - [ ] Role service, host issue and release policy assumptions and the exclusion ranges are bound
       to the operand-qualified replay and declared observables. Pool prices on5–9 and test on10–14;

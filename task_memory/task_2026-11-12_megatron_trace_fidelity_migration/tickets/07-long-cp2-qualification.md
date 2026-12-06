@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-07 | Rebased the dependency on `MG` and this ticket's own readiness/budget prerequisites; Ticket01 is historical and 05b is not a blocker. |
 | 2026-12-03 | Bound the blocker and sealed-native requirement to the approved empirical route; preserved exact all-eight-rank qualification and transferred containment. |
 
 **What to build:** the structural and arithmetic foundation of the long-sequence two-rank result.
@@ -45,11 +46,13 @@ The native timing reference is collected and sealed in this ticket, because the 
 planner needs that release. Its acceptance values are not read while prices are being chosen; that
 separation is what makes the next ticket's comparison meaningful.
 
-**Blocked by:**05's revised empirical preparation and the separately approved budget for this
-stage. The2026-12-03 contract decision removes physical-clock/complete-mechanism and bounded-width
-prerequisites only for the empirical route; it does not waive any source, operand, containment or
-strict numerical criterion below. The native values stay sealed until method, prices, assumptions
-and predictions are frozen; merely validating prices before comparison is insufficient.
+**Blocked by:** `MG` (the Phase M legacy gate and shared source freeze), plus this ticket's own
+source, operand-readiness, containment and separately staged budget prerequisites. It does not depend
+on 05b and does not wait for the CP2 transport price. The 2026-12-03 empirical contract decision
+removes physical-clock/complete-mechanism and bounded-width prerequisites only for the empirical route;
+it does not waive any source, operand, containment or strict numerical criterion below. The native
+values stay sealed until method, prices, assumptions and predictions are frozen; merely validating
+prices before comparison is insufficient.
 
 Relaxed 2026-11-26 on review `b84469c3` finding F005: this ticket previously also waited on 06's
 measured control, which is not a dependency of anything it does. Qualification reads this case's own
@@ -58,7 +61,7 @@ required by ticket 08, for the comparison and the attribution, and ticket 08 sti
 without it. Whether the two expensive allocations are nonetheless run one after the other is a
 submission-time scheduling choice inside the shared quota, not a precondition recorded here.
 
-**Status:** blocked
+**Status:** blocked pending `MG` and this ticket's own readiness/budget prerequisites.
 
 - [ ] Group membership, rounds, actual wire extents and dense reduction membership for the long
       two-rank case are captured and predicted from the formal simulator at this shape, with the

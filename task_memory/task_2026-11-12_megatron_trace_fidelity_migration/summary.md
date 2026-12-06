@@ -1,9 +1,10 @@
-# Ticket 05 resume milestone archive
+# Megatron-Core migration and CP support task summary
 
 ## Modification History
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Replaced the Ticket05-only active overview with the accepted Phase M -> MG -> Phase C execution topology, D1-D5 status, and explicit deferrals; historical archive retained below. |
 | 2026-12-06 | Archived the CPU gate fixture repair, 2+9+9 passing checks, guarded removal of 18,907,136 allocated bytes, and the unchanged 7/9, Criterion6/9 and Ticket01 limits. |
 | 2026-12-06 | Archived the remote native-input visibility audit: missing CP1 formal stores and pilot-only `op1128a` provenance are confirmed; no hardware or approval status changed. |
 | 2026-12-06 | Archived the dual-interpreter Criterion6 source audit and exact temporary-output cleanup; no hardware or approval status changed. |
@@ -30,7 +31,58 @@
 | 2026-12-03 | Added the user-agreed CPU-only next-step plan after disclosing the unavailable AGY review; no new implementation or measurement followed. |
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
-## Overview
+## Authoritative status after the 2026-12-07 consensus
+
+The active task is organized as a two-stage migration. The older Ticket05 milestone archive below is
+retained for provenance and is not the active dependency graph.
+
+**Phase M** is the CP-disabled legacy baseline for Megatron-Core `core_v0.20.0` at
+`685fb8bd970185e9ac3283fe32a5d6667bf4b268`. Its five required cases are `dense`,
+`expert_replicas`, `tensor_parallel`, `dense_overlap`, and `expert_replicas_overlap`. It must close
+capture/hijack behavior, DP/EP/PP/TP metadata, CPU qualification, strict replay, native/fake matched
+execution, simulator replay, default and overlap scheduling, source/hash closure, and an independent
+gate report. B.4 additionally requires one-GPU fake capture plus offline simulator consumption for
+full-size `gpt175b` and `qwen3_a30b`, labelled
+`single_gpu_fake_capture_stage_replicated_offline_sim_smoke` with
+`formal_timing_fidelity = false`.
+
+**MG** is the Phase M legacy gate and shared source freeze. Phase C CP formal work starts only after
+MG. Ticket05 is split into 05a CPU fit/readiness, 05b the bounded 8-H800 32 MiB P2P measurement, and
+05c the static staged budget ledger. 05b is a Ticket08 dependency only. Tickets06 and07 may proceed
+after MG and their own budget prerequisites. Aggregate active GPU use across 05b, 06, and07 remains
+at most eight; scheduling must respect this ceiling even when tickets are technically independent.
+
+**Current ticket topology:**
+
+| Ticket | Current scope | Status / dependency |
+| --- | --- | --- |
+| 01 | Short `seq=256` CP1 control and historical evidence | Superseded by long Ticket06; no active downstream blocker; deleted short store is not recreated. |
+| 02 | Short CP2 structural capture/simulator history | Done as structural CP history; Phase C formal claims remain behind MG. |
+| 03 | Short CP2 operand/pilot history | Closed as scoped history; long criteria 4-8 transferred to Tickets06-08. |
+| 04 | Long CP4 distinct-peer extension | Pending Ticket08; Phase C only. |
+| 05 | 05a / 05b / 05c readiness, transport, ledger | 05a/05c CPU and admission work continues; 05b requires MG and blocks Ticket08 only. |
+| 06 | Long CP1 control | Pending MG and its own budget prerequisites; does not wait for 05b. |
+| 07 | Long CP2 qualification | Pending MG and its own budget prerequisites; does not wait for 05b. |
+| 08 | Long CP2 prediction and publication | Pending 05b, 06, and 07. |
+
+The active graph is:
+
+```text
+P3/P4 -> M1/M2/M3/M4 -> MG -> {05a, 05c, 06, 07}
+                         05a + 05c -> 05b
+                         {05b, 06, 07} -> 08 -> 04
+```
+
+D1 remains in force: Qwen3 MoE Q6 is a truthful `FAIL` with RCA, affected cases retain the `5%`
+compute and `10%` step thresholds, the orphan optimizer-step identity and host inflation are fixed or
+diagnosed first, and no more than two root-cause repair rounds are allowed. Full-size distributed
+Stage A/P6A comparison, small-size slowdown injection, and final P7 skill closure are explicit
+deferrals.
+
+The next implementation milestone is Wave 1's four shared-code fixes and CPU verification. No ticket
+record is allowed to promote historical pilot data to formal current-source evidence.
+
+## Historical Ticket05 milestone overview (superseded)
 
 The overall migration remains **in progress**, and continuous ticket execution is active. The user approved the empirical acceptance route on2026-12-03: retain compute<=5% and step<=10%, real measurements, all-rank coverage and freeze-before-held-out, while explicitly declaring uncertain mechanisms rather than requiring an independent physical-clock certificate or<=5% sensitivity width as experiment prerequisites. Old failures remain failures. Effective Ticket05 accounting is **7/9 verified (1/2/3/4/5/7/8)**; Criterion6 is FAILED/open and Criterion9 is TODO/open. Criterion7 software-contract PASS does not change the physical calibration failure: no portable physical clock bound is established. Criterion3 provides no H800 price or formal accuracy evidence. Dependency order remains `05 -> {06,07} -> 08 -> 04`, plus01 and03's transferred containment. No new GPU budget or formal store is approved.
 

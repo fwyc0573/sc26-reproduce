@@ -1,5 +1,12 @@
 # 02: CP2 exchanges captured and predicted on the formal route
 
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-07 | Marked as a Phase C structural CP ticket whose formal route starts after MG; preserved the completed short structural evidence and removed the superseded Ticket01 blocker. |
+
+
 **What to build:** the same dense Transformer Engine case at two context-parallel ranks, world four,
 with the default `p2p` communication type, such that the context-parallel exchanges appear in the
 captured trace with their endpoints, survive every stage of the simulator's consumption path, and are
@@ -43,8 +50,9 @@ Transformer Engine refuses to construct without CUDA, so the CPU can establish s
 records shaped like the capture's. The observed half of each criterion below needs one native
 four-H800 capture of this case, which belongs to this ticket.
 
-**Blocked by:** 01's registration and CPU qualification only. 01's native measurement does not gate
-this ticket.
+**Active dependency:** `MG` (the Phase M legacy gate and shared source freeze) for any new formal
+Phase C claim. The completed short structural evidence is retained; superseded Ticket01 registration,
+CPU qualification and native measurement do not block this ticket.
 
 **Status:** done (capture criteria met by the native four-H800 capture `exp-1125-180940-019259`; simulator criteria confirmed by review `4c3ac0ba` and, for criteria 5 to 7, by the lead's closure of that review on commit `3091de4`, `test_report_2026-11-25_dense_te_cp2_simulator_structure.md`. Structure only: the step time uses placeholder attention costs; ticket 03 owns the numbers.)
 

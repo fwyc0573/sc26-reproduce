@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Accepted AGY/independent/CC convergence: organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
 | 2026-12-05 | User requested cleanup of task smoke/history scratch and prompt publication of the latest verified GitHub progress; durable evidence and the main branch remain protected. |
 | 2026-12-05 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Criterion7 software contract and Criterion6 CPU preflight were reviewed without GPU work. |
 | 2026-12-04 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Slice3 CPU admission checks pass with an empty production budget registry and no GPU work. |
@@ -44,6 +45,125 @@
 | 2026-11-13 | Recorded the user's measurement-semantics clarification; retained the agreed coarse operation totals and acceptance criteria. |
 | 2026-11-13 | Recorded confirmation to continue after the measurement-semantics clarification. |
 | 2026-11-13 | Recorded authorization to remove task-created large and smoke artifacts while retaining required inputs and evidence. |
+
+## 2026-12-07 Accepted consensus: Phase M before Phase C
+
+The independent review, AGY review, and CC review converged on a two-stage execution model. The
+accepted architecture and ticket topology below supersede stale active-path wording elsewhere in
+this long-lived record; historical measurements, failures, and reports remain evidence with their
+original scope.
+
+### D1 — Qwen3 MoE Q6 remains a truthful failure
+
+The existing Qwen3 MoE Q6 result remains `FAIL` with its RCA. It must not be repaired by a scaling
+factor, hidden error, or changed threshold. Wave 1 must first address the orphan `optimizer_step`
+`cmd_uid` that leaves `active_on_nvtx` at `240/240 NOT_RUN`, and must diagnose the approximately
+`+280 ms` fake-on versus fake-off host inflation from high-frequency TP/EP collective hooks. The
+affected cases are rerun under the unchanged `5%` compute and `10%` step protocol. No-wait Stage-1
+and Stage-0 `ov < 1 ms` cells must meet the `compute <= 5%` rule. A Stage-0 failure caused by
+multi-card peer-wait-induced four-stream overlap remains visible as `FAIL` when the same run includes
+no-wait and physical-boundary attribution. Allow at most two root-cause repair rounds; then stop and
+escalate with the evidence.
+
+### D2 — Phase M is the Megatron-Core 0.20.0 legacy baseline
+
+Phase M is pinned to Megatron-Core `core_v0.20.0` at commit
+`685fb8bd970185e9ac3283fe32a5d6667bf4b268`, with CP disabled. Its required cases are exactly:
+`dense`, `expert_replicas`, `tensor_parallel`, `dense_overlap`, and
+`expert_replicas_overlap`.
+
+Phase M must cover capture/hijack behavior, DP/EP/PP/TP communication metadata, CPU qualification,
+strict replay, native/fake matched execution, simulator replay, default and overlap paths, source
+and runtime identity, source-hash closure, and an independent Phase M gate report. The overlap cases
+are required legacy simulator contracts and must use `allocation-v1` per-unit execution, complete all
+ranks, avoid `cleanpolicy`-truncated matrices, validate native bucket layout, validate strict replay,
+and validate simulator overlap scheduling under the unchanged `5%` compute and `10%` step semantics.
+
+Phase M also includes B.4 full-size `gpt175b` and `qwen3_a30b` one-GPU fake capture followed by
+offline simulator consumption. This evidence is explicitly labelled
+`single_gpu_fake_capture_stage_replicated_offline_sim_smoke` and
+`formal_timing_fidelity = false`; it is functional/offline smoke evidence, not full-size
+distributed timing fidelity.
+
+Full-size distributed Stage A/P6A real-reference comparison and small-size slowdown injection are
+deferred. Final P7 skill closure is deferred until all required Phase M and Phase C evidence is
+complete.
+
+### D3 — Overlap is a Phase M must-have
+
+`dense_overlap` and `expert_replicas_overlap` are part of the legacy contract, not optional CP
+preparation. They are validated with the same `5%` compute and `10%` step acceptance semantics as
+the corresponding non-overlap cases. Any residual-kernel policy required by the observed native
+trace is defined before the Phase M source freeze.
+
+### D4 — Ticket01 is superseded and Ticket03 is historical
+
+Formal long-shape CP1 control is owned by Ticket06. Ticket01's short `seq=256` control is retained
+as historical registration, CPU preparation, receipts, and evidence only. The deleted short `447`
+GiB store is not recreated or promoted. Ticket01 has no blocking edge to Ticket03, Ticket06, Ticket07,
+or Ticket08.
+
+Ticket03 closes as a scoped short-sequence pilot/history item. Its structural and operand findings
+remain useful historical evidence, while its long-shape criteria 4-8 are transferred to Tickets06,
+07, and 08. No short-sequence result is presented as the formal long CP numerical result.
+
+### D5 — Ticket05 is split into 05a, 05b, and 05c
+
+- **05a:** existing fit/readiness and CPU admission work.
+- **05b:** one bounded empirical `32 MiB` CP2 P2P transport measurement on `8 H800` GPUs, with a
+  `20 minute` wall-clock limit, at most `3 H800-hours`, at most `20 GiB` storage, and at most one
+  replacement for platform failure. Business or data failure does not trigger a blind retry.
+- **05c:** the static staged budget ledger and resource admission.
+
+The analyzer must first implement the approved `empirical-launch-active-v1` contract. Strict probe or
+simultaneity failures remain visible as structured observations and do not automatically suppress an
+otherwise reportable empirical result. 05b is a dependency of Ticket08 only. Tickets06 and07 may
+proceed after MG and their own budget prerequisites; they do not wait for the C6 transport price.
+Across 05b, 06, and 07, active GPU use must remain at or below the frozen `TASK_GPU_LIMIT = 8`.
+This is a scheduling/resource ceiling, not a new dependency edge; use exclusive 8-GPU jobs or
+smaller combinations whose aggregate active GPU count is at most eight.
+
+### Accepted execution topology
+
+```text
+Wave 0: documentation and ticket topology
+    -> Wave 1: CPU/source preparation and shared-code fixes
+    -> Wave 2: Phase M formal validation
+    -> MG: Phase M legacy gate and shared source freeze
+    -> Wave 3: Phase C formal CP acquisition
+    -> Wave 4: CP simulation, CP4, skill closure, and final archive
+```
+
+The active dependency graph is:
+
+```text
+P3/P4 prerequisite
+    -> M1/M2/M3/M4 (Phase M, CP disabled)
+    -> MG (legacy gate + source freeze)
+    -> {05a, 05c, 06, 07}
+    -> 05b (after 05a/05c and MG)
+    -> {05b, 06, 07} -> 08 -> 04
+```
+
+The braces mean parallel eligibility. They do not authorize aggregate GPU use above eight, and 05b
+has no technical dependency edge to 06 or 07.
+
+### Wave 1 source-freeze blockers
+
+The following fixes are part of Wave 1 and must be complete before MG freezes the shared source:
+
+1. Add the `H800_SXM` empirical export and validation path, preserve hard rejection of CPU-contract
+   or synthetic fixtures as formal H800 evidence, and align the analyzer with
+   `empirical-launch-active-v1` while retaining uncertainty and failed strict probes in reports.
+2. Register `allocation-v1` bounds and routing for all five Phase M cases, keeping CP operand-pilot
+   receipt validation limited to long CP recording cases and defining overlap residual policies when
+   observed traces require them.
+3. Keep the frozen GPU ceiling at eight and implement orchestration that respects it.
+4. Add bounded offline simulator consumption for the B.4 single-GPU fake stage traces with the
+   explicit smoke label and `formal_timing_fidelity = false`.
+
+No ticket or document may silently treat historical pilot data as formal current-source evidence.
+The accepted source closure is always tied to the frozen target commit and the actual source hashes.
 
 ## [Original Request]
 
