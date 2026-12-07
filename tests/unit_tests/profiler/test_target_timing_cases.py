@@ -1,5 +1,6 @@
 """Registry, native platform serialization and fail-closed Qwen timing checks."""
 
+import copy
 import importlib
 import json
 from dataclasses import replace
@@ -85,9 +86,9 @@ def test_all_rank_commands_counts_order_and_short_socket(modules, monkeypatch, t
         expected = row["expected"]
         assert expected["pipeline_receives"] == 120 and expected["strict_reductions"] == 15
         timed = row["mode"] in ("on", "on_nvtx")
-        assert expected["coarse_records"] == ((260 if rank < 4 else 340) if timed else 0)
+        assert expected["coarse_records"] == ((280 if rank < 4 else 360) if timed else 0)
         assert expected["pp_records"] == (160 if timed else 0)
-        assert expected["raw_records"] == ((420 if rank < 4 else 500) if timed else 0)
+        assert expected["raw_records"] == ((440 if rank < 4 else 520) if timed else 0)
         assert row["command"][row["command"].index("--case") + 1] == case
         assert expected["profile_required"] == (row["mode"] in ("nvtx", "on_nvtx"))
     policy, _ = modules.timing.registered_policy(modules.cases.ACTIVE_POLICY)
@@ -295,28 +296,29 @@ def test_qwen_formal_pairs_all_eight_ranks_and_repetition_samples(modules, monke
     assert result["compute"]["passed"] and result["steps"]["passed"]
 
 
-@pytest.mark.parametrize("case", QWEN)
-def test_qwen_native_steps_are_rank_maxima_and_not_cross_repetition(modules, tmp_path, case):
+@pytest.mark.parametrize("case", ("dense", *QWEN))
+def test_native_steps_select_trace_off_rank_maxima_with_mixed_modes(modules, tmp_path, case):
+    configuration = modules.cases.get_case(case)
     commands = []
     inputs = modules.analysis.Inputs(tmp_path)
     for mode in ("off", "nvtx"):
         for rep in range(3):
             hashes = {}
-            for rank in range(8):
+            for rank in range(configuration.world):
                 path = tmp_path / f"{mode}-{rep}-{rank}.json"
                 path.write_text(json.dumps({"rank": rank, "execution_completed": True, "timing_mode": mode,
-                    "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": 8,
-                        "backward_count": 8, "optimizer_count": 1, "wall_ms": rep * 100 + ordinal + rank} for ordinal in range(15)]}))
+                    "samples": [{"ordinal": ordinal, "measured": ordinal >= 5, "forward_count": configuration.microbatches,
+                        "backward_count": configuration.microbatches, "optimizer_count": 1, "wall_ms": rep * 100 + ordinal + rank} for ordinal in range(15)]}))
                 hashes[str(path)] = modules.timing.sha256(path)
             commands.append({"mode": mode, "repetition": rep, "returncode": 0, "command": ["--timing-mode", mode],
-                "rank_report_sha256": hashes, "distributed_step_ms": [rep * 100 + ordinal + 7 for ordinal in range(5, 15)]})
+                "rank_report_sha256": hashes, "distributed_step_ms": [rep * 100 + ordinal + configuration.world - 1 for ordinal in range(5, 15)]})
     business = tmp_path / "business.json"
     business.write_text(json.dumps({"execution_completed": True, "warmup_steps": 5, "measured_steps": 10,
         "repetitions": 3, "commands": commands}))
     verified = tmp_path / "verified.json"
     verified.write_text(json.dumps({"passed": True, "business_sha256": modules.timing.sha256(business)}))
     values, _ = modules.analysis.native_steps(inputs, business, verified, case)
-    assert values == {(rep, ordinal): rep * 100 + ordinal + 7 for rep in range(3) for ordinal in range(5, 15)}
+    assert values == {(rep, ordinal): rep * 100 + ordinal + configuration.world - 1 for rep in range(3) for ordinal in range(5, 15)}
 
 
 @pytest.mark.parametrize("case", QWEN)
@@ -1149,7 +1151,7 @@ def test_dense_te_cp1_uses_only_its_own_inputs_and_full_window(modules, tmp_path
         assert command[command.index("--native-directory") + 1] == str(case.native_directory())
         assert command[command.index("--qualification-report") + 1] == str(case.evidence()["qualification"])
         timed = row["mode"] in ("on", "on_nvtx")
-        assert counts["coarse_records"] == ((140, 180)[row["rank"]] if timed else 0)
+        assert counts["coarse_records"] == ((160, 200)[row["rank"]] if timed else 0)
         assert counts["pp_records"] == (80 if timed else 0) and counts["pipeline_receives"] == 60
         assert "ddp_grad_comm_records" not in counts
 
@@ -1199,3 +1201,79 @@ def test_dense_te_cp1_submit_requires_both_te_stages_and_source_bound_readiness(
     del readiness["source_sha256"][str(qualification)]
     with pytest.raises(ValueError, match="readiness sources"):
         submit.validate_control_readiness(case, readiness, qualification)
+
+
+@pytest.mark.parametrize("name", ["dense", "expert_replicas", "tensor_parallel",
+                                 "dense_overlap", "expert_replicas_overlap"])
+def test_phase_m_allocation_route_does_not_register_an_elapsed_bound(modules, name):
+    case = modules.cases.get_case(name)
+    assert case.cp == 1
+    assert modules.cases.ALLOCATION_EVIDENCE[name] == "operational"
+    assert name not in modules.cases.REPLAY_POLICIES["allocation-v1"][1]
+    assert name not in modules.cases.REPLAY_POLICIES["schema-2"][1]
+
+
+def test_operand_pilot_allocation_route_is_limited_to_recording_cases(modules):
+    routes = modules.cases.ALLOCATION_EVIDENCE
+    assert {name for name, kind in routes.items() if kind == "operand-pilot"} == set(modules.cases.RECORDING_CASES)
+    assert all(isinstance(modules.cases.REPLAY_POLICIES["allocation-v1"][1][name],
+                          modules.cases.SealedAllocationBounds) for name in modules.cases.RECORDING_CASES)
+
+
+@pytest.fixture
+def dense_native_business(modules):
+    path = modules.cases.get_case("dense").evidence(modules.timing.ORIGINAL)["native_business"]
+    return json.loads(path.read_text())
+
+
+def test_dense_training_arguments_preserve_actual_native_business_command(modules, dense_native_business):
+    original = copy.deepcopy(dense_native_business)
+    command = original["command"]
+    expected = command[command.index("--num-layers"):]
+    arguments = modules.cases.training_arguments("dense", dense_native_business)
+    assert arguments == expected
+    assert "--expert-model-parallel-size" not in arguments
+    assert arguments[arguments.index("--transformer-impl") + 1] == "local"
+    assert arguments[arguments.index("--train-iters") + 1] == "15"
+    assert dense_native_business == original
+
+
+@pytest.mark.parametrize("fault", ["missing_rank", "duplicate_rank", "short_steps", "reordered_steps", "rank_step_total",
+                                 "--tensor-model-parallel-size", "--pipeline-model-parallel-size",
+                                 "--expert-model-parallel-size", "--global-batch-size", "--train-iters"])
+def test_dense_training_arguments_refuse_changed_native_topology_or_window(modules, dense_native_business, fault):
+    business = dense_native_business
+    if fault == "missing_rank":
+        business["ranks"].pop()
+    elif fault == "duplicate_rank":
+        business["ranks"][-1]["rank"] = 0
+    elif fault == "short_steps":
+        business["ranks"][0]["steps"].pop()
+    elif fault == "reordered_steps":
+        business["ranks"][0]["steps"].reverse()
+    elif fault == "rank_step_total":
+        business["total_rank_steps"] -= 1
+    elif fault == "--expert-model-parallel-size":
+        business["command"].extend([fault, "2"])
+    else:
+        business["command"][business["command"].index(fault) + 1] = "99"
+    with pytest.raises(ValueError, match="Accepted native (rank/window differs from|arguments disagree with) registry"):
+        modules.cases.training_arguments("dense", business)
+
+
+def test_dense_operand_evidence_names_bind_original_receipts_without_copying(modules, tmp_path):
+    case = modules.cases.get_case("dense")
+    files = case.evidence(modules.timing.ORIGINAL)
+    expected = {
+        "native_submission": "target_dense_operand_submission_1115fk.json",
+        "native_business": "target_dense_operand_business_1115fk.json",
+        "qualification_submission": "target_dense_operand_qualification_submission_1115fo.json",
+        "qualification": "target_dense_operand_qualification_1115fo.json",
+    }
+    for key, name in expected.items():
+        assert files[key] == modules.timing.ORIGINAL / name and files[key].is_file()
+        assert case.evidence(tmp_path)[key] == tmp_path / name
+    qualified = json.loads(files["qualification"].read_text())
+    assert qualified["native_business_sha256"] == modules.timing.sha256(files["native_business"])
+    assert qualified["ranks"] == 4 and qualified["steps"] == 15
+    assert (case.native_marker, case.operand_marker) == ("1115fk", "1115fo")

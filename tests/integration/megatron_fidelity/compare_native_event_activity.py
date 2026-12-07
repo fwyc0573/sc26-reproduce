@@ -16,7 +16,7 @@ from run_old_dense_native_controls import summarize_ranks
 
 def scalar_event_observations(step, commands, synchronizations):
     """Keep event elapsed time separate from the host wait for preceding computation."""
-    command = next(row for row in commands if row["name"] == "optimizer_step")
+    command = next(row for row in reversed(commands) if row["name"] == "optimizer_step")
     _, _, fields = trace_utils.parse_trace_line(command["trace"])
     records = [{key: trace_utils.parse_trace_value(value)
                 for key, value in trace_utils.split_top_level_trace_fields(text)}

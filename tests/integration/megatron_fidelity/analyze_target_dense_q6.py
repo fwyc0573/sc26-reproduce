@@ -119,7 +119,8 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
     if not verified.get("passed"):
         raise ValueError("Native trace-off reference must be independently verified")
     business = inputs.json(business_path, verified["business_sha256"])
-    commands = business["commands"] if case.name == "dense" else [row for row in business["commands"] if row["mode"] == "off"]
+    commands = [row for row in business["commands"] if "--timing-mode" in row["command"]
+                and row["command"][row["command"].index("--timing-mode") + 1] == "off"]
     if (not business.get("execution_completed")
             or (business["warmup_steps"], business["measured_steps"], business["repetitions"]) != (5, 10, 3)
             or sorted(row["repetition"] for row in commands) != [0, 1, 2]):
@@ -276,7 +277,7 @@ def native_overlap_timeline(lines, step, ranges, rank, ordinal):
             "timing_basis": NATIVE_BUCKET_TIMING_BASIS}
 
 
-def attribute_native(inputs, directory, output, case="dense"):
+def attribute_native(inputs, directory, output, case="dense", residual_policy=None):
     case = get_case(case)
     native = inputs.json(Path(directory) / "native_controls.json")
     if (native["warmup_steps"], native["measured_steps"]) != (5, 10):
@@ -292,7 +293,8 @@ def attribute_native(inputs, directory, output, case="dense"):
                                     Path(directory) / (tag + ".sqlite"), output / (tag + ".sqlite"),
                                     **({"include_overlap": True} if case.overlap_grad_reduce else {}))
         summary = summarize_steps(analysis, 5, 10, case.world,
-                                  residual_kind=None if case.overlap_grad_reduce else "native", case=case.name)
+                                  residual_kind=None if case.overlap_grad_reduce and residual_policy is None else "native",
+                                  residual_policy=residual_policy, case=case.name)
         summary.update(repetition=command["repetition"], tag=tag)
         repetitions.append(summary)
         if case.overlap_grad_reduce:
@@ -335,7 +337,7 @@ def capture_samples(inputs, business_path, trace_path, rank, mode, case="dense",
         offsets = {name: min(fields["batch_id"] for _, operation, fields in parsed if operation == name)
                    for _, name, _ in parsed if name != "ddp_grad_comm"}
         for line, name, fields in parsed:
-            width = 1 if name in ("dp_allreduce", "optimizer_step") else case.microbatches
+            width = row["expected"]["coarse_per_measured_step"].get(name, case.microbatches)
             ordinal = (fields["iter"] if name == "ddp_grad_comm" else
                        window.start + (fields["batch_id"] - offsets[name]) // width)
             if ordinal not in window:
@@ -973,7 +975,7 @@ def read_acceptance_opening(path, expected, *, expected_sha256=None):
 
 def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=None, repetitions=(0, 1, 2), *, attention_budget=None, submitted=()):
     case = get_case(matrix.get("case", "dense"))
-    case_options = {} if case.name == "dense" else {"case": case.name}
+    case_options = {"case": case.name}
     if case.context_operands:
         bound = checked_budget(case, attention_budget, inputs, submitted=submitted)
     by_mode = {mode: {"repetitions": []} for mode in ("nvtx", "on_nvtx")}
@@ -1164,14 +1166,15 @@ def main():
     parser.add_argument("--data-root", type=Path, default=Path("/data/ycfeng/tmp/sc26-dense-compare-inputs-20261119"))
     parser.add_argument("--output-directory", type=Path)
     parser.add_argument("--fake-residual-policy", type=Path)
+    parser.add_argument("--native-residual-policy", type=Path)
     options = parser.parse_args()
     if options.job_plan and (not options.plan_sha256 or sha256(options.job_plan) != options.plan_sha256):
         raise ValueError("CPU analysis requires the exact source-bound job plan")
     plan = read_json(options.job_plan) if options.job_plan else None
     case = get_case(plan.get("case", "dense") if plan else options.case)
-    native_marker = (plan.get("native_marker") if plan else options.native_marker) or (case.marker if case.overlap_grad_reduce else None)
-    case_options = {} if case.name == "dense" else {"case": case.name}
-    prerequisite_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
+    native_marker = (plan.get("native_marker") if plan else options.native_marker) or case.native_timing_marker
+    case_options = {"case": case.name}
+    prerequisite_options = {"case": case.name, "native_marker": native_marker}
     if plan:
         from submit_target_dense_q6_analysis import require_prerequisites, verify_sources
 
@@ -1182,6 +1185,7 @@ def main():
         options.data_root = Path(plan["data_root"])
         options.output_directory = Path(plan["output_directory"])
         options.fake_residual_policy = Path(plan["fake_residual_policy"]) if plan.get("fake_residual_policy") else None
+        options.native_residual_policy = Path(plan["native_residual_policy"]) if plan.get("native_residual_policy") else None
     if options.output_directory is None:
         parser.error("--output-directory or --job-plan is required")
     if not plan and options.kind == "native":
@@ -1235,7 +1239,7 @@ def main():
             report["manifest"] = inputs.verify_manifest()
         if case.overlap_grad_reduce:
             report["limitations"].append("Overlap structural timings are descriptive; native NVTX launch markers follow the capture launch timestamp and are used as per-bucket clock anchors. Native GPU compute intervals and simulated coarse compute spans have different granularity; no calibrated clock-alignment error or structural tolerance is inferred.")
-            report["limitations"].append("Legacy Dense native residual allowances are not reused for overlap; unexplained native work prevents compute qualification.")
+            report["limitations"].append("Overlap native residuals require an explicit case-bound policy; unexplained native work prevents compute qualification.")
         prediction = None
         prediction_manifest_data = None
         if options.kind == "formal" and case.acceptance_contract is not None:
@@ -1253,18 +1257,17 @@ def main():
         if options.kind not in ("native", "admission", "predict"):
             business_path = TASK / "target_dense_native_off_business_20261118ac.json"
             verified_path = TASK / "target_dense_native_off_verified_20261118af.json"
-            if case.name != "dense":
+            if options.kind != "preview":
                 business_path = TASK / f"{case.prefix}_native_timing_business_{native_marker}.json"
                 verified_path = TASK / f"{case.prefix}_native_timing_verified_{native_marker}.json"
             actual, reference = native_steps(inputs, business_path, verified_path, **case_options)
             report["native_step_reference"] = reference
         native = None
         if options.kind in ("native", "formal"):
-            directory = CLOUD_BASE / "target_dense_native_nvtx_20261119dw"
-            if case.name != "dense":
-                directory = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}"
-            native = attribute_native(inputs, directory, output / "native", **case_options)
-            report["attribution"] = {"native_dw" if case.name == "dense" else "native_reference": native}
+            directory = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}"
+            native_policy = inputs.json(options.native_residual_policy) if options.native_residual_policy else None
+            native = attribute_native(inputs, directory, output / "native", residual_policy=native_policy, **case_options)
+            report["attribution"] = {"native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
             report.update(analyze_admission(inputs, matrix, output, **({"attention_budget": budget} if budget else {})))
@@ -1312,7 +1315,7 @@ def main():
             report.update(preview(inputs, actual, native_compute, output))
             report["limitations"].append("No staged Nsight profiles: fake GPU-active compute and active_on_nvtx conversion are NOT_RUN.")
         if case.family != "dense":
-            report["residual_policy_status"] = {"native": case.residual_policies["native"] is not None,
+            report["residual_policy_status"] = {"native": case.residual_policies["native"] is not None or options.native_residual_policy is not None,
                 "fake": case.residual_policies["fake"] is not None or options.fake_residual_policy is not None}
             if not all(report["residual_policy_status"].values()):
                 report["limitations"].append("Qwen compute cannot qualify without independent accepted native and fake case policies. Complete per-sample out-of-CMD launch provenance is retained in attribution and .launches.json files.")

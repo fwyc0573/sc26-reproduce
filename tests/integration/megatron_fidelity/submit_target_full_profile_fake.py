@@ -22,6 +22,8 @@ from submit_target_dense_timing_matrix import (
     serialize_job,
 )
 import target_dense_timing_matrix as timing
+from capture_target_native import rank_sources
+from simulate_trace_step import simulator_source_hashes
 from target_timing_cases import IMAGE, worker_recipe
 
 
@@ -53,6 +55,7 @@ def source_hashes():
         WORKER_ENV_SUBMISSION.resolve(),
         Path(__file__).resolve(),
         Path(__file__).with_name("run_target_full_profile_fake.py").resolve(),
+        Path(__file__).with_name("simulate_trace_step.py").resolve(),
         Path(__file__).with_name("capture_target_native.py").resolve(),
         Path(__file__).with_name("target_timing_cases.py").resolve(),
         ROOT / "megatron/profiler/core020_capture.py",
@@ -60,6 +63,9 @@ def source_hashes():
         ROOT / "megatron/profiler/core020_process_groups.py",
         TARGET / "megatron/core/parallel_state.py",
     })
+    # Reuse the capture entry's manifest for path-loaded modules such as cp_primitives.
+    paths.update(rank_sources(ROOT, TARGET, None))
+    paths.update(map(Path, simulator_source_hashes()))
     return {str(path): sha256(path) for path in sorted(paths)}
 
 
@@ -149,7 +155,8 @@ def prepare(case, rank, marker, output_directory, submission_report):
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
         "source_sha256": hashes,
         "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
-        "scope": "One real GPU full-profile fake-process-group pretrain step; no timing or accuracy acceptance.",
+        "scope": "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
+        "formal_timing_fidelity": False,
         "freeze_released": False,
     }
 

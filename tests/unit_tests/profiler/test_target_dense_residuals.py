@@ -389,3 +389,27 @@ def test_qwen_fake_policies_qualify_all_eighteen_provenance_groups_per_stage(mod
 
     with pytest.raises(ValueError, match="bound to this case"):
         residuals.explain_case(step, rank, other_case, "fake", policy_path)
+
+
+@pytest.mark.parametrize("case", ("dense", "dense_overlap"))
+def test_explicit_native_policy_reaches_dense_summarizer_and_rejects_foreign_case(modules, tmp_path, case):
+    _, native = modules
+    source = tmp_path / "native_source.py"
+    source.write_text("independent synthetic provenance fixture")
+    policy = {"case": case, "capture_kind": "native", "evidence": "synthetic fixture only",
+        "source_sha256": {str(source): hashlib.sha256(source.read_bytes()).hexdigest()},
+        "groups": [{"group": "initialization", "source": "native_source.py:1",
+            "counts_by_rank": {"0": {"kernel": 1}},
+            "selector": {"activity": "kernel", "required_ranges": ["aten::zeros", "aten::zero_", "aten::fill_"],
+                         "position": "before_forward"}}]}
+    step = native_step(0)
+    step["unknown_activities"] = step["unknown_activities"][:1]
+    summary = native.summarize_steps({"steps": [step], "orphan_correlations": []}, 5, 1, 1,
+                                     residual_kind="native", residual_policy=policy, case=case)
+    sample = summary["ranks"][0]["samples"][0]
+    assert sample["qualified"] and sample["residual"]["case"] == case
+    assert len(sample["residual"]["groups"]) == 1
+    policy["case"] = "expert_replicas"
+    with pytest.raises(ValueError, match="bound to this case"):
+        native.summarize_steps({"steps": [step], "orphan_correlations": []}, 5, 1, 1,
+                               residual_kind="native", residual_policy=policy, case=case)

@@ -22,7 +22,13 @@ def capture(tmp_path, rank=0):
     trace = tmp_path / "trace.txt"
     stage = rank // 2
     operations = ["send_forward", "recv_backward"] if stage == 0 else ["recv_forward", "send_backward"]
-    trace.write_text("\n".join(f"rank:{rank}:{name}()" for name in operations for _ in range(2)))
+    coarse = [name for name in ("get_batch", "forward_step", "backward_step") for _ in range(2)]
+    coarse += ["dp_allreduce", "optimizer_step", "optimizer_step", "optimizer_step"]
+    if stage:
+        coarse += ["loss_func", "loss_func"]
+    sample["commands"] = [dict(name=name) for name in coarse]
+    trace.write_text("\n".join(f"rank:{rank}:{name}()" for name in coarse)
+                     + "\n" + "\n".join(f"rank:{rank}:{name}()" for name in operations for _ in range(2)))
     expected = {"microbatches": 2, "tp": 1, "dp": 2, "pp": 2}
     return report, trace, expected
 
@@ -37,6 +43,9 @@ def test_fake_norm_is_observation_with_complete_work(runner, tmp_path, rank, nor
     assert result["grad_norm"] == norm and result["grad_norm_finite"] is finite
     assert result["gradient_bucket_count"] == 1
     assert result["pipeline_stage"] == rank // 2
+    assert result["coarse_records"] == (12 if rank else 10)
+    assert result["coarse_trace_counts"]["optimizer_step"] == 3
+    assert result["step_counts"]["optimizer_count"] == 1
     assert report == before
 
 
@@ -75,3 +84,14 @@ def test_norm_observation_survives_a_later_functional_failure(runner, tmp_path):
     with pytest.raises(ValueError, match="Pipeline communication"):
         runner.validate_capture(report, trace, expected, 0, business)
     assert business == {"grad_norm": "inf", "grad_norm_finite": False}
+
+
+@pytest.mark.parametrize("missing_from", ["trace", "report"])
+def test_missing_optimizer_reset_record_rejects(runner, tmp_path, missing_from):
+    report, trace, expected = capture(tmp_path)
+    if missing_from == "trace":
+        trace.write_text(trace.read_text().replace("rank:0:optimizer_step()\n", "", 1))
+    else:
+        report["samples"][0]["commands"].pop()
+    with pytest.raises(ValueError, match=f"coarse {missing_from} counts"):
+        runner.validate_capture(report, trace, expected, 0)

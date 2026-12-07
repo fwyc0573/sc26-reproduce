@@ -16,13 +16,13 @@ from run_old_dense_native_controls import summarize_ranks
 
 def optimizer_scalar_observations(step, commands, synchronizations):
     """Identify computation already queued when each scalar collective starts."""
-    command = next(row for row in commands if row["name"] == "optimizer_step")
+    command = next(row for row in reversed(commands) if row["name"] == "optimizer_step")
     _, _, fields = trace_utils.parse_trace_line(command["trace"])
     records = [{key: trace_utils.parse_trace_value(value)
                 for key, value in trace_utils.split_top_level_trace_fields(text)}
                for text in fields["sub_operations"]]
     phases = sorted((row for row in step["phase_ranges"]
-                     if row["fields"].get("op") == "optimizer_step"
+                     if row["fields"].get("cmd_uid") == fields["cmd_uid"]
                      and row["fields"].get("phase") == "comm"), key=lambda row: row["start"])
     if len(records) != len(phases) or any(row["group"] != "mp" for row in records):
         raise ValueError("Optimizer scalar records and communication phases disagree")

@@ -290,13 +290,14 @@ def main():
                 assert names.count("get_batch") == 4
                 assert names.count("forward_step") == names.count("backward_step") == 4
                 assert names.count("loss_func") == (4 if stage == 1 else 0)
-                assert names.count("dp_allreduce") == names.count("optimizer_step") == 1
+                assert names.count("dp_allreduce") == 1
+                assert names.count("optimizer_step") == 3
                 # The label follows the reduction configuration, because an overlapped reduction only
                 # launches and waits inside this command instead of reducing within it.
                 reduction = next(row["trace"] for row in sample["commands"] if row["name"] == "dp_allreduce")
                 expected_semantics = "wait_flush_only" if overlap_events else "None"
                 assert f"op_semantics={expected_semantics}" in reduction, (overlap_events, reduction)
-                scalar = next(command for command in sample["commands"] if command["name"] == "optimizer_step")
+                scalar = [command for command in sample["commands"] if command["name"] == "optimizer_step"][-1]
                 assert len(scalar["sub_operations"]) == 1
                 assert 'input__shape=[]' in scalar["sub_operations"][0]
                 assert f'group_ranks=[{rank}, {rank ^ 2}]' in scalar["sub_operations"][0]

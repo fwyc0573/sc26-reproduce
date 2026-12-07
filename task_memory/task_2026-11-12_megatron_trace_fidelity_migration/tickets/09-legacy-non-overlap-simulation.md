@@ -10,7 +10,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] Establish the current-source runtime/capture identity and qualified DP/EP/PP/TP operands for all three cases; fifteen-step strict replay executes the five warmup steps and validates all ranks.
 - [ ] Own the shared allocation-v1 case routing for all five Phase M cases. Register evidence-backed operational/measured bounds, leave unknown cases closed, and require CP pilot receipts only for the long CP recording cases that consume them. Missing overlap residual evidence remains an explicit refusal.

@@ -27,7 +27,8 @@ def test_all_rank_sample_pairing_modes_and_failure_preservation(analysis, monkey
         for repetition in range(3) for rank in range(4) for mode in ("on", "nvtx", "on_nvtx")]}
     actual = {(repetition, ordinal): 100 + 10 * repetition + ordinal for repetition in range(3) for ordinal in range(5, 15)}
 
-    def capture(inputs, identity, unused_trace, rank, mode):
+    def capture(inputs, identity, unused_trace, rank, mode, *, case):
+        assert case == "dense"
         return {"samples": [{"ordinal": ordinal} for ordinal in range(15)]}, {ordinal: [f"rank:{rank}:sample{ordinal}"] for ordinal in range(5, 15)}
 
     def observed(inputs, identity, database, output):
@@ -42,7 +43,8 @@ def test_all_rank_sample_pairing_modes_and_failure_preservation(analysis, monkey
 
     calls = []
 
-    def simulate(mode, repetition, ordinal, ranks, value, output):
+    def simulate(mode, repetition, ordinal, ranks, value, output, *, case):
+        assert case == "dense"
         assert set(ranks) == set(range(4)) and value == actual[repetition, ordinal]
         calls.append((mode, repetition, ordinal))
         if mode == failure_mode and (repetition, ordinal) == (0, 8):
@@ -50,10 +52,14 @@ def test_all_rank_sample_pairing_modes_and_failure_preservation(analysis, monkey
         return {"mode": mode, "repetition": repetition, "ordinal": ordinal,
                 "actual_ms": value, "predicted_ms": value}
 
+    def event_totals(sample, *, case):
+        assert case == "dense"
+        return {phase: 3.0 if phase == "total" else 1.0 for phase in analysis.PHASES}
+
     monkeypatch.setattr(analysis, "capture_samples", capture)
     monkeypatch.setattr(analysis, "observed_profile", observed)
     monkeypatch.setattr(analysis, "summarize_steps", summarize)
-    monkeypatch.setattr(analysis, "event_totals", lambda sample: {phase: 3.0 if phase == "total" else 1.0 for phase in analysis.PHASES})
+    monkeypatch.setattr(analysis, "event_totals", event_totals)
     monkeypatch.setattr(analysis, "convert_trace", lambda lines, step: (lines, {}))
     monkeypatch.setattr(analysis, "simulate_sample", simulate)
     result = analysis.analyze_formal(None, matrix, reference(), actual, tmp_path)
@@ -70,7 +76,40 @@ def test_all_rank_sample_pairing_modes_and_failure_preservation(analysis, monkey
 
 
 # Reuse the producer/terminal fixture, so comparison reads the same release the launcher admitted.
-from tests.unit_tests.profiler.test_target_dense_timing_matrix import replay
+from tests.unit_tests.profiler.test_target_dense_timing_matrix import capture, producer_capture, replay
+
+
+@pytest.mark.parametrize("case_name", ["dense", "dense_te_cp1"])
+@pytest.mark.parametrize("mode", ["on", "on_nvtx"])
+def test_capture_samples_groups_all_three_optimizer_commands(analysis, tmp_path, case_name, mode):
+    case = analysis.get_case(case_name)
+    row = {"rank": 0, "mode": mode, "case": case.name,
+           "expected": analysis.timing.expected_counts(0, mode, case)}
+    business, _ = capture(row)
+    business["case"] = case.name
+    business["samples"], lines = producer_capture(case, mode, 5)
+    business_path, trace_path = tmp_path / "business.json", tmp_path / "rank0.txt"
+    analysis.timing.write_json(business_path, business)
+    trace_path.write_text("\n".join(lines) + "\n")
+    inputs = analysis.Inputs(tmp_path)
+    inputs.expected = {str(path): analysis.sha256(path) for path in (business_path, trace_path)}
+
+    observed, grouped = analysis.capture_samples(inputs, business_path, trace_path, 0, mode, case=case.name)
+
+    assert observed == business
+    assert sorted(grouped) == list(range(5, 15))
+    optimizer_uids = set()
+    for ordinal, sample in enumerate(observed["samples"][5:], start=5):
+        assert sample["optimizer_count"] == 1
+        optimizer = [command for command in sample["commands"] if command["name"] == "optimizer_step"]
+        assert len(optimizer) == 3
+        parsed = [analysis.timing.trace_parser()(line) for line in grouped[ordinal]]
+        optimizer_fields = [fields for _, name, fields in parsed if name == "optimizer_step"]
+        assert [fields["batch_id"] for fields in optimizer_fields] == list(range(3 * (ordinal - 5), 3 * (ordinal - 4)))
+        assert [line for line in grouped[ordinal] if ":optimizer_step(" in line] == [command["trace"] for command in optimizer]
+        optimizer_uids.update(fields["cmd_uid"] for fields in optimizer_fields)
+        assert analysis.event_totals(sample, case=case.name)["optimizer"] == sum(command["duration_ms"] for command in optimizer)
+    assert len(optimizer_uids) == 30
 
 
 def test_complete_released_attempts_feed_formal_comparison(analysis, replay, tmp_path, monkeypatch):

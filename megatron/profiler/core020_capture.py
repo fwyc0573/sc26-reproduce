@@ -686,13 +686,13 @@ class CoarseCapture:
             try:
                 with ExitStack() as stack:
                     stack.enter_context(patch.object(entry, "get_batch", self.timed(entry.get_batch, "get_batch")))
+                    for model in bound.arguments["model"]:
+                        stack.enter_context(patch.object(model, "zero_grad_buffer",
+                            self.timed(model.zero_grad_buffer, "optimizer_step")))
+                    stack.enter_context(patch.object(optimizer, "zero_grad",
+                        self.timed(optimizer.zero_grad, "optimizer_step")))
                     if self.cmd_args.trace_kernel_ground_truth_phase:
                         stack.enter_context(torch.autograd.profiler.emit_nvtx())
-                        for model in bound.arguments["model"]:
-                            stack.enter_context(patch.object(model, "zero_grad_buffer",
-                                self.observed(model.zero_grad_buffer, "optimizer_step", "compute")))
-                        stack.enter_context(patch.object(optimizer, "zero_grad",
-                            self.observed(optimizer.zero_grad, "optimizer_step", "compute")))
                         for name in ("all_reduce", "broadcast"):
                             stack.enter_context(patch.object(torch.distributed, name,
                                 self.observed(getattr(torch.distributed, name), name, "comm")))

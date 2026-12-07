@@ -75,7 +75,7 @@ def expected_counts(rank, mode, case="dense", native_business=None):
     timed = mode in ("on", "on_nvtx")
     width = case.microbatches
     coarse = {"get_batch": width, "forward_step": width, "backward_step": width,
-              "dp_allreduce": 1, "optimizer_step": 1}
+              "dp_allreduce": 1, "optimizer_step": 3}
     if rank in case.stage_ranks(case.pp - 1):
         coarse["loss_func"] = width
     pp = {}
@@ -266,6 +266,11 @@ def require_context_evidence(case, files):
             raise FileNotFoundError(errno.ENOENT, why, files[key])
 
 
+def operand_evidence(case="dense", task=None):
+    case = get_case(case)
+    return case.evidence(ORIGINAL if case.name == "dense" else (task or TASK))
+
+
 def source_paths(case="dense", task=None):
     case = get_case(case)
     integration = Path(__file__).parent
@@ -349,6 +354,23 @@ def target_source_drift(frozen, submitted=(), *, immutable=()):
     drift = {"refrozen": sorted(path for path in moved if path in submitted),
              "unobserved": sorted(path for path in moved if path not in submitted)}
     return under_target, drift
+
+
+def require_current_capture_sources(frozen):
+    """Match the capture files actually pinned by a native owner to this checkout."""
+    current = {}
+    profiler = (ROOT / "megatron/profiler").resolve()
+    for filename, digest in frozen.items():
+        if "/megatron/profiler/" not in filename:
+            continue
+        relative = Path(filename.rsplit("/megatron/profiler/", 1)[1])
+        path = (profiler / relative).resolve()
+        require(path.is_relative_to(profiler) and path.is_file() and sha256(path) == digest,
+                f"Native timing capture source changed; recapture with the current source: {relative}")
+        current[str(relative)] = digest
+    require({"core020_capture.py", "cmd.py"} <= current.keys(),
+            "Native timing reference did not pin the capture and CMD sources")
+    return current
 
 
 def readiness_source_drift(receipt, submitted):
@@ -596,6 +618,8 @@ def prerequisites(paths, case="dense", task=None):
                     for row in admission["ranks"]), "Four-rank simulator admission records are incomplete")
     admission_captures = sorted({row["capture_core_sha256"] for row in admission["ranks"]})
     require(len(admission_captures) == 1, "Four-rank simulator admission mixed capture revisions")
+    require(admission_captures[0] == sha256(ROOT / "megatron/profiler/core020_capture.py"),
+            "Four-rank simulator admission capture is stale; rerun admission with the current capture")
     return {"operands_qualified_and_released": True, "get_batch_fit_all_ranks_released": True,
             "four_rank_admission_completed": True,
             "admission_capture_sha256": admission_captures[0],
@@ -629,9 +653,10 @@ def replay_retry_prerequisites(case, paths):
     return paths, evidence
 
 
-def released_native_reference(case, paths):
+def released_native_reference(case, paths, native_marker=None):
     paths = set(paths)
-    native = {key: TASK / f"{case.prefix}_native_timing_{key}_{case.native_timing_marker}.json"
+    native_marker = native_marker or case.native_timing_marker
+    native = {key: TASK / f"{case.prefix}_native_timing_{key}_{native_marker}.json"
               for key in ("plan", "submission", "business", "verified")}
     for key, path in native.items():
         require(path.is_file(), f"{case.name}: missing released native off/NVTX timing reference ({key}): {path}")
@@ -645,20 +670,22 @@ def released_native_reference(case, paths):
         require(all(receipts[k].get('case') == case.name for k in ('plan', 'business', 'submission')),
                 'Foreign native timing case')
     owner, verified = receipts["submission"], receipts["verified"]
-    require(owner["case"] == case.name and owner["marker"] == case.native_timing_marker
+    require(owner["case"] == case.name and owner["marker"] == native_marker
             and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
             and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == IMAGE
             and owner["matrix_sha256"] == sha256(native["plan"]) and verified["passed"]
             and verified["release_evidence"] == owner["source_release_evidence"]
             and verified["business_sha256"] == sha256(native["business"]),
             "Replay retry requires the released native timing reference")
+    capture_sources = require_current_capture_sources(owner["source_sha256"])
     paths.update(native.values())
     target, drift = target_source_drift(owner["source_sha256"], paths)
     require(target and all(target.values()), "Native timing reference target source changed")
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
     evidence["harness_source_drift"]["native_timing_submission"] = drift
-    evidence["native_timing_reference"] = {"marker": case.native_timing_marker,
+    evidence["native_capture_sha256"] = capture_sources
+    evidence["native_timing_reference"] = {"marker": native_marker,
                                            **{key: str(path) for key, path in native.items()}}
     return paths, evidence
 
@@ -702,7 +729,7 @@ def _allocation_units(records, base, limit, versioned):
     parts = sorted(k for k in records if k.startswith(base + "_part"))
     if not parts:
         require(base in records, f"{base}: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate "
-                "from a measured pilot (startup through worker publication, including cold children and profile flush)")
+                "from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)")
         require(not versioned or not any(k in records[base] for k in ('members', 'split_reason')),
                 f"{base}: partial membership on unsplit unit")
         yield base, MODES
@@ -745,10 +772,16 @@ def unit_contract(case, version=None):
     require(case.pilot_steps is None, 'A pilot cannot occupy a formal allocation slot')
     if not records:
         raise ValueError(f'{case.name} rank0/strict: no registered per-rank/unit elapsed bound; missing allocation '
-                         'elapsed estimate from a measured pilot (startup through worker publication, including cold '
+                         'elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold '
                          'children and profile flush)')
     require(not case.attention_deterministic or 'version' in policy,
             f'{case.name}: deterministic elapsed estimates require case-bound allocation evidence')
+    measured = False
+    if "version" in policy:
+        evidence_kind = registry.ALLOCATION_EVIDENCE.get(case.name)
+        require(evidence_kind in ("operational", "operand-pilot"),
+                f"{case.name}: no registered allocation evidence route")
+        measured = evidence_kind == "operand-pilot"
     units = {}
     checked = {}
     for rank in range(case.world):
@@ -760,7 +793,6 @@ def unit_contract(case, version=None):
                     require(bound.get('case', None if case.fit_depth is not None else case.name) == case.name,
                             f'{case.name} {key}: foreign or unbound allocation evidence')
                     minutes, parts = bound.get("upper_elapsed_minutes"), bound.get("components")
-                    measured = case.name not in ('dense_te_cp1', 'dense_te_cp2') or case.attention_deterministic
                     if measured:
                         slots = ['strict'] if unit == 'strict' else bound.get('members', list(PILOT_MODES))
                         from operand_pilot_evidence import measured_bound
@@ -801,15 +833,13 @@ def replay_resources(policy, *, include_mounts=False):
     return resources
 
 
-def _matrix_prerequisites(case, paths):
+def _matrix_prerequisites(case, paths, native_marker=None):
     if case.released_timing_marker:
         return replay_retry_prerequisites(case, paths)
-    if case.dense_te or case.context_operands:
-        return released_native_reference(case, paths)
-    return paths, prerequisites(paths, case)
+    return released_native_reference(case, paths, native_marker)
 
 
-def prepare_matrix(case="dense", marker=None):
+def prepare_matrix(case="dense", marker=None, native_marker=None):
     case = get_case(case)
     version = registry.ACTIVE_POLICY
     policy, _ = registered_policy(version)
@@ -817,12 +847,12 @@ def prepare_matrix(case="dense", marker=None):
     require(marker and re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in
             (case.marker, case.native_timing_marker), "Use a fresh replay marker")
     cloud = CLOUD / f"{case.prefix}_timing_{marker}"
-    paths, evidence = _matrix_prerequisites(case, source_paths(case))
+    paths, evidence = _matrix_prerequisites(case, source_paths(case), native_marker)
     paths = set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
         ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")])
     paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
     paths = sorted(paths)
-    files = case.evidence(TASK)
+    files = operand_evidence(case)
     native = json.loads(files["native_business"].read_text())
     qualification = json.loads(files["qualification"].read_text())
     verify_readable(paths)
@@ -842,8 +872,8 @@ def prepare_matrix(case="dense", marker=None):
         "units": units, "policy": copy.deepcopy(policy), "rank_inputs": inputs,
         "protocol": replay_protocol(), "resources": replay_resources(policy, include_mounts=True),
         "source_sha256": hashes,
-        "source_aliases": {str(case.native_directory() / "business.json"): str(files["native_business"]),
-            str(case.qualification_directory() / "qualification.json"): str(files["qualification"])},
+        "source_aliases": {str((NATIVE if case.name == "dense" else case.native_directory()) / "business.json"): str(files["native_business"]),
+            str(QUALIFICATION if case.name == "dense" else case.qualification_directory() / "qualification.json"): str(files["qualification"])},
         "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
         "verification": {"unique_outputs": len(commands), "planned_rank_steps": len(commands)*15,
             "planned_strict_state_replays": case.world, "planned_strict_state_rank_steps": case.world*15,
@@ -1095,12 +1125,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, default="dense")
     parser.add_argument("--marker")
+    parser.add_argument("--native-marker")
     parser.add_argument("--output", type=Path)
     options = parser.parse_args()
     case = get_case(options.case)
     options.output = options.output or TASK / f"{case.prefix}_timing_plan_{options.marker or case.marker}.json"
 
-    matrix = prepare_matrix(options.case, options.marker)
+    matrix = prepare_matrix(options.case, options.marker, options.native_marker)
     validate_matrix(matrix)
     from target_timing_admission import admission_lock, repository
     lock, directories = repository()

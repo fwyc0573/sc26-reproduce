@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "megatron-sim-engine"))
 
 from src.core.comm_sim import nccl_comm
 from src.core.context_trace import AttentionReplay
+from src.core.megatron_trace import parse_megatron_cmd
 from src.core.simu_engine import MODE_SIMULATE, SimulatorEngine
 from src.core.simulator_config import OverlapConfig, SlowdownConfig
 from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
@@ -43,6 +44,176 @@ def measured_profiles(required):
         if required:
             nccl_comm._find_best_matching_config = original
             nccl_comm._comm_time_cache.clear()
+
+
+OFFLINE_SIM_SCOPE = "single_gpu_fake_capture_stage_replicated_offline_sim_smoke"
+
+
+def _trace_parent(line, source_rank):
+    """Parse one source trace parent and reject foreign rank records."""
+    prefix, owner, payload = line.rstrip("\n").split(":", 2)
+    if prefix != "rank" or int(owner) != source_rank:
+        raise ValueError(f"Offline simulator source must contain rank:{source_rank} records")
+    name, fields = parse_megatron_cmd(payload, source_rank)
+    return name, fields
+
+
+def _replicated_trace_line(line, source_rank, replica_rank, batch_mapping):
+    name, source_fields = _trace_parent(line, source_rank)
+    fields = dict(source_fields)
+    fields["stage_id"] = 0
+    # This projection keeps coarse parent durations, excluding original-topology collectives.
+    fields["sub_operations"] = []
+    if name == "dp_allreduce":
+        fields["batch_id"] = 0
+    elif name != "optimizer_step" and "batch_id" in fields:
+        fields["batch_id"] = batch_mapping[fields["batch_id"]]
+    if name == "ddp_grad_comm":
+        # The trigger UID stays unchanged; its batch follows that command's ID domain.
+        fields["trigger_batch_id"] = (0 if fields["trigger_op"] == "dp_allreduce"
+                                      else batch_mapping[fields["trigger_batch_id"]])
+        fields["group_ranks"] = [0, 1]
+        fields["data_parallel_world_size"] = 2
+    serialized = ",".join(f"{key}={value!r}" for key, value in fields.items())
+    return f"rank:{replica_rank}:{name}({serialized})"
+
+
+def _schedule_line(line, source_rank, batch_mapping):
+    name, fields = _trace_parent(_replicated_trace_line(line, source_rank, source_rank, batch_mapping), source_rank)
+    keys = (
+        "batch_id", "mg_state", "description", "group_kind", "input__shape", "input__dtype",
+        "cmd_uid", "op_semantics", "finalize_base_duration_ms",
+    )
+    selected = ",".join(f"{key}={fields.get(key)!r}" for key in keys)
+    return f"stage:0:{name}({selected},duration=None)"
+
+
+def _select_stage_compute_lines(source_trace, source_rank, microbatches):
+    if type(microbatches) is not int or microbatches < 1:
+        raise ValueError("Offline simulator microbatches must be a positive integer")
+    # Consume the first complete step. Truncation could orphan a final-backward bucket.
+    parsed = []
+    finalized = False
+    for raw in Path(source_trace).read_text().splitlines():
+        if not raw.strip():
+            continue
+        name, fields = _trace_parent(raw, source_rank)
+        parsed.append((raw, name, fields))
+        if name == "dp_allreduce":
+            finalized = True
+        if name == "optimizer_step" and finalized:
+            break
+    if not parsed or parsed[-1][1] != "optimizer_step":
+        raise ValueError("Offline simulator source has no complete optimizer_step")
+    batches = {}
+    for name in ("get_batch", "forward_step", "backward_step"):
+        ids = [fields.get("batch_id") for _, command, fields in parsed if command == name]
+        if len(ids) != microbatches or len(set(ids)) != microbatches or any(type(i) is not int for i in ids):
+            raise ValueError(f"Offline simulator {name} microbatch count/IDs {ids}; expected {microbatches}")
+        batches[name] = ids
+    if any(set(ids) != set(batches["forward_step"]) for ids in batches.values()):
+        raise ValueError("Offline simulator get_batch/forward/backward microbatch IDs differ")
+    batch_mapping = {batch: index for index, batch in enumerate(batches["forward_step"])}
+    waits = [fields for _, name, fields in parsed if name == "dp_allreduce"]
+    if len(waits) != 1 or not waits[0].get("cmd_uid"):
+        raise ValueError("Offline simulator needs one dp_allreduce with cmd_uid per step")
+    retained_names = {"get_batch", "forward_step", "loss_func", "backward_step",
+                      "dp_allreduce", "optimizer_step", "ddp_grad_comm"}
+    selected = [(raw, name, fields) for raw, name, fields in parsed if name in retained_names]
+    parents = {fields.get("cmd_uid"): (name, fields) for _, name, fields in selected
+               if name != "ddp_grad_comm"}
+    parent_uids = [fields.get("cmd_uid") for _, name, fields in selected if name != "ddp_grad_comm"]
+    if not all(parent_uids) or len(parents) != len(parent_uids):
+        raise ValueError("Offline simulator needs unique parent cmd_uid values")
+    for _, name, fields in selected:
+        if name != "ddp_grad_comm":
+            continue
+        trigger = parents.get(fields.get("trigger_cmd_uid"))
+        if trigger is None or trigger[0] not in {"backward_step", "dp_allreduce"}:
+            raise ValueError("Offline simulator bucket has an unselected trigger_cmd_uid")
+        if fields.get("trigger_op") != trigger[0] or fields.get("trigger_batch_id") != trigger[1]["batch_id"]:
+            raise ValueError("Offline simulator bucket trigger identity differs from its parent")
+        if fields.get("wait_cmd_uid") not in (None, waits[0]["cmd_uid"]):
+            raise ValueError("Offline simulator bucket has an unselected wait_cmd_uid")
+    return [raw for raw, _, _ in selected], batch_mapping
+
+
+def simulator_source_hashes():
+    """Bind modules imported by the analytical simulator, including lazy registry imports."""
+    from src.core.cc_backend import list_cc_backends
+    from src.core.static_graphs import sim_parallel_state
+
+    list_cc_backends()  # All builtins are imported for registration even with the analytical backend.
+    simulator_root = ROOT / "megatron-sim-engine"
+    paths = {Path(__file__).resolve(), Path(__file__).with_name("target_timing_cases.py").resolve(),
+             Path(sim_parallel_state.__file__).resolve()}
+    for name, module in tuple(sys.modules.items()):
+        filename = getattr(module, "__file__", None)
+        if (name == "src" or name.startswith("src.")) and filename:
+            path = Path(filename).resolve()
+            if path.is_relative_to(simulator_root):
+                paths.add(path)
+    return {str(path): sha256(path.read_bytes()).hexdigest() for path in sorted(paths)}
+
+
+def simulate_replicated_stage_smoke(source_trace, output_directory, *, source_rank,
+                                     replica_world_size=2, microbatches):
+    """Consume one captured stage through the existing no-pipelining simulator path.
+
+    Compute parents and DDP bucket overlays are copied to two symmetric logical replicas.
+    Pipeline and original full-size collective topology are outside this smoke's scope.
+    """
+    source_trace = Path(source_trace).resolve()
+    output_directory = Path(output_directory).resolve()
+    if not source_trace.is_file():
+        raise ValueError(f"Offline simulator source trace does not exist: {source_trace}")
+    if replica_world_size != 2:
+        raise ValueError("Offline simulator smoke is bounded to two symmetric replicas")
+    selected, batch_mapping = _select_stage_compute_lines(source_trace, source_rank, microbatches)
+    traces = output_directory / "traces"
+    schedule = output_directory / "schedule"
+    report_path = output_directory / "simulation.json"
+    traces.mkdir(parents=True, exist_ok=False)
+    schedule.mkdir(exist_ok=False)
+    for rank in range(replica_world_size):
+        replicated = [_replicated_trace_line(line, source_rank, rank, batch_mapping) for line in selected]
+        (traces / f"rank{rank}.txt").write_text("\n".join(replicated) + "\n")
+    schedule_lines = [
+        _schedule_line(line, source_rank, batch_mapping)
+        for line in selected
+        if _trace_parent(line, source_rank)[0] != "ddp_grad_comm"
+    ]
+    (schedule / "stage0_scheduling_plan.txt").write_text("\n".join(schedule_lines) + "\n")
+    has_overlap = any(name == "ddp_grad_comm" or fields.get("op_semantics") in {
+        "metadata_placeholder", "wait_flush_only"}
+        for name, fields in (_trace_parent(line, source_rank) for line in selected))
+    result = simulate(traces, schedule, world_size=replica_world_size, local_size=replica_world_size,
+                      pp_size=1, tp_size=1, exp_size=1, microbatches=microbatches,
+                      case="dense_overlap" if has_overlap else "dense",
+                      strategy="no-pipelining")
+    if not result.get("execution_completed") or {row["rank"] for row in result.get("ranks", [])} != set(range(replica_world_size)):
+        raise ValueError("Offline simulator did not complete every replicated logical rank")
+    result.update({
+        "scope": OFFLINE_SIM_SCOPE,
+        "formal_timing_fidelity": False,
+        "source_trace": str(source_trace),
+        "source_trace_sha256": sha256(source_trace.read_bytes()).hexdigest(),
+        "simulator_source_sha256": simulator_source_hashes(),
+        "prepared_input_sha256": {str(path): sha256(path.read_bytes()).hexdigest()
+                                  for path in sorted([*traces.glob("rank*.txt"),
+                                                      schedule / "stage0_scheduling_plan.txt"])},
+        "trace_overlap_evidence": "bucket_overlay" if has_overlap else "legacy_coarse_only",
+        "source_rank": source_rank,
+        "source_parent_count": len(selected),
+        "retained_parent_names": sorted({name for line in selected for name, _ in [_trace_parent(line, source_rank)]}),
+        "replica_world_size": replica_world_size,
+        "omitted_source_domains": ["pipeline_communication", "full_size_data_parallel_collectives",
+                                   "tensor_parallel_collectives", "expert_parallel_collectives",
+                                   "model_parallel_collectives"],
+        "timing_claim": "none; this is an offline functional simulator-consumption smoke",
+    })
+    report_path.write_text(json.dumps(result, indent=2, default=str) + "\n")
+    return result
 
 
 def operation_record(operation, *, attention=False):
@@ -161,15 +332,17 @@ def context_prices(case, spec, *, price_domain='H800_SXM'):
 
 
 def simulate(trace_directory, schedule_directory, *, world_size, local_size,
-             pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None, price_domain="H800_SXM"):
+             pp_size, tp_size, exp_size, microbatches, case="dense", context_sample=None,
+             price_domain="H800_SXM", strategy="1F1B-none_interleaved"):
     """Execute every rank with the registry's strict overlap assertion."""
     return _run_scheduler(trace_directory, schedule_directory, world_size=world_size, local_size=local_size,
                           pp_size=pp_size, tp_size=tp_size, exp_size=exp_size, microbatches=microbatches,
-                          case=case, context_sample=context_sample, price_domain=price_domain, prices=context_prices)
+                          case=case, context_sample=context_sample, price_domain=price_domain,
+                          prices=context_prices, strategy=strategy)
 
 
 def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_size, pp_size, tp_size, exp_size,
-                   microbatches, case, context_sample, price_domain, prices):
+                   microbatches, case, context_sample, price_domain, prices, strategy="1F1B-none_interleaved"):
     """Shared scheduler; the numerical entry point above always uses the ordinary evidence reader."""
     case = get_case(case)
     overlap_mode = "on" if case.overlap_grad_reduce else "off"
@@ -180,7 +353,7 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
     ranks = RankManager(mpu, local_size, groups.get_all_groups()).get_rank_zoos()
     engine = SimulatorEngine(
         trace_filepath=str(trace_directory), framwork="megatron-lm",
-        strategy="1F1B-none_interleaved", running_mode=MODE_SIMULATE,
+        strategy=strategy, running_mode=MODE_SIMULATE,
         torchgraph_filepath=str(trace_directory),
         stages_scheduling_filepath=str(schedule_directory),
         cc_backend_name="analytical",
@@ -214,6 +387,10 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
             replay.strategy = bound.bind_strategy(replay.strategy)
         engine.timeline_manager.attention = replay.bind(op for tl in engine.timeline_manager.stages_timeline_process_dict.values()
                                                       for op in tl.waiting_queue if hasattr(op, 'attention_phase'))
+    optimizer_commands = {
+        rank: Counter(op.cmd_uid for op in timeline.waiting_queue if op.name == "optimizer_step")
+        for rank, timeline in engine.timeline_manager.stages_timeline_process_dict.items()
+    }
     engine.validate_global_placement_requirements()
     engine.start_running()
     timelines = engine.timeline_manager.stages_timeline_process_dict
@@ -224,7 +401,11 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
         counts = Counter(operation.name for operation in timeline.comp_timeline)
         if (counts["get_batch"] != microbatches or counts["forward_step"] != microbatches
                 or counts["backward_step"] != microbatches
-                or counts["optimizer_step"] != 1 or timeline.waiting_queue):
+                or not optimizer_commands[rank]
+                or Counter(op.cmd_uid for op in timeline.comp_timeline if op.name == "optimizer_step")
+                != optimizer_commands[rank]
+                or any(op.finish_time is None for op in timeline.waiting_queue)
+                or timeline.attention_pending or timeline.is_comm_blocked):
             raise ValueError(f"Incomplete simulated step for rank {rank}: {counts}")
         complete = [operation_record(operation, attention=case.cp > 1) for operation in timeline.final_merge_timeline]
         compute = [operation_record(operation, attention=case.cp > 1) for operation in timeline.comp_timeline]
@@ -236,6 +417,8 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
             "compute_ms": sum(operation["duration"] for operation in compute),
             "compute": compute, "communication": communication,
         })
+    if engine.timeline_manager.global_waiting_pool or engine.timeline_manager.pending_ddp_buckets_by_wait:
+        raise ValueError("Incomplete simulated step: unmatched communication remains")
     start = min(rank["start_ms"] for rank in result)
     finish = max(rank["finish_ms"] for rank in result)
     extra = {}
@@ -256,7 +439,7 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
                      "pp_size": pp_size, "tp_size": tp_size, "exp_size": exp_size,
                      "cp_size": mpu.cp_size, "dp_size": mpu.dp_size},
         "microbatches": microbatches, "distributed_step_ms": finish - start,
-        "execution_completed": True,
+        "execution_completed": True, "completed_ranks": sorted(timelines), "no_pending_work": True,
     }
 
 

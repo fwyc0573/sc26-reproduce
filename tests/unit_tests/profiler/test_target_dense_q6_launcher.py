@@ -15,15 +15,18 @@ def launcher(monkeypatch):
     monkeypatch.syspath_prepend(str(directory))
     monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
     module = importlib.import_module("submit_target_dense_q6_analysis")
-    monkeypatch.setattr(module, "source_files", lambda *args: [directory / "target_dense_q6.py"])
+    monkeypatch.setattr(module, "source_files", lambda *args, **kwargs: [directory / "target_dense_q6.py"])
     return module
 
 
 def setup_task(launcher, directory):
     receipt = {"name": "native", "terminal": {"phase": "Succeeded"}, "freeze_released": True,
                "owner_exit_code": 0, "source_hashes_unchanged": True}
-    (directory / "target_dense_native_nvtx_submission_20261119dw.json").write_text(json.dumps(receipt))
-    (directory / "target_dense_native_nvtx_compute_submission_20261119dl.json").write_text(json.dumps({"image": launcher.IMAGE}))
+    receipt.update(image=launcher.IMAGE, source_sha256={str(launcher.ROOT / "megatron/profiler" / name):
+                   launcher.sha256(launcher.ROOT / "megatron/profiler" / name)
+                   for name in ("core020_capture.py", "cmd.py")})
+    for suffix in ("submission", "plan", "business", "verified"):
+        (directory / f"target_dense_native_timing_{suffix}_{launcher.get_case().native_timing_marker}.json").write_text(json.dumps(receipt))
     for rank in range(4):
         (directory / f"target_dense_timing_submission_20261119formal_rank{rank}.json").write_text(json.dumps({**receipt, "name": f"rank{rank}", "rank": rank}))
     matrix = directory / "matrix.json"
@@ -99,7 +102,8 @@ def test_review_foreign_matrix_under_expected_receipt_names_refuses(launcher, tm
 
 def test_image_and_q6_changes_refuse(launcher, tmp_path):
     matrix = setup_task(launcher, tmp_path)
-    (tmp_path / "target_dense_native_nvtx_compute_submission_20261119dl.json").write_text(json.dumps({"image": "unapproved"}))
+    receipt_path = tmp_path / f"target_dense_native_timing_submission_{launcher.get_case().native_timing_marker}.json"
+    receipt_path.write_text(json.dumps({**json.loads(receipt_path.read_text()), "image": "unapproved"}))
     with pytest.raises(ValueError, match="company digest"):
         launcher.prepare_plan("native", "image", matrix, tmp_path)
     data = json.loads(matrix.read_text())
@@ -217,9 +221,6 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     module = importlib.reload(importlib.import_module("submit_target_dense_q6_analysis"))
     tmp_path.chmod(0o755)
     matrix = setup_task(module, tmp_path)
-    (tmp_path / "target_dense_native_off_business_20261118ac.json").write_text("{}")
-    (tmp_path / "target_dense_native_off_verified_20261118af.json").write_text("{}")
-    (tmp_path / "test_report_2026-11-19_target_native_attribution.md").write_text("report")
     source = tmp_path / "bound_source.py"
     source.write_text("bound")
     source.chmod(0o644)
@@ -228,11 +229,7 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     policy.chmod(0o644)
     monkeypatch.chdir(tmp_path)
     fake_rel = Path("relative_policy.json")
-    native_receipt = json.loads((directory.parents[2] / "task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_nvtx_submission_20261119dw.json").read_text())
-    dw_path = tmp_path / "target_dense_native_nvtx_submission_20261119dw.json"
-    dw_data = json.loads(dw_path.read_text())
-    dw_data["source_sha256"] = native_receipt["source_sha256"]
-    dw_path.write_text(json.dumps(dw_data))
+    monkeypatch.setattr(module, "verify_sources", lambda hashes: all(module.sha256(path) == digest for path, digest in hashes.items()))
     files = module.source_files("formal", Path("."), Path("matrix.json"), fake_rel)
     assert all(path.is_absolute() for path in files)
     assert policy.resolve() in files and source.resolve() in files
@@ -330,3 +327,83 @@ def test_formal_plan_extends_prediction_closure_with_native_sources(launcher, mo
     assert str(native) not in prediction_plan['source_sha256']
     assert str(native) in formal_plan['source_sha256']
     assert formal_plan['prediction_source_sha256'] == prediction_sources
+
+
+def test_fresh_dense_native_marker_binds_only_current_reference(launcher, monkeypatch, tmp_path):
+    importlib.reload(launcher)
+    setup_task(launcher, tmp_path)
+    matrix = tmp_path / "matrix.json"
+    marker = "fresh_dense"
+    receipt = {"image": launcher.IMAGE, "terminal": {"phase": "Succeeded"},
+               "freeze_released": True, "owner_exit_code": 0,
+               "source_sha256": {str(launcher.ROOT / "megatron/profiler" / name): launcher.sha256(launcher.ROOT / "megatron/profiler" / name)
+                                  for name in ("core020_capture.py", "cmd.py")}}
+    for suffix in ("submission", "plan", "business", "verified"):
+        path = tmp_path / f"target_dense_native_timing_{suffix}_{marker}.json"
+        path.write_text(json.dumps(receipt))
+        path.chmod(0o644)
+    monkeypatch.setattr(launcher, "verify_sources", lambda hashes: None)
+    plan = launcher.prepare_plan("native", "fresh_analysis", matrix, tmp_path, native_marker=marker)
+    assert plan["native_marker"] == marker
+    names = {Path(path).name for path in plan["source_sha256"]}
+    assert f"target_dense_native_timing_business_{marker}.json" in names
+    assert not any("20261119dw" in name or "20261119dl" in name or "20261118ac" in name for name in names)
+    assert plan["prerequisites"] == [str(tmp_path / f"target_dense_native_timing_submission_{marker}.json")]
+
+
+def test_native_policy_and_bound_sources_are_frozen_and_mutation_refuses(launcher, monkeypatch, tmp_path):
+    importlib.reload(launcher)
+    matrix = setup_task(launcher, tmp_path)
+    source = tmp_path / "native_source.py"
+    source.write_text("original")
+    policy = tmp_path / "native_policy.json"
+    policy.write_text(json.dumps({"case": "dense", "capture_kind": "native",
+        "source_sha256": {str(source): launcher.sha256(source)}}))
+    # The pytest fixture is private; assert hashes without worker traversal checks.
+    def verify(hashes):
+        for path, digest in hashes.items():
+            if launcher.sha256(path) != digest:
+                raise ValueError("Bound analysis source changed: " + path)
+    monkeypatch.setattr(launcher, "verify_sources", verify)
+    plan = launcher.prepare_plan("native", "policy", matrix, tmp_path, native_policy=policy)
+    assert plan["native_residual_policy"] == str(policy)
+    assert str(policy) in plan["source_sha256"] and str(source) in plan["source_sha256"]
+    source.write_text("changed")
+    with pytest.raises(ValueError, match="source changed"):
+        launcher.prepare_plan("native", "stale_policy", matrix, tmp_path, native_policy=policy)
+
+
+@pytest.mark.parametrize("mutation", ["core020_capture.py", "cmd.py", "cp_primitives.py"])
+def test_native_plan_freezes_current_capture_files_until_execution(launcher, monkeypatch, tmp_path, mutation):
+    importlib.reload(launcher)
+    checkout = tmp_path / "checkout"
+    monkeypatch.setattr(launcher, "ROOT", checkout)
+    monkeypatch.setattr(launcher.timing, "ROOT", checkout)
+    captures = {}
+    for name in ("core020_capture.py", "cmd.py", "cp_primitives.py"):
+        current = checkout / "megatron/profiler" / name
+        current.parent.mkdir(parents=True, exist_ok=True)
+        current.write_text("original " + name)
+        captures[name] = current
+    matrix = setup_task(launcher, tmp_path)
+    receipt_path = tmp_path / f"target_dense_native_timing_submission_{launcher.get_case().native_timing_marker}.json"
+    receipt = json.loads(receipt_path.read_text())
+    receipt["source_sha256"] = {
+        str(tmp_path / "producer/megatron/profiler" / name): launcher.sha256(path)
+        for name, path in captures.items()
+    }
+    receipt_path.write_text(json.dumps(receipt))
+    # Populate only the fixture checkout; production source files remain untouched.
+    for path in launcher.source_files("native", tmp_path, matrix):
+        if not path.exists():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("fixture source")
+    verify_sources = launcher.verify_sources
+    # Pytest's private parents are irrelevant to this source-integrity regression.
+    monkeypatch.setattr(launcher, "verify_sources", lambda hashes: None)
+    plan = launcher.prepare_plan("native", "capture_freeze", matrix, tmp_path)
+    assert all(str(path) in plan["source_sha256"] for path in captures.values())
+    source = captures[mutation]
+    source.write_text("changed after plan preparation")
+    with pytest.raises(ValueError, match="Bound analysis source changed"):
+        verify_sources({str(source): plan["source_sha256"][str(source)]})

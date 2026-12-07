@@ -540,7 +540,9 @@ def test_dense_overlap_cpu_source_freeze_uses_own_native_timing_and_parser(modul
     launcher = importlib.import_module("submit_target_dense_q6_analysis")
     case = analysis.get_case("dense_overlap")
     receipt = {"image": launcher.IMAGE, "terminal": {"phase": "Succeeded"}, "owner_exit_code": 0,
-               "freeze_released": True, "source_hashes_unchanged": True, "source_sha256": {}}
+               "freeze_released": True, "source_hashes_unchanged": True,
+               "source_sha256": {str(ROOT / "megatron/profiler" / name): launcher.sha256(ROOT / "megatron/profiler" / name)
+                                  for name in ("core020_capture.py", "cmd.py")}}
     for suffix in ("submission", "plan", "business", "verified"):
         (tmp_path / f"{case.prefix}_native_timing_{suffix}_{case.marker}.json").write_text(json.dumps(receipt))
     for rank in range(4):

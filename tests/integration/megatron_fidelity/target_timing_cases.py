@@ -232,11 +232,13 @@ class TimingCase:
                 "readiness": Path(task) / (self.operand_readiness or f"{self.prefix}_timing_cpu_{self.native_timing_marker}.json"),
                 "configuration": self.configuration,
             }
+        qualification_stem = f"{self.operand_stem}_qualification" if self.family == "dense" else self.operand_stem
+        qualification_name = qualification_stem if self.family == "dense" else f"{self.operand_stem}s"
         return {
             "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
             "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
-            "qualification_submission": Path(task) / f"{self.operand_stem}_submission_{self.operand_marker}.json",
-            "qualification": Path(task) / f"{self.operand_stem}s_{self.operand_marker}.json",
+            "qualification_submission": Path(task) / f"{qualification_stem}_submission_{self.operand_marker}.json",
+            "qualification": Path(task) / f"{qualification_name}_{self.operand_marker}.json",
             "readiness": Path(task) / "target_qwen_timing_replay_cpu_20261119zzdi.json",
         }
 
@@ -422,10 +424,21 @@ def training_arguments(case, business):
             if command != arguments:
                 raise ValueError("Native operands used different training arguments")
         return list(arguments)
-    row = next(row for row in business["commands"] if row.get("case") == case.name)
-    command = row["command"]
-    position = next(index for index, argument in enumerate(command)
-                    if Path(argument).name == "capture_target_qwen_parallel_inputs.py")
+    if case.family == "dense":
+        command = business["command"]
+        ranks = business["ranks"]
+        if (sorted(rank["rank"] for rank in ranks) != list(range(case.world))
+                or business["total_rank_steps"] != case.world * case.steps
+                or any([step["step"] for step in rank["steps"]] != list(range(case.steps)) for rank in ranks)):
+            raise ValueError("Accepted native rank/window differs from registry")
+        capture_entry = "capture_target_native.py"
+    else:
+        row = next(row for row in business["commands"] if row.get("case") == case.name)
+        command = row["command"]
+        if row["world_size"] != case.world or row["steps"] != 15:
+            raise ValueError("Accepted native rank/window differs from registry")
+        capture_entry = "capture_target_qwen_parallel_inputs.py"
+    position = next(index for index, argument in enumerate(command) if Path(argument).name == capture_entry)
     capture_values = {"--target-source", "--parallel-input-directory", "--output-directory",
                       "--warmup-steps", "--timing-mode"}
     capture_flags = {"--audit-work", "--deterministic-backward"}
@@ -444,10 +457,11 @@ def training_arguments(case, business):
                            ("--pipeline-model-parallel-size", case.pp),
                            ("--expert-model-parallel-size", case.ep),
                            ("--global-batch-size", case.global_batch), ("--train-iters", 15)):
+        # The native Dense command uses Megatron's default EP=1 without adding a flag.
+        if option == "--expert-model-parallel-size" and case.family == "dense" and case.ep == 1 and option not in arguments:
+            continue
         if arguments[arguments.index(option) + 1] != str(wanted):
             raise ValueError("Accepted native arguments disagree with registry: " + option)
-    if row["world_size"] != case.world or row["steps"] != 15:
-        raise ValueError("Accepted native rank/window differs from registry")
     return arguments
 
 
@@ -546,6 +560,19 @@ def resolve_allocation_bounds(entry):
     if isinstance(entry, SealedAllocationBounds):
         return _cold_allocation_bounds(entry.case_name, entry.expected_sha256, entry.marker)
     return entry
+
+
+# Evidence validation is explicit per case; registering a route supplies no elapsed bound.
+ALLOCATION_EVIDENCE = {
+    "dense": "operational",
+    "expert_replicas": "operational",
+    "tensor_parallel": "operational",
+    "dense_overlap": "operational",
+    "expert_replicas_overlap": "operational",
+    "dense_te_cp1": "operational",
+    "dense_te_cp2": "operational",
+    **{name: "operand-pilot" for name in RECORDING_CASES},
+}
 
 
 ACTIVE_POLICY = "allocation-v1"

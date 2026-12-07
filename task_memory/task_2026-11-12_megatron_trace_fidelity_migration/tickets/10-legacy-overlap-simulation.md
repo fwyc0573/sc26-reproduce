@@ -10,7 +10,7 @@
 
 **Blocked by:** None (can start immediately for disjoint implementation and CPU preparation). Formal GPU measurement requires Ticket09 shared source candidate milestone, not Ticket09 numerical completion.
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] Capture and qualify each case's own native bucket layout, ordering, operands and source/runtime identity; complete exact fifteen-step strict replay on every rank.
 - [ ] Use allocation-v1 per-unit execution across every rank and repetition without cleanpolicy truncation. Define residual policies from observed native evidence when needed; refuse missing evidence instead of inventing costs or bounds.

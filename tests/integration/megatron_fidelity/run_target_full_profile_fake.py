@@ -11,6 +11,8 @@ import re
 import subprocess
 import sys
 
+from simulate_trace_step import simulate_replicated_stage_smoke
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -121,6 +123,8 @@ def main():
         "worker_returncode": None,
         "rank_report": str(rank_report),
         "worker_runtime": None,
+        "scope": "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
+        "formal_timing_fidelity": False,
     }
     try:
         runtime = collect_worker_runtime(target_source)
@@ -134,7 +138,19 @@ def main():
         business["worker_returncode"] = result.returncode
         require(result.returncode == 0, "Pinned pretrain entry returned nonzero")
         report = json.loads(rank_report.read_text())
-        validate_capture(report, output / f"rank{options.rank}.txt", expected, options.rank, business)
+        trace_path = output / f"rank{options.rank}.txt"
+        validate_capture(report, trace_path, expected, options.rank, business)
+        offline_directory = output / "offline_sim"
+        offline = simulate_replicated_stage_smoke(
+            trace_path, offline_directory, source_rank=options.rank, replica_world_size=2,
+            microbatches=expected["microbatches"])
+        require(offline["scope"] == "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
+                "Offline simulator scope label changed")
+        require(offline["formal_timing_fidelity"] is False,
+                "Offline simulator smoke cannot claim formal timing fidelity")
+        require(offline["overlap_mode"] == "on",
+                "Full-profile overlap capture did not retain its gradient bucket overlay")
+        business["offline_simulation"] = offline
         business.update(execution_completed=True, passed=True)
     except Exception as error:
         business.update(error_type=type(error).__name__, error=str(error))
@@ -203,6 +219,18 @@ def validate_capture(report, trace_path, expected, rank, business=None):
         and event["wait_end_timestamp_ms"] is not None
         for event in bucket_events),
         "Full-profile overlap gradient buckets did not all complete")
+    # These profiles use one model chunk: buffer reset, optimizer zero_grad and update.
+    expected_coarse = Counter(get_batch=expected["microbatches"], forward_step=expected["microbatches"],
+                              backward_step=expected["microbatches"], dp_allreduce=1, optimizer_step=3)
+    if pipeline_stage == expected["pp"] - 1:
+        expected_coarse["loss_func"] = expected["microbatches"]
+    observed_coarse = Counter({name: trace_counts[name] for name in (*expected_coarse, "loss_func")})
+    require(observed_coarse == expected_coarse,
+            "Full-profile coarse trace counts differ from the single-chunk capture schedule")
+    require(Counter(command["name"] for command in sample["commands"]) == expected_coarse,
+            "Full-profile coarse report counts differ from the captured trace")
+    business.update(coarse_records=sum(observed_coarse.values()),
+                    coarse_trace_counts=dict(observed_coarse))
     business.update(training_report=report,
                     step_counts={key: sample[key] for key in
                                  ("forward_count", "backward_count", "optimizer_count")},

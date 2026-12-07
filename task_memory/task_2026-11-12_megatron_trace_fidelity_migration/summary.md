@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Updated integrated software results and necessary Ticket11 engine repair; formal Phase M and source candidate remain open. |
+| 2026-12-07 | Recorded parallel allocation/D1/native-reference implementation, selected CPU results, unchanged historical-policy failures and incomplete hardware admission. |
 | 2026-12-07 | Recorded the reviewed vertical ticket topology and truthful review/implementation status; preserved the historical archive. |
 | 2026-12-07 | Replaced the Ticket05-only active overview with the accepted Phase M -> MG -> Phase C execution topology, D1-D5 status, and explicit deferrals; historical archive retained below. |
 | 2026-12-06 | Archived the CPU gate fixture repair, 2+9+9 passing checks, guarded removal of 18,907,136 allocated bytes, and the unchanged 7/9, Criterion6/9 and Ticket01 limits. |
@@ -62,8 +64,11 @@ results, with only the accepted D1 gate disposition available. No new GPU result
 
 Independent local and AGY review findings are adjudicated in
 review_2026-12-07_vertical_tickets.md. CC is skipped/incomplete after the provider safeguard_stop,
-not a third approval. The next action after ticket publication is parallel disjoint CPU/source
-implementation for09,10,11. CP-only context_readiness changes are preserved for Phase C.
+not a third approval. Tickets were published at5b9b3bb and parallel implementation is active. Ticket09 software now integrates reset/update identity, complete three-record optimizer grouping, scalar UID attribution, allocation routing, fresh Dense/legacy-overlap references and explicit native residual-policy source binding. Independent review's final source-freeze P1 is closed. Final target-first integration passed647 tests, with20 historical fake-policy tests explicitly excluded after baseline source-drift reproduction; the earlier21 new fixture failures are resolved. D1 production repair remains1/2, with no GPU overhead improvement claimed.
+
+Ticket11's initial simulator-entry/worker/source-closure slice passed123 CPU checks. Actual retained GPT-175B and Qwen3-A30B traces failed with38 and4 unconsumed DDP overlays. The necessary no-pipelining/finalize engine repair is in progress; current shared source candidate is not ready. Current-schema stage0/last-stage fixture success is not full-size last-stage evidence. Formal09/10,11,MG12 and Phase C remain incomplete.
+
+Current evidence: test_report_2026-12-07_ticket09_allocation.md, test_report_2026-12-07_ticket09_d1_capture.md, test_report_2026-12-07_ticket09_native_reference.md, test_report_2026-12-07_ticket11_offline_smoke.md and test_report_2026-12-07_live_gpu_accounting.md. In-memory native preflight exposed stale Dense fit counts and missing consolidated case qualification/business inputs. Fresh formal measurements,128 operational allocation bounds and overlap residual evidence remain open. At12:46:32HKT the three identified task platform owners were terminal with no replicas; local reservations need checking at admission and personal physical GPU occupancy remains unknown. CP-only context_readiness edits remain parked.
 
 B.4 scope remains single_gpu_fake_capture_stage_replicated_offline_sim_smoke with
 formal_timing_fidelity=false. Source freeze includes actual imported dependencies. A frozen shared

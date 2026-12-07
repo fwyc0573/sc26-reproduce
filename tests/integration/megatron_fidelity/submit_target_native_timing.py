@@ -58,15 +58,13 @@ def native_command(case, arguments, cloud, mode, repetition, *, entry=None, extr
 def prepare_plan(case, marker, task=None):
     case = get_case(case)
     task = Path(task or timing.TASK)
-    timing.require(case.family == "qwen" or case.configuration is not None,
-                   "Only registered Qwen and overlap cases have native timing plans")
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
-    if case.configuration is not None:
+    if case.dense_te:
         timing.require(marker == case.native_timing_marker, "Native timing requires its registry marker")
     paths = timing.source_paths(case, task)
     evidence = timing.prerequisites(paths, case, task)
-    business = json.loads(case.evidence(task)["native_business"].read_text())
-    prior = json.loads(case.evidence(task)["native_submission"].read_text())
+    business = json.loads(timing.operand_evidence(case, task)["native_business"].read_text())
+    prior = json.loads(timing.operand_evidence(case, task)["native_submission"].read_text())
     cloud = timing.CLOUD / f"{case.prefix}_native_timing_{marker}"
     paths.extend(timing.task_module_sources([
         Path(__file__),

@@ -52,20 +52,31 @@ def pp_trace(case, rank, name, batch):
 
 def producer_capture(case, mode, warmups):
     """Rank zero's CMD producer on a CPU clock, with the native PP message wrapper."""
+    import ast
+    from contextlib import contextmanager
+    from functools import wraps
     from itertools import count
+    import math
+    import time
     from unittest.mock import patch
     import torch
     from capture_target_native import load_module
     from target_dense_timing_matrix import expected_counts, pipeline_tensor
 
     cmd = load_module('cpu_trace_cmd', ROOT / 'megatron/profiler/cmd.py')
-    capture = load_module('cpu_coarse_capture', ROOT / 'megatron/profiler/core020_capture.py')
+    source = ROOT / 'megatron/profiler/core020_capture.py'
+    capture_class = next(node for node in ast.parse(source.read_text()).body
+                         if isinstance(node, ast.ClassDef) and node.name == 'CoarseCapture')
+    namespace = dict(contextmanager=contextmanager, wraps=wraps, math=math, time=time,
+                     SimpleNamespace=SimpleNamespace)
+    # Execute the production class without importing the native training runtime.
+    exec(compile(ast.Module(body=[capture_class], type_ignores=[]), str(source), 'exec'), namespace)
 
     class CpuCmd(cmd.CMD):
         def __init__(self, **kw):
             super().__init__(use_cuda=False, **kw)
 
-    cap = capture.CoarseCapture(CpuCmd, warmups, mode)
+    cap = namespace['CoarseCapture'](CpuCmd, warmups, mode)
     cap.rank = cap.stage = 0
     cap.state = 'steady'
     cap.microbatches, cap.warmup_microbatches = case.microbatches, min(case.microbatches, case.pp - 1)
@@ -138,9 +149,9 @@ def capture(row):
 def test_mode_specific_counts(modules, rank, mode):
     expected = modules.timing.expected_counts(rank, mode)
     timed = mode in ("on", "on_nvtx")
-    assert expected["coarse_records"] == ((140 if rank < 2 else 180) if timed else 0)
+    assert expected["coarse_records"] == ((160 if rank < 2 else 200) if timed else 0)
     assert expected["pp_records"] == (80 if timed else 0)
-    assert expected["raw_records"] == ((220 if rank < 2 else 260) if timed else 0)
+    assert expected["raw_records"] == ((240 if rank < 2 else 280) if timed else 0)
     assert expected["pipeline_receives"] == 60 and expected["strict_reductions"] == 15
     assert expected["profile_required"] == (mode in ("nvtx", "on_nvtx"))
     row = next(row for row in modules.timing.rank_commands("/example", rank) if row["mode"] == mode)
@@ -148,6 +159,54 @@ def test_mode_specific_counts(modules, rank, mode):
     observed = modules.timing.validate_capture(verdict, row, lines)
     assert observed["coarse_records"] == expected["coarse_records"]
     assert observed["pp_records"] == expected["pp_records"]
+
+
+@pytest.mark.parametrize("case_name", ["dense", "expert_replicas", "tensor_parallel",
+                                      "dense_overlap", "expert_replicas_overlap"])
+@pytest.mark.parametrize("mode", ("off", "on", "nvtx", "on_nvtx"))
+def test_single_chunk_optimizer_record_counts(modules, case_name, mode):
+    case = modules.cases.get_case(case_name)
+    business = (qwen_overlap_business(case) if case.family == "qwen" else overlap_business(case))
+    for rank in range(case.world):
+        expected = modules.timing.expected_counts(rank, mode, case, business)
+        coarse = expected["coarse_per_measured_step"]
+        assert coarse.get("optimizer_step", 0) == (3 if mode in ("on", "on_nvtx") else 0)
+        assert expected["coarse_records"] == 10 * sum(coarse.values())
+        assert expected["raw_records"] == expected["coarse_records"] + expected["pp_records"]
+
+
+@pytest.mark.parametrize("mode", ("on", "on_nvtx"))
+def test_optimizer_reset_serialization_preserves_update_count_and_refusals(modules, mode):
+    timing = modules.timing
+    case = modules.cases.get_case("dense")
+    expected = timing.expected_counts(0, mode, case)
+    samples, lines = producer_capture(case, mode, 5)
+    for sample in samples:
+        assert sample["optimizer_count"] == 1
+        commands = [command for command in sample["commands"] if command["name"] == "optimizer_step"]
+        assert len(commands) == (3 if sample["measured"] else 0)
+    parsed = [timing.trace_parser()(line)[2] for line in lines if ":optimizer_step(" in line]
+    assert len(parsed) == 30
+    assert [fields["batch_id"] for fields in parsed] == list(range(30))
+    assert len({fields["cmd_uid"] for fields in parsed}) == 30
+
+    def validate(records, trace):
+        return timing.validate_sample_records(case, 0, mode, expected, records, trace, 5)
+
+    assert validate(samples, lines)["optimizer_step"] == 30
+    first_reset = next(command for command in samples[5]["commands"] if command["name"] == "optimizer_step")
+    missing_trace = lines.copy()
+    missing_trace.remove(first_reset["trace"])
+    with pytest.raises(ValueError, match="Raw coarse/PP trace counts changed"):
+        validate(samples, missing_trace)
+    missing_business = copy.deepcopy(samples)
+    missing_business[5]["commands"].remove(first_reset)
+    with pytest.raises(ValueError, match="Per-step coarse command counts changed"):
+        validate(missing_business, lines)
+    extra_update = copy.deepcopy(samples)
+    extra_update[5]["optimizer_count"] = 3
+    with pytest.raises(ValueError, match="Fake work counts changed"):
+        validate(extra_update, lines)
 
 
 def test_order_and_separate_outputs(modules):
@@ -166,7 +225,7 @@ def test_order_and_separate_outputs(modules):
             assert command[command.index("--rank") + 1] == str(rank)
             assert command[command.index("--warmup-steps") + 1] == "5"
             assert (command[0] == "nsys") == row["expected"]["profile_required"]
-    assert sum(row["expected"]["coarse_records"] for row in rows) == 3840
+    assert sum(row["expected"]["coarse_records"] for row in rows) == 4320
     assert sum(row["expected"]["pp_records"] for row in rows) == 1920
 
 
@@ -869,7 +928,15 @@ def test_logical_rows_match_released_baseline_with_real_bucket_layouts(modules, 
         json.dumps(business) if path == expected_path else read_text(path, *args, **kwargs))
     case = modules.cases.get_case(case_name)
     for rank in range(case.world):
-        assert baseline.rank_commands("/matrix", rank, case, business) == modules.timing.rank_commands("/matrix", rank, case, business)
+        historical = baseline.rank_commands("/matrix", rank, case, business)
+        for row in historical:
+            expected = row["expected"]
+            if row["mode"] in ("on", "on_nvtx"):
+                assert expected["coarse_per_measured_step"]["optimizer_step"] == 1
+                expected["coarse_per_measured_step"]["optimizer_step"] = 3
+                expected["coarse_records"] += 20
+                expected["raw_records"] += 20
+        assert historical == modules.timing.rank_commands("/matrix", rank, case, business)
     with pytest.raises(ValueError, match="estimate"):
         modules.timing.prepare_matrix(case, "new")
 
@@ -916,8 +983,10 @@ def replay(monkeypatch, tmp_path):
     files = case.evidence(task)
     native = {k: task / f"{case.prefix}_native_timing_{k}_{case.native_timing_marker}.json"
               for k in ("submission", "plan", "business", "verified")}
+    capture_sources = [ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cmd.py")]
+    capture_hashes = {str(path): timing.sha256(path) for path in capture_sources}
     for path in native.values():
-        timing.write_json(path, {"image": cases.IMAGE, "source_sha256": {}})
+        timing.write_json(path, {"image": cases.IMAGE, "source_sha256": capture_hashes})
     timing.write_json(files["native_submission"], {"image": cases.IMAGE, "command": ["bash", "-c", "exec recorded"]})
     states, ranks = [], []
     for rank in range(case.world):
@@ -935,7 +1004,7 @@ def replay(monkeypatch, tmp_path):
                          (case.qualification_directory() / "qualification.json", files["qualification"])):
         path.parent.mkdir(parents=True)
         path.write_bytes(source.read_bytes())
-    sources = [*native.values(), files["native_submission"], files["native_business"], files["qualification"]]
+    sources = [*native.values(), *capture_sources, files["native_submission"], files["native_business"], files["qualification"]]
     monkeypatch.setattr(timing, "source_paths", lambda *_: sources)
     monkeypatch.setattr(timing, "task_module_sources", lambda *_: set())
     monkeypatch.setattr(timing, "replay_retry_prerequisites", lambda *_: (sources, {"native_timing_reference": {
@@ -1539,7 +1608,7 @@ def test_formal_business_matches_projected_raw_step(cp_receipts, modules, tmp_pa
         timing.write_json(path, business)
         return analysis.capture_samples(inputs, path, raw, 0, 'on_nvtx', case)
     assert len(read()[1]) == 10
-    assert analysis.event_totals(business['samples'][5], case)['total'] == pytest.approx(17.)
+    assert analysis.event_totals(business['samples'][5], case)['total'] == pytest.approx(19.)
     if fault == 'duplicate_batch':
         second.update(first)
     elif fault == 'pp_uid':
@@ -1751,3 +1820,111 @@ def test_split_repetition_reaches_matrix_release(modules, monkeypatch, request):
         assert len(resolved['commands']) == expected * case.world * len(timing.MODES)
         assert len({row['tag'] for row in resolved['commands']}) == len(resolved['commands'])
         assert {'rank0/rep0_part0','rank0/rep0_part1'} <= resolved['placements'].keys()
+
+
+PHASE_M_CASES = ("dense", "expert_replicas", "tensor_parallel", "dense_overlap", "expert_replicas_overlap")
+
+
+def operational_allocation(case):
+    # Synthetic evidence exercises admission only; it is never a production registration.
+    return {f"rank{rank}/{unit}": {
+        "case": case.name, "rank": rank, "upper_elapsed_minutes": 12,
+        "source": f"CPU fixture: {case.name} rank{rank}/{unit} allocation start through publication",
+        "components": [{"minutes": 12, "evidence": "CPU fixture including cold children and profile flush"}],
+    } for rank in range(case.world) for unit in ("strict", "rep0", "rep1", "rep2")}
+
+
+@pytest.mark.parametrize("name", PHASE_M_CASES)
+def test_phase_m_operational_unit_contract_covers_all_ranks_without_cp_pilot(modules, monkeypatch, name):
+    case = modules.cases.get_case(name)
+    records = operational_allocation(case)
+    monkeypatch.setitem(modules.timing.registered_policy("allocation-v1")[1], name, records)
+    monkeypatch.setitem(sys.modules, "operand_pilot_evidence", None)
+    units = modules.timing.unit_contract(case, "allocation-v1")
+    assert set(units) == set(records) and len(units) == case.world * 4
+    members = []
+    for rank in range(case.world):
+        strict = f"rank{rank}/strict"
+        assert units[strict]["members"] == ["strict"] and units[strict]["dependency"] is None
+        for repetition in range(3):
+            key = f"rank{rank}/rep{repetition}"
+            expected = [f"repetition{repetition}_rank{rank}_{mode}" for mode in modules.timing.MODES]
+            assert units[key]["members"] == expected and units[key]["dependency"] == strict
+            members.extend(units[key]["members"])
+    assert len(set(members)) == case.world * 3 * 4
+    for key, unit in units.items():
+        assert unit["minutes"] == 12 and unit["attempts"] == [0, 1]
+        assert unit["directory"] == key + "/attempt{attempt}"
+        assert unit["elapsed_bound"] == records[key]
+        assert unit["elapsed_bound"] is not records[key]
+
+
+@pytest.mark.parametrize("name", PHASE_M_CASES)
+def test_phase_m_missing_bounds_refuse_before_prerequisites_or_cp_pilot(modules, monkeypatch, name):
+    monkeypatch.setitem(sys.modules, "operand_pilot_evidence", None)
+    def unexpected(*args):
+        pytest.fail("Unregistered allocation reached source or prerequisite reads")
+    monkeypatch.setattr(modules.timing, "source_paths", unexpected)
+    monkeypatch.setattr(modules.timing, "_matrix_prerequisites", unexpected)
+    with pytest.raises(ValueError, match=rf"{name} rank0/strict: no registered per-rank/unit elapsed bound"):
+        modules.timing.prepare_matrix(name, "allocation_missing")
+
+
+@pytest.mark.parametrize("fault, message", [
+    ("missing_unit", "rank3/rep2: no registered"),
+    ("extra_unit", "unrecognized allocation bound units"),
+    ("foreign_case", "foreign or unbound allocation evidence"),
+    ("missing_source", "Missing source"),
+    ("pilot_source", "Missing source"),
+    ("mismatched_components", "Incomplete elapsed bound evidence"),
+    ("negative_component", "Incomplete elapsed bound evidence"),
+    ("over_limit", "Out-of-limit elapsed estimate"),
+])
+def test_phase_m_operational_unit_contract_refuses_incomplete_or_foreign_evidence(modules, monkeypatch, fault, message):
+    case = modules.cases.get_case("dense")
+    records = operational_allocation(case)
+    bound = records["rank0/strict"]
+    if fault == "missing_unit":
+        del records["rank3/rep2"]
+    elif fault == "extra_unit":
+        records["rank4/strict"] = copy.deepcopy(bound)
+    elif fault == "foreign_case":
+        bound["case"] = "dense_overlap"
+    elif fault == "missing_source":
+        bound["source"] = " "
+    elif fault == "pilot_source":
+        bound["source"] = {"case": case.name, "recording_marker": "op1128a", "pilot_steps": 2}
+    elif fault == "mismatched_components":
+        bound["components"][0]["minutes"] = 11
+    elif fault == "negative_component":
+        bound["components"] += [{"minutes": -1, "evidence": "invalid negative fixture interval"},
+                                {"minutes": 1, "evidence": "offsetting fixture interval"}]
+    else:
+        bound["upper_elapsed_minutes"] = bound["components"][0]["minutes"] = 106
+    monkeypatch.setitem(modules.timing.registered_policy("allocation-v1")[1], case.name, records)
+    monkeypatch.setitem(sys.modules, "operand_pilot_evidence", None)
+    with pytest.raises(ValueError, match=message):
+        modules.timing.unit_contract(case, "allocation-v1")
+
+
+def test_unknown_allocation_route_refuses_even_with_registered_bounds(modules, monkeypatch):
+    case = replace(modules.cases.get_case("dense"), name="unregistered_allocation_case")
+    monkeypatch.setitem(modules.cases.CASES, case.name, case)
+    monkeypatch.setitem(modules.timing.registered_policy("allocation-v1")[1], case.name, operational_allocation(case))
+    with pytest.raises(ValueError, match="no registered allocation evidence route"):
+        modules.timing.unit_contract(case, "allocation-v1")
+    with pytest.raises(ValueError, match="Unknown replay policy version"):
+        modules.timing.unit_contract(case, "unknown-policy")
+
+
+@pytest.mark.parametrize("name", ["dense_overlap", "expert_replicas_overlap"])
+def test_overlap_allocation_does_not_qualify_missing_residual_evidence(modules, monkeypatch, name):
+    from target_dense_residuals import explain_case
+    case = modules.cases.get_case(name)
+    assert case.residual_policies == {"native": None, "fake": None}
+    monkeypatch.setitem(modules.timing.registered_policy("allocation-v1")[1], name, operational_allocation(case))
+    assert len(modules.timing.unit_contract(case, "allocation-v1")) == case.world * 4
+    for kind in ("native", "fake"):
+        result = explain_case({"unknown_activities": [], "activities": []}, 0, case, kind)
+        assert result["qualified"] is False and result["policy_applied"] is False
+        assert result["evidence"] == "No accepted case-specific residual policy."

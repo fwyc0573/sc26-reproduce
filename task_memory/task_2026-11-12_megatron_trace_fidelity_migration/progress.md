@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Recorded647-test integration PASS, truthful full-size simulator failures and exact-task platform coverage before publication. |
+| 2026-12-07 | Started parallel09/10/11 implementation after verified ordinary remote publication5b9b3bb; CPU milestones remain distinct from formal completion. |
 | 2026-12-07 | Published reviewed vertical tickets09–12 and05a/b/c; recorded CC skip, AGY corrective conditions and parallel implementation frontier. |
 | 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture, passed the red loop plus 9 P2P and 9 staged-budget checks, removed 18,907,136 allocated bytes of test scratch, and preserved all hardware/approval gates. |
 | 2026-12-06 | Completed the read-only remote native-input visibility audit; confirmed missing CP1 formal stores, refused `op1128a` formal reuse, and kept Ticket01/Ticket05 gates unchanged. |
@@ -10475,3 +10477,23 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Corrected — route:** MG follows verified Phase M; CP-only H800 export/trial fixes are deferred to05a/05b. Actual imported cp_primitives remains in shared closure. Fresh Dense markers, native residual file binding and executable Phase C MG validation now have explicit owners.
 - **Verification — CPU observation:** existing test_target_overlap_simulation.py passed53 tests in6.88s under pinned Python3.12.13. This verifies tested scheduling behavior, not native H800 timing or numerical acceptance. No new GPU/RJob submission or stop.
 - **Pending — execution:** publish this checkpoint, then parallel disjoint allocation/reference, D1 capture and B.4 simulator implementation; lead owns overlap evidence/GPU preflight. Preserve the four pre-existing dirty source files and historical/pilot evidence. Details: review_2026-12-07_vertical_tickets.md and check_progress_2026-12-07_vertical_tickets.md.
+
+
+### 2026-12-07 — Parallel implementation in progress after publication
+
+- **Completed — publication:** remote development branch verified at5b9b3bbe75e6ec7b33e2db3c9f27435168ba080c; protected main remainsf43a0510bf2468c615f53e0848041f63c1f74748.
+- **In-progress —09:** Parfit owns allocation-v1 routing and actual Dense argument/evidence mapping; Leibniz owns D1 optimizer command identity and bounded CPU host-overhead diagnosis. Lead owns fresh native-marker/release binding and explicit native policy source closure.
+- **In-progress —10:** existing53 scheduling checks passed before implementation; case policy evidence and formal matrices remain open. Shared native-policy interface is being implemented under09.
+- **In-progress —11:** Dewey owns simulator microbatch/trigger remapping, actual full-profile simulator intake and source closure. Shared code milestone and whole-ticket smoke completion will be reported separately.
+- **Observed — CPU checks:** initial combined run had missing cross-test import paths and timed out; corrected path focused run returned95 passed/20 failed. The20 failures read historical fake residual policies whose stored profiler source digest differs from their original source checkout; no production policy hashes are rewritten. Focused current-source behavior checks and baseline attribution are in progress.
+- **Pending — hardware:** read-only exact-job inventory is running before submission. No new GPU allocation or job stop has occurred in this continuation; active GPU count is not inferred from local receipts. Formal09/10, full-size11, MG12 and Phase C remain incomplete.
+
+
+### 2026-12-07 — Integrated Phase M software checkpoint
+
+- **Completed —09 software:** D1 reset/update identity, three-record count/grouping and scalar attribution are integrated; actual optimizer update remains1. Fresh Dense and legacy overlap native markers, explicit native residual policy binding and current capture checks pass CPU regressions. The final independent P1 was closed by putting current capture/CMD/CP pins into the analysis plan and verifying execution-time mutation refusal. D1 production repair remains1/2; no performance improvement is claimed.
+- **Verification:** final11-suite target-first integration returned647 passed,20 deselected,18 warnings in41.48s. The20 exclusions are attributed historical fake-policy source failures reproduced on baseline5b9b3bb, not hidden passes. The earlier21 new integration failures were stale fixture contracts and are now resolved; the D1 owner separately passed479 tests across its three affected files.
+- **Observed —11:** actual retained GPT-175B48-microbatch and Qwen3-A30B32-microbatch traces were consumed by the simulator entry and failed with38/4 unconsumed DDP overlays. The first software slice passed123 CPU checks, including current-schema stage0/last-stage fixtures and reachable source closure; it does not close11 or make the shared source candidate ready. Necessary no-pipelining/finalize engine repair is now assigned to the same owner. Historical capture source differences remain disclosed.
+- **Observed — inputs:** in-memory native preparation identifies Dense's stale get_batch-fit count and missing expert/TP/overlap qualification/business artifacts in this consolidation checkout. Original expert/TP/Dense-overlap evidence was located in target-reductions; no copy, rehash or formal promotion occurred. Actual fresh formal inputs,128 case/rank/unit allocation bounds and overlap residual policies remain open.
+- **Observed — resources:** at2026-12-07 12:46:32HKT, the personal platform list contained160 unique jobs and three identified current-task owners, all terminal with no replicas. This scope has0 nonterminal GPU commitments; local unsubmitted reservations were not checked. Another workload's Starting24-H200 request has ambiguous physical state and is outside the8-H800 task limit. Refresh ordinary admission/reservations before any submission; do not claim account-wide physical GPU zero.
+- **Next:** publish this verified software checkpoint; continue Ticket11 engine repair and09/10 exact evidence preparation in parallel. The shared source candidate remains pending until necessary simulator behavior is verified. Then complete Phase M formal5/10/3 matrices,12 independent gate/source freeze, and Phase C in the accepted dependency order. No GPU submission or stop occurred in this checkpoint.

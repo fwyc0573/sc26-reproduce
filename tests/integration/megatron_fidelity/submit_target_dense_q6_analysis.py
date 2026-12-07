@@ -35,18 +35,14 @@ def verify_sources(hashes):
 def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="dense", native_marker=None,
                           matrix=None, matrix_sha256=None):
     case = get_case(case)
-    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
+    native_marker = native_marker or case.native_timing_marker
     if kind in ("formal", "predict", "admission"):
         timing.require(matrix_sha256, "Replay analysis needs the frozen matrix SHA-256")
         path = matrix or Path(task) / f"{case.prefix}_timing_plan_{matrix_marker}.json"
         release = MatrixRelease(path, matrix_sha256)
         timing.require(release.case == case and release.marker == matrix_marker, "Foreign matrix identity")
         return list(map(Path, release.resolve(kind, native_marker)["chain"]))
-    filenames = [task / "target_dense_native_nvtx_submission_20261119dw.json"]
-    if case.name != "dense":
-        if not native_marker:
-            raise ValueError("Case analysis needs the native timing marker")
-        filenames = [task / f"{case.prefix}_native_timing_submission_{native_marker}.json"]
+    filenames = [Path(task) / f"{case.prefix}_native_timing_submission_{native_marker}.json"]
     if kind != "native":
         raise ValueError("CPU job kind must be native or formal")
     for filename in filenames:
@@ -58,12 +54,12 @@ def require_prerequisites(kind, task=TASK, matrix_marker=timing.MARKER, case="de
     return filenames
 
 
-def source_files(kind, task, matrix, fake_policy=None, case="dense", native_marker=None):
+def source_files(kind, task, matrix, fake_policy=None, case="dense", native_marker=None, native_policy=None):
     task = Path(task).resolve()
     matrix = Path(matrix).resolve()
     fake_policy = Path(fake_policy).resolve() if fake_policy else None
     case = get_case(case)
-    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
+    native_marker = native_marker or case.native_timing_marker
     scripts = ROOT / "tests/integration/megatron_fidelity"
     files = {scripts / name for name in (
         "analyze_target_dense_q6.py", "submit_target_dense_q6_analysis.py", "target_dense_q6.py",
@@ -80,55 +76,39 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     for suffix in ("*.py", "*.json", "*.yaml", "*.yml", "*.csv"):
         files.update(path for path in simulator.rglob(suffix) if not any(
             part in ("__pycache__", ".pytest_cache", ".git", "tests", "examples") for part in path.relative_to(simulator).parts))
-    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
+    case_options = {"case": case.name, "native_marker": native_marker}
     if kind == "native":
         files.update(require_prerequisites(kind, task, read_json(matrix)["marker"], **case_options))
     files.add(matrix)
     if kind == "admission":
         files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
         return sorted(files)
-    if kind == "predict" and case.acceptance_contract is not None:
-        if fake_policy:
-            files.add(fake_policy)
-            files.update(Path(filename).resolve() for filename in read_json(fake_policy)["source_sha256"])
+    policies = ((fake_policy or case.residual_policies["fake"],) if kind == "predict" else
+                (native_policy or case.residual_policies["native"], fake_policy or case.residual_policies["fake"]))
+    for policy in policies:
+        if isinstance(policy, (str, Path)) and policy != "dense":
+            policy = Path(policy).resolve()
+            files.add(policy)
+            policy = read_json(policy)
+        if isinstance(policy, dict):
+            verify_sources(policy["source_sha256"])
+            files.update(Path(filename).resolve() for filename in policy["source_sha256"])
+    if kind == "predict":
         return sorted(files)
-    if case.name != "dense" and not (kind == "predict" and case.acceptance_contract is not None):
-        for suffix in ("plan", "business", "verified"):
-            files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
-        native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
-        files.update(Path(filename) for filename in native_receipt["source_sha256"] if Path(filename).is_relative_to(timing.TARGET))
-        for policy in (*case.residual_policies.values(), fake_policy):
-            if isinstance(policy, dict):
-                files.update(Path(filename) for filename in policy["source_sha256"])
-            elif isinstance(policy, Path):
-                policy = policy.resolve()
-                files.add(policy)
-                files.update(Path(filename).resolve() for filename in read_json(policy)["source_sha256"])
-        return sorted(files)
-    files.add(task / "target_dense_native_nvtx_compute_submission_20261119dl.json")
-    files.add(task / "test_report_2026-11-19_target_native_attribution.md")
-    native_receipt = read_json(task / "target_dense_native_nvtx_submission_20261119dw.json")
-    native_root = Path("/data/ycfeng/tmp/megatron-target-685fb8b")
-    for relative in ("megatron/core/pipeline_parallel/schedules.py", "megatron/core/rerun_state_machine.py",
-                     "megatron/training/training.py", "megatron/training/utils/common_utils.py"):
-        path = native_root / relative
-        if native_receipt["source_sha256"].get(str(path)) != sha256(path):
-            raise ValueError("Native residual source no longer matches dw: " + str(path))
-        files.add(path)
-    for name in ("target_dense_native_unknown_20261119dm.json", "target_dense_native_unknown_20261119zzau.json",
-                 "target_dense_native_unknown_selected_20261119zzbe.json"):
-        if (task / name).is_file():
-            files.add(task / name)
-    if kind == "formal":
-        files.update(task / name for name in ("target_dense_native_off_business_20261118ac.json", "target_dense_native_off_verified_20261118af.json"))
-    if fake_policy:
-        files.add(fake_policy)
-        files.update(Path(filename).resolve() for filename in read_json(fake_policy)["source_sha256"])
+    for suffix in ("plan", "business", "verified", "submission"):
+        files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
+    native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+    capture_sources = timing.require_current_capture_sources(native_receipt["source_sha256"])
+    files.update(ROOT / "megatron/profiler" / relative for relative in capture_sources)
+    target_sources = {filename: digest for filename, digest in native_receipt["source_sha256"].items()
+                      if Path(filename).is_relative_to(timing.TARGET)}
+    verify_sources(target_sources)
+    files.update(Path(filename) for filename in target_sources)
     return sorted(files)
 
 
 def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marker=None, matrix_sha256=None, *,
-                 attention_budget=None, attention_budget_sha256=None,
+                 native_policy=None, attention_budget=None, attention_budget_sha256=None,
                  prediction_manifest_path=None, prediction_manifest_sha256=None):
     if not re.fullmatch(r"[A-Za-z0-9_-]+", marker):
         raise ValueError("Analysis marker must contain only letters, digits, underscores or hyphens")
@@ -137,8 +117,8 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     fake_policy = Path(fake_policy).resolve() if fake_policy else None
     matrix_data = read_json(matrix)
     case = get_case(matrix_data.get("case", "dense"))
-    native_marker = native_marker or (case.marker if case.overlap_grad_reduce else None)
-    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": native_marker}
+    native_marker = native_marker or case.native_timing_marker
+    case_options = {"case": case.name, "native_marker": native_marker}
     protocol = matrix_data["protocol"]
     if ((protocol["warmup_steps"], protocol["measured_steps"], protocol["repetitions"]) != (5, 10, 3)
             or protocol["compute_error_limit"] != 0.05 or protocol["simulated_step_error_limit"] != 0.10
@@ -166,13 +146,12 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
     if kind == "predict" and case.acceptance_contract is not None:
         prior = {"image": IMAGE}
     else:
-        prior_path = (task / "target_dense_native_nvtx_compute_submission_20261119dl.json" if case.name == "dense"
-                      else task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+        prior_path = task / f"{case.prefix}_native_timing_submission_{native_marker}.json"
         if kind == "admission" and case.name != "dense":
             prior_path = case.evidence(task)["native_submission"]
         prior = read_json(prior_path)
     if prior["image"] != IMAGE:
-        raise ValueError("Analysis image differs from the company digest used by dl")
+        raise ValueError("Analysis image differs from the native company digest")
     stage_marker = f'predict_{marker}' if kind == 'predict' else marker
     output = CLOUD_BASE / (case.prefix + "_q6_" + stage_marker)
     plan_path = task / f"{case.prefix}_q6_plan_{stage_marker}.json"
@@ -183,7 +162,7 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
             raise ValueError("Analysis marker already has local evidence; use a new marker: " + str(path))
     if output.exists():
         raise ValueError("Analysis output already exists; use a new marker: " + str(output))
-    hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, **case_options)}
+    hashes = {str(path): sha256(path) for path in source_files(kind, task, matrix, fake_policy, native_policy=native_policy, **case_options)}
     if selection:
         hashes.update(selection["chain"])
         hashes.update(selection["artifacts"])
@@ -215,6 +194,7 @@ def prepare_plan(kind, marker, matrix, task=TASK, fake_policy=None, native_marke
             "image": IMAGE, "gpu": 0, "cpu": 4, "mem_gb": 64, "replicas": 1,
             "mounts": MOUNTS, "prerequisites": [str(path) for path in prerequisites],
             "fake_residual_policy": str(fake_policy.resolve()) if fake_policy else None,
+            "native_residual_policy": str(Path(native_policy).resolve()) if native_policy else None,
             "prediction_manifest": prediction_binding,
             "prediction_source_sha256": prediction_sources,
             "acceptance_opening": str(output / 'acceptance-opening.json') if kind == 'formal' and case.acceptance_contract else None,
@@ -306,7 +286,7 @@ def execute(plan, dry_run, resource_type, job_type, spawn, workers_type, get_cli
         return result
     verify_sources(plan["source_sha256"])
     case = get_case(plan.get("case", "dense"))
-    case_options = {} if case.name == "dense" else {"case": case.name, "native_marker": plan["native_marker"]}
+    case_options = {"case": case.name, "native_marker": plan["native_marker"]}
     require_prerequisites(plan['kind'], Path(plan["task_directory"]), plan["matrix_marker"], matrix=plan["matrix"],
                           matrix_sha256=plan["matrix_sha256"], **case_options)
     write_json(plan["plan_path"], plan)
@@ -373,6 +353,7 @@ def main():
     parser.add_argument("--prediction-manifest", type=Path)
     parser.add_argument("--prediction-manifest-sha256")
     parser.add_argument("--fake-residual-policy", type=Path)
+    parser.add_argument("--native-residual-policy", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     options = parser.parse_args()
     case = get_case(options.case)
@@ -380,6 +361,7 @@ def main():
     timing.require(read_json(matrix).get("case", "dense") == case.name, "Requested case differs from matrix")
     plan = prepare_plan(options.kind, options.marker, matrix, fake_policy=options.fake_residual_policy,
                         native_marker=options.native_marker, matrix_sha256=options.matrix_sha256,
+                        native_policy=options.native_residual_policy,
                         attention_budget=options.attention_budget, attention_budget_sha256=options.attention_budget_sha256,
                         prediction_manifest_path=options.prediction_manifest,
                         prediction_manifest_sha256=options.prediction_manifest_sha256)

@@ -358,7 +358,7 @@ class MatrixRelease:
             path = self.file("rank", rank)
             require(self.read(path) == self.rank(rank), "Rank manifest membership differs from releases")
             ranks.append({"path": str(path), "sha256": self.chain[str(path)]})
-        qualification = ref(self.case.evidence(timing.TASK)["qualification"])
+        qualification = ref(timing.operand_evidence(self.case)["qualification"])
         require(self.plan["source_sha256"].get(qualification["path"]) == qualification["sha256"],
                 "Changed operand qualification reference")
         result = {**self.identity(), "ranks": ranks, "qualification": qualification,

@@ -10,7 +10,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** in-progress
 
 - [ ] Preserve ddp_grad_comm backward-trigger identity when selecting/remapping microbatches and choose the simulator overlap mode required by the captured trace.
 - [ ] Run the actual simulator on representative stage0 and last-stage multi-microbatch traces and both full-size profiles; report complete logical-rank consumption, no pending work, input hashes and simulator source identity.

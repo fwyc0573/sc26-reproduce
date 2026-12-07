@@ -36,7 +36,8 @@ def summarize_steps(analysis, warmup_steps, measured_steps, world_size, residual
         if residual_kind is not None and measured:
             from target_dense_residuals import explain_case, explain_fake, explain_native
 
-            if configuration.family == "dense" and not configuration.dense_te:
+            if (configuration.family == "dense" and not configuration.dense_te
+                    and (residual_policy is None or residual_kind == "fake")):
                 residual = (explain_native(step, int(fields["rank"])) if residual_kind == "native"
                             else explain_fake(step, int(fields["rank"]), residual_policy))
             else:
