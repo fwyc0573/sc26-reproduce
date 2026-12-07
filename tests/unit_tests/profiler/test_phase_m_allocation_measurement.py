@@ -1,0 +1,499 @@
+"""CPU callbacks exercise real runner validation; fixtures are never GPU evidence."""
+
+from copy import deepcopy
+from dataclasses import replace
+import importlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
+
+
+@pytest.fixture
+def env(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    monkeypatch.syspath_prepend(str(Path(__file__).parent))
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    monkeypatch.setenv("SIMULATOR_HARDWARE_TYPE", "H800_SXM")
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    prep = importlib.import_module("prepare_phase_m_allocation_measurement")
+    timing = prep.timing
+    cases = importlib.import_module("target_timing_cases")
+    fixtures = importlib.import_module("test_target_dense_timing_matrix")
+    task, records, cloud, target = (tmp_path / name for name in ("task", "original", "captures", "target"))
+    for path in (task, records, cloud, target):
+        path.mkdir()
+    for path in (tmp_path, tmp_path.parent, task, records):
+        path.chmod(0o755)
+    source = target / "pretrain_gpt.py"
+    source.write_text("# CPU test target identity; never executed.\n")
+    monkeypatch.setattr(timing, "TARGET", target)
+    monkeypatch.setattr(timing, "CLOUD", cloud)
+    monkeypatch.setattr(cases, "CLOUD", cloud)
+    monkeypatch.setattr(prep, "PERSONAL_CLOUD", cloud)
+    return SimpleNamespace(prep=prep, timing=timing, cases=cases, fixtures=fixtures,
+        worker=importlib.import_module("run_phase_m_allocation_measurement"),
+        fake=importlib.import_module("target_dense_fake_work"),
+        task=task, records=records, cloud=cloud, target=target, source=source, monkeypatch=monkeypatch)
+
+
+def inputs(env, name="expert_replicas"):
+    case = env.cases.get_case(name)
+    files = case.evidence(env.records)
+    pins = {str(env.source): env.timing.sha256(env.source),
+            str(ROOT / "megatron/profiler/core020_capture.py"): env.timing.sha256(ROOT / "megatron/profiler/core020_capture.py")}
+    if case.configuration:
+        _, files, docs, _ = env.fixtures.qwen_overlap_prerequisites(env, env.monkeypatch, env.records, case)
+        # That existing fixture provides an independent immutable target checkout.
+        env.source = Path(next(iter(docs["native_submission"]["source_sha256"])))
+        env.target = env.timing.TARGET
+        docs["native_business"]["qualified_native_operands"] = True
+        if case.family == "dense":
+            docs["readiness"]["replay"] = {"passed": True}
+    else:
+        arguments = ["--tensor-model-parallel-size", str(case.tp), "--pipeline-model-parallel-size", str(case.pp),
+                     "--expert-model-parallel-size", str(case.ep), "--global-batch-size", str(case.global_batch),
+                     "--train-iters", "15", "--transformer-impl", case.transformer_impl]
+        capture = "capture_target_dense.py" if case.family == "dense" else "capture_target_qwen_parallel_inputs.py"
+        if case.family == "dense":
+            capture = "capture_target_native.py"
+        command = [env.timing.PYTHON, str(INTEGRATION / capture), "--target-source", str(env.target),
+                   "--audit-work", *arguments]
+        ranks = [{"rank": rank, "steps": [{"step": i} for i in range(15)]} for rank in range(case.world)]
+        configuration = env.records / "configuration.json"
+        configuration.write_text(json.dumps({"cases": [{"case": name, "arguments": arguments}]}))
+        native = {"execution_completed": True, "qualified_native_operands": True,
+                  "source_hashes_unchanged": True, "case": name, "total_rank_steps": case.world * 15,
+                  "ranks": ranks, "command": command, "deterministic_backward": case.deterministic_backward,
+                  "configuration_report": str(configuration), "configuration_report_sha256": env.timing.sha256(configuration),
+                  "commands": [{"case": name, "world_size": case.world, "steps": 15, "command": command, "ranks": ranks}]}
+        owner = {"freeze_released": True, "owner_exit_code": 0, "terminal": {"phase": "Succeeded"},
+                 "image": env.cases.IMAGE, "source_sha256": pins,
+                 "command": ["/bin/bash", "-c", "set -e\nexec native"]}
+        readiness = {"passed": True, "execution_completed": True, "source_sha256": pins,
+            "capture": {"passed": True}, "dense_replay": {"passed": True},
+            "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40, "timed_parallel_metadata_records": 40},
+            "simulation2": {"execution_completed": True}, "simulation8": {"execution_completed": True},
+            "pytest": {"stdout": "97 passed"}, "late_root": {"execution_completed": True, "cases": [1, 2, 3, 4]}}
+        docs = {"native_business": native, "native_submission": deepcopy(owner), "qualification_submission": deepcopy(owner),
+                "qualification": {"passed": True, "execution_completed": True, "case": name,
+                    "ranks": case.world, "steps": 15, "total_rank_steps": case.world * 15, "pipeline_operands": 240},
+                "readiness": readiness}
+    native_directory = case.native_directory()
+    native_directory.mkdir()
+    initial_states = []
+    for rank in range(case.world):
+        initial = native_directory / f"initial-rank{rank}.pt"
+        initial.write_bytes(b"synthetic CPU initial inventory; never torch loaded")
+        stat = initial.stat()
+        initial_states.append({"rank": rank, "path": str(initial), "bytes": stat.st_size,
+                               "mtime_ns": stat.st_mtime_ns, "model_optimizer_rng_scheduler_exact": True})
+    # Match the successful source inventory published by each existing qualifier.
+    names = ["qualify_target_dense_operands.py"]
+    if case.family != "dense":
+        names += ["qualify_target_qwen_operands.py", "dense_reduction_replay.py", "parallel_collective_replay.py"]
+        if case.overlap_grad_reduce:
+            names += ["target_timing_cases.py"]
+    elif case.overlap_grad_reduce:
+        names += ["dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
+                  "audit_old_dense_work.py", "compare_dense_work_audits.py"]
+    docs["qualification"].update(initial_states=initial_states, native_directory=str(native_directory),
+        source_sha256={str(INTEGRATION / n): env.timing.sha256(INTEGRATION / n) for n in names})
+    env.timing.write_json(files["native_business"], docs["native_business"])
+    digest = env.timing.sha256(files["native_business"])
+    docs["qualification"]["native_business_sha256"] = digest
+    if "native_verified" in docs:
+        docs["native_verified"]["business_sha256"] = digest
+    for key, doc in docs.items():
+        env.timing.write_json(files[key], doc)
+    (native_directory / "business.json").write_bytes(files["native_business"].read_bytes())
+    # Only this independent path is selected; the registry's report remains untouched.
+    fresh = env.task / "fresh-qualification.json"
+    fresh.write_bytes(files["qualification"].read_bytes())
+    return SimpleNamespace(case=case, files=files, docs=docs, fresh=fresh, native_directory=native_directory)
+
+
+def plan(env, selected, unit="rep0", rank=0):
+    return env.prep.prepare_plan(selected.case.name, "cpu_fixture", rank, unit,
+        qualification_report=selected.fresh, prerequisite_records=env.records, task=env.task)
+
+
+def placement(plan):
+    return {"node": "cpu-fixture-node", "uuid": "GPU-00000000-0000-0000-0000-000000000000",
+            "runtime": plan["policy"]["runtime"], "pci_device_id": plan["policy"]["pci_device_id"],
+            "memory": "80 GiB", "sm_clock": "CPU fixture", "power_limit": "CPU fixture"}
+
+
+def owner(env, plan):
+    env.timing.write_json(plan["plan_path"], plan, exclusive=True)
+    receipt = dict(plan, name="cpu-fixture-job", uid="cpu-fixture-job-uid", matrix=plan["plan_path"],
+        matrix_sha256=env.timing.sha256(plan["plan_path"]), source_hashes_unchanged=True, excluded_nodes=[],
+        freeze_released=False, expected_nfs="fixture:/data/ycfeng:/data/ycfeng", terminal={"phase": "Succeeded"})
+    env.timing.write_json(plan["receipt_path"], receipt, exclusive=True)
+    env.monkeypatch.setenv("KUBEBRAIN_RJOB_NAME", receipt["name"])
+    env.monkeypatch.setenv("KUBEBRAIN_REPLICA_NAME", "cpu-fixture-replica")
+    Path("/data/ycfeng/tmp/phase-m-allocation-measurement-20261207").mkdir(exist_ok=True, parents=True)
+    temporary = tempfile.mkdtemp(prefix="pm-", dir="/data/ycfeng/tmp/phase-m-allocation-measurement-20261207")
+    env.monkeypatch.setenv("TMPDIR", temporary)
+    return receipt
+
+
+def runner(env, plan, fault=None):
+    invoked = []
+
+    def run(command, **kwargs):
+        ordinal = len(invoked)
+        row = plan["commands"][ordinal]
+        invoked.append(command)
+        assert command == row["command"] and kwargs["cwd"] == env.timing.TARGET
+        assert Path(kwargs["env"]["TMPDIR"]).name == f"{ordinal:02d}"
+        if fault == "exception":
+            raise OSError("CPU fixture child launch failure")
+        if fault == "exit":
+            return SimpleNamespace(returncode=7)
+        if row["tag"] == "strict":
+            business, audit = env.fixtures.strict_reports(env, plan["case"], plan["rank"])
+            Path(row["audit"]).parent.mkdir(parents=True)
+            if fault == "strict":
+                business["comparison"]["steps"][0]["exact"] = False
+            env.timing.write_json(row["audit"], audit)
+        else:
+            if env.cases.get_case(plan["case"]).overlap_grad_reduce:
+                business, lines = env.fixtures.overlap_capture(env, row)
+            else:
+                business, lines = env.fixtures.capture(row)
+            case = env.cases.get_case(plan["case"])
+            business.update(case=case.name, pipeline_receives=row["expected"]["pipeline_receives"])
+            for sample in business["samples"]:
+                sample.update(forward_count=case.microbatches, backward_count=case.microbatches)
+            if case.family != "dense":
+                business.update(timing_deterministic_backward=case.deterministic_backward,
+                    routing_steps=[{"ordinal": i} for i in range(5, 15)],
+                    parallel_replay=[{"step": i, "deterministic_graph_scope": "train_step" if case.deterministic_backward else None,
+                        "checks": [{"local_input_exact": True, "input_only_output_exact": True}]} for i in range(15)])
+            if fault == "truncated":
+                business["samples"].pop()
+            if fault == "reduction":
+                business["reductions"][0]["collectives"][0]["output_exact"] = False
+            Path(row["rank_business"]).parent.mkdir(parents=True)
+            Path(row["trace"]).write_text("\n".join(lines) + "\n")
+            if row["profile"]:
+                Path(row["profile"]).write_bytes(b"" if fault == "profile" else b"CPU fixture; not a real Nsight profile")
+        kwargs["stdout"].write("CPU fixture callback; no GPU child was invoked\n")
+        env.timing.write_json(row["rank_business"], business)
+        if fault == "source":
+            env.source.write_text("# changed while the diagnostic child was running\n")
+        return SimpleNamespace(returncode=0)
+    return run, invoked
+
+
+def reader(env, plan, *, restart=0, uid="cpu-fixture-job-uid", phase="Succeeded", code=0):
+    def read(client, name, replicas=False):
+        job = {"metadata": {"uid": uid}, "status": {"phase": phase},
+               "spec": {"image": plan["image"], "nfs": "fixture:/data/ycfeng:/data/ycfeng"}}
+        rows = [{"name": "cpu-fixture-replica", "uid": "cpu-fixture-replica-uid", "status": {
+            "nodeName": "cpu-fixture-node", "containerStatuses": [{"restartCount": restart, "imageID": plan["image"],
+                "state": {"terminated": {"exitCode": code, "startedAt": "2026-12-07T00:00:00Z",
+                    "finishedAt": "2026-12-07T00:01:00Z"}}}]}}]
+        return job, rows
+    return read
+
+
+@pytest.mark.parametrize("name", ("dense", "expert_replicas", "tensor_parallel", "dense_overlap", "expert_replicas_overlap"))
+@pytest.mark.parametrize("unit", ("strict", "rep0"))
+def test_five_cases_use_explicit_reports_and_real_worker_validation(env, name, unit):
+    selected = inputs(env, name)
+    original = selected.files["qualification"].read_bytes()
+    prepared = plan(env, selected, unit)
+    assert not Path(prepared["plan_path"]).exists()
+    assert prepared["resource_stage"] == "operand_diagnostic" and prepared["gpu"] == 1
+    assert prepared["resource_allocation_id"] == "rank0/" + unit
+    assert prepared["formal_eligible"] is False and prepared["formal_accuracy_passed"] is False
+    assert prepared["residual_policy_missing"] is True and prepared["residual_policy_evaluated"] is False
+    assert prepared["protocol"]["recorded_steps"] == 15
+    assert not {"units", "upper_elapsed_minutes", "bounds"}.intersection(prepared)
+    assert len(prepared["commands"]) == (1 if unit == "strict" else 4)
+    for row in prepared["commands"]:
+        argv = row["command"]
+        assert argv[argv.index("--qualification-report") + 1] == str(selected.fresh)
+        assert argv[argv.index("--native-directory") + 1] == str(selected.native_directory)
+        assert argv[argv.index("--warmup-steps") + 1] == "5"
+        assert ("--timing-mode" in argv) is (unit != "strict")
+    if unit != "strict":
+        assert {row["mode"] for row in prepared["commands"]} == set(env.timing.MODES)
+    receipt = owner(env, prepared)
+    callback, invoked = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
+    assert len(invoked) == len(prepared["commands"])
+    report = env.prep.read(prepared["local_report"])
+    assert report["passed"] and report["source_hashes_unchanged"]
+    events = [json.loads(line) for line in Path(prepared["observation_path"]).read_text().splitlines()]
+    assert events[-1]["report"] == env.prep.ref(prepared["local_report"])
+    assert all(event["elapsed_ns"] == event["end_ns"] - event["start_ns"] >= 0 for event in events)
+    for kind in ("child", "validation"):
+        assert len([event for event in events if event["kind"] == kind]) == len(invoked)
+    assert len([event for event in events if event["kind"] == "publication"]) == events[-1]["publication_count"]
+    env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"] and receipt["source_release_evidence"]["observations"] == env.prep.ref(prepared["observation_path"])
+    assert selected.files["qualification"].read_bytes() == original
+
+
+@pytest.mark.parametrize("fault", ("missing", "stale", "wrong_native", "truncated", "initial"))
+def test_missing_or_invalid_cpu_evidence_refuses_before_any_plan_publication(env, fault):
+    selected = inputs(env)
+    if fault == "missing":
+        selected.fresh.unlink()
+    elif fault in ("stale", "wrong_native", "truncated", "initial"):
+        report = env.prep.read(selected.fresh)
+        if fault == "stale":
+            report["source_sha256"][str(INTEGRATION / "qualify_target_qwen_operands.py")] = "0" * 64
+        elif fault == "wrong_native":
+            report["native_business_sha256"] = "0" * 64
+        elif fault == "truncated":
+            report["steps"] = 2
+        else:
+            report["initial_states"].pop()
+        env.timing.write_json(selected.fresh, report)
+    with pytest.raises((ValueError, FileNotFoundError)):
+        plan(env, selected)
+    assert not list(env.task.glob("*plan.json"))
+
+
+@pytest.mark.parametrize("name", ("expert_replicas", "dense_overlap", "expert_replicas_overlap"))
+@pytest.mark.parametrize("policy_state", ("missing", "stale"))
+def test_diagnostic_collects_before_residual_policy_exists_or_is_reaccepted(env, name, policy_state):
+    selected = inputs(env, name)
+    path = env.task / "unused-policy.json"
+    if policy_state == "stale":
+        path.write_text("Deliberately invalid unused policy; must never be opened.\n")
+    case = replace(selected.case, residual_policies={"native": path, "fake": None})
+    env.monkeypatch.setitem(env.cases.CASES, name, case)
+    prepared = plan(env, selected, "strict")
+    assert prepared["residual_policy_missing"] and not prepared["residual_policy_evaluated"]
+    assert str(path) not in prepared["source_sha256"]
+    receipt = owner(env, prepared)
+    callback, _ = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
+    report = env.prep.read(prepared["local_report"])
+    assert report["residual_policy_missing"] and report["formal_accuracy_passed"] is False
+    env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"]
+
+
+@pytest.mark.parametrize("fault", ("command", "protocol", "resource", "recipe", "source"))
+def test_worker_refuses_plan_tampering_before_runner(env, fault):
+    selected = inputs(env)
+    prepared = plan(env, selected)
+    if fault == "command":
+        prepared["commands"][0]["command"] += ["--unqualified-option"]
+    elif fault == "protocol":
+        prepared["protocol"]["recorded_steps"] = 2
+    elif fault == "resource":
+        prepared["gpu"] = 2
+    elif fault == "recipe":
+        prepared["recipe"] += "echo changed\n"
+    else:
+        prepared["source_sha256"].pop(next(iter(prepared["source_sha256"])))
+    with pytest.raises(ValueError, match="identity changed"):
+        env.worker.run(prepared, runner=lambda *a, **kw: pytest.fail("must refuse before child"), observe=placement)
+
+
+@pytest.mark.parametrize("fault", ("exit", "exception", "truncated", "reduction", "profile", "source", "strict"))
+def test_real_runner_refusals_retain_observations_and_failure(env, fault):
+    selected = inputs(env)
+    prepared = plan(env, selected, "strict" if fault == "strict" else "rep0")
+    owner(env, prepared)
+    callback, invoked = runner(env, prepared, fault)
+    assert env.worker.run(prepared, runner=callback, observe=placement) != 0
+    report = env.prep.read(prepared["local_report"])
+    assert not report["passed"] and not report["execution_completed"]
+    assert invoked
+    if fault != "source":
+        assert report["failed_command"] and any(row["verdict"] == "FAIL" for row in report["commands"])
+    else:
+        assert report["source_hashes_unchanged"] is False
+    events = [json.loads(line) for line in Path(prepared["observation_path"]).read_text().splitlines()]
+    assert events[-1]["kind"] == "worker_report_complete" and events[-1]["passed"] is False
+
+
+@pytest.mark.parametrize("fault", ("restart", "uid", "artifact", "journal", "observation_identity", "observation_elapsed"))
+def test_release_refuses_unbound_or_changed_evidence(env, fault):
+    selected = inputs(env)
+    prepared = plan(env, selected, "strict")
+    receipt = owner(env, prepared)
+    callback, _ = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
+    if fault == "artifact":
+        Path(prepared["commands"][0]["audit"]).write_text("{}")
+    if fault == "journal":
+        path = Path(prepared["observation_path"])
+        path.write_text("\n".join(path.read_text().splitlines()[:-1]) + "\n")
+    if fault.startswith("observation_"):
+        path = Path(prepared["observation_path"])
+        events = [json.loads(line) for line in path.read_text().splitlines()]
+        child = next(row for row in events if row["kind"] == "child")
+        if fault == "observation_identity":
+            child["command"] = ["foreign-child"]
+        else:
+            child["elapsed_ns"] += 1
+        path.write_text("".join(json.dumps(row) + "\n" for row in events))
+    with pytest.raises((ValueError, KeyError)):
+        env.prep.release_measurement(None, receipt, 0, reader(env, prepared,
+            restart=int(fault == "restart"), uid="foreign" if fault == "uid" else receipt["uid"]))
+    assert receipt["freeze_released"] is False
+
+
+def test_cli_plan_only_reports_pending_cpu_artifacts_without_writing_plan(env, capsys):
+    env.monkeypatch.setattr(sys, "argv", ["prepare_phase_m_allocation_measurement.py", "--case", "expert_replicas",
+        "--marker", "fresh", "--rank", "0", "--unit", "strict", "--prerequisite-records", str(env.records),
+        "--qualification-report", str(env.task / "pending.json")])
+    assert env.prep.main() == 2
+    result = json.loads(capsys.readouterr().out)
+    assert result["admissible"] is False and result["submitted"] is False and "Missing" in result["error"]
+    assert not list(env.task.glob("*plan.json"))
+
+
+def test_unchanged_native_executor_seam_and_staged_refusal(env):
+    selected = inputs(env)
+    prepared = plan(env, selected)
+    launcher = importlib.import_module("submit_target_native_timing")
+    fixtures = importlib.import_module("test_target_timing_cases")
+    forbidden = lambda *args, **kwargs: pytest.fail("No submission or platform inspection is allowed")
+    env.monkeypatch.setattr(launcher, "account_gpus", lambda *args, **kwargs: {"excluded_nodes": [], "admitted": True})
+    result = env.prep.execute(prepared, True, fixtures.Resources, fixtures.Job, fixtures.Task, fixtures.Workers,
+                              forbidden, forbidden)
+    assert result["dry_run"] and not result["job_created"]
+    assert "run_phase_m_allocation_measurement.py" in result["command"][2]
+    assert result["serialized_task"]["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] == 1
+    env.monkeypatch.setattr(importlib.import_module("target_timing_resource_approvals"), "STAGED_BUDGET_APPROVALS", {})
+    with pytest.raises(ValueError, match="No unique registered staged budget"):
+        env.prep.execute(prepared, False, fixtures.Resources, fixtures.Job, fixtures.Task, fixtures.Workers,
+                          forbidden, forbidden)
+    assert not Path(prepared["plan_path"]).exists()
+
+
+@pytest.mark.parametrize("unit", ("rep0", "rep1", "rep2"))
+def test_repetition_and_strict_have_independent_cold_allocation_plans(env, unit):
+    selected = inputs(env)
+    strict, repeated = plan(env, selected, "strict"), plan(env, selected, unit)
+    assert strict["resource_allocation_id"] != repeated["resource_allocation_id"]
+    for key in ("cloud_directory", "plan_path", "receipt_path", "local_report", "observation_path"):
+        assert strict[key] != repeated[key]
+    assert {row["repetition"] for row in repeated["commands"]} == {int(unit[3:])}
+    assert not {"dependency", "strict_certificate", "units"}.intersection(repeated)
+    assert repeated["protocol"]["modes"] == list(env.timing.MODES)
+
+
+def test_diagnostic_does_not_call_formal_release_or_unit_bounds(env):
+    selected = inputs(env)
+    forbidden = lambda *args, **kwargs: pytest.fail("Diagnostic must not require formal release or operational bounds")
+    env.monkeypatch.setattr(importlib.import_module("target_timing_release"), "MatrixRelease", forbidden)
+    env.monkeypatch.setattr(env.timing, "unit_contract", forbidden)
+    prepared = plan(env, selected, "strict")
+    receipt = owner(env, prepared)
+    callback, _ = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
+    env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"]
+
+
+def test_worker_recipe_and_actual_placement_share_the_runtime_identity(env):
+    selected = inputs(env)
+    prepared = plan(env, selected, "strict")
+    runtime = prepared["policy"]["runtime"]
+    assert f"export REPLAY_IMAGE={env.prep.shlex.quote(runtime['image'])}\n" in prepared["recipe"]
+    placement_module = importlib.import_module("run_target_dense_timing_matrix")
+    env.monkeypatch.setenv("REPLAY_IMAGE", runtime["image"])
+    env.monkeypatch.setenv("POD_CPU_LIMIT", str(prepared["cpu"]))
+    env.monkeypatch.setenv("OMP_NUM_THREADS", str(runtime["omp_threads"]))
+    env.monkeypatch.setenv("MKL_NUM_THREADS", str(runtime["mkl_threads"]))
+    env.monkeypatch.setenv("KUBEBRAIN_NODE_NAME", "cpu-fixture-node")
+    env.monkeypatch.setattr(placement_module, "version", runtime["libraries"].__getitem__)
+
+    def query(command, **kwargs):
+        assert command[0] == "nvidia-smi" and kwargs == {"text": True}
+        return ", ".join((runtime["model"], placement(prepared)["uuid"], runtime["driver"],
+                          "CPU fixture", "CPU fixture", prepared["policy"]["pci_device_id"], "80 GiB"))
+
+    env.monkeypatch.setattr(placement_module.subprocess, "check_output", query)
+    receipt = owner(env, prepared)
+    callback, invoked = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement_module.placement) == 0
+    assert len(invoked) == 1
+    report = env.prep.read(prepared["local_report"])
+    assert report["placement"]["runtime"] == runtime
+    env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"]
+
+
+def test_socket_length_refuses_before_a_gpu_worker_is_allocated(env):
+    selected = inputs(env)
+    with pytest.raises(ValueError, match="socket path too long"):
+        env.prep.prepare_plan(selected.case.name, "x" * 108, 0, "strict",
+            qualification_report=selected.fresh, prerequisite_records=env.records, task=env.task)
+    assert not list(env.task.glob("*plan.json"))
+
+
+def test_dense_uses_the_real_qualifier_single_pin_without_rewriting_it(env):
+    selected = inputs(env, "dense")
+    qualified = env.prep.read(selected.fresh)
+    qualifier = INTEGRATION / "qualify_target_dense_operands.py"
+    assert qualified["source_sha256"] == {str(qualifier): env.timing.sha256(qualifier)}
+    original = selected.fresh.read_bytes()
+    strict, repeated = plan(env, selected, "strict"), plan(env, selected, "rep0")
+    assert strict["qualification_report"] == repeated["qualification_report"] == str(selected.fresh)
+    assert selected.fresh.read_bytes() == original
+    assert str(INTEGRATION / "dense_reduction_replay.py") in strict["source_sha256"]
+
+
+@pytest.mark.parametrize("fault", ("missing", "stale"))
+def test_dense_real_qualifier_pin_remains_required(env, fault):
+    selected = inputs(env, "dense")
+    qualified = env.prep.read(selected.fresh)
+    qualifier = str(INTEGRATION / "qualify_target_dense_operands.py")
+    if fault == "missing":
+        qualified["source_sha256"].pop(qualifier)
+    else:
+        qualified["source_sha256"][qualifier] = "0" * 64
+    env.timing.write_json(selected.fresh, qualified)
+    with pytest.raises(ValueError, match="Qualification source pins are missing or stale"):
+        plan(env, selected, "strict")
+    assert not list(env.task.glob("*plan.json"))
+
+
+@pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+@pytest.mark.parametrize("fault", ("pin", "source"))
+def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+    selected = inputs(env, name)
+    native_owner = env.prep.read(selected.files["native_submission"])
+    if fault == "pin":
+        native_owner["source_sha256"][str(env.source)] = "0" * 64
+        env.timing.write_json(selected.files["native_submission"], native_owner)
+    else:
+        env.source.write_text("# Native target changed after original publication.\n")
+    original = selected.files["native_submission"].read_bytes()
+    with pytest.raises(ValueError, match="Frozen native target source changed"):
+        plan(env, selected, "strict")
+    assert selected.files["native_submission"].read_bytes() == original
+    assert not list(env.task.glob("*plan.json"))
+
+
+def test_dense_keeps_original_native_harness_drift_observational(env):
+    selected = inputs(env, "dense")
+    native_owner = env.prep.read(selected.files["native_submission"])
+    harness = str(INTEGRATION / "dense_reduction_replay.py")
+    native_owner["source_sha256"][harness] = "0" * 64
+    env.timing.write_json(selected.files["native_submission"], native_owner)
+    original = selected.files["native_submission"].read_bytes()
+    prepared = plan(env, selected, "strict")
+    drift = prepared["configuration_matching"]["harness_source_drift"]["native_submission"]
+    assert harness in drift["refrozen"] + drift["unobserved"]
+    assert prepared["source_sha256"][harness] == env.timing.sha256(harness)
+    assert selected.files["native_submission"].read_bytes() == original

@@ -167,6 +167,8 @@ def platform_reader(client, name, replicas=False):
 @pytest.mark.parametrize("case", QWEN)
 @pytest.mark.parametrize("committed", [0, 1, 8])
 def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monkeypatch, tmp_path, case, committed):
+    approvals = importlib.import_module("target_timing_resource_approvals")
+    monkeypatch.setattr(approvals, "STAGED_BUDGET_APPROVALS", {})
     monkeypatch.setattr(modules.timing, "TASK", tmp_path)
     business = native_fixture(modules, case, tmp_path, monkeypatch)
     monkeypatch.setattr(modules.timing, "source_paths", lambda *args: [tmp_path / "configuration.json"])

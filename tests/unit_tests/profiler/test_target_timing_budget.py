@@ -240,7 +240,7 @@ def test_staged_watchdog_stops_at_elapsed_cap_and_records_observed_cost(staged_b
         return SimpleNamespace(returncode=0)
 
     monkeypatch.setattr(state.admission.subprocess, "run", stop)
-    state.timing.TASK = state.task
+    monkeypatch.setattr(state.timing, "TASK", state.task)
     receipt_path = state.task / "watchdog_submission.json"
     receipt = {"staged_budget_reservation": {}}
     authorization = {"approval_sha256": "d" * 64, "gpu": 1, "max_elapsed_minutes": 1,

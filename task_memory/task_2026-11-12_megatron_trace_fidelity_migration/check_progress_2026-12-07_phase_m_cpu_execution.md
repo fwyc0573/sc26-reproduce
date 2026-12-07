@@ -1,5 +1,6 @@
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Updated after543combined passes; recorded active CPU inventory drift and corrective execution route. |
 | 2026-12-07 | Checkpoint after actual Ticket10 historical CPU extraction; preserved whole-ticket gates, closed two independently reproduced measurement-admission defects, and prioritized actual artifacts over further inventory. |
 
 ## 1. 规划完成情况
@@ -19,15 +20,15 @@
 | 06 long CP1 | BLOCKED | 等待MG、本case readiness和budget。 |
 | 07 long CP2 qualification | BLOCKED | 等待MG、本case readiness和budget。 |
 | 08 long CP2 prediction | BLOCKED | 等待05b/06/07。 |
-| 09 legacy DP/EP/PP/TP | TODO | 软件已推进；新adapter的F1/F2独立11项复核通过，lead集成待完成；Qwen完整CPU报告和128bounds仍缺。 |
+| 09 legacy DP/EP/PP/TP | TODO | 测量adapter独立review通过、lead543项集成通过；Qwen完整CPU报告和128bounds仍缺。 |
 | 10 legacy overlap | TODO | 历史native实际提取180/180rank-steps通过；四policy、fresh overlap输入和正式矩阵仍未齐。 |
 | 11 full-size offline smoke | TODO | 代码milestone已验证；首个freshGPU owner排队，四个代表capture未齐。 |
 | 12 MG/source freeze | BLOCKED | 等待09/10/11完整验收。 |
 
 ## 2. 偏离检测
 
-**结论：** 未偏移，正常推进。
-**检测窗口：** d723a83已发布Dense修正至本checkpoint｜**当前前沿：** 09当前输入和operational实测；10真实residual证据；11fresh capture。
+**结论：** 已偏离：命中 D7，运行中CPU任务的一项source pin被后续预算登记改变。
+**检测窗口：** 前一CPU checkpoint至543项集成通过及活跃source回读｜**当前前沿：** 09当前输入和operational实测；10真实residual证据；11fresh capture。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -37,20 +38,20 @@
 | D4 可并行任务停滞 | CLEAR | 三个CPU job并行；10实际完成。GPU受同一unbound owner isolation约束，未提交重复owner。 |
 | D5 超范围镀金 | CLEAR | 协议5/10/3、5%/10%、8H800、D1两轮和B.4 scope均未变。 |
 | D6 分析空转 | CLEAR | formal5三profile从既有云端原件直接CPU导出，取得180rank-steps和真实unknown记录；不再扩历史inventory。 |
-| D7 路线违背 | CLEAR | 当前仅PhaseM，MG在后，PhaseC正式采集未启动。 |
+| D7 路线违背 | HIT | 13:30提交的两个CPU计划冻结了登记表；13:37的d723a83改变该pin。其余1723/1722匹配；不能声称wrapper source PASS。 |
 
 **文档检查：** S1–S6未发现本窗口需调整的spec/ticket缺陷。历史报告的权限/状态按其检查时点理解，当前授权与状态由requirements的2026-12-07共识和最新progress给出。
-**归因：** 无。
+**归因：** D7 执行偏离：并行写入前未排除活跃CPU计划已pin住的登记表；不是新的验收或依赖变更。
 
 ## 3. 纠正建议
 
 **分支：** A：spec/tickets合理，无需改动。
 
-**需停止的偏离行为：** 无。
+**需停止的偏离行为：** D7：停止改写活跃pin文件，停止把内容qualification与外围wrapper结果合并成一个PASS；保留原pins和终态，核对实际依赖后给出明确的证据适用范围。
 
 **接下去的路线：**
 
-1. 09：完成adapter最后集成检查并commit/push；当前Qwen完整CPU qualification通过后，封存最小expert rank0 strict/rep0独立实测计划和诊断预算。实测观察不能自动登记为128bounds。
+1. 09：将543项已通过的adapter/fixture修复commit/push；核对Qwen最终内容报告、实际依赖和wrapper终态，明确登记表drift的影响后，封存expert rank0strict/rep0实测计划与诊断预算。实测不能自动登记为128bounds。
 2. 并行10：对已完成的实际unknown JSONL核对kernel/API来源、各rank/step数量和launch provenance；缺失policy仍拒绝。并行处理Qwen overlap自己的native/readiness缺口。
 3. 11：保持原launcher69769；同一job绑定后才由原admission接续其他B.4和Dense准备；累计GPU<=8。
 4. 09/10/11证据完备后执行12/MG，再推进CP正式任务。
@@ -59,4 +60,4 @@
 
 1. Ticket10已用0GPU完成180/180历史rank-step提取，exit0/restart0；这是真实进展，但accepted_policy=false，正式fidelity仍未通过。
 2. 09的128bounds仍为0/128；新入口要取得实测，不能用历史跨rank平均值、任意margin或一轮成功替代正式上界审查。
-3. 13:49HKT平台快照中B.4仍Starting/unbound，两个QwenCPU job正常推进至rank5 MoE检查；没有不可解决的业务错误证据，也没有完整qualification PASS。
+3. 14:00HKT平台快照中B.4仍Starting/unbound，两个QwenCPU jobRunning/restart0，MoE到rank7step14；存在登记表source mismatch，尚无完整qualification或terminal PASS。
