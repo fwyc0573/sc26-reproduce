@@ -1,0 +1,3287 @@
+{
+  "observed_utc": "2026-12-07T05:51:43.065887+00:00",
+  "historical_diagnostic": true,
+  "accepted_policy": false,
+  "summary_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/ticket10_residual_formal5_native_20261207cpu1/summary.json",
+  "summary_sha256": "45a7968de2d15448858f3cc03fba591ae5d7dd88595c0ea6a203de2ac37ab5ba",
+  "plan_sha256": "1b1d80e020fb8e55427a20039cab4b3f3cd04e3486c7e6bbbc8358279742271e",
+  "profiles": [
+    {
+      "repetition": 0,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/ticket10_residual_formal5_native_20261207cpu1/repetition0_nvtx.unknown_activities.jsonl",
+      "sha256": "0bbb60b54e937d70703620a029d70e95e4ecf5456e9104ab7c93ea57326591d9",
+      "size": 192547361,
+      "max_line_bytes": 7266776,
+      "step_records": 60,
+      "exact_4x15": true,
+      "stable_during_read": true,
+      "all_unknown_by_rank": {
+        "2": 29932,
+        "1": 29680,
+        "3": 29932,
+        "0": 29680
+      },
+      "measured_unknown_by_rank": {
+        "0": 160,
+        "1": 160,
+        "3": 190,
+        "2": 190
+      },
+      "measured_by_activity": [
+        {
+          "rank": 0,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 0,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 1,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 1,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 2,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 2,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 3,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 3,
+          "activity": "memcpy",
+          "count": 110
+        }
+      ],
+      "measured_provenance_failures": {},
+      "measured_steps": [
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/ticket10_residual_formal5_native_20261207cpu1/repetition1_nvtx.unknown_activities.jsonl",
+      "sha256": "2843ff361ac7e2c4777692d13f47c7e71df9ed8124dd294f98daf405091e678d",
+      "size": 192547361,
+      "max_line_bytes": 7266776,
+      "step_records": 60,
+      "exact_4x15": true,
+      "stable_during_read": true,
+      "all_unknown_by_rank": {
+        "2": 29932,
+        "3": 29932,
+        "1": 29680,
+        "0": 29680
+      },
+      "measured_unknown_by_rank": {
+        "1": 160,
+        "0": 160,
+        "2": 190,
+        "3": 190
+      },
+      "measured_by_activity": [
+        {
+          "rank": 0,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 0,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 1,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 1,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 2,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 2,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 3,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 3,
+          "activity": "memcpy",
+          "count": 110
+        }
+      ],
+      "measured_provenance_failures": {},
+      "measured_steps": [
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/ticket10_residual_formal5_native_20261207cpu1/repetition2_nvtx.unknown_activities.jsonl",
+      "sha256": "d332af55e0da5d38f6219c88f07f0d163a241be67fd346a6d97a5662eb93c807",
+      "size": 192547361,
+      "max_line_bytes": 7266776,
+      "step_records": 60,
+      "exact_4x15": true,
+      "stable_during_read": true,
+      "all_unknown_by_rank": {
+        "2": 29932,
+        "1": 29680,
+        "3": 29932,
+        "0": 29680
+      },
+      "measured_unknown_by_rank": {
+        "1": 160,
+        "0": 160,
+        "2": 190,
+        "3": 190
+      },
+      "measured_by_activity": [
+        {
+          "rank": 0,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 0,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 1,
+          "activity": "kernel",
+          "count": 50
+        },
+        {
+          "rank": 1,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 2,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 2,
+          "activity": "memcpy",
+          "count": 110
+        },
+        {
+          "rank": 3,
+          "activity": "kernel",
+          "count": 80
+        },
+        {
+          "rank": 3,
+          "activity": "memcpy",
+          "count": 110
+        }
+      ],
+      "measured_provenance_failures": {},
+      "measured_steps": [
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "unknown": 16,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "unknown": 19,
+          "forward_boundaries": 4,
+          "optimizer_present": true
+        }
+      ]
+    }
+  ],
+  "measured_signatures": [
+    {
+      "rank": 0,
+      "activity": "kernel",
+      "scopes": [
+        "aten::add_"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 120,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 132262,
+          "correlation_id": 599688,
+          "launch_tid": 281546665758897,
+          "start_ns": 24003883943,
+          "end_ns": 24003885319,
+          "launch_ns": 24003873516,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 132262
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24003857912,
+            "end": 24003889728,
+            "tid": 281546665758897,
+            "text": "aten::add_, seq = 12906, op_id = 157495"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 0,
+      "activity": "kernel",
+      "scopes": [
+        "aten::fill_",
+        "aten::zero_",
+        "aten::zeros"
+      ],
+      "position": "before_first_forward",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 131665,
+          "correlation_id": 593441,
+          "launch_tid": 281546665758897,
+          "start_ns": 23968747541,
+          "end_ns": 23968748597,
+          "launch_ns": 23967136623,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 131665
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 23967132214,
+            "end": 23967144032,
+            "tid": 281546665758897,
+            "text": "aten::fill_, op_id = 154956"
+          },
+          {
+            "start": 23967131195,
+            "end": 23967144803,
+            "tid": 281546665758897,
+            "text": "aten::zero_, op_id = 154955"
+          },
+          {
+            "start": 23967121045,
+            "end": 23967145335,
+            "tid": 281546665758897,
+            "text": "aten::zeros, op_id = 154953"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 0,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4968,
+          "correlation_id": 667464,
+          "launch_tid": 281546665758897,
+          "start_ns": 24436092910,
+          "end_ns": 24436095246,
+          "launch_ns": 24436027716,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24436018748,
+            "end": 24436101772,
+            "tid": 281546665758897,
+            "text": "aten::_local_scalar_dense, seq = 14704, op_id = 182655"
+          },
+          {
+            "start": 24436017040,
+            "end": 24436102185,
+            "tid": 281546665758897,
+            "text": "aten::item, seq = 14704, op_id = 182654"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 0,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 150,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4989,
+          "correlation_id": 673432,
+          "launch_tid": 281546665758897,
+          "start_ns": 24520084154,
+          "end_ns": 24520086586,
+          "launch_ns": 24466163110,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24466156788,
+            "end": 24520102289,
+            "tid": 281546665758897,
+            "text": "aten::_local_scalar_dense, seq = 14704, op_id = 183884"
+          },
+          {
+            "start": 24466154865,
+            "end": 24520109325,
+            "tid": 281546665758897,
+            "text": "aten::item, seq = 14704, op_id = 183883"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 0,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4966,
+          "correlation_id": 667420,
+          "launch_tid": 281546665758897,
+          "start_ns": 24435621200,
+          "end_ns": 24435622000,
+          "launch_ns": 24434358162,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24434345779,
+            "end": 24435628847,
+            "tid": 281546665758897,
+            "text": "aten::copy_, op_id = 182647"
+          },
+          {
+            "start": 24434325286,
+            "end": 24435629385,
+            "tid": 281546665758897,
+            "text": "aten::_to_copy, op_id = 182645"
+          },
+          {
+            "start": 24434322592,
+            "end": 24435629791,
+            "tid": 281546665758897,
+            "text": "aten::to, op_id = 182644"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 0,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=0|sample=5",
+        "step_global_tid": 281546665758897,
+        "step_start_ns": 23966318889,
+        "step_end_ns": 24520970293,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4994,
+          "correlation_id": 673700,
+          "launch_tid": 281546665758897,
+          "start_ns": 24520290265,
+          "end_ns": 24520291065,
+          "launch_ns": 24520276105,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520265746,
+            "end": 24520296326,
+            "tid": 281546665758897,
+            "text": "aten::copy_, op_id = 183889"
+          },
+          {
+            "start": 24520251499,
+            "end": 24520296969,
+            "tid": 281546665758897,
+            "text": "aten::_to_copy, op_id = 183887"
+          },
+          {
+            "start": 24520249481,
+            "end": 24520297434,
+            "tid": 281546665758897,
+            "text": "aten::to, op_id = 183886"
+          },
+          {
+            "start": 23966318889,
+            "end": 24520970293,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "kernel",
+      "scopes": [
+        "aten::add_"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 120,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 132246,
+          "correlation_id": 599550,
+          "launch_tid": 281546682536114,
+          "start_ns": 24002402860,
+          "end_ns": 24002404428,
+          "launch_ns": 24002392784,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 132246
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24002377200,
+            "end": 24002404205,
+            "tid": 281546682536114,
+            "text": "aten::add_, seq = 12906, op_id = 157495"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "kernel",
+      "scopes": [
+        "aten::fill_",
+        "aten::zero_",
+        "aten::zeros"
+      ],
+      "position": "before_first_forward",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 131666,
+          "correlation_id": 593305,
+          "launch_tid": 281546682536114,
+          "start_ns": 23968761112,
+          "end_ns": 23968762168,
+          "launch_ns": 23967156000,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 131666
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 23967150955,
+            "end": 23967164155,
+            "tid": 281546682536114,
+            "text": "aten::fill_, op_id = 154956"
+          },
+          {
+            "start": 23967149940,
+            "end": 23967164901,
+            "tid": 281546682536114,
+            "text": "aten::zero_, op_id = 154955"
+          },
+          {
+            "start": 23967139676,
+            "end": 23967165432,
+            "tid": 281546682536114,
+            "text": "aten::zeros, op_id = 154953"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4969,
+          "correlation_id": 667424,
+          "launch_tid": 281546682536114,
+          "start_ns": 24436097679,
+          "end_ns": 24436100047,
+          "launch_ns": 24436072487,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24436063228,
+            "end": 24436106536,
+            "tid": 281546682536114,
+            "text": "aten::_local_scalar_dense, seq = 14704, op_id = 182655"
+          },
+          {
+            "start": 24436061255,
+            "end": 24436106950,
+            "tid": 281546682536114,
+            "text": "aten::item, seq = 14704, op_id = 182654"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 150,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4985,
+          "correlation_id": 673389,
+          "launch_tid": 281546682536114,
+          "start_ns": 24519907140,
+          "end_ns": 24519909636,
+          "launch_ns": 24466367717,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24466361321,
+            "end": 24519921352,
+            "tid": 281546682536114,
+            "text": "aten::_local_scalar_dense, seq = 14704, op_id = 183884"
+          },
+          {
+            "start": 24466354454,
+            "end": 24519927368,
+            "tid": 281546682536114,
+            "text": "aten::item, seq = 14704, op_id = 183883"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4963,
+          "correlation_id": 667380,
+          "launch_tid": 281546682536114,
+          "start_ns": 24435596116,
+          "end_ns": 24435596916,
+          "launch_ns": 24405176774,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24405164472,
+            "end": 24435605979,
+            "tid": 281546682536114,
+            "text": "aten::copy_, op_id = 182647"
+          },
+          {
+            "start": 24405143090,
+            "end": 24435606675,
+            "tid": 281546682536114,
+            "text": "aten::_to_copy, op_id = 182645"
+          },
+          {
+            "start": 24405139918,
+            "end": 24435607119,
+            "tid": 281546682536114,
+            "text": "aten::to, op_id = 182644"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 1,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=1|sample=5",
+        "step_global_tid": 281546682536114,
+        "step_start_ns": 23966331670,
+        "step_end_ns": 24520610298,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4988,
+          "correlation_id": 673640,
+          "launch_tid": 281546682536114,
+          "start_ns": 24520022722,
+          "end_ns": 24520023490,
+          "launch_ns": 24520010004,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520000560,
+            "end": 24520028809,
+            "tid": 281546682536114,
+            "text": "aten::copy_, op_id = 183889"
+          },
+          {
+            "start": 24519988528,
+            "end": 24520029337,
+            "tid": 281546682536114,
+            "text": "aten::_to_copy, op_id = 183887"
+          },
+          {
+            "start": 24519987062,
+            "end": 24520029811,
+            "tid": 281546682536114,
+            "text": "aten::to, op_id = 183886"
+          },
+          {
+            "start": 23966331670,
+            "end": 24520610298,
+            "tid": 281546682536114,
+            "text": "dense_native_sample|rank=1|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "kernel",
+      "scopes": [
+        "aten::add_"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 120,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 133477,
+          "correlation_id": 589337,
+          "launch_tid": 281546699313331,
+          "start_ns": 24040827275,
+          "end_ns": 24040828555,
+          "launch_ns": 24040820205,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 133477
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24040813340,
+            "end": 24040827721,
+            "tid": 281546699313331,
+            "text": "aten::add_, seq = 13052, op_id = 159480"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "kernel",
+      "scopes": [
+        "aten::cat",
+        "aten::vstack"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151728,
+          "correlation_id": 660895,
+          "launch_tid": 281546699313331,
+          "start_ns": 24520933035,
+          "end_ns": 24520934699,
+          "launch_ns": 24520921393,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151728
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520904920,
+            "end": 24520935080,
+            "tid": 281546699313331,
+            "text": "aten::cat, seq = 14871, op_id = 186203"
+          },
+          {
+            "start": 24520879663,
+            "end": 24520936809,
+            "tid": 281546699313331,
+            "text": "aten::vstack, seq = 14871, op_id = 186193"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "kernel",
+      "scopes": [
+        "aten::div"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151733,
+          "correlation_id": 660964,
+          "launch_tid": 281546699313331,
+          "start_ns": 24521138281,
+          "end_ns": 24521139433,
+          "launch_ns": 24521129743,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151733
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24521116921,
+            "end": 24521138882,
+            "tid": 281546699313331,
+            "text": "aten::div, seq = 14871, op_id = 186213"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "kernel",
+      "scopes": [
+        "aten::fill_",
+        "aten::zero_",
+        "aten::zeros"
+      ],
+      "position": "before_first_forward",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 131673,
+          "correlation_id": 582679,
+          "launch_tid": 281546699313331,
+          "start_ns": 23968903350,
+          "end_ns": 23968904534,
+          "launch_ns": 23967293577,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 131673
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 23967288401,
+            "end": 23967302136,
+            "tid": 281546699313331,
+            "text": "aten::fill_, op_id = 156844"
+          },
+          {
+            "start": 23967287152,
+            "end": 23967302964,
+            "tid": 281546699313331,
+            "text": "aten::zero_, op_id = 156843"
+          },
+          {
+            "start": 23967275573,
+            "end": 23967303390,
+            "tid": 281546699313331,
+            "text": "aten::zeros, op_id = 156841"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "kernel",
+      "scopes": [
+        "aten::sum"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151729,
+          "correlation_id": 660909,
+          "launch_tid": 281546699313331,
+          "start_ns": 24520971435,
+          "end_ns": 24520974859,
+          "launch_ns": 24520962364,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151729
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520943189,
+            "end": 24520972528,
+            "tid": 281546699313331,
+            "text": "aten::sum, seq = 14871, op_id = 186204"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4967,
+          "correlation_id": 654792,
+          "launch_tid": 281546699313331,
+          "start_ns": 24436092142,
+          "end_ns": 24436094414,
+          "launch_ns": 24436076754,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24436068255,
+            "end": 24436100962,
+            "tid": 281546699313331,
+            "text": "aten::_local_scalar_dense, seq = 14871, op_id = 184923"
+          },
+          {
+            "start": 24436066200,
+            "end": 24436101461,
+            "tid": 281546699313331,
+            "text": "aten::item, seq = 14871, op_id = 184922"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 150,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4984,
+          "correlation_id": 660735,
+          "launch_tid": 281546699313331,
+          "start_ns": 24519856760,
+          "end_ns": 24519859384,
+          "launch_ns": 24466076515,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24466069900,
+            "end": 24519871744,
+            "tid": 281546699313331,
+            "text": "aten::_local_scalar_dense, seq = 14871, op_id = 186158"
+          },
+          {
+            "start": 24466068010,
+            "end": 24519878518,
+            "tid": 281546699313331,
+            "text": "aten::item, seq = 14871, op_id = 186157"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4965,
+          "correlation_id": 654700,
+          "launch_tid": 281546699313331,
+          "start_ns": 24435619348,
+          "end_ns": 24435620052,
+          "launch_ns": 24355425062,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24355413431,
+            "end": 24435629341,
+            "tid": 281546699313331,
+            "text": "aten::copy_, op_id = 184915"
+          },
+          {
+            "start": 24355391447,
+            "end": 24435636466,
+            "tid": 281546699313331,
+            "text": "aten::_to_copy, op_id = 184913"
+          },
+          {
+            "start": 24355386778,
+            "end": 24435636883,
+            "tid": 281546699313331,
+            "text": "aten::to, op_id = 184912"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=2|sample=5",
+        "step_global_tid": 281546699313331,
+        "step_start_ns": 23966431941,
+        "step_end_ns": 24521211143,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4987,
+          "correlation_id": 660762,
+          "launch_tid": 281546699313331,
+          "start_ns": 24519996534,
+          "end_ns": 24519997270,
+          "launch_ns": 24519982352,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24519966557,
+            "end": 24520002600,
+            "tid": 281546699313331,
+            "text": "aten::copy_, op_id = 186163"
+          },
+          {
+            "start": 24519952965,
+            "end": 24520003400,
+            "tid": 281546699313331,
+            "text": "aten::_to_copy, op_id = 186161"
+          },
+          {
+            "start": 24519951396,
+            "end": 24520004173,
+            "tid": 281546699313331,
+            "text": "aten::to, op_id = 186160"
+          },
+          {
+            "start": 23966431941,
+            "end": 24521211143,
+            "tid": 281546699313331,
+            "text": "dense_native_sample|rank=2|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "kernel",
+      "scopes": [
+        "aten::add_"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 120,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 133450,
+          "correlation_id": 589641,
+          "launch_tid": 281546716090548,
+          "start_ns": 24039157319,
+          "end_ns": 24039158727,
+          "launch_ns": 24039150080,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 133450
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24039143375,
+            "end": 24039157248,
+            "tid": 281546716090548,
+            "text": "aten::add_, seq = 13052, op_id = 159480"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "kernel",
+      "scopes": [
+        "aten::cat",
+        "aten::vstack"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151723,
+          "correlation_id": 661200,
+          "launch_tid": 281546716090548,
+          "start_ns": 24520601332,
+          "end_ns": 24520602996,
+          "launch_ns": 24520590049,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151723
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520572367,
+            "end": 24520611956,
+            "tid": 281546716090548,
+            "text": "aten::cat, seq = 14871, op_id = 186203"
+          },
+          {
+            "start": 24520549552,
+            "end": 24520613383,
+            "tid": 281546716090548,
+            "text": "aten::vstack, seq = 14871, op_id = 186193"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "kernel",
+      "scopes": [
+        "aten::div"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151732,
+          "correlation_id": 661269,
+          "launch_tid": 281546716090548,
+          "start_ns": 24521068210,
+          "end_ns": 24521069394,
+          "launch_ns": 24520814759,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151732
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520800423,
+            "end": 24520824728,
+            "tid": 281546716090548,
+            "text": "aten::div, seq = 14871, op_id = 186213"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "kernel",
+      "scopes": [
+        "aten::fill_",
+        "aten::zero_",
+        "aten::zeros"
+      ],
+      "position": "before_first_forward",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 131671,
+          "correlation_id": 582983,
+          "launch_tid": 281546716090548,
+          "start_ns": 23968874798,
+          "end_ns": 23968875822,
+          "launch_ns": 23967261999,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 131671
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 23967257763,
+            "end": 23967275203,
+            "tid": 281546716090548,
+            "text": "aten::fill_, op_id = 156844"
+          },
+          {
+            "start": 23967256519,
+            "end": 23967275993,
+            "tid": 281546716090548,
+            "text": "aten::zero_, op_id = 156843"
+          },
+          {
+            "start": 23967245762,
+            "end": 23967276517,
+            "tid": 281546716090548,
+            "text": "aten::zeros, op_id = 156841"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "kernel",
+      "scopes": [
+        "aten::sum"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 30,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "kernel",
+          "activity_id": 151724,
+          "correlation_id": 661214,
+          "launch_tid": 281546716090548,
+          "start_ns": 24520646933,
+          "end_ns": 24520650197,
+          "launch_ns": 24520637365,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false,
+          "kernel_id": 151724
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24520618841,
+            "end": 24520647767,
+            "tid": 281546716090548,
+            "text": "aten::sum, seq = 14871, op_id = 186204"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4970,
+          "correlation_id": 655097,
+          "launch_tid": 281546716090548,
+          "start_ns": 24436169137,
+          "end_ns": 24436171313,
+          "launch_ns": 24436155275,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24436145870,
+            "end": 24436177581,
+            "tid": 281546716090548,
+            "text": "aten::_local_scalar_dense, seq = 14871, op_id = 184923"
+          },
+          {
+            "start": 24436143300,
+            "end": 24436177917,
+            "tid": 281546716090548,
+            "text": "aten::item, seq = 14871, op_id = 184922"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::_local_scalar_dense",
+        "aten::item"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 150,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4983,
+          "correlation_id": 661040,
+          "launch_tid": 281546716090548,
+          "start_ns": 24519795162,
+          "end_ns": 24519797529,
+          "launch_ns": 24466315469,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24466294546,
+            "end": 24519810300,
+            "tid": 281546716090548,
+            "text": "aten::_local_scalar_dense, seq = 14871, op_id = 186158"
+          },
+          {
+            "start": 24466292519,
+            "end": 24519816984,
+            "tid": 281546716090548,
+            "text": "aten::item, seq = 14871, op_id = 186157"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_first_forward_before_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4964,
+          "correlation_id": 654984,
+          "launch_tid": 281546716090548,
+          "start_ns": 24435600372,
+          "end_ns": 24435601108,
+          "launch_ns": 24329536160,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24329524691,
+            "end": 24435615262,
+            "tid": 281546716090548,
+            "text": "aten::copy_, op_id = 184915"
+          },
+          {
+            "start": 24329501840,
+            "end": 24435622491,
+            "tid": 281546716090548,
+            "text": "aten::_to_copy, op_id = 184913"
+          },
+          {
+            "start": 24329498269,
+            "end": 24435623119,
+            "tid": 281546716090548,
+            "text": "aten::to, op_id = 184912"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "activity": "memcpy",
+      "scopes": [
+        "aten::copy_",
+        "aten::_to_copy",
+        "aten::to"
+      ],
+      "position": "after_optimizer",
+      "valid_provenance": true,
+      "count": 60,
+      "example": {
+        "repetition": 0,
+        "ordinal": 5,
+        "label": "dense_native_sample|rank=3|sample=5",
+        "step_global_tid": 281546716090548,
+        "step_start_ns": 23966429905,
+        "step_end_ns": 24521078319,
+        "activity": {
+          "activity": "memcpy",
+          "activity_id": 4986,
+          "correlation_id": 661067,
+          "launch_tid": 281546716090548,
+          "start_ns": 24519931225,
+          "end_ns": 24519931929,
+          "launch_ns": 24519916702,
+          "stream": 7,
+          "op": null,
+          "kind": null,
+          "cmd_uid": null,
+          "outlives_cmd": false
+        },
+        "enclosing_nvtx": [
+          {
+            "start": 24519907171,
+            "end": 24519937246,
+            "tid": 281546716090548,
+            "text": "aten::copy_, op_id = 186163"
+          },
+          {
+            "start": 24519893063,
+            "end": 24519937755,
+            "tid": 281546716090548,
+            "text": "aten::_to_copy, op_id = 186161"
+          },
+          {
+            "start": 24519891634,
+            "end": 24519938194,
+            "tid": 281546716090548,
+            "text": "aten::to, op_id = 186160"
+          },
+          {
+            "start": 23966429905,
+            "end": 24521078319,
+            "tid": 281546716090548,
+            "text": "dense_native_sample|rank=3|sample=5"
+          }
+        ]
+      }
+    }
+  ],
+  "measured_sequence_patterns": [
+    {
+      "rank": 0,
+      "patterns": [
+        {
+          "count": 30,
+          "sequence": [
+            [
+              "kernel",
+              [
+                "aten::fill_",
+                "aten::zero_",
+                "aten::zeros"
+              ],
+              "before_first_forward"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "patterns": [
+        {
+          "count": 30,
+          "sequence": [
+            [
+              "kernel",
+              [
+                "aten::fill_",
+                "aten::zero_",
+                "aten::zeros"
+              ],
+              "before_first_forward"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "patterns": [
+        {
+          "count": 30,
+          "sequence": [
+            [
+              "kernel",
+              [
+                "aten::fill_",
+                "aten::zero_",
+                "aten::zeros"
+              ],
+              "before_first_forward"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::cat",
+                "aten::vstack"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::sum"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::div"
+              ],
+              "after_optimizer"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "patterns": [
+        {
+          "count": 30,
+          "sequence": [
+            [
+              "kernel",
+              [
+                "aten::fill_",
+                "aten::zero_",
+                "aten::zeros"
+              ],
+              "before_first_forward"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::add_"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_first_forward_before_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::copy_",
+                "aten::_to_copy",
+                "aten::to"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "memcpy",
+              [
+                "aten::_local_scalar_dense",
+                "aten::item"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::cat",
+                "aten::vstack"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::sum"
+              ],
+              "after_optimizer"
+            ],
+            [
+              "kernel",
+              [
+                "aten::div"
+              ],
+              "after_optimizer"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

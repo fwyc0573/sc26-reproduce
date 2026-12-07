@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Removed five completed allocation-measurement fixture trees after543checks passed; retained each log/JUnit and every active launcher. |
 | 2026-12-07 | Removed the completed initial Dense preparation scratch after F1 was fixed and published; retained selected original log hashes and active-job directories. |
 | 2026-12-07 | Removed the completed lead validation tree after preserving outcomes and log digests in the published reports. |
 
@@ -44,3 +45,12 @@ pytest-affected.log: -- Docs: https://docs.pytest.org/en/stable/how-to/capture-w
 The removed path is absent after cleanup. The local cleanup receipt is /data/ycfeng/tmp/dense-preparation-live-20261207/completed-initial-scratch-cleanup.json; source-bound receipts/inputs and the newer F1 red/green verification scratch were preserved.
 
 The earlier source-candidate remark describes the first cleanup checkpoint. Ticket11 software milestone subsequently passed in317b56a; the current Phase M candidate still needs the remaining operational evidence and overall validation. Cleanup itself does not alter these gates.
+
+
+## Completed allocation-measurement fixture trees
+
+Command: `timeout 120s systemd-run --user --scope --quiet -p MemoryMax=30G /usr/bin/python3 /data/ycfeng/tmp/cleanup_phase_m_measurement_20261207.py` (host Python3.10.6). Exact targets were the root `pytest` and `{complete,fixture-red,fixture-green,final}/pytest` under `/data/ycfeng/tmp/phase-m-measurement-lead-20261207`. Original logs and JUnit files remain alongside the removed trees; their hashes and results were published inc8738a4. Expected: completed jobs, owned exact non-symlink targets, no observed process/descriptor or boundedlsof references. Actual: **PASS**, all five absent, references=[], lsof exit1/empty stdout for each.114procfd directories were unreadable; unrelated mount warnings remain in the cleanup JSON.
+
+Removed 10566 regular files, 4975 directories and 199 symlinks; 69,328,287 logical bytes and 99,569,664 allocated regular-file bytes. Observed free space increased 101,040,128 bytes (191,110,524,928 -> 191,211,565,056); directory blocks and concurrent activity limit exact attribution.
+
+Cleanup JSON: `/data/ycfeng/tmp/cleanup_phase_m_measurement_20261207.json`. A preliminary overly broad read-only rg file lookup encountered unrelated permission warnings and was terminated; it changed no files. The guarded cleanup itself inspected only the five exact trees and observable process references. No RJob was stopped; all active launchers, original inputs, historical negative findings, source proposals and agents' working directories were retained. No extra test is needed for this filesystem-only operation.

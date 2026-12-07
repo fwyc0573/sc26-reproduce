@@ -1,0 +1,1297 @@
+{
+  "observed_utc": "2026-12-07T05:54:40.119335+00:00",
+  "historical_diagnostic": true,
+  "accepted_policy": false,
+  "profiles": [
+    {
+      "repetition": 0,
+      "jsonl_sha256": "0bbb60b54e937d70703620a029d70e95e4ecf5456e9104ab7c93ea57326591d9",
+      "warmup_steps": [
+        {
+          "rank": 0,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        }
+      ],
+      "provenance_failures": {
+        "invalid_activity_total": 62256,
+        "forbidden_enclosing_scope": 62256,
+        "missing_step_scope": 62256,
+        "different_training_thread": 62256
+      },
+      "top_signatures": [
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::add_",
+            "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad"
+          ],
+          "count": 10400
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 6480
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunication"
+          ],
+          "count": 6440
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "memset",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "FastLayerNormFNBackward",
+            "autograd::engine::evaluate_function: FastLayerNormFNBackward"
+          ],
+          "count": 5120
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::copy_",
+            "aten::_to_copy",
+            "aten::to"
+          ],
+          "count": 3970
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_adam_cuda",
+            "Optimizer.step#FusedAdam.step"
+          ],
+          "count": 3360
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_tensor_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::_amp_foreach_non_finite_check_and_unscale_"
+          ],
+          "count": 3310
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_l2norm_cuda"
+          ],
+          "count": 3230
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "jsonl_sha256": "2843ff361ac7e2c4777692d13f47c7e71df9ed8124dd294f98daf405091e678d",
+      "warmup_steps": [
+        {
+          "rank": 0,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        }
+      ],
+      "provenance_failures": {
+        "invalid_activity_total": 62256,
+        "forbidden_enclosing_scope": 62256,
+        "missing_step_scope": 62256,
+        "different_training_thread": 62256
+      },
+      "top_signatures": [
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::add_",
+            "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad"
+          ],
+          "count": 10400
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 6480
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunication"
+          ],
+          "count": 6440
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "memset",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "FastLayerNormFNBackward",
+            "autograd::engine::evaluate_function: FastLayerNormFNBackward"
+          ],
+          "count": 5120
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::copy_",
+            "aten::_to_copy",
+            "aten::to"
+          ],
+          "count": 3970
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_adam_cuda",
+            "Optimizer.step#FusedAdam.step"
+          ],
+          "count": 3360
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_tensor_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::_amp_foreach_non_finite_check_and_unscale_"
+          ],
+          "count": 3310
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_l2norm_cuda"
+          ],
+          "count": 3230
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "jsonl_sha256": "d332af55e0da5d38f6219c88f07f0d163a241be67fd346a6d97a5662eb93c807",
+      "warmup_steps": [
+        {
+          "rank": 0,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 0,
+          "unknown": 8316,
+          "by_activity": {
+            "kernel": 7274,
+            "memcpy": 442,
+            "memset": 600
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3532,
+            "forbidden_enclosing_scope": 3532,
+            "missing_step_scope": 3532,
+            "different_training_thread": 3532
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 2,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 3,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 4,
+          "unknown": 5301,
+          "by_activity": {
+            "kernel": 5013,
+            "memcpy": 32,
+            "memset": 256
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3038,
+            "forbidden_enclosing_scope": 3038,
+            "missing_step_scope": 3038,
+            "different_training_thread": 3038
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 0,
+          "unknown": 8362,
+          "by_activity": {
+            "kernel": 7292,
+            "memcpy": 462,
+            "memset": 608
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 3588,
+            "forbidden_enclosing_scope": 3588,
+            "missing_step_scope": 3588,
+            "different_training_thread": 3588
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 1,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 2,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 3,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 4,
+          "unknown": 5345,
+          "by_activity": {
+            "kernel": 5029,
+            "memcpy": 52,
+            "memset": 264
+          },
+          "provenance_failures": {
+            "invalid_activity_total": 2964,
+            "forbidden_enclosing_scope": 2964,
+            "missing_step_scope": 2964,
+            "different_training_thread": 2964
+          }
+        }
+      ],
+      "provenance_failures": {
+        "invalid_activity_total": 62256,
+        "forbidden_enclosing_scope": 62256,
+        "missing_step_scope": 62256,
+        "different_training_thread": 62256
+      },
+      "top_signatures": [
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::add_",
+            "autograd::engine::evaluate_function: torch::autograd::AccumulateGrad"
+          ],
+          "count": 10400
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 6480
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::mm",
+            "aten::matmul",
+            "LinearWithGradAccumulationAndAsyncCommunication"
+          ],
+          "count": 6440
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "memset",
+          "scopes": [
+            "LinearWithGradAccumulationAndAsyncCommunicationBackward",
+            "autograd::engine::evaluate_function: LinearWithGradAccumulationAndAsyncCommunicationBackward"
+          ],
+          "count": 5160
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "FastLayerNormFNBackward",
+            "autograd::engine::evaluate_function: FastLayerNormFNBackward"
+          ],
+          "count": 5120
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::copy_",
+            "aten::_to_copy",
+            "aten::to"
+          ],
+          "count": 3970
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_adam_cuda",
+            "Optimizer.step#FusedAdam.step"
+          ],
+          "count": 3360
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_tensor_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_scale_cuda"
+          ],
+          "count": 3320
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "aten::_amp_foreach_non_finite_check_and_unscale_"
+          ],
+          "count": 3310
+        },
+        {
+          "activity": "kernel",
+          "scopes": [
+            "nvte_multi_tensor_l2norm_cuda"
+          ],
+          "count": 3230
+        }
+      ]
+    }
+  ]
+}

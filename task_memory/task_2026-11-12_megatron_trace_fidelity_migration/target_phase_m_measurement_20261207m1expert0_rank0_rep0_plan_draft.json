@@ -1,0 +1,396 @@
+{
+  "status": "UNEXECUTED_DRAFT_PENDING_ACTUAL_FULL_QUALIFICATION_AND_PROVENANCE_DISPOSITION",
+  "observed_at_utc": "2026-12-07T06:07:08.527357+00:00",
+  "submitted": false,
+  "admissible": false,
+  "plan": null,
+  "reason": "The selected full fresh qualification report is absent. Never synthesize it from progress or old qualification.",
+  "prepare_command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py",
+    "--case",
+    "expert_replicas",
+    "--marker",
+    "20261207m1expert0",
+    "--rank",
+    "0",
+    "--unit",
+    "rep0",
+    "--qualification-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+    "--prerequisite-records",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "--task",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration"
+  ],
+  "prepare_environment": {
+    "CUDA_VISIBLE_DEVICES": "",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SIMULATOR_HARDWARE_TYPE": "H800_SXM"
+  },
+  "prepare_result": {
+    "exit_code": 2,
+    "stdout": {
+      "submitted": false,
+      "admissible": false,
+      "error_type": "ValueError",
+      "error": "Missing prepared CPU/native prerequisite: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json"
+    },
+    "stderr": ""
+  },
+  "known_plan_fields": {
+    "format": "phase-m-allocation-measurement-v1",
+    "case": "expert_replicas",
+    "marker": "20261207m1expert0",
+    "rank": 0,
+    "unit": "rep0",
+    "purpose": "operational-diagnostic-only",
+    "formal_accuracy_passed": false,
+    "formal_eligible": false,
+    "resource_stage": "operand_diagnostic",
+    "resource_allocation_id": "rank0/rep0",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "gpu": 1,
+    "cpu": 8,
+    "memory_gb": 128,
+    "mounts": [
+      "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    ],
+    "policy": {
+      "replacement_count": 1,
+      "aggregate_gpu_limit": 8,
+      "external_causes": [
+        "controller_stop",
+        "Preempted",
+        "Evicted"
+      ],
+      "pci_device_id": "0x232410DE",
+      "runtime": {
+        "model": "NVIDIA H800",
+        "driver": "570.124.06",
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "python": "3.12.13",
+        "libraries": {
+          "torch": "2.11.0",
+          "transformer-engine": "2.20.2",
+          "triton": "3.6.0",
+          "numpy": "2.2.6"
+        },
+        "cpu": 8,
+        "omp_threads": 8,
+        "mkl_threads": 8
+      },
+      "version": "allocation-v1",
+      "preemptible_minutes": 120,
+      "margin_minutes": 15,
+      "window": "Allocation startup through worker publication; excludes queue delay and post-terminal host release"
+    },
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0",
+    "protocol": {
+      "warmup_steps": 5,
+      "measured_steps": 10,
+      "recorded_steps": 15,
+      "repetitions": 1,
+      "repetition": 0,
+      "modes": [
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "preserve_all_samples": true,
+      "trimming": false,
+      "scaling": false
+    },
+    "prerequisite_records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+    "native_business": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json",
+      "sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384"
+    },
+    "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+    "commands": [
+      {
+        "repetition": 0,
+        "rank": 0,
+        "mode": "on",
+        "tag": "repetition0_rank0_on",
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on",
+        "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on/samples",
+        "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on/fake.log",
+        "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on/samples/business.json",
+        "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on/samples/rank0.txt",
+        "profile": null,
+        "command": [
+          "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "-u",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+          "--target-source",
+          "/data/ycfeng/tmp/megatron-target-685fb8b",
+          "--native-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+          "--qualification-report",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+          "--output-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on/samples",
+          "--case",
+          "expert_replicas",
+          "--rank",
+          "0",
+          "--timing-mode",
+          "on",
+          "--warmup-steps",
+          "5"
+        ],
+        "expected": {
+          "recorded_steps": 15,
+          "warmup_steps": 5,
+          "measured_steps": 10,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "coarse_per_measured_step": {
+            "get_batch": 8,
+            "forward_step": 8,
+            "backward_step": 8,
+            "dp_allreduce": 1,
+            "optimizer_step": 3
+          },
+          "pp_per_measured_step": {
+            "send_forward": 8,
+            "recv_backward": 8
+          },
+          "coarse_records": 280,
+          "pp_records": 160,
+          "raw_records": 440,
+          "profile_required": false
+        },
+        "case": "expert_replicas"
+      },
+      {
+        "repetition": 0,
+        "rank": 0,
+        "mode": "off",
+        "tag": "repetition0_rank0_off",
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off",
+        "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off/samples",
+        "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off/fake.log",
+        "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off/samples/business.json",
+        "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off/samples/rank0.txt",
+        "profile": null,
+        "command": [
+          "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "-u",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+          "--target-source",
+          "/data/ycfeng/tmp/megatron-target-685fb8b",
+          "--native-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+          "--qualification-report",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+          "--output-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_off/samples",
+          "--case",
+          "expert_replicas",
+          "--rank",
+          "0",
+          "--timing-mode",
+          "off",
+          "--warmup-steps",
+          "5"
+        ],
+        "expected": {
+          "recorded_steps": 15,
+          "warmup_steps": 5,
+          "measured_steps": 10,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "coarse_per_measured_step": {},
+          "pp_per_measured_step": {},
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "profile_required": false
+        },
+        "case": "expert_replicas"
+      },
+      {
+        "repetition": 0,
+        "rank": 0,
+        "mode": "nvtx",
+        "tag": "repetition0_rank0_nvtx",
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx",
+        "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/samples",
+        "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/fake.log",
+        "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/samples/business.json",
+        "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/samples/rank0.txt",
+        "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/capture.nsys-rep",
+        "command": [
+          "nsys",
+          "profile",
+          "--trace=cuda,nvtx",
+          "--sample=none",
+          "--cpuctxsw=none",
+          "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/capture",
+          "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "-u",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+          "--target-source",
+          "/data/ycfeng/tmp/megatron-target-685fb8b",
+          "--native-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+          "--qualification-report",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+          "--output-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_nvtx/samples",
+          "--case",
+          "expert_replicas",
+          "--rank",
+          "0",
+          "--timing-mode",
+          "nvtx",
+          "--warmup-steps",
+          "5"
+        ],
+        "expected": {
+          "recorded_steps": 15,
+          "warmup_steps": 5,
+          "measured_steps": 10,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "coarse_per_measured_step": {},
+          "pp_per_measured_step": {},
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "profile_required": true
+        },
+        "case": "expert_replicas"
+      },
+      {
+        "repetition": 0,
+        "rank": 0,
+        "mode": "on_nvtx",
+        "tag": "repetition0_rank0_on_nvtx",
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx",
+        "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/samples",
+        "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/fake.log",
+        "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/samples/business.json",
+        "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/samples/rank0.txt",
+        "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/capture.nsys-rep",
+        "command": [
+          "nsys",
+          "profile",
+          "--trace=cuda,nvtx",
+          "--sample=none",
+          "--cpuctxsw=none",
+          "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/capture",
+          "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "-u",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+          "--target-source",
+          "/data/ycfeng/tmp/megatron-target-685fb8b",
+          "--native-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+          "--qualification-report",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1.json",
+          "--output-directory",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0/capture/repetition0_rank0_on_nvtx/samples",
+          "--case",
+          "expert_replicas",
+          "--rank",
+          "0",
+          "--timing-mode",
+          "on_nvtx",
+          "--warmup-steps",
+          "5"
+        ],
+        "expected": {
+          "recorded_steps": 15,
+          "warmup_steps": 5,
+          "measured_steps": 10,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "coarse_per_measured_step": {
+            "get_batch": 8,
+            "forward_step": 8,
+            "backward_step": 8,
+            "dp_allreduce": 1,
+            "optimizer_step": 3
+          },
+          "pp_per_measured_step": {
+            "send_forward": 8,
+            "recv_backward": 8
+          },
+          "coarse_records": 280,
+          "pp_records": 160,
+          "raw_records": 440,
+          "profile_required": true
+        },
+        "case": "expert_replicas"
+      }
+    ],
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_plan.json",
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_submission.json",
+    "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_business.json",
+    "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_observations.jsonl"
+  },
+  "pending_exact_bindings": [
+    "Actual qualification bytes and its source/initialization inventory",
+    "configuration_matching from unchanged prepare_plan",
+    "Complete source_sha256 from unchanged prepare_plan",
+    "Remaining recipe/policy fields from unchanged prepare_plan",
+    "canonical plan and contract digests in the proposed budget"
+  ],
+  "current_reviewed_source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py": "1a5f042bb792729d3a975e8b93fe2bc2f8ee2cd0e96b28daa15cc94da7b30561",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_phase_m_allocation_measurement.py": "62dddb11841f451f8e81c4ada06662a35cf08c291a20921520028e1cf2081883",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/unit_tests/profiler/test_phase_m_allocation_measurement.py": "1a974754fa06d61ee07ce161c5b18944aef0357768645952ed533ca7b02569b4"
+  },
+  "original_prerequisite_refs": {
+    "native_submission": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_submission_20261117x.json",
+      "sha256": "10bbd2fe532213a75e7ca6894e0428a92b201ded9a23ec6e3a2bab46270255b4"
+    },
+    "native_business": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json",
+      "sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384"
+    },
+    "qualification_submission": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operand_submission_20261118d.json",
+      "sha256": "373d6f34bd845f80eb77d3dbcd0056e34f35744122c3130934c38311b22fae63"
+    },
+    "readiness": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_timing_replay_cpu_20261119zzdi.json",
+      "sha256": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1"
+    }
+  },
+  "fresh_qualification_release_asserted": false,
+  "fresh_wrapper_provenance": {
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_plan.json",
+    "plan_sha256": "f35f7c778603b869c552961c5e3ea83f50ef29619ba51c7add29fecbe908e3e4",
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_submission.json",
+    "receipt_sha256_at_observation": "9b5d6d79f4d1dd9220088f6e9eeea251c4bf5cc7d5dfabf1cb700eb1bc6ab66f",
+    "source_count": 1724,
+    "unchanged_count": 1723,
+    "mismatches": [
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+        "recorded_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+        "current_sha256": "c2d52d249e06b6941c9facdaa83d13c4b8e9c39b8ad91db757f8953dafb65b9a"
+      }
+    ],
+    "owner": {
+      "name": "exp-1207-133011-073554",
+      "uid": "2ed23078-feed-4338-b4b3-babc8270f779",
+      "freeze_released": false,
+      "owner_exit_code": null,
+      "terminal": null
+    },
+    "report_exists": false,
+    "refresh_business_exists": false,
+    "predicted_terminal_verdict": "FAIL if the only current mismatch remains through the final source gate; not an observed terminal verdict"
+  },
+  "executor_output_paths_are_reserved_only_by_executor": true
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "target-timing-resource-budget-v1",
+  "approval_reference": "PROPOSED ONLY; no budget approval asserted or registered. Bind the actual full plan after qualification publication and lead provenance disposition. Diagnostic spending caps only, not measured elapsed/storage bounds or formal fidelity evidence.",
+  "approved_at": null,
+  "stage": "operand_diagnostic",
+  "case": "expert_replicas",
+  "marker": "20261207m1expert0",
+  "plan_sha256": null,
+  "contract_sha256": null,
+  "source_sha256": null,
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict",
+  "resources": {
+    "cpu": 8,
+    "gpu": 1,
+    "memory_gb": 128,
+    "replicas": 1,
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "mounts": [
+      "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    ],
+    "positive_tags": [
+      "H800"
+    ]
+  },
+  "max_concurrent_gpu": 1,
+  "max_submission_count": 1,
+  "max_gpu_minutes": 105,
+  "max_cpu_minutes": 840,
+  "max_storage_bytes": 17179869184,
+  "retention_policy": "Retain all five original protocol windows across the two allocations, strict audit, four-mode logs/traces, both Nsight profiles, business reports, observation journals, source and terminal evidence through lead review. Read original native operands in place. Worker-local caches remain temporary; this draft authorizes no cleanup or cloud operation.",
+  "stop_condition": "PROPOSED: attempt 0 only; no replacement. Lead schedules strict then rep0 as separate allocations with at most one GPU for this pair and aggregate task use at most eight. Existing staged watchdog requests rjob_stop.sh when first-observed Running elapsed reaches 105 minutes (sampled, queue excluded). Lead separately monitors this allocation output bytes and uses the same stop script at 16 GiB; admission does not implement live storage enforcement. Preserve workload/I/O failures; no blind retry or partial-result promotion.",
+  "replacement_authorized": false,
+  "allocations": {
+    "rank0/strict": {
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "attempts": [
+        0
+      ],
+      "max_elapsed_minutes": 105,
+      "expected_artifact_bytes": 17179869184,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict"
+    }
+  }
+}

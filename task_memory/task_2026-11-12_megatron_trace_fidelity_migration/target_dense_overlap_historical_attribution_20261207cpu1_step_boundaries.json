@@ -1,0 +1,242 @@
+{
+  "historical_diagnostic": true,
+  "accepted_policy": false,
+  "read_only": true,
+  "repetition": 0,
+  "rank_steps": [
+    {
+      "rank": 0,
+      "ordinal": 0,
+      "phase_ranges": 0,
+      "unknown": 8316
+    },
+    {
+      "rank": 0,
+      "ordinal": 1,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 0,
+      "ordinal": 2,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 0,
+      "ordinal": 3,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 0,
+      "ordinal": 4,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 0,
+      "ordinal": 5,
+      "phase_ranges": 6608,
+      "unknown": 16
+    },
+    {
+      "rank": 1,
+      "ordinal": 0,
+      "phase_ranges": 0,
+      "unknown": 8316
+    },
+    {
+      "rank": 1,
+      "ordinal": 1,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 1,
+      "ordinal": 2,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 1,
+      "ordinal": 3,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 1,
+      "ordinal": 4,
+      "phase_ranges": 0,
+      "unknown": 5301
+    },
+    {
+      "rank": 1,
+      "ordinal": 5,
+      "phase_ranges": 6608,
+      "unknown": 16
+    },
+    {
+      "rank": 2,
+      "ordinal": 0,
+      "phase_ranges": 0,
+      "unknown": 8362
+    },
+    {
+      "rank": 2,
+      "ordinal": 1,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 2,
+      "ordinal": 2,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 2,
+      "ordinal": 3,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 2,
+      "ordinal": 4,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 2,
+      "ordinal": 5,
+      "phase_ranges": 6541,
+      "unknown": 19
+    },
+    {
+      "rank": 3,
+      "ordinal": 0,
+      "phase_ranges": 0,
+      "unknown": 8362
+    },
+    {
+      "rank": 3,
+      "ordinal": 1,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 3,
+      "ordinal": 2,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 3,
+      "ordinal": 3,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 3,
+      "ordinal": 4,
+      "phase_ranges": 0,
+      "unknown": 5345
+    },
+    {
+      "rank": 3,
+      "ordinal": 5,
+      "phase_ranges": 6541,
+      "unknown": 19
+    }
+  ],
+  "warmup_examples": {
+    "training_thread": {
+      "label": "dense_native_sample|rank=0|sample=0",
+      "step_global_tid": 281546665758897,
+      "step_start_ns": 17126715038,
+      "step_end_ns": 21978650610,
+      "activity": {
+        "activity": "kernel",
+        "activity_id": 22073,
+        "correlation_id": 129914,
+        "launch_tid": 281546665758897,
+        "start_ns": 17163606303,
+        "end_ns": 17164128893,
+        "launch_ns": 17163584699,
+        "stream": 7,
+        "op": null,
+        "kind": null,
+        "cmd_uid": null,
+        "outlives_cmd": false,
+        "kernel_id": 22073,
+        "enclosing_nvtx": [
+          {
+            "start": 17163569715,
+            "end": 17163625388,
+            "tid": 281546665758897,
+            "text": "aten::fill_, op_id = 2"
+          },
+          {
+            "start": 17163558781,
+            "end": 17163627040,
+            "tid": 281546665758897,
+            "text": "aten::zero_, seq = 311, op_id = 1"
+          },
+          {
+            "start": 17126715038,
+            "end": 21978650610,
+            "tid": 281546665758897,
+            "text": "dense_native_sample|rank=0|sample=0"
+          }
+        ]
+      }
+    },
+    "autograd_thread": {
+      "label": "dense_native_sample|rank=0|sample=0",
+      "step_global_tid": 281546665758897,
+      "step_start_ns": 17126715038,
+      "step_end_ns": 21978650610,
+      "activity": {
+        "activity": "kernel",
+        "activity_id": 33491,
+        "correlation_id": 176619,
+        "launch_tid": 281546665759350,
+        "start_ns": 20074880170,
+        "end_ns": 20074882442,
+        "launch_ns": 20074853781,
+        "stream": 7,
+        "op": null,
+        "kind": null,
+        "cmd_uid": null,
+        "outlives_cmd": false,
+        "kernel_id": 33491,
+        "enclosing_nvtx": [
+          {
+            "start": 20074827292,
+            "end": 20074882745,
+            "tid": 281546665759350,
+            "text": "triton_poi_fused_native_dropout_backward_0, op_id = 10642"
+          },
+          {
+            "start": 20074729415,
+            "end": 20074967194,
+            "tid": 281546665759350,
+            "text": "## Call CompiledFxGraph f6lcz5k2slmt4vd4sosz6mh7faglgcyt6hb6pl5fyofkll3y5kqw ##, op_id = 10641"
+          },
+          {
+            "start": 19855803712,
+            "end": 20074994180,
+            "tid": 281546665759350,
+            "text": "CompiledFunctionBackward, seq = 924, op_id = 10458"
+          },
+          {
+            "start": 19855772341,
+            "end": 20075013836,
+            "tid": 281546665759350,
+            "text": "autograd::engine::evaluate_function: CompiledFunctionBackward, op_id = 10457"
+          }
+        ]
+      }
+    }
+  }
+}

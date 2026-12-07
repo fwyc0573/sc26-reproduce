@@ -1,0 +1,210 @@
+{
+  "observed_at_utc": "2026-12-07T06:07:08.527357+00:00",
+  "scope": "Local documentation preparation only; no platform, GPU or cloud access",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "executable": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "cwd": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation",
+  "qualification_exists": false,
+  "refresh_business_exists": false,
+  "single_dependency": "Full expert_replicas qualifier publication plus lead terminal/provenance disposition for the unchanged original wrapper; no repeat native payload scan is requested.",
+  "wrapper_source_readback": {
+    "expert_replicas": {
+      "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_plan.json",
+      "plan_sha256": "f35f7c778603b869c552961c5e3ea83f50ef29619ba51c7add29fecbe908e3e4",
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_submission.json",
+      "receipt_sha256_at_observation": "9b5d6d79f4d1dd9220088f6e9eeea251c4bf5cc7d5dfabf1cb700eb1bc6ab66f",
+      "source_count": 1724,
+      "unchanged_count": 1723,
+      "mismatches": [
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+          "recorded_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+          "current_sha256": "c2d52d249e06b6941c9facdaa83d13c4b8e9c39b8ad91db757f8953dafb65b9a"
+        }
+      ],
+      "owner": {
+        "name": "exp-1207-133011-073554",
+        "uid": "2ed23078-feed-4338-b4b3-babc8270f779",
+        "freeze_released": false,
+        "owner_exit_code": null,
+        "terminal": null
+      },
+      "report_exists": false,
+      "refresh_business_exists": false,
+      "predicted_terminal_verdict": "FAIL if the only current mismatch remains through the final source gate; not an observed terminal verdict"
+    },
+    "tensor_parallel": {
+      "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_plan.json",
+      "plan_sha256": "5c4d08569b087b47ea35917d85e274d79ac5817f172715caa1f4c0f8c7d029b7",
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_submission.json",
+      "receipt_sha256_at_observation": "012981a510577f5cab488fcad79c8519d3ad59ff7cac6a678d726fb9e1ecaa51",
+      "source_count": 1723,
+      "unchanged_count": 1722,
+      "mismatches": [
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+          "recorded_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+          "current_sha256": "c2d52d249e06b6941c9facdaa83d13c4b8e9c39b8ad91db757f8953dafb65b9a"
+        }
+      ],
+      "owner": {
+        "name": "exp-1207-133011-221429",
+        "uid": "3694cc34-3a61-434c-a2e7-ab338868b675",
+        "freeze_released": false,
+        "owner_exit_code": null,
+        "terminal": null
+      },
+      "report_exists": false,
+      "refresh_business_exists": false,
+      "predicted_terminal_verdict": "FAIL if the only current mismatch remains through the final source gate; not an observed terminal verdict"
+    }
+  },
+  "qualifier_import_probe": {
+    "result": "PASS",
+    "target": "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "guard": "MetaPathFinder rejects target_timing_admission and target_timing_resource_approvals",
+    "actual_local_imports": [
+      "audit_old_dense_work",
+      "compare_dense_work_audits",
+      "dense_reduction_replay",
+      "parallel_collective_replay",
+      "qualify_target_dense_operands",
+      "qualify_target_qwen_operands",
+      "target_reduction_capture",
+      "target_timing_cases",
+      "target_work_audit",
+      "tensor_difference"
+    ],
+    "state_identity_probe": {
+      "status": 7
+    },
+    "approval_loaded": false,
+    "admission_loaded": false,
+    "limit": "Import/state-function probe plus inspected qualifier call path; no qualification payload scan or running-worker instrumentation."
+  },
+  "prerequisite_readback": {
+    "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "refs": {
+      "native_submission": {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_submission_20261117x.json",
+        "sha256": "10bbd2fe532213a75e7ca6894e0428a92b201ded9a23ec6e3a2bab46270255b4"
+      },
+      "native_business": {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json",
+        "sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384"
+      },
+      "qualification_submission": {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operand_submission_20261118d.json",
+        "sha256": "373d6f34bd845f80eb77d3dbcd0056e34f35744122c3130934c38311b22fae63"
+      },
+      "readiness": {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_timing_replay_cpu_20261119zzdi.json",
+        "sha256": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1"
+      }
+    },
+    "original_native_target_pin_count": 1652,
+    "all_original_native_target_pins_match": true,
+    "current_native_configuration_matches": true,
+    "original_native_owner_and_historical_qualification_owner_released": true,
+    "historical_qualification_does_not_release_fresh_report": true,
+    "readiness_parallel_exact": 40
+  },
+  "budget_derivation": {
+    "resources": {
+      "cpu": 8,
+      "gpu": 1,
+      "memory_gb": 128,
+      "replicas": 1,
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "mounts": [
+        "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+      ],
+      "positive_tags": [
+        "H800"
+      ]
+    },
+    "diagnostic_minutes": 105,
+    "time_basis": "Existing allocation-v1 preemptible_minutes=120 minus margin_minutes=15; administrative cap, not observed/predicted duration.",
+    "storage_bytes_per_allocation": 17179869184,
+    "storage_basis_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_dense_preparation_20261207m1denseprep_rank0.json",
+    "storage_basis": "Reuse the existing operand_diagnostic 16-GiB retention cap at identical resources; a policy ceiling, not an expert output measurement or completion guarantee.",
+    "historical_rank0_rep0_observation": {
+      "observed_span_minutes": 10.177545133333332,
+      "profile_bytes": {
+        "on": 0,
+        "off": 0,
+        "nvtx": 65000044,
+        "on_nvtx": 68608294
+      },
+      "registration_eligible": false,
+      "reason": "Historical four-child observation; current cold allocation/checks/publication and source-equivalence upper evidence are absent."
+    },
+    "strict_current_elapsed_bound": null,
+    "current_cold_overhead_bound": null,
+    "complete_storage_upper_bound": null,
+    "two_serial_allocations_total": {
+      "submissions": 2,
+      "max_concurrent_gpu": 1,
+      "gpu_minutes": 210,
+      "cpu_minutes": 1680,
+      "storage_bytes": 34359738368
+    },
+    "formal_bound_registration_performed": false,
+    "budget_approval_claimed": false
+  },
+  "checks": [
+    {
+      "unit": "strict",
+      "draft_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_phase_m_measurement_20261207m1expert0_rank0_strict_plan_draft.json",
+      "budget_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert0_rank0_strict_proposed.json",
+      "child_count": 1,
+      "socket_bytes": 80,
+      "schema_keys_exact": true,
+      "schema_shape_and_arithmetic_probe": "PASS on explicitly synthetic in-memory binding; not actual plan admission",
+      "proposal_validation_refusal": "Staged budget approval time must be ISO-8601",
+      "production_admission_refusal": "No unique registered staged budget approves this prepared allocation",
+      "prepare_exit": 2,
+      "all_executor_paths_absent": true
+    },
+    {
+      "unit": "rep0",
+      "draft_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_phase_m_measurement_20261207m1expert0_rank0_rep0_plan_draft.json",
+      "budget_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert0_rank0_rep0_proposed.json",
+      "child_count": 4,
+      "socket_bytes": 78,
+      "schema_keys_exact": true,
+      "schema_shape_and_arithmetic_probe": "PASS on explicitly synthetic in-memory binding; not actual plan admission",
+      "proposal_validation_refusal": "Staged budget approval time must be ISO-8601",
+      "production_admission_refusal": "No unique registered staged budget approves this prepared allocation",
+      "prepare_exit": 2,
+      "all_executor_paths_absent": true
+    }
+  ],
+  "reviewed_and_protected_files_unchanged": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py": "1a5f042bb792729d3a975e8b93fe2bc2f8ee2cd0e96b28daa15cc94da7b30561",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_phase_m_allocation_measurement.py": "62dddb11841f451f8e81c4ada06662a35cf08c291a20921520028e1cf2081883",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/unit_tests/profiler/test_phase_m_allocation_measurement.py": "1a974754fa06d61ee07ce161c5b18944aef0357768645952ed533ca7b02569b4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py": "c2d52d249e06b6941c9facdaa83d13c4b8e9c39b8ad91db757f8953dafb65b9a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_submission_20261117x.json": "10bbd2fe532213a75e7ca6894e0428a92b201ded9a23ec6e3a2bab46270255b4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_native_work_business_20261117x.json": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operand_submission_20261118d.json": "373d6f34bd845f80eb77d3dbcd0056e34f35744122c3130934c38311b22fae63",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261118d.json": "81eed5e3ba9b8b9ea6628e0eca0f40b9d77acfe25f350286170f6dba8aa6f191",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_timing_replay_cpu_20261119zzdi.json": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_plan.json": "f35f7c778603b869c552961c5e3ea83f50ef29619ba51c7add29fecbe908e3e4"
+  },
+  "executor_paths_absent": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict_plan.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict_submission.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict_business.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_strict_observations.jsonl",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_plan.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_submission.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_business.json",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert0_rank0_rep0_observations.jsonl"
+  ],
+  "observed_failure_or_limit": [
+    "The shell has no 'python' command; used python3 or the pinned Python 3.12.13 interpreter.",
+    "Initial runtime-closure probe omitted qualifier main target-source insertion and hit a repository Megatron circular import; corrected the probe to the actual pinned target before target_work_audit import. No source changed.",
+    "Full real prepare_plan/check_plan and exact plan/contract/source budget binding remain unavailable while the selected report is absent."
+  ]
+}

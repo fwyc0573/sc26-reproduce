@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Retained actual per-step residual sequence/provenance summaries and separate warmup evidence; confirmed2,100measured activities without accepting a policy. |
 | 2026-12-07 | Completed the inspected0GPU formal5 extraction; verified180rank-step coverage, original/raw/derived identities, terminal release and explicit missing-policy refusal. |
 
 The historical diagnostic extraction **PASS** is separate from residual-policy qualification, which remains **unqualified**. Job `exp-1207-134542-687931`, UID `6fda9463-b598-4294-92ee-1ce569540daa`, creator `i-fengyicheng`, completed three existing formal5 native profiles on0GPU/4CPU/64000Mi in codesign. Platform/replica Succeeded, container exit0/restart0, started2026-12-07 13:45:45HKT and finished13:49:51HKT. The original native producer is exp-1125-172619-975101 at target685fb8bd970185e9ac3283fe32a5d6667bf4b268. No original capture or policy was overwritten.
@@ -53,3 +54,16 @@ It retains the exact plan/worker, original submission/business/verified snapshot
 | 2 | c87f6147476ad6a60d0d69bc2bb4f049abe8c9dbe2024bd7271e6e4a805f86e9 | 93052bb01e8157af195885ea29c0ed9a80a18452b3f08a4c5ee6e4783a4c7b27 |
 
 The original business recorded profile size but no capture-time raw SHA. Newly computed SHA identifies the bytes read now; it does not establish an unavailable capture-time digest. Capture identity and current analyzer identity remain separate. Analysis qualified=false is expected while the case-specific residual policy is absent; successful extraction does not hide that refusal. Historical native/fake source drift and incomplete fake rank0 remain open. No fresh H800 timing,128allocation bounds,formal matrix,MG orPhaseC acceptance follows.
+
+
+## Actual measured residual provenance
+
+Carson completed bounded, read-only streaming of the three actual unknown-activity JSONL outputs. Every measured ordinal5–14 was checked individually: rank0/1each16 activities,rank2/3each19,with one identical complete sequence across30measured steps/rank. These are observed per-step results, not a division of aggregate counts. All120measured rank-steps total2,100activities =780kernel+1,320memcpy; eachrepetition700. Kernel scopes include zeros/zero_/fill_ before forward, fouradd_ kernels before optimizer, and onlaststage vstack/cat,sum,div after optimizer. Memcpy scopes include construction and scalar reads. Launch-thread,step/range containment and excluded autograd/CMD/I/O guards pass for measured rows. Exact examples/IDs/intervals/scopes remain in the retained measured JSON.
+
+Warmup60rank-steps instead contain355,572activities,including186,768that fail measured provenance guards. They are retained separately and receive no16/19 allowance. Historical capture gates CMD NVTX atordinal>=5,consistent with the20rep0warmup boundaries examined. These observations do not establish semantic ownership of repeated scalar operations or applicability to current-source native/fake traces. accepted_policy=false,residual_qualified=false,formal_timing_fidelity=false remain unchanged.
+
+Exact commands,source identities,full category table and read limits are in section10of test_report_2026-12-07_ticket10_residual_preparation.md. Selected small JSON evidence is now persistent in this task directory:
+
+- `target_dense_overlap_historical_attribution_20261207cpu1_measured_unknowns.json` — SHA256 `16b6f14ea4f4950592b774f69e86ce96b41aa37fff64e365ec443fdea67af9de`.
+- `target_dense_overlap_historical_attribution_20261207cpu1_warmup_unknowns.json` — SHA256 `cfb620e55d76fb5433c62cbefb9e767d67c201470948dd9ed305fa869e2c5b9c`.
+- `target_dense_overlap_historical_attribution_20261207cpu1_step_boundaries.json` — SHA256 `3689aaa2911e3f739eecc01d7bf41f462a997a8e86a91d0a77eed9ae5ff1b3a5`.

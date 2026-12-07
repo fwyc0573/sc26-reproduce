@@ -20,8 +20,8 @@
 | 06 long CP1 | BLOCKED | 等待MG、本case readiness和budget。 |
 | 07 long CP2 qualification | BLOCKED | 等待MG、本case readiness和budget。 |
 | 08 long CP2 prediction | BLOCKED | 等待05b/06/07。 |
-| 09 legacy DP/EP/PP/TP | TODO | 测量adapter独立review通过、lead543项集成通过；Qwen完整CPU报告和128bounds仍缺。 |
-| 10 legacy overlap | TODO | 历史native实际提取180/180rank-steps通过；四policy、fresh overlap输入和正式矩阵仍未齐。 |
+| 09 legacy DP/EP/PP/TP | TODO | sharedCODEcandidate及adapter已独立验证并发布；Qwen完整CPU报告和128bounds仍缺。 |
+| 10 legacy overlap | TODO | 历史180rank-step提取及2,100measuredactivity来源检查完成；missingos的必需producer、四policy、fresh输入和正式矩阵仍未齐。 |
 | 11 full-size offline smoke | TODO | 代码milestone已验证；首个freshGPU owner排队，四个代表capture未齐。 |
 | 12 MG/source freeze | BLOCKED | 等待09/10/11完整验收。 |
 
@@ -52,12 +52,12 @@
 **接下去的路线：**
 
 1. 09：将543项已通过的adapter/fixture修复commit/push；核对Qwen最终内容报告、实际依赖和wrapper终态，明确登记表drift的影响后，封存expert rank0strict/rep0实测计划与诊断预算。实测不能自动登记为128bounds。
-2. 并行10：对已完成的实际unknown JSONL核对kernel/API来源、各rank/step数量和launch provenance；缺失policy仍拒绝。并行处理Qwen overlap自己的native/readiness缺口。
+2. 并行10：将已收敛的真实来源结果用于Dense native policy候选；不把历史候选标accepted。activeCPUfreeze结束后修复missingos的实际producer、最小验证并重绑计划，再准备Qwen自己的native输入。
 3. 11：保持原launcher69769；同一job绑定后才由原admission接续其他B.4和Dense准备；累计GPU<=8。
 4. 09/10/11证据完备后执行12/MG，再推进CP正式任务。
 
 ## 4. 最值得关注的 3 点
 
-1. Ticket10已用0GPU完成180/180历史rank-step提取，exit0/restart0；这是真实进展，但accepted_policy=false，正式fidelity仍未通过。
+1. Ticket10历史180rank-step提取和120measuredrank-step共2,100条来源检查完成；accepted_policy=false。Qwen必需producer的missingos是可修复代码错误，不是不可解故障。
 2. 09的128bounds仍为0/128；新入口要取得实测，不能用历史跨rank平均值、任意margin或一轮成功替代正式上界审查。
 3. 14:00HKT平台快照中B.4仍Starting/unbound，两个QwenCPU jobRunning/restart0，MoE到rank7step14；存在登记表source mismatch，尚无完整qualification或terminal PASS。

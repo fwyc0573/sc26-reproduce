@@ -10587,3 +10587,23 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Completed09 software:** lead combined five-file suite passes543tests,19warnings in133.65s,exit0,with no exclusions. The exact three independently reviewed adapter hashes remain unchanged. The two fixture isolation changes close all five reproduced integration failures; production admission was not relaxed. Independent reviewF1/F2remain closed.
 - **Open evidence:** software completion creates no elapsed bounds or numerical PASS. Production bounds remain0/128. Fresh Qwen full qualification/report and exact diagnostic admission still precede expert rank0strict/rep0measurement. The active broad-inventory registry drift is recorded separately and must not be rewritten away.
 - **Route correction:** stop edits to any remaining active pinned file, preserve original manifests and eventual wrapper failure, and evaluate actual qualifier dependency/content evidence once published.09/10/11whole-ticket gates,12/MGandPhaseCremain unchanged.
+
+
+### 2026-12-07 — Published measurement adapter and removed completed fixture scratch
+
+- **Completed publication:** origin/trace-fidelity-cp2-consolidation readback matchesc8738a4296be5d992ffdc2c4637fa18fb03157aa; protected main remainsf43a0510bf2468c615f53e0848041f63c1f74748.
+- **Completed cleanup:** five exact completed fixture trees removed after process/descriptor/lsof guards; 99,569,664allocated bytes released, observedfree delta101,040,128bytes. Selected logs/JUnit remain;114deniedprocfd directories limit observation. NoGPUjobstop.
+- **In-progress source milestone:** independent reviewer checks the current Ticket09shared source candidate prerequisites against published/current code evidence. This avoids waiting for whole-ticket11smoke; it cannot supply MGor numerical/input/budget acceptance.
+
+
+### 2026-12-07 — Actual historical residual sequence analysis delivered
+
+- **Completed10 diagnostic:** all120measured rank-step sequences checked individually; ranks0/1always16activities,rank2/3always19,2,100total(780kernels/1,320memcpy). All measured provenance guards pass. Warmup60rank-steps have355,572activities with186,768guard failures and are explicitly excluded from any measured allowance. Persisted three small exact JSON summaries in the task; large original outputs remain in the personal cloud. No accepted policy or current-source numerical result is claimed.
+- **Observed10next input blocker:** current1Qwenoverlap argument qualification builds the real8rank/15stepoperand plan with1848matching pins. No duplicate CPUprep is needed. Exact native capture still needs its staged budget/GPUadmission; submit_target_overlap_operands.pyusesos.environwithoutimportos. Defer this minimal source fix until active CPU source freeze is released; retain the realCLI error instead of adding an alternate path.
+
+
+### 2026-12-07 — Published independently reviewed shared CODE candidate milestone
+
+- **Completed09criterion5:** adoptedc8738a4as the19-component sharedCODEcandidate after independent current-source/report/hash review;48/48supportingB.4capture/simulatorpinsmatch. Existing tests substantiate routing,D1three-CMDidentity/downstreamgrouping,currentnative-marker/policybindingandTicket11enginecode. This milestone does not wait for wholeB.4or numericalcompletion.
+- **Open10producer defect:** actualoverlapCLIhasmissingosimport,independentlyconfirmed. This remainsBLOCKEDuntilactivebroadCPUfreezeendsandtheone-linefix+minimalCLIchecks+affectedplanrebindingland. No overallsource-readiness,MGappprovalor numericalPASSisclaimed.
+- **Completed09offlinepreparation:** expert rank0strict/rep0exactfuturecommands,pathdraftsandunapprovedbudgetproposalsareavailable;actualfreshreportandterminal/provenancedispositionstillmissing. Noemptyqualificationorimaginaryplanhashwascreated.
