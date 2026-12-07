@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Assigned concrete legacy blockers to09-11 and the authorized NCCL contract repair to Phase C05b; corrected stale approval wording. |
 | 2026-12-04 | Rechecked I007 against the registered recipe and platform rule; source-level clearing is confirmed, while the previously cited archived rank sample was unavailable for this resume and is not treated as newly verified. |
 | 2026-12-03 | Found a concrete A preflight conflict: its closed NCCL environment erases platform values; changing that registered acquisition/reader contract awaits a focused user decision. |
 | 2026-12-03 | Adopted the narrower empirical claim; I006 remains unresolved physically but no longer blocks that route, and the A initialization repair is CPU-verified. |
@@ -19,11 +20,11 @@
 
 ## I007: A's closed environment conflicts with preserving platform NCCL settings
 
-**Status:** pending acquisition-contract decision; no new GPU work. Owner: A preparation before its next budget request. This is outside the accepted initialization-only review, not a defect in its wave-body repair.
+**Status:** open implementation, owned by Phase C05b after MG. The current accepted execution authorizes preserving platform NCCL_* and binding observed environment identity; no further user decision is needed for this compliance repair. Historical measurement meaning and failed results stay unchanged.
 
 `submit_cp_p2p_benchmark.py::plan` clears every `NCCL_*` variable, then supplies exactly the three entries in `cp_p2p_protocol.TARGET_TRANSPORT`. The worker and analyzer require that exact three-entry environment. The platform rule requires preserving injected NCCL values for distributed jobs, so this recipe conflicts with the current platform rule at source level. A previous note cited `archive/samples/rank0.json:127` with `NCCL_IB_DISABLE="0"`; that archived sample was not present in the resumed workspace and has not been re-opened in this checkpoint. Do not treat that specific sample value as newly verified. In either case, the recipe alone does not prove a latency effect or invalidate all old observations.
 
-Simply removing the unset loop would leave the worker/reader refusing preserved extra settings; allowing arbitrary unbound settings would weaken provenance. Recommended change: preserve platform values, explicitly record and bind the actual communication environment and observed intranode route through the existing A plan/worker/reader, and require compatibility with subsequent native measurements before using its prices. Do not overwrite a conflicting inherited value; refuse if required observation or route evidence cannot be collected. Keep measurement meaning, Work/consumer identity, thresholds, all waves and historical negatives unchanged. This needs an explicit change to the registered acquisition contract, separate from GPU spending. Alternative: defer A acquisition while independent empirical software work proceeds.
+Simply removing the unset loop would leave the worker/reader refusing preserved extra settings; allowing arbitrary unbound settings would weaken provenance. Recommended change: preserve platform values, explicitly record and bind the actual communication environment and observed intranode route through the existing A plan/worker/reader, and require compatibility with subsequent native measurements before using its prices. Do not overwrite a conflicting inherited value; refuse if required observation or route evidence cannot be collected. Keep measurement meaning, Work/consumer identity, thresholds, all waves and historical negatives unchanged. The accepted ticket plan assigns this concrete change to05b; verify the producer, worker and reader together before acquisition. Alternative: defer A acquisition while independent empirical software work proceeds.
 
 ## I006: complete calibration does not establish the required mixed-clock bound
 
@@ -409,3 +410,13 @@ is repaired then, with a versioned decoding so that existing traces stay usable.
 **Scope note, superseded.** The earlier note here called both labels wrong. The embedding label is
 correct, and the gradient label is resolved correctly by the registered trace reader. Both became reachable because the chosen geometry has four pipeline
 stages and context parallelism 2, which is the geometry this task exists to support.
+
+
+## I008: Phase M routing, D1 identity and B.4 simulator remain unverified
+
+**Status:** open; owners09,10,11, then independent gate12. Shared allocation-v1 lacks the five
+legacy cases and applies CP pilot evidence to non-CP routes. D1 observed optimizer phases create
+UIDs absent from the complete trace. B.4 selection drops backward trigger dependencies and uses
+a simulator configuration that refuses the captured gradient overlap. These are concrete Phase M
+blockers; CPU fixes alone cannot close formal fidelity. CP-only H800 empirical export and the
+15-step/10-trial transport-reader mismatch are parked in05a/05b and must not displace09-11.

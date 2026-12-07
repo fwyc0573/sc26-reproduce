@@ -1,3 +1,7 @@
+| Date | Change |
+| --- | --- |
+| 2026-12-07 | Corrected MG/Phase M order; the later vertical-ticket checkpoint supersedes this snapshot. |
+
 ## 1. 规划完成情况
 
 **汇总：** PASS 2｜BLOCKED/FAILED/SKIPPED 7｜TODO 3
@@ -11,7 +15,7 @@
 | Wave 1A H800 empirical contract | TODO | CPU contract 71 tests passed；CP analyzer full suite 和 malformed H800 probe 尚未完成。 |
 | Wave 1B Phase M allocation-v1 | TODO | 五个 Phase M case 的 source-bound bounds 尚未注册。 |
 | Wave 1C B.4 offline simulator | FAILED | 修正已写入，但修正后的真实 simulator smoke 和 focused regression 尚未重跑；最近一次 smoke 因缺少 `ddp_grad_comm` overlay 失败。 |
-| MG Phase M legacy gate/source freeze | BLOCKED | 等待 Wave 1A–1C 和五个 Phase M case 的完成证据。 |
+| MG Phase M legacy gate/source freeze | BLOCKED | 等待 Tickets09/10/11 的 Phase M 完整证据；CP-only Wave1A 不阻塞 MG。 |
 | Ticket05a/05c | TODO | CPU fit/readiness 与 staged ledger 仍需按新依赖图收口。 |
 | Ticket05b bounded H800 measurement | BLOCKED | 依赖 MG、05a、05c；预算固定为 8 H800、20 min、3 H800-hours、20 GiB。 |
 | Ticket06/07 long control and qualification | BLOCKED | 依赖 MG 及各自 readiness/budget prerequisites，不依赖 05b。 |
@@ -48,7 +52,7 @@
 **接下去的路线：**
 1. Wave 1B：注册五个 Phase M case 的 source-bound allocation-v1 bounds，加入 focused CPU checks；完成标志是五 case 可解析、non-CP 不进入 CP evidence、未知 case fail closed、overlap 无证据时拒绝。
 2. 并行：Wave 1A 完成 CP analyzer suite 和 malformed H800 probe ‖ Wave 1C 重跑 replicated-stage simulator smoke 与 focused regression。
-3. Wave 1 通过后：冻结 MG source closure，才进入 Phase M formal validation。
+3. 先完成 Tickets09/10/11 的 Phase M formal validation，再由 Ticket12 独立验收并冻结 MG source closure，随后进入 Phase C。
 
 **暂缓事项：** full-size distributed Stage A/P6A、small-size slowdown injection 和最终 P7 skill closure → 记入 `future.md`。
 

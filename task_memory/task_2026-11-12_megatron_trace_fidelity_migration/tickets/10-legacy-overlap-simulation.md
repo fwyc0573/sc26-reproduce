@@ -1,0 +1,21 @@
+# 10: Legacy gradient-overlap simulation on core_v0.20.0 (M2)
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-07 | Published the reviewed two-phase migration slice; historical evidence is not promoted. |
+
+**What to build:** Run dense_overlap and expert_replicas_overlap end to end on the same pinned CP-disabled target, retaining native gradient bucket layout and simulator overlap scheduling.
+
+**Blocked by:** None (can start immediately for disjoint implementation and CPU preparation). Formal GPU measurement requires Ticket09 shared source candidate milestone, not Ticket09 numerical completion.
+
+**Status:** ready-for-agent
+
+- [ ] Capture and qualify each case's own native bucket layout, ordering, operands and source/runtime identity; complete exact fifteen-step strict replay on every rank.
+- [ ] Use allocation-v1 per-unit execution across every rank and repetition without cleanpolicy truncation. Define residual policies from observed native evidence when needed; refuse missing evidence instead of inventing costs or bounds.
+- [ ] Verify simulator scheduling against native backward triggers, bucket launches, completion and consumer dependencies; retain a focused regression for the supported overlap behavior.
+- [ ] Every case, rank and repetition has complete, untrimmed 5-warmup/10-measured/3-repetition evidence. Judge compute total and forward/backward/optimizer at <=5% relative error and simulated step at <=10%; all cells must pass except the separately stated existing D1 gate allowance. Retain predicted/actual values, absolute/relative errors and failures; zero actual values have undefined relative error. A D1-admitted FAIL is never a numerical PASS.
+- [ ] Bind formal observations to Ticket09 shared source candidate and record any later source drift; preserve failed cells and apply only the already accepted D1 gate disposition. Own case-specific residual JSON; Ticket09 owns the shared file-policy interface.
+
+Initial edits must be disjoint from Tickets09 and11. Resource scheduling stays within the aggregate eight-H800 ceiling; a quota conflict does not create a ticket dependency.

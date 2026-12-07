@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Published vertical Phase M tickets09-12 and separate05a/05b/05c; corrected MG order and moved CP-only export work after MG. |
 | 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
 | 2026-12-06 | Completed the CPU gate fixture repair and focused verification; source identity is now tested from a complete relocated checkout, while Criterion6/9 and Ticket01 evidence boundaries remain unchanged. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit: CP1 formal stores are absent, retained `op1128a` stores are pilot-only, and the CPU/source-only route remains open. |
@@ -148,131 +149,74 @@
 | 2026-11-12 | Applied Q6 numerical targets: 5% total/phase compute and 10% whole-step error for each required case/rank. |
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
-## Authoritative execution plan after the 2026-12-07 consensus
+## Authoritative execution plan after the 2026-12-07 ticket review
 
-This section is the active plan. Older integration sections below are preserved as historical
-execution snapshots and do not define the current dependency graph.
+The goal is Phase M legacy simulation on the pinned core_v0.20.0 target
+`685fb8bd970185e9ac3283fe32a5d6667bf4b268`, then Phase C context-parallel support.
+The ticket files own slice behavior, acceptance, blockers and status. Older M1-M4 horizontal
+layer labels and Wave1A CP-exporter gating are historical and superseded by these vertical slices.
 
-### Goal and gates
+| Slice | Ticket | Current verification boundary |
+| --- | --- | --- |
+| M1 | [09: non-overlap simulation](tickets/09-legacy-non-overlap-simulation.md) | dense, expert_replicas, tensor_parallel; shared allocation routing and D1 repair |
+| M2 | [10: overlap simulation](tickets/10-legacy-overlap-simulation.md) | dense_overlap, expert_replicas_overlap; native buckets through simulator scheduling |
+| M3 | [11: full-size offline smoke](tickets/11-full-size-offline-simulator-smoke.md) | gpt175b/qwen3_a30b; functional stage replication only |
+| MG | [12: independent gate/source freeze](tickets/12-legacy-gate-and-source-freeze.md) | all Phase M evidence before shared source freeze |
+| Phase C readiness | [05a](tickets/05a-long-cp-fit-readiness.md) | software, memory and deterministic qualification kept separate |
+| Phase C admission | [05c](tickets/05c-staged-cp-resource-admission.md) | exact inputs, source, resources, storage and stop conditions |
+| Phase C price | [05b](tickets/05b-cp2-transport-measurement.md) | real 32 MiB H800 empirical observation, uncertainty and budget outcome |
+| Phase C validation | [06](tickets/06-long-te-control.md), [07](tickets/07-long-cp2-qualification.md), [08](tickets/08-long-cp2-prediction.md), [04](tickets/04-cp4-ring-distinct-peers.md) | independent control/qualification before prediction and CP4 |
 
-The migration has two gates in order:
-
-1. **Phase M:** prove that the existing simulation contract still works on the pinned
-   Megatron-Core `core_v0.20.0` source with CP disabled. This establishes the migrated baseline for
-   DP, EP, PP, and TP before any CP-specific claim.
-2. **Phase C:** add and validate CP on top of the frozen Phase M source. CP capture/hijack and
-   simulator-engine behavior are admitted only after MG closes the legacy baseline and freezes the
-   shared source closure.
-
-Every formal comparison keeps the existing per-case/per-rank thresholds: compute total and
-forward/backward/optimizer compute each at most `5%` relative error, and simulated end-to-end step
-time at most `10%`. A measured failure remains a result with RCA.
-
-### Wave 0: documentation and ticket topology
-
-Update only the task records needed to make the two-stage plan executable. Record D1-D5, close the
-stale Ticket01 dependency edges, narrow Ticket03 to its short historical scope, split Ticket05 into
-05a/05b/05c, and mark the deferred work explicitly. Do not change code or evidence in this wave.
-
-### Wave 1: CPU/source preparation and shared-code fixes
-
-Resolve the four blockers identified by the converged reviews before the shared source freeze:
-
-- support and validate `H800_SXM` empirical exports while rejecting CPU-contract and synthetic
-  fixtures as formal H800 evidence; make the analyzer disclose failed strict probes and uncertainty
-  under `empirical-launch-active-v1`;
-- register `allocation-v1` per-unit bounds for all five Phase M cases and route non-CP cases away
-  from CP operand-pilot receipts; define overlap residual policies when native traces show residuals;
-- preserve `TASK_GPU_LIMIT = 8` and add orchestration that never exceeds eight active GPUs; and
-- add bounded offline simulator consumption for B.4 full-size single-GPU fake stage traces, labelled
-  `single_gpu_fake_capture_stage_replicated_offline_sim_smoke` with `formal_timing_fidelity = false`.
-
-Run focused CPU tests and static source-identity checks for each package. Commit Wave 1 separately
-from Wave 0.
-
-### Wave 2: Phase M formal validation
-
-Phase M is pinned to `core_v0.20.0 @ 685fb8bd970185e9ac3283fe32a5d6667bf4b268`, with CP disabled,
-and must cover exactly these five cases:
-
-- `dense`
-- `expert_replicas`
-- `tensor_parallel`
-- `dense_overlap`
-- `expert_replicas_overlap`
-
-M1 through M4 are the acceptance slices:
-
-- **M1 — capture and identity:** capture/hijack behavior, resolved runtime/source identity, source
-  hashes, and CP-disabled case resolution.
-- **M2 — communication metadata:** DP/EP/PP/TP group membership, operation metadata, per-unit
-  `allocation-v1` registration, and native bucket layout for both default and overlap cases.
-- **M3 — replay and matched execution:** CPU qualification, strict replay, native/fake matched
-  execution, and complete-rank checks under the existing `5%`/`10%` protocol.
-- **M4 — simulator and B.4:** simulator replay for all five cases, default and overlap scheduling,
-  independent Phase M gate report, plus one-GPU fake capture and offline simulator consumption for
-  full-size `gpt175b` and `qwen3_a30b`.
-
-`dense_overlap` and `expert_replicas_overlap` are must-have Phase M contracts. They must not be
-silently excluded because the CP phase uses gradient-reduce overlap disabled.
-
-### MG — Phase M legacy gate and shared source freeze
-
-MG closes only when M1-M4 have independent evidence, all five cases have source-bound identity and
-complete acceptance results, overlap uses `allocation-v1` without cleanpolicy truncation, and the B.4
-offline smoke is explicitly scoped as functional evidence. MG then freezes the shared source hashes
-used by Phase C. Any source-hash-bound formal capture after MG must use that frozen closure.
-
-### Wave 3: Phase C formal CP acquisition
-
-After MG, prepare the CP line:
-
-- **05a** continues fit/readiness and CPU admission.
-- **05c** produces the static staged budget ledger and resource admission.
-- **05b** performs one bounded `32 MiB` CP2 P2P empirical measurement on `8 H800` GPUs only after
-  the shared source freeze. Its limits are `20 minutes`, `3 H800-hours`, `20 GiB` storage, and at
-  most one platform-failure replacement. It blocks Ticket08 only.
-- **06** owns the formal long CP1 control after MG and its own budget prerequisites.
-- **07** owns formal long CP2 qualification after MG and its own budget prerequisites; it does not
-  wait for 05b.
-
-The active GPU total across 05b, 06, and 07 must stay at or below eight. Schedule them exclusively
-or use smaller jobs whose aggregate active allocation remains within the ceiling.
-
-### Wave 4: prediction, CP4, skills, and archive
-
-After 05b, 06, and 07 provide their own required evidence, Ticket08 freezes prices and predictions,
-opens the matched long CP2 comparison, and records pass or diagnosed failure. Ticket04 then validates
-CP4 distinct-peer behavior on the accepted route. Final P7 skill closure and the English archive wait
-until all required Phase M and Phase C evidence is complete.
-
-### Active dependency graph
+### Dependencies and parallel execution
 
 ```text
-P3/P4 prerequisite
-    -> M1/M2/M3/M4
-    -> MG
-    -> {05a, 05c, 06, 07}
-    -> 05b (after 05a/05c and MG)
-    -> {05b, 06, 07} -> 08 -> 04
+{09 (M1), 10 (M2), 11 (M3)} -> 12 (MG)
+12 -> {05a, 05c, 06, 07}
+{12, 05a, 05c} -> 05b
+{05b, 06, 07} -> 08 -> 04
 ```
 
-The graph shows technical eligibility. The eight-GPU ceiling separately constrains scheduling.
-Ticket01 and Ticket03 are historical short-context records and have no active edge into 02, 06, 07,
-or 08. Ticket02 is a Phase C structural CP ticket; its historical completion does not replace the
-Phase M gate.
+Ticket10 may prepare CPU/source work immediately; its formal measurements wait for Ticket09's
+shared source candidate milestone, not Ticket09 numerical completion. Tickets06/07 also require
+their own readiness, exact operands and staged budgets. CPU drafts of 05a/05c may precede MG;
+formal source-bound closure waits for MG. Formal GPU submission of06/07 requires its own05a
+case-readiness milestone and matching05c stage-plan admission; neither whole-ticket completion
+nor05b measurement is an artificial prerequisite. The aggregate GPU ceiling remains 8 H800.
 
-### Cross-cutting D1 rule
 
-Qwen3 MoE Q6 remains `FAIL` with RCA. Repair the orphan optimizer-step identity and diagnose host
-inflation before rerunning affected cases; use at most two root-cause repair rounds, preserve the
-existing thresholds, and never hide the failure with a factor or tolerance change.
+Publish the reviewed tickets first, commit and ordinarily push the development branch, then run
+disjoint CPU/source slices of 09,10,11 in parallel. Ticket09 owns shared allocation routing;
+Ticket11 owns full-profile/offline simulation files; its verified shared code milestone joins the
+09 source candidate before formal measurement. Ticket09 owns fresh Dense native-marker and
+native residual-policy file binding; Ticket10 owns policy JSON. D1 capture repair has a separate write scope.
+The lead integrates, runs focused affected checks and publishes each verified milestone.
 
-### Explicit deferrals
+### Verification and source identity
 
-Full-size distributed Stage A/P6A real-reference comparison, small-size slowdown injection, and
-final P7 skill closure remain deferred until the Phase M and Phase C gates above are complete. The
-long-lived CP extensions in `future.md` remain deferred unless a later scope decision opens them.
+Every formal Phase M case/rank/repetition uses 5 warmup + 10 measured steps x 3 repetitions,
+all samples, compute total/F/B/optimizer <=5% relative error and simulated step <=10%.
+Execute all 15 strict steps including warmup. Preserve FAIL cells, predicted/actual values,
+absolute/relative errors, and undefined relative error when actual=0. CPU tests do not close
+formal numerical tickets. Historical op1128a remains a two-step pilot with formal_eligible=false.
+
+Keep Qwen Q6 FAIL visible. Apply at most two D1 root-cause repair rounds; no-wait stage1 and
+stage0 ov<1ms compute must meet 5%. Only the previously accepted stage0 peer-wait allowance
+can enter MG with a still-visible FAIL and same-run no-wait/physical-boundary evidence.
+All other unresolved failures block MG.
+
+MG freezes actual reachable shared capture/replay/simulator code, including imports with CP off.
+Phase C submission seams enforce that manifest and reject frozen local code drift.
+A shared frozen-file change invalidates MG and reopens affected validation. Phase C may extend
+closure; CP-only exporters/analyzers not executed in Phase M are not Phase M blockers.
+
+B.4 uses scope=single_gpu_fake_capture_stage_replicated_offline_sim_smoke and
+formal_timing_fidelity=false. Disclose capture/simulator source mismatch and reject invalidated
+capture reuse. Full-size distributed Stage A/P6A and small-size slowdown injection stay deferred;
+final P7/archive waits for the required Phase M and Phase C evidence.
+
+05b retains 8 H800 <=20min <=3H800-hours <=20GiB and at most one platform-failure replacement.
+Do CPU/input/storage preflight before GPU allocation, preserve platform NCCL_* and bind actual
+environment identity. Training steps and retained transport trials are separate dimensions.
 
 ## Historical execution snapshot — 2026-12-05 continuous ticket completion
 

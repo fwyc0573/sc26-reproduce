@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Made case-specific05a readiness and matching05c stage-plan admission explicit before formal GPU submission; no05b dependency. |
 | 2026-12-07 | Rebased the dependency on `MG` and this ticket's own readiness/budget prerequisites; Ticket01 is historical and 05b is not a blocker. |
 | 2026-12-03 | Applied the approved empirical contract and reopened price-contract verification; all-rank control evidence and thresholds remain unchanged. |
 | 2026-12-03 | Corrected the blocker description after Criterion5 acceptance: allocation-v1 registration is complete; the final spending decision remains open. |
@@ -35,10 +36,7 @@ position table so the comparison is clean. It is diagnostic only. It is **not** 
 same-global-job control, because equal local tokens do not mean equal work: a context-parallel query
 also consumes remote keys, applies corrections, and waits on a peer.
 
-**Blocked by:** `MG` (the Phase M legacy gate and shared source freeze), plus this ticket's own
-source/readiness prerequisites and its separately staged resource budget. It does not depend on 05b
-and does not wait for the CP2 transport price. The control's method and predictions must be frozen
-before its native acceptance values are opened.
+**Blocked by:** 12 (MG), this case's source-bound readiness milestone from 05a and this stage's matching plan/source resource admission from 05c before formal GPU submission. CPU preparation may proceed after MG; neither 05b nor completion of all 05a/05c stages is a prerequisite.
 
 **Status:** blocked pending `MG` and the ticket's own readiness/budget prerequisites.
 

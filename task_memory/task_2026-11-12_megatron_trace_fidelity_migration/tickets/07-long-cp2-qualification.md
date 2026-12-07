@@ -4,6 +4,7 @@
 
 | UTC date | Change |
 | --- | --- |
+| 2026-12-07 | Made case-specific05a readiness and matching05c stage-plan admission explicit before formal GPU submission; no05b dependency. |
 | 2026-12-07 | Rebased the dependency on `MG` and this ticket's own readiness/budget prerequisites; Ticket01 is historical and 05b is not a blocker. |
 | 2026-12-03 | Bound the blocker and sealed-native requirement to the approved empirical route; preserved exact all-eight-rank qualification and transferred containment. |
 
@@ -46,13 +47,7 @@ The native timing reference is collected and sealed in this ticket, because the 
 planner needs that release. Its acceptance values are not read while prices are being chosen; that
 separation is what makes the next ticket's comparison meaningful.
 
-**Blocked by:** `MG` (the Phase M legacy gate and shared source freeze), plus this ticket's own
-source, operand-readiness, containment and separately staged budget prerequisites. It does not depend
-on 05b and does not wait for the CP2 transport price. The 2026-12-03 empirical contract decision
-removes physical-clock/complete-mechanism and bounded-width prerequisites only for the empirical route;
-it does not waive any source, operand, containment or strict numerical criterion below. The native
-values stay sealed until method, prices, assumptions and predictions are frozen; merely validating
-prices before comparison is insufficient.
+**Blocked by:** 12 (MG), this case's source-bound readiness milestone from 05a and this stage's matching plan/source resource admission from 05c before formal GPU submission. CPU preparation may proceed after MG; neither 05b nor completion of all 05a/05c stages is a prerequisite.
 
 Relaxed 2026-11-26 on review `b84469c3` finding F005: this ticket previously also waited on 06's
 measured control, which is not a dependency of anything it does. Qualification reads this case's own

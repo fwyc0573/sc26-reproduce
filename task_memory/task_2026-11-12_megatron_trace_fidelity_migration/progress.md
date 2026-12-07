@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Published reviewed vertical tickets09–12 and05a/b/c; recorded CC skip, AGY corrective conditions and parallel implementation frontier. |
 | 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture, passed the red loop plus 9 P2P and 9 staged-budget checks, removed 18,907,136 allocated bytes of test scratch, and preserved all hardware/approval gates. |
 | 2026-12-06 | Completed the read-only remote native-input visibility audit; confirmed missing CP1 formal stores, refused `op1128a` formal reuse, and kept Ticket01/Ticket05 gates unchanged. |
 | 2026-12-06 | Completed and recorded the current-source Criterion6 plan-only audit under Python 3.10.6 and 3.12.13; cleaned three unreferenced temporary outputs and preserved Criterion6 FAILED/open and Criterion9 TODO/open. |
@@ -10465,3 +10466,12 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Cleanup:** guarded removal of `/data/ycfeng/tmp/trace-fidelity-cpu-gates-20261206` found no external command-line, `/proc/*/fd` or `lsof` references and removed `312` files, `37` directories and `16` symlinks: `18,200,377` logical bytes and `18,907,136` allocated bytes. The first checker self-matched its target argument and deleted nothing; the second checker excluded itself and completed safely.
 - **Status:** this is CPU/mock/source verification only. Ticket05 remains `7/9`; Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and Ticket01 still needs fresh formal native inputs/qualification, formal replay and matched comparison. No GPU/RJob, cloud write/delete, approval change, threshold change or main-branch update occurred.
 - **Evidence:** `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; self-check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.
+
+
+### 2026-12-07 — Reviewed vertical tickets and publication checkpoint
+
+- **Completed — ticket design:** local independent APPROVE plus AGY conditional architecture acceptance; all four AGY corrections were verified and adopted. The independent reviewer agreed to the exact deltas. CC remains skipped/incomplete after provider safeguard_stop/frontier_llm; no blocked retry or claimed CC approval.
+- **Completed — local tracker:** separate09/10/11 vertical Phase M tickets and12 independent MG; separate05a readiness,05c prospective admission and05b empirical acquisition.05 is historical/index only.06/07 require own-case readiness and own-stage budget, not05b or unrelated whole-ticket completion.
+- **Corrected — route:** MG follows verified Phase M; CP-only H800 export/trial fixes are deferred to05a/05b. Actual imported cp_primitives remains in shared closure. Fresh Dense markers, native residual file binding and executable Phase C MG validation now have explicit owners.
+- **Verification — CPU observation:** existing test_target_overlap_simulation.py passed53 tests in6.88s under pinned Python3.12.13. This verifies tested scheduling behavior, not native H800 timing or numerical acceptance. No new GPU/RJob submission or stop.
+- **Pending — execution:** publish this checkpoint, then parallel disjoint allocation/reference, D1 capture and B.4 simulator implementation; lead owns overlap evidence/GPU preflight. Preserve the four pre-existing dirty source files and historical/pilot evidence. Details: review_2026-12-07_vertical_tickets.md and check_progress_2026-12-07_vertical_tickets.md.

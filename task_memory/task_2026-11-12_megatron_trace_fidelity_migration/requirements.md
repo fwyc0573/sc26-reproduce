@@ -4,7 +4,8 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-07 | Accepted AGY/independent/CC convergence: organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
+| 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
+| 2026-12-07 | Initial two-phase plan (CC attribution corrected below): organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
 | 2026-12-05 | User requested cleanup of task smoke/history scratch and prompt publication of the latest verified GitHub progress; durable evidence and the main branch remain protected. |
 | 2026-12-05 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Criterion7 software contract and Criterion6 CPU preflight were reviewed without GPU work. |
 | 2026-12-04 | User resumed the task and reiterated that verified progress must be pushed promptly to GitHub; Slice3 CPU admission checks pass with an empty production budget registry and no GPU work. |
@@ -48,7 +49,7 @@
 
 ## 2026-12-07 Accepted consensus: Phase M before Phase C
 
-The independent review, AGY review, and CC review converged on a two-stage execution model. The
+Correction to the earlier review attribution: the local independent reviewer and AGY review support the two-stage execution model. CC returned safeguard_stop (frontier_llm), so CC is incomplete/skipped under the user's explicit fallback; no successful CC approval is claimed. The
 accepted architecture and ticket topology below supersede stale active-path wording elsewhere in
 this long-lived record; historical measurements, failures, and reports remain evidence with their
 original scope.
@@ -137,33 +138,41 @@ Wave 0: documentation and ticket topology
 The active dependency graph is:
 
 ```text
-P3/P4 prerequisite
-    -> M1/M2/M3/M4 (Phase M, CP disabled)
-    -> MG (legacy gate + source freeze)
-    -> {05a, 05c, 06, 07}
-    -> 05b (after 05a/05c and MG)
-    -> {05b, 06, 07} -> 08 -> 04
+{09 (M1), 10 (M2), 11 (M3)} -> 12 (MG)
+12 -> {05a, 05c, 06, 07}
+{12, 05a, 05c} -> 05b
+{05b, 06, 07} -> 08 -> 04
 ```
 
-The braces mean parallel eligibility. They do not authorize aggregate GPU use above eight, and 05b
-has no technical dependency edge to 06 or 07.
+Ticket10 may prepare CPU/source work immediately; its formal measurements wait for Ticket09's
+shared source candidate milestone, not Ticket09 numerical completion. Tickets06/07 also require
+their own readiness, exact operands and staged budgets. CPU drafts of05a/05c may precede MG;
+formal source-bound closure waits for MG. Formal GPU submission of06/07 requires its own05a
+case-readiness milestone and matching05c stage-plan admission; neither whole-ticket completion
+nor05b measurement is an artificial prerequisite. The aggregate GPU ceiling remains8 H800.
 
-### Wave 1 source-freeze blockers
+### Source preparation ownership
 
-The following fixes are part of Wave 1 and must be complete before MG freezes the shared source:
+Tickets09/10/11 are complete behavior slices, replacing the former horizontal M1-M4 labels.
+Ticket09 owns evidence-backed allocation-v1 routing for all five Phase M cases and D1 repair;
+Ticket10 owns overlap evidence and scheduling; Ticket11 owns actual B.4 simulator consumption.
+Ticket12 independently verifies completed Phase M evidence before source freeze. CP-only H800
+exporter/analyzer work belongs to05a/05b after MG; it does not block legacy validation.
+Any actually imported CP primitive remains in the Phase M source manifest.
 
-1. Add the `H800_SXM` empirical export and validation path, preserve hard rejection of CPU-contract
-   or synthetic fixtures as formal H800 evidence, and align the analyzer with
-   `empirical-launch-active-v1` while retaining uncertainty and failed strict probes in reports.
-2. Register `allocation-v1` bounds and routing for all five Phase M cases, keeping CP operand-pilot
-   receipt validation limited to long CP recording cases and defining overlap residual policies when
-   observed traces require them.
-3. Keep the frozen GPU ceiling at eight and implement orchestration that respects it.
-4. Add bounded offline simulator consumption for the B.4 single-GPU fake stage traces with the
-   explicit smoke label and `formal_timing_fidelity = false`.
+## [Original Request] Reviewed tickets and parallel execution — 2026-12-07
 
-No ticket or document may silently treat historical pilot data as formal current-source evidence.
-The accepted source closure is always tied to the frozen target commit and the actual source hashes.
+> $to-tickets 对上述推荐方案进行，独立review + agy-review + cc-review，观点一致后则落地最新的tikcets，push到remote repo，并并行执行tickets
+
+> 上述5项决策与agy-review探讨，直至讨论达成一致，采纳最终一致方案，然后开始并行执行。对于任何gpu和cpu的需求都授权。
+
+The user also explicitly authorized all task CPU/GPU requirements. Continue within the existing
+aggregate TASK_GPU_LIMIT=8 and the concrete staged resource limits. This authorization supersedes
+older generic no-GPU statements for the adopted plan, while prepared-input, source and evidence
+requirements remain binding. Publish the agreed local tickets, ordinarily push
+origin/trace-fidelity-cp2-consolidation, then execute independent slices in parallel. No repeated
+confirmation of the already selected ticket granularity is needed. Preserve unrelated edits,
+existing RJobs, protected main, historical failures and durable evidence.
 
 ## [Original Request]
 
