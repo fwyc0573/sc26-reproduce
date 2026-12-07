@@ -129,7 +129,8 @@ def test_registry_matrix_preparation_with_qualified_fixtures(modules, monkeypatc
 
 
 class Resources(SimpleNamespace):
-    pass
+    def __iter__(self):
+        yield "default", self
 
 
 class Task:

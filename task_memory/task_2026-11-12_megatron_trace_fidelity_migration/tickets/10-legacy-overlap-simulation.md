@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Recorded the verified residual CMD guard and new exact native plan preparation; formal acceptance remains open. |
 | 2026-12-07 | Published the reviewed two-phase migration slice; historical evidence is not promoted. |
 
 **What to build:** Run dense_overlap and expert_replicas_overlap end to end on the same pinned CP-disabled target, retaining native gradient bucket layout and simulator overlap scheduling.
@@ -19,3 +20,6 @@
 - [ ] Bind formal observations to Ticket09 shared source candidate and record any later source drift; preserve failed cells and apply only the already accepted D1 gate disposition. Own case-specific residual JSON; Ticket09 owns the shared file-policy interface.
 
 Initial edits must be disjoint from Tickets09 and11. Resource scheduling stays within the aggregate eight-H800 ceiling; a quota conflict does not create a ticket dependency.
+
+
+Current implementation checkpoint: the minimal native Dense residual CMD-coordinate guard is adopted with23new regression nodes passing; full file46PASS/20historical-policy failures, identical failing node set to baseline. The exact production source equals the historical120/120measured-row candidate; counts and ordered matching are unchanged. accepted_policy=false and formal_timing_fidelity=false remain explicit. This does not close native-policy or numerical criteria. Qwen overlap current1 argument qualification remains1661/1661source-matched; the new current-source native plan uses1848pins and explicitly declares both actual SDK mounts before exact budget sealing. GPU/native results are pending; the earlier stale scratch proposal is not reused.

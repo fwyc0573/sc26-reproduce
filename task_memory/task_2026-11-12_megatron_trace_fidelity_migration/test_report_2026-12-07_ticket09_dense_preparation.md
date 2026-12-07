@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Added native dataloader-flags pre-submission refusal after the actual Dense failure; final stable-source preparation suite passes24/24. |
 | 2026-12-07 | Independent review found and fixed F1 artifact lifecycle verification;17 focused checks now pass, and lead resealed the unexecuted plans/budgets. |
 | 2026-12-07 | Completed the independent fresh Dense preparation slice: 11 new checks and 479 existing checks passed; all four source/test files frozen for lead integration; nine historical evidence files unchanged. |
 
@@ -111,3 +112,24 @@ The lead must still freeze the combined sources, obtain staged preparation admis
 The initial11-test software result did not prove post-release artifact closure. Independent review reproduced acceptance of changed capture and simulator files (F1/P2). The producer now reuses timing.verify_hashes at released_fit, admission publication and preparation consumption; it also checks each sample simulation_sha256. Missing or changed bytes are rejected. The updated suite passed17 tests in162.14s, including the existing actual four-rank, ten-sample analytical simulator path. Full commands, lifecycle fault injections and remaining synthetic/GPU limits are recorded in review_2026-12-07_dense_preparation.md.
 
 Lead subsequently regenerated all four still-unexecuted Dense plans and their exact resource budgets;4/4 current staged admissions and48/48 active B.4 source pins passed. The existing105-minute diagnostic cap is not a measured formal bound. See test_report_2026-12-07_dense_resource_admission.md for final digests. Ticket09 remains open for actual GPU preparation, strict/timing matrices and fidelity.
+
+
+## Native dataloader flags: CPU refusal and stable-source verification
+
+The actual owner exp-1207-145004-649655 failed before training because native1115fk audit lacks dataloader_flags and qualification1115fo lacks dataloader_flags_sent. Its attempt0 is consumed and its original plan/receipt/business remain unchanged. The original qualification is no longer a valid input for the current strict consumer. The earlier paragraph saying no native regeneration was required is superseded by this actual failure and test_report_2026-12-07_dense_preparation_failure_rca.md.
+
+prepare_target_dense_timing now validates the qualification's actual sent bits using the existing target_dataloader_flags.bits in both prepare_plan and check_plan, before GPU executor entry. It adds no default flags, synthetic production data, old-report rewrite or strict-replay bypass. Seven new regressions cover missing/invalid flags, actual historical-input refusal and existing-plan recheck. Positive fixture flags are explicitly synthetic and are written only into temporary copies of four original JSON files. Fresh native capture, full CPU qualification and binding both planner and child to the same fresh inputs remain required.
+
+The first full24-node run returned23PASS/1FAIL in143.78s because concurrent mount edits changed the source-pinned executor while the admission test ran. Independent review identified the exact one-file mismatch; original evidence remains /data/ycfeng/tmp/dense-native-flags-preflight-20261207.{log,junit.xml}. No error assertion or source gate was weakened.
+
+After all three production slices froze, the same entire file passed **24/24 in159.13s,exit0**. Environment: Python3.12.13,Torch2.11.0+cu130,CUDA hidden,no conda activation; one OMP/MKL/OpenBLAS thread; working directory trace-fidelity-cp2-consolidation. Exact command:
+
+```bash
+export TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONSAFEPATH=1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 CUDA_VISIBLE_DEVICES= SIMULATOR_HARDWARE_TYPE=H800_SXM
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/unit_tests/profiler:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest --noconftest --import-mode=importlib -p no:cacheprovider tests/unit_tests/profiler/test_target_dense_preparation.py -q --basetemp=/data/ycfeng/tmp/dense-native-flags-stable-20261207/fixtures --junitxml=/data/ycfeng/tmp/dense-native-flags-stable-20261207/junit.xml > /data/ycfeng/tmp/dense-native-flags-stable-20261207/pytest.log 2>&1
+```
+
+This closes the independent review's stable-source verification P2 only. The guard verifies input refusal and synthetic lifecycle behavior, not actual fresh operands, GPU preparation or 5%/10% fidelity. No new timing pair exists; absolute/relative errors are not applicable. Actual non-overlap CPU qualifier closure remains15/15original hashes. The separately maintained drift JSON records broad-manifest changes truthfully.

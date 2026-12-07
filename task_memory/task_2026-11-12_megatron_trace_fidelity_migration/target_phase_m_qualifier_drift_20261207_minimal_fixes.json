@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T06:48:12.273002+00:00",
+  "at": "2026-12-07T07:14:36.902098+00:00",
   "actual_qualifier_15paths_unchanged": true,
   "source_manifests_rewritten": false,
   "fresh_qualification_release_asserted": false,
@@ -9,22 +9,40 @@
       "source_count": 1724,
       "mismatches": [
         {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_dense_timing.py",
+          "original_sha256": "72d7607536fc1bfcdf5b23a230ab6be724a72c4b1888018d8534b920117d74ba",
+          "current_sha256": "5ed49b7a261858b5608da6870e67c0f4b129fe27ec336a54c2b7ab063b5d7221",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_native_timing.py",
+          "original_sha256": "ca4f76d149551b0f76693bf43b15cc18057d3213c7d863333f4f7d7005112beb",
+          "current_sha256": "0a5bf705b514de1cf234dc29876b6869a370472d0b1c1969d3dcb9d123b284a1",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
           "original_sha256": "871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8",
           "current_sha256": "fd3eb5b8375de4244542325f261308c39822fc60fc003e2d9359caf10ed8299a",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+          "original_sha256": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+          "current_sha256": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         },
         {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
           "original_sha256": "8288ab524fef4c949e59da8991628c8937d9e2dd36d4f92a70a35723bdc5fb0e",
-          "current_sha256": "e89e50ac29e44443743e466223dec9646402d5aa1dde6edaa51b1999f92e3cb4",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "current_sha256": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         },
         {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
           "original_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
-          "current_sha256": "600f2737c282de32c7ce66687e04d922b4eefaa5feff75968b05c9e95cf92f1c",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "current_sha256": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         }
       ]
     },
@@ -33,25 +51,44 @@
       "source_count": 1723,
       "mismatches": [
         {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_dense_timing.py",
+          "original_sha256": "72d7607536fc1bfcdf5b23a230ab6be724a72c4b1888018d8534b920117d74ba",
+          "current_sha256": "5ed49b7a261858b5608da6870e67c0f4b129fe27ec336a54c2b7ab063b5d7221",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_native_timing.py",
+          "original_sha256": "ca4f76d149551b0f76693bf43b15cc18057d3213c7d863333f4f7d7005112beb",
+          "current_sha256": "0a5bf705b514de1cf234dc29876b6869a370472d0b1c1969d3dcb9d123b284a1",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
           "original_sha256": "871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8",
           "current_sha256": "fd3eb5b8375de4244542325f261308c39822fc60fc003e2d9359caf10ed8299a",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+          "original_sha256": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+          "current_sha256": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         },
         {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
           "original_sha256": "8288ab524fef4c949e59da8991628c8937d9e2dd36d4f92a70a35723bdc5fb0e",
-          "current_sha256": "e89e50ac29e44443743e466223dec9646402d5aa1dde6edaa51b1999f92e3cb4",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "current_sha256": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         },
         {
           "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
           "original_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
-          "current_sha256": "600f2737c282de32c7ce66687e04d922b4eefaa5feff75968b05c9e95cf92f1c",
-          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+          "current_sha256": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b",
+          "reason": "Outside inspected actual non-overlap qualifier closure; original broad-wrapper source gate remains FAILED."
         }
       ]
     }
   ],
-  "after_reseal_at": "2026-12-07T06:50:49.363685+00:00"
+  "after_reseal_at": "2026-12-07T06:50:49.363685+00:00",
+  "actual_closure_path_count": 15
 }

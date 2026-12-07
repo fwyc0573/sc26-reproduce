@@ -63,7 +63,8 @@ def qualification(modules, case, tmp_path):
 
 
 class Resources(SimpleNamespace):
-    pass
+    def __iter__(self):
+        yield "default", self
 
 
 class Task:

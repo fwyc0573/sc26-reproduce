@@ -1,0 +1,202 @@
+{
+  "at": "2026-12-07T07:17:21.992989+00:00",
+  "job": {
+    "kind": "RJob",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1207-133011-073554",
+      "uid": "2ed23078-feed-4338-b4b3-babc8270f779",
+      "creationTimestamp": "2026-12-07T05:30:11Z",
+      "deletionTimestamp": null,
+      "ownerReferences": null
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {
+      "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+    },
+    "stop_spec": {
+      "stopTimestamp": "2026-12-07T07:08:42Z"
+    },
+    "status": {
+      "phase": "Failed",
+      "reason": "RJobFailed",
+      "message": "Tasks with failed status: [default]",
+      "taskStatuses": {
+        "default": {
+          "failed": 1,
+          "taskStage": "stepmind-task-stage-1"
+        }
+      },
+      "finishTime": "2026-12-07T07:08:42Z",
+      "taskStage": "stepmind-task-stage-1"
+    }
+  },
+  "replica": {
+    "kind": "Replica",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1207-133011-073554-cfcd2084",
+      "uid": "a31a0d4b-8b7b-4620-bf9a-ff1b8dd39858",
+      "creationTimestamp": "2026-12-07T05:30:16Z",
+      "deletionTimestamp": null,
+      "ownerReferences": [
+        {
+          "apiVersion": "rjob.brainpp.cn/v1alpha1",
+          "kind": "RJob",
+          "name": "exp-1207-133011-073554",
+          "uid": "2ed23078-feed-4338-b4b3-babc8270f779",
+          "controller": true,
+          "blockOwnerDeletion": true
+        }
+      ]
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {},
+    "stop_spec": {},
+    "status": {
+      "conditions": [
+        {
+          "type": "Initialized",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T05:30:16Z"
+        },
+        {
+          "type": "Ready",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T07:08:40Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T07:08:40Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T05:30:16Z"
+        }
+      ],
+      "hostIP": "10.130.19.135",
+      "podIP": "10.130.19.135",
+      "podIPs": [
+        {
+          "ip": "10.130.19.135"
+        }
+      ],
+      "startTime": "2026-12-07T05:30:16Z",
+      "containerStatuses": [
+        {
+          "name": "default",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-12-07T05:30:19Z",
+              "finishedAt": "2026-12-07T07:08:39Z",
+              "containerID": "containerd://5b9990cf66dc2218ea1766274d2355c68de34e84b565c56b66d0c39271f39f74"
+            }
+          },
+          "lastState": {},
+          "ready": false,
+          "restartCount": 0,
+          "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+          "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "containerID": "containerd://5b9990cf66dc2218ea1766274d2355c68de34e84b565c56b66d0c39271f39f74",
+          "started": false
+        }
+      ],
+      "qosClass": "Guaranteed",
+      "phase": "Failed",
+      "nodeName": "cpu-0131.host.platform.basemind.com",
+      "finishTimestamp": "2026-12-07T07:08:42Z"
+    }
+  },
+  "initiating_cause": "Wrapper post-child source-manifest check failed; original frozen broad inventory changed during CPU qualification.",
+  "direct_evidence": {
+    "child_returncode": 0,
+    "wrapper_passed": false,
+    "wrapper_execution_completed": false,
+    "source_hashes_unchanged": false,
+    "qualification_sha256": "03ed45751dc2736fb25dc50c6889e2bbf62d0c94ee0d06ae915caf90bad07979",
+    "local_qualification_sha256": "03ed45751dc2736fb25dc50c6889e2bbf62d0c94ee0d06ae915caf90bad07979",
+    "wrapper_business_sha256": "ba7b888609b8538f9a620fbf55831a8e7894f1fbf1e9218f226af794c4944d7b"
+  },
+  "content_disposition": "QUALIFIED_CONTENT_ONLY; separate independent37-check report, not fresh source release",
+  "fresh_qualification_release_asserted": false,
+  "stop_actor": "UNKNOWN",
+  "stop_reason": "UNKNOWN",
+  "stop_request_time": "UNKNOWN",
+  "system_stop_annotation_role": "Some critical tasks failed. is subsequent platform cleanup, not an initiating manual stop.",
+  "query_coverage": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false
+    },
+    {
+      "query": "replica-audit",
+      "ok": false
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "incident": {
+    "start": "2026-12-07T07:07:00Z",
+    "end": "2026-12-07T07:10:00Z",
+    "count": 635,
+    "limit": 3000,
+    "has_more": false,
+    "final_exit_line": {
+      "timestamp": "1796627319476093000",
+      "line": "[2026-12-07T15:08:39+08:00] exp-1207-133011-073554-cfcd2084 >> ExitCode= 1",
+      "pod": "exp-1207-133011-073554-cfcd2084",
+      "node": "cpu-0131.host.platform.basemind.com",
+      "message": "ExitCode= 1"
+    }
+  },
+  "audit_errors": {
+    "rjob-audit": {
+      "type": "ReadTimeout",
+      "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=30.0)"
+    },
+    "replica-audit": {
+      "type": "ReadTimeout",
+      "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=30.0)"
+    }
+  },
+  "raw_directory": "/data/ycfeng/tmp/rca-exp-1207-133011-073554",
+  "queries_retried": false,
+  "verification_limits": "No OOM/preemption evidence in returned incident sources. Empty/failed queries do not exclude them; direct child0/wrapperFalse/sourceFalse establishes the application exit cause. No new DeepScan or deeper log query was created."
+}

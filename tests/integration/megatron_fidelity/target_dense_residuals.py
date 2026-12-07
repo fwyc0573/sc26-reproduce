@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-from analyze_nsys_launches import summarize
+from analyze_nsys_launches import breakdown, summarize
 
 
 NATIVE_SOURCES = {
@@ -199,6 +199,24 @@ def residual_report(step, expected, assigned, sources, evidence):
 def explain_native(step, rank):
     if rank not in range(4):
         raise ValueError("Native Dense residual policy requires ranks 0..3")
+    coordinate = re.fullmatch(r"dense_native_sample\|rank=(\d+)\|sample=(\d+)", step["label"])
+    if coordinate is None:
+        raise ValueError("Native Dense residual policy requires a rank/sample step label")
+    sample = int(coordinate[2])
+    if (int(coordinate[1]) != rank or step.get("rank", rank) != rank
+            or step.get("ordinal", sample) != sample):
+        raise ValueError("Native Dense residual step coordinate mismatch")
+    expected_coordinate = str(rank), str(rank // 2), str(sample)
+    for phase_index, scope in enumerate(step["phase_ranges"]):
+        if not scope["text"].startswith("cmd_trace|"):
+            continue
+        parsed = breakdown.parse_cmd_nvtx_label(scope["text"], "cmd_trace")
+        if (parsed is None or "phase" not in parsed or parsed != scope["fields"]
+                or (parsed.get("rank"), parsed.get("stage"), parsed.get("iter")) != expected_coordinate):
+            error = ValueError("Native Dense residual CMD phase coordinate mismatch")
+            error.phase_context = dict(index=phase_index, scope=scope, parsed_fields=parsed,
+                                       expected_fields=dict(zip(("rank", "stage", "iter"), expected_coordinate)))
+            raise error
     expected = {"token_initialization": {"kernel": 1}, "token_accumulation": {"kernel": 4},
                 "loss_reporting": {"kernel": 3 if rank >= 2 else 0},
                 "rerun_decision": {"memcpy": 2}, "samples_seen": {"memcpy": 2},

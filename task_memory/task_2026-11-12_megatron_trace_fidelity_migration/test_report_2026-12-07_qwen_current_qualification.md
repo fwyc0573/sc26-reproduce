@@ -70,3 +70,53 @@ The broad reachable source manifests also retain the pre-existing local context_
 
 
 At 2026-12-07T05:44:55.731101+00:00 (UTC), exact personal API inspection again confirmed both CPU owners Running, restart0 and pinned image. Both logs contain all8 initial-state PASS markers and MoE checks into rank3; this is still partial content evidence, with no final report or terminal release. The B.4 owner remained Starting/Unschedulable with no node. A transient inspection-only Python TypeError occurred while serializing the log Response object; reading response.json() corrected the inspector without touching jobs or frozen worker code.
+
+## Expert terminal content audit — 2026-12-07
+
+**QUALIFIED_CONTENT_ONLY: expert local publication and content audit PASS; original wrapper remains FAIL.** This subsection supersedes the earlier expert running-state observations only. No TP content or platform state was queried. Original job `exp-1207-133011-073554` / UID `2ed23078-feed-4338-b4b3-babc8270f779` terminated at2026-12-07 15:08:39HKT, as preserved in its original local receipt: Failed, container exit1, restart0. The child qualifier returned0; refresh.json retains passed=false, execution_completed=false and source_hashes_unchanged=false. These verdicts and original maps were not edited.
+
+Both plan-specified local files are present. Worker-recorded cloud/local qualification digests equal the independently recomputed local digest. One bounded, read-only `ssh shai-ycfeng` probe confirmed SSH identity `i-fengyicheng` and hashed only the exact cloud qualification.json, refresh.json and original native business.json, in1MiBchunks with unchanged before/after stat. All three match their local counterparts:
+
+| Artifact | Bytes | Exact SHA256 |
+| --- | --- | --- |
+| Qualification / cloud qualification.json | 11,716,958 | `03ed45751dc2736fb25dc50c6889e2bbf62d0c94ee0d06ae915caf90bad07979` |
+| Wrapper business / cloud refresh.json | 293,289 | `ba7b888609b8538f9a620fbf55831a8e7894f1fbf1e9218f226af794c4944d7b` |
+| Original native business.json | 78,357 | `2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384` |
+
+Plan: `target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_plan.json`; immutable plan SHA256 `f35f7c778603b869c552961c5e3ea83f50ef29619ba51c7add29fecbe908e3e4`. Exact local reports are `target_qwen_expert_replicas_qualification_20261207m1qualification1.json` and `target_qwen_expert_replicas_qualification_20261207m1qualification1_refresh_business.json`. Cloud qualification/refresh root: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_qualification_20261207m1qualification1`; original business: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/business.json`. SSH paths replace `/mnt/codesign-exp/ycfeng` with `/mnt/ws-jfs/ycfeng`.
+
+| Audited content | Actual result |
+| --- | --- |
+| Producer completion and coordinate matrix | passed=true;execution_completed=true;8ranks x15steps=120ranksteps; exact grids verified |
+| Initialization | 8/8ranks; model/optimizer/RNG/scheduler exact |
+| Pipeline | 960/960exact;480activation+480grad; all8microbatches at each rankstep, correct peer/kind |
+| MoE | 120/120snapshots;48records each,5,760total; forward identities exact and backward operand layouts checked |
+| Parallel | 40,320/40,320input-only outputs exact;336unique consecutive ordinals per rankstep;5,760all_gather+34,560all_to_all |
+| Reductions | 1,776/1,776original inputs and completed outputs exact; all15steps and120member/rankstep coordinates covered |
+| Fixed arithmetic | 30fixed-ring buffer calls across all15steps match the original ring settings; three scalar groups each retain one tree across all15steps |
+| Producer identity | Original native business, ring hypothesis,4outer source pins and2nested parallel source pins match |
+| Actual closure | 15/15match `/data/ycfeng/tmp/phase-m-qualifier-closure-before-fixes-20261207.json`, including10local modules, nested hash-only dependency, wrapper, launcher and both original plans |
+| Bounded audit checks | 37/37PASS; no tensor replay or qualification rerun |
+
+The exact original1724-pin expert map was checked without resealing:1718match and6drift. Changed paths are prepare_target_dense_timing.py, submit_target_native_timing.py, submit_target_overlap_operands.py, target_dense_residuals.py, target_timing_admission.py and target_timing_resource_approvals.py. The independent closure review and unchanged actual non-overlap qualifier call paths exclude these six from executed content code; each original/observed hash is retained in the independent JSON. Broad-map source PASS is false and stays false. Receipt freeze_released=true is a launcher lifecycle flag, not a fresh qualification/source release.
+
+The embedded historical ring hypothesis still says all_step_qualification=pending; it was copied unchanged. This run separately records all completed reduction outputs and the actual fixed-ring checks above. No historical hypothesis or release was rewritten to change that text.
+
+Independent content disposition: `target_qwen_expert_replicas_qualification_20261207m1qualification1_content_disposition.json` (18459bytes), SHA256 `963e66ca80eb2a4664efce0df45ed71cf14bc853635df7d16d03d3bc187a0e85`. It binds the exact plan/receipt/business/report hashes,37checks,actual closure, six broad-map drifts and the observed cloud stat/digests. Audit interpreter: `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -` (Python3.12.13), scoped with `timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G`; producer reports Torch2.11.0+cu130,16threads,chunk_elements1048576. The exact SSH command prefix was `ssh -o BatchMode=yes -o ConnectTimeout=10 shai-ycfeng 'timeout 60s python3 -'` with an inline hashlib/stat script restricted to the three paths above. No platform client or CLI was invoked.
+
+Check-progress self-check: the explicitly assigned expert publication/content/digest/closure audit is complete; no extra inventory, source repair, retry or job action was needed. The next action is Lead review of content-only consumption and the separately owned platform RCA. `fresh_qualification_release_asserted=false`, `formal_timing_fidelity=false` and `overlap_readiness_asserted=false`; this audit does not close Ticket09/10/MG or prove current overlap bucket readiness. Original tensors were not reloaded by this auditor; this is verification of the completed producer evidence and its writer/import closure. Residual production source remains frozen. Only this expert subsection and the new independent disposition JSON were written; original maps, reports, receipts, releases, actual closure and TP inputs remain unchanged. No commit or push.
+
+
+## Lead exact-owner failure RCA
+
+The exact personal API collector binds RJob2ed23078-feed-4338-b4b3-babc8270f779 to replica a31a0d4b-8b7b-4620-bf9a-ff1b8dd39858 on cpu-0131. Container finished at07:08:39UTC/15:08:39HKT with exit1/restart0; platform finished Failed at07:08:42UTC. The original refresh business explicitly records child returncode0, equal cloud/local qualification digests, source_hashes_unchanged=false and wrapper passed/execution_completed=false. The unchanged wrapper code returns1 on precisely that condition after a successful child. Thus the direct application failure is the broad source-manifest check; it is not a failed native reduction or incomplete child. Source-related wrapper FAIL stays preserved alongside the independently audited content result.
+
+Collector completed six of eight query sources. Exact three-minute incident window07:07–07:10UTC returned635rows, limit3000, has_more=false; final row is ExitCode=1 at15:08:39HKT. Historical RJob events returned one startup event and replica events zero, complete pagination; both live Event lists were empty. Existing DeepScan count0. Both all-operation audit requests reached30-second ReadTimeout and were not retried. Stop actor/reason/request time remain UNKNOWN; Some critical tasks failed is later cleanup, not a manual-stop initiating reason. No positive OOM/preemption evidence was returned; empty or failed queries do not prove absence. No job stop, replacement, new DeepScan or deeper log request occurred.
+
+Exact executed command after the documented personal rjob_env.sh initialization, with Python3.10.6/BrainPP2.8.6:
+
+```bash
+/data/ycfeng/tmp/stepmind-env/bin/python -u -B /data/ycfeng/codex-home/skills/stepmind-gpu-worker/scripts/collect_failure_evidence.py exp-1207-133011-073554 --replica exp-1207-133011-073554-cfcd2084 --expected-creator i-fengyicheng --credential-dir /data/ycfeng/tmp/brainctl-auth-i-fengyicheng --start 2026-12-07T07:07:00Z --end 2026-12-07T07:10:00Z --timeout 30 --output /data/ycfeng/tmp/rca-exp-1207-133011-073554 > /data/ycfeng/tmp/rca-exp-1207-133011-073554-collector.log 2>&1
+```
+
+Collector exit1 means incomplete query coverage; it does not change the independently observed child/content or wrapper verdicts. Selected exact-object evidence is target_qwen_expert_replicas_qualification_20261207m1qualification1_rca.json. Raw responses remain in the named scratch directory.

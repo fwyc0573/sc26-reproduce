@@ -24,10 +24,14 @@ def native_step(rank):
             "phase_ranges": [], "unknown_activities": [], "unknown_kernels": [],
             "activities": [], "qualified": False, "host_ms": 0.001,
             "compute": {"active_ms": 0}, "communication": {"active_ms": 0}}
-    for index in range(4):
-        step["phase_ranges"].append({"start": 50 + 100 * index, "end": 80 + 100 * index,
-            "fields": {"phase": "compute", "op": "forward_step", "cmd_uid": f"forward{index}"}})
-    step["phase_ranges"].append({"start": 700, "end": 800, "fields": {"phase": "compute", "op": "optimizer_step"}})
+    phases = [("forward_step", index, 50 + 100 * index, 80 + 100 * index, f"forward{index}")
+              for index in range(4)] + [("optimizer_step", 0, 700, 800, "optimizer")]
+    for op, batch, start, end, uid in phases:
+        fields = {"rank": str(rank), "op": op, "state": "steady" if op == "forward_step" else "finalize",
+                  "stage": str(rank // 2), "batch": str(batch), "iter": "5", "cmd_uid": uid, "phase": "compute"}
+        step["phase_ranges"].append({"start": start, "end": end, "tid": step["global_tid"],
+            "text": "cmd_trace|" + "|".join(f"{key}={value}" for key, value in fields.items()),
+            "fields": fields})
 
     def activity(kind, launch, names):
         row = {"activity": kind, "activity_id": len(step["unknown_activities"]) + 1,
@@ -64,6 +68,68 @@ def test_exact_source_groups_qualify_without_kernel_names(modules, rank):
     assert result["unexplained_activity_count"] == 0
     assert all(row["exact_counts"] for row in result["groups"])
     assert sum(row["gpu_activity_ms"] for row in result["groups"]) > 0
+
+
+@pytest.mark.parametrize("rank", range(4))
+def test_native_step_rejects_same_stage_rank_substitution(modules, rank):
+    residuals, _ = modules
+    with pytest.raises(ValueError, match="step coordinate mismatch"):
+        residuals.explain_native(native_step(rank), rank ^ 1)
+
+
+@pytest.mark.parametrize("field", ("rank", "iter", "stage"))
+@pytest.mark.parametrize("mutation", ("missing", "wrong", "none", "stored_only"))
+def test_native_cmd_phase_requires_parsed_coordinates(modules, field, mutation):
+    residuals, _ = modules
+    step = native_step(0)
+    phase = step["phase_ranges"][0]
+    if mutation == "missing":
+        phase["fields"].pop(field)
+    else:
+        phase["fields"][field] = "None" if mutation == "none" else str(int(phase["fields"][field]) + 1)
+    if mutation != "stored_only":
+        phase["text"] = "cmd_trace|" + "|".join(f"{key}={value}" for key, value in phase["fields"].items())
+    with pytest.raises(ValueError, match="CMD phase coordinate mismatch") as failure:
+        residuals.explain_native(step, 0)
+    context = failure.value.phase_context
+    assert context["index"] == 0 and context["scope"] == phase
+    assert context["expected_fields"] == {"rank": "0", "stage": "0", "iter": "5"}
+    assert context["parsed_fields"] == residuals.breakdown.parse_cmd_nvtx_label(phase["text"], "cmd_trace")
+
+
+@pytest.mark.parametrize("field,value", (("rank", 1), ("ordinal", 6),
+    ("label", "dense_native_sample|rank=1|sample=5"),
+    ("label", "dense_native_sample|rank=0|sample=6"),
+    ("label", "dense_native_sample|sample=5")))
+def test_native_step_coordinate_fields_must_agree(modules, field, value):
+    residuals, _ = modules
+    step = native_step(0)
+    step[field] = value
+    with pytest.raises(ValueError, match="Native Dense residual"):
+        residuals.explain_native(step, 0)
+
+
+@pytest.mark.parametrize("rank", (0, 2))
+def test_native_synthetic_phases_do_not_require_cmd_coordinates(modules, rank):
+    residuals, native = modules
+    step = native_step(rank)
+    expected = residuals.explain_native(step, rank)
+    with sqlite3.connect(":memory:") as connection:
+        connection.execute("CREATE TABLE NVTX_EVENTS(start,end,globalTid,text)")
+        connection.execute("CREATE TABLE CUPTI_ACTIVITY_KIND_RUNTIME(start,globalTid,correlationId)")
+        connection.executemany("INSERT INTO NVTX_EVENTS VALUES (?,?,?,?)", [
+            (0, 1000, 100, step["label"]), (10, 990, 100, f"{rank}_finalize_model_grads_func"),
+            (20, 980, 100, "c10d::allreduce_"), (30, 970, 100, "scaling_replay_io|operation=read")])
+        synthetic = native.analyze(connection, "dense_native_sample")["steps"][0]["phase_ranges"]
+    assert len(synthetic) == 3
+    assert all(not scope["text"].startswith("cmd_trace|") for scope in synthetic)
+    assert all(not {"rank", "stage", "iter"}.intersection(scope["fields"]) for scope in synthetic)
+    step["phase_ranges"] = synthetic + step["phase_ranges"]
+    result = residuals.explain_native(step, rank)
+    assert result["qualified"] and result["unexplained_activity_count"] == 0
+    assert [(group["group"], group["counts"]) for group in result["groups"]] == [
+        (group["group"], group["counts"]) for group in expected["groups"]]
+    assert step["phase_ranges"][:3] == synthetic
 
 
 @pytest.mark.parametrize("mutation", ["missing", "extra", "wrong_source", "wrong_thread", "wrong_scope_thread", "wrong_position", "wrong_group", "nested_autograd", "nested_cmd", "no_provenance"])

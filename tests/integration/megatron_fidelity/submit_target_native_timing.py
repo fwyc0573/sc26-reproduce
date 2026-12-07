@@ -166,7 +166,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
         timing.PYTHON, "-u", str(Path(__file__).with_name(worker_entry)), "--plan", plan["plan_path"]])]
     config = resource_type(cpu=plan["cpu"], gpu=plan["gpu"], mem_gb=plan["memory_gb"], replica=1,
         image=plan["image"], positive_tags=["H800"], extra_requirements=[], custom_resources=[],
-        mounts=plan["mounts"], envs={}, command="{COMMAND}", pull_code=False, preemptible=False,
+        mounts=list(plan["mounts"]), envs={}, command="{COMMAND}", pull_code=False, preemptible=False,
         task_specs={"default": {"is_critical": True}})
     if authorization is not None:
         verify_staged_config(config, authorization)
@@ -175,7 +175,11 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
     with context:
         audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
         with excluded_node_templates(task_type, audit["excluded_nodes"]):
-            serialized = serialize_job(job_type, config, command)
+            for task_name, task_config in config:
+                timing.require(task_name == "default", "Native timing requires the default task")
+                serialized = serialize_job(job_type, task_config, command)
+                if authorization is not None:
+                    verify_staged_config(task_config, authorization)
         payload = serialized["spec"]["taskSpecs"]["default"]
         affinity = payload["template"]["spec"].get("affinity", {})
         timing.require(exclusions_serialized(affinity, audit["excluded_nodes"]), "Native serialized exclusions missing")

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Removed two completed minimal-fix fixture trees after retaining original failures, baseline logs and JUnit; released1,683,456allocatedbytes. |
 | 2026-12-07 | Removed five completed allocation-measurement fixture trees after543checks passed; retained each log/JUnit and every active launcher. |
 | 2026-12-07 | Removed the completed initial Dense preparation scratch after F1 was fixed and published; retained selected original log hashes and active-job directories. |
 | 2026-12-07 | Removed the completed lead validation tree after preserving outcomes and log digests in the published reports. |
@@ -59,3 +60,10 @@ Cleanup JSON: `/data/ycfeng/tmp/cleanup_phase_m_measurement_20261207.json`. A pr
 ## Completed Ticket11 verification fixture cleanup
 
 Reused the existing guarded cleanup implementation for exactly `/data/ycfeng/tmp/ticket11-fresh-20261207/verification`, after its215checks passed in9.19s. Removed852regular files and6,512,640allocated bytes (4,025,283logical); observed free-space increase6,631,424bytes. No command-line/readable-FD/lsof references were found.113procFD directories were unreadable; this observation limit is preserved. All active launchers/inputs and real business/readbacks remain. `verification.log` remains with the actual215-pass result; no rerun is needed for filesystem-only cleanup. Exact script/result: `/data/ycfeng/tmp/cleanup_ticket11_verification_20261207.py` and same-stem `.json`.
+
+
+## Completed minimal-fix fixture cleanup
+
+Removed only `/data/ycfeng/tmp/phase-m-minimal-fixes-20261207/fixtures` and `baseline-fixtures` after their completed14-pass/22-historical-fail run and unchanged-source baseline reproduction. Selected pytest/baseline logs and JUnit remain in the parent. Reused the existing exact-tree guard with these two explicit targets; command `timeout60s systemd-run --user --scope --quiet -p MemoryMax=30G /usr/bin/python3 /data/ycfeng/tmp/cleanup_phase_m_minimal_fixtures_20261207.py`, hostPython3.10.6.
+
+Expected owned/non-symlink exact roots, no observable process/readable-FD/lsof references and both absent after cleanup. Actual PASS: references=[], lsof exit1/empty stdout for each;1,683,456allocated bytes removed,1,548,747logical bytes. Observed available-space delta+1,695,744bytes.113unreadableprocFDdirectories remain a visibility limit. Exact receipt `/data/ycfeng/tmp/cleanup_phase_m_minimal_fixtures_20261207.json`. Active CPU owners, new native/residual evidence and the Dense application failure were retained; no platform/control action or test rerun was needed.

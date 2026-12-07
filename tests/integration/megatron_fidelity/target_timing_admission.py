@@ -385,11 +385,19 @@ def verify_staged_serialized_resources(payload, authorization):
     require(payload.get("positiveTags") == resources["positive_tags"],
             "Serialized hardware tag differs from staged allocation")
     mounts = resources["mounts"]
-    require(len(mounts) == 1 and mounts[0].startswith("juicefs+s3://"),
+    require(mounts and all(isinstance(mount, str) and mount.startswith("juicefs+s3://")
+                          and ";" not in mount for mount in mounts),
             "Unsupported staged cloud mount")
+    expected_mounts = {mount.removeprefix("juicefs+") for mount in mounts}
+    require(len(expected_mounts) == len(mounts), "Duplicate staged cloud mount")
     annotations = payload["template"].get("metadata", {}).get("annotations", {})
-    require({key: value for key, value in annotations.items() if key.startswith("mount.brainpp.cn/")}
-            == {"mount.brainpp.cn/juicefs": mounts[0].removeprefix("juicefs+")},
+    mount_annotations = {key: value for key, value in annotations.items() if key.startswith("mount.brainpp.cn/")}
+    require(set(mount_annotations) == {"mount.brainpp.cn/juicefs"},
+            "Serialized cloud mount differs from staged allocation")
+    value = mount_annotations["mount.brainpp.cn/juicefs"]
+    require(isinstance(value, str), "Serialized cloud mount differs from staged allocation")
+    actual_mounts = value.split(";")
+    require(len(actual_mounts) == len(mounts) and set(actual_mounts) == expected_mounts,
             "Serialized cloud mount differs from staged allocation")
 
 

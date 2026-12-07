@@ -2,8 +2,8 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-07 | Rechecked the two verified minimum fixes and four resealed Dense proposals; preserved baseline fixture failures and unchanged qualifier closure. |
-| 2026-12-07 | Checked four-of-four Ticket11 closure and the remaining09/10 frontier; recorded the CPU broad-manifest execution drift and bounded recovery. |
+| 2026-12-07 | Updated after Dense actual failure and stable CPU fixes; corrected stale route, preserved source drift, and prepared exact overlap native acquisition. |
+| 2026-12-07 | Checked four-of-four Ticket11 closure and the remaining09/10 frontier. |
 
 ## 1. 规划完成情况
 
@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | 01 short CP1 history | SKIPPED | 被06替代，保留原证据。 |
 | 02 short CP2 structure | PASS | ticket明确done，仅结构证据。 |
-| 03 short CP2 scoped history | PASS | 收窄历史范围已关闭，正式长序列转交06/07/08。 |
+| 03 short CP2 scoped history | PASS | 历史范围已关闭，正式长序列转交06/07/08。 |
 | 04 CP4 | BLOCKED | 等待08。 |
 | 05 historical index | SKIPPED | 由05a/05b/05c承接。 |
 | 05a CP readiness | BLOCKED | formal closure等待12/MG。 |
@@ -22,46 +22,53 @@
 | 06 long CP1 | BLOCKED | 等待MG及本case readiness/budget。 |
 | 07 long CP2 qualification | BLOCKED | 等待MG及本case readiness/budget。 |
 | 08 long CP2 prediction | BLOCKED | 等待05b、06、07。 |
-| 09 legacy DP/EP/PP/TP | TODO | mount修复及四份预算重封通过，Dense实际准备运行中；CPU完整资格、128bounds与正式矩阵未完成。 |
-| 10 legacy overlap | TODO | os修复三CLI分支通过，scheduling/历史归因有证据；native/fake policies及正式矩阵未完成。 |
+| 09 legacy DP/EP/PP/TP | TODO | Dense实际准备FAIL；CPU flags gate24/24通过，fresh inputs和正式矩阵未完成。 |
+| 10 legacy overlap | TODO | residual guard已验证；新Qwen native plan/预算已准备，正式原件和数值验收未完成。 |
 | 11 full-size offline smoke | PASS | 四个fresh capture及实际simulator消费独立验收4/4，ticket done。 |
-| 12 MG/source freeze | BLOCKED | 仍等待09/10；11完成不代表MG通过。 |
+| 12 MG/source freeze | BLOCKED | 仍等待09/10。 |
 
 ## 2. 偏离检测
 
 **结论：** 已偏离：命中D7。
-**检测窗口：** check_progress_2026-12-07_dense_preparation.md 至11发布及09/10最小修复验证｜**当前前沿：** 09实际输入/测量前置；10residual/native完整证据。
+**检测窗口：** 上一轮Ticket11 closure检查至Dense RCA和稳定CPU验证｜**当前前沿：** 09 fresh operands/完整资格；10 overlap native证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | mount真实SDK修复与最小CLI检查直接清除09/10实际阻塞；验证后停止扩展。 |
-| D2 细节反复重试 | CLEAR | residual候选FAIL保留；下一次仅测试已记录的synthetic/CMD混淆假设，禁止猜测重跑。 |
-| D3 支线问题修补 | CLEAR | 所有工作归09/10/11；清理为用户明确要求。 |
-| D4 可并行任务停滞 | CLEAR | CPU资格、B.4、residual证据并行推进；新增两处普通修复已获独立closure审查。 |
-| D5 超范围镀金 | CLEAR | 没有增加feature或改变数值/资源/协议。 |
-| D6 分析空转 | CLEAR | 本窗口11由未完成变为done；09交付测量入口，停止旧bounds历史扩查。 |
-| D7 路线违背 | HIT | progress14:02记录：CPU原广泛清单冻结后修改预算注册表，导致source gate不能通过；原maps不改，失败必须保留。 |
+| D1 工具打磨 | CLEAR | flags gate、SDK真实迭代和CMD guard均清除09/10实际阻塞；所需测试通过后停止扩展。独立review的额外防写探针已要求停止扩展，优先交付。 |
+| D2 细节反复重试 | CLEAR | 未重提失败Dense输入；原残差候选FAIL保留，CMD-only假设经实际120行验证后才采用。 |
+| D3 支线问题修补 | CLEAR | 当前工作归09/10；scratch清理为用户明确要求。 |
+| D4 可并行任务停滞 | CLEAR | CPU资格、Dense参数准备、overlap native准备及必要review并行；共享源码冻结是实际资源冲突。 |
+| D5 超范围镀金 | CLEAR | 无新feature、容错旁路、成本因子或阈值调整。 |
+| D6 分析空转 | CLEAR | 本窗口交付三项最小修复及真实测试结果；不再扩大历史bounds检索或重复外部review。 |
+| D7 路线违背 | HIT | 原CPU清单冻结后修改registry导致wrapper不能通过；Dense CPU admission又漏掉当前consumer必需flags，实际浪费一次GPU准备。见progress14:02记录及Dense RCA。 |
 
-**文档检查：** S1–S6均未发现当前spec/tickets的明显缺陷。实际closure原则早已明确；运行时误改广泛清单属于执行问题。
-**归因：** D7执行偏离。
+**文档检查：** S5：Ticket09末尾仍称missing-os未修复，旧checkpoint仍要求继续提交其余Dense ranks，与aedc45f和5e32ba8实际结果矛盾；本次已更正状态与路线。S1–S4/S6未发现新的明显缺陷。
+**归因：** D7执行偏离。S5是实际结果之后未及时同步的状态缺陷；未改变已同意的scope或验收条件。
 
 ## 3. 纠正建议
 
-**分支：** A：spec/tickets合理，无需改动。
+**分支：** B：存在过时状态，先同步文档再继续。
+
+**文档更新（先执行）：**
+
+1. Ticket09末尾：将过时missing-os阻塞改为已修复，并记录实际Dense flags失败及fresh-input恢复条件（可直接执行；已执行）。
+2. 当前checkpoint：删除继续提交旧Dense ranks的路线；改为先fresh capture/qualification/consumer绑定（可直接执行；已执行）。
+3. progress与测试报告：分别记录原wrapper FAIL、实际child内容结果与终态，保持原maps/receipt和fresh-release=false（可直接执行；内容审查进行中）。
 
 **需停止的偏离行为：**
 
-- D7：停止改写原执行maps或将wrapper失败解释为PASS；实际被调用的10模块、worker、runtime、ring、inputs和writers保持原字节。记录不可达修复的逐项drift，内容报告完整发布并终态关闭后再独立判断可用性。
+- D7：停止修改执行中的实际source closure；不改写原manifest，不把wrapper失败解释为PASS。后续native提交先核对真实child字段、SDK最终配置、完整输入及exact预算。
+- D7：停止重复提交旧Dense输入；先真实采集flags、完成qualification，再绑定planner与child同一套新原件。
 
 **接下去的路线：**
 
-1. 11已在remote3b65768发布；立即发布最小修复与真实测试限制，完成标志为remote ref与本地commit一致。
-2. 09：mount22SDKscenarios、原预算9/9nodes及四计划实际admission已通过；保持rank0launcher16997，平台绑定后提交其余三项，完成标志为真实准备业务及独立release。现有overlap22项历史receipt失败已用原source复现，不记PASS。
-3. 并行：10的missing os三CLI分支已通过；native exactplan在CPU准备。只在scratch测试相关CMD坐标guard与120实际measured rows。09保持两个CPUowners，完整内容+逐项pins+终态具备后绑定最小expert测量，不伪造0/128bounds。
-4. 09/10验收后执行12/MG，再Phase C；原5/10/3、5%/10%与累计8H800上限不变。
+1. 发布三项已验证修复、review、实际限制及新exact预算；完成标志为remote development ref与本地commit一致。
+2. 10：新Qwen overlap native plan通过真实SDK配置、current1资格、exact预算、cloud slot/storage和live admission后提交8H800；完成标志为全8rank/15step、原始bucket layout及完整terminal/source release。
+3. 并行09：完成Dense四rank CPU参数准备；在共享source可编辑时实现最小fresh publication与consumer绑定，真实native采集后CPU资格通过才重提strict准备。接收expert/TP CPU完整内容，保留wrapper与实际closure的各自结论。
+4. 09/10正式矩阵及5%/10%验收完成后执行12/MG，再Phase C；累计8H800上限和5/10/3协议不变。
 
 ## 4. 最值得关注的 3 点
 
-1. Ticket11已独立4/4通过并关闭，仅功能smoke；不支持数值、full-size分布式或timing fidelity结论。
-2. 两个0GPUCPU资格仍Running，原广泛manifest已有真实drift；保持原失败与完整内容证据分离。
-3. Dense admission和overlap CLI最小修复已验证；128正式bounds仍0/128，09/10与MG不能提前关闭。
+1. Ticket11已关闭，仅功能smoke；09/10和MG仍未完成，正式bounds仍0/128。
+2. Dense第一次实际GPU准备失败可修复，但必须新录制真实flags；24/24 CPU通过只证明提前拒绝旧输入。
+3. expert CPU内容37/37审查通过，但原wrapper已exit1；TP仍运行。实际qualifier15路径未变，6项广泛清单drift保留，不能宣称fresh release。

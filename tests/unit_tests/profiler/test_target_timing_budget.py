@@ -222,6 +222,60 @@ def test_staged_config_and_serialized_job_match_every_approved_resource(staged_b
         state.admission.verify_staged_serialized_resources(payload, authorization)
 
 
+
+@pytest.mark.parametrize("change", [
+    "declared_order", "reversed_order", "missing", "extra", "duplicate", "wrong_uri",
+    "missing_annotation", "extra_type", "unsupported_type", "non_string", "empty",
+    "approved_duplicate", "approved_unsupported", "approved_separator",
+])
+def test_staged_serialized_mounts_match_exact_declared_list(staged_budget, change):
+    state = staged_budget
+    tenant = "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+    state.resources["mounts"].append(tenant)
+    state.document()
+    authorization = state.admission.require_staged_budget(
+        state.plan, "replay_unit", "rank0/off", 0, state.task)
+    values = [mount.removeprefix("juicefs+") for mount in state.resources["mounts"]]
+    key = "mount.brainpp.cn/juicefs"
+    annotations = {key: ";".join(values)}
+    payload = {"replicas": 1, "positiveTags": ["H800"], "template": {
+        "metadata": {"annotations": annotations}, "spec": {"containers": [{
+            "image": state.resources["image"], "resources": {"limits": {
+                "cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}]}}}
+    if change == "reversed_order":
+        annotations[key] = ";".join(reversed(values))
+    elif change == "missing":
+        annotations[key] = values[0]
+    elif change == "extra":
+        annotations[key] += ";s3://oss.i.shaipower.com/other:/mnt/other"
+    elif change == "duplicate":
+        annotations[key] += ";" + values[0]
+    elif change == "wrong_uri":
+        annotations[key] = ";".join([values[0], values[1].replace("tenant:", "foreign:")])
+    elif change == "missing_annotation":
+        del annotations[key]
+    elif change == "extra_type":
+        annotations["mount.brainpp.cn/config"] = "/foreign:/foreign"
+    elif change == "unsupported_type":
+        annotations["mount.brainpp.cn/token"] = annotations.pop(key)
+    elif change == "non_string":
+        annotations[key] = values
+    elif change == "empty":
+        annotations[key] = ""
+    elif change == "approved_duplicate":
+        authorization["resources"]["mounts"].append(tenant)
+    elif change == "approved_unsupported":
+        authorization["resources"]["mounts"][1] = "token://tenant"
+    elif change == "approved_separator":
+        authorization["resources"]["mounts"][1] += ";" + values[0]
+    if change in ("declared_order", "reversed_order"):
+        state.admission.verify_staged_serialized_resources(payload, authorization)
+    else:
+        with pytest.raises(ValueError, match="cloud mount"):
+            state.admission.verify_staged_serialized_resources(payload, authorization)
+
+
+
 def test_staged_watchdog_stops_at_elapsed_cap_and_records_observed_cost(staged_budget, monkeypatch):
     state = staged_budget
     workers = SimpleNamespace(rjob=SimpleNamespace(meta=SimpleNamespace(name="watchdog-job")))

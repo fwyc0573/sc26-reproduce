@@ -33,8 +33,22 @@ def modules(monkeypatch, tmp_path):
         path.chmod(0o755)
     readiness = "target_qwen_timing_replay_cpu_20261119zzdi.json"
     (task / readiness).write_bytes((timing.TASK / readiness).read_bytes())
+    original = timing.ORIGINAL
+    operands = tmp_path / "operands"
+    operands.mkdir()
+    for name in (
+        "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
+        "target_dense_operand_qualification_submission_1115fo.json", "target_dense_operand_qualification_1115fo.json",
+    ):
+        (operands / name).write_bytes((original / name).read_bytes())
+    qualification = operands / "target_dense_operand_qualification_1115fo.json"
+    synthetic = json.loads(qualification.read_text())
+    synthetic["dataloader_flags_sent"] = [1, 1, 1]
+    qualification.write_text(json.dumps(synthetic))
+    monkeypatch.setattr(timing, "ORIGINAL", operands)
     monkeypatch.setattr(timing, "CLOUD", tmp_path / "captures")
     return SimpleNamespace(prep=prep, timing=timing, task=task,
+        original=original, qualification=qualification,
         worker=importlib.import_module("run_target_dense_preparation"),
         analysis=importlib.import_module("analyze_target_dense_q6"),
         fixtures=importlib.import_module("test_target_dense_timing_matrix"))
@@ -137,6 +151,35 @@ def mutated_artifact(path, mutation):
         yield
     finally:
         path.write_bytes(original)
+
+
+@pytest.mark.parametrize("flags", [None, [], [1, 0], [1, 0, 2], [True, 0, 1]])
+def test_dense_preparation_refuses_missing_or_invalid_native_flags_before_allocation(modules, flags):
+    qualification = json.loads(modules.qualification.read_text())
+    if flags is None:
+        qualification.pop("dataloader_flags_sent")
+    else:
+        qualification["dataloader_flags_sent"] = flags
+    modules.qualification.write_text(json.dumps(qualification))
+    with pytest.raises(ValueError, match="capture native operands again"):
+        modules.prep.prepare_plan("flags-refusal", 0, modules.task)
+    assert not list(modules.task.glob("*flags-refusal*"))
+
+
+def test_dense_preparation_reproduces_actual_historical_input_refusal(modules, monkeypatch):
+    monkeypatch.setattr(modules.timing, "ORIGINAL", modules.original)
+    with pytest.raises(ValueError, match="lacks recorded dataloader flags"):
+        modules.prep.prepare_plan("historical-refusal", 0, modules.task)
+    assert not list(modules.task.glob("*historical-refusal*"))
+
+
+def test_existing_dense_plan_rechecks_qualified_native_flags(modules):
+    plan = modules.prep.prepare_plan("flags-recheck", 0, modules.task)
+    qualification = json.loads(modules.qualification.read_text())
+    qualification.pop("dataloader_flags_sent")
+    modules.qualification.write_text(json.dumps(qualification))
+    with pytest.raises(ValueError, match="lacks recorded dataloader flags"):
+        modules.prep.check_plan(plan)
 
 
 def test_fresh_plans_reuse_actual_commands_operands_and_source_closure(modules):
