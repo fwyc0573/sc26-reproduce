@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Fresh Dense producer/consumer verified and pushed on isolated branch; actual4-H800native owner created; TP wrapperFAIL/content audit remain distinct. |
 | 2026-12-07 | Replaced stale missing-os status with actual Dense failure, verified CPU flags refusal and fresh-input recovery prerequisites; criteria unchanged. |
 | 2026-12-07 | Published independently verified shared CODE candidate atc8738a4; retained Ticket10producer defect, formal inputs/bounds/numerical gates as open. |
 | 2026-12-07 | Published the reviewed two-phase migration slice; historical evidence is not promoted. |
@@ -26,3 +27,6 @@ CPU implementation is an intermediate milestone. Historical dense timing PASS do
 
 
 Shared CODE candidate publication: `c8738a4296be5d992ffdc2c4637fa18fb03157aa`, adopted after `review_2026-12-07_phase_m_source_candidate.md` verified19/19changed component hashes and supporting capture/simulator evidence. This is criterion5only; the ticket remainsin-progress. Ticket10's former missing-os-import producer defect was fixed and its three CLI branches verified at aedc45f. The later actual Dense rank0 preparation failed before training on missing native dataloader flags; CPU preflight now refuses those old inputs, with24/24stable-source regressions. Fresh native capture, real qualification and same-input planner/child binding remain open. Native executor mount consistency is independently reviewed separately; no unchanged-input Dense retry is allowed. Neither this milestone nor candidate source identity supplies formal input qualification,bounds,numerical acceptance,wholeB.4completion orMG.
+
+
+Fresh Dense recovery source and same-input consumer binding passed focused CPU/SDK checks and independent review on isolated branch trace-fidelity-dense-inputs at032ce96, already pushed. Original launcher89068created exp-1207-155550-430928/4H800 with1848sourcepins; last personalAPIreadback isStarting/ContainerCreating, no native result yet. The source remains isolated while original consumers run. TP refresh child emitted120rank-step qualification completion but originalwrapperexited1; exact independent content/RCA review is pending, with no fresh release asserted. Expert content-only operational route is supported by the existing diagnostic adapter. All formal bounds and numerical criteria remain open.

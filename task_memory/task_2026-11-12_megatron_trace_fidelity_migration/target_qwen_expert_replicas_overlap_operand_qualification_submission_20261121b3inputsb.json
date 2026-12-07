@@ -3374,6 +3374,102 @@
   "excluded_nodes": [],
   "workers": 1,
   "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
-  "freeze_released": false,
-  "name": "exp-1207-153626-203347"
+  "freeze_released": true,
+  "name": "exp-1207-153626-203347",
+  "owner_exit_code": 0,
+  "source_hashes_unchanged": true,
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1207-153626-203347-cfcd2084",
+        "uid": "e66215e2-76cf-42d5-adb3-e3ec30b522f4",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:36:27Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:57:35Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:57:35Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:36:27Z"
+            }
+          ],
+          "hostIP": "10.130.20.140",
+          "podIP": "10.130.20.140",
+          "podIPs": [
+            {
+              "ip": "10.130.20.140"
+            }
+          ],
+          "startTime": "2026-12-07T07:36:27Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-12-07T07:36:30Z",
+                  "finishedAt": "2026-12-07T07:57:35Z",
+                  "containerID": "containerd://8b2209a1037511f7d4ae9717247866e2da70c5b38bddc97f089169410040ec59"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://8b2209a1037511f7d4ae9717247866e2da70c5b38bddc97f089169410040ec59",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "cpu-0122.host.platform.basemind.com",
+          "finishTimestamp": "2026-12-07T07:57:36Z"
+        }
+      }
+    ],
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "source_release_evidence": {
+    "name": "exp-1207-153626-203347",
+    "uid": "82babf76-1e3a-4cf4-8769-d7a4f9eb4481",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1858,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  }
 }
