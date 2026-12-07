@@ -1,0 +1,210 @@
+{
+  "created_at": "2026-12-07T05:36:50.000338+00:00",
+  "scope": "historical_dense_overlap_formal5_native_launch_attribution_diagnostic",
+  "formal_timing_fidelity": false,
+  "accepted_policy": false,
+  "case": "dense_overlap",
+  "capture_kind": "native",
+  "resources": {
+    "cpu": 4,
+    "gpu": 0,
+    "mem_gb": 64,
+    "replica": 1,
+    "positive_tags": []
+  },
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "mounts": [
+    "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+  ],
+  "source_mount": "/data/ycfeng",
+  "analysis_integration": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity",
+  "analysis_source_origin": [
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py",
+      "sha256": "4b949e6a0ae06506c1a0f6f1ea60001786db22f1a0b0989a5492848afc81ae2f"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+      "sha256": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_controls.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_controls.py",
+      "sha256": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+      "sha256": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+      "sha256": "c9c9ced4a66bcbf7353d369848902c8df24aef8219e7ca0b8ec8247d9cba7852"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/build_active_compute_trace.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/build_active_compute_trace.py",
+      "sha256": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+      "sha256": "5db10b6b96b7485f9ec81993b47bc040f476b8ee7de2aae7ae5b555c8f078452"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py",
+      "sha256": "6507c5923f921d7b2968b1d1402ff56a59015b965926e7207dfc4480a93a28c5"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+      "sha256": "7a3b307bd5770ed360480465c3aa0ebbf76f3807ed0b9201eb3b75398f65710e"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_q6.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_q6.py",
+      "sha256": "53606b4040754688343378c7cdf1aa55ee4649490a6dadb58f4e0cf8011853b8"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_residuals.py",
+      "sha256": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+      "sha256": "96a7113cd107501c4edc91c12dc228eab72369e6d9f0e4e2d84681cd708e6b43"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_cases.py",
+      "sha256": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_release.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_release.py",
+      "sha256": "7598e9cedf6ca4b1652232fe56989621876b38ae0fb0cd79c67598431398d54a"
+    },
+    {
+      "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/performance/analyze_nsys_cmd_kernel_breakdown.py",
+      "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/performance/analyze_nsys_cmd_kernel_breakdown.py",
+      "sha256": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de"
+    }
+  ],
+  "python": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "worker": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/worker.py",
+  "source_sha256": {
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py": "4b949e6a0ae06506c1a0f6f1ea60001786db22f1a0b0989a5492848afc81ae2f",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "c9c9ced4a66bcbf7353d369848902c8df24aef8219e7ca0b8ec8247d9cba7852",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/compare_old_dense_simulation.py": "5db10b6b96b7485f9ec81993b47bc040f476b8ee7de2aae7ae5b555c8f078452",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py": "6507c5923f921d7b2968b1d1402ff56a59015b965926e7207dfc4480a93a28c5",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/run_old_dense_native_controls.py": "7a3b307bd5770ed360480465c3aa0ebbf76f3807ed0b9201eb3b75398f65710e",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_q6.py": "53606b4040754688343378c7cdf1aa55ee4649490a6dadb58f4e0cf8011853b8",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_residuals.py": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "96a7113cd107501c4edc91c12dc228eab72369e6d9f0e4e2d84681cd708e6b43",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_cases.py": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_release.py": "7598e9cedf6ca4b1652232fe56989621876b38ae0fb0cd79c67598431398d54a",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/performance/analyze_nsys_cmd_kernel_breakdown.py": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_submission_20261121b3formal5.json": "72d30db5ff609f76ba1826f07b0856410df173a7c84f09c62d83587c46004810",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_business_20261121b3formal5.json": "d586e13add65262fd518591e3efa5de4af7cf83b68d5164353dce8698e3d8d98",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_verified_20261121b3formal5.json": "9b56ec179e0ed05f228ef7d1def5c3812247f3341240e771cf89ac71dd12fcbf",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/worker.py": "65a97d929d020a6406909655ee9d2fd2234d935f1a8b8f6b9631f6aa1403a594",
+    "/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12": "202c17d1671602a4ef1d43e9b2fdbef0769443f37bf5e51f6b603e0b2c27d9d8",
+    "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/launch_cpu.py": "566ee5fd228df019d2d07c48f995d9a485de7b1fb7e0b1445fa1126ba0b2934d"
+  },
+  "cloud_task_root": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112",
+  "profiles": [
+    {
+      "repetition": 0,
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition0_nvtx.nsys-rep",
+      "database": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition0_nvtx.sqlite",
+      "stat": {
+        "size": 83822179,
+        "mtime_ns": 1795600307428235737
+      },
+      "ssh_database_exists": false
+    },
+    {
+      "repetition": 1,
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition1_nvtx.nsys-rep",
+      "database": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition1_nvtx.sqlite",
+      "stat": {
+        "size": 83505601,
+        "mtime_ns": 1795600385904202042
+      },
+      "ssh_database_exists": false
+    },
+    {
+      "repetition": 2,
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition2_nvtx.nsys-rep",
+      "database": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_timing_20261121b3formal5/repetition2_nvtx.sqlite",
+      "stat": {
+        "size": 83441719,
+        "mtime_ns": 1795600454505085382
+      },
+      "ssh_database_exists": false
+    }
+  ],
+  "historical_identity": {
+    "marker": "20261121b3formal5",
+    "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+    "original_source_checkout": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions",
+    "producer_job": "exp-1125-172619-975101",
+    "records": [
+      {
+        "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_overlap_native_timing_submission_20261121b3formal5.json",
+        "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_submission_20261121b3formal5.json",
+        "sha256": "72d30db5ff609f76ba1826f07b0856410df173a7c84f09c62d83587c46004810"
+      },
+      {
+        "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_overlap_native_timing_business_20261121b3formal5.json",
+        "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_business_20261121b3formal5.json",
+        "sha256": "d586e13add65262fd518591e3efa5de4af7cf83b68d5164353dce8698e3d8d98"
+      },
+      {
+        "original": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_overlap_native_timing_verified_20261121b3formal5.json",
+        "snapshot": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_verified_20261121b3formal5.json",
+        "sha256": "9b56ec179e0ed05f228ef7d1def5c3812247f3341240e771cf89ac71dd12fcbf"
+      }
+    ],
+    "source_identity": "Preserve original receipt source_sha256; diagnostic analyzer snapshot is a separate identity, not a rebinding of capture sources."
+  },
+  "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/ticket10_residual_formal5_native_20261207cpu1",
+  "local_summary": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/summary.json",
+  "worker_temporary_directory": "/workspace/tmp/ticket10-residual-formal5-native-20261207cpu1",
+  "formal_protocol": {
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "repetitions": 3,
+    "all_ranks": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "provenance_warmup_steps": 0,
+  "stat_observed_utc": "2026-12-07T05:36:10.809464+00:00",
+  "marker": "20261207cpu1",
+  "cpu": 4,
+  "memory_gb": 64,
+  "plan_path": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/cpu_plan.json",
+  "receipt_path": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/submission_20261207cpu1.json",
+  "launcher": "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/launch_cpu.py",
+  "historical_snapshot": true,
+  "historical_source_validation": "Verify the retained receipt/business/verified bytes only. Original capture source_sha256 remains historical; current paths need not match those old pins. No current formal-source qualification is claimed.",
+  "worker_command": [
+    "bash",
+    "-lc",
+    "set -euo pipefail\nexport CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 SIMULATOR_HARDWARE_TYPE=H800_SXM\nexport OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1\nexport PYTHONPATH=/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TMPDIR=/workspace/tmp/ticket10-residual-formal5-native-20261207cpu1\nmkdir -p \"$TMPDIR\"\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -B -u /data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/worker.py --plan /data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/cpu_plan.json"
+  ]
+}

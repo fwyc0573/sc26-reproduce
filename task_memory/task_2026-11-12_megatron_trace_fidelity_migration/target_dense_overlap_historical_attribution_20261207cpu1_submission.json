@@ -1,0 +1,134 @@
+{
+  "created_at": "2026-12-07T05:45:42.685273+00:00",
+  "case": "dense_overlap",
+  "marker": "20261207cpu1",
+  "gpu": 0,
+  "cpu": 4,
+  "memory_gb": 64,
+  "plan_path": "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/cpu_plan.json",
+  "plan_sha256": "1b1d80e020fb8e55427a20039cab4b3f3cd04e3486c7e6bbbc8358279742271e",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "charged_group": "codesign",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "source_sha256": {
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py": "4b949e6a0ae06506c1a0f6f1ea60001786db22f1a0b0989a5492848afc81ae2f",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_controls.py": "f8c9523cecf3166b6077b53a0035e3d2e5b518cf38b09a081896dd6151cd5c18",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "c9c9ced4a66bcbf7353d369848902c8df24aef8219e7ca0b8ec8247d9cba7852",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/compare_old_dense_simulation.py": "5db10b6b96b7485f9ec81993b47bc040f476b8ee7de2aae7ae5b555c8f078452",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py": "6507c5923f921d7b2968b1d1402ff56a59015b965926e7207dfc4480a93a28c5",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/run_old_dense_native_controls.py": "7a3b307bd5770ed360480465c3aa0ebbf76f3807ed0b9201eb3b75398f65710e",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_q6.py": "53606b4040754688343378c7cdf1aa55ee4649490a6dadb58f4e0cf8011853b8",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_residuals.py": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "96a7113cd107501c4edc91c12dc228eab72369e6d9f0e4e2d84681cd708e6b43",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_cases.py": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/integration/megatron_fidelity/target_timing_release.py": "7598e9cedf6ca4b1652232fe56989621876b38ae0fb0cd79c67598431398d54a",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/analysis_source/tests/performance/analyze_nsys_cmd_kernel_breakdown.py": "eeaf69c0e78c58c0b1fa53b4793dda03e78516a86c2e0bf04c7151b253e062de",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_submission_20261121b3formal5.json": "72d30db5ff609f76ba1826f07b0856410df173a7c84f09c62d83587c46004810",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_business_20261121b3formal5.json": "d586e13add65262fd518591e3efa5de4af7cf83b68d5164353dce8698e3d8d98",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/historical_identity/target_dense_overlap_native_timing_verified_20261121b3formal5.json": "9b56ec179e0ed05f228ef7d1def5c3812247f3341240e771cf89ac71dd12fcbf",
+    "/data/ycfeng/tmp/ticket10-residual-formal5-native-20261207/worker.py": "65a97d929d020a6406909655ee9d2fd2234d935f1a8b8f6b9631f6aa1403a594",
+    "/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12": "202c17d1671602a4ef1d43e9b2fdbef0769443f37bf5e51f6b603e0b2c27d9d8",
+    "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/launch_cpu.py": "566ee5fd228df019d2d07c48f995d9a485de7b1fb7e0b1445fa1126ba0b2934d"
+  },
+  "freeze_released": true,
+  "scope": "historical_dense_overlap_formal5_native_launch_attribution_diagnostic",
+  "formal_accuracy_passed": false,
+  "name": "exp-1207-134542-687931",
+  "uid": "6fda9463-b598-4294-92ee-1ce569540daa",
+  "creator": "i-fengyicheng",
+  "initial_phase": "Pending",
+  "actual_image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "actual_resources": {
+    "limits": {
+      "cpu": "4",
+      "memory": "64000Mi",
+      "nvidia.com/gpu": "0"
+    },
+    "requests": {
+      "cpu": "4",
+      "memory": "64000Mi",
+      "nvidia.com/gpu": "0"
+    }
+  },
+  "actual_local_nfs": [
+    "100.96.128.195:/data/ycfeng:/data/ycfeng"
+  ],
+  "initial_replicas": [],
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1207-134542-687931-cfcd2084",
+        "uid": "a64d5eb3-f77d-4d1d-b5ad-f8e72c121800",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:45:44Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:49:52Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:49:52Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:45:44Z"
+            }
+          ],
+          "hostIP": "10.191.5.40",
+          "podIP": "10.191.5.40",
+          "podIPs": [
+            {
+              "ip": "10.191.5.40"
+            }
+          ],
+          "startTime": "2026-12-07T05:45:44Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-12-07T05:45:45Z",
+                  "finishedAt": "2026-12-07T05:49:51Z",
+                  "containerID": "containerd://efecfb33500c0996874d00a630a7af3397a4966784e70342dec95d716ce120b1"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://efecfb33500c0996874d00a630a7af3397a4966784e70342dec95d716ce120b1",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0084.host.platform.shaipower.com",
+          "finishTimestamp": "2026-12-07T05:49:53Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": true
+}
