@@ -1,0 +1,50 @@
+{
+  "observed_at": "2026-12-07T07:29:32.748646+00:00",
+  "platform_observed_at": "2026-12-07T07:26:35.491454+00:00",
+  "name": "exp-1207-152429-354250",
+  "uid": "74b5a064-0ba2-413d-ba83-1245c3cd7f5e",
+  "creator": "i-fengyicheng",
+  "phase": "Running",
+  "worker_node": "gpu-h800-0346.host.platform.shaipower.com",
+  "restart_count": 0,
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "resources": {
+    "limits": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    },
+    "requests": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    }
+  },
+  "local_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "serialized_cloud_mounts": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+  "queue": "codesign-default",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-25471ff1-887e-f016-0f13-ec8ed04ff4d8)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-a8e8506a-4aeb-b7ce-1fa4-ecf1af6d9c92)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-fcfb3306-0531-fdb4-7758-95949804ce8f)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-1c37940d-5e71-90a1-fe42-ae624ec39abb)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-10bfb214-053a-5895-a570-6de396d4637c)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-bbb89d9f-7acc-83b8-2f36-a3d9d63940db)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-e00ea958-cb93-73f0-a74d-21f83686dd17)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-1f33de71-8758-076b-3908-b09a2ca52508)"
+  ],
+  "worker_python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "worker_torch": "2.11.0+cu130",
+  "business_execution_completed": false,
+  "business_qualified_native_operands": false,
+  "cloud_business_sha256_at_observation": "c7d31b88ce1253fe3d171eea6d052b88a30f28db65170fea65337bed7a4d7bdf",
+  "latest_iteration_lines": [
+    " [2026-12-07 07:29:00.710532] iteration        7/      15 | consumed samples:          224 | elapsed time per iteration (ms): 26674.5 | learning rate: 7.801613E-05 | global batch size:    32 | lm loss: 1.043931E+01 | load_balancing_loss: 2.040278E+00 | loss scale: 1.0 | grad norm: 6.500 | number of skipped iterations:   0 | number of nan iterations:   0 |",
+    " [2026-12-07 07:29:24.907842] iteration        8/      15 | consumed samples:          256 | elapsed time per iteration (ms): 24196.7 | learning rate: 6.600000E-05 | global batch size:    32 | lm loss: 1.005352E+01 | load_balancing_loss: 2.064516E+00 | loss scale: 1.0 | grad norm: 5.215 | number of skipped iterations:   0 | number of nan iterations:   0 |"
+  ],
+  "native_log_snapshot": "/data/ycfeng/tmp/ticket10-overlap-native-live-20261207/native-latest.log",
+  "source_count": 1848,
+  "freeze_released": false,
+  "formal_timing_fidelity": false,
+  "scope": "Native operand acquisition in progress; no timing acceptance"
+}

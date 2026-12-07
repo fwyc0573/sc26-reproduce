@@ -10680,3 +10680,10 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Observed09:** exact personalPythonAPI readback at15:23HKT shows exp-1207-133011-221429 stillRunning/restart0,0GPU/16CPU; TP completion is not yet established. Preserve the original broad-source wrapper verdict. Dense consumer binding and native-entry candidates may be prepared in disjoint scratch without changing live production pins.
 - **Completed cleanup:** both completedDenseflags fixture trees removed;116,064,256allocated bytes released, observedavailable delta115,318,784bytes.113unreadableprocFD directories limit reference observation. Original failure and final24PASS logs/JUnit, active launchers and all input/evidence identities remain retained. Exactreceipt and command are appended to the existing scratch-cleanup report.
 - **Route:** continue actual09/10producers and same-input replay prerequisites; no more mount/residual test expansion after the verified fixes. Formalbounds remain0/128;5/10/3and5%/10%unchanged.
+
+
+### 2026-12-07 — Actual Qwen overlap native worker Running
+
+- **In-progress10:** existingadmission completed and created exp-1207-152429-354250/UID74b5a064-0ba2-413d-ba83-1245c3cd7f5e at15:24:29HKT. ExactpersonalAPI readback confirms i-fengyicheng, codesign-default,8H800/64CPU, approvedimage and current-machineNFS100.96.128.195:/data/ycfeng:/data/ycfeng. Actualnative business lists8distinctH800UUIDs on gpu-h800-0346,Python3.12.13/Torch2.11.0+cu130. Both declaredSDKmounts matchserialization.
+- **Observed10:** nativeiteration8/15 at15:29:24HKT, loss10.05352/gradnorm5.215/skip0/nan0; fullbusiness/release not yet complete. Diagnostic iterationelapsed is notformalperformance. Keep74583and1848sourcepins; no repeated submission, stop orsourceedit.
+- **Parallel09:** Denseproducer andsame-inputconsumer candidates prepared only inscratch; independentcandidate review isbounded torealbinding/pilotcompatibility. TP0GPUownercontinues. ExistingexpertwrapperFAIL/content-only disposition remains unchanged.
