@@ -1735,7 +1735,7 @@
     "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/launch_cpu.py": "566ee5fd228df019d2d07c48f995d9a485de7b1fb7e0b1445fa1126ba0b2934d",
     "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/worker.py": "a913ac6d5f84c0b4a830c2e304e4e1b527d981511a11ceaf234219799c6e3bc1"
   },
-  "freeze_released": false,
+  "freeze_released": true,
   "scope": "CPU requalification of original immutable target Qwen operands; not GPU or timing acceptance",
   "formal_accuracy_passed": false,
   "name": "exp-1207-133011-221429",
@@ -1758,5 +1758,79 @@
   "actual_local_nfs": [
     "100.96.128.195:/data/ycfeng:/data/ycfeng"
   ],
-  "initial_replicas": []
+  "initial_replicas": [],
+  "terminal": {
+    "phase": "Failed",
+    "replicas": [
+      {
+        "name": "exp-1207-133011-221429-cfcd2084",
+        "uid": "2c359a5a-6b99-4fb5-882f-2f362b1c8e07",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:30:17Z"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:45:09Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T07:45:09Z",
+              "reason": "PodFailed"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T05:30:17Z"
+            }
+          ],
+          "hostIP": "10.191.5.40",
+          "podIP": "10.191.5.40",
+          "podIPs": [
+            {
+              "ip": "10.191.5.40"
+            }
+          ],
+          "startTime": "2026-12-07T05:30:17Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 1,
+                  "reason": "Error",
+                  "message": "user command: exit status 1",
+                  "startedAt": "2026-12-07T05:34:55Z",
+                  "finishedAt": "2026-12-07T07:45:08Z",
+                  "containerID": "containerd://43c427a99bd752845a7ba749fc4de9a1782406613b03fd0f78b755725f0d0610"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://43c427a99bd752845a7ba749fc4de9a1782406613b03fd0f78b755725f0d0610",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Failed",
+          "nodeName": "gpu-h800-0084.host.platform.shaipower.com",
+          "finishTimestamp": "2026-12-07T07:45:11Z"
+        }
+      }
+    ]
+  },
+  "source_hashes_unchanged": false
 }

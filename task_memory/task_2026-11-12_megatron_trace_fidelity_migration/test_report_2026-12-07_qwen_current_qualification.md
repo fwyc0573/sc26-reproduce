@@ -4,11 +4,12 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Both completedchildreports independently pass37/37contentchecks; originalexpertandTPwrapperFAILs remain, with exactTPRCA and successfulcontent-only diagnostic route kept separate. |
 | 2026-12-07 | Launched two current-source CPU qualifications of unchanged original Qwen operands; recorded preflight, exact input hashes, resource/mount identity and live-state limits. |
 
 ## Result and scope
 
-Two new CPU-only qualification jobs are submitted. At 2026-12-07 13:30:55–56 HKT, expert_replicas is Running and tensor_parallel is Starting with a node assigned. Neither has a final qualification verdict yet. The B.4 GPU job remains Starting and unbound. No GPU was allocated for this qualification work.
+Latest result: both child CPU qualification reports completed and independently pass37/37 content checks. Both original wrapper/platform results remain Failed/exit1 because their broad source maps changed outside the inspected actual qualifier closure. Disposition is QUALIFIED_CONTENT_ONLY, fresh_qualification_release_asserted=false. This does not replace either original FAIL or establish timing fidelity. Earlier running-state observations below are historical. B.4 functional/offline smoke subsequently completed as Ticket11, with formal_timing_fidelity=false. These CPU qualification jobs allocated no GPUs.
 
 The old Qwen qualification reports pin three source files that have changed at their original paths. They are retained unchanged. The current qualifier fully rechecks original initialization, pipeline, MoE, parallel collectives and reduction operands before publishing a new report. This is CPU content verification, not native GPU recapture or numerical fidelity acceptance. The wrapper checks actual original business bytes before invoking the existing qualifier, and checks its frozen current source before and after execution.
 
@@ -120,3 +121,14 @@ Exact executed command after the documented personal rjob_env.sh initialization,
 ```
 
 Collector exit1 means incomplete query coverage; it does not change the independently observed child/content or wrapper verdicts. Selected exact-object evidence is target_qwen_expert_replicas_qualification_20261207m1qualification1_rca.json. Raw responses remain in the named scratch directory.
+
+
+## Tensor-parallel terminal content audit and RCA
+
+**QUALIFIED_CONTENT_ONLY —37/37 independent checks PASS; original wrapper FAIL preserved.** Owner exp-1207-133011-221429/UID3694cc34-3a61-434c-a2e7-ab338868b675, replica exp-1207-133011-221429-cfcd2084/UID2c359a5a-6b99-4fb5-882f-2f362b1c8e07. Container exit1/restart0 at15:45:08HKT; original launcher56149 later returned1. Child exit0 published complete qualification. RCA establishes the wrapper post-child source check as the application exit cause. Six of eight platform queries returned; both audits timed out once, without retry. Manual-stop actor/reason remain UNKNOWN; creator is not substituted for either.
+
+Actual content:8 initialization states,120 rank-steps,960 pipeline operands,120 MoE snapshots/5,760 records,107,640 parallel outputs and3,993 group reductions expanding to8,236 member-rank calls. Complete rank/step/ordinal grids and source binding were checked. Actual qualifier closure15/15 and nested pins match. The original1,723-pin broad map remains failed, with six changed files outside the inspected non-overlap execution closure. No reseal, qualification rerun, stop or relaunch occurred.
+
+Exact qualification SHA256: `6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10` (30,694,776 bytes). Wrapper business SHA: `bc1b4877c39471c0cdfe493a364791c801f0aa9dd0ee49c50bf0372b8cce332b`. Native business SHA: `04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c`. Independent cloud/local hashes match, with stable before/after stats. Preserve the large qualification JSON locally/cloud; publish the compact disposition and RCA.
+
+See review_2026-12-07_tensor_parallel_qualification_content.md for all37 checks, exact commands and content limits. See test_report_2026-12-07_qwen_tensor_parallel_qualification_failure_rca.md for the application timeline and platform query coverage. The existing diagnostic adapter can bind this fresh report directly while preserving the original successful owner provenance and fresh release=false. Automatic admission, strict execution and formal gates still apply; the ordinary formal planner has not passed. No predicted/actual simulation pair exists, so absolute/relative error is not applicable.

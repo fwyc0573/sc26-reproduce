@@ -1,0 +1,556 @@
+{
+  "at_utc": "2026-12-07T08:01:05.396410+00:00",
+  "scope": "Exact-object TP CPU qualification failure RCA only; independent content audit belongs to Gauss.",
+  "job": {
+    "kind": "RJob",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1207-133011-221429",
+      "uid": "3694cc34-3a61-434c-a2e7-ab338868b675",
+      "creationTimestamp": "2026-12-07T05:30:11Z",
+      "deletionTimestamp": null,
+      "ownerReferences": null
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {
+      "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+    },
+    "stop_spec": {
+      "stopTimestamp": "2026-12-07T07:45:12Z"
+    },
+    "status": {
+      "phase": "Failed",
+      "reason": "RJobFailed",
+      "message": "Tasks with failed status: [default]",
+      "taskStatuses": {
+        "default": {
+          "failed": 1,
+          "taskStage": "stepmind-task-stage-1"
+        }
+      },
+      "finishTime": "2026-12-07T07:45:12Z",
+      "taskStage": "stepmind-task-stage-1"
+    }
+  },
+  "replica": {
+    "kind": "Replica",
+    "apiVersion": "rjob.brainpp.cn/v1alpha1",
+    "metadata": {
+      "name": "exp-1207-133011-221429-cfcd2084",
+      "uid": "2c359a5a-6b99-4fb5-882f-2f362b1c8e07",
+      "creationTimestamp": "2026-12-07T05:30:17Z",
+      "deletionTimestamp": null,
+      "ownerReferences": [
+        {
+          "apiVersion": "rjob.brainpp.cn/v1alpha1",
+          "kind": "RJob",
+          "name": "exp-1207-133011-221429",
+          "uid": "3694cc34-3a61-434c-a2e7-ab338868b675",
+          "controller": true,
+          "blockOwnerDeletion": true
+        }
+      ]
+    },
+    "creator": "i-fengyicheng",
+    "preemptible": "no",
+    "quota_group": "codesign",
+    "stop_annotations": {},
+    "stop_spec": {},
+    "status": {
+      "conditions": [
+        {
+          "type": "Initialized",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T05:30:17Z"
+        },
+        {
+          "type": "Ready",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T07:45:09Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "ContainersReady",
+          "status": "False",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T07:45:09Z",
+          "reason": "PodFailed"
+        },
+        {
+          "type": "PodScheduled",
+          "status": "True",
+          "lastProbeTime": null,
+          "lastTransitionTime": "2026-12-07T05:30:17Z"
+        }
+      ],
+      "hostIP": "10.191.5.40",
+      "podIP": "10.191.5.40",
+      "podIPs": [
+        {
+          "ip": "10.191.5.40"
+        }
+      ],
+      "startTime": "2026-12-07T05:30:17Z",
+      "containerStatuses": [
+        {
+          "name": "default",
+          "state": {
+            "terminated": {
+              "exitCode": 1,
+              "reason": "Error",
+              "message": "user command: exit status 1",
+              "startedAt": "2026-12-07T05:34:55Z",
+              "finishedAt": "2026-12-07T07:45:08Z",
+              "containerID": "containerd://43c427a99bd752845a7ba749fc4de9a1782406613b03fd0f78b755725f0d0610"
+            }
+          },
+          "lastState": {},
+          "ready": false,
+          "restartCount": 0,
+          "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+          "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "containerID": "containerd://43c427a99bd752845a7ba749fc4de9a1782406613b03fd0f78b755725f0d0610",
+          "started": false
+        }
+      ],
+      "qosClass": "Guaranteed",
+      "phase": "Failed",
+      "nodeName": "gpu-h800-0084.host.platform.shaipower.com",
+      "finishTimestamp": "2026-12-07T07:45:11Z"
+    }
+  },
+  "initiating_cause": "The successful child was followed by a failed original broad-source hash gate in worker.py:34-40. The wrapper deliberately returned 1 because source_hashes_unchanged=false.",
+  "original_platform_verdict": "Failed",
+  "original_wrapper_verdict": "FAIL",
+  "direct_evidence": {
+    "child_returncode": 0,
+    "child_report_passed": true,
+    "child_report_execution_completed": true,
+    "wrapper_passed": false,
+    "wrapper_execution_completed": false,
+    "source_hashes_unchanged": false,
+    "qualification_sha256": "6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10",
+    "local_qualification_sha256": "6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10",
+    "worker_path": "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/worker.py",
+    "worker_sha256": "a913ac6d5f84c0b4a830c2e304e4e1b527d981511a11ceaf234219799c6e3bc1",
+    "worker_gate_lines": [
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "child_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py",
+    "child_path_sha256": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+    "child_reported_counts": {
+      "reported_ranks": 8,
+      "reported_steps": 15,
+      "reported_total_rank_steps": 120,
+      "initial_state_rows": 8,
+      "pipeline_rows": 960,
+      "moe_rows": 120,
+      "parallel_rows": 107640,
+      "reduction_rows": 3993
+    }
+  },
+  "native_binding": {
+    "evidence": {
+      "local_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_native_work_business_20261118r.json",
+      "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/business.json",
+      "sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c"
+    },
+    "local_native_business_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+    "child_native_business_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+    "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+    "interpretation": "Wrapper entry checked cloud native business; successful child recorded the same native business hash. Local original business also matches. This RCA did not reread cloud tensors or rerun native work.",
+    "historical_native_source_closure_resealed": false
+  },
+  "source_closure": {
+    "original_plan_pins": 1723,
+    "current_matching": 1717,
+    "current_mismatching": 6,
+    "mismatches": [
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_dense_timing.py",
+        "expected": "72d7607536fc1bfcdf5b23a230ab6be724a72c4b1888018d8534b920117d74ba",
+        "current": "5ed49b7a261858b5608da6870e67c0f4b129fe27ec336a54c2b7ab063b5d7221",
+        "matches": false,
+        "mtime_ns": 1796626631869982150,
+        "mtime_utc": "2026-12-07T06:57:11.869982+00:00"
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_native_timing.py",
+        "expected": "ca4f76d149551b0f76693bf43b15cc18057d3213c7d863333f4f7d7005112beb",
+        "current": "0a5bf705b514de1cf234dc29876b6869a370472d0b1c1969d3dcb9d123b284a1",
+        "matches": false,
+        "mtime_ns": 1796626793290147279,
+        "mtime_utc": "2026-12-07T06:59:53.290147+00:00"
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
+        "expected": "871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8",
+        "current": "fd3eb5b8375de4244542325f261308c39822fc60fc003e2d9359caf10ed8299a",
+        "matches": false,
+        "mtime_ns": 1796625947545802596,
+        "mtime_utc": "2026-12-07T06:45:47.545803+00:00"
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+        "expected": "cbd17e53561ab57894d61bec7e1263827f0f2807054e367b12b48e718b9a7e71",
+        "current": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87",
+        "matches": false,
+        "mtime_ns": 1796627000286315976,
+        "mtime_utc": "2026-12-07T07:03:20.286316+00:00"
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
+        "expected": "8288ab524fef4c949e59da8991628c8937d9e2dd36d4f92a70a35723bdc5fb0e",
+        "current": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e",
+        "matches": false,
+        "mtime_ns": 1796627096490382252,
+        "mtime_utc": "2026-12-07T07:04:56.490382+00:00"
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+        "expected": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+        "current": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b",
+        "matches": false,
+        "mtime_ns": 1796627676894687247,
+        "mtime_utc": "2026-12-07T07:14:36.894687+00:00"
+      }
+    ],
+    "source_maps_equal": {
+      "plan_receipt": true,
+      "plan_business": true
+    },
+    "outer_writer_pins": [
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py",
+        "expected": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "current": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "matches": true,
+        "plan_expected": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "matches_plan": true
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+        "expected": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "current": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "matches": true,
+        "plan_expected": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "matches_plan": true
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+        "expected": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "current": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "matches": true,
+        "plan_expected": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "matches_plan": true
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/parallel_collective_replay.py",
+        "expected": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "current": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "matches": true,
+        "plan_expected": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "matches_plan": true
+      }
+    ],
+    "reached_repository_module_count": 10,
+    "reached_repository_modules": [
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+        "expected": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+        "current": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+        "matches": true,
+        "plan_expected": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+        "expected": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+        "current": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+        "matches": true,
+        "plan_expected": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+        "expected": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "current": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "matches": true,
+        "plan_expected": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/parallel_collective_replay.py",
+        "expected": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "current": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "matches": true,
+        "plan_expected": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+        "expected": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "current": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "matches": true,
+        "plan_expected": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py",
+        "expected": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "current": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "matches": true,
+        "plan_expected": "b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py",
+        "expected": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+        "current": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+        "matches": true,
+        "plan_expected": "beab8c25bc93f4de74d6063531032acfe86ec81ae98f665a55fa6aadc309ddde",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py",
+        "expected": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+        "current": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+        "matches": true,
+        "plan_expected": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py",
+        "expected": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+        "current": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+        "matches": true,
+        "plan_expected": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+        "excluded_from_tp_execution_closure": false
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/tensor_difference.py",
+        "expected": "fcf133c16e4ad50286fa64d6a9480715a970136f47af1f3ba3ce39f4006c530f",
+        "current": "fcf133c16e4ad50286fa64d6a9480715a970136f47af1f3ba3ce39f4006c530f",
+        "matches": true,
+        "plan_expected": "fcf133c16e4ad50286fa64d6a9480715a970136f47af1f3ba3ce39f4006c530f",
+        "excluded_from_tp_execution_closure": false
+      }
+    ],
+    "retained_reference": {
+      "path": "/data/ycfeng/tmp/phase-m-qualifier-closure-before-fixes-20261207.json",
+      "sha256": "ed54e18c36d882d7b96f409c46865351b0f5ff8a806bde7bfab498c651e73b45",
+      "at": "2026-12-07T06:45:47.166803+00:00",
+      "matching": 15,
+      "total": 15,
+      "tp_related_subset_matching": 14,
+      "tp_related_subset_total": 14,
+      "interpretation": "Shared retained reference contains ten reached repository modules, the nested qwen replay file, worker, launcher and both original plans. Excluding the expert plan leaves fourteen TP-related entries; this is not fourteen executed modules."
+    },
+    "nested_parallel_pins": [
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/parallel_collective_replay.py",
+        "expected": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "current": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+        "matches": true,
+        "matches_plan": true
+      },
+      {
+        "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qwen_parallel_replay.py",
+        "expected": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+        "current": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+        "matches": true,
+        "matches_plan": false
+      }
+    ],
+    "nested_qwen_replay_pin_note": "qwen_parallel_replay.py is recorded by the child but is absent from the original 1723-pin plan. It matches the retained 06:45:47Z reference and nested report. It is hashed, not imported, by this qualifier. Do not claim original broad-map coverage for it.",
+    "target_megatron_plan_pins": {
+      "count": 1652,
+      "matching": 1652,
+      "mismatches": []
+    },
+    "static_path_assessment": "The six changed files are outside the executed non-overlap qualifier calls. target_timing_cases is imported but its overlap bucket-layout path is disabled. Deferred imports in Dense main/capture/replay paths are not entered by the Qwen qualifier.",
+    "limit": "Wrapper saved only the aggregate post-child gate. Six per-file deltas are the current 07:58:05Z reconstruction; mtimes precede exit but do not prove the exact per-file content at exit or uninterrupted immutability."
+  },
+  "timeline": {
+    "child_completion_marker": {
+      "timestamp": "1796629502926982000",
+      "line": "[2026-12-07T15:45:02+08:00] exp-1207-133011-221429-cfcd2084 >> TARGET_QWEN_NATIVE_INPUTS_QUALIFIED tensor_parallel 120",
+      "pod": "exp-1207-133011-221429-cfcd2084",
+      "node": "gpu-h800-0084.host.platform.shaipower.com",
+      "message": "TARGET_QWEN_NATIVE_INPUTS_QUALIFIED tensor_parallel 120"
+    },
+    "worker_result_finished_at_utc": "2026-12-07T07:45:08.909525+00:00",
+    "worker_exit_line": {
+      "timestamp": "1796629508946557000",
+      "line": "[2026-12-07T15:45:08+08:00] exp-1207-133011-221429-cfcd2084 >> ExitCode= 1",
+      "pod": "exp-1207-133011-221429-cfcd2084",
+      "node": "gpu-h800-0084.host.platform.shaipower.com",
+      "message": "ExitCode= 1"
+    },
+    "container_finished_at_utc": "2026-12-07T07:45:08Z",
+    "replica_finished_at_utc": "2026-12-07T07:45:11Z",
+    "rjob_finished_at_utc": "2026-12-07T07:45:12Z",
+    "launcher_later_cleanup_hkt": "2026-12-07T15:45:14.169+08:00",
+    "launcher_observation": "Original stdout records CPU_TERMINAL Failed/source_hashes_unchanged=false, then Waited job ended with status failed, then Job Stop. Later cleanup is not the initiating application failure. Session 56149 was not touched."
+  },
+  "incident": {
+    "start": "2026-12-07T07:44:00Z",
+    "end": "2026-12-07T07:47:00Z",
+    "rows": 298,
+    "limit": 3000,
+    "has_more": false,
+    "all_rows_match_exact_replica_node": true
+  },
+  "query_coverage": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.889386+00:00",
+      "finished_at": "2026-12-07T07:57:44.257407+00:00",
+      "count": 2,
+      "pagination_complete": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.890823+00:00",
+      "finished_at": "2026-12-07T07:57:44.020050+00:00",
+      "count": 1,
+      "pagination_complete": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.891934+00:00",
+      "finished_at": "2026-12-07T07:57:43.128809+00:00",
+      "count": 0,
+      "pagination_complete": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.892861+00:00",
+      "finished_at": "2026-12-07T07:57:43.152689+00:00",
+      "count": 0,
+      "pagination_complete": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.893503+00:00",
+      "finished_at": "2026-12-07T07:57:44.168531+00:00"
+    },
+    {
+      "query": "rjob-audit",
+      "ok": false,
+      "started_at": "2026-12-07T07:57:42.894574+00:00",
+      "finished_at": "2026-12-07T07:58:13.989586+00:00",
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=30.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "rjobs",
+          "resourceName": "exp-1207-133011-221429",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 30.0,
+        "scope": "/shai/shai-core"
+      }
+    },
+    {
+      "query": "replica-audit",
+      "ok": false,
+      "started_at": "2026-12-07T07:57:42.895634+00:00",
+      "finished_at": "2026-12-07T07:58:13.998250+00:00",
+      "error": {
+        "type": "ReadTimeout",
+        "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=30.0)"
+      },
+      "request": {
+        "method": "GET",
+        "path": "/kapi/auditlogger.kubebrain.io/api/v1alpha1/audit",
+        "parameters": {
+          "resourceType": "replicas",
+          "resourceName": "exp-1207-133011-221429-cfcd2084",
+          "projectName": "shai-core",
+          "pageType": "shai-core",
+          "page": 1,
+          "pageSize": 100
+        },
+        "timeout_seconds": 30.0,
+        "scope": "/shai/shai-core"
+      }
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true,
+      "started_at": "2026-12-07T07:57:42.896951+00:00",
+      "finished_at": "2026-12-07T07:57:44.501307+00:00",
+      "count": 0,
+      "pagination_complete": true
+    }
+  ],
+  "queries_retried": false,
+  "collector_exit_code": 1,
+  "collector_query_successes": 6,
+  "collector_query_total": 8,
+  "stop_actor": "UNKNOWN",
+  "stop_reason": "UNKNOWN",
+  "stop_request_time": "UNKNOWN",
+  "system_stop_annotation_role": "Some critical tasks failed. and stopTimestamp at platform finish are subsequent cleanup, not evidence of an initiating manual stop.",
+  "independent_content_disposition": "NOT_ASSERTED_BY_THIS_RCA; Gauss owns content verification.",
+  "fresh_qualification_release_asserted": false,
+  "formal_timing_fidelity": false,
+  "overlap_readiness_asserted": false,
+  "actionable_next_step": "Preserve the original failure. Lead may assess separately audited content using the accepted unchanged execution-closure route; original full-map source release remains unavailable. Do not reseal original pins or launch a retry merely to replace FAIL.",
+  "raw_directory": "/data/ycfeng/tmp/phase-m-qwen-qualification-20261207/tp-rca",
+  "original_artifact_hashes": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_plan.json": "5c4d08569b087b47ea35917d85e274d79ac5817f172715caa1f4c0f8c7d029b7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_submission.json": "c7dadeedc16be365a1799baf44325a61a220a14f2701c014625fb6be423e9577",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_business.json": "bc1b4877c39471c0cdfe493a364791c801f0aa9dd0ee49c50bf0372b8cce332b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1.json": "6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10"
+  },
+  "environment": {
+    "collector_python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "collector_brainpp": "2.8.6",
+    "worker_python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "child_torch": "2.11.0+cu130",
+    "child_threads": 16,
+    "child_chunk_elements": 1048576,
+    "gpu": 0,
+    "cpu": 16,
+    "memory_gb": 64,
+    "quota_group": "codesign",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "actual_local_nfs": [
+      "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    ]
+  },
+  "limits": [
+    "Both all-operation audit queries timed out after 30 seconds and were not retried; stop actor/reason/request time remain UNKNOWN.",
+    "Historical events are startup/image-pull only; both live Event lists and existing DeepScan are empty. Their limited coverage does not exclude unreturned platform events.",
+    "No positive OOM/preemption/eviction evidence in returned records; container Error/exit1, child0 and wrapper sourceFalse establish the direct application exit cause.",
+    "Incident logs cover three minutes, 298 rows below limit3000 with has_more=false; no native Pod Events, node logs, new DeepScan or wider incident was queried.",
+    "This RCA verifies local published reports and source identity. It does not independently validate tensor contents or cloud refresh publication; Gauss owns content review.",
+    "Third-party runtime libraries were not rehashed; successful child reports Python3.12.13/Torch2.11.0+cu130.",
+    "Receipt freeze_released=true is a terminal lifecycle flag, not successful source-bound qualification release."
+  ],
+  "unfinished_processes_started_by_this_rca": []
+}

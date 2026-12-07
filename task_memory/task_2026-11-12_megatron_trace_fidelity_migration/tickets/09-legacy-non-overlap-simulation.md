@@ -30,3 +30,6 @@ Shared CODE candidate publication: `c8738a4296be5d992ffdc2c4637fa18fb03157aa`, a
 
 
 Fresh Dense recovery source and same-input consumer binding passed focused CPU/SDK checks and independent review on isolated branch trace-fidelity-dense-inputs at032ce96, already pushed. Original launcher89068created exp-1207-155550-430928/4H800 with1848sourcepins; last personalAPIreadback isStarting/ContainerCreating, no native result yet. The source remains isolated while original consumers run. TP refresh child emitted120rank-step qualification completion but originalwrapperexited1; exact independent content/RCA review is pending, with no fresh release asserted. Expert content-only operational route is supported by the existing diagnostic adapter. All formal bounds and numerical criteria remain open.
+
+
+TP independent terminal audit is complete:37/37 content checks PASS, actual15-path closure unchanged, cloud/local SHA `6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10` matches. RCA confirms child exit0 and wrapper post-child source check failure; original Failed/exit1 and fresh release=false remain. The existing diagnostic adapter may consume this exact content without requalifying solely to erase the wrapper FAIL; all automatic admission and formal gates remain.

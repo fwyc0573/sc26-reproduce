@@ -23,7 +23,7 @@
 | 06 long CP1 | BLOCKED | 等待MG及本case readiness/budget。 |
 | 07 long CP2 qualification | BLOCKED | 等待MG及本case readiness/budget。 |
 | 08 long CP2 prediction | BLOCKED | 等待05b/06/07。 |
-| 09 legacy DP/EP/PP/TP | TODO | Dense fresh native4H800已Running；expert内容通过但wrapper失败；TP child完成但wrapperFAIL待audit，bounds0/128。 |
+| 09 legacy DP/EP/PP/TP | TODO | Dense fresh native4H800已Running；expert内容通过但wrapper失败；TP37/37内容通过、原wrapperFAIL保留，bounds0/128。 |
 | 10 legacy overlap | TODO | Qwen native及CPU qualification均完成120rank-steps/真实release；实际case CPU replay readiness已通过；strict diagnostic的SDKmount准备缺陷待修，正式矩阵未完成。 |
 | 11 full-size offline smoke | PASS | 独立接受四个fresh代表的实际world2sim消费；formal_timing_fidelity=false。 |
 | 12 MG/source freeze | BLOCKED | 等待09/10；11已done。 |
@@ -55,11 +55,11 @@
 **接下去的路线：**
 
 1. 10：native和CPU qualification/release已完成；独立复核完整内容。现有planner已在GPU分配前拒绝缺少case CPU readiness，原CPU机制已通过；修正diagnosticprepare遗漏SDKtenant mount并通过真实SDKchecks后，再推进strict/正式矩阵。
-2. 并行09：核实TP最终内容及原wrapperFAIL；隔离Dense fresh-native/consumer已通过独立review及CPU/SDK检查，89068已创建exp-1207-155550-430928/4H800。保持原launcher和1848pins，取得真实flags/native结果，再进行完整CPUqualification和同一输入strict；CPU prepare-only不代替它们。
+2. 并行09：TP37/37内容审查和独立RCA已完成，保留原wrapperFAIL；隔离Dense fresh-native/consumer已通过独立review及CPU/SDK检查，89068已创建exp-1207-155550-430928/4H800。保持原launcher和1848pins，取得真实flags/native结果，再进行完整CPUqualification和同一输入strict；CPU prepare-only不代替它们。
 3. 09/10：完成所有rank的strict replay和完整5/10/3误差矩阵；bounds缺失保持关闭。09/10完成后独立12/MG，再推进Phase C。
 
 ## 4. 最值得关注的 3 点
 
 1. Ticket11已done，仅功能/offline smoke；没有full-size分布式精度结论。
 2. Dense的原GPU失败不是无法解决的错误；必须真正重新采集flags并qualification，不能修改旧报告补字段。
-3. expert内容通过与wrapper失败同时成立；TP原wrapperFAIL待审；overlap CPU资格和真实release已完成，strict/正式bounds仍0/128，MG尚未达到。
+3. expert内容通过与wrapper失败同时成立；TP内容通过/原wrapperFAIL；overlap CPU资格和真实release已完成，strict/正式bounds仍0/128，MG尚未达到。
