@@ -54,3 +54,8 @@ Command: `timeout 120s systemd-run --user --scope --quiet -p MemoryMax=30G /usr/
 Removed 10566 regular files, 4975 directories and 199 symlinks; 69,328,287 logical bytes and 99,569,664 allocated regular-file bytes. Observed free space increased 101,040,128 bytes (191,110,524,928 -> 191,211,565,056); directory blocks and concurrent activity limit exact attribution.
 
 Cleanup JSON: `/data/ycfeng/tmp/cleanup_phase_m_measurement_20261207.json`. A preliminary overly broad read-only rg file lookup encountered unrelated permission warnings and was terminated; it changed no files. The guarded cleanup itself inspected only the five exact trees and observable process references. No RJob was stopped; all active launchers, original inputs, historical negative findings, source proposals and agents' working directories were retained. No extra test is needed for this filesystem-only operation.
+
+
+## Completed Ticket11 verification fixture cleanup
+
+Reused the existing guarded cleanup implementation for exactly `/data/ycfeng/tmp/ticket11-fresh-20261207/verification`, after its215checks passed in9.19s. Removed852regular files and6,512,640allocated bytes (4,025,283logical); observed free-space increase6,631,424bytes. No command-line/readable-FD/lsof references were found.113procFD directories were unreadable; this observation limit is preserved. All active launchers/inputs and real business/readbacks remain. `verification.log` remains with the actual215-pass result; no rerun is needed for filesystem-only cleanup. Exact script/result: `/data/ycfeng/tmp/cleanup_ticket11_verification_20261207.py` and same-stem `.json`.

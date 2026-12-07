@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Closed Ticket11 functional acceptance after four independent raw-artifact reviews; preserved CPU inventory drift and disclosed the supplementary AGY timeout. |
 | 2026-12-07 | Verified317b56a remote; queued first fresh B.4 job; froze Dense preparation and registered exact four-rank diagnostic budgets. |
 | 2026-12-07 | Removed completed lead validation scratch; retained published results, input provenance and active work. |
 | 2026-12-07 | Recorded647-test integration PASS, truthful full-size simulator failures and exact-task platform coverage before publication. |
@@ -10624,3 +10625,19 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **In-progress11:** Qwenrank224 exp-1207-142820-516308 submitted through existing admission,launcher99795. Keepalive. Independentactualartifactreview extends to all completed representatives.
 - **Failed09 pre-submission:** original Dense rank0launch/session87478returned1 before anyjob,finalplan,receipt orbudgetreservationcreation. ActualSDKpayload has no container.mounts; approvedcloudURI is serialized as podannotation mount.brainpp.cn/juicefs. Existing stagedvalidator compared the wrong field. LocalactualSDKreproduction confirms root cause; preparing smallestfail-closedfix in independent scratchcopy while activeCPU broadsourcefreeze remains protected. No GPU spent on the failedsubmission,no capchange or bypass.
 - **Parallel10:** existingorderedexplain_native qualifies retainedrealrank0step without countchange; unchangedsame-stage ranknegative stillfails. Preparing exactcoordinateguard and actual120-step historicalvalidation in separatecandidatecopy,without modifyingactivepinnedcodeorcallingitcurrentformalacceptance.
+
+
+### 2026-12-07 — All four fresh B.4 business results complete
+
+- **Completed11 leadactual4/4:** fourthQwenlaststage source rank224,exp-1207-142820-516308,Succeeded/exit0/restart0/released/current48+29pinsunchanged. F32/B32/loss32/update1/CMD3,2buckets; actualworld2sim completes[0,1],no pending,32microbatches. NaNfakegradient remains explicit. Final independentrawartifactreview ofbothQwen representatives precedes whole11closure.
+- **Completed cleanup:** removedonlythecompleted215-testverification fixture tree,6,512,640allocated bytes; observedfree+6,631,424. Rawbusiness/readbacks/logs/activeCPUlaunchers preserved;113unreadableprocFDlimitrecorded.
+- **Recovery review pending:** leadindependentcallpathinspection showsadmission/overlap-producer/residualmodules areoutsideactualnon-overlapCPUqualifiercalls. AGYindependentlychecks whethertheseordinaryfixesmayproceedwithoriginalbroadmanifestsandwrapperFAILpreserved. No pinnedproductionfilehasbeeneditedduringthisreview.
+
+
+### 2026-12-07 — Ticket11 independently closed; exact Phase M recovery
+
+- **Completed11:** all4fresh representatives independently accepted with0P1/P2: GPT175Bsource0/896 and Qwen3-A30Bsource0/224. Actual48/32-microbatch offlineworld2completes[0,1],no pending. Lead independently rehashed48receipt+29simulatorpins/case,allmatch. Final scope remains single_gpu_fake_capture_stage_replicated_offline_sim_smoke,formal_timing_fidelity=false; fakeInfinity/NaN and omitted source domains remain explicit. Ticket11status=done;09/10,12/MGandPhaseCremainopen.
+- **Observed CPU:** exact personalAPI snapshot14:40HKT shows both0GPUqualificationownersRunning/restart0; no completecontent or terminalPASS inferred. Keep1714/56149. Prior broad-inventory registry drift remains; original plans/maps and eventual wrapperverdict will not be rewritten.
+- **Review limitation:** supplementary AGY freeze-recovery invocation/session67833 ended360-second TimeoutExpired with empty log,not an acceptance. No retry/model/routingchange. Original verticalticket independent+AGY corrections remain adopted;CC remains skipped/incomplete afterprovider safeguard_stop/frontier_llm.
+- **Independent recovery decision:** Socrates inspected full actual non-overlap call paths including deferred imports,not just the probe, and accepted ordinary mount-field/os-import repairs with conditions. Ten actualrepositorymodules plus wrapper/ring/nested/runtime/input/reportwriters must remain unchanged. Preserve every broad-map drift and eventual wrapperFAIL; consume content only after complete120ranksteps,childreturn0,cloud/localdigestmatch and actual writer/terminalclosure. fresh_qualification_release_asserted=false. ResidualcandidateFAIL is excluded from this decision.
+- **Next:** publish11closure now; apply and verify only the two reviewed productionfixes; reseal the four unexecutedDenseproposals through unchanged stagedadmission. Continue residualscratch hypothesis separately. Bounds remain0/128; formal5/10/3and5%/10%unchanged.

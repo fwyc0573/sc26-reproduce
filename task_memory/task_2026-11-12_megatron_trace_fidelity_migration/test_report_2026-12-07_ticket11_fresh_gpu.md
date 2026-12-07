@@ -4,10 +4,12 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Closed Ticket11 after independent four-of-four raw-artifact acceptance; corrected Qwen bucket world sizes to [1,4]. |
+| 2026-12-07 | Added the fourth actual representative; all4 functional results verified, independent final review pending. |
 | 2026-12-07 | Added actual GPT last-stage and Qwen stage0 results; 3/4 fresh functional representatives verified, whole-ticket remains open. |
 | 2026-12-07 | Recorded the first actual fresh capture and offline simulator consumption; remaining representatives are open. |
 
-Actual result: GPT-175B stage0, source rank0, passes the existing functional B.4 contract. As of the additional results below, three of four required fresh captures have passed the functional contract; whole Ticket11 remains in-progress. Independent artifact review is pending in the companion review. Scope is `single_gpu_fake_capture_stage_replicated_offline_sim_smoke`; `formal_timing_fidelity=false`.
+Actual result: GPT-175B stage0, source rank0, passes the existing functional B.4 contract. All four required fresh captures and their actual simulator outputs have passed independent raw-artifact review with no P1/P2 findings. Ticket11 is done; the companion review records exact scope and artifact hashes. Scope is `single_gpu_fake_capture_stage_replicated_offline_sim_smoke`; `formal_timing_fidelity=false`.
 
 | Required observation | Actual result | Verdict |
 | --- | --- | --- |
@@ -43,8 +45,24 @@ Both additional receipts released normally, with platform Succeeded, owner exit0
 | Case / source representative | Job | F / B / update / optimizer CMD | Buckets / DP world | Observed gradient norm | Simulator predicted ms; actual unavailable |
 | --- | --- | --- | --- | --- | --- |
 | GPT175B last-stage rank896, stage7 | exp-1207-141850-381957 | 48 /48 /1 /3 | 1 /16 | 0.0, finite; not numerical qualification | 13533.94; errors undefined |
-| Qwen3-A30B stage0 rank0 | exp-1207-142146-514064 | 32 /32 /1 /3 | 4 /16 | NaN, nonfinite; not numerical qualification | See compact exact result; errors undefined |
+| Qwen3-A30B stage0 rank0 | exp-1207-142146-514064 | 32 /32 /1 /3 | 4 /[1,4] | NaN, nonfinite; not numerical qualification | 13521.98; errors undefined |
 
 Commands use the same established launch.py with arguments `gpt175b 896` and `qwen3_a30b 0`. Exact cloud business suffixes are `20261207m3_gpt175b_rank896/business.json` and `20261207m3_qwen3_a30b_rank0/business.json` under the same B.4 cloud root. SHA256 and sizes: GPT last-stage `9bf8d4796a7054c206177733b64e17dcc047ed88181b02199ef89db062ac24af`,2,684,095bytes; Qwen stage0 `2ed8740a0efc4928e4d840dcb74526bdc867c9c77fdfff68ab3b6a5b77b8ff64`,2,063,110bytes. Compact exact result files use `target_full_profile_fake_result_20261207m3_<case>_rank<rank>.json`. Selected local readbacks, exact SSH readers and `record_additional.py` are retained under `/data/ycfeng/tmp/ticket11-fresh-20261207`.
 
 The fourth representative, Qwen rank224, is submitted as exp-1207-142820-516308, launcher99795, not yet accepted at this checkpoint. The first Dense rank0 executor failed before job/reservation creation on serialized cloud mount validation. This is a separate09 blocker and is not a B.4 failure. The original failed launch log is retained; fix preparation uses actual SDK output without touching active frozen source.
+
+
+## Fourth actual representative
+
+Qwen3-A30B last-stage source rank224, exp-1207-142820-516308, Succeeded/exit0/restart0, source unchanged=true and released=true. It executes32forward/32backward/loss32/oneupdate/threeoptimizerCMD,2buckets,bucket world sizes[1,4]; actual offline world2 consumes all32microbatches and completes[0,1] with no pending work. All48receipt and29simulatorpins match. grad_norm=NaN, grad_norm_finite=false is disclosed as a fake observation, numerical_gradient_qualification=false. The task scope and omitted source domains remain unchanged.
+
+Exact command: established launch.py qwen3_a30b224 through personal controller Python3.10.6; actual arguments are `qwen3_a30b 224`. Workload Python3.12.13/Torch2.11.0+cu130/CUDA13. Business suffix `20261207m3_qwen3_a30b_rank224/business.json` under the same personal B.4 cloud root; size2,252,433bytes, SHA256 `9bc33ec06ae885db3021ece76db4365341e11e10ebc80d8de7cdbc230b384ff9`. Exact compact durable result `target_full_profile_fake_result_20261207m3_qwen3_a30b_rank224.json`; readback/read_qwen224.py/record_last.py retained under the local B.4 scratch root. No matched actual distributed timing is available, so timing fidelity errors remain undefined.
+
+Lead actual evidence now covers4/4. The companion independent review reopens raw rank reports, traces, simulation and pins before whole-ticket closure; no additional GPU rerun or test suite is required solely for closure of already verified functional behavior.
+
+
+## Final functional acceptance — 2026-12-07 14:44 HKT
+
+Independent reviewer Ampere reopened raw business, rank reports, traces, prepared inputs and complete simulation for all four representatives. The final review confirms4/4 and no actionable P1/P2. Lead separately rehashed each current48-entry receipt manifest and29-entry simulator manifest with zero mismatches. An initial read-only lead script queried the simulator manifest at the wrong JSON level and stopped with KeyError; reading the actual nested offline_simulation field then verified all four. No artifact was changed by either read.
+
+Ticket11 is done. Its two final unchecked criteria were satisfied by fresh compatible captures rather than promotion of historical refused traces. The earlier pending/submitted statements above describe their earlier checkpoints. Correct Qwen source bucket world sizes are[1,4] for both ranks0/224; source DP4 and expert-local singleton groups are distinct from the projected DP2 simulator. No numerical gradient or formal timing PASS follows. Ticket09/10, MG12 and Phase C remain open. Requirements.md was re-read before closure.
