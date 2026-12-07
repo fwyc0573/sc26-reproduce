@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Removed two completed Dense flags fixture trees; retained initial failure and final24-pass evidence, releasing116,064,256allocated bytes. |
 | 2026-12-07 | Removed two completed minimal-fix fixture trees after retaining original failures, baseline logs and JUnit; released1,683,456allocatedbytes. |
 | 2026-12-07 | Removed five completed allocation-measurement fixture trees after543checks passed; retained each log/JUnit and every active launcher. |
 | 2026-12-07 | Removed the completed initial Dense preparation scratch after F1 was fixed and published; retained selected original log hashes and active-job directories. |
@@ -67,3 +68,12 @@ Reused the existing guarded cleanup implementation for exactly `/data/ycfeng/tmp
 Removed only `/data/ycfeng/tmp/phase-m-minimal-fixes-20261207/fixtures` and `baseline-fixtures` after their completed14-pass/22-historical-fail run and unchanged-source baseline reproduction. Selected pytest/baseline logs and JUnit remain in the parent. Reused the existing exact-tree guard with these two explicit targets; command `timeout60s systemd-run --user --scope --quiet -p MemoryMax=30G /usr/bin/python3 /data/ycfeng/tmp/cleanup_phase_m_minimal_fixtures_20261207.py`, hostPython3.10.6.
 
 Expected owned/non-symlink exact roots, no observable process/readable-FD/lsof references and both absent after cleanup. Actual PASS: references=[], lsof exit1/empty stdout for each;1,683,456allocated bytes removed,1,548,747logical bytes. Observed available-space delta+1,695,744bytes.113unreadableprocFDdirectories remain a visibility limit. Exact receipt `/data/ycfeng/tmp/cleanup_phase_m_minimal_fixtures_20261207.json`. Active CPU owners, new native/residual evidence and the Dense application failure were retained; no platform/control action or test rerun was needed.
+
+
+## Completed Dense dataloader-flags fixture cleanup
+
+Reused the exact-target guarded cleanup for `/data/ycfeng/tmp/dense-native-flags-preflight-20261207` and `/data/ycfeng/tmp/dense-native-flags-stable-20261207/fixtures`. Command: `/usr/bin/python3 /data/ycfeng/tmp/cleanup_dense_native_flags_fixtures_20261207.py` (host Python3.10.6). The initial23PASS/1FAIL log and JUnit are outside the first target; final24PASS log/JUnit are outside the second. Both remain available, along with the published Dense report. No test rerun was required.
+
+Expected: owned exact non-symlink roots, no observable active command/FD/lsof references, and both targets absent. Actual **PASS**: removed=true, references=[], lsof exit1 with empty stdout for each. Each tree held512regular files,270directories and12symlinks; together116,064,256allocated bytes and114,150,448logical bytes were removed. Available bytes changed190,683,791,360 ->190,799,110,144, an observed115,318,784-byte increase; concurrent filesystem activity limits exact attribution.113procFD directories were unreadable; unrelated virtiofs/nsfs lsof warnings remain recorded.
+
+Exact receipt: `/data/ycfeng/tmp/cleanup_dense_native_flags_fixtures_20261207.json`. All active native/qualification launchers, input operands, source manifests, original failures and Dense CPU prerequisites were retained. No RJob was stopped.
