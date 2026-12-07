@@ -119,10 +119,16 @@ def test_partial_microbatch_selection_rejects_instead_of_dropping_bucket_trigger
 
 
 @pytest.mark.parametrize("rank", [0, 2])
-def test_legacy_trace_without_overlay_exposes_unimplemented_engine_path(simulator, tmp_path, rank):
+def test_coarse_trace_with_collective_metadata_completes(simulator, tmp_path, rank):
     source = stage_trace(tmp_path / "source.txt", rank, overlay=False)
-    with pytest.raises(ValueError, match="Incomplete simulated step"):
-        simulator.simulate_replicated_stage_smoke(source, tmp_path / "offline", source_rank=rank, microbatches=4)
+    result = simulator.simulate_replicated_stage_smoke(
+        source, tmp_path / "offline", source_rank=rank, microbatches=4)
+    assert result["execution_completed"] and result["no_pending_work"]
+    for row in result["ranks"]:
+        reduction, = [op for op in row["communication"] if op["name"] == "dp_allreduce"]
+        assert reduction["duration"] > 0
+        update = [op for op in row["compute"] if op["name"] == "optimizer_step"][-1]
+        assert update["join_time"] >= reduction["finish_time"]
 
 
 @pytest.mark.parametrize("field,value,error", [
@@ -174,7 +180,7 @@ def test_submission_manifest_covers_loaded_simulator_and_path_loaded_capture(sim
 
 
 @pytest.mark.parametrize("wait_semantics", [False, True])
-def test_finalize_launched_bucket_exposes_capture_and_engine_limits(simulator, tmp_path, wait_semantics):
+def test_finalize_bucket_rejects_missing_wait_semantics_or_invalid_launch(simulator, tmp_path, wait_semantics):
     source = stage_trace(tmp_path / "source.txt", 2)
     lines = source.read_text().splitlines()
     for i, line in enumerate(lines):
@@ -186,7 +192,7 @@ def test_finalize_launched_bucket_exposes_capture_and_engine_limits(simulator, t
             fields.pop("op_semantics")
             lines[i] = "rank:2:dp_allreduce(" + ",".join(f"{k}={v!r}" for k, v in fields.items()) + ")"
     source.write_text("\n".join(lines) + "\n")
-    error = ("no-pipelining replay does not support self-launched DDP overlay" if wait_semantics
+    error = ("negative launch offset" if wait_semantics
              else "Unconsumed DDP overlap trace overlay")
     with pytest.raises(ValueError, match=error):
         simulator.simulate_replicated_stage_smoke(source, tmp_path / "offline", source_rank=2, microbatches=4)

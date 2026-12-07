@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Removed completed lead validation scratch; retained published results, input provenance and active work. |
 | 2026-12-07 | Recorded647-test integration PASS, truthful full-size simulator failures and exact-task platform coverage before publication. |
 | 2026-12-07 | Started parallel09/10/11 implementation after verified ordinary remote publication5b9b3bb; CPU milestones remain distinct from formal completion. |
 | 2026-12-07 | Published reviewed vertical tickets09–12 and05a/b/c; recorded CC skip, AGY corrective conditions and parallel implementation frontier. |
@@ -10497,3 +10498,25 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Observed — inputs:** in-memory native preparation identifies Dense's stale get_batch-fit count and missing expert/TP/overlap qualification/business artifacts in this consolidation checkout. Original expert/TP/Dense-overlap evidence was located in target-reductions; no copy, rehash or formal promotion occurred. Actual fresh formal inputs,128 case/rank/unit allocation bounds and overlap residual policies remain open.
 - **Observed — resources:** at2026-12-07 12:46:32HKT, the personal platform list contained160 unique jobs and three identified current-task owners, all terminal with no replicas. This scope has0 nonterminal GPU commitments; local unsubmitted reservations were not checked. Another workload's Starting24-H200 request has ambiguous physical state and is outside the8-H800 task limit. Refresh ordinary admission/reservations before any submission; do not claim account-wide physical GPU zero.
 - **Next:** publish this verified software checkpoint; continue Ticket11 engine repair and09/10 exact evidence preparation in parallel. The shared source candidate remains pending until necessary simulator behavior is verified. Then complete Phase M formal5/10/3 matrices,12 independent gate/source freeze, and Phase C in the accepted dependency order. No GPU submission or stop occurred in this checkpoint.
+
+
+### 2026-12-07 — Completed lead validation scratch removed
+
+- **Completed:** exact-tree guarded cleanup removed `/data/ycfeng/tmp/trace-fidelity-q6-20261207`: 100,859,904 allocated file bytes; observed disk availability increased 102,875,136 bytes. Process/readable-descriptor and lsof checks found no references; denied `/proc` directories and unrelated lsof mount warnings remain disclosed in `test_report_2026-12-07_scratch_cleanup.md`.
+- **Preserved:** the final647-pass/20-excluded software result, exact validation commands, source identities and raw-log digests are already in published reports atf22ffc7. Removed raw-log paths are historical validation-time locations. Actual inputs, negative evidence, other agents' scratch and existing RJobs remain retained.
+- **Parallel route:** Ticket11 engine repair, fresh Dense fit/admission preparation, and fresh Qwen overlap CPU argument qualification continue. Read-only `prepare_plan(task=target-reductions)` succeeded in memory for expert_replicas/tensor_parallel/dense_overlap (1720/1720/1756 source pins,8/8/4 GPU descriptions); no plan was written and no platform call occurred. This identifies existing original evidence as usable preparation input, not current formal measurement or source-candidate completion.
+
+
+### 2026-12-07 — Ticket11 engine integration verified
+
+- **Completed code milestone:** no-pipelining now uses the existing queue scheduler, including ordinary compute/collectives and self-launched finalize buckets. Removed the profile-only diversion and obsolete guard; no new engine path, timing factor or historical metadata patch. The actual consumer rejects insufficient DP collective metadata and requires empty pending queues.
+- **Verification:** lead target-first combined engine/consumer/native identity run passed215 tests in9.19s, exit0. Independent Confucius review reported no actionable P0/P1/P2 findings,160 CPU checks passed, and all four retained full-size refusals reproduced with original hashes unchanged. See the updated review and Ticket11 report for scope and evidence.
+- **Open whole-ticket evidence:** fresh source-bound GPT175B/Qwen3-A30B stage0 and last-stage captures. In-memory preparation passed forranks0/896 and0/224 respectively; each requests1H800, scope single_gpu_fake_capture_stage_replicated_offline_sim_smoke,formal_timing_fidelity=false. The four plans agree on48 source pins; no RJob has yet been submitted. Code milestone and whole-ticket completion remain separate per09/11's accepted dependency.
+- **Admission:** the whole-repository recursive receipt scan hit its60-second bound without a result; no active GPU or reservation count is inferred. A bounded per-checkout inventory is now collecting coverage before actual submission. Existing RJobs remain untouched.
+
+
+### 2026-12-07 — Original input routing and current CPU prerequisite complete
+
+- **Completed:** native input/output root separation and frozen overlap layout release pass228 integrated tests in15.87s (18warnings),13 focused identity tests and independent actual-original preparation. Original input files remain byte-identical; no duplicated large qualification JSON or reclassified historical source.
+- **Completed:** fresh expert_replicas_overlap CPU argument qualification20261207current1 passes8ranks,1661/1661 source pins and1848/1848 native plan-only pins. Old34inputs/b records retain their exact bytes. Its native operand capture and subsequent formal timing remain open.
+- **Admission observation:** bounded inventory covered28registered checkouts,386unique owners, no cross-checkout GPU/UID conflicts and no local unbound reservation blocker. Existing full-profile admission queried39stale nonterminal owner copies: all39were absent404; known_active_task_gpu=0,blockers=[]. One additional recursively discovered stale owner requires exact reconciliation before submission. Account-wide physical GPU occupancy is not inferred.

@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "megatron-sim-engine"))
 from src.core.comm_sim import nccl_comm
 from src.core.context_trace import AttentionReplay
 from src.core.megatron_trace import parse_megatron_cmd
-from src.core.simu_engine import MODE_SIMULATE, SimulatorEngine
+from src.core.simu_engine import DDP_OVERLAP_WAIT_SEMANTICS, MODE_SIMULATE, SimulatorEngine
 from src.core.simulator_config import OverlapConfig, SlowdownConfig
 from src.core.static_graphs.parallel_group_manager import ParallelGroupManager
 from src.core.static_graphs.rank_manager import RankManager
@@ -117,6 +117,12 @@ def _select_stage_compute_lines(source_trace, source_rank, microbatches):
     waits = [fields for _, name, fields in parsed if name == "dp_allreduce"]
     if len(waits) != 1 or not waits[0].get("cmd_uid"):
         raise ValueError("Offline simulator needs one dp_allreduce with cmd_uid per step")
+    if (not any(name == "ddp_grad_comm" for _, name, _ in parsed)
+            and waits[0].get("op_semantics") not in DDP_OVERLAP_WAIT_SEMANTICS
+            and (waits[0].get("group_kind") != "dp" or waits[0].get("input__shape") is None
+                 or waits[0].get("input__dtype") is None)):
+        raise ValueError("Offline simulator dp_allreduce lacks collective metadata; "
+                         "historical finalize semantics cannot be inferred")
     retained_names = {"get_batch", "forward_step", "loss_func", "backward_step",
                       "dp_allreduce", "optimizer_step", "ddp_grad_comm"}
     selected = [(raw, name, fields) for raw, name, fields in parsed if name in retained_names]
@@ -184,8 +190,7 @@ def simulate_replicated_stage_smoke(source_trace, output_directory, *, source_ra
         if _trace_parent(line, source_rank)[0] != "ddp_grad_comm"
     ]
     (schedule / "stage0_scheduling_plan.txt").write_text("\n".join(schedule_lines) + "\n")
-    has_overlap = any(name == "ddp_grad_comm" or fields.get("op_semantics") in {
-        "metadata_placeholder", "wait_flush_only"}
+    has_overlap = any(name == "ddp_grad_comm" or fields.get("op_semantics") in DDP_OVERLAP_WAIT_SEMANTICS
         for name, fields in (_trace_parent(line, source_rank) for line in selected))
     result = simulate(traces, schedule, world_size=replica_world_size, local_size=replica_world_size,
                       pp_size=1, tp_size=1, exp_size=1, microbatches=microbatches,
@@ -404,7 +409,7 @@ def _run_scheduler(trace_directory, schedule_directory, *, world_size, local_siz
                 or not optimizer_commands[rank]
                 or Counter(op.cmd_uid for op in timeline.comp_timeline if op.name == "optimizer_step")
                 != optimizer_commands[rank]
-                or any(op.finish_time is None for op in timeline.waiting_queue)
+                or timeline.waiting_queue
                 or timeline.attention_pending or timeline.is_comm_blocked):
             raise ValueError(f"Incomplete simulated step for rank {rank}: {counts}")
         complete = [operation_record(operation, attention=case.cp > 1) for operation in timeline.final_merge_timeline]

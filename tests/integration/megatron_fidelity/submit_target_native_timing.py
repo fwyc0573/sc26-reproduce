@@ -55,16 +55,18 @@ def native_command(case, arguments, cloud, mode, repetition, *, entry=None, extr
         "profile": str(profile) if profile else None}
 
 
-def prepare_plan(case, marker, task=None):
+def prepare_plan(case, marker, task=None, *, prerequisite_records=None):
     case = get_case(case)
     task = Path(task or timing.TASK)
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker), "Invalid native marker")
     if case.dense_te:
         timing.require(marker == case.native_timing_marker, "Native timing requires its registry marker")
-    paths = timing.source_paths(case, task)
-    evidence = timing.prerequisites(paths, case, task)
-    business = json.loads(timing.operand_evidence(case, task)["native_business"].read_text())
-    prior = json.loads(timing.operand_evidence(case, task)["native_submission"].read_text())
+    records = task if prerequisite_records is None else Path(prerequisite_records).resolve(strict=True)
+    paths = timing.source_paths(case, records)
+    evidence = timing.prerequisites(paths, case, records)
+    files = timing.operand_evidence(case, records)
+    business = json.loads(files["native_business"].read_text())
+    prior = json.loads(files["native_submission"].read_text())
     cloud = timing.CLOUD / f"{case.prefix}_native_timing_{marker}"
     paths.extend(timing.task_module_sources([
         Path(__file__),
@@ -80,6 +82,7 @@ def prepare_plan(case, marker, task=None):
         "protocol": {"warmup_steps": 5, "measured_steps": 10, "repetitions": 3},
         "resource_stage": "native_timing", "resource_allocation_id": "whole",
         "commands": native_commands(case, business, cloud), "configuration_matching": evidence,
+        "prerequisite_records": str(records),
         "source_sha256": {str(path): timing.sha256(path) for path in paths},
         "plan_path": str(task / f"{case.prefix}_native_timing_plan_{marker}.json"),
         "receipt_path": str(task / f"{case.prefix}_native_timing_submission_{marker}.json"),
@@ -128,9 +131,11 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
             timing.require(business.get('case') == case.name and all(row.get('case') == case.name
                            for row in business['commands']), 'Foreign native timing release')
         if case.overlap_grad_reduce:
-            expected_events = sum(15 * len(case.bucket_layout(rank,
-                json.loads(case.evidence(Path(receipt["receipt_path"]).parent)["native_business"].read_text())))
-                for rank in range(case.world))
+            layouts = receipt["configuration_matching"]["bucket_layouts"]
+            timing.require(set(layouts) == {str(rank) for rank in range(case.world)}
+                and all(layouts[str(rank)] for rank in range(case.world)),
+                "Native overlap release lacks the frozen all-rank bucket layouts")
+            expected_events = sum(15 * len(layouts[str(rank)]) for rank in range(case.world))
             timing.require(all(row.get("ddp_grad_comm_timing_domain") == "actual"
                 and row.get("ddp_grad_comm_event_count") == expected_events for row in business["commands"]),
                 "Native overlap release needs exact actual-domain DDP bucket events in all six windows")
@@ -239,6 +244,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=CASES, required=True)
     parser.add_argument("--marker", required=True)
+    parser.add_argument("--prerequisite-records", type=Path,
+                        help="Read immutable operand records from their original task directory")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--release-owner-exit-code", type=int)
     options = parser.parse_args()
@@ -251,7 +258,7 @@ def main():
         result = release_native(get_rjob_client(), receipt, options.release_owner_exit_code)
         timing.write_json(path, receipt)
     else:
-        plan = prepare_plan(options.case, options.marker)
+        plan = prepare_plan(options.case, options.marker, prerequisite_records=options.prerequisite_records)
         authorization = None if options.dry_run else require_staged_budget(
             plan, plan["resource_stage"], plan["resource_allocation_id"], 0, timing.TASK)
         timing.require(os.environ.get("STEPMIND_BACKEND") == "rjob", "Use personal StepMind RJobBackend")

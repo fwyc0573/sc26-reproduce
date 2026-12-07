@@ -688,15 +688,6 @@ class TimelinesManager:
             self._replay_profile_no_pipelining()
             return
 
-        if (
-            self.running_mode == MODE_SIMULATE
-            and self.strategy == 'no-pipelining'
-            and getattr(self.mpu_info, 'pp_size', 1) == 1
-            and self._has_trace_driven_ddp_overlap()
-        ):
-            self._replay_profile_no_pipelining()
-            return
-
         if self.running_mode == MODE_PROFILE:
             # PROFILE模式：直接按顺序播放每个rank的trace，但过滤单GPU通信操作
             # 特殊处理并发的P2P通信操作对
@@ -782,7 +773,7 @@ class TimelinesManager:
             return
 
         """ 根据策略模拟全局pipeline并行流程 """
-        if self.strategy == '1F1B-none_interleaved':
+        if self.strategy in ('1F1B-none_interleaved', 'no-pipelining'):
             # 当self.global_waiting_queue不为空,继续循环
             # 1. 从global_waiting_queue中pop第一个operation
             # 2. 检查operation的依赖operation是否已被完成（依赖关系可以从dependency_relationship中找到,被完成指的是不存在于global_waiting_queue中）, 
@@ -844,9 +835,6 @@ class TimelinesManager:
             pass
 
         elif self.strategy == 'F-then-B':
-            pass
-
-        elif self.strategy == 'no-pipelining':
             pass
 
     def _get_profile_recorded_start_ms(self, operation: Operation):
@@ -5706,10 +5694,6 @@ class SimulatorEngine():
                         # exists only once the wait operation is reached. The wait handler replays
                         # them itself, which is why only an operation that reaches it collects
                         # them: any other reduction leaves them unconsumed and the rank fails.
-                        if (trace_overlay_state['ddp_comm_by_trigger_cmd'].get(operation.cmd_uid)
-                                and self.strategy == 'no-pipelining' and self.mpu.pp_size == 1):
-                            raise ValueError('no-pipelining replay does not support self-launched DDP overlay '
-                                             f'records on rank {rank_id}, trigger_cmd_uid={operation.cmd_uid}')
                         operation.self_launched_ddp_overlay = self._collect_ddp_overlap_overlay_operations(
                             trace_overlay_state,
                             matched_trace_operation,

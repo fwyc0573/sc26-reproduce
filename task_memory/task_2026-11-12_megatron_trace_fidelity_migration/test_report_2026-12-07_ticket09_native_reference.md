@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Separated immutable prerequisite input records from new output task records; verified13 focused and228 integrated tests. |
 | 2026-12-07 | Closed the execution-time capture freeze finding with a red/green regression and independent follow-up; integrated consumer verification is recorded below. |
 | 2026-12-07 | Implemented fresh Dense producer/reference binding, explicit native policies, stale-capture refusal and CPU verification; formal hardware evidence remains open. |
 
@@ -108,3 +109,26 @@ timeout 180s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest --
 - overlap_prerequisites.jsonl: SHA-256 `827b3de82fd06ddaca1887aaba41e510be1a9c8fb4761441009a0336f0b7c9a2`.
 
 Selected outcomes and exact commands are retained here; the completed validation-time logs and fixtures are eligible for the user-requested scratch cleanup. No predicted/actual hardware timings or numerical PASS are added.
+
+
+## Original prerequisite records and current outputs
+
+`submit_target_native_timing.py --prerequisite-records <original-task-directory>` now reads source-bound original operands at their existing paths while writing plan/receipt/business/verified files to the current task. The optional Python keyword has the same name. Default input/output behavior is unchanged. Overlap release uses the all-rank layouts already frozen into its plan instead of reopening assumed input basenames in the output directory; a missing rank or incorrect actual-domain event count refuses release. Input files remain in the source digest and mutation after preparation is rejected.
+
+CPU verification used Python3.12.13, Torch2.11.0+cu130, target-first PYTHONPATH and no CUDA visibility. Exact final command from the worktree:
+
+```bash
+env PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/unit_tests/profiler:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation PYTHONSAFEPATH=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= SIMULATOR_HARDWARE_TYPE=H800_SXM /data/ycfeng/envs/megatron-core020-cu130/bin/python -m pytest --noconftest --import-mode=importlib -p no:cacheprovider tests/unit_tests/profiler/test_target_native_reference_identity.py tests/unit_tests/profiler/test_target_timing_cases.py -q --basetemp=/data/ycfeng/tmp/phase-m-input-preflight-20261207/tests-final > /data/ycfeng/tmp/phase-m-input-preflight-20261207/native-inputs-final.log 2>&1
+```
+
+Expected: source mutation refusal, input/output separation, fresh legacy marker support and frozen overlap release requirements, plus all existing timing-case behavior. Actual: **228 passed,18 warnings in15.87s**, exit0, **PASS**. Focused identity suite independently passed13 in0.15s. Earlier iterations exposed only incomplete new fixtures (directory traversal permissions, missing actual Qwen command schema, omitted receipt name); these were repaired without changing production gates. Ten other transient failures occurred while the parallel Dense preparation module had not yet been written; the final integrated run passes them all.
+
+Actual in-memory command: `PYTHONPATH=<worktree>/tests/integration/megatron_fidelity PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES= /data/ycfeng/envs/megatron-core020-cu130/bin/python /data/ycfeng/tmp/phase-m-input-preflight-20261207/preflight.py`. This calls `prepare_plan(case, "20261207legacy_native", task=timing.TASK, prerequisite_records=<target-reductions-original-task>)` for expert_replicas/tensor_parallel/dense_overlap. All passed, observing1735/1735/1771 pins and8/8/4GPU metadata respectively; every output path points to the current consolidation task. No plan, receipt or platform allocation was written. Pin counts reflect the concurrent preparation code currently present; this is not a sealed formal candidate.
+
+Independent review reopened all three real original-record preparations and confirmed source identities, output separation and65/65/1/1 Dense overlap bucket layouts. GPU timing, resource-unit upper bounds, current formal captures and numerical5%/10% acceptance remain open.
+
+- `native-inputs-final.log` SHA-256 `ae5bb2b3423096df1cc27c8169d82a91b51f9db83a9141f7f78ad0d266be611e`.
+
+- `native-inputs-r3.log` SHA-256 `9ced990d8fab992bbeefe1ee84883e6d85413bb4afebf59610594a1aa1e15689`.
+
+- `current-output-preflight.jsonl` SHA-256 `2a21899b6c788457dd936a2aa1b876a590ffcb8a99c9a406d555e5e94e9f6bf5`.

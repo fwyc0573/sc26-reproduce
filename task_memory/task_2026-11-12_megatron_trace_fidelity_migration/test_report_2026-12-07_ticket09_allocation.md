@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | 实跑 expert_replicas_overlap 当前源码八 rank CPU preparation，发布独立 current1 JSON；复核全部 source pins、历史字节保持及 native plan-only 成功，未提交 GPU。 |
+| 2026-12-07 | 对 28 个已注册 worktree 的六个 registry basename 做定点定位；记录全部缺失、历史 CPU preparation 的 source drift 和现有 producer/readiness 入口。 |
 | 2026-12-07 | 实现五个 Phase M case 的 allocation evidence 路由，记录实际 bounds 证据缺口；按追加请求支持真实 Dense business schema 和 qualification 文件名，并验证历史 schema2 与 sealed CP。 |
 | 2026-12-07 | 保留 lead 的 released_native_reference/native_marker prerequisite 链；在该改动后复验 63 个 focused cases，通过并记录完整命令与日志身份。 |
 
@@ -150,3 +152,101 @@ git diff --check -- tests/integration/megatron_fidelity/target_timing_cases.py t
 1. 五个 Phase M case 的 operational 路由已支持，但生产 bounds 仍缺失，CPU fixture 的 12 min 不是测量或注册值。
 2. sealed CP 和 schema2 保持独立历史身份；overlap 缺少 residual policy 时继续 unqualified。
 3. Dense 原件参数与 qualification 文件名已修复；matrix 目录选择和真实 cloud store identity 是 lead 的后续整合事项。
+
+
+## expert_replicas_overlap 六份正式原件定点定位（2026-12-07）
+
+观察时间 **2026-12-07 12:53:12 HKT**（04:53:12 UTC），共享 checkout HEAD `f22ffc71ee55a9d66692dc8e38ab78fbdbbae233`。从真实 `case.evidence()` 取六个 basename，并在 `git worktree list --porcelain` 的 **28** 个注册目录中逐一检查固定相对目录 `task_memory/task_2026-11-12_megatron_trace_fidelity_migration`，共 **168** 个确切路径；**找到 0，读取错误 0**。优先检查 qwen-overlap、overlap-timing、overlap-simulation、qwen-formal、qwen-output-shapes、target-reductions、cp2-consolidation；完整目录与逐路径结果保存在下述 scratch。没有递归扫描、cloud 操作、复制/重标证据、代码修改或 commit。
+
+| 原件 | registry 确切 basename | 实际路径 | SHA-256 | 状态（限上述范围） |
+| --- | --- | --- | --- | --- |
+| Native submission | `target_qwen_expert_replicas_overlap_native_inputs_submission_20261121b3inputsb.json` | 未找到 | N/A | ABSENT |
+| Native business | `target_qwen_expert_replicas_overlap_native_inputs_business_20261121b3inputsb.json` | 未找到 | N/A | ABSENT |
+| Native verified | `target_qwen_expert_replicas_overlap_native_inputs_20261121b3inputsb_verified.json` | 未找到 | N/A | ABSENT |
+| Qualification submission | `target_qwen_expert_replicas_overlap_operand_qualification_submission_20261121b3inputsb.json` | 未找到 | N/A | ABSENT |
+| Qualification | `target_qwen_expert_replicas_overlap_operands_20261121b3inputsb.json` | 未找到 | N/A | ABSENT |
+| Timing readiness | `target_qwen_expert_replicas_overlap_timing_cpu_20261121b3formal.json` | 未找到 | N/A | ABSENT |
+
+补充对两个已知 CPU preparation basename 的 **56** 个确切路径检查：找到 **34** 个文件、**2** 个内容身份，各身份出现在 17 个 checkout；读取错误 0。以下实际路径的共同父目录为 `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-overlap/task_memory/task_2026-11-12_megatron_trace_fidelity_migration`；manifest 自身记录的 producer checkout 是 **trace-fidelity-target-reductions**，不因本地文件出现位置改变来源身份。
+
+| CPU preparation 文件（不是上述六份正式原件） | SHA-256 | 文件内状态 / 当前观察 |
+| --- | --- | --- |
+| `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputs.json` | `ff71304c2e781c3c481f9fffeafc2c3b5687e90863f5fb12f1943f5983e78ceb` | passed/execution_completed=true，world8、ranks0–7；7 个 repository pins 中 3 个已变化。 |
+| `target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputsb.json` | `fa3a86a05d6f28436cf640b13e06b78cb88b6daf71eefdb230ec6eec4cebb500` | 同上；7 个 repository pins 中 2 个已变化。 |
+
+两份 CPU report 的 argv 仍与当前 registry 一致，但 `b3inputsb` 在其原始 checkout 的 `megatron/profiler/core020_capture.py` 与 `tests/integration/megatron_fidelity/target_timing_cases.py` hash 已变化；`b3inputs` 另有 `capture_target_native.py` 变化。每份共有 1,660 个 source pins；本次仅核对 7 个 repository pins，未重新验证全部 target/runtime，不能宣称 current-source READY。完整 expected/observed hashes 见 `cpu-preparation.json`。
+
+确切检查命令（工作目录为共享 checkout，`/usr/bin/python3` **3.10.6**；两条均 exit **0**）：
+
+```bash
+PYTHONPATH=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity PYTHONDONTWRITEBYTECODE=1 timeout 30s /usr/bin/python3 /data/ycfeng/tmp/expert-overlap-originals-20261207/locate_originals.py > /data/ycfeng/tmp/expert-overlap-originals-20261207/locate.log 2>&1
+PYTHONPATH=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity PYTHONDONTWRITEBYTECODE=1 timeout 30s /usr/bin/python3 /data/ycfeng/tmp/expert-overlap-originals-20261207/inspect_cpu_preparation.py > /data/ycfeng/tmp/expert-overlap-originals-20261207/cpu-preparation.log 2>&1
+```
+
+原始 scratch 全部在 `/data/ycfeng/tmp/expert-overlap-originals-20261207`；本次未使用 `/data/ycfeng/tmp/trace-fidelity-q6-20261207`。`originals.json` SHA-256 `f09b8d6a291e06d9c1e10f67d92c8d7444f754c7746580a3a37e33d583912f66`；`worktrees.txt` `35db95c638d6843c8c33355fd57b01a17d06cd8e1dc8bc857d8410d681325a53`；`cpu-preparation.json` `aae854cec231d8a4bd8d11bee5a323f57ccfb557f09a25a7524487c4af4f5428`。
+
+现有 native producer 入口如下，**本次未执行**；该命令引用真实历史 CPU report，因上述 source drift 不能作为当前通过命令。先用现有 `prepare_target_overlap_cpu.py --case expert_replicas_overlap --target-source ... --temporary-directory ... --output ...` 在冻结源码下生成新的 all-rank argument qualification，再将真实新输出传给 `--cpu-qualification`，保留历史文件。
+
+```bash
+/data/ycfeng/envs/megatron-core020-cu130/bin/python tests/integration/megatron_fidelity/submit_target_overlap_operands.py --case expert_replicas_overlap --cpu-qualification /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-qwen-overlap/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_cpu_20261121b3inputsb.json --plan-only
+```
+
+直接 native 前置缺口是当前源码的 CPU report：world8 全 ranks、完整 manifest、未变化 source pins、registered argv/bucket/deterministic 配置；producer 还检查既有 released Dense runtime recipe 与 runtime pins，实际提交需要 `formal_operands` staged budget 和 live admission，本次均未重新验证或提交。**Qwen 的该 native producer 不直接要求缺失的 timing readiness**，不能把 `b3formal` readiness 当成其前置条件而制造循环。
+
+后续正式证据链仍缺：native 三份成功发布/释放原件与真实逐 rank bucket layout -> `submit_target_dense_overlap_qualification.py --case expert_replicas_overlap` 的 CPU operand qualification（该 Qwen DP4 路径还要求真实 `--ring-schedule`）-> `prepare_target_dense_overlap_timing_cpu.py --case expert_replicas_overlap --target-source ... --temporary-directory ... --native-cpu-output ... --output ...` 的当前源码 timing readiness。后者必须包含通过的 capture/bucket fixtures、Qwen overlap operand/timed replay，以及 parallel replay 的 **40** 个 exact boundaries 和 **40** 条 metadata；没有从非 overlap 或 Dense 借用 readiness。这里列的是正式消费者所需证据，CPU readiness producer 本身可独立准备，不依赖先提交 native。
+
+验收：**定点定位 PASS；六份正式原件均未取得，正式 readiness/数值 fidelity 不作 PASS**。范围只覆盖注册 checkout 的固定 task 目录与指定 marker，不推断其他目录、未注册 checkout 或 cloud 中全局不存在。按 check-progress 自检 D1–D7 无偏移，停止扩大搜索；Ticket09/10 的正式证据仍开放。
+
+
+## expert_replicas_overlap 当前源码八 rank CPU preparation（20261207current1）
+
+**结果：CPU preparation PASS；native plan-only PASS。** 本次独立前置 CPU 工作使用当前 consolidation 源码和实际 pinned target；没有等待 Ticket11 数值/源码候选完成，也不将本次结果作为正式 source candidate。唯一新增 repository JSON 为 `task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_cpu_20261207current1.json`，SHA-256 **`ecab8894b51b1f1da5cc3a113339143063db3ee761a9c990342488713f1a44f4`**。这是原 producer 通过 `--output` 新写的完整15-step配置 CPU argument qualification；新身份由明确输出路径区分，没有添加字段、改 registry 或借用 CP-only `--recording-marker`。它不是 native operand capture、operand replay qualification 或 timing readiness。
+
+工作目录 `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation`，起点 HEAD `f22ffc71ee55a9d66692dc8e38ab78fbdbbae233`。解释器 `/data/ycfeng/envs/megatron-core020-cu130/bin/python`，**Python3.12.13 / Torch2.11.0+cu130**；Python executable SHA-256 `202c17d1671602a4ef1d43e9b2fdbef0769443f37bf5e51f6b603e0b2c27d9d8`。target source `/data/ycfeng/tmp/megatron-target-685fb8b`，配置/已释放 runtime recipe 的 target commit 为 `685fb8bd970185e9ac3283fe32a5d6667bf4b268`；该 source 目录没有 Git metadata，未声称从其 git HEAD 解析 commit。native planner 实际核对了其 pinned target manifest 与 released recipe 的一致性。
+
+实际 preparation 命令（exit **0**；`prepare.log` 输出 `TARGET_OVERLAP_ARGUMENTS_CPU_PASS expert_replicas_overlap`）：
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp/expert-overlap-cpu-20261207current1/tmp PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation SIMULATOR_HARDWARE_TYPE=H800_SXM OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 600s systemd-run --user --scope --quiet -p MemoryMax=30G /data/ycfeng/envs/megatron-core020-cu130/bin/python -B tests/integration/megatron_fidelity/prepare_target_overlap_cpu.py --case expert_replicas_overlap --target-source /data/ycfeng/tmp/megatron-target-685fb8b --temporary-directory /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/ranks --output /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_cpu_20261207current1.json > /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/prepare.log 2>&1
+```
+
+Passing conditions 为 registered argv/bucket/deterministic 配置、所有 ranks 的真实 preparation 完成、逐 rank manifest 一致且全部源文件 hash 当前匹配。**2026-12-07 13:01:21 HKT** 的实际回读结果：`passed=true`、`execution_completed=true`、world8，ranks **0–7** 全部通过生产 `prepared_rank_matches`；TP1/PP2/EP2/CP1，8 microbatches，global batch32，train-iters15，bucket40,000,000。每 rank 实际检查 train480 / valid3,200 / test3,200 样本，总 **55,040**，native dataset helper exact calls 总 **16**。**1,661/1,661 source pins MATCH**，8 份 rank manifests 与 aggregate 完全一致；全 manifest 保存在新 JSON 的 `source_sha256`。其 sorted-key compact JSON SHA-256 为 `35fd887647312fc235e8a49fc093c8c59f4d111fc02700c6f8940f5fc86d60dd`。
+
+本次 producer checkout 的 repository source hashes（相对当前 worktree）：
+
+| Source | SHA-256 |
+| --- | --- |
+| `tests/integration/megatron_fidelity/prepare_target_overlap_cpu.py` | `228edc8283df7b260eefcd91bfa73bfa06f9cb8a41742231c5524c0999631a57` |
+| `tests/integration/megatron_fidelity/capture_target_native.py` | `84606f4882e50ce28eba5d85a41205966b52af4c72476a3ef8a6833d7b4bd8a1` |
+| `tests/integration/megatron_fidelity/overlap_cases/expert_replicas_overlap.json` | `7a68b7ee33019025736970adf60adce588712000b24b12b580ae18f7fdbe9fc4` |
+| `megatron/profiler/cmd.py` | `9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb` |
+| `megatron/profiler/core020_capture.py` | `33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb` |
+| `megatron/profiler/cp_primitives.py` | `68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b` |
+| `megatron/profiler/core020_process_groups.py` | `7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b` |
+| `tests/integration/megatron_fidelity/target_timing_cases.py` | `60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9` |
+
+Dataset extension `/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/datasets/helpers_cpp.cpython-312-x86_64-linux-gnu.so` SHA-256 `1b96587de5df965624478bfe98c1d363694196c43a9b7f02f99b4b415a4c658c`。独立核查脚本只写 scratch，使用真实生产 checker，命令如下，exit **0**：
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp/expert-overlap-cpu-20261207current1/tmp PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G /data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/validate_qualification.py > /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/validation.log 2>&1
+```
+
+历史 `b3inputs/b` 保持：开始时记录前一定位任务发现的 **34** 个实际文件 SHA-256，完成后 **34/34** 完全不变。两种原始内容仍是 `ff71304c2e781c3c481f9fffeafc2c3b5687e90863f5fb12f1943f5983e78ceb` / `fa3a86a05d6f28436cf640b13e06b78cb88b6daf71eefdb230ec6eec4cebb500`。没有替换其字节或修改证据来源路径。
+
+Native plan-only 最终实际命令，exit **0**：
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp/expert-overlap-cpu-20261207current1/tmp PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation SIMULATOR_HARDWARE_TYPE=H800_SXM OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G /data/ycfeng/envs/megatron-core020-cu130/bin/python -B tests/integration/megatron_fidelity/submit_target_overlap_operands.py --case expert_replicas_overlap --cpu-qualification /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_cpu_20261207current1.json --plan-only > /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/native-plan-after-dense-source.json 2> /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/native-plan-after-dense-source.log
+```
+
+最终 plan SHA-256 **`b614408bcb8c92de5bf54a2024553f93efd9bbc00ab16c01441b10fa59720868`**。**2026-12-07 13:03:04 HKT** 回读通过：qualification 路径/hash 与上述新 JSON 完全一致，**1,848/1,848 source pins MATCH**；描述8 GPU/64CPU/256GiB、15steps、8microbatches、`formal_operands`。这是计划资源描述，实际分配 GPU 为 **0**。registry 保持不变，故 plan 的 native marker 仍为 `20261121b3inputsb`；未把 current1 CPU report 冒充旧 native store。`plan_path`、`receipt_path`、`local_report`、`verified_path` 均实际不存在，stdout plan 仅在 scratch。
+
+回读命令，exit **0**：
+
+```bash
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/ycfeng/tmp/expert-overlap-cpu-20261207current1/tmp PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G /data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/inspect_native_plan.py > /data/ycfeng/tmp/expert-overlap-cpu-20261207current1/native-plan-readback.log 2>&1
+```
+
+首次同参数 plan-only 的 stdout/stderr 分别是 scratch `native-plan.json` / `native-plan.log`，exit **1**：`task_module_sources` 访问当时尚不存在的 `tests/integration/megatron_fidelity/prepare_target_dense_timing.py`。随后共享 checkout 出现该模块及 matrix 的并行 Dense preparation 改动，因此按实际 source 变化重跑一次并通过；本 agent 未修改或绕过该 source checker。首次失败日志 SHA-256 `b1b2bd29dab225799eab4b535727297f504c1945755e828e472dc95e0d65aa5a`。系统级 `systemd-run --scope` preflight 曾因 `Interactive authentication required` 失败，实际执行改用已验证可用的 user scope，没有改系统权限。
+
+限制与下一步：本次仅证明当前 argument preparation 和本地 native plan 构造，不证明 GPU native operand capture、qualification、timing readiness、strict replay 或数值 fidelity。**正式 shared source candidate 仍等待 Ticket11**；之后 source 漂移必须重新核对，实际 submission 还需独立 staged budget/live admission。本 agent 只新增上述 output JSON、追加本报告；无 registry/production edits、GPU/platform/cloud 操作、commit/push。scratch 全部位于 `/data/ycfeng/tmp/expert-overlap-cpu-20261207current1`，**未使用 `/data/ycfeng/tmp/trace-fidelity-q6-20261207`**。按 check-progress 自检 D1–D7 无偏移；CPU prerequisite 已交付，正式六份原件仍未产生。

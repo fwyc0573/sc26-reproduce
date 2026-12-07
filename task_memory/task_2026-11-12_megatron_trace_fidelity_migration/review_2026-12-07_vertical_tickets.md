@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Added independent Ticket11 scheduler/native-record integration review;160 CPU checks and four retained refusals confirmed. |
 | 2026-12-07 | Recorded reviewed vertical tickets and the correction from planning to parallel execution. |
 
 ## Scope and outcome
@@ -78,3 +79,18 @@ SHA256: cc6fc10a057bfa37b3a80a2528fc3d8f80bdadcd42fd7c203192adc1e711cb44.
    - **最小修正：** 明确 `12 -> {05a, 05c, 06, 07}` 适用于 CPU 准备；正式 GPU 提交遵循 `12 -> 05a -> {06, 07, 05b}` 且各阶段经 `05c` 按 `plan_sha256` 逐阶段放行后汇入 [08-long-cp2-prediction.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/tickets/08-long-cp2-prediction.md)。
 
 **验证边界：** 本次仅静态只读核查本地提案、任务文档（参见 [plan.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/plan.md#L1-L120)）与源码，未执行任何编辑、commit/push、GPU/RJob、云端读写或额外委派；Claude Code 因 `frontier_llm` 阻断已按指示跳过，不声明 CC 同意。
+
+
+## Ticket11 scheduler and native original-record integration follow-up
+
+Reviewer: independent read-only agent Confucius, diff fromf22ffc7. Inspected the engine no-pipelining dispatch, actual offline consumer, new scheduler regressions, affected overlap/full-profile tests, native timing original-record input binding and frozen layout release. The concurrent Dense preparation implementation was excluded. No actionable P0/P1/P2 correctness finding was reported.
+
+Independent verification: consumer/native101 passed in6.39s; engine59 passed in0.60s. Actual original-record preparation succeeded in memory for expert_replicas, tensor_parallel and dense_overlap with original input paths and new output paths. Dense overlap froze65/65/1/1 buckets byrank. Independent replay of all four retained full-size inputs reproduced the reported refusals; original hashes were unchanged, and no missing metadata was silently accepted as zero-byte communication.
+
+Evidence during review: `/data/ycfeng/tmp/yc-ticket11-readonly-review-20261207-a/pytest.log`, `pytest-engine.log`, and `retained_trace_results.json`. This is CPU/source correctness evidence only; native timing and formal5%/10% qualification remain open. Prior AGY corrective conditions remain adopted; CC remains skipped/incomplete after its provider safeguard_stop, with no retry or successful CC approval claimed.
+
+- `pytest.log` SHA-256: `5c6d8572ef320bb0e40df5fa14821cda22c1c2fe4c54e9896f98ff9a45d564ee`.
+
+- `pytest-engine.log` SHA-256: `713711cc8b6fb07e67bd581ced8a1cd58764383d1dd4c89003cde1c1d6c8b941`.
+
+- `retained_trace_results.json` SHA-256: `84556867bae7ca6986961ce0819d864b597b8dd22120053681a949b818b6146f`.

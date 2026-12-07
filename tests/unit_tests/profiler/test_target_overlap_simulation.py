@@ -270,7 +270,7 @@ def pp1_hooks():
 
 
 @pytest.mark.parametrize("keep_hooks", [False, True])
-def test_no_pipelining_refuses_self_launch_before_dispatch(modules, tmp_path, keep_hooks):
+def test_no_pipelining_consumes_self_launch_and_existing_hooks(modules, tmp_path, keep_hooks):
     lines = pp1_hooks()
     for rank, rank_lines in lines.items():
         if not keep_hooks:
@@ -279,8 +279,19 @@ def test_no_pipelining_refuses_self_launch_before_dispatch(modules, tmp_path, ke
         _, _, fields = modules[0].trace_utils.parse_trace_line(rank_lines[wait])
         rank_lines.insert(wait, bucket_line(rank, 3, 5, float(fields['timestamp']) - .1, trigger=f"wait-r{rank}",
             trigger_op="dp_allreduce", trigger_batch_id=5, native=False))
-    with pytest.raises(ValueError, match=r"no-pipelining.*does not support self-launched.*overlay"):
-        pp1_engine(modules, tmp_path, lines)  # Construction, before the strategy can dispatch.
+    engine = pp1_engine(modules, tmp_path, lines)
+    engine.start_running()
+    manager = engine.timeline_manager
+    assert not manager.global_waiting_pool and not manager.pending_ddp_buckets_by_wait
+    for rank, timeline in manager.stages_timeline_process_dict.items():
+        assert not timeline.waiting_queue and not timeline.is_comm_blocked
+        assert len(timeline.comm_timeline) == 1 + 3 * int(keep_hooks)
+        wait, = [op for op in timeline.comp_timeline if op.name == "dp_allreduce"]
+        bucket, = [op for op in timeline.comm_timeline if op.cmd_uid == f"fake-r{rank}-b3"]
+        assert bucket.join_time >= wait.join_time + .1 - .01
+        assert wait.finish_time == pytest.approx(max(op.finish_time for op in timeline.comm_timeline))
+        optimizer, = [op for op in timeline.comp_timeline if op.name == "optimizer_step"]
+        assert optimizer.join_time >= wait.finish_time
 
 
 @pytest.mark.parametrize("profile,field,value,error", [

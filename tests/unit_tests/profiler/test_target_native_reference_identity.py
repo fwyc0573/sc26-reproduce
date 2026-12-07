@@ -88,3 +88,74 @@ def test_te_native_timing_retains_registered_marker_requirement(timing, tmp_path
     module = importlib.import_module("submit_target_native_timing")
     with pytest.raises(ValueError, match="requires its registry marker"):
         module.prepare_plan("dense_te_cp1_s4096_pp4_det", "fresh_unregistered", tmp_path)
+
+
+def test_native_preparation_reads_original_records_and_writes_current_task(timing, monkeypatch, tmp_path):
+    import json
+    module = importlib.import_module("submit_target_native_timing")
+    tmp_path.chmod(0o755)
+    tmp_path.parent.chmod(0o755)
+    records = tmp_path / "original-records"
+    records.mkdir()
+    output = tmp_path / "current-task"
+    output.mkdir()
+    business = records / "native.json"
+    owner = records / "owner.json"
+    business.write_text(json.dumps({"commands": [{"case": "expert_replicas", "world_size": 8, "steps": 15,
+        "command": ["capture_target_qwen_parallel_inputs.py", "--tensor-model-parallel-size", "1",
+                    "--pipeline-model-parallel-size", "2", "--expert-model-parallel-size", "2",
+                    "--global-batch-size", "32", "--train-iters", "15"]}]}))
+    owner.write_text(json.dumps({"command": ["bash", "-c", "export PYTHONPATH=target\nexec python native"]}))
+    seen = []
+    def source_paths(case, task):
+        seen.append(("sources", task))
+        return [business, owner]
+    def prerequisites(paths, case, task):
+        seen.append(("prerequisites", task))
+        return {"operands_qualified_and_released": True}
+    def operand_evidence(case, task):
+        seen.append(("operands", task))
+        return {"native_business": business, "native_submission": owner}
+    monkeypatch.setattr(timing, "source_paths", source_paths)
+    monkeypatch.setattr(timing, "prerequisites", prerequisites)
+    monkeypatch.setattr(timing, "operand_evidence", operand_evidence)
+    monkeypatch.setattr(timing, "task_module_sources", lambda *args: {Path(module.__file__)})
+    plan = module.prepare_plan("expert_replicas", "fresh_original_inputs", output, prerequisite_records=records)
+    assert seen == [(name, records) for name in ("sources", "prerequisites", "operands")]
+    assert plan["prerequisite_records"] == str(records)
+    for key in ("plan_path", "receipt_path", "local_report", "verified_path"):
+        assert Path(plan[key]).parent == output
+        assert not Path(plan[key]).exists()
+    assert plan["source_sha256"][str(business)] == timing.sha256(business)
+    business.write_text("changed after preparation")
+    assert not all(timing.verify_hashes(plan["source_sha256"]).values())
+
+
+@pytest.mark.parametrize("mutation", [None, "missing_rank", "event_count"])
+def test_native_overlap_release_uses_frozen_layouts(timing, monkeypatch, tmp_path, mutation):
+    import json
+    module = importlib.import_module("submit_target_native_timing")
+    layouts = {str(rank): [{"bucket_id": 0}] for rank in range(4)}
+    if mutation == "missing_rank":
+        del layouts["3"]
+    business = tmp_path / "native.json"
+    business.write_text(json.dumps({"execution_completed": True, "source_hashes_unchanged": True,
+        "commands": [{"returncode": 0, "results": {"qualified_work": True},
+                      "ddp_grad_comm_timing_domain": "actual",
+                      "ddp_grad_comm_event_count": 59 if mutation == "event_count" else 60} for _ in range(6)]}))
+    receipt = {"name": "native-overlap", "case": "dense_overlap", "gpu": 4, "local_report": str(business),
+               "verified_path": str(tmp_path / "verified.json"),
+               "configuration_matching": {"bucket_layouts": layouts}}
+    monkeypatch.setattr(module, "verify_release", lambda *args: {"terminal": "Succeeded"})
+    job = {"spec": {"taskSpecs": {"default": {"replicas": 1, "template": {"spec": {
+        "containers": [{"resources": {"limits": {"nvidia.com/gpu": "4"}}}],
+        "mounts": ["/mnt/codesign-exp"]}}}}}}
+    reader = lambda *args, **kwargs: (job, [])
+    if mutation:
+        with pytest.raises(ValueError, match="frozen all-rank|actual-domain DDP"):
+            module.release_native(None, receipt, 0, reader)
+        assert not Path(receipt["verified_path"]).exists()
+    else:
+        module.release_native(None, receipt, 0, reader)
+        assert receipt["freeze_released"]
+        assert json.loads(Path(receipt["verified_path"]).read_text())["passed"]
