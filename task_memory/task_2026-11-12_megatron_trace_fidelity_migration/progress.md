@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Preserved the actual Dense rank0 input-schema failure and closed-source release; stopped unchanged-input submissions and began CPU recovery. |
 | 2026-12-07 | Closed Ticket11 functional acceptance after four independent raw-artifact reviews; preserved CPU inventory drift and disclosed the supplementary AGY timeout. |
 | 2026-12-07 | Verified317b56a remote; queued first fresh B.4 job; froze Dense preparation and registered exact four-rank diagnostic budgets. |
 | 2026-12-07 | Removed completed lead validation scratch; retained published results, input provenance and active work. |
@@ -10650,3 +10651,13 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Verificationlimit:** fulltwo-filepytest14passed/22failed,all22sameabsenthistoricalCP1receipt; original3b65768sourcecontrolreproducesthesamefailure. No fabricatedreceipt/exclusion/fixturefix. Existingbudget9/9pass.
 - **Completedreseal:** fourunexecutedDenseplans/budgetsnewsourcebinding,1752pinseach;actualcheck_plan/stagedadmission4/4pass. Workload/resources/105min/16GiB/attempt0remainidentical;oldproposalbytesinGitandarchive.
 - **In-progress:** Densediagnosticrank0originalexecutorlauncher16997; nojob/businessPASSyet. KeepCPU1714/56149. IndependentresidualCMD-onlyscratchhypothesisandactualQwenoverlapnativepreparationcontinue; sharedproductionfrozenforDense.
+
+
+### 2026-12-07 — Dense first actual owner failed before training; RCA established
+
+- **Failed09:** exp-1207-145004-649655/UID185b1683-6ea3-468f-8cbe-704047d83d7f,1H800/codesign,containerexit1/restart0,terminal14:50:20HKT. Actual child traceback: original1115fk native rank audit lacks dataloader_flags; original1115fo qualifier lacks dataloader_flags_sent. Current strict replay correctly refused before training. CPU prerequisite did not catch that current consumer requirement. No measured result or preparation PASS exists.
+- **Released:** original actual plan,receipt,business and1752source release evidence retained;freeze_released/source_hashes_unchanged=true. Attempt0/no replacement consumed; ranks1/2/3 not submitted and no unchanged-input retry. Plan/receipt differing mount lists are preserved as an independently diagnosed StepTron iterator/shared-list mutation defect, not assigned as application exit cause.
+- **Coverage:** official collector6/8querysources successful; exact incident logs27entries/no more,existingDeepScan0. Both auditrequests45sReadTimeout; prior tailHTTP429 retained,not retried. Manual-stop actor/reason/timeUNKNOWN; user traceback is positive failure evidence. Full report and compact exact query/artifact identities published with the actual frozen owner files.
+- **In-progress recovery:** CPU preflight flags refusal and independent review; actual final mount/serialization consistency in a separate bounded worker; exact fresh native recapture mechanism investigated without changing active qualifier closure.
+- **Parallel10:** real Qwenoverlap prepare_plan succeeded,1661qualification/1848planpinsMATCH,120native ranksteps prepared; proposed2TiB/105min budget is unregistered and not a measured upper bound. Historical strict-CMD residual candidate reports120/120measured rows/2100residuals/0unexplained; independent review pending,no policy/currentformalPASS.
+- **Observed existingCPU:** at the new exact personalAPI snapshot,expert/TPowners remainRunning/restart0. Logs progressed into reduction checks; no content/terminalPASS inferred. Keep1714/56149alive.09/10formalbounds remain0/128;12/MGandPhaseCformalremainblocked.

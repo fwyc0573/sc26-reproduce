@@ -1,0 +1,113 @@
+{
+  "job": "exp-1207-145004-649655",
+  "rjob_uid": "185b1683-6ea3-468f-8cbe-704047d83d7f",
+  "replica": "exp-1207-145004-649655-cfcd2084",
+  "replica_uid": "9531e1c7-4903-49ba-a9b2-29318deedcc7",
+  "node": "gpu-h800-0195.host.platform.shaipower.com",
+  "root_cause": "Historical native rank audit lacks dataloader_flags; current strict replay refuses before training.",
+  "child_log": {
+    "path": "/data/ycfeng/tmp/dense-preparation-live-20261207/rank0-child-failure.log",
+    "sha256": "86a9c5f919019a7c6ea932434b7b65dfed9d12856cd592ca75a7d4f54b7600f5",
+    "bytes": 1744
+  },
+  "collector_index": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "brainpp": "2.8.6",
+    "namespace": "shai-core",
+    "cluster_entry": "https://platform.shaipower.com",
+    "creator": "i-fengyicheng",
+    "log_window": {
+      "start": "2026-12-07T06:49:55+00:00",
+      "end": "2026-12-07T06:50:35+00:00"
+    },
+    "log_limit": 3000,
+    "sources": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": false
+      },
+      {
+        "query": "replica-audit",
+        "ok": false
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "limitations": [
+      "Empty or failed queries do not establish absence of an incident.",
+      "A full log-limit response may be truncated; narrow the time window.",
+      "DeepScan findings are returned text, not original Kubernetes Event objects.",
+      "RJob finishTime is not an audited stop-request timestamp.",
+      "Stopped phase alone does not identify the actor or the initiating cause.",
+      "All-operation audit rows may lack changed fields or an initiating reason.",
+      "A controller update after SIGTERM is not an initiating stop request.",
+      "Audit data is arbitrary; inspect workload-specific secrets before archiving."
+    ]
+  },
+  "raw_evidence": {
+    "existing-deepscan.json": {
+      "sha256": "8b7c5e475b0882d7cc067374da41925ac151c84a30ac2ab23ad7204abca3be0d",
+      "bytes": 1457
+    },
+    "incident-logs.json": {
+      "sha256": "c6c165a466c09a66341f9f864d748fcb3ef841178eedf16c75fdf230b95b98b9",
+      "bytes": 11819
+    },
+    "index.json": {
+      "sha256": "586c1dc17bc20ce2bdff403da9de7da5aba8e4420017be156f4fd0f9dfb33285",
+      "bytes": 1513
+    },
+    "objects.json": {
+      "sha256": "58c3310b6d01263ed41b30b94566713bcad72cac3860dfb7455299beadc71461",
+      "bytes": 3763
+    },
+    "replica-audit.json": {
+      "sha256": "a228cb125fb8b9e14e446e0f803ec2056c49833a0234105b4914061d0628f431",
+      "bytes": 893
+    },
+    "replica-historical-events.json": {
+      "sha256": "c0af46c71f079cc95866331f43af16ab796ee03f13149aa19c52b8ee77ee28a5",
+      "bytes": 1416
+    },
+    "replica-live-events.json": {
+      "sha256": "f3865e15081b265d2cd3bd1fe58b3beea1632b14d3bdcfd876e9da60448d1701",
+      "bytes": 11165
+    },
+    "rjob-audit.json": {
+      "sha256": "3c42aac04e70f8dd9b49aa18646af25e81cd9bbe0198b0e5140309ec2b3d8273",
+      "bytes": 878
+    },
+    "rjob-historical-events.json": {
+      "sha256": "7dc5753806e691657ce91f9dd82a179880d2280cb616e14852548c4297e9b0c1",
+      "bytes": 1956
+    },
+    "rjob-live-events.json": {
+      "sha256": "1b7ceac7ee7cf9b28e123c859572935383b8a880b6c2daab572accf74d4018ed",
+      "bytes": 3387
+    }
+  },
+  "formal_accuracy_passed": false,
+  "rerun_submitted": false
+}
