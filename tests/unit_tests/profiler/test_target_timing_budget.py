@@ -60,8 +60,7 @@ def staged_budget(monkeypatch, tmp_path):
         monkeypatch.setattr(approvals, "STAGED_BUDGET_APPROVALS", {digest: str(approval_path)})
         return result, digest
 
-    production_registry = approvals.STAGED_BUDGET_APPROVALS
-    assert production_registry == {}
+    monkeypatch.setattr(approvals, "STAGED_BUDGET_APPROVALS", {})
     return SimpleNamespace(timing=timing, admission=admission, approvals=approvals, task=task,
                            receipts=receipts, plan=plan, resources=resources,
                            approval_path=approval_path, document=document)

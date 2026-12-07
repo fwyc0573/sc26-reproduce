@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Verified317b56a remote; queued first fresh B.4 job; froze Dense preparation and registered exact four-rank diagnostic budgets. |
 | 2026-12-07 | Removed completed lead validation scratch; retained published results, input provenance and active work. |
 | 2026-12-07 | Recorded647-test integration PASS, truthful full-size simulator failures and exact-task platform coverage before publication. |
 | 2026-12-07 | Started parallel09/10/11 implementation after verified ordinary remote publication5b9b3bb; CPU milestones remain distinct from formal completion. |
@@ -10520,3 +10521,31 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Completed:** native input/output root separation and frozen overlap layout release pass228 integrated tests in15.87s (18warnings),13 focused identity tests and independent actual-original preparation. Original input files remain byte-identical; no duplicated large qualification JSON or reclassified historical source.
 - **Completed:** fresh expert_replicas_overlap CPU argument qualification20261207current1 passes8ranks,1661/1661 source pins and1848/1848 native plan-only pins. Old34inputs/b records retain their exact bytes. Its native operand capture and subsequent formal timing remain open.
 - **Admission observation:** bounded inventory covered28registered checkouts,386unique owners, no cross-checkout GPU/UID conflicts and no local unbound reservation blocker. Existing full-profile admission queried39stale nonterminal owner copies: all39were absent404; known_active_task_gpu=0,blockers=[]. One additional recursively discovered stale owner requires exact reconciliation before submission. Account-wide physical GPU occupancy is not inferred.
+
+
+### 2026-12-07 — Dense diagnostic admission and real B.4 queue
+
+- **Completed publication:**317b56a is verified on origin/trace-fidelity-cp2-consolidation; protected main remainsf43a0510bf2468c615f53e0848041f63c1f74748.
+- **Completed09 preparation software:** frozen new Dense producer/worker/consumer,11 new checks and479 existing affected checks pass. Independent bounded review is in progress. Original cloud business/qualification SHA and all four initialization size/mtime identities match; no native operand regeneration is required.
+- **Completed resource registration:** four exact prepared Dense plans and four budget documents,1752pins each,registered using the existing staged mechanism under the user's CPU/GPU authorization. Each requests1H800/8CPU/128GB,105min observed-Running cap,16GiB output,attempt0 only; combined caps420GPU-min/64GiB,task concurrency remains<=8. The cap is not a formal measured unit bound. Actual require_staged_budget readback passed4/4 and all48 active B.4 pins remained unchanged. Budget/native identity regressions pass22tests in0.23s after isolating a stale fixture assumption about an always-empty production registry.
+- **In-progress11 hardware:**exp-1207-131135-374901,GPT175B rank0,created13:11:35HKT; creator/pinned image/codesign/H800/local NFS verified. At13:19:45HKT Starting/Unschedulable with no bound node. Launcher69769 remains alive. No worker GPU/business/terminal PASS yet; no job was stopped. Existing isolation admission blocks concurrent submissions until this owner binds. Other B.4 and Dense launches are prepared,not submitted.
+- **Parallel09/10:** Planck examines actual operational bound evidence without inventing elapsed values; Carson prepares exact overlap residual/native evidence route. They do not edit the48 frozen sources. Formal128unit bounds,overlap policies,numerical matrices,MG and Phase C remain open.
+- **Evidence:**test_report_2026-12-07_ticket09_dense_preparation.md,test_report_2026-12-07_dense_resource_admission.md. Fresh source candidate needs final combined validation;Ticket11 CODE milestone is already verified and does not depend on whole-ticket smoke completion.
+
+
+### 2026-12-07 — Resumed Phase M with actual CPU qualification
+
+- **Observed09 review:** independent Dense review confirmed F1/P2: admission/read previously compared frozen artifact inventories without checking all actual bytes. Franklin is implementing the narrowly scoped capture/simulation digest checks and lifecycle mutation regressions. This is a required correctness fix before the prepared Dense diagnostics execute.
+- **Observed09 allocation evidence:** Planck located15 successful historical Qwen owners,180 timed children and45 repetitions, but found no complete current cold-allocation upper evidence. Production bounds remain0/128. No elapsed/3, invented margin or rehashed historical policy is admitted. The bounded investigation is complete; the next work is actual qualification and a minimal measurement entry, not more history inventory.
+- **In-progress09 CPU:** exact original expert/TP cloud businesses match local SHA2562e729bc7... and04ac0aeb.... Current qualifier/import preflight passedPython3.12.13/Torch2.11.0+cu130. Submitted expert exp-1207-133011-073554 (UID2ed23078-feed-4338-b4b3-babc8270f779) andTP exp-1207-133011-221429 (UID3694cc34-3a61-434c-a2e7-ab338868b675),each0GPU/16CPU/64GB,codesign,pinned image,verified current-machine NFS. At13:30:55–56HKT expert wasRunning; TP wasStarting on a bound node. Expert logs subsequently confirmed initial statesrank0/1exact. No full content/terminal PASS yet. Keep launcher sessions1714/56149 alive.
+- **In-progress10:** Carson identified successful Dense formal5 native six-window evidence, including1980actual bucket events/window. Four residual policies remain unproven. Recover exact existing profiles forCPU attribution before proposing another GPU capture; prepare the worker without changing frozen shared source.
+- **In-progress11:** at13:30:55HKT the original B.4 owner exp-1207-131135-374901 remainedStarting/Unschedulable/unbound. Keep launcher69769; no duplicate or isolation bypass. OtherGPU submissions remain pending the original admission.
+- **Route:**09F1fix/CPUqualification/measurement-entry,10CPUattribution and11queued capture advance in parallel. MG12 and Phase C formal still wait for Phase M acceptance. check_progress_2026-12-07_dense_preparation.md records the current ticket mapping and route; no acceptance or dependency change.
+- **Evidence:**review_2026-12-07_dense_preparation.md,test_report_2026-12-07_qwen_current_qualification.md,test_report_2026-12-07_phase_m_allocation_bound_candidates.md,test_report_2026-12-07_ticket10_residual_preparation.md.
+
+
+### 2026-12-07 — Dense F1 closed and exact plans resealed
+
+- **Completed09 software correction:** independent F1/P2 is closed. Actual capture bytes are checked after release, before admission publication and during preparation consumption; all10 simulation-result hashes are checked. Six new regression nodes first reproduced the missing rejection, then the full17-test preparation suite passed in162.14s. This includes real four-rank analytical simulator execution on synthetic inputs, not GPU fidelity.
+- **Completed resource resealing:** all four Dense final plan/receipt/business paths were absent. Regenerated the unexecuted proposals against corrected producer SHA72d76075... with the same1H800/8CPU/128GB,105min diagnostic cap,16GiB and attempt0/no-replacement limits. Actual staged admission passed4/4,active B.4 sources48/48 remained unchanged, and budget/native-identity regression passed22 tests in0.36s. Final SHA identities are in test_report_2026-12-07_dense_resource_admission.md.
+- **Next:** commit and push this verified slice immediately. Keep all existing GPU/CPU launchers alive; submit remainingGPU work only when original isolation/accounting admits it. The bounds0/128,formal numerical matrices,overlap policy evidence,MG and Phase C remain open.

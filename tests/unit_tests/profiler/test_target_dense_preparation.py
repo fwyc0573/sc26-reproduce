@@ -1,0 +1,357 @@
+"""CPU preparation regressions using the real capture validator and simulator."""
+
+from collections import Counter
+from contextlib import contextmanager
+from copy import deepcopy
+import importlib
+import json
+from pathlib import Path
+import sys
+from types import SimpleNamespace
+import tempfile
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
+
+
+@pytest.fixture
+def modules(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(INTEGRATION))
+    monkeypatch.syspath_prepend(str(Path(__file__).parent))
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")
+    monkeypatch.setenv("SIMULATOR_HARDWARE_TYPE", "H800_SXM")
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    Path("/data/ycfeng/tmp/ticket09-dense-preparation-20261207").mkdir(parents=True, exist_ok=True)
+    prep = importlib.import_module("prepare_target_dense_timing")
+    timing = prep.timing
+    task = tmp_path / "task"
+    task.mkdir()
+    for path in (task, tmp_path, tmp_path.parent):
+        path.chmod(0o755)
+    readiness = "target_qwen_timing_replay_cpu_20261119zzdi.json"
+    (task / readiness).write_bytes((timing.TASK / readiness).read_bytes())
+    monkeypatch.setattr(timing, "CLOUD", tmp_path / "captures")
+    return SimpleNamespace(prep=prep, timing=timing, task=task,
+        worker=importlib.import_module("run_target_dense_preparation"),
+        analysis=importlib.import_module("analyze_target_dense_q6"),
+        fixtures=importlib.import_module("test_target_dense_timing_matrix"))
+
+
+def plans(modules):
+    return [modules.prep.prepare_plan("fresh", rank, modules.task) for rank in range(4)]
+
+
+def scheduled_capture(modules, row):
+    """Synthetic child evidence with real CMD serialization and all fifteen steps."""
+    business, _ = modules.fixtures.capture(row)
+    case = modules.timing.get_case("dense")
+    lines = []
+    widths = row["expected"]["coarse_per_measured_step"]
+    for ordinal in range(5, 15):
+        step, counts, commands = [], Counter(), []
+
+        def append(name):
+            batch = (ordinal - 5) * widths.get(name, 4) + counts[name]
+            counts[name] += 1
+            state = ("finalize" if name in ("optimizer_step", "dp_allreduce") else
+                     "cooldown" if name in ("backward_step", "recv_backward", "send_backward") else "warmup")
+            if name in row["expected"]["pp_per_measured_step"]:
+                line = modules.fixtures.pp_trace(case, row["rank"], name, batch).replace("mg_state=steady", "mg_state=" + state)
+            else:
+                line = modules.fixtures.cmd_formatter()(row["rank"], name,
+                    dict(stage_id=row["rank"] // 2, batch_id=batch, mg_state=state, duration=1.,
+                        timestamp=1000. + len(step), cmd_uid=f"{name}-r{row['rank']}-b{batch}"))
+                commands.append(dict(name=name, duration_ms=1., trace=line))
+            step.append(line)
+
+        append("optimizer_step")
+        append("optimizer_step")
+        for _ in range(4):
+            if row["rank"] < 2:
+                operations = ("get_batch", "forward_step", "send_forward", "recv_backward", "backward_step")
+            else:
+                operations = ("recv_forward", "get_batch", "forward_step", "loss_func", "backward_step", "send_backward")
+            for operation in operations:
+                append(operation)
+        append("dp_allreduce")
+        append("optimizer_step")
+        business["samples"][ordinal]["commands"] = commands
+        lines.extend(step)
+    return business, lines
+
+
+def child_runner(modules, plan, mutate=None):
+    def run(command, **kwargs):
+        row = next(row for row in plan["commands"] if row["command"] == command)
+        business, lines = scheduled_capture(modules, row)
+        if mutate:
+            mutate(business, lines, row)
+        Path(row["output_directory"]).mkdir()
+        modules.timing.write_json(row["rank_business"], business)
+        Path(row["trace"]).write_text("\n".join(lines) + "\n")
+        if row["profile"]:
+            Path(row["profile"]).write_bytes(b"synthetic profile; not GPU evidence")
+        return SimpleNamespace(returncode=0)
+    return run
+
+
+def capture_plan(modules, monkeypatch, plan, mutate=None):
+    # Keep the existing AF_UNIX check, with a short test-only temporary path.
+    temporary = Path(tempfile.mkdtemp(prefix="worker-", dir="/data/ycfeng/tmp/ticket09-dense-preparation-20261207"))
+    monkeypatch.setenv("TMPDIR", str(temporary))
+    modules.timing.write_json(plan["plan_path"], plan, exclusive=True)
+    return modules.worker.run(plan, child_runner(modules, plan, mutate))
+
+
+def terminal_reader(plan, *, restart=0):
+    def read(client, name, replicas=False):
+        job = {"metadata": {"uid": name + "-uid"}, "status": {"phase": "Succeeded"},
+               "spec": {"image": plan["image"], "nfs": "local:/data/ycfeng:/data/ycfeng"}}
+        replicas = [{"status": {"containerStatuses": [{"restartCount": restart,
+            "state": {"terminated": {"exitCode": 0}}}]}}]
+        return job, replicas
+    return read
+
+
+def release_plan(modules, plan, *, restart=0):
+    receipt = dict(plan, name=f"synthetic-r{plan['rank']}", matrix=plan["plan_path"],
+        matrix_sha256=modules.timing.sha256(plan["plan_path"]), source_hashes_unchanged=True,
+        terminal={"phase": "Succeeded"}, expected_nfs="local:/data/ycfeng:/data/ycfeng")
+    modules.prep.release_fit(None, receipt, 0, terminal_reader(plan, restart=restart))
+    modules.timing.write_json(plan["receipt_path"], receipt, exclusive=True)
+    return receipt
+
+
+@contextmanager
+def mutated_artifact(path, mutation):
+    path = Path(path)
+    original = path.read_bytes()
+    try:
+        if mutation == "changed":
+            path.write_bytes(original + b"\nmutated after hashing\n")
+        else:
+            path.unlink()
+        yield
+    finally:
+        path.write_bytes(original)
+
+
+def test_fresh_plans_reuse_actual_commands_operands_and_source_closure(modules):
+    selected = plans(modules)
+    for rank, plan in enumerate(selected):
+        assert plan["configuration_matching"]["operands_qualified_and_released"] is True
+        assert plan["commands"] == [row for row in modules.timing.rank_commands(plan["cloud_directory"], rank)
+                                    if row["repetition"] == 0 and row["mode"] in ("on", "on_nvtx")]
+        assert [row["expected"]["coarse_records"] for row in plan["commands"]] == [160 if rank < 2 else 200] * 2
+        assert all(row["expected"]["coarse_per_measured_step"]["optimizer_step"] == 3 for row in plan["commands"])
+        assert plan["protocol"]["warmup_steps"] == 5 and plan["protocol"]["measured_steps"] == 10
+        assert not plan["formal_accuracy_passed"] and plan["gpu"] == 1
+        assert plan["resource_stage"] == "operand_diagnostic"
+        modules.prep.check_plan(plan)
+        assert not Path(plan["plan_path"]).exists()
+    pinned = set(selected[0]["source_sha256"])
+    assert str(INTEGRATION / "prepare_target_dense_timing.py") in pinned
+    assert str(ROOT / "megatron-sim-engine/src/core/simu_engine.py") in pinned
+    assert any("target_dense_operand_business_1115fk.json" in path for path in pinned)
+    assert not any("20261119zzdj" in path or "20261119do.json" in path for path in pinned)
+
+
+def test_plan_cli_emits_plans_without_preempting_executor_publication(modules, monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["prepare_target_dense_timing.py", "plan", "--marker", "fresh", "--task", str(modules.task)])
+    modules.prep.main()
+    output = json.loads(capsys.readouterr().out)
+    assert output["submitted"] is False and len(output["plans"]) == 4
+    assert not any(modules.task.glob("*fresh*"))
+
+
+def test_existing_executor_dry_run_uses_preparation_worker_and_one_gpu(modules, monkeypatch):
+    fixtures = importlib.import_module("test_target_timing_cases")
+    launcher = importlib.import_module("submit_target_native_timing")
+    plan = modules.prep.prepare_plan("fresh", 0, modules.task)
+    monkeypatch.setattr(launcher, "account_gpus", lambda *args, **kwargs: {"excluded_nodes": [], "admitted": True})
+    forbidden = lambda *args, **kwargs: pytest.fail("Preparation dry-run must not submit or query a GPU")
+    result = launcher.execute(plan, True, fixtures.Resources, fixtures.Job, fixtures.Task, fixtures.Workers,
+        forbidden, forbidden, worker_entry="run_target_dense_preparation.py", release=modules.prep.release_fit)
+    assert result["dry_run"] and not result["job_created"]
+    assert "run_target_dense_preparation.py" in result["command"][2]
+    assert result["serialized_task"]["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] == 1
+    assert not Path(plan["plan_path"]).exists()
+
+
+@pytest.mark.parametrize("fault", ["missing_reset", "updates", "truncated", "profile", "source_drift"])
+def test_worker_retains_capture_refusals_and_nonzero_exit(modules, monkeypatch, fault):
+    plan = modules.prep.prepare_plan("fresh", 0, modules.task)
+    source = modules.task / "test-source.py"
+    source.write_text("original")
+    plan["source_sha256"][str(source)] = modules.timing.sha256(source)
+
+    def mutate(business, lines, row):
+        if fault == "missing_reset":
+            reset = business["samples"][5]["commands"].pop(0)
+            lines.remove(reset["trace"])
+        elif fault == "updates":
+            business["samples"][5]["optimizer_count"] = 3
+        elif fault == "truncated":
+            business["samples"].pop()
+        elif fault == "source_drift":
+            source.write_text("changed after launch")
+    runner = child_runner(modules, plan, mutate)
+    if fault == "profile":
+        def run(command, **kwargs):
+            result = runner(command, **kwargs)
+            row = next(row for row in plan["commands"] if row["command"] == command)
+            if row["profile"]:
+                Path(row["profile"]).write_bytes(b"")
+            return result
+    else:
+        run = runner
+    temporary = Path(tempfile.mkdtemp(prefix="fault-", dir="/data/ycfeng/tmp/ticket09-dense-preparation-20261207"))
+    monkeypatch.setenv("TMPDIR", str(temporary))
+    modules.timing.write_json(plan["plan_path"], plan, exclusive=True)
+    assert modules.worker.run(plan, run) != 0
+    report = json.loads(Path(plan["local_report"]).read_text())
+    assert not report["passed"] and not report["execution_completed"]
+    if fault == "source_drift":
+        assert report["source_hashes_unchanged"] is False
+        assert all(row["verdict"] == "PASS" for row in report["commands"])
+    else:
+        failed = next(row for row in report["commands"] if row["verdict"] == "FAIL")
+        assert any(word in failed["error"] for word in ("counts changed", "work counts", "coverage", "Empty Nsight"))
+    assert not (modules.task / "target_dense_preparation.json").exists()
+
+
+def test_release_requires_live_zero_restart_owner(modules, monkeypatch):
+    plan = modules.prep.prepare_plan("fresh", 0, modules.task)
+    assert capture_plan(modules, monkeypatch, plan) == 0
+    with pytest.raises(ValueError, match="zero restarts"):
+        release_plan(modules, plan, restart=1)
+    assert not Path(plan["receipt_path"]).exists()
+    receipt = release_plan(modules, plan)
+    receipt["freeze_released"] = False
+    modules.timing.write_json(plan["receipt_path"], receipt)
+    with pytest.raises(ValueError, match="successfully released"):
+        modules.prep.released_fit(modules.task, "fresh", 0)
+
+
+@pytest.mark.parametrize("mutation", ["changed", "missing"])
+def test_released_capture_artifact_mutations_block_admission(modules, monkeypatch, mutation):
+    plan = modules.prep.prepare_plan("fresh", 0, modules.task)
+    assert capture_plan(modules, monkeypatch, plan) == 0
+    release_plan(modules, plan)
+    _, artifacts, _ = modules.prep.released_fit(modules.task, "fresh", 0)
+    assert len(artifacts) == 7
+    for path in artifacts:
+        with mutated_artifact(path, mutation):
+            assert not modules.timing.verify_hashes({path: artifacts[path]})[path]
+            with pytest.raises(ValueError, match="capture artifacts changed"):
+                modules.prep.released_fit(modules.task, "fresh", 0)
+            with pytest.raises(ValueError, match="capture artifacts changed"):
+                modules.prep.admit("fresh", modules.task / "admission-output", modules.task)
+            assert not (modules.task / "target_dense_preparation.json").exists()
+            assert not (modules.task / "target_dense_preparation_fresh_admission.json").exists()
+            assert not (modules.task / "admission-output").exists()
+        assert modules.prep.released_fit(modules.task, "fresh", 0)[1] == artifacts
+
+
+@pytest.mark.parametrize("mutation", ["changed", "missing"])
+@pytest.mark.parametrize("artifact_kind", ["capture", "simulation"])
+def test_admission_rejects_artifacts_changed_during_execution(modules, monkeypatch, artifact_kind, mutation):
+    selected = plans(modules)
+    for plan in selected:
+        assert capture_plan(modules, monkeypatch, plan) == 0
+        release_plan(modules, plan)
+
+    def analyze(inputs, matrix, output):
+        # Inject changes at the publication boundary; real simulator coverage is separate.
+        samples = []
+        for ordinal in range(5, 15):
+            destination = output / f"simulation_{ordinal}.json"
+            modules.timing.write_json(destination, {"execution_completed": True})
+            samples.append(dict(ordinal=ordinal, simulation=str(destination),
+                                simulation_sha256=modules.timing.sha256(destination)))
+        target = Path(selected[0]["commands"][1]["trace"] if artifact_kind == "capture" else samples[-1]["simulation"])
+        if mutation == "changed":
+            target.write_bytes(target.read_bytes() + b"\nmutated during admission\n")
+        else:
+            target.unlink()
+        return dict(simulation_samples=samples, simulation_failures=[], simulation_admission_completed=True)
+
+    monkeypatch.setattr(modules.analysis, "analyze_admission", analyze)
+    message = "capture artifacts changed during admission" if artifact_kind == "capture" else "simulator artifacts changed"
+    with pytest.raises(ValueError, match=message):
+        modules.prep.admit("fresh", modules.task / "admission-output", modules.task)
+    assert not (modules.task / "target_dense_preparation.json").exists()
+    retained = json.loads((modules.task / "target_dense_preparation_fresh_admission.json").read_text())
+    assert retained["simulation_admission_completed"] and retained["formal_accuracy_passed"] is False
+
+
+def test_actual_all_rank_admission_is_consumed_with_current_capture_gate(modules, monkeypatch):
+    selected = plans(modules)
+    for plan in selected:
+        assert capture_plan(modules, monkeypatch, plan) == 0
+        release_plan(modules, plan)
+        report = json.loads(Path(plan["local_report"]).read_text())
+        assert [row["verdict"] for row in report["commands"]] == ["PASS", "PASS"]
+        for row in plan["commands"]:
+            business, grouped = modules.analysis.capture_samples(modules.analysis.Inputs(modules.timing.CLOUD),
+                row["rank_business"], row["trace"], plan["rank"], row["mode"])
+            assert list(grouped) == list(range(5, 15))
+            assert all(sample["optimizer_count"] == 1 for sample in business["samples"])
+            assert all(sum(":optimizer_step(" in line for line in grouped[step]) == 3 for step in range(5, 15))
+    record = modules.prep.admit("fresh", modules.task / "admission-output", modules.task)
+    observed = json.loads(Path(record["admission"]["path"]).read_text())
+    assert observed["simulation_admission_completed"] and not observed["simulation_failures"]
+    assert [sample["ordinal"] for sample in observed["simulation_samples"]] == list(range(5, 15))
+    assert all(sample["actual_ms"] is None for sample in observed["simulation_samples"])
+    for sample in observed["simulation_samples"]:
+        simulation = json.loads(Path(sample["simulation"]).read_text())
+        assert simulation["execution_completed"] and len(simulation["ranks"]) == 4
+        for rank in simulation["ranks"]:
+            optimizer = [op for op in rank["compute"] if op["name"] == "optimizer_step"]
+            assert [op["batch_id"] for op in optimizer] == [0, 1, 2]
+            assert len({op["cmd_uid"] for op in optimizer}) == 3
+            assert [op["duration"] for op in optimizer] == [1., 1., 1.]
+        assert modules.timing.sha256(sample["simulation"]) == sample["simulation_sha256"]
+    assert modules.prep.read_preparation(modules.task) == record
+    paths = modules.timing.source_paths("dense", modules.task)
+    evidence = modules.timing.prerequisites(paths, "dense", modules.task)
+    assert evidence["admission_capture_is_current"] is True and evidence["dense_preparation_marker"] == "fresh"
+    assert modules.task / "target_dense_preparation.json" in paths
+    assert not any("20261119zzdj" in str(path) or "20261119do.json" in str(path) for path in paths)
+    artifacts = {path: "capture artifacts changed" for path in record["artifacts"]}
+    artifacts.update({sample["simulation"]: "simulator artifacts changed" for sample in observed["simulation_samples"]})
+    matrix_artifacts = {selected[0]["commands"][0]["trace"], observed["simulation_samples"][-1]["simulation"]}
+    for path, message in artifacts.items():
+        for mutation in ("changed", "missing"):
+            with mutated_artifact(path, mutation):
+                with pytest.raises(ValueError, match=message):
+                    modules.prep.read_preparation(modules.task)
+                if path in matrix_artifacts:
+                    with pytest.raises(ValueError, match=message):
+                        modules.timing.source_paths("dense", modules.task)
+                    with pytest.raises(ValueError, match=message):
+                        modules.timing.prerequisites(paths, "dense", modules.task)
+    assert modules.prep.read_preparation(modules.task) == record
+    with pytest.raises(ValueError, match="already exists"):
+        modules.prep.admit("fresh", modules.task / "duplicate", modules.task)
+    changed = deepcopy(record)
+    changed["admission_capture_sha256"] = "0" * 64
+    modules.timing.write_json(modules.task / "target_dense_preparation.json", changed)
+    with pytest.raises(ValueError, match="capture is stale"):
+        modules.timing.prerequisites(paths, "dense", modules.task)
+    modules.timing.write_json(modules.task / "target_dense_preparation.json", record)
+    observed["simulation_samples"].pop()
+    modules.timing.write_json(record["admission"]["path"], observed)
+    with pytest.raises(ValueError, match="source or input changed"):
+        modules.prep.read_preparation(modules.task)
+
+
+def test_no_preparation_never_uses_historical_fit_or_admission(modules):
+    with pytest.raises(ValueError, match="Missing current Dense preparation record"):
+        modules.timing.source_paths("dense", modules.task)
+    with pytest.raises(FileNotFoundError):
+        modules.prep.admit("fresh", modules.task / "no-fit", modules.task)
+    assert not (modules.task / "target_dense_preparation.json").exists()

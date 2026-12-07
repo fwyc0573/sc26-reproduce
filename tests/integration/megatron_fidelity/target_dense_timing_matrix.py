@@ -271,6 +271,23 @@ def operand_evidence(case="dense", task=None):
     return case.evidence(ORIGINAL if case.name == "dense" else (task or TASK))
 
 
+def dense_preparation_sources(task=None):
+    """Freeze Dense replay inputs before a new fit or simulator admission exists."""
+    integration = Path(__file__).parent
+    paths = task_module_sources([integration / "target_dense_fake_work.py"])
+    paths.update(TARGET.rglob("*.py"))
+    paths.update(integration / name for name in (
+        "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
+        "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "target_timing_cases.py"))
+    paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
+    paths.update(ORIGINAL / name for name in (
+        "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
+        "target_dense_operand_qualification_submission_1115fo.json",
+        "target_dense_operand_qualification_1115fo.json"))
+    paths.add(Path(task or TASK) / "target_qwen_timing_replay_cpu_20261119zzdi.json")
+    return sorted(paths)
+
+
 def source_paths(case="dense", task=None):
     case = get_case(case)
     integration = Path(__file__).parent
@@ -310,21 +327,10 @@ def source_paths(case="dense", task=None):
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
         return sorted(paths)
-    paths = task_module_sources([integration / "target_dense_fake_work.py"])
-    paths.update(TARGET.rglob("*.py"))
-    paths.update(integration / name for name in (
-        "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
-        "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "target_timing_cases.py"))
-    paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
-    paths.update(ORIGINAL / name for name in (
-        "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
-        "target_dense_operand_qualification_submission_1115fo.json",
-        "target_dense_operand_qualification_1115fo.json"))
-    paths.update(TASK / name for name in (
-        "target_qwen_timing_replay_cpu_20261119zzdi.json", "target_dense_trace_admission_20261119do.json"))
-    for rank in range(4):
-        paths.add(TASK / f"target_dense_timing_fit_business_20261119zzdj_rank{rank}.json")
-    return sorted(paths)
+    from prepare_target_dense_timing import read_preparation
+    preparation = read_preparation(task or TASK)
+    return sorted(set(dense_preparation_sources(task)) | {Path(task or TASK) / "target_dense_preparation.json"}
+                  | set(map(Path, preparation["source_sha256"])) | set(map(Path, preparation["input_sha256"])))
 
 
 def verify_hashes(hashes):
@@ -577,6 +583,18 @@ def prerequisites(paths, case="dense", task=None):
                 "harness_source_drift": {"native_submission": native_drift,
                     "qualification": qualified_drift, "readiness": ready_drift},
                 "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"}
+    from prepare_target_dense_timing import read_preparation
+    evidence = dense_operand_prerequisites(paths, task)
+    preparation = read_preparation(task or TASK)
+    evidence.update(get_batch_fit_all_ranks_released=True, four_rank_admission_completed=True,
+        admission_capture_sha256=preparation["admission_capture_sha256"], admission_capture_is_current=True,
+        dense_preparation_marker=preparation["marker"],
+        dense_preparation_record=str(Path(task or TASK) / "target_dense_preparation.json"))
+    return evidence
+
+
+def dense_operand_prerequisites(paths, task=None):
+    """Qualify original Dense operands without depending on a later timing capture."""
     prior = json.loads((ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
     qualification_receipt = json.loads((ORIGINAL / "target_dense_operand_qualification_submission_1115fo.json").read_text())
     qualified = json.loads((ORIGINAL / "target_dense_operand_qualification_1115fo.json").read_text())
@@ -591,7 +609,7 @@ def prerequisites(paths, case="dense", task=None):
     require(native["execution_completed"] and native["qualified_native_operands"]
             and sorted(row["rank"] for row in native["ranks"]) == list(range(4))
             and all(len(row["steps"]) == 15 for row in native["ranks"]), "Native window is not four complete 15-step ranks")
-    readiness = json.loads((TASK / "target_qwen_timing_replay_cpu_20261119zzdi.json").read_text())
+    readiness = json.loads((Path(task or TASK) / "target_qwen_timing_replay_cpu_20261119zzdi.json").read_text())
     require(readiness["passed"] and readiness["execution_completed"]
             and readiness["capture"]["passed"] and readiness["dense_replay"]["passed"]
             and readiness["simulation2"]["execution_completed"] and readiness["simulation8"]["execution_completed"]
@@ -599,32 +617,8 @@ def prerequisites(paths, case="dense", task=None):
             and readiness["late_root"]["execution_completed"] and len(readiness["late_root"]["cases"]) == 4,
             "CPU readiness is incomplete")
     readiness_drift = readiness_source_drift(readiness, paths)
-    fit_drift = {}
-    for rank in range(4):
-        fit = json.loads((TASK / f"target_dense_timing_fit_business_20261119zzdj_rank{rank}.json").read_text())
-        receipt = json.loads((TASK / f"target_dense_timing_fit_submission_20261119zzdj_rank{rank}.json").read_text())
-        require(fit["passed"] and fit["execution_completed"] and fit["coarse_records"] == expected_counts(rank, "on_nvtx")["coarse_records"],
-                f"get_batch fit not qualified for rank {rank}")
-        require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
-                and receipt["terminal"]["phase"] == "Succeeded", f"get_batch fit not released for rank {rank}")
-        fit_target, fit_drift[str(rank)] = target_source_drift(receipt["source_sha256"], paths)
-        require(all(fit_target.values()), f"get_batch fit target source changed for rank {rank}")
-    admission = json.loads((TASK / "target_dense_trace_admission_20261119do.json").read_text())
-    require(admission["execution_completed"] and len(admission["samples"]) == 10
-            and [row["ordinal"] for row in admission["samples"]] == list(range(5, 15))
-            and all(row["returncode"] == 0 for row in admission["samples"]), "Four-rank simulator admission incomplete")
-    require(sorted(row["rank"] for row in admission["ranks"]) == list(range(4))
-            and all(row["pp_records"] == 80 and row["actual_collectives"] == row["expected_collectives"]
-                    for row in admission["ranks"]), "Four-rank simulator admission records are incomplete")
-    admission_captures = sorted({row["capture_core_sha256"] for row in admission["ranks"]})
-    require(len(admission_captures) == 1, "Four-rank simulator admission mixed capture revisions")
-    require(admission_captures[0] == sha256(ROOT / "megatron/profiler/core020_capture.py"),
-            "Four-rank simulator admission capture is stale; rerun admission with the current capture")
-    return {"operands_qualified_and_released": True, "get_batch_fit_all_ranks_released": True,
-            "four_rank_admission_completed": True,
-            "admission_capture_sha256": admission_captures[0],
-            "admission_capture_is_current": admission_captures[0] == sha256(ROOT / "megatron/profiler/core020_capture.py"),
-            "harness_source_drift": {"readiness": readiness_drift, "get_batch_fit": fit_drift}}
+    return {"operands_qualified_and_released": True,
+            "harness_source_drift": {"readiness": readiness_drift}}
 
 
 def replay_retry_prerequisites(case, paths):
