@@ -23,13 +23,13 @@
 | 08 long CP2 prediction | BLOCKED | 等待05b/06/07。 |
 | 09 legacy DP/EP/PP/TP | TODO | sharedCODEcandidate及adapter已独立验证并发布；Qwen完整CPU报告和128bounds仍缺。 |
 | 10 legacy overlap | TODO | 历史180rank-step提取及2,100measuredactivity来源检查完成；missingos的必需producer、四policy、fresh输入和正式矩阵仍未齐。 |
-| 11 full-size offline smoke | TODO | 代码milestone已验证；首个freshGPT175Bstage0实际消费完成，另外两个代表已提交，第四个待提交；整票仍未齐。 |
+| 11 full-size offline smoke | TODO | 代码milestone已验证；三项fresh实际消费完成，第四项Qwenlast已提交；独立审核确认GPT两项，整票仍未齐。 |
 | 12 MG/source freeze | BLOCKED | 等待09/10/11完整验收。 |
 
 ## 2. 偏离检测
 
 **结论：** 已偏离：命中 D7，运行中CPU任务的一项source pin被后续预算登记改变。
-**检测窗口：** 前一CPU checkpoint至首个freshB.4实际完成及两项后续提交｜**当前前沿：** 09当前输入和operational实测；10真实residual证据；11fresh capture。
+**检测窗口：** 前一CPU checkpoint至三项freshB.4实际完成、第四项提交与Dense实际SDK拒绝｜**当前前沿：** 09当前输入和operational实测；10真实residual证据；11fresh capture。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -52,13 +52,13 @@
 
 **接下去的路线：**
 
-1. 09：已发布543项adapter及sharedCODEcandidate；核对Qwen最终内容报告和wrapper终态，保留driftFAIL；条件满足后封存expert rank0strict/rep0实测计划与预算。在原admission允许时推进已批准四rankDense准备。实测不自动登记为128bounds。
+1. 09：已发布543项adapter及sharedCODEcandidate；核对Qwen最终内容报告和wrapper终态，保留driftFAIL；条件满足后封存expert rank0strict/rep0实测计划与预算。Dense首次实际SDK检查在job创建前拒绝错误mount字段，先完成最小修复与计划重绑，再推进四rank准备。实测不自动登记为128bounds。
 2. 并行10：policy-only唯一匹配/身份负向已拒绝，停止该候选路径；只检查能否复用现有ordered explain_native。activeCPUfreeze结束后修复missingos、最小CLI验证并重绑计划，准备Qwen自己的native输入。
-3. 11：首个launcher正常完成；保留rank896/session20833、Qwenrank0/session22289。独立审核实际首个结果，再按原admission完成剩余代表和Dense准备，累计GPU<=8。
+3. 11：前三个代表正常完成并release；独立审核已确认GPT两项，继续Qwen。保留Qwenlast/session99795，实际业务/终态/来源完整并经独立验收后关闭11；累计GPU<=8。
 4. 09/10/11证据完备后执行12/MG，再推进CP正式任务。
 
 ## 4. 最值得关注的 3 点
 
-1. Ticket11首个freshGPU的48microbatches和实际world2offline消费通过；grad_norm=Infinity、omitteddomains及formal_timing_fidelity=false均保留，不能声称数值正确。独立实际artifactreview进行中。
+1. Ticket11 fresh3/4实际消费通过；独立审核确认GPT两项。Infinity/NaN假梯度、omitteddomains及formal_timing_fidelity=false均保留，不能声称数值正确。
 2. Ticket10现有JSONselector无法证明11scalar的逐一ownership；不合并owner强行通过。真实missingos仍待activeCPUfreeze释放后做一行修复；二者均非不可解故障。
-3. 09bounds仍0/128。两CPUjob仍Running；必须先验收完整内容，再处理已记录的单一登记表drift，不能把wrapperFAIL改成PASS。四Dense已批准计划检查通过，按资源admission接续。
+3. 09bounds仍0/128。两CPUjob仍Running；必须先验收完整内容，再处理已记录的单一登记表drift，不能把wrapperFAIL改成PASS。四Dense计划的真实SDKmount检查首次失败，无job/花费；已定位字段错误，准备最小候选，不改活跃pin。

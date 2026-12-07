@@ -83,6 +83,87 @@
   "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
   "scope": "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
   "formal_timing_fidelity": false,
-  "freeze_released": false,
-  "name": "exp-1207-142146-514064"
+  "freeze_released": true,
+  "name": "exp-1207-142146-514064",
+  "owner_exit_code": 0,
+  "source_hashes_unchanged": true,
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1207-142146-514064-cfcd2084",
+        "uid": "e27b7081-74f5-4031-89e7-fce22d52d4dd",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:25:20Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:26:03Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:26:03Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:25:20Z"
+            }
+          ],
+          "hostIP": "10.191.24.15",
+          "podIP": "10.191.24.15",
+          "podIPs": [
+            {
+              "ip": "10.191.24.15"
+            }
+          ],
+          "startTime": "2026-12-07T06:25:20Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-12-07T06:25:24Z",
+                  "finishedAt": "2026-12-07T06:26:03Z",
+                  "containerID": "containerd://592d791241ce570ea926cbd4037de51fdb703464e367bd072de6f863053729f2"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://592d791241ce570ea926cbd4037de51fdb703464e367bd072de6f863053729f2",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0566.host.platform.shaipower.com",
+          "finishTimestamp": "2026-12-07T06:26:04Z"
+        }
+      }
+    ],
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  }
 }

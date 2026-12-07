@@ -4,9 +4,10 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Added actual GPT last-stage and Qwen stage0 results; 3/4 fresh functional representatives verified, whole-ticket remains open. |
 | 2026-12-07 | Recorded the first actual fresh capture and offline simulator consumption; remaining representatives are open. |
 
-Actual result: GPT-175B stage0, source rank0, passes the existing functional B.4 contract. This is one of four required fresh captures; whole Ticket11 remains in-progress. Independent artifact review is pending in the companion review. Scope is `single_gpu_fake_capture_stage_replicated_offline_sim_smoke`; `formal_timing_fidelity=false`.
+Actual result: GPT-175B stage0, source rank0, passes the existing functional B.4 contract. As of the additional results below, three of four required fresh captures have passed the functional contract; whole Ticket11 remains in-progress. Independent artifact review is pending in the companion review. Scope is `single_gpu_fake_capture_stage_replicated_offline_sim_smoke`; `formal_timing_fidelity=false`.
 
 | Required observation | Actual result | Verdict |
 | --- | --- | --- |
@@ -33,3 +34,17 @@ Business source: /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_2026
 The existing fake worker does not execute actual collectives, so its gradient values do not establish numerical correctness. Infinity is disclosed and is not promoted into a numerical PASS. The offline simulator actually executes with replicated stage topology world2; full PP/TP/EP/DP/MP domains are explicitly omitted. Source world1024 describes the capture configuration only. Predicted step12209ms has no matched actual value; absolute and relative fidelity errors are undefined. No new test suite was needed for this artifact-only checkpoint; exact actual artifacts and all77current hashes were checked by record_rank0.py.
 
 GPT source rank896 has owner exp-1207-141850-381957, launcher session20833; Qwen3-A30B rank0 has owner exp-1207-142146-514064, launcher22289. Their submission is not business acceptance. Qwen source rank224 and four Dense diagnostics remain subject to the existing admission and aggregate8H800 ceiling. Preserve all active launchers and their frozen sources.
+
+
+## Additional actual representatives
+
+Both additional receipts released normally, with platform Succeeded, owner exit0, source_hashes_unchanged=true; each current48-pin receipt and29-pin simulator closure was checked. Actual offline engine execution completes logical ranks[0,1], no pending work, at the admitted full48/32 microbatches. All scope and omitted-domain limitations above still apply.
+
+| Case / source representative | Job | F / B / update / optimizer CMD | Buckets / DP world | Observed gradient norm | Simulator predicted ms; actual unavailable |
+| --- | --- | --- | --- | --- | --- |
+| GPT175B last-stage rank896, stage7 | exp-1207-141850-381957 | 48 /48 /1 /3 | 1 /16 | 0.0, finite; not numerical qualification | 13533.94; errors undefined |
+| Qwen3-A30B stage0 rank0 | exp-1207-142146-514064 | 32 /32 /1 /3 | 4 /16 | NaN, nonfinite; not numerical qualification | See compact exact result; errors undefined |
+
+Commands use the same established launch.py with arguments `gpt175b 896` and `qwen3_a30b 0`. Exact cloud business suffixes are `20261207m3_gpt175b_rank896/business.json` and `20261207m3_qwen3_a30b_rank0/business.json` under the same B.4 cloud root. SHA256 and sizes: GPT last-stage `9bf8d4796a7054c206177733b64e17dcc047ed88181b02199ef89db062ac24af`,2,684,095bytes; Qwen stage0 `2ed8740a0efc4928e4d840dcb74526bdc867c9c77fdfff68ab3b6a5b77b8ff64`,2,063,110bytes. Compact exact result files use `target_full_profile_fake_result_20261207m3_<case>_rank<rank>.json`. Selected local readbacks, exact SSH readers and `record_additional.py` are retained under `/data/ycfeng/tmp/ticket11-fresh-20261207`.
+
+The fourth representative, Qwen rank224, is submitted as exp-1207-142820-516308, launcher99795, not yet accepted at this checkpoint. The first Dense rank0 executor failed before job/reservation creation on serialized cloud mount validation. This is a separate09 blocker and is not a B.4 failure. The original failed launch log is retained; fix preparation uses actual SDK output without touching active frozen source.
