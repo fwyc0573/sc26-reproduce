@@ -194,7 +194,7 @@ def test_published_cpu_source_inventories(modules, name, monkeypatch):
         json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256'])
 
 
-def test_overlap_off_registry_and_commands_are_byte_identical_to_head(modules):
+def test_qwen_non_overlap_registry_and_commands_are_byte_identical_to_head(modules):
     # A source snapshot avoids reading or changing released plans/receipts.
     import subprocess
     source = subprocess.check_output(["git", "show", "HEAD:tests/integration/megatron_fidelity/target_timing_cases.py"],
@@ -205,7 +205,7 @@ def test_overlap_off_registry_and_commands_are_byte_identical_to_head(modules):
     baseline.__file__ = str(INTEGRATION / "target_timing_cases.py")
     try:
         exec(compile(source, baseline.__file__, "exec"), baseline.__dict__)
-        for name in ("dense", "expert_replicas", "tensor_parallel"):
+        for name in ("expert_replicas", "tensor_parallel"):
             current, prior = modules.cases.get_case(name), baseline.get_case(name)
             assert {key: asdict(current)[key] for key in asdict(prior)} == asdict(prior)
             assert current.evidence() == prior.evidence()

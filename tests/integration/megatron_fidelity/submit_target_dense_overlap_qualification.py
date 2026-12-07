@@ -19,7 +19,8 @@ from target_timing_cases import IMAGE, get_case, recorded_window, training_argum
 def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None, memory_marker=None, recording_marker=None):
     base = get_case(case_name)
     case = base.operand_window(pilot_steps, memory_marker=memory_marker, recording_marker=recording_marker)
-    timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
+    timing.require(case.configuration is not None or case.name == "dense",
+                   "Operand replay qualification requires a supported native operand case")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
         timing.require((case.world // (case.tp * case.pp) == 4) == (ring_schedule is not None),
@@ -88,7 +89,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     timing.require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
         and cpu["target_source"] == str(timing.TARGET)
         and all(timing.verify_hashes(cpu["source_sha256"]).values())
-        and cpu["arguments"] == training_arguments(base, None) and training_arguments(case, native) == training_arguments(case, None),
+        and cpu["arguments"] == training_arguments(base, native if base.configuration is None else None)
+        and (case.configuration is None or training_arguments(case, native) == training_arguments(case, None)),
         "Native overlap CPU preparation is incomplete or differs from the frozen command")
     if case.dense_te:
         from probe_target_model_constructors import check_recorded_attention
@@ -127,8 +129,10 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     if ring_schedule is not None:
         paths.add(ring_schedule)
     paths.update(timing.TARGET.rglob("*.py"))
-    paths.update((case.configuration.resolve(), *[Path(name) for name in native_sources],
-                  *[Path(name) for name in cpu["source_sha256"]]))
+    if case.configuration is not None:
+        paths.add(case.configuration.resolve())
+    paths.update(Path(name) for name in native_sources)
+    paths.update(Path(name) for name in cpu["source_sha256"])
     paths.update((evidence["native_submission"], evidence["native_business"], evidence["native_verified"],
                   evidence["cpu_qualification"]))
     paths = sorted(path.resolve() for path in paths)

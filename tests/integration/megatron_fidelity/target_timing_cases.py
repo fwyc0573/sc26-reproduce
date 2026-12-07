@@ -234,19 +234,27 @@ class TimingCase:
             }
         qualification_stem = f"{self.operand_stem}_qualification" if self.family == "dense" else self.operand_stem
         qualification_name = qualification_stem if self.family == "dense" else f"{self.operand_stem}s"
-        return {
+        evidence = {
             "native_submission": Path(task) / f"{self.native_stem}_submission_{self.native_marker}.json",
             "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
             "qualification_submission": Path(task) / f"{qualification_stem}_submission_{self.operand_marker}.json",
             "qualification": Path(task) / f"{qualification_name}_{self.operand_marker}.json",
             "readiness": Path(task) / "target_qwen_timing_replay_cpu_20261119zzdi.json",
         }
+        if self.family == "dense":
+            evidence.update(
+                native_verified=Path(task) / f"{self.native_stem}_{self.native_marker}_verified.json",
+                cpu_qualification=Path(task) / f"{self.operand_stem}_cpu_{self.operand_marker}.json")
+        return evidence
 
     def qualification_directory(self):
-        return CLOUD / f"{self.operand_stem}s_{self.operand_marker}"
+        stem = (self.operand_stem.removesuffix("_operand") + "_qualification"
+                if self.family == "dense" and self.configuration is None else self.operand_stem + "s")
+        return CLOUD / f"{stem}_{self.operand_marker}"
 
     def native_directory(self):
-        return CLOUD / f"{self.native_stem}_{self.native_marker}"
+        stem = self.native_stem + ("s" if self.family == "dense" and self.configuration is None else "")
+        return CLOUD / f"{stem}_{self.native_marker}"
 
     def stage_ranks(self, stage):
         width = self.world // self.pp
@@ -270,7 +278,7 @@ class TimingCase:
 
 CASES = {
     "dense": TimingCase("dense", "dense", 4, 1, 2, 1, 4, 8,
-        "target_dense_operand", "1115fk", "target_dense_operand", "1115fo", "20261119formal2",
+        "target_dense_operand", "20261207flags1", "target_dense_operand", "20261207flags1", "20261119formal2",
         DENSE_PHASES, {"native": "dense", "fake": None}),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",

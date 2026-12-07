@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 from capture_target_native import rank_sources
-from prepare_target_overlap_cpu import prepared_rank_matches
+from prepare_target_overlap_cpu import DENSE_ARGUMENT_SOURCE, native_arguments, prepared_rank_matches
 from release_target_dense_timing_matrix import verify_release
 from run_target_overlap_operands import capture_command
 from submit_target_dense_timing_matrix import inspect_job, worktree_roots
@@ -77,7 +77,8 @@ def validate_cpu_manifest(case, qualified, pinned):
     timing.require(len(producers) == 1, 'CPU aggregate source manifest lacks a unique capture checkout')
     root, = producers
     integration = root / relative
-    frozen = integration / case.configuration.parent.name / case.configuration.name
+    frozen = (DENSE_ARGUMENT_SOURCE if case.name == "dense" else
+              integration / case.configuration.parent.name / case.configuration.name)
     target = {path: digest for path, digest in pinned.items() if Path(path).is_relative_to(timing.TARGET)}
     extensions = [path for path in target if Path(path).parent == timing.TARGET / 'megatron/core/datasets'
                   and Path(path).match('helpers_cpp.*.so')]
@@ -86,7 +87,7 @@ def validate_cpu_manifest(case, qualified, pinned):
     expected = expected_rank | set(target) | {str(frozen), str(integration / 'prepare_target_overlap_cpu.py'),
                                               str(integration / 'target_timing_cases.py')}
     timing.require(set(aggregate) == expected, f'CPU aggregate source manifest differs: {sorted(expected ^ set(aggregate))}')
-    timing.require(aggregate[str(frozen)] == timing.sha256(case.configuration)
+    timing.require(aggregate[str(frozen)] == timing.sha256(DENSE_ARGUMENT_SOURCE if case.name == "dense" else case.configuration)
                    and all(aggregate[path] == digest for path, digest in target.items()),
                    'CPU aggregate source manifest differs from frozen arguments or pinned target')
     for rank, row in enumerate(qualified['prepared_ranks']):
@@ -100,7 +101,7 @@ def validate_cpu_manifest(case, qualified, pinned):
 
 def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_steps=None, memory_marker=None, recording_marker=None):
     case = get_case(case)
-    timing.require(case.configuration is not None, "Native operands require a frozen configuration")
+    timing.require(case.name == "dense" or case.configuration is not None, "Native operands require a frozen configuration")
     if pilot_steps is not None and exchanges:
         raise ValueError("A structural trace cannot record pilot operands")
     window = case.operand_window(pilot_steps, memory_marker=memory_marker, recording_marker=recording_marker)
@@ -122,7 +123,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     if case.context_operands:
         timing.require(qualified.get('pilot_steps') is None, 'CP rank all exchange readiness: pilot input is not formal evidence')
     timing.require(qualified.get('case') == case.name, 'CPU qualification differs from the registered native operand case')
-    arguments = training_arguments(case, None)
+    arguments = native_arguments(case)
     timing.require(qualified["passed"] and qualified["execution_completed"]
         and qualified["target_commit"] == TARGET_COMMIT
         and Path(qualified["target_source"]).resolve() == timing.TARGET
@@ -168,7 +169,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
     paths.update(timing.TARGET.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name
                  for name in ("cmd.py", "core020_capture.py", "core020_process_groups.py"))
-    paths.update((case.configuration.resolve(), qualification_path))
+    paths.update(((DENSE_ARGUMENT_SOURCE if case.name == "dense" else case.configuration).resolve(), qualification_path))
     if measurement:
         paths.add(timing._checked_local_source(Path(__file__).with_name('operand_pilot_costs.py')))
     else:
@@ -220,12 +221,12 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
                        'CP operand CPU gates exercised different sources')
         paths.update(cp_paths)
     case = window
-    arguments = training_arguments(case, None)
+    arguments = native_arguments(case)
     paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
     timing.verify_readable(paths)
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
     stem = f"{native_stem}_{case.native_marker}"
-    cloud = timing.CLOUD / stem
+    cloud = timing.CLOUD / (f"target_dense_operands_{case.native_marker}" if case.name == "dense" else stem)
     recipe = worker_recipe(prior, f"/tmp/b3-{case.world}", cloud, 8, case=case)
     if exchanges or case.cp > 1:
         timing.require("export CUDA_DEVICE_MAX_CONNECTIONS=1" in recipe.splitlines(),
@@ -241,7 +242,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         "target_source": str(timing.TARGET), "image": IMAGE, "gpu": case.world, "cpu": 8 * case.world,
         "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
         "cpu_qualification": str(qualification_path), "qualification_sha256": timing.sha256(qualification_path),
-        "configuration_sha256": timing.sha256(case.configuration),
+        "configuration_sha256": None if case.name == "dense" else timing.sha256(case.configuration),
         "commands": [{"case": case.name, "world_size": case.world, "steps": int(arguments[arguments.index("--train-iters") + 1]),
             "microbatches": case.microbatches, "directory": str(cloud),
             "training_arguments": arguments, "command": capture_command(case, timing.TARGET, cloud, exchanges=exchanges)}],
@@ -345,7 +346,7 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case", choices=[name for name, case in CASES.items() if case.configuration is not None], required=True)
+    parser.add_argument("--case", choices=[name for name, case in CASES.items() if name == "dense" or case.configuration is not None], required=True)
     parser.add_argument("--cpu-qualification", type=Path, required=True)
     parser.add_argument("--capture-exchanges", action="store_true")
     parser.add_argument("--pilot-steps", type=int)

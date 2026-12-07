@@ -34,21 +34,63 @@ def modules(monkeypatch, tmp_path):
     readiness = "target_qwen_timing_replay_cpu_20261119zzdi.json"
     (task / readiness).write_bytes((timing.TASK / readiness).read_bytes())
     original = timing.ORIGINAL
-    operands = tmp_path / "operands"
-    operands.mkdir()
-    for name in (
-        "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
-        "target_dense_operand_qualification_submission_1115fo.json", "target_dense_operand_qualification_1115fo.json",
-    ):
-        (operands / name).write_bytes((original / name).read_bytes())
-    qualification = operands / "target_dense_operand_qualification_1115fo.json"
-    synthetic = json.loads(qualification.read_text())
-    synthetic["dataloader_flags_sent"] = [1, 1, 1]
-    qualification.write_text(json.dumps(synthetic))
-    monkeypatch.setattr(timing, "ORIGINAL", operands)
+    case = timing.get_case("dense")
+    files = case.evidence(task)
+    synthetic = {
+        "synthetic_test_fixture": True,
+        "scope": "Synthetic test rebinding of historical Dense payloads; not fresh native or qualification evidence.",
+    }
+    historical_qualification = original / "target_dense_operand_qualification_1115fo.json"
+    qualified = json.loads(historical_qualification.read_text())
+    historical_directory = qualified["native_directory"]
+    native = json.loads((original / "target_dense_operand_business_1115fk.json").read_text().replace(
+        historical_directory, str(case.native_directory())))
+    native.update(synthetic, case=case.name, cloud_directory=str(case.native_directory()), source_hashes_unchanged=True)
+    capture = next(index for index, argument in enumerate(native["command"])
+                   if Path(argument).name == "capture_target_native.py")
+    native["command"][capture] = str(INTEGRATION / "capture_target_native.py")
+    timing.write_json(files["native_business"], native)
+    arguments = timing.training_arguments(case, native)
+    pins = {str(source): timing.sha256(source) for source in timing.TARGET.rglob("*.py")}
+    pins.update({str(source): timing.sha256(source) for source in (
+        ROOT / "megatron/profiler/core020_capture.py", ROOT / "megatron/profiler/cmd.py",
+        INTEGRATION / "capture_target_native.py", INTEGRATION / "target_work_audit.py",
+        INTEGRATION / "target_dataloader_flags.py", INTEGRATION / "target_timing_cases.py",
+    )})
+    timing.write_json(files["cpu_qualification"], dict(synthetic, case=case.name, passed=True,
+        execution_completed=True, target_source=str(timing.TARGET), world_size=case.world,
+        arguments=arguments, source_sha256=pins,
+        cases=[dict(case=case.name, world_size=case.world, arguments=arguments,
+                    ranks=[dict(rank=rank, microbatches=case.microbatches) for rank in range(case.world)])]))
+    pins[str(files["cpu_qualification"])] = timing.sha256(files["cpu_qualification"])
+    release = dict(synthetic, name="synthetic-native", uid="synthetic-native-uid",
+                   live_phase="Succeeded", owner_exit_code=0, source_count=len(pins))
+    historical_owner = json.loads((original / "target_dense_operand_submission_1115fk.json").read_text())
+    native_owner = dict(synthetic, case=case.name, name=release["name"], image=historical_owner["image"],
+        command=historical_owner["command"], receipt_path=str(files["native_submission"]),
+        local_report=str(files["native_business"]), verified_path=str(files["native_verified"]),
+        cloud_directory=str(case.native_directory()), freeze_released=True, owner_exit_code=0,
+        terminal={"phase": "Succeeded"}, source_hashes_unchanged=True,
+        source_release_evidence=release, source_sha256=dict(pins))
+    timing.write_json(files["native_submission"], native_owner)
+    timing.write_json(files["native_verified"], dict(synthetic, passed=True,
+        business_sha256=timing.sha256(files["native_business"]), release_evidence=release))
+    qualified = json.loads(json.dumps(qualified).replace(historical_directory, str(case.native_directory())))
+    qualified.update(synthetic, case=case.name, native_business_sha256=timing.sha256(files["native_business"]),
+                     dataloader_flags_sent=[1, 1, 1], source_sha256=dict(pins))
+    timing.write_json(files["qualification"], qualified)
+    qualification_owner = dict(synthetic, case=case.name, name="synthetic-qualification", image=timing.IMAGE,
+        receipt_path=str(files["qualification_submission"]), local_report=str(files["qualification"]),
+        freeze_released=True, owner_exit_code=0, terminal={"phase": "Succeeded"}, source_hashes_unchanged=True,
+        native_submission=str(files["native_submission"]), native_business=str(files["native_business"]),
+        native_verified=str(files["native_verified"]), native_business_sha256=timing.sha256(files["native_business"]),
+        source_sha256=pins | {str(files[key]): timing.sha256(files[key])
+                            for key in ("native_submission", "native_business", "native_verified")})
+    timing.write_json(files["qualification_submission"], qualification_owner)
+    monkeypatch.setattr(timing, "TASK", task)
     monkeypatch.setattr(timing, "CLOUD", tmp_path / "captures")
-    return SimpleNamespace(prep=prep, timing=timing, task=task,
-        original=original, qualification=qualification,
+    return SimpleNamespace(prep=prep, timing=timing, task=task, evidence=files,
+        original=original, qualification=files["qualification"], historical_qualification=historical_qualification,
         worker=importlib.import_module("run_target_dense_preparation"),
         analysis=importlib.import_module("analyze_target_dense_q6"),
         fixtures=importlib.import_module("test_target_dense_timing_matrix"))
@@ -166,10 +208,13 @@ def test_dense_preparation_refuses_missing_or_invalid_native_flags_before_alloca
     assert not list(modules.task.glob("*flags-refusal*"))
 
 
-def test_dense_preparation_reproduces_actual_historical_input_refusal(modules, monkeypatch):
-    monkeypatch.setattr(modules.timing, "ORIGINAL", modules.original)
+def test_dense_preparation_reproduces_actual_historical_input_refusal(modules):
+    historical = modules.historical_qualification.read_bytes()
+    assert "dataloader_flags_sent" not in json.loads(historical)
+    modules.qualification.write_bytes(historical)
     with pytest.raises(ValueError, match="lacks recorded dataloader flags"):
         modules.prep.prepare_plan("historical-refusal", 0, modules.task)
+    assert modules.qualification.read_bytes() == modules.historical_qualification.read_bytes() == historical
     assert not list(modules.task.glob("*historical-refusal*"))
 
 
@@ -198,8 +243,35 @@ def test_fresh_plans_reuse_actual_commands_operands_and_source_closure(modules):
     pinned = set(selected[0]["source_sha256"])
     assert str(INTEGRATION / "prepare_target_dense_timing.py") in pinned
     assert str(ROOT / "megatron-sim-engine/src/core/simu_engine.py") in pinned
-    assert any("target_dense_operand_business_1115fk.json" in path for path in pinned)
+    assert all(str(path) in pinned for path in modules.evidence.values())
+    assert str(modules.original / "target_dense_operand_business_1115fk.json") not in pinned
+    native = json.loads(modules.evidence["native_business"].read_text())
+    assert native["synthetic_test_fixture"] is True
+    assert [row["rank"] for row in native["ranks"]] == list(range(4))
+    assert all([step["step"] for step in row["steps"]] == list(range(15)) for row in native["ranks"])
+    assert all(str(path) in pinned for path in modules.timing.TARGET.rglob("*.py"))
     assert not any("20261119zzdj" in path or "20261119do.json" in path for path in pinned)
+
+
+def test_synthetic_fresh_evidence_uses_real_native_release_binding(modules):
+    timing, files = modules.timing, modules.evidence
+    case = timing.get_case("dense")
+    owner, verified, qualification_owner = (
+        json.loads(files[key].read_text())
+        for key in ("native_submission", "native_verified", "qualification_submission"))
+    timing.check_frozen_native_inputs(case, files, owner, verified, qualification_owner)
+    for key in ("native_submission", "native_business", "native_verified"):
+        changed = deepcopy(qualification_owner)
+        changed["source_sha256"][str(files[key])] = "0" * 64
+        with pytest.raises(ValueError, match="Unbound native business or verifier"):
+            timing.check_frozen_native_inputs(case, files, owner, verified, changed)
+    changed = deepcopy(verified)
+    changed["release_evidence"]["uid"] = "foreign-native-owner"
+    with pytest.raises(ValueError, match="Unbound verified native business or terminal owner"):
+        timing.check_frozen_native_inputs(case, files, owner, changed, qualification_owner)
+    for receipt in (owner, qualification_owner):
+        target, _ = timing.target_source_drift(receipt["source_sha256"])
+        assert target and all(target.values())
 
 
 def test_plan_cli_emits_plans_without_preempting_executor_publication(modules, monkeypatch, capsys):

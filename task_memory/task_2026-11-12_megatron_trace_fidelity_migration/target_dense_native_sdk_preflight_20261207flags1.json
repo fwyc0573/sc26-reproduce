@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "job_created": false,
+  "case": "dense",
+  "plan_sha256": "3eefb31ba9e3f6121a84088092727748cc635f7b761d17edac24304a7bae563d",
+  "approval_sha256": "af7ea31e5e8e8fb7b2eab9fc75a15455015709972dcd8eab8cd2aa0bd9059f30",
+  "source_count": 1848,
+  "source_hashes_match": true,
+  "registered_budget": true,
+  "actual_mount_annotation": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant",
+  "resources": {
+    "limits": {
+      "cpu": "32",
+      "nvidia.com/gpu": "4",
+      "memory": "256000Mi"
+    },
+    "requests": {
+      "cpu": "32",
+      "nvidia.com/gpu": "4",
+      "memory": "256000Mi"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "argument_qualification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_cpu_20261207flags1.json",
+  "scope": "Real SDK configuration/serialization only; no live admission, GPU allocation or native result."
+}

@@ -10687,3 +10687,12 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **In-progress10:** existingadmission completed and created exp-1207-152429-354250/UID74b5a064-0ba2-413d-ba83-1245c3cd7f5e at15:24:29HKT. ExactpersonalAPI readback confirms i-fengyicheng, codesign-default,8H800/64CPU, approvedimage and current-machineNFS100.96.128.195:/data/ycfeng:/data/ycfeng. Actualnative business lists8distinctH800UUIDs on gpu-h800-0346,Python3.12.13/Torch2.11.0+cu130. Both declaredSDKmounts matchserialization.
 - **Observed10:** nativeiteration8/15 at15:29:24HKT, loss10.05352/gradnorm5.215/skip0/nan0; fullbusiness/release not yet complete. Diagnostic iterationelapsed is notformalperformance. Keep74583and1848sourcepins; no repeated submission, stop orsourceedit.
 - **Parallel09:** Denseproducer andsame-inputconsumer candidates prepared only inscratch; independentcandidate review isbounded torealbinding/pilotcompatibility. TP0GPUownercontinues. ExistingexpertwrapperFAIL/content-only disposition remains unchanged.
+
+
+### 2026-12-07 — Isolated Dense fresh-input integration verified
+
+- **Completed09 code step:** defaultDense producer/consumer use fresh20261207flags1 inputs; same unnamedargv/loss-scale128, actualflagsrecorder, singularlocal/pluralcloudpaths, realnative/qualification releasehashbinding andpipeline tensorvalidation agree. Originalconsolidationproduction remainsunchanged for activeCPUowners.
+- **Verified09:** actual4/4CPUargumentpreparation/1661pins andactualnativeplan1848pinsPASS. SyntheticDensepreparation25/25,affectedmatrix31/31,unchangedQwen/nativeprobe2/2 andregistry/argv5/5PASS. Firstmatrixpathfailurewasfixed; full-suite39mountmockbaselinefailuresandtwoabsenthistoricalCP1recipefailuresretained. Independent8-fileintegrationreview0P1/P2; priorqualificationowner-manifestP1closed.
+- **Prepared09:** realSDK/budgetserializationPASS for4H800/32CPU/256GB,bothdeclaredmounts,105min/2TiB,oneattempt0/noreplacement. Thesearespendingallowances,notmeasuredbounds. OriginalexecutorwillperformliveadmissionbeforeanyGPUallocation.
+- **Completedcleanup:** sevencompletedfixturetreesremoved,34508800allocatedbytes; observedfree+33423360. Alllogs/JUnit,actualinputs,plans/reviewsandactiveownersretained;113unreadableprocFDdirectorieslimitobservation.
+- **Pending09:** actualfreshnativeflags/60ranksteps,successfulrelease,completeCPUoperandqualification,strictreplayandformal5/10/3matrix. Ticket09/10remainin-progress,11done,12/MGandPhaseCformalblocked. Do notconvertCPUresultsorallowancesintonumericalPASS.
