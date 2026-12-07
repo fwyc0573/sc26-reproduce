@@ -60,3 +60,13 @@ Launcher interpreter is Python3.10.6. Live launcher sessions are expert1714 and 
 | Terminal release | Succeeded,all containers exit0,restart0,source unchanged | Not terminal | IN-PROGRESS |
 
 No predicted/actual timing pair exists in this step; absolute/relative simulation error is not applicable. These jobs neither populate 128 operational bounds nor close Ticket09, Ticket10, MG or a Phase C ticket.
+
+
+## Running-state checkpoint
+
+At2026-12-07 13:38:23HKT both exact CPU owners wereRunning with restart0 and actual imageID b7072775. At13:40:12–14HKT both remainedRunning; logs show both have passed initial-state checks for all8 ranks and have moved into per-rank/per-step MoE operand checks. These partial log observations do not establish full120-rank-step qualification, reductions or terminal success.
+
+The broad reachable source manifests also retain the pre-existing local context_readiness.py digest. That dirty Phase C file has not been edited or staged in this continuation. These manifests identify actual local bytes; the recorded source_commit alone does not claim a clean Git tree or reproduce the pre-existing uncommitted file. Direct qualifier source identities and original input hashes remain separately recorded. MG must audit relevant shared code and commit provenance before formal source freeze; no formal acceptance is inferred from this CPU checkpoint.
+
+
+At 2026-12-07T05:44:55.731101+00:00 (UTC), exact personal API inspection again confirmed both CPU owners Running, restart0 and pinned image. Both logs contain all8 initial-state PASS markers and MoE checks into rank3; this is still partial content evidence, with no final report or terminal release. The B.4 owner remained Starting/Unschedulable with no node. A transient inspection-only Python TypeError occurred while serializing the log Response object; reading response.json() corrected the inspector without touching jobs or frozen worker code.

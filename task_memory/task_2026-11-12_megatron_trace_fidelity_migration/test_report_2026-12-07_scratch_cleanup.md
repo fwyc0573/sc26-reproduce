@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Removed the completed initial Dense preparation scratch after F1 was fixed and published; retained selected original log hashes and active-job directories. |
 | 2026-12-07 | Removed the completed lead validation tree after preserving outcomes and log digests in the published reports. |
 
 The user authorized cleaning completed task smoke/history scratch. This step removed only `/data/ycfeng/tmp/trace-fidelity-q6-20261207`. Required inputs, historical failures, active agent scratch and durable reports remain retained.
@@ -17,3 +18,29 @@ Removed 14,293 files, 5,240 directories and 415 symlinks; 57,640,124 logical byt
 Inspection limits: 113 `/proc/*/fd` directories denied reads. `lsof` warned about unrelated virtiofs and nsfs mounts; it returned no target references. Results and exact original validation commands/log digests remain in the 2026-12-07 Ticket09 reports, live GPU accounting report, and `progress.md`, published in commit `f22ffc71ee55a9d66692dc8e38ab78fbdbbae233`. Their removed raw-log paths now describe historical validation-time locations.
 
 The cleanup result JSON is `/data/ycfeng/tmp/cleanup_trace_fidelity_q6_20261207.json`. No RJob was stopped or submitted. Tickets09/10/11 remain in progress and the source candidate remains pending verified simulator repair.
+
+
+## Completed initial Dense preparation scratch
+
+Removed exactly /data/ycfeng/tmp/ticket09-dense-preparation-20261207 after its author finished and its selected test/diagnosis results were retained in the Dense preparation reports. All four current Dense prepared plans, active launchers, raw cloud operands and historical negative results remain untouched. No tests were rerun for filesystem-only cleanup.
+
+The tree contained 4766 regular files, 2568 directories and 99 symlinks. Regular-file logical bytes were 72,113,831; allocated file bytes were 84,893,696. /data available space changed from 191,212,175,360 to 191,297,642,496 bytes, an observed increase of 85,467,136 bytes. Concurrent filesystem activity limits attribution of the whole observed free-space change.
+
+The exact non-symlink root and every retained child UID matched the current user; os.walk did not follow symlinks. Process command lines and readable /proc file descriptors contained no target references; bounded lsof -nP +D returned1 with empty stdout. There were115 unreadable /proc directories, so absence of references is limited to observable processes. Selected earlier validation logs and original historical-hash inventories were summarized and hashed before cleanup. Exact evidence:
+
+| Evidence | Bytes | SHA256 |
+| --- | --- | --- |
+| pytest-final.log | 100 | 863f0e7cd8be16d28ce59271e4224a53baf2a9b9de61b3dae603f47d85e04ff0 |
+| pytest-affected.log | 3121 | ac2d1ed43ea22ce79024324398e73def03fd7394652d94d7535897dd8a98a1f8 |
+| historical_sha256.json | 1726 | 5cd401b900a500e6de480b31a1bef7dca5b4bb15269fd661cc13789067ac6f0e |
+
+Selected test tails:
+
+```text
+pytest-final.log: ...........                                                              [100%] / 11 passed in 50.59s
+pytest-affected.log: -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html / 479 passed, 19 warnings in 39.00s
+```
+
+The removed path is absent after cleanup. The local cleanup receipt is /data/ycfeng/tmp/dense-preparation-live-20261207/completed-initial-scratch-cleanup.json; source-bound receipts/inputs and the newer F1 red/green verification scratch were preserved.
+
+The earlier source-candidate remark describes the first cleanup checkpoint. Ticket11 software milestone subsequently passed in317b56a; the current Phase M candidate still needs the remaining operational evidence and overall validation. Cleanup itself does not alter these gates.
