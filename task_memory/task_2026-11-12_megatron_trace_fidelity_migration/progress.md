@@ -10641,3 +10641,12 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Review limitation:** supplementary AGY freeze-recovery invocation/session67833 ended360-second TimeoutExpired with empty log,not an acceptance. No retry/model/routingchange. Original verticalticket independent+AGY corrections remain adopted;CC remains skipped/incomplete afterprovider safeguard_stop/frontier_llm.
 - **Independent recovery decision:** Socrates inspected full actual non-overlap call paths including deferred imports,not just the probe, and accepted ordinary mount-field/os-import repairs with conditions. Ten actualrepositorymodules plus wrapper/ring/nested/runtime/input/reportwriters must remain unchanged. Preserve every broad-map drift and eventual wrapperFAIL; consume content only after complete120ranksteps,childreturn0,cloud/localdigestmatch and actual writer/terminalclosure. fresh_qualification_release_asserted=false. ResidualcandidateFAIL is excluded from this decision.
 - **Next:** publish11closure now; apply and verify only the two reviewed productionfixes; reseal the four unexecutedDenseproposals through unchanged stagedadmission. Continue residualscratch hypothesis separately. Bounds remain0/128; formal5/10/3and5%/10%unchanged.
+
+
+### 2026-12-07 — Published11 closure and applied minimal09/10 blockers
+
+- **Publication:** origin/trace-fidelity-cp2-consolidation verified3b65768f50791f8308f3da77f1d74b994f4bdd9d; protectedmainstillf43a0510bf2468c615f53e0848041f63c1f74748. Ticket11done ispublished.
+- **Completedfixes:** actualSDKmountannotationvalidation andmissingosimport nowapplied; independentdiffreview0P1/P2. RealSDK22scenariosandthreeactualCLIbranchespass;15actualqualifier/wrapper/ring/planpathsunchanged. Preserveexact3broadmapdrifts/jobandfreshrelease=false.
+- **Verificationlimit:** fulltwo-filepytest14passed/22failed,all22sameabsenthistoricalCP1receipt; original3b65768sourcecontrolreproducesthesamefailure. No fabricatedreceipt/exclusion/fixturefix. Existingbudget9/9pass.
+- **Completedreseal:** fourunexecutedDenseplans/budgetsnewsourcebinding,1752pinseach;actualcheck_plan/stagedadmission4/4pass. Workload/resources/105min/16GiB/attempt0remainidentical;oldproposalbytesinGitandarchive.
+- **In-progress:** Densediagnosticrank0originalexecutorlauncher16997; nojob/businessPASSyet. KeepCPU1714/56149. IndependentresidualCMD-onlyscratchhypothesisandactualQwenoverlapnativepreparationcontinue; sharedproductionfrozenforDense.

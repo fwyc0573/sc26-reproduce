@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Rechecked the two verified minimum fixes and four resealed Dense proposals; preserved baseline fixture failures and unchanged qualifier closure. |
 | 2026-12-07 | Checked four-of-four Ticket11 closure and the remaining09/10 frontier; recorded the CPU broad-manifest execution drift and bounded recovery. |
 
 ## 1. 规划完成情况
@@ -21,15 +22,15 @@
 | 06 long CP1 | BLOCKED | 等待MG及本case readiness/budget。 |
 | 07 long CP2 qualification | BLOCKED | 等待MG及本case readiness/budget。 |
 | 08 long CP2 prediction | BLOCKED | 等待05b、06、07。 |
-| 09 legacy DP/EP/PP/TP | TODO | 软件里程碑已交付；CPU完整资格、Dense准备、128bounds与正式矩阵未完成。 |
-| 10 legacy overlap | TODO | scheduling和历史归因有证据；native/fake policies及正式矩阵未完成。 |
+| 09 legacy DP/EP/PP/TP | TODO | mount修复及四份预算重封通过，Dense实际准备运行中；CPU完整资格、128bounds与正式矩阵未完成。 |
+| 10 legacy overlap | TODO | os修复三CLI分支通过，scheduling/历史归因有证据；native/fake policies及正式矩阵未完成。 |
 | 11 full-size offline smoke | PASS | 四个fresh capture及实际simulator消费独立验收4/4，ticket done。 |
 | 12 MG/source freeze | BLOCKED | 仍等待09/10；11完成不代表MG通过。 |
 
 ## 2. 偏离检测
 
 **结论：** 已偏离：命中D7。
-**检测窗口：** check_progress_2026-12-07_dense_preparation.md 至本次11关闭｜**当前前沿：** 09实际输入/测量前置；10residual/native完整证据。
+**检测窗口：** check_progress_2026-12-07_dense_preparation.md 至11发布及09/10最小修复验证｜**当前前沿：** 09实际输入/测量前置；10residual/native完整证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -54,13 +55,13 @@
 
 **接下去的路线：**
 
-1. 11：立即commit/push完整独立验收、第四项结果和ticket done；完成标志为remote ref与本地commit一致。
-2. 09：按独立closure review落地实际SDKmount最小修复；验证真实SDK正/负例和现有受影响tests，重封四个未执行Dense计划/预算后真实提交；完成标志为准备业务及独立release，而非launch成功。
-3. 并行：10补missing os并验证真实CLI分支；只在scratch测试相关CMD坐标guard与120实际measured rows。09保持两个CPUowners，完整内容+逐项pins+终态具备后绑定最小expert测量，不伪造0/128bounds。
+1. 11已在remote3b65768发布；立即发布最小修复与真实测试限制，完成标志为remote ref与本地commit一致。
+2. 09：mount22SDKscenarios、原预算9/9nodes及四计划实际admission已通过；保持rank0launcher16997，平台绑定后提交其余三项，完成标志为真实准备业务及独立release。现有overlap22项历史receipt失败已用原source复现，不记PASS。
+3. 并行：10的missing os三CLI分支已通过；native exactplan在CPU准备。只在scratch测试相关CMD坐标guard与120实际measured rows。09保持两个CPUowners，完整内容+逐项pins+终态具备后绑定最小expert测量，不伪造0/128bounds。
 4. 09/10验收后执行12/MG，再Phase C；原5/10/3、5%/10%与累计8H800上限不变。
 
 ## 4. 最值得关注的 3 点
 
 1. Ticket11已独立4/4通过并关闭，仅功能smoke；不支持数值、full-size分布式或timing fidelity结论。
 2. 两个0GPUCPU资格仍Running，原广泛manifest已有真实drift；保持原失败与完整内容证据分离。
-3. Dense admission和overlap CLI有明确最小修复；128正式bounds仍0/128，09/10与MG不能提前关闭。
+3. Dense admission和overlap CLI最小修复已验证；128正式bounds仍0/128，09/10与MG不能提前关闭。

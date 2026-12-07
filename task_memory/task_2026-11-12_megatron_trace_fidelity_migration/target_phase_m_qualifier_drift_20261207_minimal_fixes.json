@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-07T06:48:12.273002+00:00",
+  "actual_qualifier_15paths_unchanged": true,
+  "source_manifests_rewritten": false,
+  "fresh_qualification_release_asserted": false,
+  "jobs": [
+    {
+      "case": "expert_replicas",
+      "source_count": 1724,
+      "mismatches": [
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
+          "original_sha256": "871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8",
+          "current_sha256": "fd3eb5b8375de4244542325f261308c39822fc60fc003e2d9359caf10ed8299a",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
+          "original_sha256": "8288ab524fef4c949e59da8991628c8937d9e2dd36d4f92a70a35723bdc5fb0e",
+          "current_sha256": "e89e50ac29e44443743e466223dec9646402d5aa1dde6edaa51b1999f92e3cb4",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+          "original_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+          "current_sha256": "600f2737c282de32c7ce66687e04d922b4eefaa5feff75968b05c9e95cf92f1c",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        }
+      ]
+    },
+    {
+      "case": "tensor_parallel",
+      "source_count": 1723,
+      "mismatches": [
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
+          "original_sha256": "871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8",
+          "current_sha256": "fd3eb5b8375de4244542325f261308c39822fc60fc003e2d9359caf10ed8299a",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
+          "original_sha256": "8288ab524fef4c949e59da8991628c8937d9e2dd36d4f92a70a35723bdc5fb0e",
+          "current_sha256": "e89e50ac29e44443743e466223dec9646402d5aa1dde6edaa51b1999f92e3cb4",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        },
+        {
+          "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+          "original_sha256": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde",
+          "current_sha256": "600f2737c282de32c7ce66687e04d922b4eefaa5feff75968b05c9e95cf92f1c",
+          "reason": "unchanged actual qualifier execution closure; see independent phase_m_qualifier_closure review"
+        }
+      ]
+    }
+  ],
+  "after_reseal_at": "2026-12-07T06:50:49.363685+00:00"
+}

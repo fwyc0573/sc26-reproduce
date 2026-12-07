@@ -193,16 +193,19 @@ def test_staged_config_and_serialized_job_match_every_approved_resource(staged_b
                              positive_tags=["H800"], mounts=list(state.resources["mounts"],),
                              mem_gb=128)
     state.admission.verify_staged_config(config, authorization)
-    payload = {"replicas": 1, "positiveTags": ["H800"], "template": {"spec": {"containers": [{
-        "image": state.resources["image"], "mounts": list(state.resources["mounts"]),
+    mount_key = "mount.brainpp.cn/juicefs"
+    payload = {"replicas": 1, "positiveTags": ["H800"], "template": {
+        "metadata": {"annotations": {mount_key: state.resources["mounts"][0].removeprefix("juicefs+")}},
+        "spec": {"containers": [{"image": state.resources["image"],
         "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}]}}}
+    annotations = payload["template"]["metadata"]["annotations"]
     state.admission.verify_staged_serialized_resources(payload, authorization)
 
     container = payload["template"]["spec"]["containers"][0]
-    container["mounts"] = ["foreign-mount"]
+    annotations[mount_key] = "foreign-mount"
     with pytest.raises(ValueError, match="cloud mount"):
         state.admission.verify_staged_serialized_resources(payload, authorization)
-    container["mounts"] = list(state.resources["mounts"])
+    annotations[mount_key] = state.resources["mounts"][0].removeprefix("juicefs+")
     for field, value in (("image", "foreign-image"), ("resources", {"limits": {
             "cpu": 8, "nvidia.com/gpu": 2, "memory": "128000Mi"}})):
         original = container[field]

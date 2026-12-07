@@ -384,8 +384,13 @@ def verify_staged_serialized_resources(payload, authorization):
         require(memory_bytes(memory) == expected_memory, "Serialized memory differs from staged allocation")
     require(payload.get("positiveTags") == resources["positive_tags"],
             "Serialized hardware tag differs from staged allocation")
-    if "mounts" in resources:
-        require(container.get("mounts") == resources["mounts"], "Serialized cloud mount differs from staged allocation")
+    mounts = resources["mounts"]
+    require(len(mounts) == 1 and mounts[0].startswith("juicefs+s3://"),
+            "Unsupported staged cloud mount")
+    annotations = payload["template"].get("metadata", {}).get("annotations", {})
+    require({key: value for key, value in annotations.items() if key.startswith("mount.brainpp.cn/")}
+            == {"mount.brainpp.cn/juicefs": mounts[0].removeprefix("juicefs+")},
+            "Serialized cloud mount differs from staged allocation")
 
 
 def repository():
