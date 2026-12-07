@@ -1225,7 +1225,7 @@ def test_operand_pilot_allocation_route_is_limited_to_recording_cases(modules):
 
 @pytest.fixture
 def dense_native_business(modules):
-    path = modules.cases.get_case("dense").evidence(modules.timing.ORIGINAL)["native_business"]
+    path = modules.timing.ORIGINAL / "target_dense_operand_business_1115fk.json"
     return json.loads(path.read_text())
 
 
@@ -1264,19 +1264,25 @@ def test_dense_training_arguments_refuse_changed_native_topology_or_window(modul
         modules.cases.training_arguments("dense", business)
 
 
-def test_dense_operand_evidence_names_bind_original_receipts_without_copying(modules, tmp_path):
+def test_dense_operand_evidence_names_bind_fresh_receipts_without_copying(modules, tmp_path):
     case = modules.cases.get_case("dense")
-    files = case.evidence(modules.timing.ORIGINAL)
+    marker = "20261207flags1"
     expected = {
-        "native_submission": "target_dense_operand_submission_1115fk.json",
-        "native_business": "target_dense_operand_business_1115fk.json",
-        "qualification_submission": "target_dense_operand_qualification_submission_1115fo.json",
-        "qualification": "target_dense_operand_qualification_1115fo.json",
+        "native_submission": f"target_dense_operand_submission_{marker}.json",
+        "native_business": f"target_dense_operand_business_{marker}.json",
+        "native_verified": f"target_dense_operand_{marker}_verified.json",
+        "cpu_qualification": f"target_dense_operand_cpu_{marker}.json",
+        "qualification_submission": f"target_dense_operand_qualification_submission_{marker}.json",
+        "qualification": f"target_dense_operand_qualification_{marker}.json",
+        "readiness": "target_qwen_timing_replay_cpu_20261119zzdi.json",
     }
-    for key, name in expected.items():
-        assert files[key] == modules.timing.ORIGINAL / name and files[key].is_file()
-        assert case.evidence(tmp_path)[key] == tmp_path / name
-    qualified = json.loads(files["qualification"].read_text())
-    assert qualified["native_business_sha256"] == modules.timing.sha256(files["native_business"])
-    assert qualified["ranks"] == 4 and qualified["steps"] == 15
-    assert (case.native_marker, case.operand_marker) == ("1115fk", "1115fo")
+    files = {key: modules.timing.TASK / name for key, name in expected.items()}
+    local_files = {key: tmp_path / name for key, name in expected.items()}
+    assert case.configuration is None
+    assert (case.native_marker, case.operand_marker) == (marker, marker)
+    assert case.native_directory() == modules.cases.CLOUD / f"target_dense_operands_{marker}"
+    assert case.qualification_directory() == modules.cases.CLOUD / f"target_dense_qualification_{marker}"
+    assert case.evidence() == files
+    assert case.evidence(tmp_path) == local_files
+    assert modules.timing.operand_evidence("dense") == files
+    assert modules.timing.operand_evidence("dense", tmp_path) == local_files
