@@ -67,3 +67,10 @@ Exact commands,source identities,full category table and read limits are in sect
 - `target_dense_overlap_historical_attribution_20261207cpu1_measured_unknowns.json` — SHA256 `16b6f14ea4f4950592b774f69e86ce96b41aa37fff64e365ec443fdea67af9de`.
 - `target_dense_overlap_historical_attribution_20261207cpu1_warmup_unknowns.json` — SHA256 `cfb620e55d76fb5433c62cbefb9e767d67c201470948dd9ed305fa869e2c5b9c`.
 - `target_dense_overlap_historical_attribution_20261207cpu1_step_boundaries.json` — SHA256 `3689aaa2911e3f739eecc01d7bf41f462a997a8e86a91d0a77eed9ae5ff1b3a5`.
+
+
+## Required producer CLI blocker reproduced without platform calls
+
+Lead reproduced the missingosbinding on the real imported `submit_target_overlap_operands.main()` in all three relevant branches: dry-run,submission(after synthetic local budget return),release. Each raises exactly `NameError: name 'os' is not defined` before platform imports/client construction. `prepare_plan` and budget evaluation are local mocks for this CLI seam; no real plan/input/budget execution or platform call occurred. This is a direct executable reproduction beyond isolated AST expression inspection,not evidence that a real budget passed.
+
+Exact command environment: `CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 SIMULATOR_HARDWARE_TYPE=H800_SXM PYTHONPATH=tests/integration/megatron_fidelity timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B -`,using standard-library unittest.mock to patchsys.argv,prepare_plan,andrequire_staged_budget,then callmain with--dry-run,normal submission,and--release-owner-exit-code0respectively. Output `/data/ycfeng/tmp/overlap-cli-import-20261207/reproduction.json`,SHA256 `81289bc487e3474597f453cd0ce68500b00d5c9c81da634f8123917f81ab692f`. Observed3/3expectedNameError; source remainsunchanged atSHA256871bbeaceb67c58128507726b3744aa316ff9d0e07d86bc390d8ffdecbf291b8. Corrective patch remains deferred until activeCPUsourcefreeze ends; thenrerun this seam expecting to reach the deliberately intercepted platform import,plus actual existingplan-onlycheck.

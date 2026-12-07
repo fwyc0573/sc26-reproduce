@@ -1,0 +1,285 @@
+{
+  "recorded_at": "2026-12-07T06:22:47.635582+00:00",
+  "task_ticket": "11",
+  "case": "gpt175b",
+  "source_rank": 0,
+  "job": "exp-1207-131135-374901",
+  "business": {
+    "worker_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/business.json",
+    "readonly_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/business.json",
+    "bytes": 2634152,
+    "sha256": "09157e15af2d1d3c2a5fc222ffeb6e6ec115e9bb7387618af4c75136c5ae987f"
+  },
+  "terminal": {
+    "phase": "Succeeded",
+    "replicas": [
+      {
+        "name": "exp-1207-131135-374901-cfcd2084",
+        "uid": "a47e4c45-9f07-4be5-b14d-63884d0ddce1",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:09:30Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:15:44Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:15:44Z",
+              "reason": "PodCompleted"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-07T06:09:21Z"
+            }
+          ],
+          "hostIP": "10.191.9.19",
+          "podIP": "10.191.9.19",
+          "podIPs": [
+            {
+              "ip": "10.191.9.19"
+            }
+          ],
+          "startTime": "2026-12-07T06:09:30Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "terminated": {
+                  "exitCode": 0,
+                  "reason": "Completed",
+                  "startedAt": "2026-12-07T06:13:56Z",
+                  "finishedAt": "2026-12-07T06:15:43Z",
+                  "containerID": "containerd://c8d2fe229d2ab7754b58c30676022a4e24f496aeaa9ff353ceec09301c423a73"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://c8d2fe229d2ab7754b58c30676022a4e24f496aeaa9ff353ceec09301c423a73",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Succeeded",
+          "nodeName": "gpu-h800-0195.host.platform.shaipower.com",
+          "finishTimestamp": "2026-12-07T06:15:45Z"
+        }
+      }
+    ],
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "receipt_source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/__init__.py": "f0139443cca1a2312806e2ad682354ebc40c58f7d7330c760dad77139b9c880d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/analytical_backend.py": "b993f04db097e506c9c1f52ab6a2352d0dc2526066b09b92b18ab15307489e81",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/base.py": "f30ca97590f4bef30a35e0733005bbd0459929284ad24cc1f9165236842920f6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/cc_estimator_backend.py": "55d5f22d6f67434f40f7789787270c2d8ac5b929542c84d88fa361b970333a3c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/collective_sim_backend.py": "72b4a08cfd00ff16d5a479e3f8464a8a083e4a1a03d99632249e070dac9289de",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/op_mapping.py": "b99b3996a6c7d89ab754dff8ed85b738229cce92380240af8c464fdbc311eef7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/profiling_backend.py": "f0992bdcf1df30a18ffff96255bd106334b2fe830d9da91c544ff03cda087d87",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/registry.py": "a863cdaff9e903c1c98ac318a2499ff723588ffe28b88b4f60759b3638f4f3cf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/types.py": "1d900e5189d7173a9ce3e207f2064ab52efa23dcf3d8917e1e2e51c33a265cb2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/comm_sim/__init__.py": "9c0be7e0f51ac806daa59e85a02fec97d84f8a15509e714d4e3712cedd67725b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/comm_sim/nccl_comm.py": "3e6574da44780be48f3915fd50f791b00c419ee0669cca8b0356ce4da2f04b36",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/context_attention.py": "11e5f39d29496a4a5c7d5e6a2f9dd3a5a8919deb7d21b8cd741fdf8cb6bc889d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/context_trace.py": "09bde5e5eac9611836a14744aa1124f7c4d2baa305c4c893f8825e48e242ad31",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/megatron_trace.py": "4ac75c439d36ca944921fb3d0191db206737d47aa4a1c3388173cc2ccc80f48b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py": "3aa4cb3e7014b1ab83caa625d54c48fdbab4ef2ba4febe218b0f25afe84a7ea7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simulator_config.py": "324791a5a672c3abb2ce1a2ce4bf472fc4726591d51d816694de071ed6d1a4db",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/__init__.py": "a40a0104b26611eb7f8c19c92ba2412817e0338678c94f52f8d872e73e22de70",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/parallel_group_manager.py": "e70f6e19d4d9ee8be64081ca62a1febe71010ea9485c67bf2f8fd677c42cf9e3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/rank_manager.py": "6d22fadf84010ad5f4cff1534813a8ea8f27d2199ebfc70a23a06a200212faac",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/sim_parallel_state.py": "9117aff1df3ba4baf7d732aaabe6bbacdc28e7b5b5d888e100a18352a405438b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/cc_estimator_integration.py": "b5c23bdf4e7fda6d1a1b9f54fb543e62c3d00e77ed127f5c7f8823ec6da248e2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/slowdown_predictor.py": "1c29f595e869a77a4223e187a1054443b60fafc5b9db910fcff4786dd88b9dd6",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/utils/message_size_calculator.py": "90561be750926ff1ca8b9e2f22cb372ab6a5ff5c5261cdbef96e28529851bb88",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/full_model_target_configuration_20261121recompute.json": "907d4e20d3f541ac8319261b9fe4c2028a4200d39748f017a90990dc01f7f4d4",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_full_profile_cpu_qualification_20261121recompute.json": "dcdcbb18ac60ac7c2680b14980c9aa732b9393e546684d31f200d273faf9e332",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_native_work_submission_20261118r.json": "f11e62386408e0d1d673fceacb59ae51f1ba0fb2431a79868b22842a08416599",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_source.json": "46270ffa7a28baee3166f699b797796fd9d798dbc849a1a731e2f152b49cad1c",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py": "84606f4882e50ce28eba5d85a41205966b52af4c72476a3ef8a6833d7b4bd8a1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_full_profile_fake.py": "351022423b696801625e60dd172efa6a7166514ee6b6009d8f53433d37cd8c0a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py": "1fec58af246d9c5903db46ba5d3b7a1677b44372cd3e932c7378351c899272cd",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_full_profile_fake.py": "556a0978eb5510b724675915809f0fc3b212bbb2b76619ab8d08af0e5ed2f660",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/num_microbatches_calculator.py": "a540540481321f233a23355bd5857854e3bfc86d36e69f611d1c7b66dd8d494f",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/parallel_state.py": "600bb554fa23affb2a08025a406f4379418fd83683ad407963bfca49f86c9b1d",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/argument_utils.py": "977593174e884b7ab344335c32d12f8a233290cccbca779fbfde9a205856f79c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py": "6e17772e4c97caf2ad3ede1bbd7c14cbfc5d8f7b5c2e08d4204bdce7172ed486",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/global_vars.py": "360fdd82650b8d0b23fa12812e67e72c5a052860bb60563bae5c965cd87a2e1c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5"
+  },
+  "source_pins_verified": 48,
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "source_topology_world_size": 1024,
+  "worker_runtime": {
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "python_executable": "/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin/python3.12",
+    "torch": "2.11.0+cu130",
+    "cuda_runtime": "13.0",
+    "cuda_available": true,
+    "visible_gpu_count": 1,
+    "nvidia_smi": "NVIDIA H800, GPU-7d515f08-bba9-1778-d8d5-05ac64eb6c37, 570.124.06",
+    "nvidia_smi_list": "GPU 0: NVIDIA H800 (UUID: GPU-7d515f08-bba9-1778-d8d5-05ac64eb6c37)",
+    "target_parallel_state": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/parallel_state.py",
+    "gpu": {
+      "name": "NVIDIA H800",
+      "capability": [
+        9,
+        0
+      ]
+    }
+  },
+  "execution_completed": true,
+  "functional_passed": true,
+  "worker_returncode": 0,
+  "coarse_trace_counts": {
+    "get_batch": 48,
+    "forward_step": 48,
+    "backward_step": 48,
+    "dp_allreduce": 1,
+    "optimizer_step": 3,
+    "loss_func": 0
+  },
+  "step_counts": {
+    "forward_count": 48,
+    "backward_count": 48,
+    "optimizer_count": 1
+  },
+  "pipeline_trace_counts": {
+    "send_forward": 48,
+    "recv_backward": 48
+  },
+  "gradient_bucket_count": 38,
+  "gradient_bucket_world_sizes": [
+    16
+  ],
+  "grad_norm_observation": "Infinity",
+  "grad_norm_finite": false,
+  "numerical_gradient_qualification": false,
+  "scope": "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
+  "formal_timing_fidelity": false,
+  "offline_simulation": {
+    "scope": "single_gpu_fake_capture_stage_replicated_offline_sim_smoke",
+    "case": "dense_overlap",
+    "overlap_mode": "on",
+    "slowdown_enabled": false,
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "backend": "analytical",
+    "trace_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/offline_sim/traces",
+    "schedule_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/offline_sim/schedule",
+    "topology": {
+      "world_size": 2,
+      "local_size": 2,
+      "pp_size": 1,
+      "tp_size": 1,
+      "exp_size": 1,
+      "cp_size": 1,
+      "dp_size": 2
+    },
+    "microbatches": 48,
+    "distributed_step_ms": 12209.0,
+    "execution_completed": true,
+    "completed_ranks": [
+      0,
+      1
+    ],
+    "no_pending_work": true,
+    "formal_timing_fidelity": false,
+    "source_trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/rank0.txt",
+    "source_trace_sha256": "4a192df22947e48d1712735989ef0c500b7e1656b5db6175bc7c4aefea0f6c86",
+    "simulator_source_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/__init__.py": "f0139443cca1a2312806e2ad682354ebc40c58f7d7330c760dad77139b9c880d",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/analytical_backend.py": "b993f04db097e506c9c1f52ab6a2352d0dc2526066b09b92b18ab15307489e81",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/base.py": "f30ca97590f4bef30a35e0733005bbd0459929284ad24cc1f9165236842920f6",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/cc_estimator_backend.py": "55d5f22d6f67434f40f7789787270c2d8ac5b929542c84d88fa361b970333a3c",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/collective_sim_backend.py": "72b4a08cfd00ff16d5a479e3f8464a8a083e4a1a03d99632249e070dac9289de",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/op_mapping.py": "b99b3996a6c7d89ab754dff8ed85b738229cce92380240af8c464fdbc311eef7",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/profiling_backend.py": "f0992bdcf1df30a18ffff96255bd106334b2fe830d9da91c544ff03cda087d87",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/registry.py": "a863cdaff9e903c1c98ac318a2499ff723588ffe28b88b4f60759b3638f4f3cf",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/cc_backend/types.py": "1d900e5189d7173a9ce3e207f2064ab52efa23dcf3d8917e1e2e51c33a265cb2",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/comm_sim/__init__.py": "9c0be7e0f51ac806daa59e85a02fec97d84f8a15509e714d4e3712cedd67725b",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/comm_sim/nccl_comm.py": "3e6574da44780be48f3915fd50f791b00c419ee0669cca8b0356ce4da2f04b36",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/context_attention.py": "11e5f39d29496a4a5c7d5e6a2f9dd3a5a8919deb7d21b8cd741fdf8cb6bc889d",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/context_trace.py": "09bde5e5eac9611836a14744aa1124f7c4d2baa305c4c893f8825e48e242ad31",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/megatron_trace.py": "4ac75c439d36ca944921fb3d0191db206737d47aa4a1c3388173cc2ccc80f48b",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py": "3aa4cb3e7014b1ab83caa625d54c48fdbab4ef2ba4febe218b0f25afe84a7ea7",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simulator_config.py": "324791a5a672c3abb2ce1a2ce4bf472fc4726591d51d816694de071ed6d1a4db",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/__init__.py": "a40a0104b26611eb7f8c19c92ba2412817e0338678c94f52f8d872e73e22de70",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/parallel_group_manager.py": "e70f6e19d4d9ee8be64081ca62a1febe71010ea9485c67bf2f8fd677c42cf9e3",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/rank_manager.py": "6d22fadf84010ad5f4cff1534813a8ea8f27d2199ebfc70a23a06a200212faac",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/static_graphs/sim_parallel_state.py": "9117aff1df3ba4baf7d732aaabe6bbacdc28e7b5b5d888e100a18352a405438b",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/cc_estimator_integration.py": "b5c23bdf4e7fda6d1a1b9f54fb543e62c3d00e77ed127f5c7f8823ec6da248e2",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/extensions/slowdown_predictor.py": "1c29f595e869a77a4223e187a1054443b60fafc5b9db910fcff4786dd88b9dd6",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/utils/message_size_calculator.py": "90561be750926ff1ca8b9e2f22cb372ab6a5ff5c5261cdbef96e28529851bb88",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py": "1fec58af246d9c5903db46ba5d3b7a1677b44372cd3e932c7378351c899272cd",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9"
+    },
+    "prepared_input_sha256": {
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/offline_sim/schedule/stage0_scheduling_plan.txt": "1f1772549c5b6531dbbe763d73b72b44866295e96e879823ed1be2e4969bdf09",
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/offline_sim/traces/rank0.txt": "1db6baee5366b821730566d3d1397f4dd72ff417a810891dd3dbd6679a1f34b8",
+      "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/b4_full_profile_fake_20261207/20261207m3_gpt175b_rank0/offline_sim/traces/rank1.txt": "acd9067047eee2a31f887af42199b4ecd25cc5d2014f6a9e27f930aaa48c185e"
+    },
+    "trace_overlap_evidence": "bucket_overlay",
+    "source_rank": 0,
+    "source_parent_count": 186,
+    "retained_parent_names": [
+      "backward_step",
+      "ddp_grad_comm",
+      "dp_allreduce",
+      "forward_step",
+      "get_batch",
+      "optimizer_step"
+    ],
+    "replica_world_size": 2,
+    "omitted_source_domains": [
+      "pipeline_communication",
+      "full_size_data_parallel_collectives",
+      "tensor_parallel_collectives",
+      "expert_parallel_collectives",
+      "model_parallel_collectives"
+    ],
+    "timing_claim": "none; this is an offline functional simulator-consumption smoke"
+  },
+  "source_hashes_unchanged": true,
+  "limits": [
+    "Single GPU fake communication capture; omitted source domains retained below.",
+    "Replica world2 completes actual offline simulator consumption, not source world1024 simulation.",
+    "Infinite fake gradient norm is an observation, not numerical acceptance.",
+    "No matched actual distributed step exists; absolute and relative timing errors are undefined."
+  ]
+}
