@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Distinguished local and remote rows in the two FC2 operands of the same expert bucket. |
 | 2026-12-08 | Verified the selected native backward and DDP hook with CPU autograd. |
 | 2026-12-08 | Verified the host hook attribution on two CPU arrival orders using the retained 55-member bucket. |
 | 2026-12-08 | Identified one real rank-zero expert gradient dependency from retained native operands. |
@@ -58,3 +59,5 @@ In the retained eight-rank native run, both operand hashes of rank 0, step 5, mi
 The CPU observer now identifies the actual registration that calls `start_grad_sync` for the selected bucket and distinguishes a first-batch launch outside registration. See [the two-order probe](../test_report_2026-12-08_qwen_bucket_ready_hook.md). The FC2 weight requiring EP 321 can be first or last in a fixture; the device dependency and actual launch on hardware remain unverified.
 
 The native backward and DDP post-hook now run through a CPU autograd graph with the 55 names from the selected expert bucket. Only rank 0, iteration 5, last backward contributed observed registrations. The CPU graph’s sync caller is in layer 5; the historical EP 321 witness concerns a layer 4 gradient. Neither establishes the real device trigger. See [the backward verification](../test_report_2026-12-08_qwen_autograd_bucket.md).
+
+Ticket 10: EP 321 returns the 21 local rows of expert 15 and 19 local plus 217 remote rows of expert 10. Both are members of the same grouped FC2 wgrad and expert bucket 0. Two-process CPU Gloo and four actual TE dispatch paths verified the byte identities. The last native ready parameter, collective completion and cross-stream ordering still need a matching hardware trace. See `test_report_2026-12-08_qwen_fc2_exchange.md` (implementation `b19e2d0`).

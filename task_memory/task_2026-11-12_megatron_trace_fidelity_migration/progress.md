@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Distinguished local and remote rows in the two FC2 operands of the same expert bucket. |
 | 2026-12-08 | Registered the individually approved Dense rank 0 strict plan. |
 | 2026-12-08 | Prepared the exact Dense rank 0 strict proposal and verified the Qwen CPU hook attribution. |
 | 2026-12-08 | Closed the Dense preparation milestone review and kept formal acceptance open. |
@@ -10923,3 +10924,5 @@ The owner approved rank 0 and comparable prepared units without another spending
 Rank 0 strict submitted once and observed Running: `exp-1208-201041-270841`, UID `1aed0f14-7d65-426b-8871-c137ee4853e3`, device `GPU-36101ada-402a-a5b7-797a-daa608bc5ac7`. Actual requests/limits and both mounts match. Launcher and independent whole-directory monitor remain attached. Three comparable plans were rebuilt; see `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_start.json`. Child and formal results are not yet established.
 
 Ticket 10 CPU backward milestone: pinned `schedules.backward_step` → CPU autograd `AccumulateGrad` → actual DDP post-hook and bucket group. 55 arrivals, one sync, all gradient values matched, only the intended window recorded. AGY read-only milestone review timed out after 230 s with no report; no independent verdict. See `test_report_2026-12-08_qwen_autograd_bucket.md`. No Qwen hardware allocation.
+
+Ticket 10: EP 321 returns the 21 local rows of expert 15 and 19 local plus 217 remote rows of expert 10. Both are members of the same grouped FC2 wgrad and expert bucket 0. Two-process CPU Gloo and four actual TE dispatch paths verified the byte identities. The last native ready parameter, collective completion and cross-stream ordering still need a matching hardware trace. See `test_report_2026-12-08_qwen_fc2_exchange.md` (implementation `b19e2d0`).
