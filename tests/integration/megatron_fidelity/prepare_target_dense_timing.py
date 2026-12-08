@@ -36,6 +36,16 @@ def preparation_sources(task):
     return sorted(timing.execution_source_paths(paths))
 
 
+def preparation_record(task):
+    marker = timing.get_case("dense").operand_marker
+    return Path(task) / f"target_dense_preparation_{marker}.json"
+
+
+def require_operand_pins(sources, files):
+    timing.require(all(str(files[key]) in sources for key in ("qualification", "qualification_submission")),
+                   "Dense preparation did not freeze the selected operand qualification and owner")
+
+
 def require_dataloader_flags(task=None):
     from target_dataloader_flags import bits
 
@@ -84,6 +94,7 @@ def check_plan(plan):
     timing.require_qualification_release(timing.get_case("dense"), files, owner, qualified,
                                         owner_report_path=files["qualification"],
                                         native_business_digest=timing.sha256(files["native_business"]))
+    require_operand_pins(plan["source_sha256"], files)
     timing.require(plan["format"] == FORMAT and plan["case"] == "dense" and plan["protocol"] == protocol()
                    and plan["formal_accuracy_passed"] is False
                    and plan["commands"] == capture_commands(plan["cloud_directory"], plan["rank"]),
@@ -173,7 +184,7 @@ def admit(marker, output, task=None):
     from analyze_target_dense_q6 import Inputs, analyze_admission
 
     task, output = Path(task or timing.TASK).resolve(), Path(output).resolve()
-    record_path = task / "target_dense_preparation.json"
+    record_path = preparation_record(task)
     timing.require(not record_path.exists(), "Dense preparation record already exists; retain its frozen inputs")
     plans, artifacts, inputs = [], {}, {}
     for rank in range(timing.get_case("dense").world):
@@ -207,12 +218,13 @@ def admit(marker, output, task=None):
 
 
 def read_preparation(task):
-    record_path = Path(task) / "target_dense_preparation.json"
+    record_path = preparation_record(task)
     timing.require(record_path.is_file(), "Missing current Dense preparation record; run prepare_target_dense_timing.py")
     record = json.loads(record_path.read_text())
     timing.require(record["format"] == FORMAT and record["case"] == "dense" and record["protocol"] == protocol()
                    and record["passed"] is True and record["execution_completed"] is True
                    and record["formal_accuracy_passed"] is False, "Incomplete or foreign Dense preparation record")
+    require_operand_pins(record["source_sha256"], timing.operand_evidence("dense", task))
     timing.require_current_capture_sources(record["source_sha256"])
     timing.require(record["admission_capture_sha256"] == timing.sha256(timing.ROOT / "megatron/profiler/core020_capture.py"),
                    "Four-rank simulator admission capture is stale; rerun admission with the current capture")

@@ -157,7 +157,7 @@ def inputs(env, name="expert_replicas"):
         docs["native_verified"]["release_evidence"] = prior["source_release_evidence"]
         env.timing.write_json(files["native_verified"], docs["native_verified"])
         args_digest = env.timing.sha256(files["cpu_qualification"])
-        prior.update(receipt_path=str(files["native_submission"]), local_report=str(files["native_business"]),
+        prior.update(synthetic_test_fixture=True, receipt_path=str(files["native_submission"]), local_report=str(files["native_business"]),
                      verified_path=str(files["native_verified"]), cpu_qualification=str(files["cpu_qualification"]),
                      qualification_sha256=args_digest)
         prior["source_sha256"][str(files["cpu_qualification"])] = args_digest

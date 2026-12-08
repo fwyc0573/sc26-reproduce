@@ -439,10 +439,10 @@ def source_paths(case="dense", task=None):
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
         return sorted(execution_source_paths(paths))
-    from prepare_target_dense_timing import read_preparation
+    from prepare_target_dense_timing import preparation_record, read_preparation
     preparation = read_preparation(task or TASK)
     return sorted(execution_source_paths(
-        set(dense_preparation_sources(task)) | {Path(task or TASK) / "target_dense_preparation.json"}
+        set(dense_preparation_sources(task)) | {preparation_record(task or TASK)}
         | set(map(Path, preparation["source_sha256"])) | set(map(Path, preparation["input_sha256"]))))
 
 
@@ -845,13 +845,13 @@ def prerequisites(paths, case="dense", task=None):
                 "harness_source_drift": {"native_submission": native_drift,
                     "qualification": qualified_drift, "readiness": ready_drift},
                 "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"}
-    from prepare_target_dense_timing import read_preparation
+    from prepare_target_dense_timing import preparation_record, read_preparation
     evidence = dense_operand_prerequisites(paths, task)
     preparation = read_preparation(task or TASK)
     evidence.update(get_batch_fit_all_ranks_released=True, four_rank_admission_completed=True,
         admission_capture_sha256=preparation["admission_capture_sha256"], admission_capture_is_current=True,
         dense_preparation_marker=preparation["marker"],
-        dense_preparation_record=str(Path(task or TASK) / "target_dense_preparation.json"))
+        dense_preparation_record=str(preparation_record(task or TASK)))
     return evidence
 
 

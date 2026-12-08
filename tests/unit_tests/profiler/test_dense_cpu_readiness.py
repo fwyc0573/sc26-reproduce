@@ -99,8 +99,8 @@ def synthetic_readiness(case, *, target, monkeypatch, native_submission):
         raise ValueError('Synthetic readiness requires a temporary owner directory outside the checkout and target')
     monkeypatch.setattr(readiness, 'TARGET', target)
     owner_sha, pins = readiness.target_owner(case, native_submission)
-    if owner_sha == readiness.file_hash(case.evidence()['native_submission']):
-        raise ValueError('Synthetic readiness requires a test owner, not the registered native owner')
+    if json.loads(native_submission.read_bytes()).get('synthetic_test_fixture') is not True:
+        raise ValueError('Synthetic readiness requires an explicitly marked test owner')
     directory = Path(tempfile.mkdtemp(prefix='dense-readiness-', dir=scratch_parent))
     reports = synthetic_reports(directory)
     entries = {}
@@ -131,7 +131,7 @@ def dense(tmp_path, monkeypatch):
     schedule.write_text('# Synthetic native schedule.\n')
     case = get_case('dense')
     owner = tmp_path / 'native.json'
-    readiness.write_json(owner, dict(case=case.name, marker=case.native_marker, freeze_released=True,
+    readiness.write_json(owner, dict(synthetic_test_fixture=True, case=case.name, marker=case.native_marker, freeze_released=True,
         owner_exit_code=0, terminal={'phase': 'Succeeded'}, source_hashes_unchanged=True,
         target_commit=readiness.TARGET_COMMIT, target_source=str(target), source_sha256={str(schedule): readiness.file_hash(schedule)}))
     return synthetic_readiness(case, target=target, monkeypatch=monkeypatch, native_submission=owner)

@@ -408,7 +408,7 @@ def test_worker_retains_capture_refusals_and_nonzero_exit(modules, monkeypatch, 
     else:
         failed = next(row for row in report["commands"] if row["verdict"] == "FAIL")
         assert any(word in failed["error"] for word in ("counts changed", "work counts", "coverage", "Empty Nsight"))
-    assert not (modules.task / "target_dense_preparation.json").exists()
+    assert not modules.prep.preparation_record(modules.task).exists()
 
 
 def test_release_requires_live_zero_restart_owner(modules, monkeypatch):
@@ -438,7 +438,7 @@ def test_released_capture_artifact_mutations_block_admission(modules, monkeypatc
                 modules.prep.released_fit(modules.task, "fresh", 0)
             with pytest.raises(ValueError, match="capture artifacts changed"):
                 modules.prep.admit("fresh", modules.task / "admission-output", modules.task)
-            assert not (modules.task / "target_dense_preparation.json").exists()
+            assert not modules.prep.preparation_record(modules.task).exists()
             assert not (modules.task / "target_dense_preparation_fresh_admission.json").exists()
             assert not (modules.task / "admission-output").exists()
         assert modules.prep.released_fit(modules.task, "fresh", 0)[1] == artifacts
@@ -471,7 +471,7 @@ def test_admission_rejects_artifacts_changed_during_execution(modules, monkeypat
     message = "capture artifacts changed during admission" if artifact_kind == "capture" else "simulator artifacts changed"
     with pytest.raises(ValueError, match=message):
         modules.prep.admit("fresh", modules.task / "admission-output", modules.task)
-    assert not (modules.task / "target_dense_preparation.json").exists()
+    assert not modules.prep.preparation_record(modules.task).exists()
     retained = json.loads((modules.task / "target_dense_preparation_fresh_admission.json").read_text())
     assert retained["simulation_admission_completed"] and retained["formal_accuracy_passed"] is False
 
@@ -507,7 +507,9 @@ def test_actual_all_rank_admission_is_consumed_with_current_capture_gate(modules
     paths = modules.timing.source_paths("dense", modules.task)
     evidence = modules.timing.prerequisites(paths, "dense", modules.task)
     assert evidence["admission_capture_is_current"] is True and evidence["dense_preparation_marker"] == "fresh"
-    assert modules.task / "target_dense_preparation.json" in paths
+    selected_record = modules.prep.preparation_record(modules.task)
+    assert selected_record.name == f"target_dense_preparation_{modules.timing.get_case('dense').operand_marker}.json"
+    assert selected_record in paths and evidence["dense_preparation_record"] == str(selected_record)
     assert not any("20261119zzdj" in str(path) or "20261119do.json" in str(path) for path in paths)
     artifacts = {path: "capture artifacts changed" for path in record["artifacts"]}
     artifacts.update({sample["simulation"]: "simulator artifacts changed" for sample in observed["simulation_samples"]})
@@ -525,12 +527,17 @@ def test_actual_all_rank_admission_is_consumed_with_current_capture_gate(modules
     assert modules.prep.read_preparation(modules.task) == record
     with pytest.raises(ValueError, match="already exists"):
         modules.prep.admit("fresh", modules.task / "duplicate", modules.task)
+    foreign = deepcopy(record)
+    foreign["source_sha256"].pop(str(modules.evidence["qualification"]))
+    modules.timing.write_json(selected_record, foreign)
+    with pytest.raises(ValueError, match="did not freeze the selected operand qualification"):
+        modules.prep.read_preparation(modules.task)
     changed = deepcopy(record)
     changed["admission_capture_sha256"] = "0" * 64
-    modules.timing.write_json(modules.task / "target_dense_preparation.json", changed)
+    modules.timing.write_json(modules.prep.preparation_record(modules.task), changed)
     with pytest.raises(ValueError, match="capture is stale"):
         modules.timing.prerequisites(paths, "dense", modules.task)
-    modules.timing.write_json(modules.task / "target_dense_preparation.json", record)
+    modules.timing.write_json(modules.prep.preparation_record(modules.task), record)
     observed["simulation_samples"].pop()
     modules.timing.write_json(record["admission"]["path"], observed)
     with pytest.raises(ValueError, match="source or input changed"):
@@ -538,11 +545,15 @@ def test_actual_all_rank_admission_is_consumed_with_current_capture_gate(modules
 
 
 def test_no_preparation_never_uses_historical_fit_or_admission(modules):
+    legacy = modules.task / "target_dense_preparation.json"
+    legacy.write_bytes(b"sealed previous preparation\n")
+    original = modules.timing.sha256(legacy)
     with pytest.raises(ValueError, match="Missing current Dense preparation record"):
         modules.timing.source_paths("dense", modules.task)
     with pytest.raises(FileNotFoundError):
         modules.prep.admit("fresh", modules.task / "no-fit", modules.task)
-    assert not (modules.task / "target_dense_preparation.json").exists()
+    assert modules.timing.sha256(legacy) == original
+    assert not modules.prep.preparation_record(modules.task).exists()
 
 
 def test_fit_release_reads_original_capture_files_on_selected_mount(modules, monkeypatch):
