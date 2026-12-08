@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the single-H800 capability proposal and recorded the actual decision. |
 | 2026-12-08 | Resumed the reviewed four-mode allocation. |
 | 2026-12-08 | Recorded strict success and peer UIDs, four-mode budget checks and Qwen backend attribution. |
 | 2026-12-08 | Distinguished local and remote rows in the two FC2 operands of the same expert bucket. |
@@ -10942,3 +10943,7 @@ Ticket 09: Four-mode rank 0/rep 0 `exp-1208-211810-497309` UID `fc8c1579-9e65-4b
 Ticket 09 rank 1/strict verified: `exp-1208-205212-020761`, 15 steps, three reopened originals, exit 0/restart 0, 2119.0 container seconds, 8263829 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json`. Diagnostic observation only.
 
 Ticket 09: historical Dense fake residual file refused on source drift. With the current released sources and otherwise unchanged predicates, the four actual on_nvtx profiles matched 40/40 measured samples. The candidate and individual correlation IDs are archived; the fresh command-off nvtx control is pending. This registers no policy.
+
+Ticket 09 rank 2/strict verified: `exp-1208-205423-484656`, 15 steps, three reopened originals, exit 0/restart 0, 2287.0 container seconds, 8331362 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_verified.json`. Diagnostic observation only.
+
+Ticket 10: independently verified all 20 sources of `20261208events1`, both negative controls, serialized mount/resources, exact profile flags and the explicit foreign-thread overwrite. The spending-decision AGY returned 124 after 480 seconds, zero stdout, no verdict. Proceed once under standing approval; physical capability awaits an original trace. See `test_report_2026-12-08_cuda_event_sample.md`.

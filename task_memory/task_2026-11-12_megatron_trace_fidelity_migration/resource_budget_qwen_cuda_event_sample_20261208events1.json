@@ -1,0 +1,79 @@
+{
+  "schema": "target-timing-resource-budget-v1",
+  "approval_reference": "requirements.md: owner accepts comparable diagnostic budgets and same-type decisions without another vote, 2026-12-08; see the concrete single-H800 CUDA-event proposal and reviewed decision.",
+  "approved_at": "2026-12-08T13:33:09.748040+00:00",
+  "stage": "operand_diagnostic",
+  "case": "expert_replicas_overlap",
+  "marker": "20261208events1",
+  "plan_sha256": "c0ee70944b3db8cb80528888cdd7e2d1e0c86e43bff31e248a940baf9edd3a68",
+  "contract_sha256": "c5fe04e88e35560994762c50c8e166a92a90a117041735e543d96f1784a3e7f0",
+  "source_sha256": {
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/event_sample": "d1e4e78f2226e0f1e0604201c67f790a265d7522667b46e53af92602b07e045f",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight-systems-2025.5.2_2025.5.2.266-1_amd64.deb": "e818fefc62b1e6c3bd34eb92b4e412355afddb763b55e8d7bc3330c4e3da4d33",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/bin/nsys": "dff002f06a6068fad71ea64ff84bde41278b5a93b0916d27989bc6c9bb84f535",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libToolsInjection64.so": "d16d1cbf42e9b9ec8e5750ad1113f513601e20b9a561e54a90c5a8c546518ca3",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libcupti.so.13.1": "fd9bca7c911faba77ab6b76adce75419cd2183eeada2ef0944e21cdadb712907",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libcupti.so.12.9": "6819e6c1d199149f607f24af57fc5afee6b7ef1397df9147acc490b0b3541e4a",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/launcher": "565bec0ac9d2beed1d6ab558bb89cc346bddd296a6cd3b1f5bfe37dbe393401e",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/nsys-launcher": "daeef7f3b4b04099da79bf55bbab6846d7d808b3476a546bf5ef5338a3be4e4d",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/QdstrmImporter": "98703b2ed326e207c28be49a6400121471b7d549b7483e33c3961d7d308787da",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/probe_cuda_event_recordings.cu": "fd37155168f4db4e1f23af9dc71eae6422b95902de272bde852595b03f25c8bf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/run_cuda_event_sample.py": "b87520a8a0077563e28a4c28317abef29f0156c4cabc00eaf0917be828e19286",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/read_cuda_event_sample.py": "7bd551e2510c8024f1a4ad4604421ca7649a0d2db3e42c57db7fcbf45e198a59",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/read_qwen_bucket_profile.py": "ab1f19ad75fc56b6033351b3f75eb4d780f3e70d5bda8e385085a6e9925b4155",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/late_peer_profile.py": "f2b3dd5c40d9a88bff7f6de477585ab80d5e7d3beb1b404e58589fa10e3315a7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/target_timing_admission.py": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": "5beb2de68d859e890dd37625adc45e9ac238e6b555e2134dcc5d662f621e5c80",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/submit_target_native_timing.py": "466d8f7b3d44fb43d6fdd3975ca1b8c7e7004fa96603fa23e806dbfb3aa66919",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py": "5e012bab2cd2f743cec6998baa0eb44801e3bebd4a25c85abae0f2cb39c48bfe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "fbd4f3f2e4196d23e814e666553a4635a8b161b37e1ec434a7a0ddd06f2ed685"
+  },
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1",
+  "resources": {
+    "cpu": 8,
+    "gpu": 1,
+    "memory_gb": 128,
+    "replicas": 1,
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "mounts": [
+      "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+      "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+    ],
+    "positive_tags": [
+      "H800"
+    ]
+  },
+  "max_concurrent_gpu": 1,
+  "max_submission_count": 1,
+  "max_gpu_minutes": 10,
+  "max_cpu_minutes": 80,
+  "max_storage_bytes": 268435456,
+  "retention_policy": "Retain the original native profile and capture log, including available failed evidence. Keep the CPU decoded outcome separate.",
+  "stop_condition": "Under the same-UID personal watch, use rjob_stop.sh on tracking loss, 10 min from first observed Running, or 256 MiB across all logical files in the exclusive directory. No retry.",
+  "replacement_authorized": false,
+  "allocations": {
+    "event_sample": {
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "attempts": [
+        0
+      ],
+      "max_elapsed_minutes": 10,
+      "expected_artifact_bytes": 268435456,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1"
+    }
+  }
+}

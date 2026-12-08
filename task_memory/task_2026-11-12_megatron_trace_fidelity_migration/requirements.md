@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the single-H800 CUDA diagnostic decision. |
 | 2026-12-08 | Recorded approval for the published four-mode unit and comparable decisions. |
 | 2026-12-08 | Recorded the owner’s standing approval for comparable strict diagnostics. |
 | 2026-12-08 | Recorded the confirmed replacement and standing approval for comparable Dense fit budgets. |
@@ -1109,3 +1110,11 @@ Execute the published Dense rank 0 strict proposal once. Comparable, prepared, s
 > 类型决策都采纳无需提问，继续
 
 Proceed with the reviewed four-mode Dense rank 0/rep 0 proposal and comparable prepared spending decisions without another vote. Keep each plan, allocation, limit and monitor independent. This proposal binds one attempt and no replacement; other ranks, repetitions and formal acceptance do not follow from this measurement.
+
+## [Original Request] One CUDA event capability sample — 2026-12-08
+
+> 继续，类似的预算都批准
+> 类型决策都采纳无需提问，继续
+> continue
+
+Apply those standing decisions to the published `20261208events1` diagnostic: one attempt, one H800/codesign, 8 CPU, 128000 MiB, 10 minutes from first observed Running, 10 GPU-minutes, 80 CPU-core-minutes and 256 MiB across the exclusive cloud directory. No replacement or eight-rank Qwen observation is authorized by this decision. AGY supplied no verdict; executor checks and their limits are recorded in the decision evidence.

@@ -1,0 +1,54 @@
+{
+  "marker": "20261208events1",
+  "plan_sha256": "c0ee70944b3db8cb80528888cdd7e2d1e0c86e43bff31e248a940baf9edd3a68",
+  "plan_file": "qwen_cuda_event_sample_20261208events1_plan_proposed.json",
+  "source_count": 20,
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock",
+  "approved_resources_under_review": {
+    "gpu": 1,
+    "gpu_type": "H800",
+    "cpu": 8,
+    "memory_mib": 128000,
+    "group": "codesign",
+    "attempts": [
+      0
+    ],
+    "max_submission_count": 1,
+    "replacement": false,
+    "max_running_minutes": 10,
+    "max_gpu_minutes": 10,
+    "max_cpu_core_minutes": 80,
+    "max_cloud_bytes": 268435456
+  },
+  "scope": "Measure whether this collector binds each wait to its actual reusable event recording. No Qwen execution, projection or formal timing.",
+  "protocol": {
+    "profile_flags": [
+      "--sample=none",
+      "--cpuctxsw=none",
+      "--trace=cuda,nvtx",
+      "--cuda-event-trace=true"
+    ],
+    "child_seconds": 240,
+    "expected": [
+      "flagged: actual record/wait instance",
+      "overwritten on another host thread: unknown for original producer",
+      "unlinked: unknown",
+      "same stream: ordered"
+    ],
+    "artifacts": [
+      "event_sample.nsys-rep",
+      "capture.log"
+    ],
+    "export": "CPU after terminal, read-only original, retain .sqlite as temporary derived evidence.",
+    "formal_eligible": false
+  },
+  "stop": "Under the same-UID personal watch, use rjob_stop.sh on tracking loss, 10 min from first observed Running, or 256 MiB across all logical files in the exclusive directory. No retry.",
+  "limits": "No kernels run in the CPU test. Event tracing can perturb scheduling. The positive proves a CUDA API capability in this profile only; no causal or timing claim for Qwen. If unavailable or ambiguous retain unknown.",
+  "cpu_build": "CUDART_VERSION=13000",
+  "cpu_profile_sha256": "118c7a5d1d70ea01cfea798c283f6d67f49a77c8ea9d387979ba332a2be39dfa",
+  "cpu_negative": {
+    "capability": "unknown",
+    "reason": "no such table: NVTX_EVENTS"
+  },
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1"
+}
