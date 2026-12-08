@@ -1,0 +1,210 @@
+{
+  "case": "dense",
+  "rank": 1,
+  "marker": "20261208host1fitb",
+  "plan_sha256": "155534b2914956b4f2d0f6c4ff40f4c9e71a13c264924057c3db51572f4f61a3",
+  "passed": true,
+  "execution_completed": true,
+  "commands": [
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "on",
+      "tag": "repetition0_rank1_on",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/rank1.txt",
+      "profile": null,
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208host1/qualification.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "on",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 60,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {
+          "get_batch": 4,
+          "forward_step": 4,
+          "backward_step": 4,
+          "dp_allreduce": 1,
+          "optimizer_step": 3
+        },
+        "pp_per_measured_step": {
+          "send_forward": 4,
+          "recv_backward": 4
+        },
+        "coarse_records": 160,
+        "pp_records": 80,
+        "raw_records": 240,
+        "profile_required": false
+      },
+      "verdict": "PASS",
+      "returncode": 0,
+      "started_at": "2026-12-08T09:48:35.345447+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 160,
+      "pp_records": 80,
+      "raw_records": 240,
+      "pipeline_receives": 60,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "get_batch": 40,
+        "forward_step": 40,
+        "send_forward": 40,
+        "recv_backward": 40,
+        "backward_step": 40,
+        "dp_allreduce": 10
+      },
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/fake.log",
+          "sha256": "3a544ce867c2bf8e15ae42f1ad0f84610290d03d2037a0ec24667d04b8ce65ff",
+          "bytes": 5481
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/business.json",
+          "sha256": "574ed6d06c44fe0e9da2294a07b59ebeabeab84a0042db12f7b61e3d2b2590ad",
+          "bytes": 172853
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/rank1.txt",
+          "sha256": "b4aad86883d7652f4608f81e2dbb467f8f93f1d14e42a4248ee5adf8cd6f4934",
+          "bytes": 101925
+        }
+      },
+      "rank_business_sha256": "574ed6d06c44fe0e9da2294a07b59ebeabeab84a0042db12f7b61e3d2b2590ad",
+      "profile_bytes": 0,
+      "trace_sha256": "b4aad86883d7652f4608f81e2dbb467f8f93f1d14e42a4248ee5adf8cd6f4934",
+      "passed": true,
+      "finished_at": "2026-12-08T10:02:41.635486+00:00"
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "on_nvtx",
+      "tag": "repetition0_rank1_on_nvtx",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples/rank1.txt",
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/capture.nsys-rep",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208host1/qualification.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "on_nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 60,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {
+          "get_batch": 4,
+          "forward_step": 4,
+          "backward_step": 4,
+          "dp_allreduce": 1,
+          "optimizer_step": 3
+        },
+        "pp_per_measured_step": {
+          "send_forward": 4,
+          "recv_backward": 4
+        },
+        "coarse_records": 160,
+        "pp_records": 80,
+        "raw_records": 240,
+        "profile_required": true
+      },
+      "verdict": "PASS",
+      "returncode": 0,
+      "started_at": "2026-12-08T10:02:41.642408+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 160,
+      "pp_records": 80,
+      "raw_records": 240,
+      "pipeline_receives": 60,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "get_batch": 40,
+        "forward_step": 40,
+        "send_forward": 40,
+        "recv_backward": 40,
+        "backward_step": 40,
+        "dp_allreduce": 10
+      },
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/fake.log",
+          "sha256": "81fefc5fc463934185f32ae17ad216d7092da11c67fdefa850c23100d66654dc",
+          "bytes": 9633
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples/business.json",
+          "sha256": "d2e96e68644a2257a79536afce907392cb3a8f1031c87984d9343885ea8610e5",
+          "bytes": 172871
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/samples/rank1.txt",
+          "sha256": "ab950f5888e47139eb0478802c63aabe1811bde89e321aa9951781a0d23fdbc1",
+          "bytes": 101929
+        },
+        "profile": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/capture.nsys-rep",
+          "sha256": "079677056f06c65d634b270e0890cbaeb928c6211c07a086b9c81efd396bac78",
+          "bytes": 25150916
+        }
+      },
+      "rank_business_sha256": "d2e96e68644a2257a79536afce907392cb3a8f1031c87984d9343885ea8610e5",
+      "profile_bytes": 25150916,
+      "trace_sha256": "ab950f5888e47139eb0478802c63aabe1811bde89e321aa9951781a0d23fdbc1",
+      "passed": true,
+      "finished_at": "2026-12-08T10:18:15.206153+00:00"
+    }
+  ],
+  "source_hashes_unchanged": true
+}

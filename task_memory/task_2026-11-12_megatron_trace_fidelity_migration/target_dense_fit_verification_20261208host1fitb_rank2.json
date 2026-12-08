@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "at": "2026-12-08T10:20:02.903497+00:00",
+  "rank": 2,
+  "marker": "20261208host1fitb",
+  "job": "exp-1208-175014-617713",
+  "uid": "596d86ee-95b7-4a24-93bb-a208de72f15c",
+  "replica": "44d07064-dee9-42b7-ada8-2a02804f6a2d",
+  "node": "gpu-h800-0501.host.platform.shaipower.com",
+  "platform_phase": "Succeeded",
+  "container": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-08T09:50:28Z",
+    "finishedAt": "2026-12-08T10:16:12Z",
+    "containerID": "containerd://5d9e93c28a8e9c888e8b87ee4f1da3eee36a521f10054a337fbf84983101da4f"
+  },
+  "restarts": 0,
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "tags": [
+    "H800"
+  ],
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "input_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_plan.json": "31a660d2be1b4c9031b5181f25a022e2bfbafc47ead2c8f2e5f04441246dedbe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_submission.json": "b83dcd36b096629add4f73c04815c34f3cb9911b4d72c410380ad83493cfa54f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_business.json": "50360fa4a3ccb40a9dc82994c5f6795e41bfbf74d1d76a914f4f96cf5e7c941b"
+  },
+  "artifacts": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/fake.log": "1b2001910e53093aaef95b49ee53aa1825d813939c7ec8fcfd1b780e327ce30d",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/samples/business.json": "9710d621dc41a3b284f607e3f6ba91b42cb1ed38025ced881b74b4d0b2a68c21",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/samples/rank2.txt": "be099391e4d58a1a3813107cb5e2d68d6b2e920e1bad9a978e48457ad4669425",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/fake.log": "8fbd2ae0527740dc881c6152c4717c32d0318d8b103b861277d7ec66c4d57f88",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/samples/business.json": "42514a31971a2d8a284afab6a4db9ef90981d358d040c15b5126733bfc00327a",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/samples/rank2.txt": "01e97bf7652545571c625aa7ff38badaa3b4c39ce7f85a59820970c039845982",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/capture.nsys-rep": "7cd311e38b0f8f8fc0f06b87a91b0c570e1c316c49394985c0deb232d9cbf172"
+  },
+  "artifact_bytes": 27161959,
+  "source_count": 1766,
+  "source_release": true,
+  "budget": "cc73f5ae9feb0c9af3d57d5e9b33f753ea71ac7b5bb2018c965646f3111fde30",
+  "container_seconds": 1544.0,
+  "observed_gpu_seconds_upper": 1538.7200105125085,
+  "observed_cpu_core_seconds_upper": 12309.760084100068,
+  "samples": [
+    {
+      "mode": "on",
+      "verdict": "PASS",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 200,
+      "pp_records": 80,
+      "raw_records": 280,
+      "pipeline_receives": 60,
+      "strict_reductions": 15
+    },
+    {
+      "mode": "on_nvtx",
+      "verdict": "PASS",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 200,
+      "pp_records": 80,
+      "raw_records": 280,
+      "pipeline_receives": 60,
+      "strict_reductions": 15
+    }
+  ],
+  "storage": {
+    "marker": "target_dense_preparation_20261208host1fitb",
+    "file_bytes": {
+      "rank0": 25992722,
+      "rank1": 25715608,
+      "rank2": 27161959,
+      "rank3": 445911,
+      "shared": 0
+    },
+    "total": 79316200,
+    "charged": {
+      "rank0": 25992722,
+      "rank1": 25715608,
+      "rank2": 27161959,
+      "rank3": 445911
+    }
+  },
+  "max_observed_rank_bytes": 27161959,
+  "max_observed_total_bytes": 79316200,
+  "formal_accuracy_passed": false
+}

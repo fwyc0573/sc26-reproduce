@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified ranks 1 and 2; preserved the initial host digest rejection and subsequent native recheck. |
 | 2026-12-08 | Verified all four non-profiled inputs and their twelve original file hashes. |
 | 2026-12-08 | Bound the three admitted remaining fits to their actual running workers. |
 | 2026-12-08 | Replacement rank 0 passed both modes, source, seven original digests and elapsed/storage budgets. |
@@ -10892,3 +10893,5 @@ At 17:41:58 HKT, `verify_rank.py 0` accepted `exp-1208-170848-593968`: seven ori
 Remaining Dense fit workers independently reached Running: rank 1: `exp-1208-174801-352271`, `gpu-h800-0390`; rank 2: `exp-1208-175014-617713`, `gpu-h800-0501`; rank 3: `exp-1208-175229-215494`, `gpu-h800-0195`. No second rank-0 owner. The single zero-GPU CPU continuation waits on the existing coordinator and four verified releases. A failure prevents dependent work; do not resubmit. Exact UIDs, resource requests/limits, source pins and observed times: `target_dense_fit_parallel_starts_20261208host1fitb.json`.
 
 For `20261208host1fitb`, all four `on` modes completed their 5 warmup and 10 measured steps. The log, trace and rank business file for every rank were reopened from the personal cloud mount: 12/12 original SHA-256 values matched. `target_dense_fit_on_inputs_20261208host1fitb.json` records their paths and per-rank counts. `on_nvtx`, the complete fit releases and the zero-GPU admission are separate checks.
+
+Rank 1 and rank 2 released all seven original artifacts apiece. Rank 1 first refused the host release despite a successful worker, SDK owner exit 0 and zero restarts. A separate same-UID native `release_fit` then matched all seven original SHA-256 values and the unchanged plan, inputs and business report. The initial host launcher exit 1 and its byte-identical failed receipt are preserved. The original GPU coordinator and CPU waiter exited 1 without submitting any CPU job. No GPU work was repeated.
