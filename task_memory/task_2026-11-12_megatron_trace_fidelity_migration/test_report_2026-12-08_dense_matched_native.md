@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the six native controls, terminal resources and three CPU profile exports. |
 | 2026-12-08 | Recorded the bounded decision, live admission and actual Running owner. |
 | 2026-12-08 | Reopened native prerequisites, isolated accounting, verified the new host source and actual SDK template. |
 
@@ -20,3 +21,11 @@ Ticket 09. Original release `phase-m-dense-fit-release` at `66fd064`, native tim
 CPU checks: `python -B -m pytest --noconftest -q tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k 'receipt_accounting or worktree_gpu_inventory or nine_gpus_refused or unbound_task_job or absent_jobs_count or malformed_receipt'`; `python -B -m pytest --noconftest -q tests/unit_tests/profiler/test_target_timing_budget.py -k 'watchdog or replacement_uid'`. Formal compute and simulated step errors remain unmeasured.
 
 `bash "$A/env.bash" "$A/decision.py"` reopened all 1,832 pins. AGY exited 124 after 540 seconds, stderr `error: interrupted`, no stdout or verdict, no retry. The executor recorded the decision under standing authorization. `bash "$A/env.bash" "$A/register.py"`, `bash "$A/start.bash"`: attempt 1 rejected; lock admission 1+4/8, no blockers. `exp-1208-220100-730966` UID `49e8d510-bb75-480b-8472-418a417879c6` Running at 2026-12-08T14:01:13.993902+00:00 on `gpu-h800-0072.host.platform.shaipower.com`, personal creator and source mount matched. Verification uses `bash "$A/after.bash"`. No numerical conclusion at start.
+
+## Terminal measurement and independent readback
+
+PASS for native controls only. Owner `exp-1208-220100-730966`, UID `49e8d510-bb75-480b-8472-418a417879c6`, `gpu-h800-0072`, one replica on four distinct H800s; job/replica Succeeded, owner and container exit 0, restarts 0, all 1,832 source digests unchanged. Scheduled 22:01:06, container 22:01:10 to 22:06:28 HKT: 322 s scheduled to finish, 318 s container (21.2 GPU-min and 169.6 CPU-core-min), 317.406 s from first observed Running through owner completion. All were below the approved 45-minute observation cap. These clocks do not measure an invoice.
+
+`$A/verify.py`, `$A/reopen.py` and `$A/profiles.bash` with `$A/profile.py`; see `$A/{verify,independent-stat,reopen,profiles}.log`. The first cloud read returned the five-window intermediate control. At 22:07:35 HKT the cloud copy matched the final six-window host digest `cd2facdb3b1a11517e73132d9e417283f4410a8dd988196dd30097019a74be39`. The last platform poll saw 163,607,440 bytes; the independently reopened directory contained 244,384,113 bytes in 58 files, below 4 GiB: 24 rank JSON, 24 one-byte text placeholders, six logs, three profiles and the business record. Text placeholders do not establish device activity. The retained inventory records every digest and path.
+
+Six windows × four ranks × 15 steps = 360 rank-steps, including 240 measured rank-steps. All 60 corresponding-rank maxima recalculated from originals matched. Median distributed step time by repetition, in ms: off [399.312, 391.737, 390.248]; NVTX [623.105, 635.304, 617.192]. These are separate perturbation conditions. Pinned Nsight 2025.5.2.266 exports and the existing native attribution reader qualified 40/40 measured samples in each profile, 120/120 overall, zero orphan correlations. `target_dense_native_timing_20261208host1matched_attribution.json` contains each original profile identity, SQLite digest and per-rank/per-step phase times. No predicted values, absolute/relative errors, 5% or 10% verdict, or conservative fake elapsed bounds were produced.

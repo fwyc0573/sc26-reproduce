@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded matched native observation and scoped profile attribution. |
 | 2026-12-08 | Verified all four strict diagnostic ranks. |
 | 2026-12-08 | Verified Dense rank 0 strict, recorded peer execution and separated the four-mode spending request. |
 | 2026-12-08 | Four Dense fits and the current-source ten-sample simulator preparation passed. |
@@ -90,3 +91,5 @@ Dense strict rank 0 `20261208host1r0` verified 15/15 steps, three native origina
 The four-mode spending decision has since been approved. The frozen plan was rebuilt identically; only rank 0/rep 0, attempt 0, has a registered budget. The separate 16 formal unit bounds remain open.
 
 Dense diagnostic ranks 0–3 each completed 15/15 on their own writer/UID and passed the independent verifier. Twelve originals were reread; container seconds 2156, 2119, 2287 and 2261. These are observed diagnostic durations, not formal bounds. The single rank-0 four-mode job is distinct. No formal comparison is admitted.
+
+Matched Dense native controls passed: 360 rank-steps, 60 measured distributed maxima, 120/120 qualified NVTX rank-steps. The fake matrix, per-unit elapsed bounds and formal comparison remain open. See `test_report_2026-12-08_dense_matched_native.md`.

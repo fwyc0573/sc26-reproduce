@@ -1,0 +1,6673 @@
+{
+  "uid": "49e8d510-bb75-480b-8472-418a417879c6",
+  "job": "exp-1208-220100-730966",
+  "native_measured_nvtx_samples": 120,
+  "qualified": 120,
+  "orphan_correlations": 0,
+  "profiles": [
+    {
+      "profile": {
+        "bytes": 81516152,
+        "sha256": "da05c05964f240f384d70f5c593c076b9aec92dfb33b67d81c43fea30578df7b"
+      },
+      "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_timing_20261208host1matched/repetition0_nvtx.nsys-rep",
+      "sqlite_sha256": "f574b78bb18f1b25ae482aa05424588a7d71f1f75fdc6f6bb8fa2a73edcc6b6c",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "complete": true,
+      "qualified_compute": true,
+      "orphans": 0,
+      "samples": [
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.903647,
+          "phases_ms": {
+            "forward": 15.741869,
+            "backward": 53.44006,
+            "optimizer": 82.721718
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.920362,
+          "phases_ms": {
+            "forward": 15.755415,
+            "backward": 53.449823,
+            "optimizer": 82.715124
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.096436,
+          "phases_ms": {
+            "forward": 15.771848,
+            "backward": 53.592474,
+            "optimizer": 82.732114
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.979299,
+          "phases_ms": {
+            "forward": 15.744736,
+            "backward": 53.528805,
+            "optimizer": 82.705758
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.974231,
+          "phases_ms": {
+            "forward": 15.748138,
+            "backward": 53.502154,
+            "optimizer": 82.723939
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.841302,
+          "phases_ms": {
+            "forward": 15.738693,
+            "backward": 53.479329,
+            "optimizer": 82.62328
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.760031,
+          "phases_ms": {
+            "forward": 15.700106,
+            "backward": 53.444143,
+            "optimizer": 82.615782
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.003833,
+          "phases_ms": {
+            "forward": 15.745594,
+            "backward": 53.522787,
+            "optimizer": 82.735452
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.993434,
+          "phases_ms": {
+            "forward": 15.742343,
+            "backward": 53.574543,
+            "optimizer": 82.676548
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.90807,
+          "phases_ms": {
+            "forward": 15.722899,
+            "backward": 53.527761,
+            "optimizer": 82.65741
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.800159,
+          "phases_ms": {
+            "forward": 15.822258,
+            "backward": 53.555329,
+            "optimizer": 82.422572
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.78216,
+          "phases_ms": {
+            "forward": 15.826075,
+            "backward": 53.551712,
+            "optimizer": 82.404373
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.889277,
+          "phases_ms": {
+            "forward": 15.856675,
+            "backward": 53.565332,
+            "optimizer": 82.46727
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.870255,
+          "phases_ms": {
+            "forward": 15.829611,
+            "backward": 53.59429,
+            "optimizer": 82.446354
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.873622,
+          "phases_ms": {
+            "forward": 15.824645,
+            "backward": 53.593725,
+            "optimizer": 82.455252
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.814408,
+          "phases_ms": {
+            "forward": 15.790278,
+            "backward": 53.5548,
+            "optimizer": 82.46933
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.625393,
+          "phases_ms": {
+            "forward": 15.780037,
+            "backward": 53.48298,
+            "optimizer": 82.362376
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.801146,
+          "phases_ms": {
+            "forward": 15.814515,
+            "backward": 53.59012,
+            "optimizer": 82.396511
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.72196,
+          "phases_ms": {
+            "forward": 15.833884,
+            "backward": 53.493373,
+            "optimizer": 82.394703
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.79437,
+          "phases_ms": {
+            "forward": 15.826598,
+            "backward": 53.54077,
+            "optimizer": 82.427002
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.91372,
+          "phases_ms": {
+            "forward": 17.585415,
+            "backward": 54.066329,
+            "optimizer": 82.261976
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.961005,
+          "phases_ms": {
+            "forward": 17.634464,
+            "backward": 54.104512,
+            "optimizer": 82.222029
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.877458,
+          "phases_ms": {
+            "forward": 17.609269,
+            "backward": 54.022599,
+            "optimizer": 82.24559
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.902205,
+          "phases_ms": {
+            "forward": 17.602865,
+            "backward": 54.052149,
+            "optimizer": 82.247191
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.975972,
+          "phases_ms": {
+            "forward": 17.618465,
+            "backward": 54.114164,
+            "optimizer": 82.243343
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.844081,
+          "phases_ms": {
+            "forward": 17.580316,
+            "backward": 54.032158,
+            "optimizer": 82.231607
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.872732,
+          "phases_ms": {
+            "forward": 17.576789,
+            "backward": 54.053381,
+            "optimizer": 82.242562
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.963321,
+          "phases_ms": {
+            "forward": 17.605158,
+            "backward": 54.127344,
+            "optimizer": 82.230819
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.942007,
+          "phases_ms": {
+            "forward": 17.585659,
+            "backward": 54.04031,
+            "optimizer": 82.316038
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.885686,
+          "phases_ms": {
+            "forward": 17.604542,
+            "backward": 54.049937,
+            "optimizer": 82.231207
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.754749,
+          "phases_ms": {
+            "forward": 17.486985,
+            "backward": 53.992124,
+            "optimizer": 82.27564
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.675653,
+          "phases_ms": {
+            "forward": 17.462038,
+            "backward": 53.97209,
+            "optimizer": 82.241525
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.662926,
+          "phases_ms": {
+            "forward": 17.458222,
+            "backward": 53.966302,
+            "optimizer": 82.238402
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.643124,
+          "phases_ms": {
+            "forward": 17.446938,
+            "backward": 53.971668,
+            "optimizer": 82.224518
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.732134,
+          "phases_ms": {
+            "forward": 17.485374,
+            "backward": 53.974723,
+            "optimizer": 82.272037
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.711514,
+          "phases_ms": {
+            "forward": 17.44399,
+            "backward": 53.977051,
+            "optimizer": 82.290473
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.689299,
+          "phases_ms": {
+            "forward": 17.443903,
+            "backward": 53.992397,
+            "optimizer": 82.252999
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.715039,
+          "phases_ms": {
+            "forward": 17.45083,
+            "backward": 53.969708,
+            "optimizer": 82.294501
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.788387,
+          "phases_ms": {
+            "forward": 17.450918,
+            "backward": 54.030687,
+            "optimizer": 82.306782
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.627802,
+          "phases_ms": {
+            "forward": 17.433813,
+            "backward": 53.962394,
+            "optimizer": 82.231595
+          }
+        }
+      ],
+      "source": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_residuals.py": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87"
+      },
+      "repetition": 0,
+      "uid": "49e8d510-bb75-480b-8472-418a417879c6"
+    },
+    {
+      "profile": {
+        "bytes": 81285863,
+        "sha256": "0ee203a4bbb042c4a7bf0d4c06c9b428454831ea144ea2e1c63406b2c3915cda"
+      },
+      "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_timing_20261208host1matched/repetition1_nvtx.nsys-rep",
+      "sqlite_sha256": "84bff7daf8e5dd8a520e8b0a26e349f120fdf30d26b54654742f8910311bdda8",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "complete": true,
+      "qualified_compute": true,
+      "orphans": 0,
+      "samples": [
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.236472,
+          "phases_ms": {
+            "forward": 15.971075,
+            "backward": 53.540891,
+            "optimizer": 82.724506
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.216866,
+          "phases_ms": {
+            "forward": 15.964987,
+            "backward": 53.540111,
+            "optimizer": 82.711768
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.19752,
+          "phases_ms": {
+            "forward": 15.950101,
+            "backward": 53.507234,
+            "optimizer": 82.740185
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.167063,
+          "phases_ms": {
+            "forward": 15.964014,
+            "backward": 53.50622,
+            "optimizer": 82.696829
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.215658,
+          "phases_ms": {
+            "forward": 15.949558,
+            "backward": 53.531607,
+            "optimizer": 82.734493
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.115683,
+          "phases_ms": {
+            "forward": 15.958719,
+            "backward": 53.504548,
+            "optimizer": 82.652416
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.051935,
+          "phases_ms": {
+            "forward": 15.896719,
+            "backward": 53.476624,
+            "optimizer": 82.678592
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.174076,
+          "phases_ms": {
+            "forward": 15.957386,
+            "backward": 53.532554,
+            "optimizer": 82.684136
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.216449,
+          "phases_ms": {
+            "forward": 15.952694,
+            "backward": 53.529976,
+            "optimizer": 82.733779
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.233663,
+          "phases_ms": {
+            "forward": 15.945235,
+            "backward": 53.562296,
+            "optimizer": 82.726132
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.023495,
+          "phases_ms": {
+            "forward": 15.959873,
+            "backward": 53.597594,
+            "optimizer": 82.466028
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.983641,
+          "phases_ms": {
+            "forward": 15.982987,
+            "backward": 53.579542,
+            "optimizer": 82.421112
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.022897,
+          "phases_ms": {
+            "forward": 15.9867,
+            "backward": 53.577551,
+            "optimizer": 82.458646
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.989327,
+          "phases_ms": {
+            "forward": 15.957788,
+            "backward": 53.581689,
+            "optimizer": 82.44985
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.01306,
+          "phases_ms": {
+            "forward": 15.974849,
+            "backward": 53.599719,
+            "optimizer": 82.438492
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.729894,
+          "phases_ms": {
+            "forward": 15.919662,
+            "backward": 53.472731,
+            "optimizer": 82.337501
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.905958,
+          "phases_ms": {
+            "forward": 15.949856,
+            "backward": 53.516016,
+            "optimizer": 82.440086
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.886914,
+          "phases_ms": {
+            "forward": 15.932878,
+            "backward": 53.53001,
+            "optimizer": 82.424026
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.781328,
+          "phases_ms": {
+            "forward": 15.936784,
+            "backward": 53.440707,
+            "optimizer": 82.403837
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.91188,
+          "phases_ms": {
+            "forward": 15.94735,
+            "backward": 53.515848,
+            "optimizer": 82.448682
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.799844,
+          "phases_ms": {
+            "forward": 17.485918,
+            "backward": 54.111669,
+            "optimizer": 82.202257
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.776151,
+          "phases_ms": {
+            "forward": 17.439578,
+            "backward": 54.085238,
+            "optimizer": 82.251335
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.768198,
+          "phases_ms": {
+            "forward": 17.471402,
+            "backward": 54.056608,
+            "optimizer": 82.240188
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.783609,
+          "phases_ms": {
+            "forward": 17.462219,
+            "backward": 54.087923,
+            "optimizer": 82.233467
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.858622,
+          "phases_ms": {
+            "forward": 17.482826,
+            "backward": 54.137996,
+            "optimizer": 82.2378
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.868579,
+          "phases_ms": {
+            "forward": 17.475629,
+            "backward": 54.100978,
+            "optimizer": 82.291972
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.810371,
+          "phases_ms": {
+            "forward": 17.445126,
+            "backward": 54.059836,
+            "optimizer": 82.305409
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.831401,
+          "phases_ms": {
+            "forward": 17.481872,
+            "backward": 54.11119,
+            "optimizer": 82.238339
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.847009,
+          "phases_ms": {
+            "forward": 17.467552,
+            "backward": 54.103631,
+            "optimizer": 82.275826
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.85012,
+          "phases_ms": {
+            "forward": 17.479681,
+            "backward": 54.096388,
+            "optimizer": 82.274051
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.731959,
+          "phases_ms": {
+            "forward": 17.480912,
+            "backward": 53.991718,
+            "optimizer": 82.259329
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.731946,
+          "phases_ms": {
+            "forward": 17.461254,
+            "backward": 54.027664,
+            "optimizer": 82.243028
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.643914,
+          "phases_ms": {
+            "forward": 17.44186,
+            "backward": 53.943517,
+            "optimizer": 82.258537
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.691939,
+          "phases_ms": {
+            "forward": 17.447336,
+            "backward": 53.982773,
+            "optimizer": 82.26183
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.672325,
+          "phases_ms": {
+            "forward": 17.429368,
+            "backward": 53.97905,
+            "optimizer": 82.263907
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.670136,
+          "phases_ms": {
+            "forward": 17.45289,
+            "backward": 53.955628,
+            "optimizer": 82.261618
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.595406,
+          "phases_ms": {
+            "forward": 17.433656,
+            "backward": 53.935725,
+            "optimizer": 82.226025
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.650045,
+          "phases_ms": {
+            "forward": 17.455972,
+            "backward": 53.953027,
+            "optimizer": 82.241046
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.613966,
+          "phases_ms": {
+            "forward": 17.442688,
+            "backward": 53.943923,
+            "optimizer": 82.227355
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.66861,
+          "phases_ms": {
+            "forward": 17.444627,
+            "backward": 53.928228,
+            "optimizer": 82.295755
+          }
+        }
+      ],
+      "source": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_residuals.py": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87"
+      },
+      "repetition": 1,
+      "uid": "49e8d510-bb75-480b-8472-418a417879c6"
+    },
+    {
+      "profile": {
+        "bytes": 80656993,
+        "sha256": "1a1269acdd51498a0fa1b989cde9917f6f2b4728cadbf833be175f0eeef5a265"
+      },
+      "cloud_path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_timing_20261208host1matched/repetition2_nvtx.nsys-rep",
+      "sqlite_sha256": "7c272f950123197147e31f741339becce9d4bab0e802f31aecd7b967019bde84",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "complete": true,
+      "qualified_compute": true,
+      "orphans": 0,
+      "samples": [
+        {
+          "rank": 0,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.049919,
+          "phases_ms": {
+            "forward": 15.748447,
+            "backward": 53.646772,
+            "optimizer": 82.6547
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.104788,
+          "phases_ms": {
+            "forward": 15.727411,
+            "backward": 53.637431,
+            "optimizer": 82.739946
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.12889,
+          "phases_ms": {
+            "forward": 15.742384,
+            "backward": 53.641721,
+            "optimizer": 82.744785
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.109272,
+          "phases_ms": {
+            "forward": 15.749878,
+            "backward": 53.669414,
+            "optimizer": 82.68998
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.14904,
+          "phases_ms": {
+            "forward": 15.757515,
+            "backward": 53.694509,
+            "optimizer": 82.697016
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.047896,
+          "phases_ms": {
+            "forward": 15.752111,
+            "backward": 53.633016,
+            "optimizer": 82.662769
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.115325,
+          "phases_ms": {
+            "forward": 15.727772,
+            "backward": 53.635263,
+            "optimizer": 82.75229
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.021718,
+          "phases_ms": {
+            "forward": 15.737671,
+            "backward": 53.606549,
+            "optimizer": 82.677498
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.066699,
+          "phases_ms": {
+            "forward": 15.756659,
+            "backward": 53.584786,
+            "optimizer": 82.725254
+          }
+        },
+        {
+          "rank": 0,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.063797,
+          "phases_ms": {
+            "forward": 15.72689,
+            "backward": 53.62679,
+            "optimizer": 82.710117
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.988244,
+          "phases_ms": {
+            "forward": 15.970631,
+            "backward": 53.580905,
+            "optimizer": 82.436708
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.993954,
+          "phases_ms": {
+            "forward": 15.982606,
+            "backward": 53.603378,
+            "optimizer": 82.40797
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.993658,
+          "phases_ms": {
+            "forward": 15.975757,
+            "backward": 53.566315,
+            "optimizer": 82.451586
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.090501,
+          "phases_ms": {
+            "forward": 15.973036,
+            "backward": 53.622334,
+            "optimizer": 82.495131
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 152.00021,
+          "phases_ms": {
+            "forward": 15.941799,
+            "backward": 53.593891,
+            "optimizer": 82.46452
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.874072,
+          "phases_ms": {
+            "forward": 15.939272,
+            "backward": 53.535261,
+            "optimizer": 82.399539
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.799876,
+          "phases_ms": {
+            "forward": 15.915548,
+            "backward": 53.482243,
+            "optimizer": 82.402085
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.808775,
+          "phases_ms": {
+            "forward": 15.928727,
+            "backward": 53.518977,
+            "optimizer": 82.361071
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.937302,
+          "phases_ms": {
+            "forward": 15.93429,
+            "backward": 53.536878,
+            "optimizer": 82.466134
+          }
+        },
+        {
+          "rank": 1,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 0,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 151.907075,
+          "phases_ms": {
+            "forward": 15.947674,
+            "backward": 53.546918,
+            "optimizer": 82.412483
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.694505,
+          "phases_ms": {
+            "forward": 17.37395,
+            "backward": 54.063003,
+            "optimizer": 82.257552
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.664974,
+          "phases_ms": {
+            "forward": 17.389232,
+            "backward": 54.088457,
+            "optimizer": 82.187285
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.747201,
+          "phases_ms": {
+            "forward": 17.385783,
+            "backward": 54.110546,
+            "optimizer": 82.250872
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.7767,
+          "phases_ms": {
+            "forward": 17.393728,
+            "backward": 54.155806,
+            "optimizer": 82.227166
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.798548,
+          "phases_ms": {
+            "forward": 17.376237,
+            "backward": 54.093252,
+            "optimizer": 82.329059
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.798295,
+          "phases_ms": {
+            "forward": 17.408539,
+            "backward": 54.132572,
+            "optimizer": 82.257184
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.739868,
+          "phases_ms": {
+            "forward": 17.391101,
+            "backward": 54.067649,
+            "optimizer": 82.281118
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.771676,
+          "phases_ms": {
+            "forward": 17.410202,
+            "backward": 54.139332,
+            "optimizer": 82.222142
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.793301,
+          "phases_ms": {
+            "forward": 17.406507,
+            "backward": 54.129954,
+            "optimizer": 82.25684
+          }
+        },
+        {
+          "rank": 2,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.678341,
+          "phases_ms": {
+            "forward": 17.36941,
+            "backward": 54.054973,
+            "optimizer": 82.253958
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 5,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.705632,
+          "phases_ms": {
+            "forward": 17.447028,
+            "backward": 54.004489,
+            "optimizer": 82.254115
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 6,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.625896,
+          "phases_ms": {
+            "forward": 17.442486,
+            "backward": 53.966158,
+            "optimizer": 82.217252
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 7,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.708487,
+          "phases_ms": {
+            "forward": 17.442054,
+            "backward": 54.016863,
+            "optimizer": 82.24957
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 8,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.742829,
+          "phases_ms": {
+            "forward": 17.46126,
+            "backward": 53.985569,
+            "optimizer": 82.296
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 9,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.752751,
+          "phases_ms": {
+            "forward": 17.471633,
+            "backward": 54.007454,
+            "optimizer": 82.273664
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 10,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.733766,
+          "phases_ms": {
+            "forward": 17.452212,
+            "backward": 54.029146,
+            "optimizer": 82.252408
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 11,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.701926,
+          "phases_ms": {
+            "forward": 17.458805,
+            "backward": 53.992192,
+            "optimizer": 82.250929
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 12,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.682326,
+          "phases_ms": {
+            "forward": 17.462077,
+            "backward": 53.966543,
+            "optimizer": 82.253706
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 13,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.660276,
+          "phases_ms": {
+            "forward": 17.442574,
+            "backward": 53.976577,
+            "optimizer": 82.241125
+          }
+        },
+        {
+          "rank": 3,
+          "ordinal": 14,
+          "qualified": true,
+          "unclassified_compute": 0,
+          "unexplained": [],
+          "groups": [
+            {
+              "group": "token_initialization",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "token_accumulation",
+              "count": 4,
+              "exact_counts": true
+            },
+            {
+              "group": "loss_reporting",
+              "count": 3,
+              "exact_counts": true
+            },
+            {
+              "group": "rerun_decision",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "samples_seen",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "observer_norm",
+              "count": 1,
+              "exact_counts": true
+            },
+            {
+              "group": "update_success",
+              "count": 2,
+              "exact_counts": true
+            },
+            {
+              "group": "norm_statistic",
+              "count": 4,
+              "exact_counts": true
+            }
+          ],
+          "compute_ms": 153.685419,
+          "phases_ms": {
+            "forward": 17.456293,
+            "backward": 53.979866,
+            "optimizer": 82.24926
+          }
+        }
+      ],
+      "source": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_nsys_launches.py": "f2f8ed9bf7c37e9ddc35b51fae2929529b8d969677b18e1f6bd993acccba1324",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py": "72449f528ac7f77f4ac7202d91c8f0354562bf185ad8675cab1f52a311a875c4",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_residuals.py": "7693c759ebdc82f53615d65e6c3f86adef24f312041f7470e63941a899a08b87"
+      },
+      "repetition": 2,
+      "uid": "49e8d510-bb75-480b-8472-418a417879c6"
+    }
+  ],
+  "formal_accuracy_evaluated": false
+}
