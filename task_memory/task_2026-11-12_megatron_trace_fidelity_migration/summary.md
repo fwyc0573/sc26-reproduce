@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the published Dense readiness and authenticated CPU job start, pending terminal release. |
 | 2026-12-08 | Archived the isolated Ticket 10 overlap-clock CPU milestone; hardware fidelity remains open. |
 | 2026-12-08 | Archived Dense release-consumer behavior, local checks and remaining hardware prerequisites. |
 | 2026-12-08 | Closed original Dense CPU qualification and reviewed the overlap clock decision; no formal cells accepted. |
@@ -288,3 +289,7 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - The first cleanup checker self-matched its command-line target and performed no deletion. A guarded `/tmp` checker then found no external process, descriptor or `lsof` references and removed `312` files, `37` directories and `16` symlinks, releasing `18,907,136` allocated bytes.
 - This is CPU/mock/source evidence only. Ticket05 remains `7/9`, Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and Ticket01 still needs fresh formal native inputs/qualification, formal replay and matched comparison. No GPU/RJob, cloud write/delete, approval change or main-branch update occurred.
 - Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; self-check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.
+
+## Dense qualification checkpoint — 2026-12-08
+
+`target_dense_timing_cpu_20261208host1.json` contains the 110-node, seven-probe readiness for the original Dense recorder. `target_dense_operand_qualification_plan_20261208host1.json` binds 1,902 inputs. `target_dense_qualification_preflight_20261208host1.json` records the matched cloud inputs, serialized resources, and Running receipt for the one authorized CPU job. See `test_report_2026-12-08_dense_host_qualification.md` for commands, results and limits. This checkpoint does not establish terminal release, downstream GPU timing or any numerical Phase M cell.

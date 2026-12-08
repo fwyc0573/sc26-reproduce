@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Registered the confirmed independent Dense CPU release and retained its original owner. |
 | 2026-12-08 | Recorded the current CPU checks and separate qualification path; no numerical admission. |
 | 2026-12-08 | Verified original Dense CPU operands; formal consumption still requires host-bound output bytes. |
 | 2026-12-08 | Recovered historical rank0 strict artifacts on0GPU; actual rank1 prepare remains refused by producer/consumer owner schema mismatch. |
@@ -41,9 +42,8 @@ Fresh Dense producer/consumer binding is verified and pushed on isolated branch
 passing native verifier. Its fresh CPU qualification plan matches1855/1855current pins;
 qualification report and submission were absent at the resume preflight. Earlier exact API
 readback returned404 and is retained. A newer02:32:57Z query returned200 with the same UID
-and Succeeded native status. Actual CPU qualification exp-1208-103851-948846 is Running
-on16CPU/0GPU/64GB with launcher39516 alive; final report/release and consolidation remain
-required before fresh Dense replay.
+and Succeeded native status. At that check CPU qualification exp-1208-103851-948846 was Running
+on16CPU/0GPU/64GB. Its terminal result and the missing host digest are recorded below.
 
 Expert and TP qualification contents independently passed37/37checks each; their original
 wrapper/platform failures and fresh_qualification_release_asserted=false remain. Both rank0
@@ -69,3 +69,7 @@ Actual-input checkpoint (2026-12-08): independent Expert/TP rank1 strict prepara
 Dense `20261207flags1` CPU qualification is complete in `trace-fidelity-dense-inputs@2b62d68`: 4 initial states, 60 rank-steps, 240 pipeline operands, 572 reductions and 814/814 participant ordinals. The original worker hash matches the raw report; its host receipt has no `qualification_sha256`. AGY independently confirmed the distinction. Preserve both originals and do not repeat the old job. A new host-bound qualification would be a separate output; no current-source all-rank or timing cell passed.
 
 Reviewed integration: 110/110 current CPU tests and 7/7 functional probes pass locally. Reopening each of four historical printed plans still refuses the original owner. A separate 16 CPU, 0 GPU, 64 GB qualification plan uses the original native bytes and an unused output (1,901 pins); it was not submitted. Source-bound readiness, all-rank strict, fresh native timing, admissible measured allocation bounds and numerical acceptance remain open. See `../test_report_2026-12-08_phase_m_real_inputs.md`.
+
+December 8 confirmation: independently qualify `20261207flags1` at `20261208host1` on one 16-CPU, zero-GPU worker. Registry paths and all 18 original artifacts verified; formal readiness, new host release and GPU stages are distinct. See `../test_report_2026-12-08_dense_host_qualification.md`.
+
+The new readiness (110 tests, seven probes) is published. The 1,902-source qualification plan started one CPU job at 13:54 HKT (`exp-1208-135407-369017`). Await matching terminal, worker and cloud evidence; no GPU allocation or numerical cell follows from the starts or fixtures.

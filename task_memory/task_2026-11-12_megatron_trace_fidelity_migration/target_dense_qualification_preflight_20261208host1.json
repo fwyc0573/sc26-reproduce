@@ -1,0 +1,160 @@
+{
+  "scope": "CPU preparation, SDK dry run and first authenticated running observation only",
+  "readiness_sha256": "0619603835bff835ef1263d3093face52027320e1475089ddebf0f85f45e5623",
+  "originals": {
+    "time": "2026-12-08T05:17:05.009414+00:00",
+    "original_archive": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "git_owner": "2b62d68845a783c236122c067477c6f5e89df28e",
+    "archive_verified": 18,
+    "original_host_output_digest": null,
+    "original_execution": {
+      "native_submission": {
+        "pins": 1848,
+        "capture_files": [
+          "cmd.py",
+          "core020_capture.py",
+          "core020_process_groups.py",
+          "cp_primitives.py"
+        ],
+        "worktree_sources": {
+          "trace-fidelity-dense-inputs": 67,
+          "trace-fidelity-native-mp-analysis": 2
+        }
+      },
+      "cpu_qualification": {
+        "pins": 1661,
+        "capture_files": [
+          "cmd.py",
+          "core020_capture.py",
+          "core020_process_groups.py",
+          "cp_primitives.py"
+        ],
+        "worktree_sources": {
+          "trace-fidelity-dense-inputs": 7,
+          "trace-fidelity-native-mp-analysis": 1
+        }
+      },
+      "original_qualification_submission": {
+        "pins": 1855,
+        "capture_files": [
+          "cmd.py",
+          "core020_capture.py",
+          "core020_process_groups.py",
+          "cp_primitives.py"
+        ],
+        "worktree_sources": {
+          "trace-fidelity-dense-inputs": 74,
+          "trace-fidelity-native-mp-analysis": 2
+        }
+      }
+    }
+  },
+  "cloud_before": {
+    "time": "2026-12-08T05:51:58.857552+00:00",
+    "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "output_absent": true,
+    "rank_audits": [
+      {
+        "rank": 0,
+        "audit_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+        "steps": 15
+      },
+      {
+        "rank": 1,
+        "audit_sha256": "450983227ea7efce037fba6a7a49fd008e4931fc803516e196d989d7dc7f2883",
+        "steps": 15
+      },
+      {
+        "rank": 2,
+        "audit_sha256": "abe7be734fc35a43c80eece9caa1f81b29842f7781966e9dc7bda94674692577",
+        "steps": 15
+      },
+      {
+        "rank": 3,
+        "audit_sha256": "9bc84e966b45fda7bfee55434087064464087b6af0262c2cdce9c9555f5a25dc",
+        "steps": 15
+      }
+    ]
+  },
+  "sdk": {
+    "time": "2026-12-08T05:52:48.801393+00:00",
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "job_created": false,
+    "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_plan_20261208host1.json",
+    "plan_sha256": "95b75d1b9fe8d61ca18f53dcda3c546d5ee0a23720bfe357f6ea6883d2200e57",
+    "execution_sources": 1902,
+    "case": "dense",
+    "marker": "20261208host1",
+    "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "argument_sha256": "993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96",
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208host1",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "resources": {
+      "limits": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      },
+      "requests": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      }
+    },
+    "replicas": 1,
+    "cloud_mount": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 0,
+      "aggregate_task_gpu": 0,
+      "gpu_limit": 8,
+      "blockers": []
+    }
+  },
+  "initial_platform": {
+    "time": "2026-12-08T05:54:19.363659+00:00",
+    "name": "exp-1208-135407-369017",
+    "uid": "c3b8bb72-f7b9-4abe-b160-04d73559e100",
+    "creator": "i-fengyicheng",
+    "phase": "Running",
+    "role": "qualification",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "resources": {
+      "limits": {
+        "cpu": "16",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      },
+      "requests": {
+        "cpu": "16",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      }
+    },
+    "replica_count": 1,
+    "queue": null,
+    "annotations": {
+      "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    },
+    "replicas": [
+      {
+        "name": "exp-1208-135407-369017-cfcd2084",
+        "uid": "8766ded8-b934-4ce5-b5e0-e903639a5326",
+        "phase": "Running",
+        "node": "cpu-0131.host.platform.basemind.com",
+        "containers": [
+          {
+            "restarts": 0,
+            "exit_code": null,
+            "started_at": "2026-12-08T05:54:12Z",
+            "finished_at": null
+          }
+        ]
+      }
+    ],
+    "local_nfs_present": true
+  },
+  "quota_group": "codesign",
+  "quota_field": "metadata.labels.quotagroup.brainpp.cn/quotagroup"
+}

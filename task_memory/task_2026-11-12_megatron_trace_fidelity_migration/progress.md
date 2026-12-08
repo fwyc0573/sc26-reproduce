@@ -4,6 +4,9 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Published real Dense CPU readiness and sealed the one-worker qualification plan. |
+| 2026-12-08 | Verified original/current source ownership across consumers after AGY prelaunch findings. |
+| 2026-12-08 | Started the authorized Dense and overlap work from the verified delivery baseline. |
 | 2026-12-08 | Started the isolated Ticket 10 CUDA prefix and CPU verification on base 181026c. |
 | 2026-12-08 | Recorded integration review fixes, local CPU behavior and a separate, unused qualification destination. |
 | 2026-12-08 | Archived completed AGY/lead reviews, original Dense qualification and actual overlap/fresh-rank refusals. |
@@ -10823,3 +10826,20 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Review/fixes:** three AGY read-only calls exited 0. Reproduced host replay leaking into metadata PROFILE, observed actual buckets being constrained by unrelated communication, and a duplicated/shifted finalize with synchronous children. Fixed these and reran all checks on the final sources. Rebased per-batch UIDs resolved 3/3; original 1,848-pin owner still rejects the changed source. Exact commands and red/green evidence: [clock report](test_report_2026-12-08_overlap_compute_clock.md).
 - **In-progress / 10:** the scalar measures elapsed local compute; the 400 MB synthetic EP exchange ends at 43.96 ms while a later local bucket launches at 42.30 ms in analytical replay. Expanded expert-backward causality is not qualified. No acceptance of Qwen multi-rank schedule, hardware error, formal cell or MG.
 - **Next:** lead independently verifies and integrates this commit; address expanded EP dependencies and obtain source-bound readiness plus separate hardware budget before physical coverage or 5/10/3 comparisons. See the [check-progress checkpoint](check_progress_2026-12-08_overlap_compute_clock.md).
+
+### 2026-12-08 — Confirmed work resumed at 181026c
+
+In-progress: Ticket 09 retains the original recorder and allocates a fresh destination for its approved independent CPU reconstruction and current readiness. Ticket 10 uses a separate checkout from the same base to avoid changing sources read by the CPU worker. No new job or formal timing result at resumption.
+
+
+### 2026-12-08 — Ticket 09: prelaunch independent review
+
+Completed: real native UID confirmed Succeeded, all 18 prior evidence files unchanged, valid source identities for 1,848 native, 1,661 argument and 1,855 original qualification pins; the fresh CPU plan has 1,902 pins. The first local readiness candidate passes the shared verifier (110 individual nodes, 7 real probes, 1,726 sources). Prelaunch AGY found genuine archive-path, reconstruction, manifest and cloud-copy gaps. Fixes and the rationale for retaining strict source checks are in `test_report_2026-12-08_dense_host_qualification.md`. Confirmed no drift for the three execution source sets. Stable Dense producer and independent overlap producer remain separate.
+
+In progress: final readiness review and CPU preparation regressions; next publish the verified readiness, generate the fresh exclusive CPU plan, and compare the serialized resources and unused cloud destination before one submission. Pending: worker, host/cloud output digest comparison and real downstream plans. No new GPU approval or formal result.
+
+## Dense readiness published, 2026-12-08 13:52 HKT
+
+Completed: `20261208host1` readiness was published with SHA `06196038…` after 110 tests, seven functional probes, 73 source-removal counterexamples and checks with both interpreters. Two ways of combining records from different original owners are refused; the source and archive contracts are common to both consumers. The exclusive operand plan `95b75d1b…` pins 1,902 inputs. Its release requires a separate successful CPU worker and a matching host/worker/cloud report digest. The older `20261207flags1` receipt remains unchanged. In progress: final SDK accounting and independent review. See `test_report_2026-12-08_dense_host_qualification.md`.
+
+At 13:54 HKT, after final SDK preflight, one job was created and independently observed Running: `exp-1208-135407-369017`, 16 CPU, zero GPU, 64000 MiB. Its terminal source release and both real downstream opens are pending. The launcher stays attached; do not resubmit.
