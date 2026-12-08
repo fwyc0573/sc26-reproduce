@@ -10919,3 +10919,5 @@ In parallel, Ticket 10's CPU fixture used the real 55 names in expert bucket 0 a
 ## Dense strict execution — 2026-12-08
 
 The owner approved rank 0 and comparable prepared units without another spending vote. Five live output paths were vacant, and the frozen executor had no previous marker entry. Registered the 1,773-source plan, attempt 0 only; the proposal remains historical. Live submission and terminal verification are separate steps.
+
+Rank 0 strict submitted once and observed Running: `exp-1208-201041-270841`, UID `1aed0f14-7d65-426b-8871-c137ee4853e3`, device `GPU-36101ada-402a-a5b7-797a-daa608bc5ac7`. Actual requests/limits and both mounts match. Launcher and independent whole-directory monitor remain attached. Three comparable plans were rebuilt; see `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_start.json`. Child and formal results are not yet established.

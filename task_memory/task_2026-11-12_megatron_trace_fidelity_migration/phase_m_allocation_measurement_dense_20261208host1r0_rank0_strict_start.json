@@ -1,0 +1,179 @@
+{
+  "at": "2026-12-08T12:14:26.123581+00:00",
+  "plan": {
+    "at": "2026-12-08T12:09:45.948373+00:00",
+    "plan": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+    "approval": "3b4eaf8cb106cd98644d4b6c7af30efb00cdad3268358ca530c176c853462b14",
+    "cloud": {
+      "at": "2026-12-08T12:08:58.963647+00:00",
+      "reader": "i-fengyicheng",
+      "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict",
+      "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict",
+      "destination_absent": true,
+      "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+      "rank0_initial": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank0.pt",
+        "bytes": 20641258927,
+        "mtime_ns": 1796630496478026274
+      },
+      "cloud_write": false
+    },
+    "inputs": {
+      "at": "2026-12-08T12:08:59.411049+00:00",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank0.json",
+      "audit_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+      "audit_bytes": 8246936,
+      "pipeline_count": 60,
+      "distinct_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "pipeline_sizes_match": true,
+      "cloud_write": false
+    },
+    "sources": 1773,
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": 8,
+      "blockers": []
+    }
+  },
+  "owner": {
+    "name": "exp-1208-201041-270841",
+    "uid": "1aed0f14-7d65-426b-8871-c137ee4853e3",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "phase": "Running"
+  },
+  "first_external_running_observation": "2026-12-08T12:14:00.525774+00:00",
+  "placement": {
+    "node": "gpu-h800-0235.host.platform.shaipower.com",
+    "uuid": "GPU-36101ada-402a-a5b7-797a-daa608bc5ac7",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "replica": "exp-1208-201041-270841-cfcd2084",
+  "command_verdict_at_snapshot": "RUNNING",
+  "formal_accuracy_passed": false,
+  "peer_plans": [
+    {
+      "rank": 1,
+      "marker": "20261208host1r1",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan_prepared.json",
+      "file_sha256": "2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9",
+      "canonical": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict",
+      "sources": 1773,
+      "same_command_except_rank_and_out": true,
+      "resource": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      }
+    },
+    {
+      "rank": 2,
+      "marker": "20261208host1r2",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_plan_prepared.json",
+      "file_sha256": "c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96",
+      "canonical": "b6d4457f47754e3fb31e05bcfc68c5c254af26bcd83ebafbcedb69b835cf0dc8",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict",
+      "sources": 1773,
+      "same_command_except_rank_and_out": true,
+      "resource": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      }
+    },
+    {
+      "rank": 3,
+      "marker": "20261208host1r3",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_plan_prepared.json",
+      "file_sha256": "2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273",
+      "canonical": "78439f30a86f473359462d8a8e3da8253f0eb54fdc82df3bcdf35238db6cd23d",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict",
+      "sources": 1773,
+      "same_command_except_rank_and_out": true,
+      "resource": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      }
+    }
+  ]
+}
