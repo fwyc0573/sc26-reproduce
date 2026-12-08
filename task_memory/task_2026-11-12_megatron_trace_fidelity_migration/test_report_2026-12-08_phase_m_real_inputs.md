@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Checked the two historical non-overlap input producers against their cloud originals and prospective commands. |
 | 2026-12-08 | Added release-consumer review findings, current CPU results and fresh output plan evidence. |
 | 2026-12-08 | Added independent AGY decision, all-parent inventory, Dense original result and Qwen-overlap rank1 refusal. |
 | 2026-12-08 | Recorded actual retained overlap replay and real Expert/TP preparation refusals; no formal PASS. |
@@ -95,3 +96,25 @@ The separate read-only AGY review of the proposed future run exited 0. The lead 
 - **Next decisions:** the new same-input CPU reconstruction is a distinct release with one worker (16 CPU, 0 GPU, 64 GB; historical execution 41m25s, not a ceiling). Use a new current-source readiness namespace with explicit per-test inventory/results and the existing functional gates for capture, replay, late-root and both PP schedules; retire the hard-coded `97 passed` contract only under the agreed new format. Timed overlap records require the separately proposed compute-stream launch field. None of these proposals changes the 5/10/3 protocol, tolerance or historical receipts.
 
 After the production edits were stable, `python -B -m pytest -q tests/unit_tests/profiler/test_target_dense_preparation.py::test_actual_all_rank_admission_is_consumed_with_current_capture_gate --basetemp=/data/ycfeng/tmp/dense-reviewed-allrank-20261208a --tb=short` passed in 118.58s. This exercised all four synthetic rank captures through the actual CPU simulator and mutation refusals. It is not real four-rank GPU admission. The separate check of the two registry task roots used the final integrated module and did not change the budget registry.
+
+## Expert and TP: distinguish original operands from current capture identity
+
+Both historical native jobs finished eight ranks, exit 0, zero restarts. The later historical qualifier supplies the job UID, original replica name and exact native business digest; the December refresh pre-pinned that native submission, business and earlier qualification report. All 1,652 pinned target files per case still match. The exact per-case command rebuilt by today's `run_target_qwen_native_work.prepare` used the same native training arguments, eight ranks, 15 steps, microbatch count and deterministic setting as the recorded work. This does not make the two capture implementations identical.
+
+| Case | Native job UID from its historical qualifier | Rank manifests reread | Initial snapshots, stat only |
+| --- | --- | ---: | ---: |
+| Expert | `fef28267-f77a-438e-9aa0-a7c173f69117` | 8/8, 100,602,045 bytes | 8/8, 11,185,373,232 bytes |
+| TP | `34aaa27e-d574-4274-9eb9-dbc9fd3e13a9` | 8/8, 100,521,114 bytes | 8/8, 5,598,560,304 bytes |
+
+The business and all rank manifests matched the immutable SHA-256 values from the exact case. Snapshot paths, sizes and nanosecond mtimes matched the latest content audit; tensors were not rehashed. The current capture entry differs from the Expert producer (the target TP recorder later also patched the linear aliases); the TP producer already had that entry. Both producers differ in `capture_target_native.py`, `target_qwen_work_audit.py`, `cmd.py` and `core020_capture.py`. The explicit current **timing capture** check rejects both old profiler manifests at `cmd.py`; this comparison does not invalidate the old operand payloads, and is not a proof that a changed byte alters a model result. Neither historical receipt contains the modern native release evidence; neither later refresh is a successful new qualification release.
+
+**Proposed source decision:** retain both original stores as independently bound input/reference evidence. Do not synthesize modern receipt fields, treat the snapshots as current capture evidence, or rerun an old successful strict child. Prepare a fresh isolated producer and qualifier for actual current-source claims; before spending, compare the new capture output requirements against the cheaper alternative of an independently released CPU qualification plus separate current matched execution. No new allocation requested or authorized by this report. The evidence and available options are specific to the two non-overlap cases, independent of the spent overlap diagnostic.
+
+Reproduction on the local CPU host (Python 3.12.13; no visible GPUs), with `D=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs`, one case at a time and a fresh result destination:
+
+```bash
+PYTHONPATH="$PWD/tests/integration/megatron_fidelity" CUDA_VISIBLE_DEVICES='' systemd-run --user --scope -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$D/evaluate.py" expert_replicas
+PYTHONPATH="$PWD/tests/integration/megatron_fidelity" CUDA_VISIBLE_DEVICES='' systemd-run --user --scope -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$D/evaluate.py" tensor_parallel
+```
+
+Both commands passed the historical data and command checks and recorded the expected current timing-source refusal. The cloud reader performed read-only SHA checks in chunks and metadata reads only. No simulated or measured timing values follow. See `phase_m_qwen_nonoverlap_20261208_native_inputs.json` for source comparisons, the two original identities and each rank's result.
