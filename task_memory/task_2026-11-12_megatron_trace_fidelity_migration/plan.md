@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
 | 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
 | 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
 | 2026-12-09 | Advanced TP to serial native admission after its original CPU qualification. |
@@ -875,3 +876,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09 Dense: the original independent CPU qualification passed on all four ranks (60 rank-steps, 240 pipeline operands, 572 reductions, 814 participant ordinals). All four source-bound fit plans and a separate rank-zero strict plan prepared successfully. The rank-zero SDK rejected 8+1/8. After TP native release, recheck admission and run rank 0 first; its seven original files must pass before ranks 1–3. Formal native still requires a published current-generation four-rank preparation. See [fit report](test_report_2026-12-09_dense_fit_publication.md).
 
 09: Expert native original reference and Q6 unprofiled reader have passed. Finish CPU analysis of all three original profiles alongside the independently budgeted TP native owner. Keep the Dense fit and Expert strict diagnostics behind successful TP release.
+
+09: Three Expert native profile source and residual counts passed. Apply the explicit per-capture candidate to CPU attribution and verify actual command and phase coverage. Follow the current TP owner through worker device evidence, all six original windows and independent terminal release.
