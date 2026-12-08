@@ -1,0 +1,1117 @@
+[2026-12-08 10:56:02,406] [COMM] INFO: Communication cache cleared (0 entries removed)
+[2026-12-08 10:56:02,406] [COMM] INFO: GPUs per machine updated to: 4
+[2026-12-08 10:56:02,456] [COMM] INFO: Comm time calculation: 2 GPUs, 419430400 bytes, allreduce -> 2.70 ms (config: 2, cross-machine: False)
+[2026-12-08 10:56:02,465] [COMM] INFO: Comm time calculation: 2 GPUs, 4 bytes, allreduce -> 0.00 ms (config: 2, cross-machine: False)
+[2026-12-08 10:56:02,485] [COMM] INFO: Comm time calculation: 2 GPUs, 419430400 bytes, allreduce -> 2.70 ms (config: 2, cross-machine: False)
+[2026-12-08 10:56:02,486] [COMM] INFO: Comm time calculation: 2 GPUs, 4 bytes, allreduce -> 0.00 ms (config: 2, cross-machine: False)
+CC backend initialized: analytical
+INIT | mpu info and key relationship have been set.
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, duration_from_profile:3.36
+DEBUG: Storing tensor metadata for dp_allreduce: shape=None, dtype=None
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, duration_from_profile:4.18
+DEBUG: Storing tensor metadata for dp_allreduce: shape=None, dtype=None
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, duration_from_profile:6.25
+DEBUG: Storing tensor metadata for dp_allreduce: shape=None, dtype=None
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, duration_from_profile:6.2
+DEBUG: Storing tensor metadata for dp_allreduce: shape=None, dtype=None
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67112960]
+  Final tensor_dtype: torch.float16
+  Initial duration: 59043.22 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 57982.25 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 56647.4 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 56929.93 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 55853.21 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 54815.65 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 53500.1 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 53783.1 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 52343.28 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 51312.39 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 49915.77 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 50202.23 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 49121.59 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 47897.44 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 46463.53 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 46727.21 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 45669.69 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 44436.59 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 43020.78 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 43300.27 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 42224.8 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 40959.36 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 39555.84 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 39842.24 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 38742.46 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 37495.8 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 36028.88 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 36327.01 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 35224.52 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 33957.36 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 32494.4 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 32780.85 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 31675.9 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 30386.01 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 28909.47 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 29194.54 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 28087.84 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 26820.62 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 25334.29 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 25624.5 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 24497.48 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 23255.84 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 21793.58 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 22093.28 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 20994.42 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 19780.16 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 18364.48 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 18649.4 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 17582.85 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 16277.78 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 14847.19 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 15134.89 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 14040.23 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 12846.15 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 11512.46 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 11776.42 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 10767.83 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 9605.15 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 8294.6 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 8530.2 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 7566.91 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 6395.66 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 5097.26 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 5355.21 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: [218112000]
+  Final tensor_dtype: torch.float16
+  Initial duration: 4367.84 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=0
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 3.36 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67112960]
+  Final tensor_dtype: torch.float16
+  Initial duration: 67755.48 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 66574.36 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 65048.0 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 65387.64 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 64163.16 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 63025.75 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 61578.71 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 61893.87 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 60722.0 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 59559.62 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 58013.59 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 58328.48 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 57161.93 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 55801.13 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 54237.13 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 54554.14 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 53388.52 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 52036.27 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 50485.74 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 50806.61 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 49629.6 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 48231.7 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 46686.1 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 47000.95 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 45834.62 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 44427.51 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 42792.8 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 43118.4 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 41894.23 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 40498.22 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 38881.03 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 39201.24 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 38023.46 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 36641.44 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 35074.92 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 35400.32 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 34213.79 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 32804.4 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 31213.64 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 31536.36 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 30333.64 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 27645.81 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 26030.7 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 26346.23 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 25147.91 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 23783.95 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 22170.26 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 22507.51 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 21295.18 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 19949.44 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 18268.8 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 18617.16 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 17407.97 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 15971.08 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 14338.57 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 14703.75 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 13437.75 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 12063.05 ms
+  Duration source: database_profile[2026-12-08 10:56:02,550] [COMM] INFO: Comm time calculation: 2 GPUs, 2097152 bytes, send_recv -> 0.17 ms (config: 2, cross-machine: False)
+
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 10428.29 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 10790.56 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67121152]
+  Final tensor_dtype: torch.float16
+  Initial duration: 9529.56 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [67125248]
+  Final tensor_dtype: torch.float16
+  Initial duration: 7979.7 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [50352128]
+  Final tensor_dtype: torch.float16
+  Initial duration: 6370.37 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [16781312]
+  Final tensor_dtype: torch.float16
+  Initial duration: 6694.38 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: [218112000]
+  Final tensor_dtype: torch.float16
+  Initial duration: 5462.45 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=1
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 4.18 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=2
+  Final tensor_shape: [3431800832]
+  Final tensor_dtype: torch.float16
+  Initial duration: 57425.23 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=2
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 6.25 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=3
+  Final tensor_shape: [3431800832]
+  Final tensor_dtype: torch.float16
+  Initial duration: 56218.5 ms
+  Duration source: database_profile
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=3
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 6.2 ms
+  Duration source: database_profile
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, comm_group_size:N/A, duration:1.0
+DEBUG PATH1: Attempting tensor metadata fallback for dp_allreduce stage_id=0, batch_id=0
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=None
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 1.0 ms
+  Duration source: database_profile
+cmd_name:dp_allreduce, tensor_shape:None, tenosr_dtype:None, comm_group_size:N/A, duration:1.0
+DEBUG PATH1: Attempting tensor metadata fallback for dp_allreduce stage_id=1, batch_id=0
+DEBUG PATH1: Creating Operation dp_allreduce wrank_id=None
+  Final tensor_shape: None
+  Final tensor_dtype: None
+  Initial duration: 1.0 ms
+  Duration source: database_profile
+check rank_id:0 -> stage_id:0
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+check rank_id:1 -> stage_id:0
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+check rank_id:2 -> stage_id:1
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+check rank_id:3 -> stage_id:1
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+recv_forward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+send_backward not in GLOBAL_SINGLE_GPU_PROFILE_OP_NAME_LIST
+INIT | tmp stages dataset and timeline manager have been set.
+当前处理的 operation: Operation(name=get_batch, duration=0.4, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> None
+last_operation_time-> 0
+计算操作：0_get_batch_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=0.81, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> None
+last_operation_time-> 0
+计算操作：1_get_batch_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=recv_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> None
+last_operation_time-> 0
+通信操作: p2p_pp | 2_recv_forward_0注册并等待.
+当前处理的 operation: Operation(name=recv_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> None
+last_operation_time-> 0
+通信操作: p2p_pp | 3_recv_forward_0注册并等待.
+当前处理的 operation: Operation(name=forward_step, duration=26.47, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=0.4, waiting_time=0, waiting_acc=0, join_time=0, finish_time=0.4, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 0.4
+计算操作：0_forward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=30.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=0.81, waiting_time=0, waiting_acc=0, join_time=0, finish_time=0.81, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 0.81[2026-12-08 10:56:02,588] [COMM] INFO: Comm time calculation: 2 GPUs, 2097152 bytes, send_recv -> 0.17 ms (config: 2, cross-machine: False)
+
+计算操作：1_forward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.79, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> None
+last_operation_time-> 0
+计算操作：2_get_batch_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.5, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> None
+last_operation_time-> 0
+计算操作：3_get_batch_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=forward_step, duration=26.47, waiting_time=0, waiting_acc=0, join_time=0.4, finish_time=26.87, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 26.87
+通信操作: p2p_pp |  0_send_forward_0进行收尾操作.
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=forward_step, duration=30.93, waiting_time=0, waiting_acc=0, join_time=0.81, finish_time=31.74, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 31.74
+通信操作: p2p_pp |  1_send_forward_0进行收尾操作.
+当前处理的 operation: Operation(name=forward_step, duration=28.19, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=recv_forward, duration=0.17, waiting_time=26.87, waiting_acc=None, join_time=0, finish_time=27.04, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 27.04
+计算操作：2_forward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=28.98, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=recv_forward, duration=0.17, waiting_time=31.74, waiting_acc=None, join_time=0, finish_time=31.91, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 31.91
+计算操作：3_forward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=0.96, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=forward_step, duration=26.47, waiting_time=0, waiting_acc=0, join_time=0.4, finish_time=26.87, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 26.87
+计算操作：0_get_batch_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.09, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=forward_step, duration=30.93, waiting_time=0, waiting_acc=0, join_time=0.81, finish_time=31.74, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=warmup, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 31.74
+计算操作：1_get_batch_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.3, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=28.19, waiting_time=0, waiting_acc=0, join_time=27.04, finish_time=55.23, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 55.23
+计算操作：2_loss_func_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=28.98, waiting_time=0, waiting_acc=0, join_time=31.91, finish_time=60.89, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 60.89
+计算操作：3_loss_func_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=25.01, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=0.96, waiting_time=0, waiting_acc=0, join_time=26.87, finish_time=27.83, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 27.83
+计算操作：0_forward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=29.04, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=1.09, waiting_time=0, waiting_acc=0, join_time=31.74, finish_time=32.83, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 32.83
+计算操作：1_forward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=19.64, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.3, waiting_time=0, waiting_acc=0, join_time=55.23, finish_time=55.53, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 55.53
+计算操作：2_backward_step_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=20.27, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.29, waiting_time=0, waiting_acc=0, join_time=60.89, finish_time=61.18, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 61.18
+计算操作：3_backward_step_0无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+operation.wrank_id: 0, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 1
+last_operation-> Operation(name=forward_step, duration=25.01, waiting_time=0, waiting_acc=0, join_time=27.83, finish_time=52.84, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 52.84
+通信操作: p2p_fused 0_send_forward_1和0_recv_backward_0注册并等待.
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+operation.wrank_id: 1, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 1
+last_operation-> Operation(name=forward_step, duration=29.04, waiting_time=0, waiting_acc=0, join_time=32.83, finish_time=61.87, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 61.87
+通信操作: p2p_fused 1_send_forward_1和1_recv_backward_0注册并等待.
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+operation.wrank_id: 2, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 0
+last_operation-> Operation(name=backward_step, duration=19.64, waiting_time=0, waiting_acc=0, join_time=55.53, finish_time=75.17, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 75.17
+通信操作: p2p_fused 2_send_backward_0和2_recv_forward_1进行收尾操作.
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+operation.wrank_id: 3, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 0
+last_operation-> Operation(name=backward_step, duration=20.27, waiting_time=0, waiting_acc=0, join_time=61.18, finish_time=81.45, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 81.45
+通信操作: p2p_fused 3_send_backward_0和3_recv_forward_1进行收尾操作.
+当前处理的 operation: Operation(name=backward_step, duration=20.01, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=22.33, waiting_acc=None, join_time=52.84, finish_time=75.34, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 75.34
+计算操作：0_backward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=23.51, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=19.58, waiting_acc=None, join_time=61.87, finish_time=81.62, op_kind=comm, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 81.62
+计算操作：1_backward_step_0的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.03, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.64, waiting_time=0, waiting_acc=0, join_time=55.53, finish_time=75.17, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 75.17
+计算操作：2_get_batch_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.08, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=20.27, waiting_time=0, waiting_acc=0, join_time=61.18, finish_time=81.45, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 81.45
+计算操作：3_get_batch_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=0.99, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=backward_step, duration=20.01, waiting_time=0, waiting_acc=0, join_time=75.34, finish_time=95.35, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 95.35
+计算操作：0_get_batch_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.04, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=backward_step, duration=23.51, waiting_time=0, waiting_acc=0, join_time=81.62, finish_time=105.13, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 105.13
+计算操作：1_get_batch_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=25.67, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=get_batch, duration=1.03, waiting_time=0, waiting_acc=0, join_time=75.17, finish_time=76.2, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 76.2
+计算操作：2_forward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=26.95, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=get_batch, duration=1.08, waiting_time=0, waiting_acc=0, join_time=81.45, finish_time=82.53, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 82.53
+计算操作：3_forward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=25.1, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=0.99, waiting_time=0, waiting_acc=0, join_time=95.35, finish_time=96.34, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 96.34
+计算操作：0_forward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=28.28, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=1.04, waiting_time=0, waiting_acc=0, join_time=105.13, finish_time=106.17, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 106.17
+计算操作：1_forward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.25, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=25.67, waiting_time=0, waiting_acc=0, join_time=76.2, finish_time=101.87, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 101.87
+计算操作：2_loss_func_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.25, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=26.95, waiting_time=0, waiting_acc=0, join_time=82.53, finish_time=109.48, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 109.48
+计算操作：3_loss_func_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+operation.wrank_id: 0, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 2
+last_operation-> Operation(name=forward_step, duration=25.1, waiting_time=0, waiting_acc=0, join_time=96.34, finish_time=121.44, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 121.44
+通信操作: p2p_fused 0_send_forward_2和0_recv_backward_1注册并等待.
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+operation.wrank_id: 1, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 2
+last_operation-> Operation(name=forward_step, duration=28.28, waiting_time=0, waiting_acc=0, join_time=106.17, finish_time=134.45, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 134.45
+通信操作: p2p_fused 1_send_forward_2和1_recv_backward_1注册并等待.
+当前处理的 operation: Operation(name=backward_step, duration=19.23, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.25, waiting_time=0, waiting_acc=0, join_time=101.87, finish_time=102.12, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 102.12
+计算操作：2_backward_step_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=19.22, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.25, waiting_time=0, waiting_acc=0, join_time=109.48, finish_time=109.73, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 109.73
+计算操作：3_backward_step_1无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=19.64, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+Operation(name=backward_step, duration=19.64, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=22.44, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+Operation(name=backward_step, duration=22.44, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+operation.wrank_id: 2, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 1
+last_operation-> Operation(name=backward_step, duration=19.23, waiting_time=0, waiting_acc=0, join_time=102.12, finish_time=121.35, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 121.35
+通信操作: p2p_fused 2_send_backward_1和2_recv_forward_2进行收尾操作.
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+operation.wrank_id: 3, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 1
+last_operation-> Operation(name=backward_step, duration=19.22, waiting_time=0, waiting_acc=0, join_time=109.73, finish_time=128.95, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 128.95
+通信操作: p2p_fused 3_send_backward_1和3_recv_forward_2进行收尾操作.
+当前处理的 operation: Operation(name=backward_step, duration=19.64, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=121.44, finish_time=121.61, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 121.61
+计算操作：0_backward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=22.44, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=134.45, finish_time=134.62, op_kind=comm, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 134.62
+计算操作：1_backward_step_1的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.31, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.23, waiting_time=0, waiting_acc=0, join_time=102.12, finish_time=121.35, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 121.35
+计算操作：2_get_batch_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.09, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.22, waiting_time=0, waiting_acc=0, join_time=109.73, finish_time=128.95, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 128.95
+计算操作：3_get_batch_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.02, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=backward_step, duration=19.64, waiting_time=0, waiting_acc=0, join_time=121.61, finish_time=141.25, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 141.25
+计算操作：0_get_batch_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.05, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=backward_step, duration=22.44, waiting_time=0, waiting_acc=0, join_time=134.62, finish_time=157.06, op_kind=comp, pre_op=None, post_op=None, batch_id=1, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 157.06
+计算操作：1_get_batch_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=26.8, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=get_batch, duration=1.31, waiting_time=0, waiting_acc=0, join_time=121.35, finish_time=122.66, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 122.66
+计算操作：2_forward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=26.73, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=recv_forward, duration=0.17, waiting_time=5.5, waiting_acc=None, join_time=128.95, finish_time=134.62, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 134.62
+计算操作：3_forward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=37.05, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=1.02, waiting_time=0, waiting_acc=0, join_time=141.25, finish_time=142.27, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 142.27
+计算操作：0_forward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=28.02, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=get_batch, duration=1.05, waiting_time=0, waiting_acc=0, join_time=157.06, finish_time=158.11, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 158.11
+计算操作：1_forward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.26, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=26.8, waiting_time=0, waiting_acc=0, join_time=122.66, finish_time=149.46, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 149.46
+计算操作：2_loss_func_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.25, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=26.73, waiting_time=0, waiting_acc=0, join_time=134.62, finish_time=161.35, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 161.35
+计算操作：3_loss_func_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+operation.wrank_id: 0, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 3
+last_operation-> Operation(name=forward_step, duration=37.05, waiting_time=0, waiting_acc=0, join_time=142.27, finish_time=179.32, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 179.32
+通信操作: p2p_fused 0_send_forward_3和0_recv_backward_2注册并等待.
+当前处理的 operation: Operation(name=send_forward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+operation.wrank_id: 1, operation.name: send_forward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 3
+last_operation-> Operation(name=forward_step, duration=28.02, waiting_time=0, waiting_acc=0, join_time=158.11, finish_time=186.13, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 186.13
+通信操作: p2p_fused 1_send_forward_3和1_recv_backward_2注册并等待.
+当前处理的 operation: Operation(name=backward_step, duration=19.33, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.26, waiting_time=0, waiting_acc=0, join_time=149.46, finish_time=149.72, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 149.72
+计算操作：2_backward_step_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=19.19, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.25, waiting_time=0, waiting_acc=0, join_time=161.35, finish_time=161.6, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 161.6
+计算操作：3_backward_step_2无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=20.34, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+Operation(name=backward_step, duration=20.34, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=22.37, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+Operation(name=backward_step, duration=22.37, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+operation.wrank_id: 2, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 2
+last_operation-> Operation(name=backward_step, duration=19.33, waiting_time=0, waiting_acc=0, join_time=149.72, finish_time=169.05, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 169.05
+通信操作: p2p_fused 2_send_backward_2和2_recv_forward_3进行收尾操作.
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+operation.wrank_id: 3, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 2
+last_operation-> Operation(name=backward_step, duration=19.19, waiting_time=0, waiting_acc=0, join_time=161.6, finish_time=180.79, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 180.79
+通信操作: p2p_fused 3_send_backward_2和3_recv_forward_3进行收尾操作.
+当前处理的 operation: Operation(name=backward_step, duration=20.34, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=179.32, finish_time=179.49, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 179.49
+计算操作：0_backward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=22.37, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=186.13, finish_time=186.3, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 186.3
+计算操作：1_backward_step_2的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.1, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.33, waiting_time=0, waiting_acc=0, join_time=149.72, finish_time=169.05, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 169.05
+计算操作：2_get_batch_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=get_batch, duration=1.04, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.19, waiting_time=0, waiting_acc=0, join_time=161.6, finish_time=180.79, op_kind=comp, pre_op=None, post_op=None, batch_id=2, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 180.79
+计算操作：3_get_batch_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=recv_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=179.32, finish_time=179.49, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=0, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 179.49
+通信操作: p2p_pp | 0_recv_backward_3注册并等待.
+当前处理的 operation: Operation(name=recv_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=0, waiting_acc=None, join_time=186.13, finish_time=186.3, op_kind=comm, pre_op=None, post_op=None, batch_id=2, wrank_id=1, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 186.3
+通信操作: p2p_pp | 1_recv_backward_3注册并等待.
+当前处理的 operation: Operation(name=forward_step, duration=26.67, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=recv_forward, duration=0.17, waiting_time=10.27, waiting_acc=None, join_time=169.05, finish_time=179.49, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 179.49
+计算操作：2_forward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=forward_step, duration=27.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=recv_forward, duration=0.17, waiting_time=5.34, waiting_acc=None, join_time=180.79, finish_time=186.3, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 186.3
+计算操作：3_forward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=loss_func, duration=0.27, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=26.67, waiting_time=0, waiting_acc=0, join_time=179.49, finish_time=206.16, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 206.16
+计算操作：2_loss_func_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=loss_func, duration=0.26, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=forward_step, duration=27.17, waiting_time=0, waiting_acc=0, join_time=186.3, finish_time=213.47, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 213.47
+计算操作：3_loss_func_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=19.79, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.27, waiting_time=0, waiting_acc=0, join_time=206.16, finish_time=206.43, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 206.43
+计算操作：2_backward_step_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=19.24, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+last_operation-> Operation(name=loss_func, duration=0.26, waiting_time=0, waiting_acc=0, join_time=213.47, finish_time=213.73, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 213.73
+计算操作：3_backward_step_3无依赖操作, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)的依赖项未完成, 返回队首等待...
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+operation.wrank_id: 2, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 3
+last_operation-> Operation(name=backward_step, duration=19.79, waiting_time=0, waiting_acc=0, join_time=206.43, finish_time=226.22, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 226.22
+通信操作: p2p_pp |  2_send_backward_3进行收尾操作.
+当前处理的 operation: Operation(name=send_backward, duration=0.17, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 3, stage_kind: LastStage
+operation.wrank_id: 3, operation.name: send_backward, operation_type: <class 'src.core.simu_engine.Operation'>, operation.batch_id: 3
+last_operation-> Operation(name=backward_step, duration=19.24, waiting_time=0, waiting_acc=0, join_time=213.73, finish_time=232.97, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=3, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 232.97
+通信操作: p2p_pp |  3_send_backward_3进行收尾操作.
+当前处理的 operation: Operation(name=backward_step, duration=94.29, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 0, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=46.73, waiting_acc=None, join_time=179.49, finish_time=226.39, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=0, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 226.39
+计算操作：0_backward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=backward_step, duration=123.93, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 1, stage_kind: FirstStage
+last_operation-> Operation(name=recv_backward, duration=0.17, waiting_time=46.67, waiting_acc=None, join_time=186.3, finish_time=233.14, op_kind=comm, pre_op=None, post_op=None, batch_id=3, wrank_id=1, mg_state=cooldown, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 233.14
+计算操作：1_backward_step_3的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中
+当前处理的 operation: Operation(name=dp_allreduce, duration=0.0, waiting_time=None, waiting_acc=None, join_time=None, finish_time=None, op_kind=comp, pre_op=None, post_op=None, batch_id=0, wrank_id=2, mg_state=finalize, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1), wrank_id: 2, stage_kind: LastStage
+last_operation-> Operation(name=backward_step, duration=19.79, waiting_time=0, waiting_acc=0, join_time=206.43, finish_time=226.22, op_kind=comp, pre_op=None, post_op=None, batch_id=3, wrank_id=2, mg_state=steady, mg_is_last_iteration=False, ds_buffer_id=-1, ds_step_id=-1)
+last_operation_time-> 226.22
+Traceback (most recent call last):
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py", line 477, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py", line 463, in main
+    result = simulate(options.trace_directory, options.schedule_directory,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py", line 343, in simulate
+    return _run_scheduler(trace_directory, schedule_directory, world_size=world_size, local_size=local_size,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py", line 400, in _run_scheduler
+    engine.start_running()
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 6673, in start_running
+    self.timeline_manager.start_pop_operators()
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 645, in start_pop_operators
+    self._replay_operations()
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 809, in _replay_operations
+    self._add_operation_to_timeline(timeline=timeline, operation=operation)
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 1836, in _add_operation_to_timeline
+    self._add_trace_driven_ddp_overlap_wait(
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 1512, in _add_trace_driven_ddp_overlap_wait
+    self._replay_self_launched_ddp_overlap_comm(timeline, operation, join_time)
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 1503, in _replay_self_launched_ddp_overlap_comm
+    self._add_trace_driven_async_ddp_overlap_comm(timeline, overlay_operation)
+  File "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/simu_engine.py", line 1455, in _add_trace_driven_async_ddp_overlap_comm
+    raise ValueError(
+ValueError: ddp_grad_comm overlay record dp_allreduce_iter5_buffer0_bucket0 has negative launch offset -60788.83

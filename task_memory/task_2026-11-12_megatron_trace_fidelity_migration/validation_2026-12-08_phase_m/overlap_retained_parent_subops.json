@@ -1,0 +1,42 @@
+[
+  {
+    "rank": 0,
+    "trace_sha256": "476b03a738214092912a636ddb73b15340c3c85d8f2df2e3d521771e0a1c6f08",
+    "buckets": 650,
+    "unique_parents": 10,
+    "parent_subops": 0,
+    "subop_group_counts": {},
+    "bucket_uid_linked_subops": 0
+  },
+  {
+    "rank": 1,
+    "trace_sha256": "c2e0afc18e3cd2a642a5ff27b2c5efa79b14b7a03e10a864cab6bbd8f4f0719c",
+    "buckets": 650,
+    "unique_parents": 10,
+    "parent_subops": 0,
+    "subop_group_counts": {},
+    "bucket_uid_linked_subops": 0
+  },
+  {
+    "rank": 2,
+    "trace_sha256": "89e7d148199175f99c5c0922eda10299e9cb880c7de91908758354450c8e215b",
+    "buckets": 10,
+    "unique_parents": 10,
+    "parent_subops": 10,
+    "subop_group_counts": {
+      "ep": 10
+    },
+    "bucket_uid_linked_subops": 0
+  },
+  {
+    "rank": 3,
+    "trace_sha256": "45fcf129e5761fc082cd47e263a50561d04c152809f334190cac8fb4e0994e9b",
+    "buckets": 10,
+    "unique_parents": 10,
+    "parent_subops": 10,
+    "subop_group_counts": {
+      "ep": 10
+    },
+    "bucket_uid_linked_subops": 0
+  }
+]

@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Confirmed the missing CMD-relative launch time and preserved the Qwen rank1 owner refusal. |
+| 2026-12-08 | Actual retained four-rank capture validation passes, but ordinal5 simulator replay fails on a negative launch offset; timing semantics diagnosis remains open. |
 | 2026-12-08 | Recorded Qwen-overlap rank0 strict child PASS and preserved failed host release; current-source/all-rank/formal acceptance remain open. |
 | 2026-12-07 | Recorded accepted complete Qwen overlap qualification/readiness, verified SDK fix and source-stable strict plan reseal. |
 | 2026-12-07 | CPU qualification completed120rank-steps and released1858unchangedsourcepins; strict replay requires the existing case-specific CPU readiness report. |
@@ -37,3 +39,8 @@ assertion is inferred. This is one rank0 diagnostic child result, not all-rank o
 completion. Shared host-release/source-manifest fixes are under CPU verification and review.
 
 Dense_overlap prerequisite investigation remains separate. Native residual CMD guard is verified; accepted_policy=false remains explicit. Exact strict replay across every rank, simulator scheduling, measured allocation bounds and all full5/10/3 numerical comparisons remain open. No formal timing PASS or MG admission follows from acquisition/readiness alone.
+
+
+Actual retained-input diagnostic (2026-12-08): Dense-overlap formal6 repetition0 on captures on all four ranks pass their original plan contract, with bucket counts [65,65,1,1] per measured step. Current analytical replay of ordinal5 fails at rank2 self-launched bucket with launch offset -60788.83ms. The raw capture retains host-clock launch markers and a CMD duration with replay I/O excluded; investigate their time basis before any correction. This is historical scheduling evidence only, with actual_ms=None and formal_eligible=false. Do not run the remaining ordinals or relabel the old optimizer command count to force acceptance.
+
+The retained 1,320 buckets bind to their triggers; none binds to a parent sub-operation recording its launch. Both the raw audit and AGY review rule out recovering the compute-relative launch time from these records. Proposed change awaiting the trace-format decision: record a parent-CMD-relative launch offset on the compute stream before transport; preserve every original host timestamp. Qwen overlap rank1 also refuses its original CPU owner because the host did not bind the output digest. See `test_report_2026-12-08_phase_m_real_inputs.md`.

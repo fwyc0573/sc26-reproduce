@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed original Dense CPU qualification and reviewed the overlap clock decision; no formal cells accepted. |
+| 2026-12-08 | Recorded actual overlap scheduling failure and Expert/TP producer-consumer evidence mismatches; formal Phase M remains open. |
 | 2026-12-08 | Reconciled the resumed software checkpoint, removed stale Ticket11 pending-capture claims, and recorded that future CC reviews are prohibited. |
 | 2026-12-07 | Verified Ticket11 engine code milestone, fresh Qwen-overlap CPU qualification and original-record native input binding; fresh captures remain pending. |
 | 2026-12-07 | Updated integrated software results and necessary Ticket11 engine repair; formal Phase M and source candidate remain open. |
@@ -39,6 +41,12 @@
 
 ## Current execution checkpoint — 2026-12-08
 
+Historical strict raw artifact recovery is complete for the three retained rank0 diagnostics:9/9hashes and3/3full15-step semantic checks pass on one0GPUcodesign job exp-1208-105613-156565. The12originalrecords remain unchanged, all originalfreeze_released=false, and everynewresultformal_eligible=false. Focused fault injection9PASS; exact evidence is in phase_m_strict_artifact_recovery_20261208/. This recovers integrity evidence without repeating successful GPU children.
+
+
+Latest actual-input checkpoint: real Dense-overlap formal6 repetition0 captures pass their original four-rank capture contract, but current ordinal5 scheduler replay FAILs with negative bucket launch offset -60788.83ms. Expert/TP rank1 diagnostic preparation is REFUSED by new owner fields absent from their historical producer records. Qualification reports contain provenance, while execution manifests belong to owners; this mismatch remains open. Previously published software tests do not close these newly observed real-input blockers. See test_report_2026-12-08_phase_m_real_inputs.md.
+
+
 The source/worker boundary, Qwen lifecycle and touched full-profile release are fixed and
 published in ee6271d,758f7a5 and df7ce91. Allocation contracts62/62, source/prerequisite55,
 full timing cases215, Qwen lifecycle/operand18 and full-profile focused5 pass on CPU.
@@ -67,6 +75,8 @@ formal source-bound closure waits for MG. Formal GPU submission of06/07 requires
 case-readiness milestone and matching05c stage-plan admission; neither whole-ticket completion
 nor05b measurement is an artificial prerequisite. The aggregate GPU ceiling remains8 H800.
 
+
+Dense original CPU qualification is complete (`2b62d68`); its host receipt lacks the report digest required for formal reuse. All 1,320 retained overlap buckets lack a CMD-relative CUDA launch observation. The trace-format proposal and actual rank1 refusals are in `test_report_2026-12-08_phase_m_real_inputs.md`. Formal Phase M cells: 0.
 
 Publication of these tickets is not numerical completion. Ticket11 is scoped **done** only for
 its offline smoke, with `formal_timing_fidelity=false`; Tickets09 and10 remain **in-progress**.

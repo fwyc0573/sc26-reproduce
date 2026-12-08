@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived completed AGY/lead reviews, original Dense qualification and actual overlap/fresh-rank refusals. |
 | 2026-12-08 | Resumed the Phase M contract checkpoint, recorded no further CC calls, and ran source/release regressions before selective publication. |
 | 2026-12-07 | Recorded verified mount fix, real TP strict owner, overlap pre-job refusal/reseal and successful Expert strict child with host release limitation. |
 | 2026-12-07 | Preserved the actual Dense rank0 input-schema failure and closed-source release; stopped unchanged-input submissions and began CPU recovery. |
@@ -10785,3 +10786,25 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 
 - **Completed09/10software step:** final allocation suite62/62PASSin197.49s. Published ee6271d (source/worker boundary),758f7a5 (Qwen lifecycle),df7ce91 (full-profile release). ExactremoteSHA=df7ce91629109126c2e156b13f65d69f3e810b99; protectedmain=f43a0510bf2468c615f53e0848041f63c1f74748. The deliberate CP timing-matrix index split was retained through publication.
 - **Check-progress:** the verified software milestone is complete; stop extending its harness. Mainline09 actualDensequalification and next-rankpreconditions continue in parallel with10 actualoverlap scheduling/inputpreconditions. No formalacceptedcell,allocationbound orMGcompletion follows from CPUchecks. The original historicalCPfailure staysvisible.
+
+
+### 2026-12-08 — Real input consumption exposes two remaining Phase M blockers
+
+- **Failed10 real scheduling:** copied only eight original Dense-overlap formal6 repetition0 on files (6,474,846 bytes) from the personal cloud. Original plan SHA efac48322118959cf775bb5f25ff6399aa1d31cde91b71e68cb62acb01ec3f7b and all four original command-record business digests match. All four validate_capture calls pass using that original plan, including full15/10 sample and [65,65,1,1] bucket coverage. The unchanged current analytical engine rejects actual ordinal5 with rank2 bucket dp_allreduce_iter5_buffer0_bucket0 negative launch offset -60788.83ms. No timestamp, old optimizer count, release or formal verdict was rewritten. Exact result and original failure log are in validation_2026-12-08_phase_m/overlap_retained_ordinal5_{result.json,failure.log}.
+- **Diagnosis before repair:** likely mixing host launch/end timestamps with replay-I/O-excluded CMD duration; alternate hypotheses are wrong sample/trigger binding and a historical producer change. Raw bucket trigger UID cmd-13e948a93a43 matches the original command exactly; launch-return spans57,424.56ms while CMD duration is6.25ms. Independent producer/engine review is running; do not substitute launch-trigger for a missing CMD-relative offset. Stop further ordinal replay until this single sample is understood.
+- **Refused09 real preparation:** Expert and TP rank1 strict prepare both fail before any allocation at the new formal native-release prerequisite. Original native owners have successful historical release but lack later source_release_evidence (Expert also lacks top-level case); fresh report pins are four provenance entries, not a target execution inventory. Hilbert verified native1652/1652 target pins per case and fresh4/4 report pins. No code/report/receipt was changed or GPU submitted. The real evidence contract, not synthetic fixture success, owns this remaining blocker.
+- **Route:** shared qualification source checks must inspect the execution owner's manifest separately from the report's provenance; formal release remains strict. Diagnostic re-use of failed refresh owners is parked until a shared, evidence-bound consumer exists. In parallel preserve Dense CPU launcher39516/exp-1208-103851-948846 and finish exact0GPU recovery of already successful rank0 raw artifacts. Formal accepted Phase M timing/numerical cells remain0; Tickets09/10open,11offline-onlydone,12/MGandPhaseCblocked.
+
+
+### 2026-12-08 — Strict artifact recovery verified without GPU repetition
+
+- **Completed09/10 historical recovery:** one personal codesign CPU job exp-1208-105613-156565/UIDf77b77c4-349c-446d-b63a-e1ae7e8fda8d,0GPU/4CPU/16GB, exact current-machine NFS and pinned image, Succeeded/exit0/restart0. All9rawlog/business/audit hashes match the original worker refs; existing strict semantic checks pass3/3fifteen-step rank0diagnostics. All12original plan/receipt/report/journal files remain byte-identical and originalfreeze_released=false. Actual runtime was prepared once from the successful original recipe; no GPU resubmission or stop.
+- **Verification:** focused corruption/missing/semantic/source-drift/original-record/symlink tests9PASS. Lead independently rehashed all three output refs and all12original records. Each historical manifest discloses15moved local files. Scope stays historical diagnostic,formal_eligible=false,formal_timing_fidelity=false. See phase_m_strict_artifact_recovery_20261208/test_report_2026-12-08_phase_m_strict_artifact_recovery.md. New boundedAGYread-only review is running; noCCcall.
+- **10 diagnosis narrowed:** all1320retainedbucketrecords resolve their exact originaltriggerUIDandoperation; all1320derive negative offsets from hostendminusreplay-excludedduration. No further scheduler sample was run. Original capture sourcehashes differ current and are disclosed. Use producer-bound compute-relative launch timing for any new repair; old data remains historical.
+
+
+### 2026-12-08 — Original Dense release and overlap clock decision
+
+- **Completed:** Dense original CPU qualifier `exp-1208-103851-948846` passed. Isolated evidence at `2b62d68`, including the original host, worker, report and log. Historical three-rank0 artifact recovery was published at `3fa46c3`; its AGY review finished with no blocker and one limitation confined to its error-reporting path. Neither changes a formal release verdict.
+- **In progress 09/10:** The lead and AGY reproduced Dense host-output binding refusal; Qwen-overlap rank1 fails on the same condition on its own original records. No receipt edits. Retained Dense-overlap has no parent sub-operation recording a matching bucket launch. Lead used the project parser on all 40 parents; AGY independently checked producers, simulator and audit.
+- **Pending:** A new, measured compute-relative bucket field needs a trace-format decision. Keep historical timing FAIL, stop old-sample replays and use assessed new inputs for any future capture. No new RJob or GPU was submitted by this continuation. See the actual-input report and route checkpoint.

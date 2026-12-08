@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Replaced running Dense status with verified original qualification and pending formal ownership; reviewed overlap clock boundary. |
+| 2026-12-08 | Recorded actual overlap scheduling failure and Expert/TP producer-consumer evidence mismatches; formal Phase M remains open. |
 | 2026-12-08 | Reconciled the current Phase M frontier and prohibited further CC calls; separate reviewed Phase M publication from parked CP preparations. |
 | 2026-12-07 | Published vertical Phase M tickets09-12 and separate05a/05b/05c; corrected MG order and moved CP-only export work after MG. |
 | 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
@@ -152,11 +154,16 @@
 
 ## Authoritative execution plan after the 2026-12-07 ticket review
 
+Dense original CPU qualification is complete (`2b62d68`); its host receipt lacks the report digest required for formal reuse. All 1,320 retained overlap buckets lack a CMD-relative CUDA launch observation. The trace-format proposal and actual rank1 refusals are in `test_report_2026-12-08_phase_m_real_inputs.md`. Formal Phase M cells: 0.
+
+Latest actual-input checkpoint: real Dense-overlap formal6 repetition0 captures pass their original four-rank capture contract, but current ordinal5 scheduler replay FAILs with negative bucket launch offset -60788.83ms. Expert/TP rank1 diagnostic preparation is REFUSED by new owner fields absent from their historical producer records. Qualification reports contain provenance, while execution manifests belong to owners; this mismatch remains open. Previously published software tests do not close these newly observed real-input blockers. See test_report_2026-12-08_phase_m_real_inputs.md.
+
+
 Current checkpoint (2026-12-08): Ticket09 and Ticket10 are in progress; Ticket11 is done
 within its offline functional-smoke scope only; Ticket12/MG and formal Phase C are blocked.
 Formal Phase M timing/numerical accepted cells remain zero. The recorded09/10 host-release/source-manifest software defects are fixed and their affected
 CPU contracts verified; code commits ee6271d,758f7a5 and df7ce91 are published. The execution
-frontier is actual Dense qualification and all-rank legacy/overlap replay prerequisites. CP-only empirical work remains parked; shared-source edits
+frontier is formal qualification ownership and all-rank legacy/overlap replay prerequisites. CP-only empirical work remains parked; shared-source edits
 require a fresh candidate before subsequent formal measurement. The user's latest instruction
 prohibits all future cc-review calls; independent review and AGY review continue.
 

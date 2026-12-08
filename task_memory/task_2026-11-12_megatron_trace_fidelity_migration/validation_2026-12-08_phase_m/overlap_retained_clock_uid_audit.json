@@ -1,0 +1,58 @@
+{
+  "scope": "read-only clock/UID diagnostics across retained repetition0; no additional simulator run",
+  "ranks": [
+    {
+      "rank": 0,
+      "buckets": 650,
+      "unbound_triggers": 0,
+      "wrong_trigger_operations": 0,
+      "negative_offsets": 650,
+      "min_launch_offset_ms": -60334.05,
+      "max_launch_offset_ms": -4270.22
+    },
+    {
+      "rank": 1,
+      "buckets": 650,
+      "unbound_triggers": 0,
+      "wrong_trigger_operations": 0,
+      "negative_offsets": 650,
+      "min_launch_offset_ms": -73107.92,
+      "max_launch_offset_ms": -3746.68
+    },
+    {
+      "rank": 2,
+      "buckets": 10,
+      "unbound_triggers": 0,
+      "wrong_trigger_operations": 0,
+      "negative_offsets": 10,
+      "min_launch_offset_ms": -63663.33,
+      "max_launch_offset_ms": -58566.01
+    },
+    {
+      "rank": 3,
+      "buckets": 10,
+      "unbound_triggers": 0,
+      "wrong_trigger_operations": 0,
+      "negative_offsets": 10,
+      "min_launch_offset_ms": -59685.44,
+      "max_launch_offset_ms": -57361.25
+    }
+  ],
+  "capture_source_comparison": [
+    {
+      "original_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/cmd.py",
+      "original_sha256": "24724f6b4930acc3582eb1706377035d33ebdb63b74cefc7bb79ecd0f275e2ba",
+      "current_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py",
+      "current_sha256": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "matches": false
+    },
+    {
+      "original_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "original_sha256": "42057bb1cdbb2e8d710608a6d35ce5e4b90b95a2b6d260302cde9161c70d042d",
+      "current_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+      "current_sha256": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+      "matches": false
+    }
+  ],
+  "formal_eligible": false
+}

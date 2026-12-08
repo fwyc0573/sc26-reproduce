@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the resumed execution and independent milestone review request. |
 | 2026-12-08 | Recorded the user instruction to stop all future cc-review calls; continue independent review, AGY review and ordinary progress pushes. |
 | 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
 | 2026-12-07 | Initial two-phase plan (CC attribution corrected below): organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
@@ -1056,3 +1057,10 @@ All new GPU operations still require a concrete prepared-input/resource/time/sto
 Do not invoke cc-review again. Continue the authorized independent review, agy-review,
 parallel ticket execution and ordinary pushes to origin/trace-fidelity-cp2-consolidation.
 This replaces earlier requests for CC review; no CC approval is required or implied.
+
+
+## [Original Request] Resume and review key decisions — 2026-12-08
+
+> resume and continue the task. for key decision and milestone, use agy-review to help to review
+
+Use AGY for the Dense CPU milestone and the overlap timing decision. This request does not change source ownership, acceptance criteria, the existing resource limit or the instruction not to duplicate completed work.
