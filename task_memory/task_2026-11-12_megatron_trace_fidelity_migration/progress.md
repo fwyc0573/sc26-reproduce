@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed the first Dense fit attempt and verified the memory-unit repair without another job. |
 | 2026-12-08 | Started execution of the approved Dense fit sequence. |
 | 2026-12-08 | Prepared five source-bound GPU review copies after verifying the cloud read path. |
 | 2026-12-08 | Verified the new Dense host release and reopened CPU preparation against the actual delivery evidence. |
@@ -10862,3 +10863,9 @@ Pending: request rank 0 only, one attempt, 105 GPU-minutes / 840 CPU-minutes / 1
 ## Dense fit execution
 
 In progress: register rank 0 under the actual source-bound budget, verify the real SDK and monitor its single allowed attempt. The dependent three budgets remain inactive until the rank-0 terminal evidence passes. The user’s standing authorization covers the comparable plans without another vote. Scratch and launcher logs: `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-run`.
+
+## Dense fit first attempt — 15:19 HKT, December 8
+
+Completed: one job `exp-1208-151943-327082` (UID `217ad0e9-dba9-4803-b382-edf7769f8ede`) consumed attempt 0 and was stopped by the local observer while Starting. The live memory was equivalent to the authorized quantity. The replica was confirmed Stopped, no Running or worker exit was observed, the cloud marker was absent, and zero of seven digests were available. CPU source qualification remains valid; no fit or formal release. Fixed the host monitor to use the native memory-byte parser and to recognize terminal state before resource checks. A read-only replay against this UID exited normally; both resource shapes passed, 12 invalid shapes were rejected. Raw owner plan and terminal receipt: `53f1e7e`. See `test_report_2026-12-08_dense_fit_execution.md` for commands, selected evidence and RCA coverage.
+
+Pending decision: `target_dense_fit_replacement_proposal_20261208host1fitb.json` describes one extra rank-0 attempt at the same limits. Four unregistered same-marker review copies were produced; CPU checks found only marker substitutions, no new source or resource terms. The actual rank-0 SDK dry-run had 0 active + 1 requested / 8 with no blockers. The original ranks 1–3 remain unused. Only a new explicit exception for this extra submission permits registration. Keep those three conditional on original output, source and spending checks on the replacement rank 0. Do not mix markers or recreate the old receipt. AGY was asked only to review that decision and returned no findings (timeout 124).

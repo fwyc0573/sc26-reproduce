@@ -1,0 +1,151 @@
+{
+  "at": "2026-12-08T07:21:32.120143+00:00",
+  "marker": "20261208host1fitb",
+  "rows": [
+    {
+      "rank": 0,
+      "canonical_plan_sha256": "5a9f139e2fb21231098551f5c31a969b915c382275be9d966cd34348a2ccca49",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "file_sha256": "6f038233e9081ece3e46bb2a8b05ef1093c72b97871a4d3ba22270cfb3c2c136",
+      "source_count": 1766,
+      "changed_fields_except_marker": [],
+      "archive": "target_dense_preparation_20261208host1fitb_rank0_plan_proposed.json",
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "registered": false
+    },
+    {
+      "rank": 1,
+      "canonical_plan_sha256": "d03ad7f9a1f5e990822079c20a0f06da33a2d0ee15df9c704984b429981471e7",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "file_sha256": "155534b2914956b4f2d0f6c4ff40f4c9e71a13c264924057c3db51572f4f61a3",
+      "source_count": 1766,
+      "changed_fields_except_marker": [],
+      "archive": "target_dense_preparation_20261208host1fitb_rank1_plan_proposed.json",
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "registered": false
+    },
+    {
+      "rank": 2,
+      "canonical_plan_sha256": "afde7537f056ef29a77e9bf816576f3ef288e7211be1b6bf6ccfcd09117b879e",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "file_sha256": "31a660d2be1b4c9031b5181f25a022e2bfbafc47ead2c8f2e5f04441246dedbe",
+      "source_count": 1766,
+      "changed_fields_except_marker": [],
+      "archive": "target_dense_preparation_20261208host1fitb_rank2_plan_proposed.json",
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "registered": false
+    },
+    {
+      "rank": 3,
+      "canonical_plan_sha256": "8ac03f3168ffdc9deb47a8a1f0e7a4bafce5f347107cf747880df185ffc766a3",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "file_sha256": "9c5b0531bd9d42254017cc7152d2e7342c69444ecb37e6e82136b40cc4876659",
+      "source_count": 1766,
+      "changed_fields_except_marker": [],
+      "archive": "target_dense_preparation_20261208host1fitb_rank3_plan_proposed.json",
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "registered": false
+    }
+  ],
+  "old_attempts_consumed": 1,
+  "requested_additional_attempts": 1,
+  "new_source_or_configuration_changes": false,
+  "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb",
+  "cloud_absent": true,
+  "per_rank": {
+    "gpu": 1,
+    "cpu": 8,
+    "memory_Mi": 128000,
+    "max_gpu_minutes": 105,
+    "max_cpu_minutes": 840,
+    "max_logical_GiB": 16
+  },
+  "parallel_after_rank0": 3,
+  "formal_results": 0,
+  "new_submissions": 0,
+  "decision": "Pending explicit authority for one additional rank-0 submission; do not register, release or submit on this proposal.",
+  "aggregate_if_all_five_attempts_fully_reserved": {
+    "gpu_minutes": 525,
+    "cpu_minutes": 4200,
+    "logical_GiB": 80
+  },
+  "other_three": "Carry forward their three unused single attempts after successful rank-0 verification; rebind to this exact marker only; never mix batches.",
+  "sdk_rank0": {
+    "at": "2026-12-08T07:23:25.380031+00:00",
+    "rank": 0,
+    "admission": {
+      "known_active_task_gpu": 0,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": 8,
+      "blockers": []
+    },
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "fixed_image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "submitted": false
+  },
+  "stop_condition": "Withhold advancement on unresolved failure. Per rank use rjob_stop.sh for first observed Running +105 min, observed bytes >=16 GiB including shared, total >=64 GiB, or loss of tracking. No further retry. Rank 0 alone has a 16 GiB whole-marker cap.",
+  "socket_path_bytes_per_command": 76
+}

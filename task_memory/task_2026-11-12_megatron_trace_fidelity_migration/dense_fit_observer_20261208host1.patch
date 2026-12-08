@@ -1,0 +1,66 @@
+--- a/watch.py
++++ b/watch.py
+@@ -1,28 +1,38 @@
+ from paths import *
+ from steptron.utils.stepmind import get_rjob_client
+-from submit_target_dense_timing_matrix import inspect_job
++from submit_target_dense_timing_matrix import inspect_job, memory_bytes
+ import os,sys,shlex,subprocess,time,socket
+-r=int(sys.argv[1]);p=plan(r);receipt=Path(p['receipt_path']);client=get_rjob_client();temp=(s.parent/'fit-executor/observed-bytes.py').read_text().replace('if marker.resolve(strict=True)',"if not os.path.lexists(marker):\n        print(json.dumps(dict(marker=name, absent=True,total=0,charged={r:0 for r in ranks},file_bytes={r:0 for r in [*ranks,'shared']}))); continue\n    if marker.resolve(strict=True)");command=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=8','shai-ycfeng',shlex.join(['python3','-',marker_dir])]; stop_script='/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh';last=None; stop_requested=False;name=uid=None
+-with (s/f'rank{r}-watch-ready').open('x') as out:out.write(now())
+-while not receipt.is_file() or not rd(receipt).get('name'):
+- if (s/f'rank{r}-owner.exit').exists():raise SystemExit('Owner exited without a bound receipt; no other attempt')
+- time.sleep(2)
+-rec=rd(receipt);name,uid=rec['name'],rec['uid'];print('bound',name,uid,now(),flush=True)
+-while True:
+- terminal=False;row={'at':now(),'name':name,'uid':uid};signals=[]
+- try:
+-  j,reps=inspect_job(client,name,replicas=True);m=j['metadata'];assert m['uid']==uid and m['labels']['kubebrain.brainpp.cn/creator']=='i-fengyicheng';phase=j['status']['phase']; cfg=j['spec']['taskSpecs']['default'];ct,=cfg['template']['spec']['containers'];native_nfs=f'{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng'; assert native_nfs in json.dumps(j['spec']) and ct['image']==p['image'] and cfg['replicas']==1 and all(v['nvidia.com/gpu']=='1' and v['memory']=='128000Mi' and v['cpu']=='8' for v in ct['resources'].values()); group=m.get('labels',{}).get('quotagroup.brainpp.cn/quotagroup') or m.get('annotations',{}).get('quotagroup.brainpp.cn/quotagroup');row.update(phase=phase,creator=m['labels']['kubebrain.brainpp.cn/creator'],nfs=native_nfs,resources=ct['resources'],image=ct['image'],group=group,replicas=[dict(name=v['name'],uid=v['uid'],node=v['status'].get('nodeName'),phase=v['status'].get('phase'),containers=v['status'].get('containerStatuses',[])) for v in reps]); terminal=phase in ('Failed','Stopped','Succeeded')
+- except Exception as e:signals.append('platform tracking: '+repr(e))
+- try:
+-  z=json.loads(subprocess.check_output(command,input=temp.encode(),timeout=18)); row['storage']=z
+-  if z['charged'][f'rank{r}']>=16*1024**3 or z['total']>=(16 if r==0 else 64)*1024**3:signals.append('observed approved storage threshold')
+- except Exception as e:signals.append('storage tracking: '+repr(e))
+- if signals:row['signals']=signals
+- if signals and not stop_requested and not terminal:
+-  # Only the exact bound owner may be stopped, and only by its personal creator.
+-  reason='Dense fit rank '+str(r)+' monitoring: '+'; '.join(signals); z=subprocess.run(['bash',stop_script,'--creator','i-fengyicheng','--reason',reason,name],capture_output=True,text=True,timeout=120);row['stop_exit']=z.returncode;print('stop',name,reason,z.returncode,flush=True);stop_requested=z.returncode==0
+- with (s/f'rank{r}-observed.jsonl').open('a') as out:out.write(json.dumps(row)+'\n')
+- state=(row.get('phase'),row.get('storage',{}).get('total'),tuple(signals));
+- if state!=last:print(row['at'],state,flush=True);last=state
+- if terminal:break
+- time.sleep(12)
++
++def check_resources(resources, approved):
++    expected = approved['resources']
++    for key in ('limits', 'requests'):
++        actual = resources[key]
++        if (actual['cpu'] != str(expected['cpu']) or actual['nvidia.com/gpu'] != str(expected['gpu'])
++                or memory_bytes(actual['memory']) != expected['memory_gb'] * 1000 * 1024**2):
++            raise ValueError(f'{key} differs from approved CPU/GPU/memory: {actual}')
++
++if __name__ == '__main__':
++ r=int(sys.argv[1]);p=plan(r);receipt=Path(p['receipt_path']);client=get_rjob_client();temp=(s.parent/'fit-executor/observed-bytes.py').read_text().replace('if marker.resolve(strict=True)',"if not os.path.lexists(marker):\n        print(json.dumps(dict(marker=name, absent=True,total=0,charged={r:0 for r in ranks},file_bytes={r:0 for r in [*ranks,'shared']}))); continue\n    if marker.resolve(strict=True)");command=['ssh','-o','BatchMode=yes','-o','ConnectTimeout=8','shai-ycfeng',shlex.join(['python3','-',marker_dir])]; stop_script='/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh';last=None; stop_requested=False;name=uid=None
++ with (s/f'rank{r}-watch-ready').open('x') as out:out.write(now())
++ while not receipt.is_file() or not rd(receipt).get('name'):
++  if (s/f'rank{r}-owner.exit').exists():raise SystemExit('Owner exited without a bound receipt; no other attempt')
++  time.sleep(2)
++ rec=rd(receipt);name,uid=rec['name'],rec['uid'];print('bound',name,uid,now(),flush=True)
++ while True:
++  terminal=False;row={'at':now(),'name':name,'uid':uid};signals=[]
++  try:
++   j,reps=inspect_job(client,name,replicas=True);m=j['metadata'];assert m['uid']==uid and m['labels']['kubebrain.brainpp.cn/creator']=='i-fengyicheng';phase=j['status']['phase']; terminal=phase in ('Failed','Stopped','Succeeded');row['phase']=phase; cfg=j['spec']['taskSpecs']['default'];ct,=cfg['template']['spec']['containers'];native_nfs=f'{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng'; assert native_nfs in json.dumps(j['spec']) and ct['image']==p['image'] and cfg['replicas']==1; check_resources(ct['resources'],rec['staged_budget_reservation']); group=m.get('labels',{}).get('quotagroup.brainpp.cn/quotagroup') or m.get('annotations',{}).get('quotagroup.brainpp.cn/quotagroup');assert group=='codesign' and cfg['positiveTags']==['H800'];row.update(phase=phase,creator=m['labels']['kubebrain.brainpp.cn/creator'],nfs=native_nfs,resources=ct['resources'],image=ct['image'],group=group,replicas=[dict(name=v['name'],uid=v['uid'],node=v['status'].get('nodeName'),phase=v['status'].get('phase'),containers=v['status'].get('containerStatuses',[])) for v in reps])
++  except Exception as e:signals.append('platform tracking: '+repr(e))
++  try:
++   z=json.loads(subprocess.check_output(command,input=temp.encode(),timeout=18)); row['storage']=z
++   if z['charged'][f'rank{r}']>=16*1024**3 or z['total']>=(16 if r==0 else 64)*1024**3:signals.append('observed approved storage threshold')
++  except Exception as e:signals.append('storage tracking: '+repr(e))
++  if signals:row['signals']=signals
++  if signals and not stop_requested and not terminal:
++   # Only the exact bound owner may be stopped, and only by its personal creator.
++   reason='Dense fit rank '+str(r)+' monitoring: '+'; '.join(signals); z=subprocess.run(['bash',stop_script,'--creator','i-fengyicheng','--reason',reason,name],capture_output=True,text=True,timeout=120);row['stop_exit']=z.returncode;print('stop',name,reason,z.returncode,flush=True);stop_requested=z.returncode==0
++  with (s/f'rank{r}-observed.jsonl').open('a') as out:out.write(json.dumps(row)+'\n')
++  state=(row.get('phase'),row.get('storage',{}).get('total'),tuple(signals));
++  if state!=last:print(row['at'],state,flush=True);last=state
++  if terminal:break
++  time.sleep(12)

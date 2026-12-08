@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the separate replacement-batch decision review outcome and executor verification. |
 | 2026-12-08 | Recorded the separate Dense fit budget review timeout and the executor’s rank-0-only recommendation. |
 | 2026-12-08 | Reconciled lead review, independent audit, the AGY timeout and verified corrections before selective publication. |
 
@@ -43,3 +44,9 @@ The executor recommends **requesting rank 0 only**. This is a spending proposal,
 The four-rank alternative (rank 0 then, conditionally, ranks 1–3; up to 3 concurrent, 420 GPU-minutes, 3,360 CPU-minutes, 64 GiB) was considered but is not the current request. Historical single-mode output and time do not establish the new two-mode costs. Rank-1 strict, Qwen observation, all-rank simulator admission and formal measurements are separate.
 
 Evidence supplied: the five original plans in `$SCRATCH/fit-executor/budget-input/`, their canonical hashes, SDK and cloud receipts, and both historical storage/time inventories. No inspection is attributed to the reviewer without a returned report. Exact call and raw exit/output: `$SCRATCH/fit-executor/{request-spending-review.py,spending-review.txt,agy-spending.exit,agy-spending.log}`; `$SCRATCH=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT`. See `target_dense_gpu_proposal_20261208host1.json` for the executor’s checked inputs and final requested plan.
+
+## One additional submission and common-marker decision
+
+AGY (`gemini-4-carbon-medium`, read-only plan mode) was asked exclusively whether an additional rank-0 request and rebinding the three unused rank plans under one marker preserves the authorization and accounting boundary. No runtime RCA or logs were requested. The designated inputs were the four-row `replacement-proposal.json`, the last budget decisions in `requirements.md`/`plan.md`, Ticket 09, and `prepare_target_dense_timing.py` (`prepare_plan`, `released_fit`, `admit`). The call from the frozen Dense checkout was `timeout 210s /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print <prompt>` (the prompt is passed as a single argument). It returned 124 and `error: interrupted`; no report, inspections or endorsement can be attributed to AGY. It was not resubmitted. Exact prompt/output/exit in `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-run/{replacement-decision-review.txt,agy-marker-decision.log,agy-marker-decision.exit}`.
+
+Executor findings: `admit()` requires all four `released_fit()` calls to accept the same marker, and each rank owner must match that marker and its exact plan path. The exclusive old attempt was consumed even though the worker did not start. Four newly generated proposals equal the four prior ones after marker substitution only; none is approved or reserved. The replacement asks for one additional rank-0 attempt (105 GPU-min, 840 CPU-min, 16 GiB), while retaining one attempt apiece for the other three. If all five reservations were charged to their maxima, the total would be 525 GPU-min / 4,200 CPU-min / 80 GiB, not the actual use. No formal validation or other GPU unit follows from this choice.

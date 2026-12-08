@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived the stopped first Dense fit attempt and the verified but unapproved replacement option. |
 | 2026-12-08 | Recorded frozen fit proposals and exact authorization boundary. |
 | 2026-12-08 | Archived the independently released Dense CPU qualification and prospective diagnostic budgets. |
 | 2026-12-08 | Recorded the published Dense readiness and authenticated CPU job start, pending terminal release. |
@@ -305,3 +306,7 @@ Retained artifacts: `target_dense_operand_qualification_20261208host1.json`, `ta
 ## Dense fit proposals (not executed)
 
 `target_dense_gpu_proposal_20261208host1.json` identifies four fit plans and one separate strict diagnostic; all five original plan copies end in `_plan_prepared.json`. The SDK resource checks passed for all five. None was registered or submitted. The separate AGY spending review timed out (124) with no findings. The executor requests rank 0 only: one H800, 8 CPUs, 128000 MiB, 105 minutes and 16 GiB. The other three fit plans need a new decision after rank 0; the four-rank alternative is not requested. Per-rank and shared-file accounting, stop conditions and exact hashes are in `test_report_2026-12-08_dense_host_qualification.md`; `test_report_2026-12-08_dense_fit_release.md` covers readback and owner verification. No formal timing comparison was produced.
+
+## Dense fit execution (December 8, 15:19 HKT)
+
+`target_dense_preparation_20261208host1fit_rank0_{plan,submission}.json` are the original plan and stopped receipt at `53f1e7e`. No business output was produced. `target_dense_fit_observation_20261208host1fit_rank0.json` and `test_report_2026-12-08_dense_fit_execution.md` document the initiating local stop, separate platform confirmation, observed 0 output bytes, absence of a worker exit, and corrected monitor verification. `target_dense_fit_replacement_proposal_20261208host1fitb.json` identifies four proposed files and one additional submission requiring explicit approval. No additional GPU was submitted. Tickets 09, 10 and MG remain open; no formal numerical cell passed.

@@ -1,0 +1,411 @@
+{
+  "scope": "Executed rank 0 only. This is an incident record, not a successful release or a budget reservation.",
+  "observed": {
+    "at": "2026-12-08T07:20:30.275463+00:00",
+    "name": "exp-1208-151943-327082",
+    "uid": "217ad0e9-dba9-4803-b382-edf7769f8ede",
+    "checks": {
+      "uid": true,
+      "creator": true,
+      "nfs": true,
+      "image": true,
+      "replica_count": true,
+      "resources_as_written": false
+    },
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "expected_sdk": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "phase": "Stopped",
+    "replica_count": 1,
+    "positive_tags": [
+      "H800"
+    ],
+    "creator": "i-fengyicheng",
+    "group": "codesign",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "replicas": [
+      {
+        "name": "exp-1208-151943-327082-cfcd2084",
+        "uid": "cca03184-5aa0-4026-a875-84177d911600",
+        "status": {
+          "conditions": [
+            {
+              "type": "Initialized",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-08T07:19:46Z"
+            },
+            {
+              "type": "Ready",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-08T07:19:46Z",
+              "reason": "ContainersNotReady",
+              "message": "containers with unready status: [default]"
+            },
+            {
+              "type": "ContainersReady",
+              "status": "False",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-08T07:19:46Z",
+              "reason": "ContainersNotReady",
+              "message": "containers with unready status: [default]"
+            },
+            {
+              "type": "PodScheduled",
+              "status": "True",
+              "lastProbeTime": null,
+              "lastTransitionTime": "2026-12-08T07:19:46Z"
+            }
+          ],
+          "hostIP": "10.191.4.11",
+          "podIP": "10.191.4.11",
+          "podIPs": [
+            {
+              "ip": "10.191.4.11"
+            }
+          ],
+          "startTime": "2026-12-08T07:19:46Z",
+          "containerStatuses": [
+            {
+              "name": "default",
+              "state": {
+                "waiting": {
+                  "reason": "ContainerCreating"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "imageID": "",
+              "started": false
+            }
+          ],
+          "qosClass": "Guaranteed",
+          "phase": "Stopped",
+          "nodeName": "gpu-h800-0390.host.platform.shaipower.com",
+          "finishTimestamp": "2026-12-08T07:19:52Z"
+        }
+      }
+    ],
+    "stop_annotations": {
+      "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+    },
+    "stop_fields": {
+      "stopTimestamp": "2026-12-08T07:19:49Z"
+    },
+    "filestore": {
+      "kubebrain.brainpp.cn/filestore-volume": "100.96.128.195:/data/ycfeng:/data/ycfeng"
+    },
+    "cloud_volumes": {
+      "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+    }
+  },
+  "job_created_utc": "2026-12-08T07:19:43Z",
+  "rjob_stop_audit": {
+    "time": "2026-12-08T15:19:49",
+    "job": "exp-1208-151943-327082",
+    "action": "stopped",
+    "reason": "Dense fit rank 0 monitoring: platform tracking: AssertionError()",
+    "phase": "Starting",
+    "creator": "i-fengyicheng",
+    "quota_group": "codesign",
+    "created": "2026-12-08T07:19:43Z"
+  },
+  "original_watch_first": {
+    "at": "2026-12-08T07:19:44.455399+00:00",
+    "name": "exp-1208-151943-327082",
+    "uid": "217ad0e9-dba9-4803-b382-edf7769f8ede",
+    "storage": {
+      "marker": "target_dense_preparation_20261208host1fit",
+      "absent": true,
+      "total": 0,
+      "charged": {
+        "rank0": 0,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0
+      },
+      "file_bytes": {
+        "rank0": 0,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0,
+        "shared": 0
+      }
+    },
+    "signals": [
+      "platform tracking: AssertionError()"
+    ],
+    "stop_exit": 0
+  },
+  "owner_process_exit": 1,
+  "worker_exit": [
+    null
+  ],
+  "source_release": false,
+  "source_hashes_unchanged": true,
+  "source_count": 1766,
+  "watchdog": {
+    "max_elapsed_minutes": 105,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "owner_exit_code": 0
+  },
+  "original_release_error": {
+    "type": "ValueError",
+    "message": "Owner job did not succeed; source freeze remains unreleased"
+  },
+  "business_file_exists": false,
+  "artifacts_verified": 0,
+  "formal_numeric_cells_passed": 0,
+  "coverage": {
+    "events": {
+      "rjob-live-events": 4,
+      "replica-live-events": 5,
+      "rjob-historical-events": 4,
+      "replica-historical-events": 2
+    },
+    "replica_events": [
+      {
+        "event_time": "2026-12-08 07:19:46.438554+00:00",
+        "first_timestamp": null,
+        "last_timestamp": null,
+        "message": "Successfully assigned shai-core/exp-1208-151943-327082-cfcd2084 to gpu-h800-0390.host.platform.shaipower.com",
+        "reason": "Scheduled"
+      },
+      {
+        "event_time": null,
+        "first_timestamp": "2026-12-08 07:19:49+00:00",
+        "last_timestamp": "2026-12-08 07:19:49+00:00",
+        "message": "Deleted pod: exp-1208-151943-327082-cfcd2084",
+        "reason": "SuccessfulDelete"
+      },
+      {
+        "event_time": null,
+        "first_timestamp": "2026-12-08 07:19:49+00:00",
+        "last_timestamp": "2026-12-08 07:19:49+00:00",
+        "message": "Failed to inspect image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\": rpc error: code = Canceled desc = context canceled",
+        "reason": "InspectFailed"
+      },
+      {
+        "event_time": null,
+        "first_timestamp": "2026-12-08 07:19:49+00:00",
+        "last_timestamp": "2026-12-08 07:19:49+00:00",
+        "message": "Error: ImageInspectError",
+        "reason": "Failed"
+      },
+      {
+        "event_time": null,
+        "first_timestamp": "2026-12-08 07:19:49+00:00",
+        "last_timestamp": "2026-12-08 07:19:49+00:00",
+        "message": "Error: ImageInspectError",
+        "reason": "Failed"
+      }
+    ],
+    "incident_log_count": 0,
+    "existing_deepscan": 0,
+    "queries": [
+      {
+        "query": "rjob-historical-events",
+        "ok": true
+      },
+      {
+        "query": "replica-historical-events",
+        "ok": true
+      },
+      {
+        "query": "rjob-live-events",
+        "ok": true
+      },
+      {
+        "query": "replica-live-events",
+        "ok": true
+      },
+      {
+        "query": "incident-logs",
+        "ok": true
+      },
+      {
+        "query": "rjob-audit",
+        "ok": false
+      },
+      {
+        "query": "replica-audit",
+        "ok": false
+      },
+      {
+        "query": "existing-deepscan",
+        "ok": true
+      }
+    ],
+    "audit_errors": {
+      "rjob": "ReadTimeout",
+      "replica": "ReadTimeout"
+    }
+  },
+  "replay": {
+    "observation": {
+      "at": "2026-12-08T07:23:19.287495+00:00",
+      "name": "exp-1208-151943-327082",
+      "uid": "217ad0e9-dba9-4803-b382-edf7769f8ede",
+      "phase": "Stopped",
+      "creator": "i-fengyicheng",
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "group": "codesign",
+      "replicas": [
+        {
+          "name": "exp-1208-151943-327082-cfcd2084",
+          "uid": "cca03184-5aa0-4026-a875-84177d911600",
+          "node": "gpu-h800-0390.host.platform.shaipower.com",
+          "phase": "Stopped",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "waiting": {
+                  "reason": "ContainerCreating"
+                }
+              },
+              "lastState": {},
+              "ready": false,
+              "restartCount": 0,
+              "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "imageID": "",
+              "started": false
+            }
+          ]
+        }
+      ],
+      "storage": {
+        "marker": "target_dense_preparation_20261208host1fit",
+        "absent": true,
+        "total": 0,
+        "charged": {
+          "rank0": 0,
+          "rank1": 0,
+          "rank2": 0,
+          "rank3": 0
+        },
+        "file_bytes": {
+          "rank0": 0,
+          "rank1": 0,
+          "rank2": 0,
+          "rank3": 0,
+          "shared": 0
+        }
+      }
+    },
+    "equivalent_bytes": 134217728000,
+    "approved": "128000Mi",
+    "returned": "125Gi",
+    "negative_cases": [
+      [
+        "limits",
+        "cpu",
+        "9"
+      ],
+      [
+        "limits",
+        "nvidia.com/gpu",
+        "2"
+      ],
+      [
+        "limits",
+        "memory",
+        "124Gi"
+      ],
+      [
+        "limits",
+        "memory",
+        "126Gi"
+      ],
+      [
+        "limits",
+        "memory",
+        "unknown"
+      ],
+      [
+        "limits",
+        "missing"
+      ],
+      [
+        "requests",
+        "cpu",
+        "9"
+      ],
+      [
+        "requests",
+        "nvidia.com/gpu",
+        "2"
+      ],
+      [
+        "requests",
+        "memory",
+        "124Gi"
+      ],
+      [
+        "requests",
+        "memory",
+        "126Gi"
+      ],
+      [
+        "requests",
+        "memory",
+        "unknown"
+      ],
+      [
+        "requests",
+        "missing"
+      ]
+    ],
+    "original_release_refusal": "Dense preparation needs a successfully released fit owner",
+    "replacement_registered": false
+  },
+  "reference_sha256": {
+    "preflight": "13015d074b11595106143986a924efd5f6925a45b2acbcdc1ecf354d9b300eb6",
+    "local_watch": "5fe545c63668ab05a3915d9ccf3f5ad1bb935261a0be44f6acc570a427b677bf",
+    "owner_log": "b35c5fac5856794b547d6201381990fe44e9471f4d5ce2957371b702206fd6b1",
+    "watch_at_incident": "35b8a37bb166e9294fd2cc1cfdd0a0de780410f07cd24545ca499393cdbb0ac4",
+    "corrected_watch": "9b1e00f7097d1aa488a4f5eeb2344f96d805cf43b65ba85ce58f02510a879bd4",
+    "receipt": "d00d67b4423346db555fad8b9252b84eb7b961d94eddc10ce4a59f63004867ed",
+    "execute_plan": "2584427fcdf5eba0e3c0337a17ee19d0aafa997a1511beb760cb28714da44754"
+  },
+  "raw_directory": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-run"
+}
