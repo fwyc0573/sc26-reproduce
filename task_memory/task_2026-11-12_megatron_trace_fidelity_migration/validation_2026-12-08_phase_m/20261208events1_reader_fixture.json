@@ -1,0 +1,70 @@
+{
+  "historical_export": {
+    "status": "unknown",
+    "reason": "missing or duplicate NVTX range: qwen:window:fixture:23",
+    "sha256": "0c3a90d3c67eb43ce16ab2d80ea352a99e16f88567005849230200461d58d036"
+  },
+  "scope": "Controlled Nsight SQLite fixture. No hardware execution or timing acceptance.",
+  "reused_event_match": {
+    "kind": "record_wait",
+    "context": 1,
+    "device": 0,
+    "event": 10,
+    "instance": 100,
+    "record_corr": 2,
+    "wait_corr": 3,
+    "producer_stream": 8,
+    "consumer_stream": 4
+  },
+  "known_device_edges": {
+    "ep->wgrad": {
+      "kind": "record_wait",
+      "context": 1,
+      "device": 0,
+      "event": 10,
+      "instance": 100,
+      "record_corr": 2,
+      "wait_corr": 3,
+      "producer_stream": 8,
+      "consumer_stream": 4
+    },
+    "wgrad->bucket": {
+      "kind": "record_wait",
+      "context": 1,
+      "device": 0,
+      "event": 11,
+      "instance": 101,
+      "record_corr": 5,
+      "wait_corr": 6,
+      "producer_stream": 4,
+      "consumer_stream": 9
+    },
+    "control->wgrad": {
+      "kind": "unknown",
+      "reason": "producer and consumer are not ordered"
+    }
+  },
+  "same_stream": {
+    "kind": "same_stream_order",
+    "stream": 4
+  },
+  "refused": {
+    "ddp_event_outside_dispatch": "no matching device event recording instance on the producer and consumer streams",
+    "same_stream_without_ddp_event": "same-stream order alone does not identify a DDP input event",
+    "missing_wait": "no matching device event recording instance on the producer and consumer streams",
+    "reused_event": "wait identifies a different event recording instance",
+    "missing_instance": "no matching device event recording instance on the producer and consumer streams",
+    "wrong_control": "missing or duplicate NVTX range: qwen:ep:0:5:322",
+    "ambiguous_launch": "ambiguous launch owner",
+    "ambiguous_gemm": "cannot assign both FC2 slots to one device GEMM",
+    "wrong_context": "CUDA context 10 does not resolve to exactly one device for process 23",
+    "wrong_consumer_stream": "no matching device event recording instance on the producer and consumer streams",
+    "ep_members": "native EP group or operands differ",
+    "ep_group_calls": "native EP group or operands differ",
+    "backend_backend": "unexpected native process group backend, call or transport result",
+    "backend_returns_work": "unexpected native process group backend, call or transport result",
+    "backend_thread": "backend call outside its submitting thread or host range",
+    "backend_device": "backend call on a different CUDA device"
+  },
+  "mismatched_native_run_refused": true
+}

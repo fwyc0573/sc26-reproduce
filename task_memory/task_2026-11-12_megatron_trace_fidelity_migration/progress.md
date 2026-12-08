@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the reader corrections against a controlled reuse and the real H800 sample. |
 | 2026-12-08 | Verified four strict ranks and the first physical CUDA event sample. |
 | 2026-12-08 | Verified the single-H800 capability proposal and recorded the actual decision. |
 | 2026-12-08 | Resumed the reviewed four-mode allocation. |
@@ -10954,3 +10955,5 @@ Ticket 09 rank 3/strict verified: `exp-1208-205636-335423`, 15 steps, three reop
 All four comparable Dense strict diagnostics reached independent verification. Their observed per-rank durations are not 16 conservative elapsed bounds. Formal timing comparisons remain open.
 
 Tickets 09/10: four independently verified strict releases, 60/60 rank-steps; twelve originals. `20261208events1` independently verified: one 4-second H800 container, two originals, native recording IDs and controls matched. Both success reviews have been launched. Dense four-mode execution continues independently. Eight-rank observation, matched native, allocation bounds and formal gates are open.
+
+Ticket 10: single-GPU milestone AGY exited 0; the event-pool and DDP scope regressions and physical original readback passed. See the CUDA event sample report. Eight-rank physical evidence remains open.

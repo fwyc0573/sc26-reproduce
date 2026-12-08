@@ -62,7 +62,21 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
     good=read()
     assert good['status']=='observed',good
     assert [e['kind'] for e in good['edges'].values()] == ['record_wait','record_wait','unknown']
-    refused = {}
+    db.execute('savepoint prior_record')
+    db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(7,8,?,9,2,0)', (tid,))
+    db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,0,8,10,?,9,99)', (pid,))
+    reused = read()
+    db.execute('rollback to prior_record'); db.execute('release prior_record')
+    assert reused['status'] == 'observed' and reused['edges']['ep->wgrad'] == good['edges']['ep->wgrad'], reused
+    # Keep the reduction kernel in the method, but move its event pair outside it.
+    db.execute('savepoint dispatch')
+    db.execute("update NVTX_EVENTS set start=56 where text='qwen:bucket:0:5:expert:0:allreduce_coalesced'")
+    outside = read()
+    db.execute('rollback to dispatch'); db.execute('release dispatch')
+    assert outside['edges']['wgrad->bucket']['kind'] == 'record_wait'
+    assert outside['status'] == 'unknown', 'An unrelated stream edge was credited to the DDP method'
+    assert good['bucket_input_handoff']['record_corr'] == 5 and good['bucket_input_handoff']['wait_corr'] == 6
+    refused = {'ddp_event_outside_dispatch': outside['bucket_input_handoff']['reason']}
     failures = {'missing_wait':'delete from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where correlationId=3',
         'reused_event':'update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set cudaEventSyncId=102 where correlationId=3',
         'missing_instance':'update CUPTI_ACTIVITY_KIND_CUDA_EVENT set cudaEventSyncId=null where correlationId=2',
@@ -71,6 +85,13 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
         'ambiguous_gemm':'insert into CUPTI_ACTIVITY_KIND_KERNEL select * from CUPTI_ACTIVITY_KIND_KERNEL where correlationId=4',
         'wrong_context':'update CUPTI_ACTIVITY_KIND_KERNEL set contextId=10 where correlationId=1',
         'wrong_consumer_stream':'update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set streamId=12 where correlationId=3'}
+    db.execute('savepoint same_bucket')
+    db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set streamId=4 where correlationId=7')
+    same_bucket = read()
+    db.execute('rollback to same_bucket'); db.execute('release same_bucket')
+    assert same_bucket['edges']['wgrad->bucket']['kind'] == 'same_stream_order'
+    assert same_bucket['status'] == 'unknown' and same_bucket['bucket_input_handoff']['kind'] == 'unknown'
+    refused['same_stream_without_ddp_event'] = same_bucket['bucket_input_handoff']['reason']
     for label,sql in failures.items():
         db.execute('savepoint baseline'); db.execute(sql); result=read(); db.execute('rollback to baseline'); db.execute('release baseline')
         assert result['status']=='unknown',(label,result)
@@ -102,7 +123,7 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
             else:
                 raise AssertionError('An unrelated native trace matched the Qwen fixture')
     return dict(historical_export=historical,scope='Controlled Nsight SQLite fixture. No hardware execution or timing acceptance.',
-                known_device_edges=good['edges'], same_stream=same['edges']['ep->wgrad'], refused=refused,
+                reused_event_match=reused['edges']['ep->wgrad'], known_device_edges=good['edges'], same_stream=same['edges']['ep->wgrad'], refused=refused,
                 mismatched_native_run_refused=True)
 
 

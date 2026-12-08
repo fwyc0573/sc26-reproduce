@@ -64,17 +64,25 @@ def device_edge(conn, pid, a, b, apis, deps, recordings):
             if target and (target['context'],target['device'],target['stream']) == (b['context'],b['device'],b['stream']):
                 deps.require_owner(api)
                 waits.append(wait_activity(conn,proc,api,'ambiguous wait activity'))
+    mismatch = False
     for rec, eid in records:
         for wait in waits:
             if wait['event'] != eid or rec['end'] > wait['call']['start']:
+                continue
+            source = recordings.instance(recordings.instances, rec['corr'])
+            consumed = recordings.instance(recordings.wait_instances, wait['call']['corr'])
+            if source is not None and consumed is not None and source != consumed:
+                mismatch = True
                 continue
             if not recordings.check_instance(rec, wait):
                 continue
             recordings.prove_source(rec, wait)
             return dict(kind='record_wait', context=a['context'], device=a['device'], event=eid,
-                        instance=recordings.instance(recordings.instances, rec['corr']),
+                        instance=source,
                         record_corr=rec['corr'], wait_corr=wait['call']['corr'],
                         producer_stream=a['stream'], consumer_stream=b['stream'])
+    if mismatch:
+        raise Missing('wait identifies a different event recording instance')
     raise Missing('no matching device event recording instance on the producer and consumer streams')
 
 
@@ -160,10 +168,19 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
             edges[a+'->'+b] = device_edge(conn,pid,nodes[a],nodes[b],apis,deps,recordings)
         except Missing as exc:
             edges[a+'->'+b] = dict(kind='unknown', reason=str(exc))
-    return dict(status='observed' if all(edges[e]['kind'] != 'unknown' for e in ('ep->wgrad','wgrad->bucket')) else 'unknown',
-                scope='One local device execution order. The adjacent control is not an established value dependency. '
-                      'No complete bucket wait set, peer completion time, or formal timing result.',
-                ready_parameter=ready['registering_parameter'], kernels=nodes, edges=edges)
+    # Select submissions from this invocation; recording ownership still uses every thread.
+    ddp_apis = [api for api in apis if contained(api, scopes['ddp_dispatch'])]
+    try:
+        handoff = device_edge(conn, pid, nodes['wgrad'], nodes['bucket'], ddp_apis, deps, recordings)
+        need(handoff['kind'] == 'record_wait', 'same-stream order alone does not identify a DDP input event')
+    except Missing as exc:
+        handoff = dict(kind='unknown', reason=str(exc))
+    observed = edges['ep->wgrad']['kind'] != 'unknown' and handoff['kind'] == 'record_wait'
+    return dict(status='observed' if observed else 'unknown',
+                scope='One local device execution order and an input event within the selected allreduce_coalesced call. '
+                      'No internal C++ call site, complete bucket wait set, peer completion time, or formal timing result. '
+                      'The adjacent control is not an established value dependency.',
+                ready_parameter=ready['registering_parameter'], kernels=nodes, edges=edges, bucket_input_handoff=handoff)
 
 
 if __name__ == '__main__':
