@@ -1,0 +1,34 @@
+{
+  "native_uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+  "qualification_uid": "652d540b-dccd-463f-a939-a53b3938b9d7",
+  "qualification_sha256": "07253ce6ae246e9f5e71d26090e289ce38b0c0bc97bb285b2b857c130ed8ceb0",
+  "readiness": "9d4d891f5905f3f4a051f71b313865b9f7c5c9f7a74f4bb603257884792c0e97",
+  "fit": [
+    {
+      "rank": 0,
+      "canonical_sha256": "c5b602bd64af6fdd17efab71b0e607f952a2d31c8c2bac6649eb0f3204dda4fa",
+      "pin_count": 1767
+    },
+    {
+      "rank": 1,
+      "canonical_sha256": "706756b6ebd09fd60c1ecfe5a55d3ab7238aa5e1c1579407bf804febe5cc1762",
+      "pin_count": 1767
+    },
+    {
+      "rank": 2,
+      "canonical_sha256": "5847d88e5f628da38000ec5b14631f937963c451e0ffd9e70a91b6b8797f3937",
+      "pin_count": 1767
+    },
+    {
+      "rank": 3,
+      "canonical_sha256": "6eda25aa963f7d6cfd29b8ea6fb9e3fa4f49e42271a82e4c863f67710b6d4305",
+      "pin_count": 1767
+    }
+  ],
+  "strict": "8633fce7739e46b5825879a23cf81d070a678e19cd715d9ed26dadf7bde8fc67",
+  "native_refusal": "Missing current Dense preparation record; run prepare_target_dense_timing.py",
+  "preparation_record": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208densecurrent1.json",
+  "registered": false,
+  "job_created": false,
+  "formal_timing": false
+}

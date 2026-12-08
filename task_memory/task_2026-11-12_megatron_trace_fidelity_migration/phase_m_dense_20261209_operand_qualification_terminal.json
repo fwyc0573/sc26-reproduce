@@ -1,0 +1,87 @@
+{
+  "at": "2026-12-08T17:27:46.079855+00:00",
+  "job": "exp-1209-005652-487213",
+  "uid": "652d540b-dccd-463f-a939-a53b3938b9d7",
+  "replica_uid": "2c7ae4b8-4f5f-47ac-9267-c9dd956b466e",
+  "node": "cpu-0121.host.platform.shaipower.com",
+  "creator": "i-fengyicheng",
+  "container": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-08T16:56:55Z",
+    "finishedAt": "2026-12-08T17:27:34Z",
+    "containerID": "containerd://5c2df2cd1fc5aac138e9bc6a81ae029690451a3719e48e32d02852e375e86d53"
+  },
+  "restarts": 0,
+  "native_uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+  "marker": "20261208densecurrent1",
+  "plan": "715291c5d24b8e3accdd963f2a4cc4a12e9eb008a936afc2768a56a3ea46cb04",
+  "plan_sha256": "6e5e5465b4273430d6bb280c4b57a877eab86b3d0877d1cc7f80bcd1f6c36609",
+  "source_count": 1838,
+  "qualification_sources": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/target_work_audit.py": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/target_timing_cases.py": "023f7534f482c987bd102faeef03ee1056c5073cc9d00a8a713e737160007ab9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/compare_dense_work_audits.py": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/tests/integration/megatron_fidelity/target_dataloader_flags.py": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e"
+  },
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208densecurrent1",
+  "artifact_sha256": {
+    "qualification.json": "07253ce6ae246e9f5e71d26090e289ce38b0c0bc97bb285b2b857c130ed8ceb0",
+    "worker.json": "92b1758f1267497ae23836eec50fd5ea16ac4a98a061359f4ce3dd1fcf847f8d",
+    "qualification.log": "d95bfcdcdde20133c7a267a55e61cf35090c6ae2b582d72f33df8859610ba15d"
+  },
+  "native_business_sha256": "0245f6b30dceef8b2e8511621665348b84ef456e1b6dd442a8b1e0cd1ff4a7af",
+  "rank_steps": 60,
+  "initial": [
+    {
+      "rank": 0,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1/samples/audit/initial/rank0.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1796746731909905580,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 1,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1/samples/audit/initial/rank1.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1796746731728920584,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 2,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1/samples/audit/initial/rank2.pt",
+      "bytes": 20590977109,
+      "mtime_ns": 1796746740195248954,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    {
+      "rank": 3,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1/samples/audit/initial/rank3.pt",
+      "bytes": 20590977109,
+      "mtime_ns": 1796746740120414015,
+      "model_optimizer_rng_scheduler_exact": true
+    }
+  ],
+  "independent_snapshot_whole_file_sha256": false,
+  "model_optimizer_rng_scheduler_exact": true,
+  "pipeline_operands": 240,
+  "rank_pipeline": {
+    "0": 60,
+    "1": 60,
+    "2": 60,
+    "3": 60
+  },
+  "input_only_reductions": 572,
+  "rank_participant_ordinals": {
+    "0": 106,
+    "1": 106,
+    "2": 301,
+    "3": 301
+  },
+  "exact_completed_outputs": true,
+  "ordinal_coverage": true,
+  "formal_timing": false
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
 | 2026-12-09 | Advanced TP to serial native admission after its original CPU qualification. |
 | 2026-12-09 | Advanced the released Expert case to the serial eight-GPU admission boundary. |
 | 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
@@ -869,3 +870,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Archive the verified Expert UID and eight snapshot SHA; after Dense releases, recheck exact sources, input identity, vacant paths and task-wide 0+8/8 under lock. Register only its case-specific budget and verify six native windows from actual original outputs. TP remains independent until its own release; serialize the eight-GPU cases. Formal matrix gates are unchanged.
 
 09 TP: The original CPU qualification is complete on all eight ranks (`3bdc35c2-1500-45de-8394-08069be74fce`). Expert and TP no longer wait for TP CPU validation. Keep their native jobs serial: verified Expert terminal reference → fresh locked TP 0+8/8 → one source-bound TP allocation → six verified windows and actual cost. Preserve the three scratch pins to terminal consumption. In parallel finish the independent Dense content qualification. The old Qwen native residual policy remains refused on the new observer.
+
+09 Dense: the original independent CPU qualification passed on all four ranks (60 rank-steps, 240 pipeline operands, 572 reductions, 814 participant ordinals). All four source-bound fit plans and a separate rank-zero strict plan prepared successfully. The rank-zero SDK rejected 8+1/8. After TP native release, recheck admission and run rank 0 first; its seven original files must pass before ranks 1–3. Formal native still requires a published current-generation four-rank preparation. See [fit report](test_report_2026-12-09_dense_fit_publication.md).
