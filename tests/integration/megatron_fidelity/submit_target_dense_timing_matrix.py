@@ -79,12 +79,14 @@ def account_gpus(client, task, requested=1, reader=inspect_job):
             if receipt.get("reservation") is True and receipt["gpu"] != 0:
                 blockers.append(f"Outstanding unbound GPU reservation: {path}")
             continue
-        terminal = receipt.get("terminal") or {}
-        if isinstance(terminal, dict) and terminal.get("phase") in timing.TERMINAL_PHASES:
-            continue
         gpu, name = receipt["gpu"], receipt["name"]
         if type(gpu) is not int or gpu < 0 or not isinstance(name, str):
+            if resource_admission.is_cuda_sample_report(path, receipt):
+                continue
             blockers.append(f"Invalid GPU allocation/job name: {path.name}")
+            continue
+        terminal = receipt.get("terminal") or {}
+        if isinstance(terminal, dict) and terminal.get("phase") in timing.TERMINAL_PHASES:
             continue
         if gpu == 0:
             continue

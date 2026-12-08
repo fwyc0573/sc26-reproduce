@@ -439,6 +439,42 @@ def ended_without_job(path, receipt):
         type(owners[0]["owner_exit_code"]) is int and not owners[0]["hash_mismatches"])
 
 
+def is_cuda_sample_report(path, report):
+    """The CUDA sample's two evidence files describe a device; its receipt counts it."""
+    stem, sep, role = path.stem.rpartition("_")
+    if not sep or role not in {"business", "verified"} or not isinstance(report.get("gpu"), str):
+        return False
+    if {"reservation", "terminal", "receipt_path", STAGED_BUDGET_RECEIPT_KEY} & report.keys():
+        return False
+    submission = path.with_name(stem + "_submission.json")
+    try:
+        owner = json.loads(submission.read_bytes())
+        if owner["format"] != "cuda-event-sampling-diagnostic-v1" or type(owner["gpu"]) is not int or owner["gpu"] != 1:
+            return False
+        original = Path(owner["receipt_path"])
+        business_path = original.with_name(stem + "_business.json")
+        if (original.name != submission.name or not original.is_absolute() or
+                Path(owner["local_report"]) != business_path or original.read_bytes() != submission.read_bytes()):
+            return False
+        payload = business_path.read_bytes()
+        business = json.loads(payload)
+        verified = json.loads(original.with_name(stem + "_verified.json").read_bytes())
+        identity = owner["name"], owner["uid"]
+        release = owner["source_release_evidence"]
+        replica, = owner["terminal"]["replicas"]
+        return (all(isinstance(v, str) and v for v in identity) and
+                all((row["name"], row["uid"]) == identity for row in (business, verified, release)) and
+                owner["freeze_released"] is True and verified["creator"] == "i-fengyicheng" and
+                owner["terminal"]["phase"] == release["live_phase"] == replica["status"]["phase"] ==
+                verified["job_phase"] == verified["replica_phase"] == "Succeeded" and
+                business["replica"] == replica["name"] and verified["gpu"] == business["gpu"] and
+                owner["business_sha256"] == hashlib.sha256(payload).hexdigest() and
+                verified["originals"] == business["artifacts"] and
+                report == (business if role == "business" else verified))
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def inventory(directories):
     owners, blockers = {}, []
     for directory in directories:
@@ -462,6 +498,8 @@ def inventory(directories):
                 continue
             gpu = receipt["gpu"]
             if type(gpu) is not int or gpu < 0 or not isinstance(name, str):
+                if is_cuda_sample_report(path, receipt):
+                    continue
                 blockers.append(f"Invalid GPU receipt: {path}")
                 continue
             uid = receipt.get("uid") or (receipt.get("source_release_evidence") or {}).get("uid")
