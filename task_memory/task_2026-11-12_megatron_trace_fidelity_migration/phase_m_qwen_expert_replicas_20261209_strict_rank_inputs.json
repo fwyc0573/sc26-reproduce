@@ -1,0 +1,180 @@
+{
+  "strict_plans": {
+    "at": "2026-12-08T16:49:34.872472+00:00",
+    "case": "expert_replicas",
+    "report_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+    "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "source_count": 1846,
+    "rank_plans": [
+      {
+        "rank": 0,
+        "canonical_plan_sha256": "b3cd215ed7eb846960e778801b576dcf0b52e38220f3829028acffa532e69fb8",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank0_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "de8cf226c3a59a6c58dfcc669f0206c65fab47ca3cb962383550abe9dc7b00f9",
+        "original_rank_audit_sha256": "5ce11959a45ebc433ea029ed2284c9ef4f38d23d8574d262a380cc9446c3f919",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 1,
+        "canonical_plan_sha256": "3a4a17a48f5692fdba18e1fdce9f01a0c73d33c3c3fc7e135d62662b793f361b",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank1_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "6587183a345f7d2ccba504eaa0348a6fec1beec2da49ca2df728ad2481a70096",
+        "original_rank_audit_sha256": "33cab2bdc5d296df61455947ecaf1692a9d3b7c82a637a975725c0906f2c3450",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 2,
+        "canonical_plan_sha256": "6fa03dede36b4b87d041251303af2c61f05e74e20b533850d569ade895285405",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank2_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "1ffcd18b3f122cca6600a0ab1df15f9d8bd697d3aa5f6577c8108b0b7fee3db5",
+        "original_rank_audit_sha256": "4441273754374a30a0c6e248bf85434e92eeea9f92ea47f13dc06cfed2fd6984",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 3,
+        "canonical_plan_sha256": "5edc37ff711e9deac3d1e8318cbaf7120d7f9c51acffde6e004bd3694e4b8c39",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank3_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "d2417eb541f9888377d5d0c68b1518f33496347a6536fcbdf6554b9d3454d12d",
+        "original_rank_audit_sha256": "75ba54912025a9dbc7644e495bf9621142c0f3ebe2d2f6b29067bb43d5ebae65",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 4,
+        "canonical_plan_sha256": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "16f7db61a2b0248723aa1f70d45e0e3fc32c371f38a7c7993796505a89e63c4a",
+        "original_rank_audit_sha256": "48e1da67bd08fe3f9f97bd8dfadb69c8d574dfb06c5158c48631ba00f6ce075c",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 5,
+        "canonical_plan_sha256": "0358114e886f878c12bc1b0b00a6acfe3a7af719f2d6ec766c169af518c4867d",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank5_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "b08816115155c53ec87be4cacc4a01985b1888cf47d61c0581d87c88e49a232f",
+        "original_rank_audit_sha256": "f86db6dbdfbeb606750953ade38fe570acc2d54d286022671ec69aa06c5d771c",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 6,
+        "canonical_plan_sha256": "22cec63e9e657654bc0f6d5075d839c40f0ad237ca24ad00a11bb3f65a9bf5cd",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank6_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "21fba25a2f51f91615b5e7e96970cff83905a7dbdb2e1648926f365d2d26ab94",
+        "original_rank_audit_sha256": "55daa5b375f4896e02166ef4d909695d2e5bb0903f7d620ac9a03717a61cfc23",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 7,
+        "canonical_plan_sha256": "a0b5fcba329534f29e5b7b4a372778e16107f69c42cefcb0aef54dffcb127885",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank7_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "snapshot_sha256": "f6c08695b7d4e11b326b3a3fa5eedbd1171c40afdaaa92a78cbaa7408c6e063d",
+        "original_rank_audit_sha256": "a2520e4de3c290759d3169349b39b28e58ea0ad9620a3e398ab5922ea5d43ae2",
+        "command_tag": "strict",
+        "formal_eligible": false
+      }
+    ],
+    "all_sources_identical": true,
+    "all_destinations_distinct": true,
+    "missing_policy": "fake",
+    "gpu_work_requested": false,
+    "formal_accuracy_result": null
+  },
+  "prospective_policy_readback": {
+    "at": "2026-12-08T16:49:02.080275+00:00",
+    "plan": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+    "before_gpu_registration": true,
+    "historical_plan": "3cf21b6c2b621fd5e1a30fbb7cd382a0a2cb5f4291db2c348d502d237b40ca2e",
+    "case": "expert_replicas",
+    "policy": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_residual_policy_20261120.json",
+    "policy_sha256": "36a2e94f955f6a167f464432baf605dbc6becd29d5715b1a94f24bf7ab1158b1",
+    "unchanged_historical_groups": 18,
+    "historic_policy_on_its_original_plan": "accepted",
+    "historic_policy_on_current_plan": "refused",
+    "raw_policy_refusal": "expert_replicas: native residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+    "source_comparison": [
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+        "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+        "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py",
+        "historical_sha256": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+        "current_sha256": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+        "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+        "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+        "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+        "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+        "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+        "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+        "current_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+        "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+        "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+        "match": false
+      }
+    ],
+    "native_reference_before_current_release": "refused",
+    "raw_reference_refusal": "expert_replicas: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_plan_20261208archive1native.json",
+    "native_receipt_asserted": false,
+    "policy_registered": false
+  },
+  "pre_registration_reader": {
+    "at": "2026-12-08T16:49:38.527810+00:00",
+    "registered_budgets": 27,
+    "task_roots": 38,
+    "source_owner": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+    "exact_plan_refused_before_registration": "No unique registered staged budget approves this prepared allocation"
+  },
+  "capacity_observation": {
+    "at": "2026-12-08T16:46:13.795593+00:00",
+    "group": "codesign",
+    "visible_group_nodes": 143,
+    "node_shapes_with_requested_resources_including_preemptible": 4,
+    "scope": "Group node details only. No prediction of remaining chargeable quota, placement, GPU model or guaranteed start. Real task ownership and allocation remain subject to admission and scheduling."
+  },
+  "gpu_reservation": false
+}

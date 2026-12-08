@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | 检查 Expert 全部八个 rank 的真实 strict 准备和历史规则拒绝。 |
 | 2026-12-09 | 核对 Qwen Expert 的原始 CPU 资格、两个计划及八卡准入边界。 |
 | 2026-12-09 | 检查同一预算目录的两代 fit 发布、历史拒绝和原作业并行状态。 |
 | 2026-12-09 | 核实原作业 UID、锁内占用、四张 H800 和两个 Qwen 原作业。 |
@@ -22,7 +23,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert 原 CPU 资格与两个消费计划已验证；Dense 四卡和 TP CPU 原作业继续。无新 fit 或正式 timing。 |
+| 09 non-overlap | TODO | Expert 原 CPU 资格、八个 strict 计划和六窗口 native 计划已验证；Dense 四卡和 TP CPU 原作业继续。无新 fit 或正式 timing。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -31,16 +32,16 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** Dense fit 发布验收至 Expert 原始资格与实际 SDK 模板核验。**当前前沿：** 09 Dense 当前输入及 Qwen 实际资格；10 仍缺设备观测。
+**检测窗口：** Expert 资格和 SDK 模板验收至八个 rank 全部 strict 准备与读取反例。**当前前沿：** 09 Dense 当前输入及 Qwen 实际资格；10 仍缺设备观测。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 原 verifier 和 consumer 提供八份 SHA 和两个真实计划；复用已有 SDK 和独占预算逻辑。 |
+| D1 工具打磨 | CLEAR | 复用正式 prepare/check 逐项验证此前 rank 1 无法打开的资格；八个 rank 均通过后即停止。 |
 | D2 细节反复重试 | CLEAR | 原资格和 consumer 均一次通过；单次来源核对，无重提。 |
 | D3 支线问题修补 | CLEAR | 本窗口只核对 Expert 提交所需证据。 |
 | D4 可并行任务停滞 | CLEAR | Expert 完成时，TP CPU 和 Dense 四卡独立推进；实测 4+8/8 是唯一容量阻塞。 |
 | D5 超范围镀金 | CLEAR | 沿用既有 registry、发布和预算机制，未改正式判据。 |
-| D6 分析空转 | CLEAR | 已产出已释放输入、两个计划和真实 SDK 模板；没有重复验证历史训练。 |
+| D6 分析空转 | CLEAR | 八个 rank 的计划及真实 residual 负例已归档；旧规则没有重新标记。 |
 | D7 路线违背 | CLEAR | 保留原 Qwen consumer、历史负例和缺失的重复，未宣称正式通过。 |
 
 **文档检查：** S1–S6 均未发现新缺陷。**归因：** 无。
