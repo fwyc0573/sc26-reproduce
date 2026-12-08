@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified isolated Dense operand preparation, publication and spending preflight. |
 | 2026-12-08 | Tested formal source intake and qualified current native arguments on all four Dense ranks. |
 | 2026-12-08 | Joined four released Dense rep0 controls and verified the source-specific Q6 policy fix. |
 | 2026-12-08 | Priced the two current-source Qwen native cases without consuming a GPU attempt. |
@@ -11019,3 +11020,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: Reopened four released owners, 56 originals and eight independent profiles; 80/80 prospective controls matched (40 fit observations excluded). Recorded final storage, ordinal membership and source bytes in `dense_fake_residual_20261208_four_rank_controls.json`. Scoped policy use to the six matching executed sources; historical mismatch refused, 70 integration tests passed at `d746098`, and both archive readiness checks remained identical. The milestone AGY timed out without a verdict; see the Dense fake-residual report. Only strict/rep0 durations are observed (8/16). Expert/TP 0-GPU workers were Running at 23:42 HKT, zero restarts, original UIDs. No new submission or policy registration.
 
 09: Actual formal intake rejected the missing elapsed bound and separately rejected old capture sources on the current integration. Current clean arguments passed on all four ranks (1,661 pins). The old recorder has 1,128 files / 520,488,789,135 bytes; no equivalent released current recorder in 41 local receipt copies. The prospective 1,832-pin producer and its default consumer still select different markers. No new GPU submission or formal registration. Qwen original CPU jobs Running with zero restarts at 23:58 HKT. See `phase_m_dense_20261208_formal_source_intake.json`.
+
+Ticket 09: current Dense operand source `20261208densecurrent1` passed all four native argument preparations (1,661 sources). Verified the 1,832-source plan and real SDK mount/resources, the original release-to-qualification digest contract and old-input refusals. Qwen stays on its original checkout. See `test_report_2026-12-09_dense_operand_capture.md`.
