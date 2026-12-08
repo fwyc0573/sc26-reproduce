@@ -1,0 +1,491 @@
+{
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "marker": "20261209qfake1",
+      "as_of": "2026-12-08T18:06:04.663742+00:00",
+      "historical_fake_policy": "target_qwen_expert_replicas_fake_residual_policy_20261120.json",
+      "historical_fake_policy_sha256": "e3460ef90b05af6b1610bf116146b0cd8e9a74d2aa41d46e17767892a7abf3f2",
+      "units": [
+        {
+          "rank": 1,
+          "plan": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "qualified_input_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+          "qualified_input_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+          "source_count": 1846,
+          "capture_source_checks": [
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+              "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+              "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+              "matches": false
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+              "historical_sha256": "26539c2c5768a7438d95152e235fd426b0424d94b897650dc253d9f01c166c70",
+              "current_sha256": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+              "matches": false
+            }
+          ],
+          "historical_fake_refusal": "expert_replicas: fake residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+          "native_as_fake_refusal": "expert_replicas: expected a fake residual policy bound to its capture observer",
+          "expected_per_profiled_step": {
+            "kernel": 62,
+            "memcpy": 17
+          },
+          "expected_group_counts": {
+            "token_or_step_zeros_empty": {
+              "kernel": 1
+            },
+            "token_or_step_zeros_zero": {
+              "kernel": 1
+            },
+            "stage0_moe_loss_scale_ones_alloc": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_ones_fill": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_mul": {
+              "kernel": 16
+            },
+            "stage0_moe_loss_scale_div": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_copy": {
+              "memcpy": 8
+            },
+            "token_accumulation": {
+              "kernel": 8
+            },
+            "microbatch_scalar_buffer_fill": {
+              "kernel": 8
+            },
+            "pre_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "pre_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "post_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_read": {
+              "memcpy": 3
+            },
+            "last_stage_loss_reporting_vstack": {
+              "kernel": 0
+            },
+            "last_stage_loss_reporting_sum": {
+              "kernel": 0
+            },
+            "last_stage_loss_reporting_div": {
+              "kernel": 0
+            }
+          },
+          "work_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0"
+        },
+        {
+          "rank": 4,
+          "plan": "76277f12819bd8265a6a2ed9c078a551e4fb6ae6561bf831c2a0fb4cbff900b3",
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "qualified_input_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+          "qualified_input_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+          "source_count": 1846,
+          "capture_source_checks": [
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+              "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+              "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+              "matches": false
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+              "historical_sha256": "26539c2c5768a7438d95152e235fd426b0424d94b897650dc253d9f01c166c70",
+              "current_sha256": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+              "matches": false
+            }
+          ],
+          "historical_fake_refusal": "expert_replicas: fake residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+          "native_as_fake_refusal": "expert_replicas: expected a fake residual policy bound to its capture observer",
+          "expected_per_profiled_step": {
+            "kernel": 25,
+            "memcpy": 9
+          },
+          "expected_group_counts": {
+            "token_or_step_zeros_empty": {
+              "kernel": 1
+            },
+            "token_or_step_zeros_zero": {
+              "kernel": 1
+            },
+            "stage0_moe_loss_scale_ones_alloc": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_ones_fill": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_mul": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_div": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_copy": {
+              "memcpy": 0
+            },
+            "token_accumulation": {
+              "kernel": 8
+            },
+            "microbatch_scalar_buffer_fill": {
+              "kernel": 8
+            },
+            "pre_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "pre_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "post_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_read": {
+              "memcpy": 3
+            },
+            "last_stage_loss_reporting_vstack": {
+              "kernel": 1
+            },
+            "last_stage_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "last_stage_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "work_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank4_rep0"
+        }
+      ],
+      "observed_profile_count": 0,
+      "registered": false,
+      "gpu_requested": false,
+      "fake_policy_accepted": false,
+      "formal_accuracy": false,
+      "scope": "Prospective expectation from historical fake evidence only. If the profiles are acquired, compare the original activities in each of the two modes and each measured step. Retain mismatches. No attribution or spend is released."
+    },
+    {
+      "case": "tensor_parallel",
+      "marker": "20261209qfake1",
+      "as_of": "2026-12-08T18:06:40.219876+00:00",
+      "historical_fake_policy": "target_qwen_tensor_parallel_fake_residual_policy_20261120.json",
+      "historical_fake_policy_sha256": "799eb9ffcb8c6a64368baffcfa86f6d405a06b16838393d79f1a8d88731cce16",
+      "units": [
+        {
+          "rank": 1,
+          "plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "qualified_input_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+          "qualified_input_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+          "source_count": 1845,
+          "capture_source_checks": [
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+              "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+              "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+              "matches": false
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+              "historical_sha256": "26539c2c5768a7438d95152e235fd426b0424d94b897650dc253d9f01c166c70",
+              "current_sha256": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+              "matches": false
+            }
+          ],
+          "historical_fake_refusal": "tensor_parallel: fake residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+          "native_as_fake_refusal": "tensor_parallel: expected a fake residual policy bound to its capture observer",
+          "expected_per_profiled_step": {
+            "kernel": 62,
+            "memcpy": 17
+          },
+          "expected_group_counts": {
+            "token_or_step_zeros_empty": {
+              "kernel": 1
+            },
+            "token_or_step_zeros_zero": {
+              "kernel": 1
+            },
+            "stage0_moe_loss_scale_ones_alloc": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_ones_fill": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_mul": {
+              "kernel": 16
+            },
+            "stage0_moe_loss_scale_div": {
+              "kernel": 8
+            },
+            "stage0_moe_loss_scale_copy": {
+              "memcpy": 8
+            },
+            "token_accumulation": {
+              "kernel": 8
+            },
+            "microbatch_scalar_buffer_fill": {
+              "kernel": 8
+            },
+            "pre_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "pre_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "post_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_read": {
+              "memcpy": 3
+            },
+            "last_stage_loss_reporting_vstack": {
+              "kernel": 0
+            },
+            "last_stage_loss_reporting_sum": {
+              "kernel": 0
+            },
+            "last_stage_loss_reporting_div": {
+              "kernel": 0
+            }
+          },
+          "work_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank1_rep0"
+        },
+        {
+          "rank": 4,
+          "plan": "58f3303a074222f6c2979270fa8fd4125350793471d7fbfe4dc4f70f768378db",
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "qualified_input_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+          "qualified_input_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+          "source_count": 1845,
+          "capture_source_checks": [
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+              "matches": true
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+              "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+              "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+              "matches": false
+            },
+            {
+              "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+              "historical_sha256": "26539c2c5768a7438d95152e235fd426b0424d94b897650dc253d9f01c166c70",
+              "current_sha256": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+              "matches": false
+            }
+          ],
+          "historical_fake_refusal": "tensor_parallel: fake residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+          "native_as_fake_refusal": "tensor_parallel: expected a fake residual policy bound to its capture observer",
+          "expected_per_profiled_step": {
+            "kernel": 25,
+            "memcpy": 9
+          },
+          "expected_group_counts": {
+            "token_or_step_zeros_empty": {
+              "kernel": 1
+            },
+            "token_or_step_zeros_zero": {
+              "kernel": 1
+            },
+            "stage0_moe_loss_scale_ones_alloc": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_ones_fill": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_mul": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_div": {
+              "kernel": 0
+            },
+            "stage0_moe_loss_scale_copy": {
+              "memcpy": 0
+            },
+            "token_accumulation": {
+              "kernel": 8
+            },
+            "microbatch_scalar_buffer_fill": {
+              "kernel": 8
+            },
+            "pre_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "pre_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_construct_kernel": {
+              "kernel": 2
+            },
+            "post_optimizer_scalar_construct_memcpy": {
+              "memcpy": 2
+            },
+            "post_optimizer_scalar_read": {
+              "memcpy": 3
+            },
+            "last_stage_loss_reporting_vstack": {
+              "kernel": 1
+            },
+            "last_stage_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "last_stage_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "work_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank4_rep0"
+        }
+      ],
+      "observed_profile_count": 0,
+      "registered": false,
+      "gpu_requested": false,
+      "fake_policy_accepted": false,
+      "formal_accuracy": false,
+      "scope": "Prospective expectation from historical fake evidence only. If the profiles are acquired, compare the original activities in each of the two modes and each measured step. Retain mismatches. No attribution or spend is released."
+    }
+  ],
+  "verification_script_sha256": "29271742f9d2121d77219d336fd35da3bf7a2569417cdd8c459c6fadbe5ec883"
+}

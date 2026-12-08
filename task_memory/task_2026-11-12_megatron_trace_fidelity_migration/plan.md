@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
 | 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
 | 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
@@ -878,3 +879,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Expert native original reference and Q6 unprofiled reader have passed. Finish CPU analysis of all three original profiles alongside the independently budgeted TP native owner. Keep the Dense fit and Expert strict diagnostics behind successful TP release.
 
 09: Three Expert native profile source and residual counts passed. Apply the explicit per-capture candidate to CPU attribution and verify actual command and phase coverage. Follow the current TP owner through worker device evidence, all six original windows and independent terminal release.
+
+09: Current Expert native compute is verified for three repetitions. TP original is still awaiting placement; Dense rank 0 and Expert strict rank 1 remain behind its successful native release. Compare the frozen TP activity counts to its own three original profiles. Any later fake replay keeps its independent source policy and all measured ordinals.

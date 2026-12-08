@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Froze the TP profile prediction and recorded the original scheduling events. |
 | 2026-12-09 | Recorded the first complete Expert compute summary and the scope of both decisions. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
@@ -11078,3 +11079,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: First Expert NVTX repetition has 80/80 qualified measured rank samples under the actual production timing summary; native compute is open for repetitions 1–2. No fake or simulator comparison. Recorded the one-shot candidate review timeout and scope, and the conditional strict rank 1 decision. The current TP allocation blocks all subsequent GPU spending until verified native release.
 
 09 TP: Published the fixed per-group profile prediction for the existing owner `00c142c3-2a05-495f-877d-a90fdebfde47`. Personal SDK events and the two watcher records around the prediction show no node or worker output. Three repetitions must independently match 18 historical TP groups, 10,440 kernels and 3,120 copies in total. These are predicted counts, not measurements.
+
+09: All three Expert NVTX repetitions passed native GPU compute attribution: 240/240 distinct measured rank-steps; 96/96 recalculated medians for total, forward, backward and optimizer agree. No matched fake timing or simulator error is available. Reconstructed four fake diagnostic plans (two workloads × two pipeline stages). The two actual changed sources prevent reuse of historical fake policies. TP forecast published before execution; downstream registrations remain closed. See the 2026-12-09 Qwen intake report.
