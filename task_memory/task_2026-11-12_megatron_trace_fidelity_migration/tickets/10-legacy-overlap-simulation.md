@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the host hook attribution on two CPU arrival orders using the retained 55-member bucket. |
 | 2026-12-08 | Identified one real rank-zero expert gradient dependency from retained native operands. |
 | 2026-12-08 | User approved the CUDA prefix for new timed captures. |
 | 2026-12-08 | Confirmed the missing CMD-relative launch time and preserved the Qwen rank1 owner refusal. |
@@ -52,3 +53,5 @@ CPU milestone (2026-12-08): new timed core_v0.20.0 buckets carry `compute_launch
 Expanded expert-parallel backward remains **unqualified**. The CPU counterexample in the clock report has an exchange ending at 43.96 ms but a bucket at 42.30 ms. Before formal Qwen acceptance, establish the bucket dependency on the expanded synchronous exchanges, including ambiguous equal prefixes. No GPU evidence or cost was inferred.
 
 In the retained eight-rank native run, both operand hashes of rank 0, step 5, microbatch 7 identify EP group ordinal 321 as a necessary input to the FC2 weight gradient of expert 15 in layer 4. The parameter belongs to expert bucket 0. No recorded device event or last-ready hook identifies the full wait set. The four-rank synthetic timing counterexample above is a separate experiment. See [the native evidence and proposed single-bucket observation](../test_report_2026-12-08_qwen_ep_bucket_dependency.md). No GPU measurement was made.
+
+The CPU observer now identifies the actual registration that calls `start_grad_sync` for the selected bucket and distinguishes a first-batch launch outside registration. See [the two-order probe](../test_report_2026-12-08_qwen_bucket_ready_hook.md). The FC2 weight requiring EP 321 can be first or last in a fixture; the device dependency and actual launch on hardware remain unverified.

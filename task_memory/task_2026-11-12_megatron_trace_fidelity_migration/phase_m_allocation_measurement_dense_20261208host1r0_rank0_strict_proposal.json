@@ -1,0 +1,104 @@
+{
+  "status": "proposed_only",
+  "case": "dense",
+  "rank": 0,
+  "unit": "strict",
+  "marker": "20261208host1r0",
+  "purpose": "Observe one cold strict worker from container start through publication. This is not a measured elapsed bound or a formal accuracy cell.",
+  "scope": "One diagnostic attempt only. No other rank, repetition, replacement, formal matrix, matched native timing, or Qwen run.",
+  "reason_for_separate_decision": "The previously approved four two-mode fit plans are spent. They excluded the separate strict command.",
+  "plan_file": "phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan_proposed.json",
+  "canonical_plan_sha256": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+  "plan_file_sha256": "688e61fe3e48f0af343da653fab6d9c6e91b3216a4e85bd61dd39122b902a8cc",
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+  "executor_commit": "66fd064ca92f3cc57fe8b8640b21b31105cd4801",
+  "prerequisite_records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+  "qualification": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+    "sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+  },
+  "sources": 1773,
+  "readiness_source_count": 1726,
+  "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "protocol": {
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "recorded_steps": 15,
+    "repetitions": 1,
+    "repetition": null,
+    "modes": [
+      "strict"
+    ],
+    "preserve_all_samples": true,
+    "trimming": false,
+    "scaling": false
+  },
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-u",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--native-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "--qualification-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples",
+    "--rank",
+    "0",
+    "--warmup-steps",
+    "5"
+  ],
+  "required_originals": {
+    "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/strict.log",
+    "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples/business.json",
+    "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples/audit/rank0.json"
+  },
+  "local_destinations": {
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan.json",
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json",
+    "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_business.json",
+    "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_observations.jsonl",
+    "validation_summary": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_validation_summary.json"
+  },
+  "cloud_readback": {
+    "at": "2026-12-08T11:28:57.418977+00:00",
+    "reader": "i-fengyicheng",
+    "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict",
+    "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict",
+    "destination_absent": true,
+    "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "rank0_initial": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank0.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1796630496478026274
+    },
+    "cloud_write": false
+  },
+  "resources": {
+    "group": "codesign",
+    "gpu_kind": "H800",
+    "gpu": 1,
+    "cpu": 8,
+    "memory_MiB": 128000,
+    "attempts": 1,
+    "max_running_minutes": 105,
+    "max_gpu_minutes": 105,
+    "max_cpu_core_minutes": 840,
+    "max_cloud_marker_logical_bytes": 17179869184
+  },
+  "stop": "Use rjob_stop.sh for this exact personal owner if first observed Running reaches 105 minutes, sampled logical bytes in the complete exclusive cloud marker reach 16 GiB (including NCCL files), or tracking cannot be maintained. No automatic retry. Polling and shutdown may overshoot; this is not a hard billing or file-system limit.",
+  "before_submission": [
+    "Obtain authorization for this diagnostic. Rebuild the identical plan, verify released qualification/readiness and live inputs; recheck vacancy, capacity and lack of prior submission.",
+    "Bind the exact plan to one staged budget and confirm resource serialization; start the whole-marker and owner monitor before spawn."
+  ],
+  "success": [
+    "Same UID; expected creator, node, image, local NFS and personal cloud; one H800; terminal Succeeded, exit 0, zero restarts, source release.",
+    "Reopen three original artifacts, verify sizes and SHA256 against the worker summary; use strict_verdict for full business and audit semantics.",
+    "Bind monotonic phases and final journal prefix to the validated publication; keep container interval distinct from the aggregate completion event and child spans. Report residual/unmeasured overhead.",
+    "Record actual elapsed and bytes and retain failed evidence. One observation does not authorize an operational upper bound, another allocation, or a formal comparison."
+  ],
+  "formal_accuracy_passed": false,
+  "job_created": false
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Prepared the first separate strict unit and verified the host attribution part of the parallel Qwen probe. |
 | 2026-12-08 | Activated the source-bound replacement batch after explicit confirmation. |
 | 2026-12-08 | Activated the approved Dense staged budget with conditional later ranks. |
 | 2026-12-08 | Closed the actual operand-input prerequisite and separated conditional fit spending from strict replay. |
@@ -815,3 +816,7 @@ Verify owner, plan bytes, sources, vacant destination, live task capacity and ac
 ## Approved fit replacement
 
 Execute the published `20261208host1fitb` proposal with the corrected observer: rank 0 → actual released host receipt, two modes, seven original files, measured storage/runtime → ranks 1–3 (separate admission; parallel where placed) → all-rank original review and mounted CPU admission. Stop progression on unresolved failures. Keep historical `20261208host1fit` immutable.
+
+## Dense rank 0 strict and parallel overlap preparation
+
+09: verified strict review copy and cloud inputs → separate spending decision for this one attempt → recheck the same sources, admission, destinations and monitors → measure, bind and independently reopen the original artifacts. The 105-minute cap and a single observation cannot stand in for the 16 per-unit bounds. In parallel, 10: verify which registration invokes synchronization in the pinned CPU code → attach the host observation to the selected real backward and establish the EP consumer/device observation path before proposing a physical launch. Neither ticket's numerical acceptance has changed.

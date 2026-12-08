@@ -1,0 +1,145 @@
+{
+  "recorded_at": "2026-12-08T11:35:04.752089+00:00",
+  "prepared": {
+    "at": "2026-12-08T11:28:26.461116+00:00",
+    "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+    "commit": "66fd064ca92f3cc57fe8b8640b21b31105cd4801",
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "proposed_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan_proposed.json",
+    "file_sha256": "688e61fe3e48f0af343da653fab6d9c6e91b3216a4e85bd61dd39122b902a8cc",
+    "canonical_plan_sha256": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+    "source_count": 1773,
+    "readiness_source_count": 1726,
+    "qualification_ref": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+      "sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+    },
+    "qualification_owner": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_submission_20261208host1.json",
+      "sha256": "549ea03fa545976e6c4cf52ca9fd03a7023a0a8b1cbd794c36e5e62a4c13395a"
+    },
+    "native_business": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_business_20261207flags1.json",
+      "sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9"
+    },
+    "rank0_initial": {
+      "rank": 0,
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank0.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1796630496478026274,
+      "model_optimizer_rng_scheduler_exact": true
+    },
+    "local_destinations": {
+      "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan.json",
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json",
+      "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_business.json",
+      "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_observations.jsonl",
+      "validation_summary": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_validation_summary.json"
+    },
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict",
+    "matching_registrations": 0,
+    "attempts": 0
+  },
+  "proposal_file": "phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_proposal.json",
+  "proposal_sha256": "9db5c6d713698b1b7c6b7fff4d78696ea791c884dae73a738c9cb68892067a3e",
+  "sdk_dry_run": {
+    "at": "2026-12-08T11:29:48.723657+00:00",
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "plan": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "replicas": 1,
+    "tags": [
+      "H800"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "cloud_mount": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+    "expected_live_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "nfs_in_preview": null,
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": 8,
+      "blockers": []
+    },
+    "job_created": false
+  },
+  "controller_boundary": {
+    "at": "2026-12-08T11:32:34.926589+00:00",
+    "canonical_plan_sha256": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "staged_admission": {
+    "at": "2026-12-08T11:33:16.458894+00:00",
+    "canonical_plan_sha256": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+    "error": "No unique registered staged budget approves this prepared allocation",
+    "local_outputs_absent": true
+  },
+  "cloud_rank_inputs": {
+    "at": "2026-12-08T11:33:46.506054+00:00",
+    "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank0.json",
+    "audit_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+    "audit_bytes": 8246936,
+    "pipeline_count": 60,
+    "distinct_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pipeline_sizes_match": true,
+    "cloud_write": false
+  },
+  "local_outputs_written_by_executor": 0,
+  "platform_jobs_created": 0,
+  "measured_upper_bound_minutes": null,
+  "formal_accuracy_passed": false
+}

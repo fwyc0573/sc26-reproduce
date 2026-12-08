@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Prepared the exact Dense rank 0 strict proposal and verified the Qwen CPU hook attribution. |
 | 2026-12-08 | Closed the Dense preparation milestone review and kept formal acceptance open. |
 | 2026-12-08 | Rechecked the formal Dense allocation gate and the separate rank 1 strict plan after CPU publication. |
 | 2026-12-08 | Four current Dense fits and their mounted ten-sample simulator admission passed. |
@@ -10907,3 +10908,9 @@ The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5
 After publishing the Dense CPU milestone at `cc4f0ce`, the actual formal unit contract still refused the absent Dense elapsed bounds. The pre-existing independent rank-1 strict diagnostic plan reproduced with no changed fields or matching budget record. The exact error, plan hash and scope are in the Dense fit execution report.
 
 The complete independent AGY review of `cc4f0ce` accepted Dense capture and CPU simulator preparation only. The executor checked the evidence and corrected the count of files carrying an explicit accuracy flag (8 of 9; the remaining file is device-only). See `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/review_2026-12-08_phase_m_contracts.md`. The ten predictions have no matched native observations. The formal Dense allocation contract still refuses missing per-unit elapsed bounds.
+
+## December 8: first Dense strict unit and Qwen hook attribution
+
+Completed: actual Dense `rank0/strict` plan `6fb726d0…`, 1,773 inputs, true SDK dry run and final controller-boundary mount serialization. Reopened the personal cloud business/rank audit, checked initial metadata and 60 pipeline inputs; all five exclusive local paths and the cloud destination were vacant. The native budget gate refused the unregistered plan. `test_report_2026-12-08_dense_rank0_strict_preparation.md` records commands and exact evidence. No budget, RJob or formal result was created. AGY was asked only about this spending decision (230 s timeout, exit 124, zero findings); the owner decision remains open. See `review_2026-12-08_phase_m_contracts.md`.
+
+In parallel, Ticket 10's CPU fixture used the real 55 names in expert bucket 0 and the native registration/finish methods. Learning and two steady arrival orders produced the expected different callers and one transport per window. Source branch `7121585`, integrated `e12c422`; see `test_report_2026-12-08_qwen_bucket_ready_hook.md`. The orders are controlled, not measured hardware events. Pending: separate Dense strict budget, real Qwen stream/consumer identity, matched native timings and the formal matrices.

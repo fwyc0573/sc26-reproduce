@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the independent rank 0 strict spending-decision review attempt and its limits. |
 | 2026-12-08 | Disposed the completed AGY review of the four captures and ten CPU simulations. |
 | 2026-12-08 | Recorded rank-0 milestone review timeout, partial response, independent evidence and release disposition. |
 | 2026-12-08 | Recorded the separate replacement-batch decision review outcome and executor verification. |
@@ -66,3 +67,9 @@ AGY (`gemini-4-carbon-medium`, read-only `--mode plan --print`) returned 0 on `c
 Executor disposition: accept the milestone verdict; no code or production artifact changes requested. Independently rehashed the 1,766 local source files and 13 preparation inputs. All 28 capture paths and digests agree across the four releases and the preparation record. Each of the ten cloud simulation readbacks has all four ranks, no pending work and an exact match between max finish minus min start and its prediction. The four GPU profiles have different device UUIDs, kernel device ID 0 on their respective workers, and model NVIDIA H800. The profile digest and original job receipt establish job ownership; the hardware table alone does not contain the RJob UID.
 
 One review wording correction: eight of the nine top-level JSON files contain `formal_accuracy_passed: false`. The ninth (the profile devices report) only records devices and has no accuracy field. All recorded accuracy flags are false; all ten native values and errors are null. This correction is to the review, with no change to the measurements or acceptance criteria. Ticket 09/10, MG (Ticket 12) and Phase C remain open.
+
+## Decision only: first Dense rank 0 strict allocation
+
+Reviewer: AGY CLI, `gemini-4-carbon-medium`, read-only plan mode. Scope supplied: the exact `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_{proposal,plan_proposed}.json`, prior fit scope/results, requirements, plan and Tickets 09/10/12. No runtime-error analysis was requested. From the delivery checkout: `timeout 230s /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print "$(cat "$S/decision.txt")"`, with `S=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-r0`. **Exit 124**, stderr `error: interrupted`, empty stdout; no independent findings, inspected paths or verified recommendations can be attributed to AGY. No retry or model switch.
+
+Executor disposition: the archived fit authorization excluded strict; four fits are complete. Matching card/time limits do not change the distinct command. The verified strict proposal covers one cold rank 0 observation only. Current SDK and cloud inputs passed; the real gate refused it for lack of an exact approved budget. Request that one decision, preserve the refusal and keep formal numerical acceptance open. The Qwen fixture was diagnosed and verified locally, outside the AGY scope.
