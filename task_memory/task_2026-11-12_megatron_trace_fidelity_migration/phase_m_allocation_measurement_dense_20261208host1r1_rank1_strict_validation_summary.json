@@ -1,0 +1,94 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9",
+  "case": "dense",
+  "rank": 1,
+  "unit": "strict",
+  "marker": "20261208host1r1",
+  "owner": {
+    "name": "exp-1208-205212-020761",
+    "uid": "544691eb-e795-4723-87bf-1818327e9f7f",
+    "replica": "exp-1208-205212-020761-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict/capture/samples",
+        "--rank",
+        "1",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict/capture/strict.log",
+          "sha256": "29718030aaac74b9fa9e17baab5a2ad962e37a50726b31f0d84418539eb3c18b",
+          "bytes": 5494
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict/capture/samples/business.json",
+          "sha256": "babb2086c749cc751bc2209279e6fabf3443f61099a81f566b12da9550f911ed",
+          "bytes": 11780
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict/capture/samples/audit/rank1.json",
+          "sha256": "e56992041596897153ba5c9a76814bc790594b2822a7325e77b548d3be73e6e1",
+          "bytes": 8246555
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 1,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "babb2086c749cc751bc2209279e6fabf3443f61099a81f566b12da9550f911ed"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_business.json",
+    "sha256": "bd73b7f2391d2efef83c345bad6cf2486cc5d69d84b00fe68fff202b8f1a092a"
+  },
+  "report_sha256": "bd73b7f2391d2efef83c345bad6cf2486cc5d69d84b00fe68fff202b8f1a092a",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_observations.jsonl",
+  "journal_prefix_sha256": "ec917addfd71b1c42409913f9c568635c91024cb56ce071749a047db5fd72615",
+  "summary_sha256": "ac3d2852f2c6cbcac9694a9bcc68b996b7297b124496a29debcf46749b494c3e"
+}

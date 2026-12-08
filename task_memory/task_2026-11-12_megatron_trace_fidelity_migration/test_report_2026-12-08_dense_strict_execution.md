@@ -43,3 +43,15 @@ Container 2156.000 s; worker entry through final summary 2155.262549 s; containe
 AGY success-milestone review `dense-rank0-strict` returned exit 0; stdout 26298 bytes, preserved at `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-peers/dense-rank0-strict.review`. A nonempty review still requires executor verification of cited findings. No implied independent acceptance.
 
 Post-review readback: frozen `canonical_sha256` and `_summary_digest` plus SHA-256 of the stored plan/business/submission/summary bytes; original receipts and PodScheduled timestamp. See `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_receipt_clocks.json`. PASS: 192 s scheduled before container start, 2,348 s scheduled through finish, watchdog 3.8275613 s shorter than the container interval. `receipt_evidence.evidence(plan, submission, business, validation_summary, verified)` in `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-peers/receipt_evidence.py`; same subsequent peer check registered in their independent `verify.py`. No historical receipt rewritten.
+
+## Rank 1: observed strict completion
+
+`exp-1208-205212-020761` (UID `544691eb-e795-4723-87bf-1818327e9f7f`), gpu-h800-0235.host.platform.shaipower.com: platform and replica Succeeded, container exit 0/restart 0, source freeze released. The same-UID report, summary and journal matched and all 15 strict ordinals passed against the qualified native inputs. The three cloud originals were reopened, hashed and checked with `strict_verdict`; full paths and identities are in `phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json`.
+
+| Original | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `log` | 5494 | `29718030aaac74b9fa9e17baab5a2ad962e37a50726b31f0d84418539eb3c18b` |
+| `rank_business` | 11780 | `babb2086c749cc751bc2209279e6fabf3443f61099a81f566b12da9550f911ed` |
+| `audit` | 8246555 | `e56992041596897153ba5c9a76814bc790594b2822a7325e77b548d3be73e6e1` |
+
+Container 2119.000 s; worker entry through final summary 2118.284247 s; container window minus worker 0.715753 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.241630 s; plan_and_owner_check 4.720915 s; publication 0.002095 s; worker_preflight 0.257774 s; publication 0.001850 s; child 2111.510127 s; validation 0.306557 s; publication 0.010818 s; publication 0.046792 s; source_recheck 0.968572 s; publication 0.002421 s. Gaps within the worker: 0.214697 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2116.428 s; container-based usage 35.317 GPU-min and 282.533 CPU-core-min. The complete directory contained 3 files, 8263829 logical bytes at final read; maximum sampled size 8263829 bytes. No matched native step, formal bound or accuracy result.

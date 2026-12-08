@@ -1,0 +1,6142 @@
+{
+  "case": "dense",
+  "kind": "current fake residual attribution diagnostic",
+  "formal_eligible": false,
+  "registered_policy": false,
+  "mode": "on_nvtx",
+  "originals": 4,
+  "samples": 40,
+  "all_unchanged_selectors_match": true,
+  "new_roles_inferred": false,
+  "prospective_control": "Check current rank 0 nvtx (commands off), plus on_nvtx, against these fixed rules and counts when released by four-mode run. Source/group changes require separate justification.",
+  "candidate": {
+    "case": "dense",
+    "capture_kind": "fake",
+    "evidence": "Candidate diagnostic only: old group predicates unchanged; current four released on_nvtx profiles (ordinals 5\u201314) and subsequently held-out nvtx if available. No formal adoption.",
+    "source_sha256": {
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron/profiler/core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py": "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+    },
+    "groups": [
+      {
+        "group": "fake_token_initialization",
+        "source": "megatron/core/pipeline_parallel/schedules.py:2357",
+        "counts_by_rank": {
+          "0": {
+            "kernel": 1
+          },
+          "1": {
+            "kernel": 1
+          },
+          "2": {
+            "kernel": 1
+          },
+          "3": {
+            "kernel": 1
+          }
+        },
+        "selector": {
+          "position": "before_forward",
+          "activity": "kernel",
+          "required_ranges": [
+            "aten::zeros",
+            "aten::zero_",
+            "aten::fill_"
+          ]
+        }
+      },
+      {
+        "group": "fake_token_accumulation",
+        "source": "megatron/core/pipeline_parallel/schedules.py:2397,2444",
+        "counts_by_rank": {
+          "0": {
+            "kernel": 4
+          },
+          "1": {
+            "kernel": 4
+          },
+          "2": {
+            "kernel": 4
+          },
+          "3": {
+            "kernel": 4
+          }
+        },
+        "selector": {
+          "position": "before_optimizer",
+          "activity": "kernel",
+          "required_ranges": [
+            "aten::add_"
+          ]
+        }
+      },
+      {
+        "group": "fake_pre_optimizer_scalar_construct",
+        "source": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+        "counts_by_rank": {
+          "0": {
+            "memcpy": 2
+          },
+          "1": {
+            "memcpy": 2
+          },
+          "2": {
+            "memcpy": 2
+          },
+          "3": {
+            "memcpy": 2
+          }
+        },
+        "selector": {
+          "position": "before_optimizer",
+          "activity": "memcpy",
+          "required_ranges": [
+            "aten::to",
+            "aten::_to_copy",
+            "aten::copy_"
+          ]
+        }
+      },
+      {
+        "group": "fake_pre_optimizer_scalar_read",
+        "source": "megatron/core/rerun_state_machine.py:270; megatron/training/training.py:3294",
+        "counts_by_rank": {
+          "0": {
+            "memcpy": 2
+          },
+          "1": {
+            "memcpy": 2
+          },
+          "2": {
+            "memcpy": 2
+          },
+          "3": {
+            "memcpy": 2
+          }
+        },
+        "selector": {
+          "position": "before_optimizer",
+          "activity": "memcpy",
+          "required_ranges": [
+            "aten::item",
+            "aten::_local_scalar_dense"
+          ]
+        }
+      },
+      {
+        "group": "fake_post_optimizer_scalar_construct",
+        "source": "megatron/training/utils/common_utils.py:381,402",
+        "counts_by_rank": {
+          "0": {
+            "memcpy": 2
+          },
+          "1": {
+            "memcpy": 2
+          },
+          "2": {
+            "memcpy": 2
+          },
+          "3": {
+            "memcpy": 2
+          }
+        },
+        "selector": {
+          "position": "after_optimizer",
+          "activity": "memcpy",
+          "required_ranges": [
+            "aten::to",
+            "aten::_to_copy",
+            "aten::copy_"
+          ]
+        }
+      },
+      {
+        "group": "fake_post_optimizer_scalar_read",
+        "source": "megatron/profiler/core020_capture.py:345; megatron/training/utils/common_utils.py:379,385,404",
+        "counts_by_rank": {
+          "0": {
+            "memcpy": 5
+          },
+          "1": {
+            "memcpy": 5
+          },
+          "2": {
+            "memcpy": 5
+          },
+          "3": {
+            "memcpy": 5
+          }
+        },
+        "selector": {
+          "position": "after_optimizer",
+          "activity": "memcpy",
+          "required_ranges": [
+            "aten::item",
+            "aten::_local_scalar_dense"
+          ]
+        }
+      },
+      {
+        "group": "fake_loss_reporting_cat",
+        "source": "megatron/training/training.py:3601",
+        "counts_by_rank": {
+          "0": {
+            "kernel": 0
+          },
+          "1": {
+            "kernel": 0
+          },
+          "2": {
+            "kernel": 1
+          },
+          "3": {
+            "kernel": 1
+          }
+        },
+        "selector": {
+          "position": "after_optimizer",
+          "activity": "kernel",
+          "required_ranges": [
+            "aten::cat"
+          ]
+        }
+      },
+      {
+        "group": "fake_loss_reporting_sum",
+        "source": "megatron/training/training.py:3601",
+        "counts_by_rank": {
+          "0": {
+            "kernel": 0
+          },
+          "1": {
+            "kernel": 0
+          },
+          "2": {
+            "kernel": 1
+          },
+          "3": {
+            "kernel": 1
+          }
+        },
+        "selector": {
+          "position": "after_optimizer",
+          "activity": "kernel",
+          "required_ranges": [
+            "aten::sum"
+          ]
+        }
+      },
+      {
+        "group": "fake_loss_reporting_div",
+        "source": "megatron/training/training.py:3603",
+        "counts_by_rank": {
+          "0": {
+            "kernel": 0
+          },
+          "1": {
+            "kernel": 0
+          },
+          "2": {
+            "kernel": 1
+          },
+          "3": {
+            "kernel": 1
+          }
+        },
+        "selector": {
+          "position": "after_optimizer",
+          "activity": "kernel",
+          "required_ranges": [
+            "aten::div"
+          ]
+        }
+      }
+    ]
+  },
+  "by_rank": [
+    {
+      "rank": 0,
+      "job_uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank0/repetition0_rank0_on_nvtx/capture.nsys-rep",
+        "sha256": "9a37ba69b4acb6ef57c89594a7677c00bd94943b325e0ecb0ff93e64ae4501fe",
+        "bytes": 25153633
+      },
+      "sqlite_sha256": "e353065dac1cbecbf946c7b357c184fe1db7f322fa29f48a86c98e85b0bf6af8",
+      "source_comparison": {
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": {
+          "historical": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": {
+          "historical": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": {
+          "historical": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": {
+          "historical": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": {
+          "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron/profiler/core020_capture.py",
+              "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py": {
+          "historical": "0238af74aee115f8fd43036e89fd02ef699dce891fe66ca3a1868f6ff383ee3f",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+              "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+            ]
+          ]
+        }
+      },
+      "original_refusal": "Fake residual policy source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "samples": [
+        {
+          "ordinal": 5,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                30925,
+                531627
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                31218,
+                537885
+              ],
+              [
+                "kernel",
+                31511,
+                544124
+              ],
+              [
+                "kernel",
+                32467,
+                561480
+              ],
+              [
+                "kernel",
+                33423,
+                578836
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1534,
+                601398
+              ],
+              [
+                "memcpy",
+                1542,
+                601524
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1541,
+                601506
+              ],
+              [
+                "memcpy",
+                1543,
+                601530
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1555,
+                607639
+              ],
+              [
+                "memcpy",
+                1563,
+                607738
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1554,
+                607619
+              ],
+              [
+                "memcpy",
+                1561,
+                607711
+              ],
+              [
+                "memcpy",
+                1562,
+                607719
+              ],
+              [
+                "memcpy",
+                1569,
+                607810
+              ],
+              [
+                "memcpy",
+                1570,
+                607816
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 6,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                35812,
+                608120
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                36105,
+                614378
+              ],
+              [
+                "kernel",
+                36398,
+                620617
+              ],
+              [
+                "kernel",
+                37354,
+                637973
+              ],
+              [
+                "kernel",
+                38310,
+                655329
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1611,
+                677891
+              ],
+              [
+                "memcpy",
+                1619,
+                678017
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1618,
+                677999
+              ],
+              [
+                "memcpy",
+                1620,
+                678023
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1632,
+                684132
+              ],
+              [
+                "memcpy",
+                1640,
+                684231
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1631,
+                684112
+              ],
+              [
+                "memcpy",
+                1638,
+                684204
+              ],
+              [
+                "memcpy",
+                1639,
+                684212
+              ],
+              [
+                "memcpy",
+                1646,
+                684303
+              ],
+              [
+                "memcpy",
+                1647,
+                684309
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 7,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                40699,
+                684613
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                40992,
+                690871
+              ],
+              [
+                "kernel",
+                41285,
+                697110
+              ],
+              [
+                "kernel",
+                42241,
+                714466
+              ],
+              [
+                "kernel",
+                43197,
+                731822
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1688,
+                754384
+              ],
+              [
+                "memcpy",
+                1696,
+                754510
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1695,
+                754492
+              ],
+              [
+                "memcpy",
+                1697,
+                754516
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1709,
+                760625
+              ],
+              [
+                "memcpy",
+                1717,
+                760724
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1708,
+                760605
+              ],
+              [
+                "memcpy",
+                1715,
+                760697
+              ],
+              [
+                "memcpy",
+                1716,
+                760705
+              ],
+              [
+                "memcpy",
+                1723,
+                760796
+              ],
+              [
+                "memcpy",
+                1724,
+                760802
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 8,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                45586,
+                761106
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                45879,
+                767364
+              ],
+              [
+                "kernel",
+                46172,
+                773603
+              ],
+              [
+                "kernel",
+                47128,
+                790959
+              ],
+              [
+                "kernel",
+                48084,
+                808315
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1765,
+                830877
+              ],
+              [
+                "memcpy",
+                1773,
+                831003
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1772,
+                830985
+              ],
+              [
+                "memcpy",
+                1774,
+                831009
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1786,
+                837118
+              ],
+              [
+                "memcpy",
+                1794,
+                837217
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1785,
+                837098
+              ],
+              [
+                "memcpy",
+                1792,
+                837190
+              ],
+              [
+                "memcpy",
+                1793,
+                837198
+              ],
+              [
+                "memcpy",
+                1800,
+                837289
+              ],
+              [
+                "memcpy",
+                1801,
+                837295
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 9,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                50473,
+                837599
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                50766,
+                843857
+              ],
+              [
+                "kernel",
+                51059,
+                850096
+              ],
+              [
+                "kernel",
+                52015,
+                867452
+              ],
+              [
+                "kernel",
+                52971,
+                884808
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1842,
+                907370
+              ],
+              [
+                "memcpy",
+                1850,
+                907496
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1849,
+                907478
+              ],
+              [
+                "memcpy",
+                1851,
+                907502
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1863,
+                913611
+              ],
+              [
+                "memcpy",
+                1871,
+                913710
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1862,
+                913591
+              ],
+              [
+                "memcpy",
+                1869,
+                913683
+              ],
+              [
+                "memcpy",
+                1870,
+                913691
+              ],
+              [
+                "memcpy",
+                1877,
+                913782
+              ],
+              [
+                "memcpy",
+                1878,
+                913788
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 10,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                55360,
+                914092
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                55653,
+                920350
+              ],
+              [
+                "kernel",
+                55946,
+                926589
+              ],
+              [
+                "kernel",
+                56902,
+                943945
+              ],
+              [
+                "kernel",
+                57858,
+                961301
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1919,
+                983863
+              ],
+              [
+                "memcpy",
+                1927,
+                983989
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1926,
+                983971
+              ],
+              [
+                "memcpy",
+                1928,
+                983995
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1940,
+                990104
+              ],
+              [
+                "memcpy",
+                1948,
+                990203
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1939,
+                990084
+              ],
+              [
+                "memcpy",
+                1946,
+                990176
+              ],
+              [
+                "memcpy",
+                1947,
+                990184
+              ],
+              [
+                "memcpy",
+                1954,
+                990275
+              ],
+              [
+                "memcpy",
+                1955,
+                990281
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 11,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                60247,
+                990585
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                60540,
+                996843
+              ],
+              [
+                "kernel",
+                60833,
+                1003082
+              ],
+              [
+                "kernel",
+                61789,
+                1020438
+              ],
+              [
+                "kernel",
+                62745,
+                1037794
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1996,
+                1060356
+              ],
+              [
+                "memcpy",
+                2004,
+                1060482
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2003,
+                1060464
+              ],
+              [
+                "memcpy",
+                2005,
+                1060488
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2017,
+                1066597
+              ],
+              [
+                "memcpy",
+                2025,
+                1066696
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2016,
+                1066577
+              ],
+              [
+                "memcpy",
+                2023,
+                1066669
+              ],
+              [
+                "memcpy",
+                2024,
+                1066677
+              ],
+              [
+                "memcpy",
+                2031,
+                1066768
+              ],
+              [
+                "memcpy",
+                2032,
+                1066774
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 12,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                65134,
+                1067078
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                65427,
+                1073336
+              ],
+              [
+                "kernel",
+                65720,
+                1079575
+              ],
+              [
+                "kernel",
+                66676,
+                1096931
+              ],
+              [
+                "kernel",
+                67632,
+                1114287
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2073,
+                1136849
+              ],
+              [
+                "memcpy",
+                2081,
+                1136975
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2080,
+                1136957
+              ],
+              [
+                "memcpy",
+                2082,
+                1136981
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2094,
+                1143090
+              ],
+              [
+                "memcpy",
+                2102,
+                1143189
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2093,
+                1143070
+              ],
+              [
+                "memcpy",
+                2100,
+                1143162
+              ],
+              [
+                "memcpy",
+                2101,
+                1143170
+              ],
+              [
+                "memcpy",
+                2108,
+                1143261
+              ],
+              [
+                "memcpy",
+                2109,
+                1143267
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 13,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                70021,
+                1143571
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                70314,
+                1149829
+              ],
+              [
+                "kernel",
+                70607,
+                1156068
+              ],
+              [
+                "kernel",
+                71563,
+                1173424
+              ],
+              [
+                "kernel",
+                72519,
+                1190780
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2150,
+                1213342
+              ],
+              [
+                "memcpy",
+                2158,
+                1213468
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2157,
+                1213450
+              ],
+              [
+                "memcpy",
+                2159,
+                1213474
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2171,
+                1219583
+              ],
+              [
+                "memcpy",
+                2179,
+                1219682
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2170,
+                1219563
+              ],
+              [
+                "memcpy",
+                2177,
+                1219655
+              ],
+              [
+                "memcpy",
+                2178,
+                1219663
+              ],
+              [
+                "memcpy",
+                2185,
+                1219754
+              ],
+              [
+                "memcpy",
+                2186,
+                1219760
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 14,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                74908,
+                1220064
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                75201,
+                1226322
+              ],
+              [
+                "kernel",
+                75494,
+                1232561
+              ],
+              [
+                "kernel",
+                76450,
+                1249917
+              ],
+              [
+                "kernel",
+                77406,
+                1267273
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2227,
+                1289835
+              ],
+              [
+                "memcpy",
+                2235,
+                1289961
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2234,
+                1289943
+              ],
+              [
+                "memcpy",
+                2236,
+                1289967
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2248,
+                1296076
+              ],
+              [
+                "memcpy",
+                2256,
+                1296175
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2247,
+                1296056
+              ],
+              [
+                "memcpy",
+                2254,
+                1296148
+              ],
+              [
+                "memcpy",
+                2255,
+                1296156
+              ],
+              [
+                "memcpy",
+                2262,
+                1296247
+              ],
+              [
+                "memcpy",
+                2263,
+                1296253
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "job_uid": "f100eaff-3126-40a1-82ba-6f4bb61fb2d0",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/capture.nsys-rep",
+        "sha256": "079677056f06c65d634b270e0890cbaeb928c6211c07a086b9c81efd396bac78",
+        "bytes": 25150916
+      },
+      "sqlite_sha256": "046c2682f1cea06364d6518746bbeac7eb52f2d22d8a69bd22b0086b4baf8b7a",
+      "source_comparison": {
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": {
+          "historical": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": {
+          "historical": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": {
+          "historical": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": {
+          "historical": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": {
+          "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron/profiler/core020_capture.py",
+              "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py": {
+          "historical": "0238af74aee115f8fd43036e89fd02ef699dce891fe66ca3a1868f6ff383ee3f",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+              "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+            ]
+          ]
+        }
+      },
+      "original_refusal": "Fake residual policy source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "samples": [
+        {
+          "ordinal": 5,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                30925,
+                531646
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                31218,
+                537904
+              ],
+              [
+                "kernel",
+                31511,
+                544143
+              ],
+              [
+                "kernel",
+                32467,
+                561499
+              ],
+              [
+                "kernel",
+                33423,
+                578855
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1535,
+                601417
+              ],
+              [
+                "memcpy",
+                1543,
+                601543
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1542,
+                601525
+              ],
+              [
+                "memcpy",
+                1544,
+                601549
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1556,
+                607658
+              ],
+              [
+                "memcpy",
+                1564,
+                607757
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1555,
+                607638
+              ],
+              [
+                "memcpy",
+                1562,
+                607730
+              ],
+              [
+                "memcpy",
+                1563,
+                607738
+              ],
+              [
+                "memcpy",
+                1570,
+                607829
+              ],
+              [
+                "memcpy",
+                1571,
+                607835
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 6,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                35812,
+                608139
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                36105,
+                614397
+              ],
+              [
+                "kernel",
+                36398,
+                620636
+              ],
+              [
+                "kernel",
+                37354,
+                637992
+              ],
+              [
+                "kernel",
+                38310,
+                655348
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1612,
+                677910
+              ],
+              [
+                "memcpy",
+                1620,
+                678036
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1619,
+                678018
+              ],
+              [
+                "memcpy",
+                1621,
+                678042
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1633,
+                684151
+              ],
+              [
+                "memcpy",
+                1641,
+                684250
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1632,
+                684131
+              ],
+              [
+                "memcpy",
+                1639,
+                684223
+              ],
+              [
+                "memcpy",
+                1640,
+                684231
+              ],
+              [
+                "memcpy",
+                1647,
+                684322
+              ],
+              [
+                "memcpy",
+                1648,
+                684328
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 7,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                40699,
+                684632
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                40992,
+                690890
+              ],
+              [
+                "kernel",
+                41285,
+                697129
+              ],
+              [
+                "kernel",
+                42241,
+                714485
+              ],
+              [
+                "kernel",
+                43197,
+                731841
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1689,
+                754403
+              ],
+              [
+                "memcpy",
+                1697,
+                754529
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1696,
+                754511
+              ],
+              [
+                "memcpy",
+                1698,
+                754535
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1710,
+                760644
+              ],
+              [
+                "memcpy",
+                1718,
+                760743
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1709,
+                760624
+              ],
+              [
+                "memcpy",
+                1716,
+                760716
+              ],
+              [
+                "memcpy",
+                1717,
+                760724
+              ],
+              [
+                "memcpy",
+                1724,
+                760815
+              ],
+              [
+                "memcpy",
+                1725,
+                760821
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 8,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                45586,
+                761125
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                45879,
+                767383
+              ],
+              [
+                "kernel",
+                46172,
+                773622
+              ],
+              [
+                "kernel",
+                47128,
+                790978
+              ],
+              [
+                "kernel",
+                48084,
+                808334
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1766,
+                830896
+              ],
+              [
+                "memcpy",
+                1774,
+                831022
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1773,
+                831004
+              ],
+              [
+                "memcpy",
+                1775,
+                831028
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1787,
+                837137
+              ],
+              [
+                "memcpy",
+                1795,
+                837236
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1786,
+                837117
+              ],
+              [
+                "memcpy",
+                1793,
+                837209
+              ],
+              [
+                "memcpy",
+                1794,
+                837217
+              ],
+              [
+                "memcpy",
+                1801,
+                837308
+              ],
+              [
+                "memcpy",
+                1802,
+                837314
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 9,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                50473,
+                837618
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                50766,
+                843876
+              ],
+              [
+                "kernel",
+                51059,
+                850115
+              ],
+              [
+                "kernel",
+                52015,
+                867471
+              ],
+              [
+                "kernel",
+                52971,
+                884827
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1843,
+                907389
+              ],
+              [
+                "memcpy",
+                1851,
+                907515
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1850,
+                907497
+              ],
+              [
+                "memcpy",
+                1852,
+                907521
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1864,
+                913630
+              ],
+              [
+                "memcpy",
+                1872,
+                913729
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1863,
+                913610
+              ],
+              [
+                "memcpy",
+                1870,
+                913702
+              ],
+              [
+                "memcpy",
+                1871,
+                913710
+              ],
+              [
+                "memcpy",
+                1878,
+                913801
+              ],
+              [
+                "memcpy",
+                1879,
+                913807
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 10,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                55360,
+                914111
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                55653,
+                920369
+              ],
+              [
+                "kernel",
+                55946,
+                926608
+              ],
+              [
+                "kernel",
+                56902,
+                943964
+              ],
+              [
+                "kernel",
+                57858,
+                961320
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1920,
+                983882
+              ],
+              [
+                "memcpy",
+                1928,
+                984008
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1927,
+                983990
+              ],
+              [
+                "memcpy",
+                1929,
+                984014
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1941,
+                990123
+              ],
+              [
+                "memcpy",
+                1949,
+                990222
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1940,
+                990103
+              ],
+              [
+                "memcpy",
+                1947,
+                990195
+              ],
+              [
+                "memcpy",
+                1948,
+                990203
+              ],
+              [
+                "memcpy",
+                1955,
+                990294
+              ],
+              [
+                "memcpy",
+                1956,
+                990300
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 11,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                60247,
+                990604
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                60540,
+                996862
+              ],
+              [
+                "kernel",
+                60833,
+                1003101
+              ],
+              [
+                "kernel",
+                61789,
+                1020457
+              ],
+              [
+                "kernel",
+                62745,
+                1037813
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1997,
+                1060375
+              ],
+              [
+                "memcpy",
+                2005,
+                1060501
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2004,
+                1060483
+              ],
+              [
+                "memcpy",
+                2006,
+                1060507
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2018,
+                1066616
+              ],
+              [
+                "memcpy",
+                2026,
+                1066715
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2017,
+                1066596
+              ],
+              [
+                "memcpy",
+                2024,
+                1066688
+              ],
+              [
+                "memcpy",
+                2025,
+                1066696
+              ],
+              [
+                "memcpy",
+                2032,
+                1066787
+              ],
+              [
+                "memcpy",
+                2033,
+                1066793
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 12,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                65134,
+                1067097
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                65427,
+                1073355
+              ],
+              [
+                "kernel",
+                65720,
+                1079594
+              ],
+              [
+                "kernel",
+                66676,
+                1096950
+              ],
+              [
+                "kernel",
+                67632,
+                1114306
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2074,
+                1136868
+              ],
+              [
+                "memcpy",
+                2082,
+                1136994
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2081,
+                1136976
+              ],
+              [
+                "memcpy",
+                2083,
+                1137000
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2095,
+                1143109
+              ],
+              [
+                "memcpy",
+                2103,
+                1143208
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2094,
+                1143089
+              ],
+              [
+                "memcpy",
+                2101,
+                1143181
+              ],
+              [
+                "memcpy",
+                2102,
+                1143189
+              ],
+              [
+                "memcpy",
+                2109,
+                1143280
+              ],
+              [
+                "memcpy",
+                2110,
+                1143286
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 13,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                70021,
+                1143590
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                70314,
+                1149848
+              ],
+              [
+                "kernel",
+                70607,
+                1156087
+              ],
+              [
+                "kernel",
+                71563,
+                1173443
+              ],
+              [
+                "kernel",
+                72519,
+                1190799
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2151,
+                1213361
+              ],
+              [
+                "memcpy",
+                2159,
+                1213487
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2158,
+                1213469
+              ],
+              [
+                "memcpy",
+                2160,
+                1213493
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2172,
+                1219602
+              ],
+              [
+                "memcpy",
+                2180,
+                1219701
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2171,
+                1219582
+              ],
+              [
+                "memcpy",
+                2178,
+                1219674
+              ],
+              [
+                "memcpy",
+                2179,
+                1219682
+              ],
+              [
+                "memcpy",
+                2186,
+                1219773
+              ],
+              [
+                "memcpy",
+                2187,
+                1219779
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        },
+        {
+          "ordinal": 14,
+          "raw_unknown": {
+            "kernel": 5,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {},
+            "fake_loss_reporting_sum": {},
+            "fake_loss_reporting_div": {}
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                74908,
+                1220083
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                75201,
+                1226341
+              ],
+              [
+                "kernel",
+                75494,
+                1232580
+              ],
+              [
+                "kernel",
+                76450,
+                1249936
+              ],
+              [
+                "kernel",
+                77406,
+                1267292
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2228,
+                1289854
+              ],
+              [
+                "memcpy",
+                2236,
+                1289980
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2235,
+                1289962
+              ],
+              [
+                "memcpy",
+                2237,
+                1289986
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2249,
+                1296095
+              ],
+              [
+                "memcpy",
+                2257,
+                1296194
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2248,
+                1296075
+              ],
+              [
+                "memcpy",
+                2255,
+                1296167
+              ],
+              [
+                "memcpy",
+                2256,
+                1296175
+              ],
+              [
+                "memcpy",
+                2263,
+                1296266
+              ],
+              [
+                "memcpy",
+                2264,
+                1296272
+              ]
+            ],
+            "fake_loss_reporting_cat": [],
+            "fake_loss_reporting_sum": [],
+            "fake_loss_reporting_div": []
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "job_uid": "596d86ee-95b7-4a24-93bb-a208de72f15c",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/capture.nsys-rep",
+        "sha256": "7cd311e38b0f8f8fc0f06b87a91b0c570e1c316c49394985c0deb232d9cbf172",
+        "bytes": 26239294
+      },
+      "sqlite_sha256": "7bdb94e7fae0a0f49a149fda907c0ea4e9a1a9222330e61aca2c27c3a09b17dc",
+      "source_comparison": {
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": {
+          "historical": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": {
+          "historical": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": {
+          "historical": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": {
+          "historical": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": {
+          "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron/profiler/core020_capture.py",
+              "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py": {
+          "historical": "0238af74aee115f8fd43036e89fd02ef699dce891fe66ca3a1868f6ff383ee3f",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+              "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+            ]
+          ]
+        }
+      },
+      "original_refusal": "Fake residual policy source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "samples": [
+        {
+          "ordinal": 5,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                31640,
+                544808
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                31955,
+                551733
+              ],
+              [
+                "kernel",
+                32948,
+                569948
+              ],
+              [
+                "kernel",
+                33941,
+                588163
+              ],
+              [
+                "kernel",
+                34934,
+                606378
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1910,
+                618015
+              ],
+              [
+                "memcpy",
+                1918,
+                618141
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1917,
+                618123
+              ],
+              [
+                "memcpy",
+                1919,
+                618147
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1931,
+                624234
+              ],
+              [
+                "memcpy",
+                1939,
+                624333
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1930,
+                624214
+              ],
+              [
+                "memcpy",
+                1937,
+                624306
+              ],
+              [
+                "memcpy",
+                1938,
+                624314
+              ],
+              [
+                "memcpy",
+                1945,
+                624405
+              ],
+              [
+                "memcpy",
+                1946,
+                624411
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                36660,
+                624423
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                36661,
+                624437
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                36663,
+                624508
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 6,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                36669,
+                624865
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                36984,
+                631790
+              ],
+              [
+                "kernel",
+                37977,
+                650005
+              ],
+              [
+                "kernel",
+                38970,
+                668220
+              ],
+              [
+                "kernel",
+                39963,
+                686435
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2050,
+                698072
+              ],
+              [
+                "memcpy",
+                2058,
+                698198
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2057,
+                698180
+              ],
+              [
+                "memcpy",
+                2059,
+                698204
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2071,
+                704291
+              ],
+              [
+                "memcpy",
+                2079,
+                704390
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2070,
+                704271
+              ],
+              [
+                "memcpy",
+                2077,
+                704363
+              ],
+              [
+                "memcpy",
+                2078,
+                704371
+              ],
+              [
+                "memcpy",
+                2085,
+                704462
+              ],
+              [
+                "memcpy",
+                2086,
+                704468
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                41689,
+                704480
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                41690,
+                704494
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                41692,
+                704565
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 7,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                41698,
+                704922
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                42013,
+                711847
+              ],
+              [
+                "kernel",
+                43006,
+                730062
+              ],
+              [
+                "kernel",
+                43999,
+                748277
+              ],
+              [
+                "kernel",
+                44992,
+                766492
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2190,
+                778129
+              ],
+              [
+                "memcpy",
+                2198,
+                778255
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2197,
+                778237
+              ],
+              [
+                "memcpy",
+                2199,
+                778261
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2211,
+                784348
+              ],
+              [
+                "memcpy",
+                2219,
+                784447
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2210,
+                784328
+              ],
+              [
+                "memcpy",
+                2217,
+                784420
+              ],
+              [
+                "memcpy",
+                2218,
+                784428
+              ],
+              [
+                "memcpy",
+                2225,
+                784519
+              ],
+              [
+                "memcpy",
+                2226,
+                784525
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                46718,
+                784537
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                46719,
+                784551
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                46721,
+                784622
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 8,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                46727,
+                784979
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                47042,
+                791904
+              ],
+              [
+                "kernel",
+                48035,
+                810119
+              ],
+              [
+                "kernel",
+                49028,
+                828334
+              ],
+              [
+                "kernel",
+                50021,
+                846549
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2330,
+                858186
+              ],
+              [
+                "memcpy",
+                2338,
+                858312
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2337,
+                858294
+              ],
+              [
+                "memcpy",
+                2339,
+                858318
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2351,
+                864405
+              ],
+              [
+                "memcpy",
+                2359,
+                864504
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2350,
+                864385
+              ],
+              [
+                "memcpy",
+                2357,
+                864477
+              ],
+              [
+                "memcpy",
+                2358,
+                864485
+              ],
+              [
+                "memcpy",
+                2365,
+                864576
+              ],
+              [
+                "memcpy",
+                2366,
+                864582
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                51747,
+                864594
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                51748,
+                864608
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                51750,
+                864679
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 9,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                51756,
+                865036
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                52071,
+                871961
+              ],
+              [
+                "kernel",
+                53064,
+                890176
+              ],
+              [
+                "kernel",
+                54057,
+                908391
+              ],
+              [
+                "kernel",
+                55050,
+                926606
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2470,
+                938243
+              ],
+              [
+                "memcpy",
+                2478,
+                938369
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2477,
+                938351
+              ],
+              [
+                "memcpy",
+                2479,
+                938375
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2491,
+                944462
+              ],
+              [
+                "memcpy",
+                2499,
+                944561
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2490,
+                944442
+              ],
+              [
+                "memcpy",
+                2497,
+                944534
+              ],
+              [
+                "memcpy",
+                2498,
+                944542
+              ],
+              [
+                "memcpy",
+                2505,
+                944633
+              ],
+              [
+                "memcpy",
+                2506,
+                944639
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                56776,
+                944651
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                56777,
+                944665
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                56779,
+                944736
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 10,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                56785,
+                945093
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                57100,
+                952018
+              ],
+              [
+                "kernel",
+                58093,
+                970233
+              ],
+              [
+                "kernel",
+                59086,
+                988448
+              ],
+              [
+                "kernel",
+                60079,
+                1006663
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2610,
+                1018300
+              ],
+              [
+                "memcpy",
+                2618,
+                1018426
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2617,
+                1018408
+              ],
+              [
+                "memcpy",
+                2619,
+                1018432
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2631,
+                1024519
+              ],
+              [
+                "memcpy",
+                2639,
+                1024618
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2630,
+                1024499
+              ],
+              [
+                "memcpy",
+                2637,
+                1024591
+              ],
+              [
+                "memcpy",
+                2638,
+                1024599
+              ],
+              [
+                "memcpy",
+                2645,
+                1024690
+              ],
+              [
+                "memcpy",
+                2646,
+                1024696
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                61805,
+                1024708
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                61806,
+                1024722
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                61808,
+                1024793
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 11,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                61814,
+                1025150
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                62129,
+                1032075
+              ],
+              [
+                "kernel",
+                63122,
+                1050290
+              ],
+              [
+                "kernel",
+                64115,
+                1068505
+              ],
+              [
+                "kernel",
+                65108,
+                1086720
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2750,
+                1098357
+              ],
+              [
+                "memcpy",
+                2758,
+                1098483
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2757,
+                1098465
+              ],
+              [
+                "memcpy",
+                2759,
+                1098489
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2771,
+                1104576
+              ],
+              [
+                "memcpy",
+                2779,
+                1104675
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2770,
+                1104556
+              ],
+              [
+                "memcpy",
+                2777,
+                1104648
+              ],
+              [
+                "memcpy",
+                2778,
+                1104656
+              ],
+              [
+                "memcpy",
+                2785,
+                1104747
+              ],
+              [
+                "memcpy",
+                2786,
+                1104753
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                66834,
+                1104765
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                66835,
+                1104779
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                66837,
+                1104850
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 12,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                66843,
+                1105207
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                67158,
+                1112132
+              ],
+              [
+                "kernel",
+                68151,
+                1130347
+              ],
+              [
+                "kernel",
+                69144,
+                1148562
+              ],
+              [
+                "kernel",
+                70137,
+                1166777
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2890,
+                1178414
+              ],
+              [
+                "memcpy",
+                2898,
+                1178540
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2897,
+                1178522
+              ],
+              [
+                "memcpy",
+                2899,
+                1178546
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2911,
+                1184633
+              ],
+              [
+                "memcpy",
+                2919,
+                1184732
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2910,
+                1184613
+              ],
+              [
+                "memcpy",
+                2917,
+                1184705
+              ],
+              [
+                "memcpy",
+                2918,
+                1184713
+              ],
+              [
+                "memcpy",
+                2925,
+                1184804
+              ],
+              [
+                "memcpy",
+                2926,
+                1184810
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                71863,
+                1184822
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                71864,
+                1184836
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                71866,
+                1184907
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 13,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                71872,
+                1185264
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                72187,
+                1192189
+              ],
+              [
+                "kernel",
+                73180,
+                1210404
+              ],
+              [
+                "kernel",
+                74173,
+                1228619
+              ],
+              [
+                "kernel",
+                75166,
+                1246834
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3030,
+                1258471
+              ],
+              [
+                "memcpy",
+                3038,
+                1258597
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3037,
+                1258579
+              ],
+              [
+                "memcpy",
+                3039,
+                1258603
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3051,
+                1264690
+              ],
+              [
+                "memcpy",
+                3059,
+                1264789
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3050,
+                1264670
+              ],
+              [
+                "memcpy",
+                3057,
+                1264762
+              ],
+              [
+                "memcpy",
+                3058,
+                1264770
+              ],
+              [
+                "memcpy",
+                3065,
+                1264861
+              ],
+              [
+                "memcpy",
+                3066,
+                1264867
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                76892,
+                1264879
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                76893,
+                1264893
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                76895,
+                1264964
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 14,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                76901,
+                1265321
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                77216,
+                1272246
+              ],
+              [
+                "kernel",
+                78209,
+                1290461
+              ],
+              [
+                "kernel",
+                79202,
+                1308676
+              ],
+              [
+                "kernel",
+                80195,
+                1326891
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3170,
+                1338528
+              ],
+              [
+                "memcpy",
+                3178,
+                1338654
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3177,
+                1338636
+              ],
+              [
+                "memcpy",
+                3179,
+                1338660
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3191,
+                1344747
+              ],
+              [
+                "memcpy",
+                3199,
+                1344846
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3190,
+                1344727
+              ],
+              [
+                "memcpy",
+                3197,
+                1344819
+              ],
+              [
+                "memcpy",
+                3198,
+                1344827
+              ],
+              [
+                "memcpy",
+                3205,
+                1344918
+              ],
+              [
+                "memcpy",
+                3206,
+                1344924
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                81921,
+                1344936
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                81922,
+                1344950
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                81924,
+                1345021
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "job_uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/capture.nsys-rep",
+        "sha256": "8630040ade47c9639a87e3cb90e5145f6ce7cf5d30d8c379d6d1a398f71691bd",
+        "bytes": 26249335
+      },
+      "sqlite_sha256": "6dc20ef830e739163e74312dae84af3434d7af59bf9d2cfaf18d949f93e0de5c",
+      "source_comparison": {
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": {
+          "historical": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+              "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": {
+          "historical": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+              "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": {
+          "historical": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+              "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9"
+            ]
+          ]
+        },
+        "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": {
+          "historical": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+          "plan": [
+            [
+              "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+              "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py": {
+          "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron/profiler/core020_capture.py",
+              "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb"
+            ]
+          ]
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py": {
+          "historical": "0238af74aee115f8fd43036e89fd02ef699dce891fe66ca3a1868f6ff383ee3f",
+          "plan": [
+            [
+              "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+              "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+            ]
+          ]
+        }
+      },
+      "original_refusal": "Fake residual policy source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+      "samples": [
+        {
+          "ordinal": 5,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                31640,
+                544808
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                31955,
+                551733
+              ],
+              [
+                "kernel",
+                32948,
+                569948
+              ],
+              [
+                "kernel",
+                33941,
+                588163
+              ],
+              [
+                "kernel",
+                34934,
+                606378
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1910,
+                618015
+              ],
+              [
+                "memcpy",
+                1918,
+                618141
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1917,
+                618123
+              ],
+              [
+                "memcpy",
+                1919,
+                618147
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                1931,
+                624234
+              ],
+              [
+                "memcpy",
+                1939,
+                624333
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                1930,
+                624214
+              ],
+              [
+                "memcpy",
+                1937,
+                624306
+              ],
+              [
+                "memcpy",
+                1938,
+                624314
+              ],
+              [
+                "memcpy",
+                1945,
+                624405
+              ],
+              [
+                "memcpy",
+                1946,
+                624411
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                36660,
+                624423
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                36661,
+                624437
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                36663,
+                624508
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 6,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                36669,
+                624865
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                36984,
+                631790
+              ],
+              [
+                "kernel",
+                37977,
+                650005
+              ],
+              [
+                "kernel",
+                38970,
+                668220
+              ],
+              [
+                "kernel",
+                39963,
+                686435
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2050,
+                698072
+              ],
+              [
+                "memcpy",
+                2058,
+                698198
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2057,
+                698180
+              ],
+              [
+                "memcpy",
+                2059,
+                698204
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2071,
+                704291
+              ],
+              [
+                "memcpy",
+                2079,
+                704390
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2070,
+                704271
+              ],
+              [
+                "memcpy",
+                2077,
+                704363
+              ],
+              [
+                "memcpy",
+                2078,
+                704371
+              ],
+              [
+                "memcpy",
+                2085,
+                704462
+              ],
+              [
+                "memcpy",
+                2086,
+                704468
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                41689,
+                704480
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                41690,
+                704494
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                41692,
+                704565
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 7,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                41698,
+                704922
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                42013,
+                711847
+              ],
+              [
+                "kernel",
+                43006,
+                730062
+              ],
+              [
+                "kernel",
+                43999,
+                748277
+              ],
+              [
+                "kernel",
+                44992,
+                766492
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2190,
+                778129
+              ],
+              [
+                "memcpy",
+                2198,
+                778255
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2197,
+                778237
+              ],
+              [
+                "memcpy",
+                2199,
+                778261
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2211,
+                784348
+              ],
+              [
+                "memcpy",
+                2219,
+                784447
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2210,
+                784328
+              ],
+              [
+                "memcpy",
+                2217,
+                784420
+              ],
+              [
+                "memcpy",
+                2218,
+                784428
+              ],
+              [
+                "memcpy",
+                2225,
+                784519
+              ],
+              [
+                "memcpy",
+                2226,
+                784525
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                46718,
+                784537
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                46719,
+                784551
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                46721,
+                784622
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 8,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                46727,
+                784979
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                47042,
+                791904
+              ],
+              [
+                "kernel",
+                48035,
+                810119
+              ],
+              [
+                "kernel",
+                49028,
+                828334
+              ],
+              [
+                "kernel",
+                50021,
+                846549
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2330,
+                858186
+              ],
+              [
+                "memcpy",
+                2338,
+                858312
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2337,
+                858294
+              ],
+              [
+                "memcpy",
+                2339,
+                858318
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2351,
+                864405
+              ],
+              [
+                "memcpy",
+                2359,
+                864504
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2350,
+                864385
+              ],
+              [
+                "memcpy",
+                2357,
+                864477
+              ],
+              [
+                "memcpy",
+                2358,
+                864485
+              ],
+              [
+                "memcpy",
+                2365,
+                864576
+              ],
+              [
+                "memcpy",
+                2366,
+                864582
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                51747,
+                864594
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                51748,
+                864608
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                51750,
+                864679
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 9,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                51756,
+                865036
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                52071,
+                871961
+              ],
+              [
+                "kernel",
+                53064,
+                890176
+              ],
+              [
+                "kernel",
+                54057,
+                908391
+              ],
+              [
+                "kernel",
+                55050,
+                926606
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2470,
+                938243
+              ],
+              [
+                "memcpy",
+                2478,
+                938369
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2477,
+                938351
+              ],
+              [
+                "memcpy",
+                2479,
+                938375
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2491,
+                944462
+              ],
+              [
+                "memcpy",
+                2499,
+                944561
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2490,
+                944442
+              ],
+              [
+                "memcpy",
+                2497,
+                944534
+              ],
+              [
+                "memcpy",
+                2498,
+                944542
+              ],
+              [
+                "memcpy",
+                2505,
+                944633
+              ],
+              [
+                "memcpy",
+                2506,
+                944639
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                56776,
+                944651
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                56777,
+                944665
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                56779,
+                944736
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 10,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                56785,
+                945093
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                57100,
+                952018
+              ],
+              [
+                "kernel",
+                58093,
+                970233
+              ],
+              [
+                "kernel",
+                59086,
+                988448
+              ],
+              [
+                "kernel",
+                60079,
+                1006663
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2610,
+                1018300
+              ],
+              [
+                "memcpy",
+                2618,
+                1018426
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2617,
+                1018408
+              ],
+              [
+                "memcpy",
+                2619,
+                1018432
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2631,
+                1024519
+              ],
+              [
+                "memcpy",
+                2639,
+                1024618
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2630,
+                1024499
+              ],
+              [
+                "memcpy",
+                2637,
+                1024591
+              ],
+              [
+                "memcpy",
+                2638,
+                1024599
+              ],
+              [
+                "memcpy",
+                2645,
+                1024690
+              ],
+              [
+                "memcpy",
+                2646,
+                1024696
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                61805,
+                1024708
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                61806,
+                1024722
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                61808,
+                1024793
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 11,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                61814,
+                1025150
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                62129,
+                1032075
+              ],
+              [
+                "kernel",
+                63122,
+                1050290
+              ],
+              [
+                "kernel",
+                64115,
+                1068505
+              ],
+              [
+                "kernel",
+                65108,
+                1086720
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2750,
+                1098357
+              ],
+              [
+                "memcpy",
+                2758,
+                1098483
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2757,
+                1098465
+              ],
+              [
+                "memcpy",
+                2759,
+                1098489
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2771,
+                1104576
+              ],
+              [
+                "memcpy",
+                2779,
+                1104675
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2770,
+                1104556
+              ],
+              [
+                "memcpy",
+                2777,
+                1104648
+              ],
+              [
+                "memcpy",
+                2778,
+                1104656
+              ],
+              [
+                "memcpy",
+                2785,
+                1104747
+              ],
+              [
+                "memcpy",
+                2786,
+                1104753
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                66834,
+                1104765
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                66835,
+                1104779
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                66837,
+                1104850
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 12,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                66843,
+                1105207
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                67158,
+                1112132
+              ],
+              [
+                "kernel",
+                68151,
+                1130347
+              ],
+              [
+                "kernel",
+                69144,
+                1148562
+              ],
+              [
+                "kernel",
+                70137,
+                1166777
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2890,
+                1178414
+              ],
+              [
+                "memcpy",
+                2898,
+                1178540
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2897,
+                1178522
+              ],
+              [
+                "memcpy",
+                2899,
+                1178546
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                2911,
+                1184633
+              ],
+              [
+                "memcpy",
+                2919,
+                1184732
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                2910,
+                1184613
+              ],
+              [
+                "memcpy",
+                2917,
+                1184705
+              ],
+              [
+                "memcpy",
+                2918,
+                1184713
+              ],
+              [
+                "memcpy",
+                2925,
+                1184804
+              ],
+              [
+                "memcpy",
+                2926,
+                1184810
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                71863,
+                1184822
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                71864,
+                1184836
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                71866,
+                1184907
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 13,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                71872,
+                1185264
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                72187,
+                1192189
+              ],
+              [
+                "kernel",
+                73180,
+                1210404
+              ],
+              [
+                "kernel",
+                74173,
+                1228619
+              ],
+              [
+                "kernel",
+                75166,
+                1246834
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3030,
+                1258471
+              ],
+              [
+                "memcpy",
+                3038,
+                1258597
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3037,
+                1258579
+              ],
+              [
+                "memcpy",
+                3039,
+                1258603
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3051,
+                1264690
+              ],
+              [
+                "memcpy",
+                3059,
+                1264789
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3050,
+                1264670
+              ],
+              [
+                "memcpy",
+                3057,
+                1264762
+              ],
+              [
+                "memcpy",
+                3058,
+                1264770
+              ],
+              [
+                "memcpy",
+                3065,
+                1264861
+              ],
+              [
+                "memcpy",
+                3066,
+                1264867
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                76892,
+                1264879
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                76893,
+                1264893
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                76895,
+                1264964
+              ]
+            ]
+          }
+        },
+        {
+          "ordinal": 14,
+          "raw_unknown": {
+            "kernel": 8,
+            "memcpy": 11
+          },
+          "candidate_exact": true,
+          "matched_groups": {
+            "fake_token_initialization": {
+              "kernel": 1
+            },
+            "fake_token_accumulation": {
+              "kernel": 4
+            },
+            "fake_pre_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_pre_optimizer_scalar_read": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_construct": {
+              "memcpy": 2
+            },
+            "fake_post_optimizer_scalar_read": {
+              "memcpy": 5
+            },
+            "fake_loss_reporting_cat": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_sum": {
+              "kernel": 1
+            },
+            "fake_loss_reporting_div": {
+              "kernel": 1
+            }
+          },
+          "activities": {
+            "fake_token_initialization": [
+              [
+                "kernel",
+                76901,
+                1265321
+              ]
+            ],
+            "fake_token_accumulation": [
+              [
+                "kernel",
+                77216,
+                1272246
+              ],
+              [
+                "kernel",
+                78209,
+                1290461
+              ],
+              [
+                "kernel",
+                79202,
+                1308676
+              ],
+              [
+                "kernel",
+                80195,
+                1326891
+              ]
+            ],
+            "fake_pre_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3170,
+                1338528
+              ],
+              [
+                "memcpy",
+                3178,
+                1338654
+              ]
+            ],
+            "fake_pre_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3177,
+                1338636
+              ],
+              [
+                "memcpy",
+                3179,
+                1338660
+              ]
+            ],
+            "fake_post_optimizer_scalar_construct": [
+              [
+                "memcpy",
+                3191,
+                1344747
+              ],
+              [
+                "memcpy",
+                3199,
+                1344846
+              ]
+            ],
+            "fake_post_optimizer_scalar_read": [
+              [
+                "memcpy",
+                3190,
+                1344727
+              ],
+              [
+                "memcpy",
+                3197,
+                1344819
+              ],
+              [
+                "memcpy",
+                3198,
+                1344827
+              ],
+              [
+                "memcpy",
+                3205,
+                1344918
+              ],
+              [
+                "memcpy",
+                3206,
+                1344924
+              ]
+            ],
+            "fake_loss_reporting_cat": [
+              [
+                "kernel",
+                81921,
+                1344936
+              ]
+            ],
+            "fake_loss_reporting_sum": [
+              [
+                "kernel",
+                81922,
+                1344950
+              ]
+            ],
+            "fake_loss_reporting_div": [
+              [
+                "kernel",
+                81924,
+                1345021
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

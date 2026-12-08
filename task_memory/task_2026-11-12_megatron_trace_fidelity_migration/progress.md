@@ -10938,3 +10938,7 @@ Ticket 10: integrated Qwen prefix checks, scoped capture and a conservative read
 Ticket 09 in progress: the owner approved the published four-mode budget. The proposal and all five output paths were located. At 21:14 HKT the three existing peer watchers were Running; no second submission for those units.
 
 Ticket 09: Four-mode rank 0/rep 0 `exp-1208-211810-497309` UID `fc8c1579-9e65-4b69-bcc3-c50ab3357647` reached Running, one H800 confirmed by the worker; live admission 3+1/8. Source-bound attempt 0 only; 14 original readbacks and terminal clocks pending. See `phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_start.json`.
+
+Ticket 09 rank 1/strict verified: `exp-1208-205212-020761`, 15 steps, three reopened originals, exit 0/restart 0, 2119.0 container seconds, 8263829 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json`. Diagnostic observation only.
+
+Ticket 09: historical Dense fake residual file refused on source drift. With the current released sources and otherwise unchanged predicates, the four actual on_nvtx profiles matched 40/40 measured samples. The candidate and individual correlation IDs are archived; the fresh command-off nvtx control is pending. This registers no policy.
