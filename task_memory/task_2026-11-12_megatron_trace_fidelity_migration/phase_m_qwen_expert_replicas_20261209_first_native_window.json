@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-08T17:05:24.616739+00:00",
+  "case": "expert_replicas",
+  "job": "exp-1209-005844-642168",
+  "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "replica_uid": "e80e2f31-dcfb-4962-8ae5-5ad58ded2e17",
+  "node": "gpu-h800-0227.host.platform.shaipower.com",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-910d6314-983c-021b-3512-77f6ffafc71b)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-edadc341-4fd7-8605-30a7-889eb4b846a2)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-984b025e-e529-ef89-33df-8318131f9911)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-92a72853-4829-bed9-03b9-ca7e2aaacd08)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-d3f9c8f4-09ca-0924-04f3-b9b11af50252)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-07ea91ef-0e2e-84c4-0e84-b9ab04fd3256)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-3d3e8429-db0a-a85d-0193-0475e38a0803)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-e7bc2e49-bf8a-598d-108e-462f0b1333e2)"
+  ],
+  "plan": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+  "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+  "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+  "window": "repetition0_off",
+  "started_at": "2026-12-08T17:03:18.307610+00:00",
+  "finished_at": "2026-12-08T17:05:10.470597+00:00",
+  "original_ranks": [
+    {
+      "rank": 0,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank0.json",
+      "bytes": 10091,
+      "sha256": "53b5ab942dcf080b0176d477f3c199e7f80f3630f6691fde05c623dd69b6b7c5"
+    },
+    {
+      "rank": 1,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank1.json",
+      "bytes": 10088,
+      "sha256": "2cd67a8fd2eab99e4dd1d4f0738bf54746df4c8d80dd0ae027f7bccdbc1d8fbf"
+    },
+    {
+      "rank": 2,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank2.json",
+      "bytes": 10091,
+      "sha256": "336fdcdc990135fa1be7d6d9206fe39c0c2e826769968a723a876fecb638517b"
+    },
+    {
+      "rank": 3,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank3.json",
+      "bytes": 10090,
+      "sha256": "cf98cb9d45fa3a0d21d753f0fe78c84a780b992ee826e5f13b79dfd89b91b0b6"
+    },
+    {
+      "rank": 4,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank4.json",
+      "bytes": 10088,
+      "sha256": "d61898ee4720df6b4fb8ff8d58c9a91e4801fe2aa443c3e01512cee5725e86b1"
+    },
+    {
+      "rank": 5,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank5.json",
+      "bytes": 10091,
+      "sha256": "7b49f11124ad9aa0bbd5029f7c06d98ce3b18c873e8ed2d3722696e3913ab535"
+    },
+    {
+      "rank": 6,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank6.json",
+      "bytes": 10084,
+      "sha256": "b607d59a2e815008c12503330f371cf48bd7b875205a98d66a62ed8d06849310"
+    },
+    {
+      "rank": 7,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_off_samples/rank7.json",
+      "bytes": 10088,
+      "sha256": "5a0f6bebb1e04a7817634938c4b12a1f54da5e4f7051d255edf24fd44470f70c"
+    }
+  ],
+  "rank_steps": 120,
+  "measured_rank_steps": 80,
+  "corresponding_ordinal_maxima_ms": [
+    987.0508930180222,
+    966.4823079947382,
+    926.9961998797953,
+    882.7511260751635,
+    860.496181063354,
+    851.4851809013635,
+    859.4415739644319,
+    772.6755568291992,
+    723.1671600602567,
+    806.5967001020908
+  ],
+  "median_ms": 859.968877513893,
+  "full_plan_terminal_verified": false,
+  "numerical_accuracy": null
+}

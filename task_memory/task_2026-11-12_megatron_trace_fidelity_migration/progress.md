@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the running Expert allocation, eight worker devices and first native window. |
 | 2026-12-09 | Verified current Dense replay readiness and the independent CPU worker start. |
 | 2026-12-09 | Registered the source-specific Qwen Expert allocation after the Dense owner released. |
 | 2026-12-09 | Verified all four original Dense rank reports, same-UID release and whole-directory usage. |
@@ -11046,3 +11047,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 Expert: original Dense capture terminal proof exists. Verified live locked 0+8/8 and no blockers; registered only attempt 0 of the six-window native plan. See `resource_budget_target_qwen_expert_replicas_native_timing_20261208archive1native.json` and the 2026-12-09 Qwen intake report.
 
 09 Dense: replay readiness passed (110 tests, seven probes, all 1,726 sources observed). The independent 0-GPU, 16-CPU validator `exp-1209-005652-487213` / `652d540b-dccd-463f-a939-a53b3938b9d7` is Running on `cpu-0121`. The fit consumer still awaits its final four-rank qualification; no GPU fit was admitted.
+
+09 Qwen Expert: the actual 8-H800 owner `exp-1209-005844-642168` / `ef31152d-9814-42ba-8e96-316a32fcf87d` is Running on `gpu-h800-0227`. The worker saw eight distinct H800 devices; all eight original rank JSON files passed in the first of six native windows. 120 rank-steps, of which 80 measured, and ten original distributed maxima verified (median 859.969 ms). No final release, timing comparison or accuracy verdict yet.

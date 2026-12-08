@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-08T17:03:02.417699+00:00",
+  "fit_checkout": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-publication",
+  "actual_readiness": "9d4d891f5905f3f4a051f71b313865b9f7c5c9f7a74f4bb603257884792c0e97",
+  "native_uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+  "qualified_readiness": {
+    "source_count": 1726,
+    "pytest_node_count": 110,
+    "probe_count": 7,
+    "refrozen": [],
+    "unobserved": []
+  },
+  "qualification_owner": "exp-1209-005652-487213",
+  "qualification_report_exists": false,
+  "rank0_fit_refusal": "[Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208densecurrent1.json'",
+  "command": "prepare_target_dense_timing.prepare_plan(20261209densefit1, 0, integration_records)",
+  "job_created": false
+}
