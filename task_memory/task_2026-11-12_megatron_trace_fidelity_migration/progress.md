@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded strict success and peer UIDs, four-mode budget checks and Qwen backend attribution. |
 | 2026-12-08 | Distinguished local and remote rows in the two FC2 operands of the same expert bucket. |
 | 2026-12-08 | Registered the individually approved Dense rank 0 strict plan. |
 | 2026-12-08 | Prepared the exact Dense rank 0 strict proposal and verified the Qwen CPU hook attribution. |
@@ -10928,3 +10929,7 @@ Ticket 10 CPU backward milestone: pinned `schedules.backward_step` → CPU autog
 Ticket 10: EP 321 returns the 21 local rows of expert 15 and 19 local plus 217 remote rows of expert 10. Both are members of the same grouped FC2 wgrad and expert bucket 0. Two-process CPU Gloo and four actual TE dispatch paths verified the byte identities. The last native ready parameter, collective completion and cross-stream ordering still need a matching hardware trace. See `test_report_2026-12-08_qwen_fc2_exchange.md` (implementation `b19e2d0`).
 
 Ticket 09 rank 0/strict verified: `exp-1208-201041-270841`, 15 steps, three reopened originals, exit 0/restart 0, 2156.0 container seconds, 8400094 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json`. Diagnostic observation only.
+
+Ticket 09: `exp-1208-201041-270841` rank 0 independently verified and AGY reviewed. Added the raw/semantic digest distinction, PodScheduled interval and exact watchdog discrepancy. Each comparable peer has one active same-UID owner: rank1 `exp-1208-205212-020761`, rank2 `exp-1208-205423-484656`, rank3 `exp-1208-205636-335423`. Their running snapshots are in `validation_2026-12-08_phase_m/20261208_dense_strict_peers_running.json`. Terminal evidence remains pending for all three. The new one-rank `20261208host1modes0` four-mode proposal is prepared, independently reviewed and not registered or submitted. Prior two-mode fits give planning context only.
+
+Ticket 10: integrated Qwen prefix checks, scoped capture and a conservative reader. A known unrelated native H800 export refused the fixture; the recorded schema lacks usable event-instance attribution for flagged records. Native backend calls now have distinct scopes with actual Python group/tensor/option checks; controlled two-process CPU evidence and immutable C++/binary evidence are in the Qwen profile window report. No eight-GPU job, completed physical edge or formal numerical result. The independent event-observation design review produced no report; the earlier dual-expert review is partial.

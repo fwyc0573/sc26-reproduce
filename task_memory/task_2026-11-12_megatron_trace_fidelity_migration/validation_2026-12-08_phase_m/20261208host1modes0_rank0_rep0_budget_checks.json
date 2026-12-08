@@ -1,0 +1,34 @@
+{
+  "scope": "In-memory hypothetical budget only; no entry, reservation or launch.",
+  "original_formal_policy": 1,
+  "hypothetical_allocation_attempts": [
+    0
+  ],
+  "hypothetical_replacement": false,
+  "hypothetical_second_attempt": "Requested stage, unit or attempt is not explicitly approved",
+  "qualification_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+  "common_sources": 1763,
+  "new_sources": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/run_phase_m_allocation_measurement.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_dataloader_flags.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_timing_cases.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_work_audit.py",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_cpu_20261207flags1.json"
+  ],
+  "removed_sources": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron-sim-engine/tools/benchmarking/scaling_calculate/comp_comm_analysis.csv",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/megatron-sim-engine/tools/benchmarking/scaling_calculate/training_metrics_20250821_043941.csv",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/run_target_dense_preparation.py"
+  ],
+  "changed_common_sources": [],
+  "fresh_qualification_release_asserted": false,
+  "missing_residual": [
+    "fake"
+  ],
+  "formal_eligible": false
+}

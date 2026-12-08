@@ -1,0 +1,179 @@
+[
+  {
+    "rank": 1,
+    "first_observed_running": "2026-12-08T12:52:25.465782+00:00",
+    "sample": {
+      "at": "2026-12-08T13:01:13.826143+00:00",
+      "name": "exp-1208-205212-020761",
+      "uid": "544691eb-e795-4723-87bf-1818327e9f7f",
+      "phase": "Running",
+      "creator": "i-fengyicheng",
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "group": "codesign",
+      "replicas": [
+        {
+          "name": "exp-1208-205212-020761-cfcd2084",
+          "uid": "c141282a-cfa2-4ce1-aacf-5e6751001a8d",
+          "node": "gpu-h800-0235.host.platform.shaipower.com",
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-08T12:52:16Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://40b837abe517246fa98a90f081c1829070065a2a601a4224c9de1bc81bf3d255",
+              "started": true
+            }
+          ]
+        }
+      ],
+      "storage": {
+        "total": 1525,
+        "files": 1,
+        "absent": false
+      }
+    },
+    "canonical_plan": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+    "plan_file_sha256": "2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9",
+    "terminal_verified": false
+  },
+  {
+    "rank": 2,
+    "first_observed_running": "2026-12-08T12:54:50.305905+00:00",
+    "sample": {
+      "at": "2026-12-08T13:01:22.815642+00:00",
+      "name": "exp-1208-205423-484656",
+      "uid": "67afa166-7e8d-4d8d-bdf0-fcfd314608b8",
+      "phase": "Running",
+      "creator": "i-fengyicheng",
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "group": "codesign",
+      "replicas": [
+        {
+          "name": "exp-1208-205423-484656-cfcd2084",
+          "uid": "65ff6e3d-cd4f-4807-8d26-e9924e768096",
+          "node": "gpu-h800-0582.host.platform.shaipower.com",
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-08T12:54:37Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://87dab29a8afbea069e9d01997fafb756ecda8d77728e958f6a737a6ef775fc4a",
+              "started": true
+            }
+          ]
+        }
+      ],
+      "storage": {
+        "total": 19140,
+        "files": 1,
+        "absent": false
+      }
+    },
+    "canonical_plan": "b6d4457f47754e3fb31e05bcfc68c5c254af26bcd83ebafbcedb69b835cf0dc8",
+    "plan_file_sha256": "c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96",
+    "terminal_verified": false
+  },
+  {
+    "rank": 3,
+    "first_observed_running": "2026-12-08T12:57:02.568819+00:00",
+    "sample": {
+      "at": "2026-12-08T13:01:14.021009+00:00",
+      "name": "exp-1208-205636-335423",
+      "uid": "eb78163b-e96a-4245-a481-12c3550fa1e7",
+      "phase": "Running",
+      "creator": "i-fengyicheng",
+      "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        },
+        "requests": {
+          "cpu": "8",
+          "memory": "125Gi",
+          "nvidia.com/gpu": "1"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "group": "codesign",
+      "replicas": [
+        {
+          "name": "exp-1208-205636-335423-cfcd2084",
+          "uid": "f3b37b0c-07cb-49c0-97c2-ff2abebc36d6",
+          "node": "gpu-h800-0157.host.platform.shaipower.com",
+          "phase": "Running",
+          "containers": [
+            {
+              "name": "default",
+              "state": {
+                "running": {
+                  "startedAt": "2026-12-08T12:56:52Z"
+                }
+              },
+              "lastState": {},
+              "ready": true,
+              "restartCount": 0,
+              "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+              "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+              "containerID": "containerd://9e3c5a856178957a13ad1ea012ebedaa005da5356bd488917a9d786f1160e867",
+              "started": true
+            }
+          ]
+        }
+      ],
+      "storage": {
+        "total": 1320,
+        "files": 1,
+        "absent": false
+      }
+    },
+    "canonical_plan": "78439f30a86f473359462d8a8e3da8253f0eb54fdc82df3bcdf35238db6cd23d",
+    "plan_file_sha256": "2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273",
+    "terminal_verified": false
+  }
+]

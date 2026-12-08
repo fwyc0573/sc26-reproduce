@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recomputed receipt digests and distinct host, container and scheduled intervals. |
 | 2026-12-08 | Registered and submitted the exact rank 0 plan; checked placement and prepared the other comparable rank plans. |
 
 Rank 0 has started. Its terminal, child verdict, three original artifacts, validation summary and journal must all agree before calling this a successful observation. No formal time bound or numerical acceptance follows from a start.
@@ -38,3 +39,7 @@ bash "$E/verify-after.bash"
 | `audit` | 8246555 | `e2fd6592f62fda9cc013e2d88f6f1177422ec1d64cd9b2c64ab3bf67560ca51d` |
 
 Container 2156.000 s; worker entry through final summary 2155.262549 s; container window minus worker 0.737451 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.233190 s; plan_and_owner_check 4.535031 s; publication 0.002024 s; worker_preflight 0.315010 s; publication 0.001767 s; child 2148.338169 s; validation 0.293703 s; publication 0.002398 s; publication 0.001888 s; source_recheck 0.827304 s; publication 0.002278 s. Gaps within the worker: 0.709786 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2152.172 s; container-based usage 35.933 GPU-min and 287.467 CPU-core-min. The complete directory contained 3 files, 8400094 logical bytes at final read; maximum sampled size 141759 bytes. No matched native step, formal bound or accuracy result.
+
+AGY success-milestone review `dense-rank0-strict` returned exit 0; stdout 26298 bytes, preserved at `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-peers/dense-rank0-strict.review`. A nonempty review still requires executor verification of cited findings. No implied independent acceptance.
+
+Post-review readback: frozen `canonical_sha256` and `_summary_digest` plus SHA-256 of the stored plan/business/submission/summary bytes; original receipts and PodScheduled timestamp. See `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_receipt_clocks.json`. PASS: 192 s scheduled before container start, 2,348 s scheduled through finish, watchdog 3.8275613 s shorter than the container interval. `receipt_evidence.evidence(plan, submission, business, validation_summary, verified)` in `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-peers/receipt_evidence.py`; same subsequent peer check registered in their independent `verify.py`. No historical receipt rewritten.

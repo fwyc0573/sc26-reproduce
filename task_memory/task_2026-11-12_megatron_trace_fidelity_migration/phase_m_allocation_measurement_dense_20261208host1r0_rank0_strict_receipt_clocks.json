@@ -1,0 +1,18 @@
+{
+  "rank": 0,
+  "uid": "1aed0f14-7d65-426b-8871-c137ee4853e3",
+  "job": "exp-1208-201041-270841",
+  "plan_file_sha256": "688e61fe3e48f0af343da653fab6d9c6e91b3216a4e85bd61dd39122b902a8cc",
+  "plan_canonical_sha256": "6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a",
+  "business_file_sha256": "27e69c4fbd6103d8183f51a37919594f0b1b881b33de40503e080c0b458b3522",
+  "submission_file_sha256": "02a136686477351dc0c1d973a92a1da864124435619153508e25a713f898e9e5",
+  "summary_file_sha256": "ba1e16d456f08c2b3dd9a10b0291a481cab3d82c8a599d538fa6e4548afe55ca",
+  "summary_canonical_sha256": "a1a86aa2cb67392d9a1e5a37c052944f20de41ddee06c145819872712abd0c32",
+  "pod_scheduled_at": "2026-12-08T12:10:43Z",
+  "scheduled_to_container_start_seconds": 192.0,
+  "scheduled_to_container_finish_seconds": 2348.0,
+  "observed_running_seconds": 2152.1724387407303,
+  "container_seconds": 2156.0,
+  "container_minus_watchdog_seconds": 3.8275612592697144,
+  "note": "Observed clock intervals only. None is a conservative allocation bound or an exact billing interval."
+}

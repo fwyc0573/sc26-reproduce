@@ -76,7 +76,8 @@
   },
   "before_submission": [
     "Obtain authorization for this diagnostic. Rebuild the identical plan, verify released qualification/readiness and live inputs; recheck vacancy, capacity and lack of prior submission.",
-    "Bind the exact plan to one staged budget and confirm resource serialization; start the whole-marker and owner monitor before spawn."
+    "Bind the exact plan to one staged budget and confirm resource serialization; start the whole-marker and owner monitor before spawn.",
+    "Use replacement_authorized=false, attempts=[0], max_submission_count=1; independently reject attempt 1. Inherited allocation policy does not grant a second submission."
   ],
   "required_originals": {
     "off": [
@@ -111,5 +112,6 @@
   "formal_bound": null,
   "matched_native": null,
   "formal_accuracy_passed": false,
-  "job_created": false
+  "job_created": false,
+  "formal_exclusion": "The replay fake residual policy is missing and the configuration does not assert a fresh formal qualification release. This diagnostic may not be promoted retroactively."
 }

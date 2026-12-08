@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified Dense rank 0 strict, recorded peer execution and separated the four-mode spending request. |
 | 2026-12-08 | Four Dense fits and the current-source ten-sample simulator preparation passed. |
 | 2026-12-08 | Verified the first current-source Dense rank fit. |
 | 2026-12-08 | Independent Dense CPU release and real consumer inputs are complete; timing remains open. |
@@ -82,3 +83,5 @@ The new readiness (110 tests, seven probes) is published. The 1,902-source quali
 Dense replacement marker `20261208host1fitb`: rank 0 preparation passed both current capture modes, all seven original file hashes and both resource clocks in `target_dense_fit_verification_20261208host1fitb_rank0.json`. Ranks 1–3 and the actual four-rank ten-sample CPU admission are still needed. Ticket 09 formal criteria remain unchanged and open.
 
 The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5+10 capture modes, 28 original capture digests) and the mounted zero-GPU simulator admission `exp-1208-182355-037540`. Native `source_paths` and `prerequisites` reopened the published preparation. All ten actual-capture ordinals 5–14 were simulated once; no native step reference is present. Formal accuracy, Ticket 09 completion, the Qwen physical probe, MG and Phase C remain open. This closes the Dense capture/simulator-preparation prerequisite only.
+
+Dense strict rank 0 `20261208host1r0` verified 15/15 steps, three native originals, same UID, exit 0. Peers 1–3 were separately registered and each has an actual running job. `20261208host1modes0` (rank 0, repetition 0, four modes) has CPU preparation and a separate one-attempt spending proposal only. The confirmed strict and spent two-mode budgets do not cover it. No formal elapsed bounds, matched-native samples or accuracy cells were accepted.

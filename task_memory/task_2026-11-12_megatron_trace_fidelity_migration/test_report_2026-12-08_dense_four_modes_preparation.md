@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Verified the single-attempt constraint and exact historical source-set difference after review. |
 | 2026-12-08 | Reopened the source-bound plan, inputs, prior measured fit and two dry-run receipts. |
 
 The frozen executor prepared `off`, `on`, `nvtx`, `on_nvtx`, 15 steps per mode. This is a proposal for **one** rank and repetition. No platform submission or budget registration took place. The plan, proposed cap and individual evidence files carry marker `20261208host1modes0`.
@@ -27,3 +28,5 @@ bash "$L" "$B/mount.py"
 ```
 
 The proposed cap is 105 GPU-min, 840 CPU-core-min, 16 GiB across the exclusive directory, one attempt. A fresh live admission and the new four-mode spending decision are required. A successful run would supply one observed duration; it cannot establish 16 conservative per-unit bounds or the matched native numerical gates. Machine results: `validation_2026-12-08_phase_m/20261208host1modes0_rank0_rep0_{local,sdk,mount}.json`.
+
+Post-review: `PYTHONPATH="$F/tests/integration/megatron_fidelity" python3 -B "$B/decision-check.py"` (with `T` exported to the delivery task directory, `F` the frozen executor). An in-memory one-attempt policy rejected attempt 1 while the production registry remained unmodified. Reopened qualification SHA, listed all file-set differences (10 added, 3 removed, all 1,763 common hashes equal), checked `fake` residual policy is absent and `fresh_qualification_release_asserted=false`. Full evidence in `validation_2026-12-08_phase_m/20261208host1modes0_rank0_rep0_budget_checks.json`.
