@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Applied existing comparable-budget approval to the four-H800 matched Dense native measurement. |
 | 2026-12-08 | Recorded the single-H800 CUDA diagnostic decision. |
 | 2026-12-08 | Recorded approval for the published four-mode unit and comparable decisions. |
 | 2026-12-08 | Recorded the owner’s standing approval for comparable strict diagnostics. |
@@ -1118,3 +1119,9 @@ Proceed with the reviewed four-mode Dense rank 0/rep 0 proposal and comparable p
 > continue
 
 Apply those standing decisions to the published `20261208events1` diagnostic: one attempt, one H800/codesign, 8 CPU, 128000 MiB, 10 minutes from first observed Running, 10 GPU-minutes, 80 CPU-core-minutes and 256 MiB across the exclusive cloud directory. No replacement or eight-rank Qwen observation is authorized by this decision. AGY supplied no verdict; executor checks and their limits are recorded in the decision evidence.
+
+## [Original Request] Matched Dense native timing — 2026-12-08
+
+> 类型决策都采纳无需提问，继续
+
+`20261208host1matched`: spend once for four H800/codesign, 32 CPU, 256000 MiB, 45 minutes after first observed Running, 180 GPU-min, 1440 CPU-core-min and 4 GiB across the exclusive directory. Only attempt 0; no replacement. Limit and provenance checks are recorded in the decision. This yields the native side only.

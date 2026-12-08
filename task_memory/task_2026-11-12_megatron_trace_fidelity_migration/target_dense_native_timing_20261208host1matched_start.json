@@ -1,0 +1,74 @@
+{
+  "job": "exp-1208-220100-730966",
+  "uid": "49e8d510-bb75-480b-8472-418a417879c6",
+  "admission": {
+    "at": "2026-12-08T14:00:07.547619+00:00",
+    "cloud": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "attempt_1_refused": true,
+    "plan": "4475a810b0a533947d29f475c917d9c77783b55bdd978fb9c43164140254d7c9",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 4,
+      "aggregate_task_gpu": 5,
+      "blockers": []
+    },
+    "approval": "65c89ad83a081c319ed39361d2eb8c8d36e9e7efced19afd98dbe6ec7fcc6c92"
+  },
+  "observed": {
+    "at": "2026-12-08T14:01:13.993902+00:00",
+    "name": "exp-1208-220100-730966",
+    "uid": "49e8d510-bb75-480b-8472-418a417879c6",
+    "phase": "Running",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "32",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "4"
+      },
+      "requests": {
+        "cpu": "32",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "4"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1208-220100-730966-cfcd2084",
+        "uid": "028505f3-f7f7-4911-8f23-f6f70394d833",
+        "node": "gpu-h800-0072.host.platform.shaipower.com",
+        "phase": "Running",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T14:01:10Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://3a90c581a41e0f0b803b8a550db73c35b379a7b0a8f3c4c1f637fbc205f5cf6a",
+            "started": true
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": false
+    }
+  },
+  "scope": "Start only; terminal and six window readbacks pending."
+}

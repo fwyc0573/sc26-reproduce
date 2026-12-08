@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-08T13:58:51.180128+00:00",
+  "decision": "Execute attempt 0 under standing owner approval, conditional on live admission.",
+  "canonical_plan_sha256": "4475a810b0a533947d29f475c917d9c77783b55bdd978fb9c43164140254d7c9",
+  "reviewed_candidate": "ee589bdbb5c82841ac0a676e6da4482087fa7852f61ca8fef4c40880de83acd2",
+  "agy": {
+    "exit": 124,
+    "stdout_bytes": 0,
+    "stderr": "error: interrupted",
+    "verdict": null,
+    "resubmitted": false
+  },
+  "resources": {
+    "max_running_minutes": 45,
+    "max_gpu_minutes": 180,
+    "max_cpu_core_minutes": 1440,
+    "max_cloud_bytes": 4294967296
+  },
+  "verified_source_count": 1832,
+  "reopened_cloud_inputs": 38,
+  "changed_from_review": [
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_timing_admission.py"
+  ],
+  "limits": "No AGY verdict. No measured upper bound. Polls can miss a higher peak; stop checks current UID before calling the personal name-based tool, not an atomic API UID precondition. Native side only."
+}

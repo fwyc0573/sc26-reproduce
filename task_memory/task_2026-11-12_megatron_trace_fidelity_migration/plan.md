@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Activated the single matched Dense native timing attempt. |
 | 2026-12-08 | Bound the profiler capability test to one physical CUDA sample. |
 | 2026-12-08 | Activated the single approved four-mode measurement. |
 | 2026-12-08 | Recorded the four-mode decision boundary and the narrowed Qwen physical evidence requirement. |
@@ -836,3 +837,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: The owner has now approved rank 0/rep 0. Rebuild and verify the reviewed proposal, register attempt 0 only, verify current inputs, admission and serialization, start the independent monitor, then submit once. Verify the four mode-specific predicates, 14 original artifacts, terminal UID, storage and independent clocks. Run independently of the three strict peers and Ticket 10.
 
 10: `20261208events1`: register attempt 0 → check personal SDK, live accounting, exact sources, mounts and vacant paths → single H800 capture → reopen both immutable originals and export with pinned Nsight → evaluate flagged record, foreign-thread overwrite, missing edge and same stream. Preserve unknown on ambiguity. No automatic eight-rank promotion. 09 continues independently.
+
+09: Register the final bound source, recheck live admission and vacancy, execute the six native windows, verify the same terminal UID and all original files, and recompute 60 corresponding rank maxima. In parallel continue the existing four-mode observation and prepare Ticket 10 without occupying eight GPUs.
