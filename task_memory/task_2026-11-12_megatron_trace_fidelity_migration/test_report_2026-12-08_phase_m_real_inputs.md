@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Verified case-specific matrix input selection on all 16 Qwen ranks. |
 | 2026-12-08 | Verified current CPU readiness, exact live-owner reads and before/after native SDK preparations. |
@@ -133,3 +134,36 @@ Host Python 3.12.13, Torch 2.11.0+cu130, CUDA hidden, OMP threads 1. `X=/data/yc
 CPU matrix rank-input regression: from `phase-m-qwen-operand-provenance` at `1f19c8a`, `PYTHONPATH=$PWD/tests/integration/megatron_fidelity python3 -B $X/matrix-inputs.py red` reproduced `KeyError: ranks` for the November Expert and TP business files. The Expert file includes both commands; selecting the first command without the case identity would therefore be unsound. After the fix, the equivalent `green` run verified 16/16 audit paths/digests and qualified snapshots, with 96 real timed command descriptions per case. The harness isolates allocation, readiness and timing release; no numerical result follows. Its first green assertion overcounted the separate strict unit as a timed command; corrected to 3 repetitions × 4 timed modes × 8 ranks. The three existing overlap matrix tests passed (`python -B -m pytest -q --noconftest -p no:cacheprovider tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k 'qwen_overlap_matrix_routes or overlap_matrix_uses_published or prepare_qwen_overlap_matrix'`).
 
 Current Qwen snapshot qualification now binds the full file SHA-256 after model, optimizer, RNG and scheduler reconstruction; matrix intake refuses any differing digest. `$X/check-snapshot.py $X/snapshot-proof` with target Python 3.12.13 passed a real Torch mmap checkpoint and rejected a one-byte same-size/same-mtime mutation. `pytest -q --noconftest --import-mode=importlib -p no:cacheprovider tests/unit_tests/profiler/test_target_qwen_operands.py` passed 25/25. The two new qualification plans use actual native inputs and the independent Dense/Qwen CPU release executor, with explicit archival provenance; the old live-native submitter remains unchanged. `$X/prepare-archived.py CASE` independently checked original and subsequent producer digests, UIDs, rank manifest paths, all 1,652 target pins, full workload arguments and the exact ring input where required. `bash $X/env-cpu.bash $X/cpu-job.py CASE preview` checked the actual personal SDK, live accounting, one zero-GPU replica, 16 CPUs/64000 MiB, the image, the cloud mount and exclusive cloud vacancy for each case. Prospective plan inputs: 1,718 Expert and 1,717 TP; no release follows from these checks. The prior CPU reconstructions took 5,898.7 and 7,811.9 seconds; these are observed times, not caps.
+
+## Independent Qwen operand intake and actual replay CPU receipt
+
+December 8, 2026 (HKT). Execution checkout `phase-m-qwen-operand-provenance`, isolated reader `phase-m-qwen-operand-intake`, integrated reader `trace-fidelity-cp2-consolidation`, under `/data/ycfeng/sc26-reproduce/.worktrees/`. `X=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs`; `D=tests/integration/megatron_fidelity`; `PY=/data/ycfeng/envs/megatron-core020-cu130/bin/python` (3.12.13); torch 2.11.0+cu130. Original source paths, input digests, per-rank identity and drift lists are in `phase_m_qwen_archived_20261208_cpu_intake.json`. No native/fake timing or new GPU was used by these checks.
+
+| Check and passing condition | Actual | Verdict |
+| --- | --- | --- |
+| Real shared suite: all frozen nodes/probes pass, sources match | 110/110 nodes, 7/7 probes, 1,726 observed pins, no changes | PASS |
+| Current replay: real Gloo and separate metadata inventory | 2 ranks × 2 steps, 40 exact boundaries, 8 mappings / 12 native linears; 16 scenarios, 88 native / 80 captured calls | PASS (CPU only) |
+| Real intake: one correct command and all rank audit/snapshot identifiers | Expert 8/8; TP 8/8; 14 refused cases across both real readers including cross-case, promotion, unfinished CPU owner, alternate report and tampered CPU evidence | PASS |
+| Isolation of historic timing and exact published CPU readiness | Both original matched releases fail current `cmd.py`; a whitespace-only change to the registered CPU receipt is rejected | PASS |
+| Worker-readable archive dependencies, including native policy | 1,837 Expert, 1,836 TP readable in integration. 48 additional static module paths refrozen in integration, zero unobserved; real shared/probe execution sources match across checkouts | PASS |
+| Backward compatibility | 68 diagnostic tests; 29 neighboring overlap tests; 14 targeted diagnostics rechecked with the integration checkout’s independent source-owner changes. The synthetic diagnostic owner uses a dedicated fixture marker for the conventional live release path | PASS |
+| Current independently issued CPU owners | Expert `exp-1208-225012-539869`, TP `exp-1208-225011-939566`; two different UIDs/nodes, each 0 GPU / 16 CPU / 64000 MiB and no restarts, Running at 22:55 HKT | Terminal acceptance pending |
+
+Commands (from the stated checkout; `PYTHONPATH=$PWD/$D`, no `.pyc` writes):
+
+```bash
+systemd-run --user --scope -p MemoryMax=30G timeout 480s "$PY" -B "$D/dense_cpu_readiness.py" --case dense --output-directory "$X/current-shared-readiness"
+"$PY" -B "$D/probe_target_parallel_metadata.py" --target-source /data/ycfeng/tmp/megatron-target-685fb8b --output-directory "$X/replay-meta" --report "$X/replay-meta.json"
+"$PY" -B "$X/publish-qwen-readiness.py"
+"$PY" -Bu "$X/intake-check.py"
+"$PY" -Bu "$X/receipt-selection.py"
+"$PY" -B -m pytest -q tests/unit_tests/profiler/test_phase_m_allocation_measurement.py --basetemp="$X/intake-diagnostic-tests"
+"$PY" -B -m pytest --noconftest -q tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k 'prepare_qwen_overlap_matrix or qwen_overlap_matrix_routes or qwen_overlap_prerequisites_refuse_incomplete_evidence' --basetemp="$X/intake-neighbor-tests"
+"$PY" -Bu "$X/historical-timing-cost.py"
+```
+
+Preparation originally passed pytest package files to the flat-module import checker and then misread a drift-only return as a tuple. The publisher was corrected locally; it now validates the nested package suite with its own reader, independently verifies the flat replay closure and writes one exclusive receipt. Neither production import validation nor the CPU worker inputs were weakened. The 1,717 top-level pins include the Qwen probes and static dependencies; the 1,726 nested suite pins describe a different inventory. Receipt SHA256 `e2c5c6e3ea0b6a4e5c8f6c732d6ec2d4dd72292c9444ea835ff3ef7cae3ab4d7`.
+
+Cost observations only: archived six-window Expert ran 2,067 s, directory 4,549,039,510 bytes / 154 files; TP ran 2,378 s, 5,938,282,411 bytes / 154 files. Both original release/plan/business hashes and 720 rank-steps each matched. Both proposed destinations were absent at inspection. Neither old result qualifies as current pricing, a duration bound, an accepted current residual policy or a new budget. `cpu_start.json` and `cpu_running.json` (both prefixed `phase_m_qwen_archived_20261208_`) are immutable platform observations. Post-run checks use `$X/await-qualified.py` and `$X/read-qualified-originals.py`; by design they require an actual final owner and do not create jobs.
+
+The matched-timing reader also requires the native plan and its owner to carry the same fresh qualification UID, report SHA, archival provenance and training arguments used by replay. Both genuine November six-window submissions were refused by this content check independently of their stale `cmd.py` (`$X/matched-identity.log`). Positive end-to-end verification needs a real fresh release.

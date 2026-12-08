@@ -1,0 +1,75 @@
+{
+  "observations": [
+    {
+      "at": "2026-12-08T14:52:20.402097+00:00",
+      "case": "expert_replicas",
+      "name": "exp-1208-225012-539869",
+      "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "resources": {
+        "limits": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        },
+        "requests": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "mounts_verified": true,
+      "plan_sha256": "bf5d1b21401bad28e76381b33f36e6811131885e676d1da8e87ac53660161ef3",
+      "replicas": [
+        {
+          "name": "exp-1208-225012-539869-cfcd2084",
+          "uid": "036a2596-2849-4536-8402-18b2d4eda5a0",
+          "phase": "Starting",
+          "node": "cpu-0123.host.platform.shaipower.com",
+          "restart_counts": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-08T14:52:20.336195+00:00",
+      "case": "tensor_parallel",
+      "name": "exp-1208-225011-939566",
+      "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "creator": "i-fengyicheng",
+      "phase": "Starting",
+      "resources": {
+        "limits": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        },
+        "requests": {
+          "cpu": "16",
+          "memory": "64000Mi",
+          "nvidia.com/gpu": "0"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "mounts_verified": true,
+      "plan_sha256": "2784cb72e274c55fe1944e630b2785a1f341af0923fa6278e3c300e3ab26c2ba",
+      "replicas": [
+        {
+          "name": "exp-1208-225011-939566-cfcd2084",
+          "uid": "311021ae-00a1-484b-9fcb-578446c21e0f",
+          "phase": "Starting",
+          "node": "cpu-0128.host.platform.basemind.com",
+          "restart_counts": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "terminal_release_asserted": false
+}

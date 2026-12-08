@@ -117,6 +117,14 @@ def operand_sources(case, root, files):
         paths.update(Path(__file__).with_name(name) for name in timing.DENSE_RECONSTRUCTION_MODULES)
         evidence = {"harness_source_drift": {"native_submission": native_drift, "readiness": ready_evidence}}
     else:
+        import qwen_operand_archive as archive
+        if archive.registered(case):
+            paths.update(archive.source_paths(case, root, files))
+            evidence = timing.prerequisites(paths, case, root)
+            evidence.update(qualification_report=ref(files['qualification']),
+                            original_qualification_owner=ref(files['qualification_submission']),
+                            fresh_qualification_release_asserted=True)
+            return paths, evidence, docs, native_directory
         evidence = timing.prerequisites(paths, case, root)
     # A new CPU report is bound directly. The historical owner proves original release only.
     evidence.pop("operands_qualified_and_released", None)
@@ -148,7 +156,7 @@ def prepare_plan(case_name, marker, rank, unit, *, qualification_report, prerequ
     task, root = Path(task or timing.TASK).resolve(), Path(prerequisite_records).resolve()
     qualification_report = Path(qualification_report).resolve()
     case = OperandInputs(**vars(original), qualification_report=qualification_report)
-    files = case.evidence(root)
+    files = timing.operand_evidence(case, root)
     paths, evidence, docs, native_directory = operand_sources(case, root, files)
     paths.update(timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_phase_m_allocation_measurement.py"),
                                            Path(__file__).with_name(f"target_{case.family}_fake_work.py")]))

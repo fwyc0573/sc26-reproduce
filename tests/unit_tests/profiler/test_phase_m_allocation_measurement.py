@@ -26,6 +26,9 @@ def env(monkeypatch, tmp_path):
     prep = importlib.import_module("prepare_phase_m_allocation_measurement")
     timing = prep.timing
     cases = importlib.import_module("target_timing_cases")
+    # Synthetic owners exercise the ordinary native-release protocol, not the registered archive.
+    for name in ("expert_replicas", "tensor_parallel"):
+        monkeypatch.setitem(cases.CASES, name, replace(cases.get_case(name), operand_marker="fixture_native_release"))
     fixtures = importlib.import_module("test_target_dense_timing_matrix")
     task, records, cloud, target = (tmp_path / name for name in ("task", "original", "captures", "target"))
     for path in (task, records, cloud, target):

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Verified rank-zero four-mode diagnostic and prospective controls. |
 | 2026-12-08 | Recorded matched native observation and scoped profile attribution. |
@@ -99,3 +100,5 @@ Matched Dense native controls passed: 360 rank-steps, 60 measured distributed ma
 Four-mode rank 0/rep 0 is verified: 14 originals, all four capture predicates, 20/20 prospective selector checks. 3,504 container seconds is a measurement for this unit; other ranks/repetitions and formal accuracy are open.
 
 Rank 1–3 now have separate four-mode rep0 budgets. Each allows one attempt and 14 originals. The two AGY calls on the rank-zero milestone and these budgets timed out; the executor checked the original receipts, inputs and registered limits independently. No formal timing or later repetitions are implied.
+
+Expert and TP archival input selection passed for all 16 ranks. The shared current CPU suite (110 tests and 7 probes), Gloo (40 boundaries) and metadata (88 native / 80 captured calls) were verified from the current checkout. The two independent 16-CPU / 0-GPU jobs are Running at the 22:55 HKT observation. Their UID-bound gates reject premature timing admission. Historical native timing failed current capture-source checks for both cases. No fresh qualification, performance cell or allocation bound is accepted at this checkpoint.

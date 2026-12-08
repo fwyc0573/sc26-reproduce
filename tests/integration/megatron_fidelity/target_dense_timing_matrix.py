@@ -353,6 +353,9 @@ def require_context_evidence(case, files):
 
 def operand_evidence(case="dense", task=None):
     case = get_case(case)
+    import qwen_operand_archive as archive
+    if archive.registered(case):
+        return archive.selected_files(case, Path(task or TASK))
     return case.evidence(task or TASK)
 
 
@@ -417,7 +420,8 @@ def source_paths(case="dense", task=None):
         paths.update(Path(path) for path in readiness["source_sha256"])
         return sorted(execution_source_paths(paths))
     if case.family != "dense":
-        evidence = case.evidence(task or TASK)
+        import qwen_operand_archive as archive
+        evidence = operand_evidence(case, task)
         paths = task_module_sources([integration / "target_qwen_fake_work.py"])
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
@@ -425,6 +429,11 @@ def source_paths(case="dense", task=None):
             "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py"))
         paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
         paths.update(evidence.values())
+        if archive.registered(case):
+            _, plan = archive.read_plan(case, Path(task or TASK))
+            archive.require_qualification_owner(case, Path(task or TASK), plan, archive.read(evidence['qualification_submission']))
+            paths.update(archive.source_paths(case, Path(task or TASK), evidence))
+            return sorted(execution_source_paths(paths))
         business = json.loads(evidence["native_business"].read_text())
         paths.add(Path(business["configuration_report"]))
         qualified = json.loads(evidence["qualification"].read_text())
@@ -788,6 +797,9 @@ def prerequisites(paths, case="dense", task=None):
             native_bucket_layouts={str(rank): len(case.bucket_layout(rank, native)) for rank in range(case.world)})
         return evidence
     if case.family != "dense":
+        import qwen_operand_archive as archive
+        if archive.registered(case):
+            return archive.prerequisites(case, Path(task or TASK), paths)
         files = case.evidence(task or TASK)
         native = json.loads(files["native_submission"].read_text())
         qualification = json.loads(files["qualification_submission"].read_text())
@@ -954,6 +966,9 @@ def released_native_reference(case, paths, native_marker=None):
         label="native timing reference")
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
+    import qwen_operand_archive as archive
+    if archive.registered(case):
+        archive.require_matched_timing(case, receipts, evidence)
     evidence["harness_source_drift"]["native_timing_submission"] = drift
     evidence["native_capture_sha256"] = capture_sources
     evidence["native_timing_reference"] = {"marker": native_marker,

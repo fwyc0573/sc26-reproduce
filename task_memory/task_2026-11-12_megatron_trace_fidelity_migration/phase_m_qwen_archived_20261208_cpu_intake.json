@@ -1,0 +1,638 @@
+{
+  "actual_consumer_checks": [
+    [
+      "expert_replicas",
+      "original ranks",
+      8
+    ],
+    [
+      "expert_replicas wrong owner",
+      "refused",
+      "Foreign Qwen CPU qualification plan or owner"
+    ],
+    [
+      "expert_replicas swapped business",
+      "refused",
+      "Qwen archived native_business differs from the qualified input"
+    ],
+    [
+      "expert_replicas promoted historical",
+      "refused",
+      "Foreign or promoted historical Qwen owner"
+    ],
+    [
+      "expert_replicas official native",
+      "refused",
+      "expert_replicas: independent CPU qualification has no matching successful release"
+    ],
+    [
+      "expert_replicas official strict old report",
+      "refused",
+      "Qwen archive requires the independently released qualification report"
+    ],
+    [
+      "expert_replicas",
+      "readiness",
+      {
+        "source_count": 1726,
+        "pytest_node_count": 110,
+        "probe_count": 7,
+        "refrozen": [],
+        "unobserved": []
+      },
+      {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/megatron_trace.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_process_groups.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cp_primitives.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/attention_elapsed_plan.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/build_active_compute_trace.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_capture_files.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_cpu_readiness.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_dense_timing.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_overlap_cpu.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_model_constructors.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qwen_operand_archive.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/replay_costs.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_overlap_operands.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_qwen_native_work.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_qwen_parallel_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_native_timing.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dataloader_flags.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_q6.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_replay.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_moe_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_release.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/tensor_difference.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/performance/analyze_nsys_cmd_kernel_breakdown.py"
+        ],
+        "unobserved": []
+      }
+    ],
+    [
+      "parallel_metadata tamper",
+      "refused",
+      "Incomplete Qwen parallel metadata evidence"
+    ],
+    [
+      "parallel_replay tamper",
+      "refused",
+      "Incomplete Qwen Gloo replay evidence"
+    ],
+    [
+      "dense_replay tamper",
+      "refused",
+      "Qwen replay readiness does not bind its shared Dense replay"
+    ],
+    [
+      "shared suite tamper",
+      "refused",
+      "Dense CPU readiness: pytest report digest"
+    ],
+    [
+      "tensor_parallel",
+      "original ranks",
+      8
+    ],
+    [
+      "tensor_parallel wrong owner",
+      "refused",
+      "Foreign Qwen CPU qualification plan or owner"
+    ],
+    [
+      "tensor_parallel swapped business",
+      "refused",
+      "Qwen archived native_business differs from the qualified input"
+    ],
+    [
+      "tensor_parallel promoted historical",
+      "refused",
+      "Foreign or promoted historical Qwen owner"
+    ],
+    [
+      "tensor_parallel official native",
+      "refused",
+      "tensor_parallel: independent CPU qualification has no matching successful release"
+    ],
+    [
+      "tensor_parallel official strict old report",
+      "refused",
+      "Qwen archive requires the independently released qualification report"
+    ],
+    [
+      "tensor_parallel",
+      "readiness",
+      {
+        "source_count": 1726,
+        "pytest_node_count": 110,
+        "probe_count": 7,
+        "refrozen": [],
+        "unobserved": []
+      },
+      {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/megatron_trace.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_process_groups.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cp_primitives.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/analyze_target_dense_q6.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/attention_elapsed_plan.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/build_active_compute_trace.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_native.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/compare_old_dense_simulation.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_capture_files.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_cpu_readiness.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_old_dense_simulation.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_dense_timing.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_target_overlap_cpu.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_model_constructors.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qwen_operand_archive.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/replay_costs.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_old_dense_native_controls.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_overlap_operands.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/run_target_qwen_native_work.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/simulate_trace_step.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_qwen_parallel_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_native_timing.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_overlap_operands.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dataloader_flags.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_q6.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_replay.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_residuals.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_moe_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_reduction_capture.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_admission.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_release.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_work_audit.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/tensor_difference.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/performance/analyze_nsys_cmd_kernel_breakdown.py"
+        ],
+        "unobserved": []
+      }
+    ]
+  ],
+  "native_timing_cost_basis": {
+    "at": "2026-12-08T15:03:09.230508+00:00",
+    "matched_timing_admitted": false,
+    "cases": {
+      "expert_replicas": {
+        "original_sha256": {
+          "plan": "3cf21b6c2b621fd5e1a30fbb7cd382a0a2cb5f4291db2c348d502d237b40ca2e",
+          "submission": "2ec1247c4a2ebbe96949be0a3f28d432b0b281e7efeb4dc9411e7c715a0377cb",
+          "business": "36bd272a96d994cb718edf107094f72b7b2e1b6b747125f70cfba424276cac99",
+          "verified": "407c3eddaf64088e5bf46ae54fc002231acad73c367469f5b906fa8433422e23"
+        },
+        "historical_name": "exp-1120-031355-148926",
+        "historical_uid": "05ceb12b-97f2-4b7a-b265-b010006f6294",
+        "seconds": 2067.0,
+        "windows": [
+          {
+            "mode": "off",
+            "repetition": 0,
+            "world": 8,
+            "seconds": 119.809767,
+            "rank_reports": 8
+          },
+          {
+            "mode": "off",
+            "repetition": 1,
+            "world": 8,
+            "seconds": 104.563965,
+            "rank_reports": 8
+          },
+          {
+            "mode": "off",
+            "repetition": 2,
+            "world": 8,
+            "seconds": 106.593897,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 0,
+            "world": 8,
+            "seconds": 573.718458,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 1,
+            "world": 8,
+            "seconds": 572.159867,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 2,
+            "world": 8,
+            "seconds": 587.433038,
+            "rank_reports": 8
+          }
+        ],
+        "historical_rank_steps": 720,
+        "historical_measured_rank_steps": 480,
+        "cloud": {
+          "historic": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261120qwennativedet",
+            "total": 4549039510,
+            "files": 154,
+            "absent": false
+          },
+          "future": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native",
+            "total": 0,
+            "files": 0,
+            "absent": true
+          }
+        },
+        "old_timing_current_capture_check": "Native timing capture source changed; recapture with the current source: cmd.py",
+        "native_policy_file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_residual_policy_20261120.json",
+        "native_policy_sha256": "36a2e94f955f6a167f464432baf605dbc6becd29d5715b1a94f24bf7ab1158b1",
+        "native_policy_capture": {
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake/megatron/profiler/core020_capture.py": {
+            "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+            "current": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb"
+          }
+        },
+        "registered_fake_policy": null,
+        "future_marker_candidate": "20261208archive1native",
+        "future_gpu": 8,
+        "source_configuration_argv": [
+          "--kv-channels",
+          "128",
+          "--qk-layernorm",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "transformer_engine",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "49152",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "2",
+          "--context-parallel-size",
+          "1",
+          "--expert-model-parallel-size",
+          "2",
+          "--sequence-parallel",
+          "--num-layers",
+          "12",
+          "--hidden-size",
+          "1024",
+          "--ffn-hidden-size",
+          "3072",
+          "--num-attention-heads",
+          "16",
+          "--group-query-attention",
+          "--num-query-groups",
+          "4",
+          "--position-embedding-type",
+          "rope",
+          "--rotary-percent",
+          "1.0",
+          "--rotary-base",
+          "1000000",
+          "--max-position-embeddings",
+          "8192",
+          "--normalization",
+          "RMSNorm",
+          "--norm-epsilon",
+          "1e-6",
+          "--swiglu",
+          "--untie-embeddings-and-output-weights",
+          "--disable-bias-linear",
+          "--num-experts",
+          "32",
+          "--moe-layer-freq",
+          "1",
+          "--moe-ffn-hidden-size",
+          "512",
+          "--moe-router-load-balancing-type",
+          "aux_loss",
+          "--moe-router-topk",
+          "4",
+          "--moe-grouped-gemm",
+          "--moe-aux-loss-coeff",
+          "1e-3",
+          "--moe-token-dispatcher-type",
+          "alltoall",
+          "--seq-length",
+          "256",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "32",
+          "--train-iters",
+          "15",
+          "--lr",
+          "1.2e-4",
+          "--min-lr",
+          "1.2e-5",
+          "--lr-decay-style",
+          "cosine",
+          "--lr-decay-iters",
+          "15",
+          "--lr-warmup-iters",
+          "1",
+          "--attention-dropout",
+          "0.0",
+          "--hidden-dropout",
+          "0.0",
+          "--weight-decay",
+          "0.1",
+          "--clip-grad",
+          "1.0",
+          "--log-interval",
+          "1",
+          "--eval-interval",
+          "10000",
+          "--bf16"
+        ],
+        "future_command_modes": [
+          [
+            "off",
+            0
+          ],
+          [
+            "off",
+            1
+          ],
+          [
+            "off",
+            2
+          ],
+          [
+            "nvtx",
+            0
+          ],
+          [
+            "nvtx",
+            1
+          ],
+          [
+            "nvtx",
+            2
+          ]
+        ],
+        "scope": "Native six-window planning evidence only. Archive qualification, prospective source-bound plan, current controls, staged budget and capacity still required. No timing release or acceptance."
+      },
+      "tensor_parallel": {
+        "original_sha256": {
+          "plan": "69ca7d3f9d96bc44e8925dc5aad5747dfb501bdce8f49343de7f3f3a9eea25cd",
+          "submission": "80b2b12b0fb1bcf025377a51f57ed8fe50c1cbf238bf2cf54dbd8e7ba78717c3",
+          "business": "bccd975e9c764d6ce8bfccd76a7e5f37d06a33bd24e32e9859e4105e634b7aec",
+          "verified": "2e770134eeb04b0cd5b799f6b5c064404d642b006893fea7f08c8e4fa9d8bc24"
+        },
+        "historical_name": "exp-1120-035245-340183",
+        "historical_uid": "bf712cf1-4eb2-43b2-84fa-624fdc725b1e",
+        "seconds": 2378.0,
+        "windows": [
+          {
+            "mode": "off",
+            "repetition": 0,
+            "world": 8,
+            "seconds": 119.13191,
+            "rank_reports": 8
+          },
+          {
+            "mode": "off",
+            "repetition": 1,
+            "world": 8,
+            "seconds": 115.743342,
+            "rank_reports": 8
+          },
+          {
+            "mode": "off",
+            "repetition": 2,
+            "world": 8,
+            "seconds": 113.634014,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 0,
+            "world": 8,
+            "seconds": 679.173514,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 1,
+            "world": 8,
+            "seconds": 672.104597,
+            "rank_reports": 8
+          },
+          {
+            "mode": "nvtx",
+            "repetition": 2,
+            "world": 8,
+            "seconds": 675.768246,
+            "rank_reports": 8
+          }
+        ],
+        "historical_rank_steps": 720,
+        "historical_measured_rank_steps": 480,
+        "cloud": {
+          "historic": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261120qwennativedet",
+            "total": 5938282411,
+            "files": 154,
+            "absent": false
+          },
+          "future": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native",
+            "total": 0,
+            "files": 0,
+            "absent": true
+          }
+        },
+        "old_timing_current_capture_check": "Native timing capture source changed; recapture with the current source: cmd.py",
+        "native_policy_file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_residual_policy_20261120.json",
+        "native_policy_sha256": "f1d84080438e9104d087995d918adf28812887642863c2eed526c6c92eca1c9a",
+        "native_policy_capture": {
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake/megatron/profiler/core020_capture.py": {
+            "historical": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+            "current": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb"
+          }
+        },
+        "registered_fake_policy": null,
+        "future_marker_candidate": "20261208archive1native",
+        "future_gpu": 8,
+        "source_configuration_argv": [
+          "--kv-channels",
+          "128",
+          "--qk-layernorm",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "transformer_engine",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "49152",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--tensor-model-parallel-size",
+          "2",
+          "--pipeline-model-parallel-size",
+          "2",
+          "--context-parallel-size",
+          "1",
+          "--expert-model-parallel-size",
+          "2",
+          "--sequence-parallel",
+          "--num-layers",
+          "12",
+          "--hidden-size",
+          "1024",
+          "--ffn-hidden-size",
+          "3072",
+          "--num-attention-heads",
+          "16",
+          "--group-query-attention",
+          "--num-query-groups",
+          "4",
+          "--position-embedding-type",
+          "rope",
+          "--rotary-percent",
+          "1.0",
+          "--rotary-base",
+          "1000000",
+          "--max-position-embeddings",
+          "8192",
+          "--normalization",
+          "RMSNorm",
+          "--norm-epsilon",
+          "1e-6",
+          "--swiglu",
+          "--untie-embeddings-and-output-weights",
+          "--disable-bias-linear",
+          "--num-experts",
+          "32",
+          "--moe-layer-freq",
+          "1",
+          "--moe-ffn-hidden-size",
+          "512",
+          "--moe-router-load-balancing-type",
+          "aux_loss",
+          "--moe-router-topk",
+          "4",
+          "--moe-grouped-gemm",
+          "--moe-aux-loss-coeff",
+          "1e-3",
+          "--moe-token-dispatcher-type",
+          "alltoall",
+          "--seq-length",
+          "256",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "16",
+          "--train-iters",
+          "15",
+          "--lr",
+          "1.2e-4",
+          "--min-lr",
+          "1.2e-5",
+          "--lr-decay-style",
+          "cosine",
+          "--lr-decay-iters",
+          "15",
+          "--lr-warmup-iters",
+          "1",
+          "--attention-dropout",
+          "0.0",
+          "--hidden-dropout",
+          "0.0",
+          "--weight-decay",
+          "0.1",
+          "--clip-grad",
+          "1.0",
+          "--log-interval",
+          "1",
+          "--eval-interval",
+          "10000",
+          "--bf16"
+        ],
+        "future_command_modes": [
+          [
+            "off",
+            0
+          ],
+          [
+            "off",
+            1
+          ],
+          [
+            "off",
+            2
+          ],
+          [
+            "nvtx",
+            0
+          ],
+          [
+            "nvtx",
+            1
+          ],
+          [
+            "nvtx",
+            2
+          ]
+        ],
+        "scope": "Native six-window planning evidence only. Archive qualification, prospective source-bound plan, current controls, staged budget and capacity still required. No timing release or acceptance."
+      }
+    }
+  },
+  "replay_readiness_sha256": "e2c5c6e3ea0b6a4e5c8f6c732d6ec2d4dd72292c9444ea835ff3ef7cae3ab4d7",
+  "start_sha256": "ba17a8565055cc0dd9261d24f16e9b2e996777529a61229219fc9a3f87bbd985",
+  "launchers_are_terminal": false,
+  "scope": "CPU evidence only. Retired native and fresh qualification are different identities; no formal comparison or spending authority."
+}
