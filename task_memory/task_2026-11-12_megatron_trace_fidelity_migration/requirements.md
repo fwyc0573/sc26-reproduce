@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded explicit authorization for the first Dense fit rank and comparable budgets. |
 | 2026-12-08 | Restricted AGY to key decisions and milestones; runtime error diagnosis stays with the executor. |
 | 2026-12-08 | Confirmed independent Dense CPU qualification and the new overlap CUDA launch field. |
 | 2026-12-08 | Recorded the independently assigned Ticket 10 compute clock milestone and write boundary. |
@@ -1081,3 +1082,9 @@ Execute one fresh Dense CPU qualification of the original `20261207flags1` nativ
 > ps：禁止使用agy-review来分析运行错误，只允许agy-review参与关键重要决策和milestone的分析
 
 Use AGY only for key decisions and milestones. The executor diagnoses runtime or platform errors directly from logs, source, receipts and the applicable runbook.
+
+## [Original Request] Dense fit budget authorization — 2026-12-08
+
+> 继续，类似的预算都批准
+
+The owner approves proceeding with the proposed rank-0 fit and comparable budgets. For this batch the immediately executable like-for-like scope is the four archived Dense two-mode plans at `66fd064`: one codesign H800, 8 CPUs, 128000 MiB, first observed Running +105 minutes, 16 GiB logical cloud output and one attempt per rank. This later decision supersedes the previous request for a new vote after rank 0, while retaining its success, digest, budget and source gate. Up to three of ranks 1–3 may overlap after rank 0 succeeds (batch budget 420 GPU-minutes, 3360 CPU-minutes, 64 GiB). No automatic replacement of a failed execution. The separate strict command, Qwen observation and formal matrix are not charged to these four fit plans. The earlier proposal remains an immutable record of what was asked.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Activated the approved Dense staged budget with conditional later ranks. |
 | 2026-12-08 | Closed the actual operand-input prerequisite and separated conditional fit spending from strict replay. |
 | 2026-12-08 | Scheduled the confirmed CPU qualification and the separate overlap clock implementation. |
 | 2026-12-08 | Recorded the isolated Ticket 10 CPU milestone and its independent hardware dependency. |
@@ -805,3 +806,7 @@ The repaired red loop passed `2` nodes, the selected P2P source/reopen checks pa
 ## Dense independent CPU release and next spending decision
 
 Ticket 09: the four rank snapshots and 60 rank-steps passed CPU qualification; both real consumers reopened the same output (`ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`). The four fit plans are prospective and distinct from the separate rank-1 strict diagnostic. Request only rank 0. Stop after its single attempt, verify the workload, original artifacts, source release and spending, and seek a separate decision for any further rank. The per-rank terms and stop conditions are in `target_dense_gpu_proposal_20261208host1.json`. Ticket 10’s clock implementation and necessary EP 321 input are independent; full-bucket physical causality is open. Ticket 12, MG and Phase C remain gated.
+
+## Authorized Dense fit
+
+Verify owner, plan bytes, sources, vacant destination, live task capacity and active budget → run rank 0 → reopen the two mode verdicts, seven artifacts, runtime and storage → if valid, register and submit ranks 1, 2 and 3 with independent live admission and the same limits → inspect all original results. Stop advancement on any unresolved failure. This is capture preparation, not numerical acceptance.

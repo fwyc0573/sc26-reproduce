@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Started execution of the approved Dense fit sequence. |
 | 2026-12-08 | Prepared five source-bound GPU review copies after verifying the cloud read path. |
 | 2026-12-08 | Verified the new Dense host release and reopened CPU preparation against the actual delivery evidence. |
 | 2026-12-08 | Published real Dense CPU readiness and sealed the one-worker qualification plan. |
@@ -10857,3 +10858,7 @@ Actual plans: on the frozen Dense checkout, both against its own task evidence a
 Completed on CPU: the prospective executor `phase-m-dense-fit-release` at `66fd064` retained the complete readiness set and native capture source identities. The two actual consumers produced five frozen plans against the delivery evidence; every fixed-image/one-H800 dry run passed, both proposed cloud destinations were vacant, and neither current registry authorized any proposal. Six integration regressions passed at `a8e1544`. `target_dense_gpu_proposal_20261208host1.json` and `test_report_2026-12-08_dense_host_qualification.md` give the hashes, commands and observed limits.
 
 Pending: request rank 0 only, one attempt, 105 GPU-minutes / 840 CPU-minutes / 16 GiB for both 15-step modes. The independent AGY budget review timed out at 420 seconds, exit 124, and returned no findings. Verify its released seven original output digests, actual elapsed time and whole-marker storage before seeking a new decision for any other rank. No automatic progression or strict diagnostic.
+
+## Dense fit execution
+
+In progress: register rank 0 under the actual source-bound budget, verify the real SDK and monitor its single allowed attempt. The dependent three budgets remain inactive until the rank-0 terminal evidence passes. The user’s standing authorization covers the comparable plans without another vote. Scratch and launcher logs: `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-run`.
