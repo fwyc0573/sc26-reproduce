@@ -1,0 +1,35 @@
+{
+  "time": "2026-12-08T17:35:03.872001+00:00",
+  "marker": "20261209densefit1",
+  "qualification_uid": "652d540b-dccd-463f-a939-a53b3938b9d7",
+  "qualified_report_sha256": "07253ce6ae246e9f5e71d26090e289ce38b0c0bc97bb285b2b857c130ed8ceb0",
+  "rank0_plan": "c5b602bd64af6fdd17efab71b0e607f952a2d31c8c2bac6649eb0f3204dda4fa",
+  "rank0_budget_sha256": "2fb96db122c5d469cd86413399581fd18265ba34555a4301f04abb736cd48faf",
+  "review": {
+    "model": "gemini-4-carbon-medium",
+    "mode": "plan",
+    "exit": 124,
+    "stdout_bytes": 0,
+    "stderr": "error: interrupted",
+    "verdict": null,
+    "resubmitted": false,
+    "scope": "Successful Dense operand qualification and prospective fit spending only.",
+    "prompt_sha256": "76b0c1555d987d0e94ec1539ef43df7933e6a60ff9cd4c92004ca6532863b0f4"
+  },
+  "proceed_if_admitted": true,
+  "rank0_conditions": [
+    "Verified original tensor-parallel native reference and same-UID successful release.",
+    "Recompute fit plan, verify sources, personal SDK resources, directory vacancy and capacity under the repository admission lock.",
+    "One attempt, 45 minutes from first observed Running, 64 MiB including shared files; no replacement."
+  ],
+  "peers_condition": "Successful original rank-zero release with all seven actual artifact digests, both modes and both resource clocks inside caps. Independent budget and live admission for each peer.",
+  "evidence": {
+    "proposal_sha256": "7fab57d05c3fcf8e903097f303ace2cb39a92e2c75143db2ca2723999c222e45",
+    "sdk_sha256": "ea00d81aa008be6e93d9cc23fc88fbe523ab04b275f4ca579b69e7b4c641a73b",
+    "qualification_verifier_sha256": "5fef6738b98127d822ebabaf2a459111e1b5f2a7541a0d5442b7c900a3f42253"
+  },
+  "authority": "Standing comparable user decision; independent review produced no verdict.",
+  "registered": false,
+  "submitted": false,
+  "formal_timing": false
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Checked Expert rep0 profiler coverage and the single Dense spending review disposition. |
 | 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
 | 2026-12-09 | Recorded TP conditional native admission after the real preflight and single decision review. |
 | 2026-12-09 | Archived TP CPU qualification and deferred the Expert rank 1 diagnostic until after TP. |
@@ -11061,3 +11062,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 TP: Actual eight-rank strict planning, SDK serialization, qualified input readback and both negative reference checks passed. Current 8+8/8 is refused. Only the proposed single attempt may proceed after the Expert original successfully releases and the fresh lock reads 0+8/8; 55 minutes / 8 GiB. Independent milestone/decision review exited 0. Preserved and rehashed its three scratch source pins, updated the ticket and plan, and kept GPU stop caps separate from numerical admission.
 
 09 Dense: the original independent CPU qualification passed on all four ranks (60 rank-steps, 240 pipeline operands, 572 reductions, 814 participant ordinals). All four source-bound fit plans and a separate rank-zero strict plan prepared successfully. The rank-zero SDK rejected 8+1/8. After TP native release, recheck admission and run rank 0 first; its seven original files must pass before ranks 1–3. Formal native still requires a published current-generation four-rank preparation. See [fit report](test_report_2026-12-09_dense_fit_publication.md).
+
+09: Expert rep0 contained 80 measured rank samples, 4,520 distinct out-of-command GPU activities, no unassigned rows or count differences under the historical selectors. Production still rejects the historical observer pin. Dense fit review exited 124 with no verdict and no resubmission. The user decision and lead-verified caps apply conditionally after TP native; no new GPU submission.
