@@ -1,0 +1,94 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96",
+  "case": "dense",
+  "rank": 2,
+  "unit": "strict",
+  "marker": "20261208host1r2",
+  "owner": {
+    "name": "exp-1208-205423-484656",
+    "uid": "67afa166-7e8d-4d8d-bdf0-fcfd314608b8",
+    "replica": "exp-1208-205423-484656-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/samples",
+        "--rank",
+        "2",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/strict.log",
+          "sha256": "2114e576be015b920ae7294097a672dc1d22123abeb055e51de627df239bbc91",
+          "bytes": 24071
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/samples/business.json",
+          "sha256": "bf0ecc1775c45b69520f6aec691decd735f15c781df78c2ccf4b1b2344d90ff9",
+          "bytes": 11780
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/samples/audit/rank2.json",
+          "sha256": "b47e2d54569454ff20f57325fe272a60d9f7367979ebe3a453d56df6528d6580",
+          "bytes": 8295511
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 2,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "bf0ecc1775c45b69520f6aec691decd735f15c781df78c2ccf4b1b2344d90ff9"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_business.json",
+    "sha256": "049beaa6fffc17e7ebcedc19730b0c2212237782d546eb888b8c6e139ffd2082"
+  },
+  "report_sha256": "049beaa6fffc17e7ebcedc19730b0c2212237782d546eb888b8c6e139ffd2082",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_observations.jsonl",
+  "journal_prefix_sha256": "dc9c493dedf6d6a55dfb7f214cf8850fa19f10d9854b0b0aeb03c95d59f1f5a6",
+  "summary_sha256": "058e96e3ea7754742e2621a304d9b80d361d9b5c297ab92f2a7b7f6072a4fb80"
+}

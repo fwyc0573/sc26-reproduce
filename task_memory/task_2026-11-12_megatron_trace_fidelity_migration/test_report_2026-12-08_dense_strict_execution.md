@@ -55,3 +55,27 @@ Post-review readback: frozen `canonical_sha256` and `_summary_digest` plus SHA-2
 | `audit` | 8246555 | `e56992041596897153ba5c9a76814bc790594b2822a7325e77b548d3be73e6e1` |
 
 Container 2119.000 s; worker entry through final summary 2118.284247 s; container window minus worker 0.715753 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.241630 s; plan_and_owner_check 4.720915 s; publication 0.002095 s; worker_preflight 0.257774 s; publication 0.001850 s; child 2111.510127 s; validation 0.306557 s; publication 0.010818 s; publication 0.046792 s; source_recheck 0.968572 s; publication 0.002421 s. Gaps within the worker: 0.214697 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2116.428 s; container-based usage 35.317 GPU-min and 282.533 CPU-core-min. The complete directory contained 3 files, 8263829 logical bytes at final read; maximum sampled size 8263829 bytes. No matched native step, formal bound or accuracy result.
+
+## Rank 2: observed strict completion
+
+`exp-1208-205423-484656` (UID `67afa166-7e8d-4d8d-bdf0-fcfd314608b8`), gpu-h800-0582.host.platform.shaipower.com: platform and replica Succeeded, container exit 0/restart 0, source freeze released. The same-UID report, summary and journal matched and all 15 strict ordinals passed against the qualified native inputs. The three cloud originals were reopened, hashed and checked with `strict_verdict`; full paths and identities are in `phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_verified.json`.
+
+| Original | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `log` | 24071 | `2114e576be015b920ae7294097a672dc1d22123abeb055e51de627df239bbc91` |
+| `rank_business` | 11780 | `bf0ecc1775c45b69520f6aec691decd735f15c781df78c2ccf4b1b2344d90ff9` |
+| `audit` | 8295511 | `b47e2d54569454ff20f57325fe272a60d9f7367979ebe3a453d56df6528d6580` |
+
+Container 2287.000 s; worker entry through final summary 2286.806304 s; container window minus worker 0.193696 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.237958 s; plan_and_owner_check 3.474417 s; publication 0.002241 s; worker_preflight 0.242186 s; publication 0.001846 s; child 2281.099545 s; validation 0.315495 s; publication 0.002602 s; publication 0.011437 s; source_recheck 1.123102 s; publication 0.002471 s. Gaps within the worker: 0.293003 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2283.121 s; container-based usage 38.117 GPU-min and 304.933 CPU-core-min. The complete directory contained 3 files, 8331362 logical bytes at final read; maximum sampled size 8331362 bytes. No matched native step, formal bound or accuracy result.
+
+## Rank 3: observed strict completion
+
+`exp-1208-205636-335423` (UID `eb78163b-e96a-4245-a481-12c3550fa1e7`), gpu-h800-0157.host.platform.shaipower.com: platform and replica Succeeded, container exit 0/restart 0, source freeze released. The same-UID report, summary and journal matched and all 15 strict ordinals passed against the qualified native inputs. The three cloud originals were reopened, hashed and checked with `strict_verdict`; full paths and identities are in `phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json`.
+
+| Original | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `log` | 6841 | `5ed1683d0ecb28fdcd7acbc7e17afcf813d616872381721064325d2ed2485032` |
+| `rank_business` | 11780 | `1cbbeef50fc086da6a2ffa9be147ab290938f63b5c7f71dde17d8e952df252f7` |
+| `audit` | 8295511 | `411ccff0d4f3e2298aa48d1d5c07d7221f0dc6fbc2ffb324215aa330c1b97313` |
+
+Container 2261.000 s; worker entry through final summary 2260.039148 s; container window minus worker 0.960852 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.238151 s; plan_and_owner_check 3.904733 s; publication 0.002661 s; worker_preflight 0.191419 s; publication 0.002280 s; child 2254.086605 s; validation 0.326219 s; publication 0.002534 s; publication 0.002088 s; source_recheck 1.023544 s; publication 0.002393 s. Gaps within the worker: 0.256521 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2259.048 s; container-based usage 37.683 GPU-min and 301.467 CPU-core-min. The complete directory contained 3 files, 8314132 logical bytes at final read; maximum sampled size 5558 bytes. No matched native step, formal bound or accuracy result.

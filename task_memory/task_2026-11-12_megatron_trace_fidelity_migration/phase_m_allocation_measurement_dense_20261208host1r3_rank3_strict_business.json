@@ -1,0 +1,561 @@
+{
+  "format": "phase-m-allocation-measurement-v1",
+  "case": "dense",
+  "marker": "20261208host1r3",
+  "rank": 3,
+  "unit": "strict",
+  "residual_policy_missing": true,
+  "missing_residual_policies": [
+    "fake"
+  ],
+  "declared_residual_policies": {
+    "native": "dense",
+    "fake": null
+  },
+  "residual_policy_evaluated": false,
+  "passed": true,
+  "execution_completed": true,
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "plan_sha256": "2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273",
+  "started_at": "2026-12-08T12:56:57.605386+00:00",
+  "owner": {
+    "name": "exp-1208-205636-335423",
+    "uid": "eb78163b-e96a-4245-a481-12c3550fa1e7",
+    "replica": "exp-1208-205636-335423-cfcd2084"
+  },
+  "observations": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_observations.jsonl",
+  "commands": [
+    {
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples",
+        "--rank",
+        "3",
+        "--warmup-steps",
+        "5"
+      ],
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/strict.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/business.json",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/audit/rank3.json",
+      "verdict": "PASS",
+      "returncode": 0,
+      "placement": {
+        "node": "gpu-h800-0157.host.platform.shaipower.com",
+        "uuid": "GPU-8a90352f-d420-252f-d14d-f176fc0cf3f1",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "345 MHz",
+        "power_limit": "700.00 W"
+      },
+      "started_at": "2026-12-08T12:56:57.981558+00:00",
+      "audit_window": {
+        "logical_rank": 3,
+        "execution_completed": true,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "strict_business": {
+        "execution_completed": true,
+        "case": "dense",
+        "rank": 3,
+        "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+        "torch": "2.11.0+cu130",
+        "native_nan_check": false,
+        "fake_admission_nan_check": false,
+        "restored_nan_check": false,
+        "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance.",
+        "comparison": {
+          "initial_fields_equal": {
+            "parameter_shapes": true,
+            "optimizer_initial_state": true,
+            "scheduler_initial_state": true,
+            "gradient_scaling_factors": true,
+            "shared_weights": true,
+            "initial_rng_state": true
+          },
+          "steps": [
+            {
+              "ordinal": 0,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 1,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 2,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 3,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 4,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 5,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 6,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 7,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 8,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 9,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 10,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 11,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 12,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 13,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            },
+            {
+              "ordinal": 14,
+              "fields_equal": {
+                "iteration": true,
+                "forward_count": true,
+                "backward_count": true,
+                "finalization_count": true,
+                "optimizer_count": true,
+                "batches": true,
+                "pipeline": true,
+                "rng_before_step": true,
+                "pre_dp_grads": true,
+                "post_dp_grads": true,
+                "grads_before_optimizer": true,
+                "optimizer": true,
+                "optimizer_state": true,
+                "model_weights_after_optimizer": true,
+                "scheduler_before_step": true,
+                "collective_count": true,
+                "rng_after_step": true
+              },
+              "exact": true
+            }
+          ],
+          "exact": true
+        },
+        "pipeline_receives": 60,
+        "recorded_state_steps": 15,
+        "passed": true,
+        "source_sha256": {
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py": "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank3.json": "9bc84e966b45fda7bfee55434087064464087b6af0262c2cdce9c9555f5a25dc",
+          "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+        }
+      },
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/strict.log",
+          "sha256": "5ed1683d0ecb28fdcd7acbc7e17afcf813d616872381721064325d2ed2485032",
+          "bytes": 6841
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/business.json",
+          "sha256": "1cbbeef50fc086da6a2ffa9be147ab290938f63b5c7f71dde17d8e952df252f7",
+          "bytes": 11780
+        },
+        "audit": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/audit/rank3.json",
+          "sha256": "411ccff0d4f3e2298aa48d1d5c07d7221f0dc6fbc2ffb324215aa330c1b97313",
+          "bytes": 8295511
+        }
+      },
+      "rank_business_sha256": "1cbbeef50fc086da6a2ffa9be147ab290938f63b5c7f71dde17d8e952df252f7",
+      "profile_bytes": 0,
+      "finished_placement": {
+        "node": "gpu-h800-0157.host.platform.shaipower.com",
+        "uuid": "GPU-8a90352f-d420-252f-d14d-f176fc0cf3f1",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "1980 MHz",
+        "power_limit": "700.00 W"
+      },
+      "passed": true,
+      "finished_at": "2026-12-08T13:34:32.401842+00:00"
+    }
+  ],
+  "timing_scope": "Monotonic worker spans are observations, not operational upper bounds. Container startup and the tail after journal publication require the terminal container window.",
+  "initial_state": {
+    "rank": 3,
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank3.pt",
+    "bytes": 20590977109,
+    "mtime_ns": 1796630505093546733,
+    "model_optimizer_rng_scheduler_exact": true
+  },
+  "native_business": {
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/business.json",
+    "sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9"
+  },
+  "placement": {
+    "node": "gpu-h800-0157.host.platform.shaipower.com",
+    "uuid": "GPU-8a90352f-d420-252f-d14d-f176fc0cf3f1",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "source_hashes_unchanged": true,
+  "finished_at": "2026-12-08T13:34:33.435108+00:00"
+}

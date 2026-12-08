@@ -1,0 +1,22 @@
+{
+  "name": "exp-1208-213344-886330",
+  "uid": "8e0f0fcd-ee4b-4092-b714-671b5bb51cfe",
+  "replica": "exp-1208-213344-886330-cfcd2084",
+  "gpu": "NVIDIA H800, GPU-36101ada-402a-a5b7-797a-daa608bc5ac7, 570.124.06",
+  "version": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+  "artifacts": {
+    "event_sample.nsys-rep": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1/event_sample.nsys-rep",
+      "bytes": 69097,
+      "sha256": "f18a27e62d1d6f7f50474979496076d8e51bc0e554edc251669a4cecca5f52ba"
+    },
+    "capture.log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1/capture.log",
+      "bytes": 1255,
+      "sha256": "b4ce55524f5b6ba34ea5fe402557a532c74e703e1b0ca50da4e79b7185c543c9"
+    }
+  },
+  "execution_completed": true,
+  "device_edge_verified": false,
+  "formal_eligible": false
+}

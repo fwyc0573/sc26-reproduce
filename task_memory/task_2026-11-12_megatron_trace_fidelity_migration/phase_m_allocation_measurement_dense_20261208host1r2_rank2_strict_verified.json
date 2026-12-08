@@ -1,0 +1,184 @@
+{
+  "at": "2026-12-08T13:33:05.804554+00:00",
+  "case": "dense",
+  "rank": 2,
+  "unit": "strict",
+  "marker": "20261208host1r2",
+  "plan_sha256": "b6d4457f47754e3fb31e05bcfc68c5c254af26bcd83ebafbcedb69b835cf0dc8",
+  "approval_sha256": "484af3d985e9275ce75ca3172328f9faa3bed4ee27590412ff7483fa11ab34db",
+  "source_count": 1773,
+  "job": "exp-1208-205423-484656",
+  "uid": "67afa166-7e8d-4d8d-bdf0-fcfd314608b8",
+  "creator": "i-fengyicheng",
+  "resource": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "group": "codesign",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "placement": {
+    "node": "gpu-h800-0582.host.platform.shaipower.com",
+    "uuid": "GPU-2a270901-135a-c76a-6ad5-22cfecee693e",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "phase": "Succeeded",
+  "replica_uid": "65ff6e3d-cd4f-4807-8d26-e9924e768096",
+  "container": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-08T12:54:37Z",
+    "finishedAt": "2026-12-08T13:32:44Z",
+    "containerID": "containerd://87dab29a8afbea069e9d01997fafb756ecda8d77728e958f6a737a6ef775fc4a"
+  },
+  "restarts": 0,
+  "owner_exit": 0,
+  "freeze_released": true,
+  "artifacts": {
+    "log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/strict.log",
+      "sha256": "2114e576be015b920ae7294097a672dc1d22123abeb055e51de627df239bbc91",
+      "bytes": 24071
+    },
+    "rank_business": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/samples/business.json",
+      "sha256": "bf0ecc1775c45b69520f6aec691decd735f15c781df78c2ccf4b1b2344d90ff9",
+      "bytes": 11780
+    },
+    "audit": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict/capture/samples/audit/rank2.json",
+      "sha256": "b47e2d54569454ff20f57325fe272a60d9f7367979ebe3a453d56df6528d6580",
+      "bytes": 8295511
+    }
+  },
+  "strict_window": {
+    "logical_rank": 2,
+    "execution_completed": true,
+    "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "summary_sha256": "058e96e3ea7754742e2621a304d9b80d361d9b5c297ab92f2a7b7f6072a4fb80",
+  "journal_sha256": "d9be9f507839bf28fbc04a3804cc1e82ded97fcc52a638e500a4af2e5c16ac47",
+  "container_seconds": 2287.0,
+  "worker_complete_seconds": 2286.806304223,
+  "container_minus_worker_seconds": 0.1936957769999026,
+  "worker_nonoverlapping_events": [
+    {
+      "kind": "worker_entry",
+      "seconds": 0.237958443
+    },
+    {
+      "kind": "plan_and_owner_check",
+      "seconds": 3.474417468
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002240983
+    },
+    {
+      "kind": "worker_preflight",
+      "seconds": 0.242186093
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.001846181
+    },
+    {
+      "kind": "child",
+      "seconds": 2281.099545142
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.315495375
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002601844
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.011436892
+    },
+    {
+      "kind": "source_recheck",
+      "seconds": 1.12310189
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002470907
+    }
+  ],
+  "worker_unattributed_seconds": 0.29300300500062804,
+  "watchdog_running_seconds": 2283.121116601862,
+  "container_gpu_minutes": 38.11666666666667,
+  "container_cpu_core_minutes": 304.93333333333334,
+  "maximum_sampled_bytes": 8331362,
+  "final_storage": {
+    "total": 8331362,
+    "files": 3,
+    "absent": false
+  },
+  "gpu_attempts": 1,
+  "formal_elapsed_bound": null,
+  "formal_accuracy_passed": false,
+  "matched_native_step": null,
+  "passed": true,
+  "receipt_clocks": {
+    "plan_file_sha256": "c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96",
+    "plan_canonical_sha256": "b6d4457f47754e3fb31e05bcfc68c5c254af26bcd83ebafbcedb69b835cf0dc8",
+    "business_file_sha256": "049beaa6fffc17e7ebcedc19730b0c2212237782d546eb888b8c6e139ffd2082",
+    "submission_file_sha256": "063aae9e46afba213e8adb5994726dc4d79bea1d4dac6d056f08ef9c732aad93",
+    "summary_file_sha256": "82bde43c29425ca386e29771caa0ef90f1487d90ba1c09f8e701f1a32b47ac2c",
+    "summary_canonical_sha256": "058e96e3ea7754742e2621a304d9b80d361d9b5c297ab92f2a7b7f6072a4fb80",
+    "pod_scheduled_at": "2026-12-08T12:54:27Z",
+    "scheduled_to_container_start_seconds": 10.0,
+    "scheduled_to_container_finish_seconds": 2297.0,
+    "observed_running_seconds": 2283.121116601862,
+    "container_seconds": 2287.0,
+    "container_minus_watchdog_seconds": 3.8788833981379867,
+    "note": "Observed clock intervals only. None is a conservative allocation bound or an exact billing interval."
+  }
+}

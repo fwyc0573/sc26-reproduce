@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the H800 recording capability and its limits. |
 | 2026-12-08 | Admitted one bounded physical CUDA sample. |
 | 2026-12-08 | Verified diagnostic prefix and backend method boundaries; physical event attribution remains open. |
 | 2026-12-08 | Distinguished local and remote rows in the two FC2 operands of the same expert bucket. |
@@ -67,3 +68,5 @@ Ticket 10: EP 321 returns the 21 local rows of expert 15 and 19 local plus 217 r
 The six-step diagnostic and event reader are CPU-verified (`test_report_2026-12-08_qwen_profile_window.md`). The historical EP 321 is synchronous; pinned NCCL source places it on the current stream. The native DDP call dispatches later at coalescing exit. Both backend calls now carry individual host scopes. A real unrelated H800 export had no flagged-record activities or recording IDs and correctly refused the wrong window. A matched Qwen device trace, unambiguous evidence of the DDP handoff and a separate trace-inclusive budget remain open.
 
 The `20261208events1` one-H800 decision covers a four-case CUDA sample. Verify the raw report and capture log against the same UID, and run the reader after equivalent CPU export. A positive only qualifies the collector; missing evidence remains unknown. No matched Qwen observation or eight-rank budget follows.
+
+Ticket 10: the four physical CUDA controls in `20261208events1` passed. The same event object had recording IDs 1, 2 and 3; its actual waits targeted 1 and 3. The native Qwen measurement still requires its own trace-inclusive spending decision, actual distributed prefix/operand identity, consumer and DDP evidence.

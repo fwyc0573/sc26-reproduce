@@ -1,0 +1,368 @@
+{
+  "at": "2026-12-08T13:34:07.438053+00:00",
+  "name": "exp-1208-213344-886330",
+  "uid": "8e0f0fcd-ee4b-4092-b714-671b5bb51cfe",
+  "creator": "i-fengyicheng",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "node": "gpu-h800-0235.host.platform.shaipower.com",
+  "gpu": "NVIDIA H800, GPU-36101ada-402a-a5b7-797a-daa608bc5ac7, 570.124.06",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "job_phase": "Succeeded",
+  "replica_phase": "Succeeded",
+  "exit": 0,
+  "restarts": 0,
+  "elapsed_container_seconds": 4.0,
+  "watchdog": {
+    "max_elapsed_minutes": 10,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "running_observed_at": "2026-12-08T13:33:55.091525+00:00",
+    "observed_running_seconds_upper_bound": 2.0615941332653165,
+    "gpu_seconds_upper_bound": 2.0615941332653165,
+    "cpu_core_seconds_upper_bound": 16.492753066122532,
+    "owner_exit_code": 0
+  },
+  "logical_cloud_bytes": 70352,
+  "gpu_attempts": 1,
+  "source_sha256": {
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/event_sample": "d1e4e78f2226e0f1e0604201c67f790a265d7522667b46e53af92602b07e045f",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight-systems-2025.5.2_2025.5.2.266-1_amd64.deb": "e818fefc62b1e6c3bd34eb92b4e412355afddb763b55e8d7bc3330c4e3da4d33",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/bin/nsys": "dff002f06a6068fad71ea64ff84bde41278b5a93b0916d27989bc6c9bb84f535",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libToolsInjection64.so": "d16d1cbf42e9b9ec8e5750ad1113f513601e20b9a561e54a90c5a8c546518ca3",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libcupti.so.13.1": "fd9bca7c911faba77ab6b76adce75419cd2183eeada2ef0944e21cdadb712907",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libcupti.so.12.9": "6819e6c1d199149f607f24af57fc5afee6b7ef1397df9147acc490b0b3541e4a",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/launcher": "565bec0ac9d2beed1d6ab558bb89cc346bddd296a6cd3b1f5bfe37dbe393401e",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/nsys-launcher": "daeef7f3b4b04099da79bf55bbab6846d7d808b3476a546bf5ef5338a3be4e4d",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/host-linux-x64/QdstrmImporter": "98703b2ed326e207c28be49a6400121471b7d549b7483e33c3961d7d308787da",
+    "/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib/libcudart.so.13": "96c42e418cec19054186b9429c321603cc190bf26a18104e19408117a2a817b0",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/probe_cuda_event_recordings.cu": "fd37155168f4db4e1f23af9dc71eae6422b95902de272bde852595b03f25c8bf",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/run_cuda_event_sample.py": "b87520a8a0077563e28a4c28317abef29f0156c4cabc00eaf0917be828e19286",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/read_cuda_event_sample.py": "7bd551e2510c8024f1a4ad4604421ca7649a0d2db3e42c57db7fcbf45e198a59",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/read_qwen_bucket_profile.py": "ab1f19ad75fc56b6033351b3f75eb4d780f3e70d5bda8e385085a6e9925b4155",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/late_peer_profile.py": "f2b3dd5c40d9a88bff7f6de477585ab80d5e7d3beb1b404e58589fa10e3315a7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/target_timing_admission.py": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": "5beb2de68d859e890dd37625adc45e9ac238e6b555e2134dcc5d662f621e5c80",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/submit_target_native_timing.py": "466d8f7b3d44fb43d6fdd3975ca1b8c7e7004fa96603fa23e806dbfb3aa66919",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py": "5e012bab2cd2f743cec6998baa0eb44801e3bebd4a25c85abae0f2cb39c48bfe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "fbd4f3f2e4196d23e814e666553a4635a8b161b37e1ec434a7a0ddd06f2ed685"
+  },
+  "plan_sha256": "c0ee70944b3db8cb80528888cdd7e2d1e0c86e43bff31e248a940baf9edd3a68",
+  "approval": "e9bfd81e523f8c236644d500c9a1417582cc78d1a92b397a01b2b08ad6d68c20",
+  "originals": {
+    "event_sample.nsys-rep": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1/event_sample.nsys-rep",
+      "bytes": 69097,
+      "sha256": "f18a27e62d1d6f7f50474979496076d8e51bc0e554edc251669a4cecca5f52ba"
+    },
+    "capture.log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_cuda_event_sample_20261208events1/capture.log",
+      "bytes": 1255,
+      "sha256": "b4ce55524f5b6ba34ea5fe402557a532c74e703e1b0ca50da4e79b7185c543c9"
+    }
+  },
+  "sqlite_sha256": "8733be0bc973b78ca915d37d6c8b1cd8119ecf0e8cee52a64df7f490d964872e",
+  "device_sample": {
+    "capability": "observed",
+    "cases": {
+      "flagged": {
+        "source": {
+          "start": 540805849,
+          "end": 540806777,
+          "context": 1,
+          "device": 0,
+          "stream": 13,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 13,
+            "start": 540798325,
+            "end": 540803818,
+            "tid": 281477107417215,
+            "corr": 131,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "sink": {
+          "start": 540825017,
+          "end": 540825977,
+          "context": 1,
+          "device": 0,
+          "stream": 14,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 17,
+            "start": 540818787,
+            "end": 540822547,
+            "tid": 281477107417215,
+            "corr": 136,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "api": [
+          {
+            "op": "EventRecordWithFlags",
+            "tid": 281477107417215,
+            "corr": 133,
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "result": 0,
+            "start": 540805245,
+            "end": 540812808,
+            "instance": 1,
+            "targets": [
+              [
+                1,
+                0,
+                13,
+                1
+              ]
+            ]
+          },
+          {
+            "op": "StreamWaitEvent",
+            "tid": 281477107417215,
+            "corr": 134,
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "result": 0,
+            "start": 540813490,
+            "end": 540817909,
+            "instance": 1,
+            "targets": [
+              [
+                1,
+                0,
+                14,
+                1
+              ]
+            ]
+          }
+        ],
+        "edge": {
+          "kind": "record_wait",
+          "context": 1,
+          "device": 0,
+          "event": 1,
+          "instance": 1,
+          "record_corr": 133,
+          "wait_corr": 134,
+          "producer_stream": 13,
+          "consumer_stream": 14
+        }
+      },
+      "overwritten": {
+        "source": {
+          "start": 540834649,
+          "end": 540835545,
+          "context": 1,
+          "device": 0,
+          "stream": 13,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 20,
+            "start": 540829193,
+            "end": 540832365,
+            "tid": 281477107417215,
+            "corr": 140,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "sink": {
+          "start": 541392600,
+          "end": 541393496,
+          "context": 1,
+          "device": 0,
+          "stream": 14,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 25,
+            "start": 541383081,
+            "end": 541390415,
+            "tid": 281477107417215,
+            "corr": 147,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "api": [
+          {
+            "op": "EventRecordWithFlags",
+            "tid": 281477107417215,
+            "corr": 142,
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "result": 0,
+            "start": 540833038,
+            "end": 540835661,
+            "instance": 2,
+            "targets": [
+              [
+                1,
+                0,
+                13,
+                1
+              ]
+            ]
+          },
+          {
+            "op": "EventRecord",
+            "tid": 281477107417235,
+            "corr": 144,
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "result": 0,
+            "start": 541248928,
+            "end": 541269287,
+            "instance": 3,
+            "targets": [
+              [
+                1,
+                0,
+                15,
+                1
+              ]
+            ]
+          },
+          {
+            "op": "StreamWaitEvent",
+            "tid": 281477107417215,
+            "corr": 145,
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "result": 0,
+            "start": 541379014,
+            "end": 541381260,
+            "instance": 3,
+            "targets": [
+              [
+                1,
+                0,
+                14,
+                1
+              ]
+            ]
+          }
+        ],
+        "edge": {
+          "kind": "unknown",
+          "reason": "wait identifies a different event recording instance"
+        }
+      },
+      "unlinked": {
+        "source": {
+          "start": 541402488,
+          "end": 541403384,
+          "context": 1,
+          "device": 0,
+          "stream": 13,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 28,
+            "start": 541397138,
+            "end": 541400480,
+            "tid": 281477107417215,
+            "corr": 151,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "sink": {
+          "start": 541407512,
+          "end": 541408408,
+          "context": 1,
+          "device": 0,
+          "stream": 14,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 30,
+            "start": 541402001,
+            "end": 541405543,
+            "tid": 281477107417215,
+            "corr": 154,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "api": [],
+        "edge": {
+          "kind": "unknown",
+          "reason": "no matching device event recording instance on the producer and consumer streams"
+        }
+      },
+      "same": {
+        "source": {
+          "start": 541423224,
+          "end": 541424120,
+          "context": 1,
+          "device": 0,
+          "stream": 13,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 33,
+            "start": 541416030,
+            "end": 541421239,
+            "tid": 281477107417215,
+            "corr": 158,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "sink": {
+          "start": 541429912,
+          "end": 541430808,
+          "context": 1,
+          "device": 0,
+          "stream": 13,
+          "name": "write_sample",
+          "api": {
+            "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+            "rowid": 35,
+            "start": 541422724,
+            "end": 541428276,
+            "tid": 281477107417215,
+            "corr": 161,
+            "name": "cudaLaunchKernel_v7000",
+            "result": 0,
+            "context": null,
+            "device": null,
+            "stream": null
+          }
+        },
+        "api": [],
+        "edge": {
+          "kind": "same_stream_order",
+          "stream": 13
+        }
+      }
+    },
+    "matched_generations": true,
+    "scope": "CUDA event-sampling capability only; no Qwen operands, native backend or timing acceptance."
+  },
+  "qwen_native_observed": false,
+  "formal_eligible": false
+}

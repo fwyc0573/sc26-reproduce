@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified four strict ranks and the first physical CUDA event sample. |
 | 2026-12-08 | Verified the single-H800 capability proposal and recorded the actual decision. |
 | 2026-12-08 | Resumed the reviewed four-mode allocation. |
 | 2026-12-08 | Recorded strict success and peer UIDs, four-mode budget checks and Qwen backend attribution. |
@@ -10947,3 +10948,9 @@ Ticket 09: historical Dense fake residual file refused on source drift. With the
 Ticket 09 rank 2/strict verified: `exp-1208-205423-484656`, 15 steps, three reopened originals, exit 0/restart 0, 2287.0 container seconds, 8331362 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_verified.json`. Diagnostic observation only.
 
 Ticket 10: independently verified all 20 sources of `20261208events1`, both negative controls, serialized mount/resources, exact profile flags and the explicit foreign-thread overwrite. The spending-decision AGY returned 124 after 480 seconds, zero stdout, no verdict. Proceed once under standing approval; physical capability awaits an original trace. See `test_report_2026-12-08_cuda_event_sample.md`.
+
+Ticket 09 rank 3/strict verified: `exp-1208-205636-335423`, 15 steps, three reopened originals, exit 0/restart 0, 2261.0 container seconds, 8314132 logical bytes. `phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json`. Diagnostic observation only.
+
+All four comparable Dense strict diagnostics reached independent verification. Their observed per-rank durations are not 16 conservative elapsed bounds. Formal timing comparisons remain open.
+
+Tickets 09/10: four independently verified strict releases, 60/60 rank-steps; twelve originals. `20261208events1` independently verified: one 4-second H800 container, two originals, native recording IDs and controls matched. Both success reviews have been launched. Dense four-mode execution continues independently. Eight-rank observation, matched native, allocation bounds and formal gates are open.

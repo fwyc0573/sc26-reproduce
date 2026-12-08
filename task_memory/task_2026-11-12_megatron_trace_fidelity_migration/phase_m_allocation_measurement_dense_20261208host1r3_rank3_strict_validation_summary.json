@@ -1,0 +1,94 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273",
+  "case": "dense",
+  "rank": 3,
+  "unit": "strict",
+  "marker": "20261208host1r3",
+  "owner": {
+    "name": "exp-1208-205636-335423",
+    "uid": "eb78163b-e96a-4245-a481-12c3550fa1e7",
+    "replica": "exp-1208-205636-335423-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples",
+        "--rank",
+        "3",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/strict.log",
+          "sha256": "5ed1683d0ecb28fdcd7acbc7e17afcf813d616872381721064325d2ed2485032",
+          "bytes": 6841
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/business.json",
+          "sha256": "1cbbeef50fc086da6a2ffa9be147ab290938f63b5c7f71dde17d8e952df252f7",
+          "bytes": 11780
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict/capture/samples/audit/rank3.json",
+          "sha256": "411ccff0d4f3e2298aa48d1d5c07d7221f0dc6fbc2ffb324215aa330c1b97313",
+          "bytes": 8295511
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 3,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "1cbbeef50fc086da6a2ffa9be147ab290938f63b5c7f71dde17d8e952df252f7"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_business.json",
+    "sha256": "3805e52321812aed54889ebe5a693afb896704b6b46612d6c8def701a5fd72a1"
+  },
+  "report_sha256": "3805e52321812aed54889ebe5a693afb896704b6b46612d6c8def701a5fd72a1",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_observations.jsonl",
+  "journal_prefix_sha256": "1abea606d46428be804466c8b6850342a03aa670b7de2ecfb3af9455f84a90c8",
+  "summary_sha256": "9152b539b0907c75d3e68141ca2ad8eee2b928e333902e1932e30aafece53977"
+}

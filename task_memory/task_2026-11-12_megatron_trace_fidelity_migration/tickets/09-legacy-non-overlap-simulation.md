@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified all four strict diagnostic ranks. |
 | 2026-12-08 | Verified Dense rank 0 strict, recorded peer execution and separated the four-mode spending request. |
 | 2026-12-08 | Four Dense fits and the current-source ten-sample simulator preparation passed. |
 | 2026-12-08 | Verified the first current-source Dense rank fit. |
@@ -87,3 +88,5 @@ The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5
 Dense strict rank 0 `20261208host1r0` verified 15/15 steps, three native originals, same UID, exit 0. Peers 1–3 were separately registered and each has an actual running job. `20261208host1modes0` (rank 0, repetition 0, four modes) has CPU preparation and a separate one-attempt spending proposal only. The confirmed strict and spent two-mode budgets do not cover it. No formal elapsed bounds, matched-native samples or accuracy cells were accepted.
 
 The four-mode spending decision has since been approved. The frozen plan was rebuilt identically; only rank 0/rep 0, attempt 0, has a registered budget. The separate 16 formal unit bounds remain open.
+
+Dense diagnostic ranks 0–3 each completed 15/15 on their own writer/UID and passed the independent verifier. Twelve originals were reread; container seconds 2156, 2119, 2287 and 2261. These are observed diagnostic durations, not formal bounds. The single rank-0 four-mode job is distinct. No formal comparison is admitted.
