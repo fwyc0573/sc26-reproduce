@@ -1,0 +1,68 @@
+{
+  "native_command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "-m",
+    "torch.distributed.run",
+    "--standalone",
+    "--max-restarts=0",
+    "--nproc-per-node",
+    "8",
+    "--no-python",
+    "/bin/bash",
+    "-ec",
+    "if [[ ${RANK:?} == 0 ]]; then exec /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/bin/nsys profile --sample=none --cpuctxsw=none --trace=cuda,nvtx --cuda-event-trace=true --capture-range=cudaProfilerApi --capture-range-end=stop --output=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window/window \"$@\"; fi\nexec \"$@\"",
+    "rank",
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_qwen_bucket_profile.py",
+    "--output-directory",
+    "/mnt/codesign-exp/ycfeng/unused/ranks"
+  ],
+  "role_evidence": [
+    {
+      "rank": 0,
+      "parents": "nsys-launcher",
+      "nsys": {
+        "CUDA_INJECTION64_PATH": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-event-sample/nsight/opt/nvidia/nsight-systems/2025.5.2/target-linux-x64/libToolsInjection64.so",
+        "NSYS_PROFILING_SESSION_ID": "101843494"
+      }
+    },
+    {
+      "rank": 1,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 2,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 3,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 4,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 5,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 6,
+      "parents": "pt_elastic",
+      "nsys": {}
+    },
+    {
+      "rank": 7,
+      "parents": "pt_elastic",
+      "nsys": {}
+    }
+  ],
+  "scope": "Actual torchrun and pinned collector with CPU payload and no CUDA-visible device; no native model or GPU."
+}

@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Confirmed the actual eight-process launcher instruments only rank zero. |
 | 2026-12-08 | Bound the EP and DDP backend methods and checked the recorded NCCL source branches against the installed binary. |
 | 2026-12-08 | Verified the historical eight-rank identities, six-step CPU path, native argument parser and scope of the old H800 export. |
 
@@ -53,3 +54,9 @@ objdump -d -C --start-address=0xef7a40 --stop-address=0xef7ba2 "$lib"
 ```
 
 The old SQLite metadata identifies Nsight Systems `2024.4.2.133`, schema `3.11.3`, `SHOW_BACKTRACE=false`; none of the three event API classes has a non-null `callchainId` and there is no driver API table. The NVIDIA 2024.4 User Guide documents `--cudabacktrace` and its CPU sampling requirement (downloaded as `$X/nsys-guide.html`). Exact native call-site attribution is a narrower candidate than wrapping every CUDA API, but API stacks, recording identity, overwrite exclusion and the device stream mapping still need a demonstrable witness. No stacks were recovered from the old capture. Do not use host adjacency or a bare event ID to promote an edge or spend eight GPUs to test profiler capability.
+
+## Rank selection and collection interval
+
+`run_qwen_bucket_profile.py` launches all native ranks with no elastic restart. Only rank zero executes the pinned `nsys profile` with `--capture-range=cudaProfilerApi --capture-range-end=stop`; the existing native code starts the range at the selected backward and exits it after train_step, before offline operand checks. The profiler's own `--help` states that `stop` ends collection without terminating the application. The seven other ranks run the native command directly. If the model finishes but the collector produces no report, the device edge remains unknown.
+
+Actual CPU role check (`Y=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window`, `C` = consolidation worktree): `C="$C" TMPDIR="$Y" CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 PYTHONPATH="$C/tests/integration/megatron_fidelity" /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$Y/roles.py"`. Eight CPU payloads ran with the production rank selection, real torchrun and pinned Nsight. Exactly rank 0 had `nsys-launcher` as parent and the CUPTI injection environment; ranks 1–7 had `pt_elastic` and no injection. See `validation_2026-12-08_phase_m/20261208_qwen_profile_rank_selection.json`. This check does not measure a model, GPU time, performance or the actual device edge.

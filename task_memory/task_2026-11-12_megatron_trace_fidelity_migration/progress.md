@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified physical collector selection on eight local CPU processes. |
 | 2026-12-08 | Rebound the four-GPU native proposal and verified original cloud and SDK evidence. |
 | 2026-12-08 | Verified the reader corrections against a controlled reuse and the real H800 sample. |
 | 2026-12-08 | Verified four strict ranks and the first physical CUDA event sample. |
@@ -10960,3 +10961,5 @@ Tickets 09/10: four independently verified strict releases, 60/60 rank-steps; tw
 Ticket 10: single-GPU milestone AGY exited 0; the event-pool and DDP scope regressions and physical original readback passed. See the CUDA event sample report. Eight-rank physical evidence remains open.
 
 Ticket 09: `host1matched` native preparation passed on zero GPUs. The new host executor preserved all six compute commands and old pins, and its dry run admitted 1+4/8. The final bound plan adds a same-UID reread at an elapsed stop. Budget decision pending. See `test_report_2026-12-08_dense_matched_native.md`. Four strict milestone AGY exited 0; executor reconciled rank-zero clocks, sampled storage and actual TP/DP in the strict report.
+
+Ticket 10: CPU rank dispatch verified with the actual eight-child torchrun and Nsight launcher (no GPU); only rank 0 injected. New profile-inclusive budget and exact input binding are separate.
