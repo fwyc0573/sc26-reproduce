@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded Qwen-overlap rank0 strict child PASS and preserved failed host release; current-source/all-rank/formal acceptance remain open. |
+| 2026-12-07 | Recorded accepted complete Qwen overlap qualification/readiness, verified SDK fix and source-stable strict plan reseal. |
 | 2026-12-07 | CPU qualification completed120rank-steps and released1858unchangedsourcepins; strict replay requires the existing case-specific CPU readiness report. |
 | 2026-12-07 | Actual Qwen overlap native acquisition completed120rank-steps, verified cloud/local business identity and terminal/source release; CPU qualification started, criteria remain open. |
 | 2026-12-07 | Recorded the verified residual CMD guard and new exact native plan preparation; formal acceptance remains open. |
@@ -24,7 +26,14 @@
 Initial edits must be disjoint from Tickets09 and11. Resource scheduling stays within the aggregate eight-H800 ceiling; a quota conflict does not create a ticket dependency.
 
 
-Current implementation checkpoint: the minimal native Dense residual CMD-coordinate guard is adopted with23new regression nodes passing; full file46PASS/20historical-policy failures, identical failing node set to baseline. The exact production source equals the historical120/120measured-row candidate; counts and ordered matching are unchanged. accepted_policy=false and formal_timing_fidelity=false remain explicit. This does not close native-policy or numerical criteria. Qwen overlap current1 argument qualification remains1661/1661source-matched; the new current-source native plan uses1848pins and explicitly declares both actual SDK mounts before exact budget sealing. The actual8-H800native owner exp-1207-152429-354250 completed120rank-steps,960pipeline operands,2536reductions and420bucket collectives, Succeeded/exit0/restart0 with1848source pins unchanged and successful release. Cloud/local/verifierbusiness hashes match. The real0GPUqualification plan is sealed against these exact outputs and its original executor launcher73767created exp-1207-153626-203347, confirmed Running/restart0 on a CPU node with0GPU/16CPU and the current local NFS; CPU result, strict replay, scheduling and formal numerical acceptance remain pending. The earlier stale scratch proposal is not reused.
+Current checkpoint: Qwen overlap native acquisition `exp-1207-152429-354250` and CPU qualification `exp-1207-153626-203347` both Succeeded/exit0/restart0 and released their original source pins. All120rank-steps,960pipeline operands,40,320parallel outputs and1,866group reductions expanding to2,536native rank calls are complete. Independent raw-artifact review accepts these prerequisites with no blocking P0/P1/P2. Two P3 metadata descriptions are deferred to avoid changing qualified bytes.
 
+The real case-specific CPU replay readiness passed all8ranks,16capture and16bucket fixtures,40exact timed parallel boundaries and operand/timed overlap fixtures. Diagnostic plans now include the mandatory SDK tenant mount and pass actual SDK resource and missing-mount refusal checks. Original `20261207m2qov2` was refused before RJob creation after budget registration changed its readiness drift disclosure; all source hashes still match. Fresh `20261207m2qov3` preserves the refusal and passed regenerated-plan validation after
+registration. Its stored rank0 strict business for `exp-1207-162022-977525` records
+passed=true/execution_completed=true/source_hashes_unchanged=true. The original receipt
+retains freeze_released=false after host access to worker-only cloud artifacts failed.
+Current exact personalAPI readback on2026-12-08returns404; no new live terminal or release
+assertion is inferred. This is one rank0 diagnostic child result, not all-rank or formal
+completion. Shared host-release/source-manifest fixes are under CPU verification and review.
 
-The same Qwen overlap CPU owner exp-1207-153626-203347 subsequently Succeeded/exit0/restart0; launcher73767 returned0 and1858source pins released unchanged. It qualified all120rank-steps,960pipeline operands and1866input-only reductions. This advances the input qualification portion of criterion1 only; all-rank strict replay and formal numerical acceptance remain open. The existing operational planner refused a missing case-specific CPU replay readiness report before allocation; the existing CPU readiness mechanism is running with fresh output paths.
+Dense_overlap prerequisite investigation remains separate. Native residual CMD guard is verified; accepted_policy=false remains explicit. Exact strict replay across every rank, simulator scheduling, measured allocation bounds and all full5/10/3 numerical comparisons remain open. No formal timing PASS or MG admission follows from acquisition/readiness alone.

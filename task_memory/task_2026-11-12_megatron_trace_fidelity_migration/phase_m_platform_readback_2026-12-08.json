@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-08T02:24:08.571744+00:00",
+  "scope": "read-only exact historical owner status; no release or formal acceptance asserted",
+  "jobs": [
+    {
+      "name": "exp-1207-161329-941694",
+      "error_type": "NotFoundException",
+      "error": "(404)\nReason: Not Found\nHTTP response headers: HTTPHeaderDict({'audit-id': '37803c2a-97a8-43f9-8cfa-bafb9e6d8727, 37803c2a-97a8-43f9-8cfa-bafb9e6d8727', 'cache-control': 'no-cache, private,no-cache, private', 'content-length': '228', 'content-type': 'application/json', 'date': 'Tue, 08 Dec 2026 02:24:07 GMT', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'x-envoy-upstream-service-time': '3', "
+    },
+    {
+      "name": "exp-1207-161848-832997",
+      "error_type": "NotFoundException",
+      "error": "(404)\nReason: Not Found\nHTTP response headers: HTTPHeaderDict({'audit-id': 'f3d5b794-ab86-4229-a19a-542a565ad169, f3d5b794-ab86-4229-a19a-542a565ad169', 'cache-control': 'no-cache, private,no-cache, private', 'content-length': '228', 'content-type': 'application/json', 'date': 'Tue, 08 Dec 2026 02:24:08 GMT', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'x-envoy-upstream-service-time': '2', "
+    },
+    {
+      "name": "exp-1207-162022-977525",
+      "error_type": "NotFoundException",
+      "error": "(404)\nReason: Not Found\nHTTP response headers: HTTPHeaderDict({'audit-id': '4a274e23-50ad-4912-ad48-bdb40a466853, 4a274e23-50ad-4912-ad48-bdb40a466853', 'cache-control': 'no-cache, private,no-cache, private', 'content-length': '228', 'content-type': 'application/json', 'date': 'Tue, 08 Dec 2026 02:24:08 GMT', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'x-envoy-upstream-service-time': '2', "
+    },
+    {
+      "name": "exp-1207-155550-430928",
+      "error_type": "NotFoundException",
+      "error": "(404)\nReason: Not Found\nHTTP response headers: HTTPHeaderDict({'audit-id': 'a8a89238-acf2-43a8-abe7-a83bfb15c098, a8a89238-acf2-43a8-abe7-a83bfb15c098', 'cache-control': 'no-cache, private,no-cache, private', 'content-length': '228', 'content-type': 'application/json', 'date': 'Tue, 08 Dec 2026 02:24:08 GMT', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'x-envoy-upstream-service-time': '7', "
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+......................F.F.............                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_marked_recorder_and_child_freeze_runtime[2] _______________
+
+modules = namespace(cases=<module 'target_timing_cases' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolid...-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py'>)
+tmp_path = PosixPath('/data/ycfeng/tmp/phase-m-overlap-release-20261208/test_marked_recorder_and_child1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f04e51a3140>, cp = 2
+
+    @pytest.mark.parametrize('cp', [1, 2])
+    def test_marked_recorder_and_child_freeze_runtime(modules, tmp_path, monkeypatch, cp):
+        import context_operands
+        import run_fit_screen_child as worker
+        import submit_fit_screen as route
+        from memory_pilot import operand_identity
+        from probe_target_model_constructors import expected_control
+        base = modules.cases.get_case(f'dense_te_cp{cp}_s4096_pp4')
+        case = base.operand_window(2, memory_marker='source-test')
+        timing = modules.timing
+        pkg = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
+        c10d = pkg / 'torch/distributed/distributed_c10d.py'
+        extension, = (pkg / 'transformer_engine/wheel_lib').glob('transformer_engine_torch*.so')
+        expected = {str(p): timing.sha256(p) for p in (c10d, extension.resolve())}
+        q = qualification(modules, base, tmp_path, monkeypatch)
+        prepared = json.loads(q.read_bytes())
+        for row in prepared['prepared_ranks']:
+            row.update(case=base.name, resolved_configuration=expected_control(base))
+        timing.write_json(q, prepared)
+        # Supply private CPU readiness/release fixtures; run both production plan builders and hash checks.
+        e = case.evidence(tmp_path)
+        copy = tmp_path / extension.name
+        copy.write_bytes(extension.read_bytes())
+        sources = list(context_operands.source_paths(base, timing.TARGET, pkg)) if cp == 2 else []
+        timing.write_json(e['readiness'], dict(source_sha256={str(p): timing.sha256(p) for p in [*sources, copy]}))
+        monkeypatch.setattr(modules.cases, 'fit_cpu_paths', lambda *a, **kw: (q, e['readiness']))
+        monkeypatch.setattr(modules.submit, 'validate_control_readiness', lambda *a, **kw: None)
+        recorder = modules.submit.prepare_plan(base, q, tmp_path, pilot_steps=2, memory_marker=case.memory_marker)
+        assert expected.items() <= recorder['source_sha256'].items()
+        timing.write_json(e['native_submission'], dict(recorder, command=['sh', '-c', recorder['recipe']]))
+        timing.write_json(e['qualification_submission'], dict(**operand_identity(case), qualification_report=str(q),
+                          qualification_sha256=timing.sha256(q), freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded')))
+        monkeypatch.setattr(type(case), 'evidence', lambda self: e)
+        monkeypatch.setattr(timing, 'TASK', tmp_path)
+        class PlanBuilt(Exception):
+            pass
+        plans = []
+        def intercept(plan, *a, **kw):
+            plans.append(plan)
+            raise PlanBuilt
+        monkeypatch.setattr(route, 'execute', intercept)
+        with pytest.raises(PlanBuilt):
+>           route.Workers((), 5).measure(case, ('memory-pilot', 0, 0), {'qualification': route.ref(q)})
+
+tests/unit_tests/profiler/test_target_overlap_operands.py:411: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <submit_fit_screen.Workers object at 0x7f03901d3fb0>
+case = TimingCase(name='dense_te_cp2_s4096_pp4', family='dense', world=8, tp=1, pp=4, ep=1, microbatches=4, global_batch=4, n...tic=False, operand_purpose='strict-replay-memory-pilot', fit_depth=32, recording_marker=None, acceptance_contract=None)
+slot = ('memory-pilot', 0, 0)
+dependencies = {'qualification': {'path': '/data/ycfeng/tmp/phase-m-overlap-release-20261208/test_marked_recorder_and_child1/cpu.json', 'sha256': '44760b888d6d507886a223b7520ca09b08df8da45a447bef0d5f6afc99870000'}}
+
+    def measure(self, case, slot, dependencies):
+        row = child(case, *slot)
+        e = case.evidence()
+        prior = json.loads(e['native_submission'].read_bytes())
+        timing.require(all(timing.sha256(x['path']) == x['sha256'] for x in dependencies.values()),
+                       'Released fit dependencies changed')
+        owner = json.loads(e['qualification_submission'].read_bytes())
+        if case.context_operands:
+>           require_owner_release(case, owner, 'all', native_business_sha=dependencies['native_business']['sha256'])
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'native_business'
+
+tests/integration/megatron_fidelity/submit_fit_screen.py:165: KeyError
+_____________ test_deterministic_worker_recipes_and_allocations[2] _____________
+
+modules = namespace(cases=<module 'target_timing_cases' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolid...-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/dense_reduction_replay.py'>)
+tmp_path = PosixPath('/data/ycfeng/tmp/phase-m-overlap-release-20261208/test_deterministic_worker_reci1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0391e41520>, cp = 2
+
+    @pytest.mark.parametrize('cp', [1, 2])
+    def test_deterministic_worker_recipes_and_allocations(modules, tmp_path, monkeypatch, cp):
+        import context_operands as wire
+        import submit_fit_screen as screen
+        from probe_target_model_constructors import expected_control
+        base = modules.cases.get_case(f'dense_te_cp{cp}_s4096_pp4_det')
+        window, timing = base.operand_window(2), modules.timing
+        cpu = qualification(modules, base, tmp_path, monkeypatch)
+        args = json.loads(cpu.read_bytes())
+        for r in args['prepared_ranks']:
+            r.update(case=base.name, resolved_configuration=expected_control(base))
+        timing.write_json(cpu, args)
+        e = window.evidence(tmp_path)
+        sources = {str(p):timing.sha256(p) for p in wire.source_paths(base, timing.TARGET,
+            Path(timing.PYTHON).parents[1]/'lib/python3.12/site-packages')} if cp == 2 else {}
+        timing.write_json(e['readiness'], dict(source_sha256=sources))
+        monkeypatch.setattr(modules.cases, 'fit_cpu_paths', lambda *a, **kw: (cpu, e['readiness']))
+        # The readiness admission itself has separate tests. Here all three real plan builders
+        # run against the same private source inventory and synthetic terminal recorder.
+        monkeypatch.setattr(modules.submit, 'validate_control_readiness', lambda *a, **kw: None)
+        def check(plan, resources):
+            assert [plan[k] for k in ('gpu', 'cpu', 'memory_gb')] == resources
+            assert [line for line in plan['recipe'].splitlines() if line.startswith('export NVTE_ALLOW_NONDETERMINISTIC_ALGO=')] == [
+                'export NVTE_ALLOW_NONDETERMINISTIC_ALGO=0']
+        rec = modules.submit.prepare_plan(base, cpu, tmp_path, pilot_steps=2)
+        check(rec, [cp*4, cp*32, 256])
+        assert rec['attention_environment'] == '0' and rec['commands'][0]['steps'] == 2
+        released = dict(freeze_released=True, owner_exit_code=0, terminal={'phase':'Succeeded'})
+        owner = rec | released | dict(command=['bash', '-c', rec['recipe']+'exec fixture'])
+        timing.write_json(e['native_submission'], owner)
+        setting = dict(environment='0', torch_deterministic=False)
+        native = dict(case=base.name, commands=rec['commands'], pilot_steps=2, execution_completed=True,
+                      qualified_native_operands=True, source_hashes_unchanged=True, total_rank_steps=2*base.world,
+                      attention_setting=setting, ranks=[dict(rank=i, report_sha256='a'*64,
+                      attention_setting=setting | {'modules':[True]*8}, steps=[dict(ordinal=j, context_sha256='b'*64)
+                      for j in range(2)]) for i in range(base.world)])
+        if cp == 2:
+            native.update(context_registration=wire.protocol(window).registration, context_source_sha256=sources)
+        timing.write_json(e['native_business'], native)
+        timing.write_json(e['native_verified'], dict(pilot_steps=2, passed=True, business_sha256=timing.sha256(e['native_business'])))
+        qual = modules.qualification_submit.prepare_plan(base, tmp_path, pilot_steps=2)
+        check(qual, [0, 16, 64])
+        assert qual['command'][qual['command'].index('--case')+1] == base.name
+        timing.write_json(e['qualification_submission'], released | dict(case=base.name, pilot_steps=2,
+                qualification_report=str(cpu), qualification_sha256=timing.sha256(cpu)))
+        monkeypatch.setattr(type(window), 'evidence', lambda self: e)
+        monkeypatch.setattr(timing, 'TASK', tmp_path)
+        class Planned(Exception): pass
+        plans = []
+        def collect(plan, *args, **kwargs):
+            plans.append(plan)
+            raise Planned
+        monkeypatch.setattr(screen, 'execute', collect)
+        for mode, rank in [('off', None), ('nvtx', None), ('strict', window.strict_sample_ranks()[-1])]:
+            with pytest.raises(Planned):
+>               screen.Workers((), 10).measure(window, (mode, 0, rank), {'qualification':screen.ref(cpu)})
+
+tests/unit_tests/profiler/test_target_overlap_operands.py:478: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <submit_fit_screen.Workers object at 0x7f0390ad6270>
+case = TimingCase(name='dense_te_cp2_s4096_pp4_det', family='dense', world=8, tp=1, pp=4, ep=1, microbatches=4, global_batch=...stic=True, operand_purpose=None, fit_depth=32, recording_marker=None, acceptance_contract='empirical-launch-active-v1')
+slot = ('off', 0, None)
+dependencies = {'qualification': {'path': '/data/ycfeng/tmp/phase-m-overlap-release-20261208/test_deterministic_worker_reci1/cpu.json', 'sha256': '38bb61be874db17570d579a5fd7e32fa505fa92e63c5f210848e9fc528f11caa'}}
+
+    def measure(self, case, slot, dependencies):
+        row = child(case, *slot)
+        e = case.evidence()
+        prior = json.loads(e['native_submission'].read_bytes())
+        timing.require(all(timing.sha256(x['path']) == x['sha256'] for x in dependencies.values()),
+                       'Released fit dependencies changed')
+        owner = json.loads(e['qualification_submission'].read_bytes())
+        if case.context_operands:
+>           require_owner_release(case, owner, 'all', native_business_sha=dependencies['native_business']['sha256'])
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'native_business'
+
+tests/integration/megatron_fidelity/submit_fit_screen.py:165: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/profiler/test_target_overlap_operands.py::test_marked_recorder_and_child_freeze_runtime[2]
+FAILED tests/unit_tests/profiler/test_target_overlap_operands.py::test_deterministic_worker_recipes_and_allocations[2]
+2 failed, 36 passed in 140.31s (0:02:20)

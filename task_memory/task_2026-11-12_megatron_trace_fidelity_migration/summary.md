@@ -4,11 +4,13 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled the resumed software checkpoint, removed stale Ticket11 pending-capture claims, and recorded that future CC reviews are prohibited. |
 | 2026-12-07 | Verified Ticket11 engine code milestone, fresh Qwen-overlap CPU qualification and original-record native input binding; fresh captures remain pending. |
 | 2026-12-07 | Updated integrated software results and necessary Ticket11 engine repair; formal Phase M and source candidate remain open. |
 | 2026-12-07 | Recorded parallel allocation/D1/native-reference implementation, selected CPU results, unchanged historical-policy failures and incomplete hardware admission. |
 | 2026-12-07 | Recorded the reviewed vertical ticket topology and truthful review/implementation status; preserved the historical archive. |
 | 2026-12-07 | Replaced the Ticket05-only active overview with the accepted Phase M -> MG -> Phase C execution topology, D1-D5 status, and explicit deferrals; historical archive retained below. |
+| 2026-12-08 | Synchronized the current checkpoint: Ticket11 is scoped done with `formal_timing_fidelity=false`; Tickets09/10 remain open and Ticket12/MG remains blocked. |
 | 2026-12-06 | Archived the CPU gate fixture repair, 2+9+9 passing checks, guarded removal of 18,907,136 allocated bytes, and the unchanged 7/9, Criterion6/9 and Ticket01 limits. |
 | 2026-12-06 | Archived the remote native-input visibility audit: missing CP1 formal stores and pilot-only `op1128a` provenance are confirmed; no hardware or approval status changed. |
 | 2026-12-06 | Archived the dual-interpreter Criterion6 source audit and exact temporary-output cleanup; no hardware or approval status changed. |
@@ -35,7 +37,7 @@
 | 2026-12-03 | Added the user-agreed CPU-only next-step plan after disclosing the unavailable AGY review; no new implementation or measurement followed. |
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
-## Current execution checkpoint — 2026-12-07
+## Current execution checkpoint — 2026-12-08
 
 The task is in progress. Phase M legacy qualification must precede MG source freeze and Phase C
 formal context-parallel acquisition. The target remains core_v0.20.0 at
@@ -58,18 +60,39 @@ case-readiness milestone and matching05c stage-plan admission; neither whole-tic
 nor05b measurement is an artificial prerequisite. The aggregate GPU ceiling remains8 H800.
 
 
-Publication of these tickets is not numerical completion. All three Phase M behavior slices are
-open; MG and formal Phase C work remain blocked. Historical short tickets02/03 are scoped done;
-01 is superseded;04 still waits for08. Qwen Q6 remains FAIL, including its historical numerical
-results, with only the accepted D1 gate disposition available. No new GPU result is claimed.
+Publication of these tickets is not numerical completion. Ticket11 is scoped **done** only for
+its offline smoke, with `formal_timing_fidelity=false`; Tickets09 and10 remain **in-progress**.
+Ticket12/MG and formal Phase C work remain **blocked**. Historical short tickets02/03 are scoped
+done;01 is superseded;04 still waits for08 and its own CP4 readiness, source, operand and staged
+admission gates. Qwen Q6 remains FAIL, including its historical numerical results, with only the
+accepted D1 gate disposition available. No formal timing or numerical PASS is claimed.
 
 Independent local and AGY review findings are adjudicated in
 review_2026-12-07_vertical_tickets.md. CC is skipped/incomplete after the provider safeguard_stop,
 not a third approval. Tickets were published at5b9b3bb and parallel implementation is active. Ticket09 software now integrates reset/update identity, complete three-record optimizer grouping, scalar UID attribution, allocation routing, fresh Dense/legacy-overlap references and explicit native residual-policy source binding. Independent review's final source-freeze P1 is closed. Final target-first integration passed647 tests, with20 historical fake-policy tests explicitly excluded after baseline source-drift reproduction; the earlier21 new fixture failures are resolved. D1 production repair remains1/2, with no GPU overhead improvement claimed.
 
-Ticket11's no-pipelining/finalize engine repair is now code-verified: the lead integrated215 CPU checks and an independent reviewer passed160 checks without actionable correctness findings. All four retained full-size inputs remain refused for missing DP metadata or historical wait semantics. The code milestone is available to09 and does not depend on whole-ticket full-size completion. Fresh GPT175B0/896 and Qwen3-A30B0/224 single-GPU capture plans pass in-memory preparation with48 identical source pins; no GPU success is claimed. Whole-ticket11,formal09/10,MG12 and Phase C remain incomplete.
+Ticket11 is complete for the four retained fresh full-size single-GPU capture/offline
+simulation cases documented in test_report_2026-12-07_ticket11_fresh_gpu.md and the ticket's
+scoped acceptance evidence. Its code and functional evidence do not establish distributed
+full-size training accuracy or formal timing fidelity. Earlier missing-input and refused-capture
+records remain historical evidence, not the current ticket status.
 
-Current evidence: test_report_2026-12-07_ticket09_allocation.md, test_report_2026-12-07_ticket09_d1_capture.md, test_report_2026-12-07_ticket09_native_reference.md, test_report_2026-12-07_ticket11_offline_smoke.md and test_report_2026-12-07_live_gpu_accounting.md. In-memory native preflight exposed stale Dense fit counts and missing consolidated case qualification/business inputs. Fresh formal measurements,128 operational allocation bounds and overlap residual evidence remain open. At12:46:32HKT the three identified task platform owners were terminal with no replicas; local reservations need checking at admission and personal physical GPU occupancy remains unknown. CP-only context_readiness edits remain parked. A fresh expert_replicas_overlap all-rank CPU argument qualification now passes1661 source pins, and its native plan-only passes1848 pins. Native original-record input roots can be separated from current output records without copying or relabeling inputs. Completed lead scratch cleanup released100,859,904 allocated file bytes; durable evidence remains retained.
+The current software checkpoint repairs the host/worker artifact-release boundary and verifies
+the current reachable execution manifest, including dynamically loaded modules. New reachable
+files and changed harness files require a complete current digest manifest; target/immutable
+source drift remains refused. Mutable admission registries are excluded from execution pins.
+CPU regression results and limits are recorded in the dated 2026-12-08 report.
+
+Stored Expert, TP and Qwen-overlap rank0 strict business reports say passed=true and
+execution_completed=true. These are diagnostic child records; historical host-release failures,
+missing all-rank/repetition evidence and numerical/timing acceptance remain open. No live
+platform state or current-source release is inferred from those files. Fresh Dense native
+evidence remains on the isolated trace-fidelity-dense-inputs branch awaiting qualification
+and integration. Formal Phase M accepted cells remain zero. No RJob is stopped by this resume.
+
+Independent review and AGY review continue. The user explicitly prohibited future cc-review
+calls on 2026-12-08; no new CC review is performed or required. Reviewed Phase M changes are
+committed and ordinarily pushed separately from parked CP preparation and historical artifacts.
 
 B.4 scope remains single_gpu_fake_capture_stage_replicated_offline_sim_smoke with
 formal_timing_fidelity=false. Source freeze includes actual imported dependencies. A frozen shared

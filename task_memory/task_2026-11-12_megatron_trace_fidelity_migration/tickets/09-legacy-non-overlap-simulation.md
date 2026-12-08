@@ -4,9 +4,12 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled stored strict child PASS with original host-release failures; verified fresh Dense CPU qualification inputs and retained formal criteria as open. |
+| 2026-12-07 | Recorded real Expert rank0 strict child PASS with host release pending; actual TP strict owner and Dense fresh-native progress. |
 | 2026-12-07 | Fresh Dense producer/consumer verified and pushed on isolated branch; actual4-H800native owner created; TP wrapperFAIL/content audit remain distinct. |
 | 2026-12-07 | Replaced stale missing-os status with actual Dense failure, verified CPU flags refusal and fresh-input recovery prerequisites; criteria unchanged. |
 | 2026-12-07 | Published independently verified shared CODE candidate atc8738a4; retained Ticket10producer defect, formal inputs/bounds/numerical gates as open. |
+| 2026-12-08 | Limited CP pilot receipts to Phase C cases that explicitly consume them; they do not satisfy the Phase M/MG gate. |
 | 2026-12-07 | Published the reviewed two-phase migration slice; historical evidence is not promoted. |
 
 **What to build:** Run dense, expert_replicas and tensor_parallel from capture through qualified exact replay, matched native/fake execution and simulator comparison with context parallelism disabled on core_v0.20.0 at 685fb8bd970185e9ac3283fe32a5d6667bf4b268.
@@ -16,7 +19,7 @@
 **Status:** in-progress
 
 - [ ] Establish the current-source runtime/capture identity and qualified DP/EP/PP/TP operands for all three cases; fifteen-step strict replay executes the five warmup steps and validates all ranks.
-- [ ] Own the shared allocation-v1 case routing for all five Phase M cases. Register evidence-backed operational/measured bounds, leave unknown cases closed, and require CP pilot receipts only for the long CP recording cases that consume them. Missing overlap residual evidence remains an explicit refusal.
+- [ ] Own the shared allocation-v1 case routing for all five Phase M cases. Register evidence-backed operational/measured bounds and leave unknown cases closed. A CP pilot receipt is required only when a later Phase C case explicitly consumes that receipt; it is a case-specific Phase C input, not a Phase M/MG gate and never a substitute for current Phase M native, timing or numerical evidence. Missing overlap residual evidence remains an explicit refusal.
 - [ ] Repair the orphan optimizer command identity without dropping its work; record a hypothesis and measured before/after result for high-frequency collective instrumentation overhead. D1 allows at most two root-cause repair rounds.
 - [ ] Bind fresh dense native-marker/current-source prerequisites instead of mandatory historical captures. Enforce admission_capture_is_current is True; verify explicit native residual-policy file binding through analysis and its source manifest so Ticket10 can own policy JSON without editing the shared registry.
 - [x] Publish a shared source candidate milestone for formal Phase M measurement after shared routing, D1 repairs, the residual-policy/native-marker interface and the verified Ticket11 simulator code milestone pass focused verification. This is not a dependency on Ticket11 full-size smoke completion; later shared changes invalidate affected measurements.
@@ -29,7 +32,21 @@ CPU implementation is an intermediate milestone. Historical dense timing PASS do
 Shared CODE candidate publication: `c8738a4296be5d992ffdc2c4637fa18fb03157aa`, adopted after `review_2026-12-07_phase_m_source_candidate.md` verified19/19changed component hashes and supporting capture/simulator evidence. This is criterion5only; the ticket remainsin-progress. Ticket10's former missing-os-import producer defect was fixed and its three CLI branches verified at aedc45f. The later actual Dense rank0 preparation failed before training on missing native dataloader flags; CPU preflight now refuses those old inputs, with24/24stable-source regressions. Fresh native capture, real qualification and same-input planner/child binding remain open. Native executor mount consistency is independently reviewed separately; no unchanged-input Dense retry is allowed. Neither this milestone nor candidate source identity supplies formal input qualification,bounds,numerical acceptance,wholeB.4completion orMG.
 
 
-Fresh Dense recovery source and same-input consumer binding passed focused CPU/SDK checks and independent review on isolated branch trace-fidelity-dense-inputs at032ce96, already pushed. Original launcher89068created exp-1207-155550-430928/4H800 with1848sourcepins; last personalAPIreadback isStarting/ContainerCreating, no native result yet. The source remains isolated while original consumers run. TP refresh child emitted120rank-step qualification completion but originalwrapperexited1; exact independent content/RCA review is pending, with no fresh release asserted. Expert content-only operational route is supported by the existing diagnostic adapter. All formal bounds and numerical criteria remain open.
+Fresh Dense producer/consumer binding is verified and pushed on isolated branch
+`trace-fidelity-dense-inputs` at032ce96. The retained native owner
+`exp-1207-155550-430928` has stored Succeeded/exit0/source1848unchanged/release=true and a
+passing native verifier. Its fresh CPU qualification plan matches1855/1855current pins;
+qualification report and submission were absent at the resume preflight. Current exact API
+readback returns404, so no live platform status is inferred from retained evidence. Actual
+CPU qualification and consolidation remain required before fresh Dense replay.
 
-
-TP independent terminal audit is complete:37/37 content checks PASS, actual15-path closure unchanged, cloud/local SHA `6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10` matches. RCA confirms child exit0 and wrapper post-child source check failure; original Failed/exit1 and fresh release=false remain. The existing diagnostic adapter may consume this exact content without requalifying solely to erase the wrapper FAIL; all automatic admission and formal gates remain.
+Expert and TP qualification contents independently passed37/37checks each; their original
+wrapper/platform failures and fresh_qualification_release_asserted=false remain. Both rank0
+strict business reports now record passed=true/execution_completed=true/source_hashes_unchanged=true,
+but both original receipts retain freeze_released=false after host access to worker-only
+cloud artifacts failed. Their successful GPU children are not rerun solely for that host
+readback failure. Current software moves artifact validation to the worker and binds its
+summary to the host-visible plan/report/journal; affected CPU checks precede publication.
+Other ranks, repetitions, allocation bounds and formal numerical criteria remain open.
+The2026-12-08 exact personalAPI readback is404for both strict owners; no new terminal or
+release assertion follows. The shared source candidate must be refreshed after these fixes.

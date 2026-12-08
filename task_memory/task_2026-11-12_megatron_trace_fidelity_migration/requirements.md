@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the user instruction to stop all future cc-review calls; continue independent review, AGY review and ordinary progress pushes. |
 | 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
 | 2026-12-07 | Initial two-phase plan (CC attribution corrected below): organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
 | 2026-12-05 | User requested cleanup of task smoke/history scratch and prompt publication of the latest verified GitHub progress; durable evidence and the main branch remain protected. |
@@ -1046,3 +1047,12 @@ Preserve target685fb8b, deterministic S4096/PP4/CP2 world8 and its matched CP1 w
 This authorizes necessary in-scope admission/consumer/registry changes for the stated contract, not an unrelated refactor or silent generic bypass. Identify and verify the affected interfaces before implementation. Existing source/evidence ownership and exact historical producer inventories remain strict. Keep `t05_spending_evidence.py` and its empty physical approval sets protected unless a later concrete implementation decision explicitly requires their modification; the empirical route must not impersonate their old certificates.
 
 All new GPU operations still require a concrete prepared-input/resource/time/storage budget and explicit approval. No GPU allocation, large formal store, automatic retry, or unbounded cost is approved by this contract decision. `measurement_contract_proposal_2026-12-03.md` records the disclosed changes; The Slice1 empirical price contract and public scheduler path passed CPU software verification on 2026-12-04; this does not establish an H800 price or pass Ticket05 Criteria2/6/7/9. Continue `05 -> {06,07} -> 08 -> 04`, plus Ticket01's effective remaining regression, until the tickets' revised, explicit criteria are verified.
+
+
+## [Original Request] Review routing correction — 2026-12-08
+
+> 补充：后续不调用cc-review
+
+Do not invoke cc-review again. Continue the authorized independent review, agy-review,
+parallel ticket execution and ordinary pushes to origin/trace-fidelity-cp2-consolidation.
+This replaces earlier requests for CC review; no CC approval is required or implied.

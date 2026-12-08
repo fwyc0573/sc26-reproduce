@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled the current Phase M frontier and prohibited further CC calls; separate reviewed Phase M publication from parked CP preparations. |
 | 2026-12-07 | Published vertical Phase M tickets09-12 and separate05a/05b/05c; corrected MG order and moved CP-only export work after MG. |
 | 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
 | 2026-12-06 | Completed the CPU gate fixture repair and focused verification; source identity is now tested from a complete relocated checkout, while Criterion6/9 and Ticket01 evidence boundaries remain unchanged. |
@@ -150,6 +151,14 @@
 | 2026-11-12 | Assembled the concrete B-stage matrix, independent measurement protocol, and owned prerequisite recovery for final shared understanding. |
 
 ## Authoritative execution plan after the 2026-12-07 ticket review
+
+Current checkpoint (2026-12-08): Ticket09 and Ticket10 are in progress; Ticket11 is done
+within its offline functional-smoke scope only; Ticket12/MG and formal Phase C are blocked.
+Formal Phase M timing/numerical accepted cells remain zero. Current work closes the recorded
+09/10 host-release/source-manifest defects, verifies the affected CPU contracts and publishes
+the reviewed Phase M files. CP-only empirical work remains parked; shared-source edits
+require a fresh candidate before subsequent formal measurement. The user's latest instruction
+prohibits all future cc-review calls; independent review and AGY review continue.
 
 The goal is Phase M legacy simulation on the pinned core_v0.20.0 target
 `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, then Phase C context-parallel support.
@@ -636,6 +645,12 @@ initial design assumptions; three P1 and two P2 findings).
 
 Tickets own the behaviour, acceptance criteria and status. This section keeps only scope, the
 dependency graph and the verification strategy.
+
+### Historical dependency record — superseded 2026-12-07
+
+The following 2026-11-26 record is retained for provenance only. It is superseded by the active
+Phase M -> MG -> Phase C graph in `requirements.md` and the current graph above; do not use this
+05-based line as the current execution gate.
 
 Dependency graph, revised **2026-11-26** after the user set the calibration sequence length to at
 least 2048 tokens per context-parallel rank (`requirements.md`, section "2026-11-26: the user

@@ -1,0 +1,46 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+...............................F..............................           [100%]
+=================================== FAILURES ===================================
+____________________ test_released_cp2_strict_content_only _____________________
+
+modules = namespace(timing=<module 'target_dense_timing_matrix' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-...worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/release_target_dense_timing_matrix.py'>)
+
+    def test_released_cp2_strict_content_only(modules):
+        from context_operands import admit, rank_binding, require_release, seal
+        from target_timing_release import strict_content
+        case = modules.cases.CP2_OPERANDS
+        task = modules.timing.TASK
+        files = case.evidence(task)
+        q = json.loads(files['qualification'].read_bytes()); native = json.loads(files['native_business'].read_bytes())
+        owner = json.loads(files['qualification_submission'].read_bytes())
+        qsha = modules.timing.sha256(files['qualification'])
+        assert qsha == '64c0fda779718b27a4b7642661a3506734cc0cce41b47b8560131d91002b3469'
+        from archived_operands import archived_sources
+        with archived_sources(case) as producer_task:
+            manifest, _ = admit(case, native, q, modules.timing.sha256(files['native_business']), 'all')
+            assert seal(manifest) == '4637b62c10bc31fc5069832a1df3abb45fb84f13bd71771d9239f6977fed7dae'
+>           assert modules.timing.prerequisites([], case, task)['cpu_replay_readiness']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit_tests/profiler/test_target_dense_timing_matrix.py:1796: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:667: in prerequisites
+    qualified_target, qualified_drift = require_current_execution_source_closure(
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:467: in require_current_execution_source_closure
+    require(any(Path(path).is_relative_to(TARGET) for path in frozen),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'Dense overlap qualification target source manifest is empty or incomplete'
+
+    def require(condition, message):
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: Dense overlap qualification target source manifest is empty or incomplete
+
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:110: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/profiler/test_target_dense_timing_matrix.py::test_released_cp2_strict_content_only
+1 failed, 277 passed in 31.05s
