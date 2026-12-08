@@ -41,7 +41,7 @@ def observe_ready_hooks(group, parameter_names, sync_range=nullcontext):
 
 
 @contextmanager
-def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None):
+def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None, profile_window=None):
     """Collect host events from the selected backward through the end of its step."""
     if evidence['case'] != 'expert_replicas_overlap':
         raise ValueError('Expected the Qwen expert overlap operand evidence')
@@ -83,8 +83,24 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
                 fc2 = observations.enter_context(FC2WeightGradient(chunk.module, evidence, fc2_operands, mark).step())
                 result['fc2_wgrad'] = fc2.result
 
+                @contextmanager
                 def sync_range():
-                    return mark(f"qwen:bucket:{rank}:{step}:{bucket['buffer']}:{bucket['bucket']}")
+                    label = f"qwen:bucket:{rank}:{step}:{bucket['buffer']}:{bucket['bucket']}"
+                    calls = result.setdefault('all_reduce', [])
+                    reduce = distributed.all_reduce
+                    @wraps(reduce)
+                    def all_reduce(tensor, op, group, async_op):
+                        if (tensor is not runtime_bucket.grad_data or not async_op or
+                                distributed.get_process_group_ranks(group) != bucket['group']):
+                            raise ValueError('Native all-reduce is not the selected expert bucket')
+                        with mark(label + ':all_reduce'):
+                            work = reduce(tensor, op=op, group=group, async_op=async_op)
+                        calls.append(dict(elements=tensor.numel(), dtype=str(tensor.dtype), op=str(op)))
+                        return work
+                    # For coalesced DDP the NCCL launch may occur after the Python
+                    # all_reduce returns, at group exit inside this outer range.
+                    with mark(label), patch.object(distributed, 'all_reduce', all_reduce):
+                        yield
 
             @wraps(backward)
             def backward_step(*args, **kwargs):
@@ -95,6 +111,9 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
                     return backward(*args, **kwargs)
                 if not group.is_last_microbatch:
                     raise ValueError('Selected native backward is not the DDP last microbatch')
+                if profile_window is not None:
+                    # Exit after train_step returns and before the FC2 and EP operand readbacks.
+                    observations.enter_context(profile_window())
                 events = observations.enter_context(observe_ready_hooks(group, dict(zip(members, bucket['parameters'], strict=True)), sync_range))
                 result['host_events'] = events
                 with fc2.selected_backward() if fc2 is not None else nullcontext():
@@ -107,6 +126,8 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
             value = original_step(*args, **kwargs)
         if calls != example['microbatch'] + 1 or 'host_events' not in result:
             raise ValueError('Native step did not execute the selected final backward')
+        if mark is not None and len(result.get('all_reduce', [])) != 1:
+            raise ValueError('Expected one actual selected-bucket all-reduce inside start_grad_sync')
         result['backward_calls'] = calls
         return value
 

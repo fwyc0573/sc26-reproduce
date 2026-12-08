@@ -9,8 +9,10 @@ from unittest.mock import patch
 class ExpertExchange:
     """Mark only the native API call; validate retained operands after the step."""
 
-    def __init__(self, record, mark):
+    def __init__(self, record, mark, neighbor=None):
         self.record = record
+        self.neighbor = neighbor
+        self.neighbor_seen = False
         self.mark = mark
         self.calls = 0
         self.operands = None
@@ -20,14 +22,20 @@ class ExpertExchange:
         ref = self.record
         if list(members) != ref['members']:
             return original()
-        if self.calls == ref['group_ordinal']:
+        selected = self.calls == ref['group_ordinal']
+        adjacent = self.neighbor is not None and self.calls == self.neighbor['group_ordinal']
+        if selected or adjacent:
+            ref = ref if selected else self.neighbor
             if (kind, list(input_splits) if input_splits is not None else [],
                     list(output_splits) if output_splits is not None else [], async_op) != (
                     ref['kind'], ref['input_splits'], ref['output_splits'], ref['async_op']):
                 raise ValueError('Selected expert exchange differs from the original native call')
             with self.mark(f"qwen:ep:{ref['rank']}:{ref['step']}:{ref['group_ordinal']}"):
                 result = original()
-            self.operands = input_.detach(), output.detach()
+            if selected:
+                self.operands = input_.detach(), output.detach()
+            else:
+                self.neighbor_seen = True
         else:
             result = original()
         self.calls += 1
@@ -36,6 +44,8 @@ class ExpertExchange:
     def finish(self):
         from audit_old_dense_work import tensor_identity
 
+        if self.neighbor is not None and not self.neighbor_seen:
+            raise ValueError('Missing the next EP control call')
         if self.operands is None:
             raise ValueError('Native step never reached the selected expert exchange')
         actual = {field: tensor_identity(tensor) for field, tensor in
@@ -65,11 +75,15 @@ def exchange_record(evidence, manifest):
 
 
 @contextmanager
-def observe_native_exchange(training, distributed, evidence, manifest, mark):
+def observe_native_exchange(training, distributed, evidence, manifest, mark, *, mark_neighbor=False):
     from capture_target_qwen_parallel_inputs import patch_target_tp_collective_aliases, target_parallel_groups
     from parallel_collective_replay import capture_parallel_collectives
 
     ref = exchange_record(evidence, manifest)
+    neighbor = None
+    if mark_neighbor:
+        neighbor, = (r for r in manifest['records'] if r['members'] == ref['members'] and
+                     r['group_ordinal'] == ref['group_ordinal'] + 1)
     step = training.train_step
     argspec = signature(step)
     result = {}
@@ -80,11 +94,13 @@ def observe_native_exchange(training, distributed, evidence, manifest, mark):
             return step(*args, **kwargs)
         if result:
             raise ValueError('Selected exchange iteration repeated')
-        capture = ExpertExchange(ref, mark)
+        capture = ExpertExchange(ref, mark, neighbor)
         with capture_parallel_collectives(distributed, lambda: capture, target_parallel_groups), \
                 patch_target_tp_collective_aliases(distributed):
             value = step(*args, **kwargs)
         result.update(capture.finish())
+        if neighbor is not None:
+            result['control_group_ordinal'] = neighbor['group_ordinal']
         expected = sum(r['members'] == ref['members'] for r in manifest['records'])
         if result['group_calls'] != expected:
             raise ValueError('Native group call count differs from the original step')

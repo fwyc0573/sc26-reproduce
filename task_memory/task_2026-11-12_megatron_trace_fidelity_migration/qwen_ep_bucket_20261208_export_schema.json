@@ -1,0 +1,43 @@
+{
+  "original": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_te_cp2_late_peer_20261126latepeer01/rank0.sqlite",
+  "sha256": "0c3a90d3c67eb43ce16ab2d80ea352a99e16f88567005849230200461d58d036",
+  "bytes": 44761088,
+  "profile_bytes": 14681614,
+  "columns": {
+    "CUPTI_ACTIVITY_KIND_CUDA_EVENT": [
+      "deviceId",
+      "contextId",
+      "greenContextId",
+      "streamId",
+      "correlationId",
+      "globalPid",
+      "eventId"
+    ],
+    "CUPTI_ACTIVITY_KIND_SYNCHRONIZATION": [
+      "start",
+      "end",
+      "deviceId",
+      "contextId",
+      "greenContextId",
+      "streamId",
+      "correlationId",
+      "globalPid",
+      "syncType",
+      "eventId"
+    ]
+  },
+  "api_calls_and_attributed_activities": {
+    "cudaEventRecordWithFlags_v11010": [
+      13106,
+      0
+    ],
+    "cudaEventRecord_v3020": [
+      7531,
+      7531
+    ],
+    "cudaStreamWaitEvent_v3020": [
+      10733,
+      10733
+    ]
+  }
+}

@@ -12,7 +12,7 @@ from observe_qwen_bucket_backward import observe_native_backward
 from probe_target_gradient_buckets import bucket_transport
 
 
-def probe(evidence):
+def probe(evidence, *, observe=observe_native_backward):
     import torch
     from megatron.core.distributed import param_and_grad_buffer as buffers
     from megatron.core.distributed.distributed_data_parallel import DistributedDataParallel
@@ -49,7 +49,7 @@ def probe(evidence):
     transport = bucket_transport(torch, dp)
     backward_config = SimpleNamespace(timers=None, grad_scale_func=None, deallocate_pipeline_outputs=False)
     rank = 0
-    distributed = SimpleNamespace(get_rank=lambda: rank, get_process_group_ranks=lambda g: [0, 2] if g is dp else None)
+    distributed = torch.distributed
 
     def train_step(model, iteration):
         for mb in range(8):
@@ -64,10 +64,11 @@ def probe(evidence):
     original = schedules.backward_step
     with ExitStack() as stack:
         stack.enter_context(patch.object(torch.cuda, 'current_stream', return_value=object()))
-        stack.enter_context(patch.object(torch.distributed, 'get_rank', return_value=0))
+        stack.enter_context(patch.object(distributed, 'get_rank', lambda: rank))
+        stack.enter_context(patch.object(distributed, 'get_process_group_ranks', lambda g: [0, 2] if g is dp else None))
         stack.enter_context(patch.object(torch.distributed, 'all_reduce', transport.all_reduce))
         stack.enter_context(patch.object(buffers, '_coalescing_manager', transport.coalescing))
-        with observe_native_backward(training, schedules, distributed, evidence) as result:
+        with observe(training, schedules, distributed, evidence) as result:
             for iteration in range(5):
                 assert training.train_step([chunk], iteration) == iteration and not result
             rank = 1

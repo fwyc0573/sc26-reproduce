@@ -1,0 +1,97 @@
+{
+  "native_argument_delta": [
+    "--exit-interval",
+    "6"
+  ],
+  "completed_fixture_iterations": {
+    "0": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "1": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "2": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "3": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "4": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "5": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "6": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "7": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "profiled_ddp_events": [
+    "start",
+    "qwen:bucket:0:5:expert:0",
+    "qwen:bucket:0:5:expert:0:all_reduce",
+    "stop",
+    "post-step FC2 readback"
+  ],
+  "control_ranges": [
+    "qwen:ep:0:5:321",
+    "qwen:ep:0:5:322"
+  ],
+  "refused_exits": [
+    "early",
+    "nonzero",
+    "no_interval"
+  ],
+  "native_ddp_registrations": 55,
+  "native_ddp_transport": [
+    {
+      "elements": 55,
+      "dtype": "torch.float32",
+      "op": "RedOpType.SUM"
+    }
+  ],
+  "scope": "CPU control flow and native DDP call; FC2 readback boundary, profiler, transport and prefix state reads are fixtures."
+}
