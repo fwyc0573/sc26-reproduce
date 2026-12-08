@@ -1,0 +1,53 @@
+{
+  "time": "2026-12-08T17:46:11.595350+00:00",
+  "case": "expert_replicas",
+  "job": "exp-1209-005844-642168",
+  "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "native_reference": {
+    "marker": "20261208archive1native",
+    "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_plan_20261208archive1native.json",
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_submission_20261208archive1native.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_business_20261208archive1native.json",
+    "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_verified_20261208archive1native.json"
+  },
+  "reference_reader": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-native-reference-reader/tests/integration/megatron_fidelity/native_timing_reference.py",
+    "sha256": "164752be904b41d7fd5e908712f6bd4c0ee03711ee8f2643be7e982d0be40edd"
+  },
+  "source_drift": {
+    "refrozen": [],
+    "unobserved": []
+  },
+  "native_receipt_sha256": {
+    "plan": "2b3a93adf95652d41e022cf721e1fd8bee1855cc2bc95a54f5b941134f2a629b",
+    "submission": "b64523794dfe427b8408aa9fb41e1a9971c0b5e878538a718f30844f807c2b73",
+    "business": "8afd2b3bdacc1b84b8f89c41bfc6650f9b0fa8717846067514fdaf5e3a279df5",
+    "verified": "01e979559e8ce77d2880004cf4842c82fd76fc38afb9bfa36c2170f02c74939c"
+  },
+  "qualified_operand_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+  "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+  "registered_budget_sha256": "bba4bee6b2c0a4b0c58c773ea70f3c6e471be3908f3238f02a3aad87d599e164",
+  "plan": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+  "current_capture_sha256": {
+    "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+    "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+    "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+  },
+  "active_node": "gpu-h800-0227.host.platform.shaipower.com",
+  "measured_distributed_steps": 60,
+  "rank_steps": 720,
+  "measured_rank_steps": 480,
+  "nsight_profiles": 3,
+  "original_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_native_originals.json",
+  "actual_assignment_usage": {
+    "container_seconds": 2120.0,
+    "gpu_minutes": 282.6666666666667,
+    "cpu_core_minutes": 2261.3333333333335,
+    "watchdog_seconds_from_observed_running": 2118.9027849063277,
+    "final_directory_bytes": 4547552505,
+    "max_observed_bytes_including_final": 4547552505
+  },
+  "numerical_accuracy_verified": false
+}

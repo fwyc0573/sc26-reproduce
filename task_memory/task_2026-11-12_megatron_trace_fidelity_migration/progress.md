@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
 | 2026-12-09 | Checked Expert rep0 profiler coverage and the single Dense spending review disposition. |
 | 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
 | 2026-12-09 | Recorded TP conditional native admission after the real preflight and single decision review. |
@@ -11064,3 +11065,7 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 Dense: the original independent CPU qualification passed on all four ranks (60 rank-steps, 240 pipeline operands, 572 reductions, 814 participant ordinals). All four source-bound fit plans and a separate rank-zero strict plan prepared successfully. The rank-zero SDK rejected 8+1/8. After TP native release, recheck admission and run rank 0 first; its seven original files must pass before ranks 1–3. Formal native still requires a published current-generation four-rank preparation. See [fit report](test_report_2026-12-09_dense_fit_publication.md).
 
 09: Expert rep0 contained 80 measured rank samples, 4,520 distinct out-of-command GPU activities, no unassigned rows or count differences under the historical selectors. Production still rejects the historical observer pin. Dense fit review exited 124 with no verdict and no resubmission. The user decision and lead-verified caps apply conditionally after TP native; no new GPU submission.
+
+09: Expert native `exp-1209-005844-642168` / `ef31152d-9814-42ba-8e96-316a32fcf87d` completed all six windows on eight H800s. Original verification, production reference and the Q6 off reader passed: 48 rank JSONs, three profile files, 720 rank-steps (480 measured), 60 distributed matched-ordinal maxima; the Q6 consumer independently matched all 30 unprofiled maxima. Container 2,120 s, 282.67 GPU-min and 2261.33 CPU-core-min; peak observed including terminal 4,547,552,505 B. No formal prediction/accuracy comparison. The original TP sequence may now perform the locked eight-card admission.
+
+09: Real Expert receipt reader and Q6 passed under independent CPU reader `7812a9a`; no recapture, no change to TP's 1,845 pinned sources. Repetition 1's 80 samples and both completed process inventories are archived. The third original profile has exported and matched its terminal source SHA; all-rank attribution is separate.

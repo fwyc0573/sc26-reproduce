@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
 | 2026-12-09 | Bound the four-rank Dense CPU qualification and priced the four current preparation plans. |
 | 2026-12-09 | Verified TP CPU qualification and advanced only its six-window native admission. |
 | 2026-12-09 | Verified the running Expert allocation, eight worker devices and first native window. |
@@ -123,3 +124,5 @@ Expert operand release: 120 rank-steps and eight snapshot digests verified from 
 TP qualification complete: original 0-GPU owner `exp-1208-225011-939566` verified all 8 initial snapshots, 120 rank-steps, 960 pipeline operands and 3,993 input-only reductions. All eight diagnostic strict plans prepared. The next TP action is single-attempt native timing after Expert releases and live locked 0+8/8; no native time, formal replay or numerical acceptance from these preparations. [Release evidence](../phase_m_qwen_tensor_parallel_20261209_operand_release.json).
 
 09 Dense: the original independent CPU qualification passed on all four ranks (60 rank-steps, 240 pipeline operands, 572 reductions, 814 participant ordinals). All four source-bound fit plans and a separate rank-zero strict plan prepared successfully. The rank-zero SDK rejected 8+1/8. After TP native release, recheck admission and run rank 0 first; its seven original files must pass before ranks 1–3. Formal native still requires a published current-generation four-rank preparation. See [fit report](../test_report_2026-12-09_dense_fit_publication.md).
+
+09: Expert native `exp-1209-005844-642168` / `ef31152d-9814-42ba-8e96-316a32fcf87d` completed all six windows on eight H800s. Original verification, production reference and the Q6 off reader passed: 48 rank JSONs, three profile files, 720 rank-steps (480 measured), 60 distributed matched-ordinal maxima; the Q6 consumer independently matched all 30 unprofiled maxima. Container 2,120 s, 282.67 GPU-min and 2261.33 CPU-core-min; peak observed including terminal 4,547,552,505 B. No formal prediction/accuracy comparison. [Native reference](../phase_m_qwen_expert_replicas_20261209_native_reference.json). Profile/source attribution and matched simulator measurements still gate the accuracy table.

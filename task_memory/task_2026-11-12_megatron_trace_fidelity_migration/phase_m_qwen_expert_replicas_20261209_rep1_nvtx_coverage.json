@@ -1,0 +1,2505 @@
+{
+  "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "marker": "20261208archive1native",
+  "tag": "repetition1_nvtx",
+  "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition1_nvtx.nsys-rep",
+  "profile_bytes": 1506243846,
+  "profile_sha256": "9ce74a2b5bb03d292d375fd07f5828e256173b7883f006625371c070184b1501",
+  "sqlite_bytes": 4040888320,
+  "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+  "historical_policy_sha256": "36a2e94f955f6a167f464432baf605dbc6becd29d5715b1a94f24bf7ab1158b1",
+  "rank_output_sha256": {
+    "repetition1_nvtx.rank0.json": "21ed956ffe44cb825abd44b7c22a858e1352e79f29a51aa8f77b3c1bee210106",
+    "repetition1_nvtx.rank1.json": "0b5711a7d6df944ea007ffde75057ef49253646467d46b8fd5c3cf6e01706fe9",
+    "repetition1_nvtx.rank2.json": "90c00430cee4ceeced92b286dd8493a3e568d60ab3dc378dca7bf418b149796c",
+    "repetition1_nvtx.rank3.json": "06d3a95f96bffc2502d3b07f632b61559dfc4a2cf34863996d85a0ea54ff203a",
+    "repetition1_nvtx.rank4.json": "cd2175644397eae0a5bc3aae17ecb234aa4eacbf51e09b6a80eb199d055b7828",
+    "repetition1_nvtx.rank5.json": "7db442a62db1a773dafe8fec6caec3fa462010f4bcd4c0f0f32864fae2f8fa17",
+    "repetition1_nvtx.rank6.json": "c33f6be45a8d2d4f1d97b9aba3b6606f952686ec8afa020e56219377b889d512",
+    "repetition1_nvtx.rank7.json": "b4fa3d211bf0253f80a0e19461bd625bbf10af82559c78755f2628d4221d58b1"
+  },
+  "all_explicit_step_ranges": 120,
+  "measured_samples": 80,
+  "assigned_activities": 4520,
+  "activities_by_type": {
+    "kernel": 3480,
+    "memcpy": 1040
+  },
+  "activities_by_group": {
+    "token_or_step_zeros_empty": 80,
+    "token_or_step_zeros_zero": 80,
+    "stage0_moe_loss_scale_ones_alloc": 320,
+    "stage0_moe_loss_scale_ones_fill": 320,
+    "stage0_moe_loss_scale_mul": 640,
+    "stage0_moe_loss_scale_div": 320,
+    "stage0_moe_loss_scale_copy": 320,
+    "token_accumulation": 640,
+    "microbatch_scalar_buffer_fill": 640,
+    "pre_optimizer_scalar_construct_kernel": 160,
+    "pre_optimizer_scalar_construct_memcpy": 160,
+    "pre_optimizer_scalar_read": 160,
+    "post_optimizer_scalar_construct_kernel": 160,
+    "post_optimizer_scalar_construct_memcpy": 160,
+    "post_optimizer_scalar_read": 240,
+    "last_stage_loss_reporting_vstack": 40,
+    "last_stage_loss_reporting_sum": 40,
+    "last_stage_loss_reporting_div": 40
+  },
+  "rank_counts": [
+    {
+      "rank": 0,
+      "training_pid": 281687896358912,
+      "step_counts": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ]
+    },
+    {
+      "rank": 1,
+      "training_pid": 281687913136128,
+      "step_counts": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ]
+    },
+    {
+      "rank": 2,
+      "training_pid": 281687929913344,
+      "step_counts": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ]
+    },
+    {
+      "rank": 3,
+      "training_pid": 281687946690560,
+      "step_counts": [
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79,
+        79
+      ]
+    },
+    {
+      "rank": 4,
+      "training_pid": 281687963467776,
+      "step_counts": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
+    },
+    {
+      "rank": 5,
+      "training_pid": 281687980244992,
+      "step_counts": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
+    },
+    {
+      "rank": 6,
+      "training_pid": 281687997022208,
+      "step_counts": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
+    },
+    {
+      "rank": 7,
+      "training_pid": 281688013799424,
+      "step_counts": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "rank": 0,
+      "ordinal": 5,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 6,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 7,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 8,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 9,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 10,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 11,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 12,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 13,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 0,
+      "ordinal": 14,
+      "launch_thread": 281687896371603,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 5,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 6,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 7,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 8,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 9,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 10,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 11,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 12,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 13,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 1,
+      "ordinal": 14,
+      "launch_thread": 281687913148820,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 5,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 6,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 7,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 8,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 9,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 10,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 11,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 12,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 13,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 2,
+      "ordinal": 14,
+      "launch_thread": 281687929926037,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 5,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 6,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 7,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 8,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 9,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 10,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 11,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 12,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 13,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 3,
+      "ordinal": 14,
+      "launch_thread": 281687946703254,
+      "counts": {
+        "kernel": 62,
+        "memcpy": 17
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 8,
+        "stage0_moe_loss_scale_ones_fill": 8,
+        "stage0_moe_loss_scale_mul": 16,
+        "stage0_moe_loss_scale_div": 8,
+        "stage0_moe_loss_scale_copy": 8,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 0,
+        "last_stage_loss_reporting_sum": 0,
+        "last_stage_loss_reporting_div": 0
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 5,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 6,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 7,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 8,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 9,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 10,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 11,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 12,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 13,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 4,
+      "ordinal": 14,
+      "launch_thread": 281687963480471,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 5,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 6,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 7,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 8,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 9,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 10,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 11,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 12,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 13,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 5,
+      "ordinal": 14,
+      "launch_thread": 281687980257688,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 5,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 6,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 7,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 8,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 9,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 10,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 11,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 12,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 13,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 6,
+      "ordinal": 14,
+      "launch_thread": 281687997034905,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 5,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 6,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 7,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 8,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 9,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 10,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 11,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 12,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 13,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    },
+    {
+      "rank": 7,
+      "ordinal": 14,
+      "launch_thread": 281688013812122,
+      "counts": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "groups": {
+        "token_or_step_zeros_empty": 1,
+        "token_or_step_zeros_zero": 1,
+        "stage0_moe_loss_scale_ones_alloc": 0,
+        "stage0_moe_loss_scale_ones_fill": 0,
+        "stage0_moe_loss_scale_mul": 0,
+        "stage0_moe_loss_scale_div": 0,
+        "stage0_moe_loss_scale_copy": 0,
+        "token_accumulation": 8,
+        "microbatch_scalar_buffer_fill": 8,
+        "pre_optimizer_scalar_construct_kernel": 2,
+        "pre_optimizer_scalar_construct_memcpy": 2,
+        "pre_optimizer_scalar_read": 2,
+        "post_optimizer_scalar_construct_kernel": 2,
+        "post_optimizer_scalar_construct_memcpy": 2,
+        "post_optimizer_scalar_read": 3,
+        "last_stage_loss_reporting_vstack": 1,
+        "last_stage_loss_reporting_sum": 1,
+        "last_stage_loss_reporting_div": 1
+      }
+    }
+  ],
+  "orphan_correlations": 0,
+  "unexplained_activities": 0,
+  "mismatched_group_counts": 0,
+  "old_observer_matches_executed": false,
+  "current_policy_released": false
+}

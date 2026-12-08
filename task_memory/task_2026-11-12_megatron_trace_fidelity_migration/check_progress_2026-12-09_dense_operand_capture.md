@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | 核实 Expert 六窗口终态、正式读取器和 Q6，继续 TP 串行准入。 |
 | 2026-12-09 | 核实首个 profile 的 80 个样本与 Dense 独立评审超时处置。 |
 | 2026-12-09 | 核实 Dense 全部 CPU 资格、真实 fit 计划及 8+1 的拒绝。 |
 | 2026-12-09 | 记录 TP 决策评审，按 S5 更新 Ticket 09 和计划的当前前沿。 |
@@ -30,7 +31,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert 三次无 profiler 重复均已核实：360 个 rank-step 和 30 个对应步的八卡耗时最大值；Dense 四卡终态、60 步和本地 readiness 已通过；TP CPU 的八份快照和 120 个 rank-step 已通过；Dense 独立 CPU 资格已通过，四份 fit 计划均已准备。无新 fit 或正式 timing。 |
+| 09 non-overlap | TODO | Expert 六窗口与正式 reference 已通过：48 份 rank 原件、720 个 rank-step 和 60 个同一步的八卡最大值；Q6 单独核对无 profiler 的 30 个值；Dense 四卡终态、60 步和本地 readiness 已通过；TP CPU 的八份快照和 120 个 rank-step 已通过；Dense 独立 CPU 资格已通过，四份 fit 计划均已准备。无新 fit 或正式 timing。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -39,7 +40,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** Dense CPU 终态至首份 Expert profile 的八 rank 核验和 Dense 预算处置。**当前前沿：** 09 Dense 当前输入及 Qwen 实际资格；10 仍缺设备观测。
+**检测窗口：** 首份 Expert profile 归因至原八卡六窗口终态及双读取器核验。**当前前沿：** 09 Dense 当前输入及 Qwen 实际资格；10 仍缺设备观测。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -64,10 +65,10 @@
 
 **接下去的路线：**
 1. 09：本地回放检查已通过 110 个测试和 7 个探针；Dense 独立 CPU 内容资格和四个 fit 计划均已通过。等 TP 八卡释放后复查容量，先验 rank 0 的七份原件，再准入 peers。
-2. 并行 09：Expert 已实际占八卡并核实三个无 profiler 窗口；等同一 UID 的六窗口、48 份 rank 原件、3 份 profile 和 60 个对应步最大值通过后再开放正式 native 读取。TP 已通过原 CPU verifier/consumer；Expert 六窗口释放后再按独立预算准入 TP 八卡。Expert rank 1 等 TP native 释放。10 保留无设备证据的失败。12 和 Phase C 继续等待。
+2. 并行 09：Expert 原八卡已成功释放，六窗口、48 份 rank 原件、3 份 profile 和 60 个对应步最大值均通过正式读取。TP 已通过原 CPU verifier/consumer；Expert 六窗口释放后再按独立预算准入 TP 八卡。Expert rank 1 等 TP native 释放。10 保留无设备证据的失败。12 和 Phase C 继续等待。
 
 ## 4. 最值得关注的 3 点
 
-1. 三个无 profiler 窗口的十步中位数为 859.969/738.139/729.258 ms；第一份 profile 已核完 80 个测量样本与 4,520 个活动；仍等后两份、完整终态和 fake/模拟对照。
+1. 三个无 profiler 窗口的十步中位数为 859.969/738.139/729.258 ms；第一份 profile 已核完 80 个测量样本与 4,520 个活动；六窗口终态已验证，后两份归因及 fake/模拟对照仍独立。
 2. 当前原采集 2,165 容器秒、520,488,795,628 B，满足本次预算；这不是正式时长上界。
 3. TP 的八卡尚未提交，Dense 独立 CPU 资格已完成，四个 fit 尚未执行；不能提交 Dense 八个后续重复。
