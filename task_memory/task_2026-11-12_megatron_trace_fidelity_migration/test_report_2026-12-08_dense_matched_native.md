@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the independent milestone review outcome. |
 | 2026-12-08 | Verified the six native controls, terminal resources and three CPU profile exports. |
 | 2026-12-08 | Recorded the bounded decision, live admission and actual Running owner. |
 | 2026-12-08 | Reopened native prerequisites, isolated accounting, verified the new host source and actual SDK template. |
@@ -29,3 +30,5 @@ PASS for native controls only. Owner `exp-1208-220100-730966`, UID `49e8d510-bb7
 `$A/verify.py`, `$A/reopen.py` and `$A/profiles.bash` with `$A/profile.py`; see `$A/{verify,independent-stat,reopen,profiles}.log`. The first cloud read returned the five-window intermediate control. At 22:07:35 HKT the cloud copy matched the final six-window host digest `cd2facdb3b1a11517e73132d9e417283f4410a8dd988196dd30097019a74be39`. The last platform poll saw 163,607,440 bytes; the independently reopened directory contained 244,384,113 bytes in 58 files, below 4 GiB: 24 rank JSON, 24 one-byte text placeholders, six logs, three profiles and the business record. Text placeholders do not establish device activity. The retained inventory records every digest and path.
 
 Six windows × four ranks × 15 steps = 360 rank-steps, including 240 measured rank-steps. All 60 corresponding-rank maxima recalculated from originals matched. Median distributed step time by repetition, in ms: off [399.312, 391.737, 390.248]; NVTX [623.105, 635.304, 617.192]. These are separate perturbation conditions. Pinned Nsight 2025.5.2.266 exports and the existing native attribution reader qualified 40/40 measured samples in each profile, 120/120 overall, zero orphan correlations. `target_dense_native_timing_20261208host1matched_attribution.json` contains each original profile identity, SQLite digest and per-rank/per-step phase times. No predicted values, absolute/relative errors, 5% or 10% verdict, or conservative fake elapsed bounds were produced.
+
+The independent read-only success review used the matched plan, terminal submission, business, verified control, inventory and Ticket 09. `$A/success.{prompt,md,err,exit}`: timeout at 420 s, exit 124, zero stdout, `error: interrupted`. No AGY verdict and no resubmission. The 60 maxima and 120 native samples above are executor checks.

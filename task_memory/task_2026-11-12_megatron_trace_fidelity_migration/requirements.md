@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Bound the single Qwen eight-H800 allocation under the standing comparable-budget decision. |
 | 2026-12-08 | Applied existing comparable-budget approval to the four-H800 matched Dense native measurement. |
 | 2026-12-08 | Recorded the single-H800 CUDA diagnostic decision. |
 | 2026-12-08 | Recorded approval for the published four-mode unit and comparable decisions. |
@@ -1125,3 +1126,9 @@ Apply those standing decisions to the published `20261208events1` diagnostic: on
 > 类型决策都采纳无需提问，继续
 
 `20261208host1matched`: spend once for four H800/codesign, 32 CPU, 256000 MiB, 45 minutes after first observed Running, 180 GPU-min, 1440 CPU-core-min and 4 GiB across the exclusive directory. Only attempt 0; no replacement. Limit and provenance checks are recorded in the decision. This yields the native side only.
+
+## [Original Request] Qwen prefix and rank-zero bucket observation — 2026-12-08
+
+> 类型决策都采纳无需提问，继续
+
+Apply the standing comparable spending decision to `20261208qwenwindow1`: one eight-H800/codesign allocation, 64 CPU, 256000 MiB, 15 minutes from first observed Running, 120 GPU-min, 960 CPU-core-min and 256 MiB logical bytes for the entire exclusive directory. Attempt 0 only; no replacement. Require locked task-wide 0+8/8 and no blockers. Unknown physical edges remain unknown.

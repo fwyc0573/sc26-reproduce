@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled the four Qwen budget review findings and native measurement review timeout. |
 | 2026-12-08 | Closed the four-H800 native observation and validated the three original profiles. |
 | 2026-12-08 | Verified the Qwen native CLI and all archive sources, and recorded the eight-GPU proposal. |
 | 2026-12-08 | Recorded the bounded matched Dense native decision and independent review status. |
@@ -10974,3 +10975,5 @@ Ticket 09: the single four-H800 spending decision was checked against all 1,832 
 Ticket 10: source archive 3510/3510, extra compiled extension pinned, 1726/1726 plan pins, eight historical rank identities, real input manifest, native CLI and SDK serialization checked. Published a 15-minute / 256 MiB eight-H800 proposal. Decision and an empty live task GPU ledger are both required. Ticket 09: parallel first fresh command-off nvtx control, 10/10 by predeclared selectors, no policy registration.
 
 Ticket 09: matched native released, 58 original files independently verified; 60/60 corresponding-rank step maxima and 120/120 measured NVTX rank-steps qualified. Native controls only. Four-mode and Qwen are separate. See `test_report_2026-12-08_dense_matched_native.md`.
+
+Ticket 10: AGY conditionally supported the eight-H800 diagnostic. Bound 26 host files and 73 offline reader files (20 additional to the unchanged 1,726 workload digests); verified raw vs canonical matrix hashes and whole-directory accounting. Original under-lock admission remains mandatory. Ticket 09 native success review returned exit 124, no stdout or verdict; independent raw verification passed.
