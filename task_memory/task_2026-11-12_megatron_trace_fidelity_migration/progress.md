@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded first matched diagnostic accuracy values using pre-existing predictions. |
 | 2026-12-08 | Recorded Qwen eight-H800 admission and the three distinct prospective Dense controls. |
 | 2026-12-08 | Closed the rank-zero four-mode measurement. |
 | 2026-12-08 | Reconciled the four Qwen budget review findings and native measurement review timeout. |
@@ -10983,3 +10984,5 @@ Ticket 10: AGY conditionally supported the eight-H800 diagnostic. Bound 26 host 
 Ticket 09 rank-zero four-mode diagnostic passed all 14 originals after release. Both fresh profile modes matched 10/10. See `test_report_2026-12-08_dense_four_modes_preparation.md`. Qwen starts only after the eight-card admission recheck.
 
 10: Qwen attempt 0 Running as `exp-1208-221900-185833`, UID `5b117968-4294-4133-8838-9d70f09c134d`, on gpu-h800-0326. Under-lock 0+8/8, no blockers; output absent. 09: CPU checked and published three distinct rank1–3 rep0 plans, each 1,773 pins and 60 pipeline operands; no registration or GPU submission for those plans.
+
+Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%), event-on simulator 392.875 ms versus measured 399.312 ms (1.612%); all ten steps included. Only one repetition. Details: `dense_matched_20261208_repetition0_diagnostic.json`.

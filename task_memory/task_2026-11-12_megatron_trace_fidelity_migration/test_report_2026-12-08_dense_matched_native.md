@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Compared previously frozen fake/simulator predictions with native repetition zero. |
 | 2026-12-08 | Recorded the independent milestone review outcome. |
 | 2026-12-08 | Verified the six native controls, terminal resources and three CPU profile exports. |
 | 2026-12-08 | Recorded the bounded decision, live admission and actual Running owner. |
@@ -32,3 +33,30 @@ PASS for native controls only. Owner `exp-1208-220100-730966`, UID `49e8d510-bb7
 Six windows × four ranks × 15 steps = 360 rank-steps, including 240 measured rank-steps. All 60 corresponding-rank maxima recalculated from originals matched. Median distributed step time by repetition, in ms: off [399.312, 391.737, 390.248]; NVTX [623.105, 635.304, 617.192]. These are separate perturbation conditions. Pinned Nsight 2025.5.2.266 exports and the existing native attribution reader qualified 40/40 measured samples in each profile, 120/120 overall, zero orphan correlations. `target_dense_native_timing_20261208host1matched_attribution.json` contains each original profile identity, SQLite digest and per-rank/per-step phase times. No predicted values, absolute/relative errors, 5% or 10% verdict, or conservative fake elapsed bounds were produced.
 
 The independent read-only success review used the matched plan, terminal submission, business, verified control, inventory and Ticket 09. `$A/success.{prompt,md,err,exit}`: timeout at 420 s, exit 124, zero stdout, `error: interrupted`. No AGY verdict and no resubmission. The 60 maxima and 120 native samples above are executor checks.
+
+## First matched diagnostic comparison
+
+The producer saved and hashed the ten simulator outputs before the native controls ran. The matched native plan pins both preparation and admission. The four original `on_nvtx` fit profiles were size/hash-checked and each read-only SQLite was checked against its archived digest. Native repetition 0 uses 40 qualified profiled rank-steps for compute; the simulator uses the separate ten unprofiled distributed maxima. The existing `target_dense_q6.compare_compute` and `compare_steps` were called for repetition 0, preserving every sample. No threshold, prediction or phase rule was fitted to these references.
+
+| Rank | Phase | Actual ms | Predicted ms | Absolute error ms | Relative error |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 0 | total | 151.947 | 151.953 | 0.006 | 0.004% |
+| 0 | forward | 15.744 | 15.817 | 0.074 | 0.468% |
+| 0 | backward | 53.512 | 53.621 | 0.108 | 0.202% |
+| 0 | optimizer | 82.710 | 82.511 | 0.200 | 0.242% |
+| 1 | total | 151.801 | 151.902 | 0.102 | 0.067% |
+| 1 | forward | 15.825 | 15.767 | 0.058 | 0.368% |
+| 1 | backward | 53.555 | 53.620 | 0.065 | 0.122% |
+| 1 | optimizer | 82.425 | 82.521 | 0.096 | 0.117% |
+| 2 | total | 153.908 | 153.711 | 0.197 | 0.128% |
+| 2 | forward | 17.604 | 17.480 | 0.124 | 0.705% |
+| 2 | backward | 54.053 | 54.226 | 0.173 | 0.320% |
+| 2 | optimizer | 82.243 | 82.009 | 0.234 | 0.284% |
+| 3 | total | 153.700 | 153.475 | 0.225 | 0.147% |
+| 3 | forward | 17.451 | 17.335 | 0.116 | 0.666% |
+| 3 | backward | 53.973 | 53.896 | 0.077 | 0.143% |
+| 3 | optimizer | 82.263 | 82.248 | 0.014 | 0.017% |
+
+The event-on simulator predicted 392.875 ms against 399.312 ms actual: absolute error 6.437 ms; relative error 1.612%. All ten individual comparisons were within 10%. All 16 rank/phase medians and all 160 individual phase measurements were within 5%; largest median error 0.705%. These are diagnostic results for one repetition using the current unregistered fake residual candidate. Both production comparison functions set `complete=false`, `passed=false` because repetitions 1 and 2 are absent. This is not formal Phase M acceptance.
+
+Exact CPU invocation: `H=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-current-residual; F=/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release; PYTHONPATH="$F/tests/integration/megatron_fidelity" systemd-run --user --scope -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$H/compare-rep0.py"`. It reopened the ten original simulation results on the personal volume, verified each digest and its distributed step value against the pre-native record. Exact per-sample predicted/actual/absolute/relative errors: `dense_matched_20261208_repetition0_diagnostic.json`; terminal output: `$H/compare-rep0.log`. No GPU use.
