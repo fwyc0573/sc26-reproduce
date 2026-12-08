@@ -1,0 +1,51 @@
+{
+  "readiness": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_parallel_readiness_20261208_nonoverlap.json",
+  "readiness_sha256": "17fc7c8cec60cdcb93ce03cf341fd758133c02b368b414167b0bdfd97472be0d",
+  "entry": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/current-native-preview.bash",
+  "entry_sha256": "a5a653d204b96bbf44ab668a840886a9e14e270119e7fe77db294076b4711a7f",
+  "cases": {
+    "expert_replicas": {
+      "resources": {
+        "limits": {
+          "cpu": "64",
+          "nvidia.com/gpu": "8",
+          "memory": "256000Mi",
+          "mellanox.com/mlnx_rdma": 1,
+          "rdma/mlnx_shared": 8
+        },
+        "requests": {
+          "cpu": "64",
+          "nvidia.com/gpu": "8",
+          "memory": "256000Mi"
+        }
+      },
+      "replicas": 1,
+      "case": "expert_replicas",
+      "command_sha256": "393502052b1f9c18f2083e3e03d10c583b2e083a93d8344287e2fe2686b80966",
+      "raw_log": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/expert_replicas-current-native-preview.log",
+      "raw_sha256": "a5edc8f1104a6e868ffc12e0b025e8c54609b7fa5de1cb35d253d58de85b8b90"
+    },
+    "tensor_parallel": {
+      "resources": {
+        "limits": {
+          "cpu": "64",
+          "nvidia.com/gpu": "8",
+          "memory": "256000Mi",
+          "mellanox.com/mlnx_rdma": 1,
+          "rdma/mlnx_shared": 8
+        },
+        "requests": {
+          "cpu": "64",
+          "nvidia.com/gpu": "8",
+          "memory": "256000Mi"
+        }
+      },
+      "replicas": 1,
+      "case": "tensor_parallel",
+      "command_sha256": "1e35c3f2830c837dcd40e77363b6f40c97a6ad3cfb7413b1bf9ff52f9341a850",
+      "raw_log": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/tensor_parallel-current-native-preview.log",
+      "raw_sha256": "9b5010783cee4d052235cbe3741a5a7c354e18ed839d82fbd98823aba5fcd448"
+    }
+  },
+  "submitted": false
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Checked current Qwen CPU probes, live owner retention and SDK preparation for both original configurations. |
 | 2026-12-08 | Recorded three independent live admissions and distinct Dense nodes. |
 | 2026-12-08 | Reopened sixteen Expert/TP native manifests and compared the actual capture sources and commands. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
@@ -10998,3 +10999,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09 Expert/TP: 16/16 historical rank manifest digests and both original business records matched; 16 initial snapshots matched size/mtime. Current case-specific producer arguments match, but original capture source bytes do not. No formal source release or additional GPU spend. See `phase_m_qwen_nonoverlap_20261208_native_inputs.json`.
 
 09: All three independent rank 1–3 four-mode owners are Running. Locked counts 0+1, 1+1, 2+1; no blockers. Immutable start snapshots record different nodes 0390, 0195 and 0550. Neither a complete profile nor a terminal receipt is asserted by the starts.
+
+09: Current Gloo 40/40 and Expert 64/64 CPU checks passed. Both historical native owner reads returned 404. Actual native SDK dry-runs with newly bound readiness pass for both cases; no new GPU requested. AGY design process exited 124 after emitting actionable findings and a local plan; see the actual-input report and design review.

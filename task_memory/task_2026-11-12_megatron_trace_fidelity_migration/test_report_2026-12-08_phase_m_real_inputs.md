@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified current CPU readiness, exact live-owner reads and before/after native SDK preparations. |
 | 2026-12-08 | Checked the two historical non-overlap input producers against their cloud originals and prospective commands. |
 | 2026-12-08 | Added release-consumer review findings, current CPU results and fresh output plan evidence. |
 | 2026-12-08 | Added independent AGY decision, all-parent inventory, Dense original result and Qwen-overlap rank1 refusal. |
@@ -118,3 +119,11 @@ PYTHONPATH="$PWD/tests/integration/megatron_fidelity" CUDA_VISIBLE_DEVICES='' sy
 ```
 
 Both commands passed the historical data and command checks and recorded the expected current timing-source refusal. The cloud reader performed read-only SHA checks in chunks and metadata reads only. No simulated or measured timing values follow. See `phase_m_qwen_nonoverlap_20261208_native_inputs.json` for source comparisons, the two original identities and each rank's result.
+
+## Expert and TP current CPU readiness and native preview
+
+Host Python 3.12.13, Torch 2.11.0+cu130, CUDA hidden, OMP threads 1. `X=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs`, `D=$PWD/tests/integration/megatron_fidelity`, `TARGET=/data/ycfeng/tmp/megatron-target-685fb8b`, `PY=/data/ycfeng/envs/megatron-core020-cu130/bin/python`. In the integration checkout, `PYTHONPATH=$TARGET:$D TMPDIR=$X TORCHINDUCTOR_CACHE_DIR=$X/inductor`, run `systemd-run --user --scope -p MemoryMax=30G timeout 120s $PY -B $D/probe_target_qwen_parallel_replay.py --target-source $TARGET --output-directory $X/current-gloo --report $X/current-gloo.json`, and the same command with `60s`, `probe_target_qwen_expert_parallel.py`, `current-expert`. Gloo: 2 ranks × 2 steps, 40/40 original and exact replay, 8 native mapping and 12 real linear boundaries, 40 timed metadata records. Expert CPU fixture: 64/64 mappings, including 32 native autograd boundaries across four distinct groups. PASS for these probes. Source hashes, per-rank values and limitations are in `phase_m_qwen_nonoverlap_20261208_current_cpu.json`.
+
+`bash $X/preview.bash CASE native|qual` for each non-overlap case: four exit-1 refusals with historical pins, zero outputs. `$X/live-owners.py` using the personal SDK returned HTTP 404 for both exact historical job names; archival UID and terminal evidence still exist. The two December qualification reports match all their reconstruction pins except `qualify_target_dense_operands.py`. Comparing ASTs to commit `5160f00a` found only the Dense `qualify_capture` changed. Qwen imports `input_identity` and `reduction_identity`, both unchanged. This does not satisfy whole-file closure or establish fresh qualification.
+
+`python3 $X/prepare-native-preview.py` aggregated the two actual probe results. `bash $X/current-native-preview.bash CASE native` using the original prerequisite directory `trace-fidelity-native-mp-analysis` then serialized both native cases with the real SDK: exit 0, one replica, 8 GPUs, 64 CPUs, 256000 MiB, correct individual case, no report files/job created (PASS for serialization). `phase_m_qwen_nonoverlap_20261208_native_sdk.json` binds the scripts, logs and requests. This exercises the fallback producer preparation only. Current operand and timing releases are distinct and remain unverified.

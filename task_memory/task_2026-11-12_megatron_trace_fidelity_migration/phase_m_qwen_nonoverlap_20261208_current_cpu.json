@@ -1,0 +1,156 @@
+{
+  "cases": {
+    "expert_replicas": {
+      "exact_qualification_sha256": "03ed45751dc2736fb25dc50c6889e2bbf62d0c94ee0d06ae915caf90bad07979",
+      "native_uid_query": {
+        "at": "2026-12-08T14:35:18.645951+00:00",
+        "name": "exp-1117-224215-604616",
+        "expected_uid": "fef28267-f77a-438e-9aa0-a7c173f69117",
+        "read_ok": false,
+        "error": "NotFoundException",
+        "http_status": 404
+      },
+      "stage_previews": {
+        "native": {
+          "exit_code": 1,
+          "last_line": "ValueError: Qualified source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py"
+        },
+        "qual": {
+          "exit_code": 1,
+          "last_line": "ValueError: Qualified source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/submit_target_qwen_native_work.py"
+        }
+      },
+      "release_asserted": false
+    },
+    "tensor_parallel": {
+      "exact_qualification_sha256": "6ed7d5bd9ba74dd559c3a162353d422a234cf4afdee18ea3720b6186fc84be10",
+      "native_uid_query": {
+        "at": "2026-12-08T14:35:18.691969+00:00",
+        "name": "exp-1118-195813-256423",
+        "expected_uid": "34aaa27e-d574-4274-9eb9-dbc9fd3e13a9",
+        "read_ok": false,
+        "error": "NotFoundException",
+        "http_status": 404
+      },
+      "stage_previews": {
+        "native": {
+          "exit_code": 1,
+          "last_line": "ValueError: Qualified source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py"
+        },
+        "qual": {
+          "exit_code": 1,
+          "last_line": "ValueError: Qualified source changed: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_native.py"
+        }
+      },
+      "release_asserted": false
+    }
+  },
+  "comparison": {
+    "original_git": "5160f00aa1af6a6844c6c2cf8231deab778df887",
+    "file": "tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+    "original_sha256": "59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e",
+    "current_sha256": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+    "changed_top_level_definitions": [
+      "qualify_capture"
+    ],
+    "qwen_imports": [
+      "input_identity",
+      "reduction_identity"
+    ],
+    "scope": "The only changed top-level AST is the Dense-only qualify_capture routine. Whole-file registry identity remains different; no fresh release follows."
+  },
+  "current_gloo": {
+    "passed": true,
+    "execution_completed": true,
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "ranks": 2,
+    "steps_per_rank": 2,
+    "original_gloo_collectives_exact": 40,
+    "replayed_local_peer_boundaries_exact": 40,
+    "actual_native_mapping_boundaries_exact": 8,
+    "actual_native_linear_boundaries_exact": 12,
+    "native_mapping_cuda_allocation_fixture": "CPU",
+    "normal_and_exception_restoration": true,
+    "deterministic_graph_scope": "train_step",
+    "actual_compiled_cpu_gradients_exact": 8,
+    "actual_sequence_parallel_linear_forward_and_backward_exact": true,
+    "backward_modes_recorded_exact": 8,
+    "all_gather_list_work_handles_preserved": true,
+    "timed_parallel_replay_boundaries_exact": 40,
+    "timed_parallel_metadata_records": 40,
+    "reconstruction_inside_replay_ranges": true,
+    "scope": "Actual CPU Gloo2 and target training wrapper orchestration; no CUDA/native Qwen/state/timing acceptance.",
+    "source_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py": "cee95626503743160bdf79694287e97ca6781b7341d175151f4653454e8cd3cf",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "0992a9e3d06d644778f6d1bbf103df6a738a99297e7f43a6a01b984f51301c20",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py": "9c6699289b4cd65b4b13c342f001b969ae0c1e9f0cbb3abb0ced209b8c1c57bd",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/layers.py": "ffb251015a294bd309ad9581d26145605eccb1f3204d34e18538c4b49d3c12d4"
+    }
+  },
+  "current_expert": {
+    "passed": true,
+    "execution_completed": true,
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "ranks": [
+      {
+        "rank": 0,
+        "boundaries_exact": 16,
+        "original_error": "The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 0",
+        "normal_exception_restoration": true,
+        "changed_local_input_refused": true
+      },
+      {
+        "rank": 1,
+        "boundaries_exact": 16,
+        "original_error": "The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 0",
+        "normal_exception_restoration": true,
+        "changed_local_input_refused": true
+      },
+      {
+        "rank": 2,
+        "boundaries_exact": 16,
+        "original_error": "The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 0",
+        "normal_exception_restoration": true,
+        "changed_local_input_refused": true
+      },
+      {
+        "rank": 3,
+        "boundaries_exact": 16,
+        "original_error": "The size of tensor a (2) must match the size of tensor b (3) at non-singleton dimension 0",
+        "normal_exception_restoration": true,
+        "changed_local_input_refused": true
+      }
+    ],
+    "boundaries_exact": 64,
+    "native_autograd_mapping_boundaries_exact": 32,
+    "distinct_group_objects": 4,
+    "variable_split_sizes": [
+      2,
+      3
+    ],
+    "scope": "Actual target CPU mappings and Torch FakeProcessGroup; synthetic peers and CPU allocation fixture. No native Qwen or timing acceptance.",
+    "source_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/probe_target_qwen_expert_parallel.py": "50a21faf3e11e3291c9152a023f8da78e324d69e4e00b8c57941b63c4ddf0274",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py": "9c6699289b4cd65b4b13c342f001b969ae0c1e9f0cbb3abb0ced209b8c1c57bd",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/capture_target_qwen_parallel_inputs.py": "0992a9e3d06d644778f6d1bbf103df6a738a99297e7f43a6a01b984f51301c20",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/qwen_parallel_replay.py": "31ebe0ae3cb2d9989a08820c6b18bac824786db9c36fcf532bdfdd07623709ee",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/tensor_parallel/mappings.py": "4c9510443311f5dbb35b2ff50bbd9e434225e65ee5ffe5bebbfafcfc356af20b"
+    }
+  },
+  "exact_scripts": {
+    "preview.bash": "9f65264c97f6c728a4a7c67ca5c1e33183ed7cd30caa323130676167542230d6",
+    "live-owners.py": "9455a2d2c691b34be87ddb1069d6e846c35803989761fa2ec904b831e9baa20a",
+    "readiness.py": "e9b3a76bcfcb8b3cec741bfe0142625ca53ead631b0e95ccf28355554d47c02b"
+  },
+  "fresh_qualification_release": false,
+  "formal_eligible": false
+}
