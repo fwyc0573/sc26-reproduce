@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Registered the individually approved Dense rank 0 strict plan. |
 | 2026-12-08 | Prepared the exact Dense rank 0 strict proposal and verified the Qwen CPU hook attribution. |
 | 2026-12-08 | Closed the Dense preparation milestone review and kept formal acceptance open. |
 | 2026-12-08 | Rechecked the formal Dense allocation gate and the separate rank 1 strict plan after CPU publication. |
@@ -10914,3 +10915,7 @@ The complete independent AGY review of `cc4f0ce` accepted Dense capture and CPU 
 Completed: actual Dense `rank0/strict` plan `6fb726d0…`, 1,773 inputs, true SDK dry run and final controller-boundary mount serialization. Reopened the personal cloud business/rank audit, checked initial metadata and 60 pipeline inputs; all five exclusive local paths and the cloud destination were vacant. The native budget gate refused the unregistered plan. `test_report_2026-12-08_dense_rank0_strict_preparation.md` records commands and exact evidence. No budget, RJob or formal result was created. AGY was asked only about this spending decision (230 s timeout, exit 124, zero findings); the owner decision remains open. See `review_2026-12-08_phase_m_contracts.md`.
 
 In parallel, Ticket 10's CPU fixture used the real 55 names in expert bucket 0 and the native registration/finish methods. Learning and two steady arrival orders produced the expected different callers and one transport per window. Source branch `7121585`, integrated `e12c422`; see `test_report_2026-12-08_qwen_bucket_ready_hook.md`. The orders are controlled, not measured hardware events. Pending: separate Dense strict budget, real Qwen stream/consumer identity, matched native timings and the formal matrices.
+
+## Dense strict execution — 2026-12-08
+
+The owner approved rank 0 and comparable prepared units without another spending vote. Five live output paths were vacant, and the frozen executor had no previous marker entry. Registered the 1,773-source plan, attempt 0 only; the proposal remains historical. Live submission and terminal verification are separate steps.

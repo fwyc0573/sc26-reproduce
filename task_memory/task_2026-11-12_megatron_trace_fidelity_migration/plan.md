@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Activated the approved rank 0 strict observation. |
 | 2026-12-08 | Prepared the first separate strict unit and verified the host attribution part of the parallel Qwen probe. |
 | 2026-12-08 | Activated the source-bound replacement batch after explicit confirmation. |
 | 2026-12-08 | Activated the approved Dense staged budget with conditional later ranks. |
@@ -820,3 +821,7 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 ## Dense rank 0 strict and parallel overlap preparation
 
 09: verified strict review copy and cloud inputs → separate spending decision for this one attempt → recheck the same sources, admission, destinations and monitors → measure, bind and independently reopen the original artifacts. The 105-minute cap and a single observation cannot stand in for the 16 per-unit bounds. In parallel, 10: verify which registration invokes synchronization in the pinned CPU code → attach the host observation to the selected real backward and establish the EP consumer/device observation path before proposing a physical launch. Neither ticket's numerical acceptance has changed.
+
+## Dense strict execution
+
+09: Register the exact published rank 0 plan → verify its identity, inputs, empty destinations and live SDK admission → monitor and submit once → validate terminal, strict originals, journal and actual resource use. Apply standing approval to separately prepared comparable units. In parallel 10: connect host trigger attribution to the selected real backward; establish the device consumer evidence needed for EP 321.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the owner’s standing approval for comparable strict diagnostics. |
 | 2026-12-08 | Recorded the confirmed replacement and standing approval for comparable Dense fit budgets. |
 | 2026-12-08 | Recorded explicit authorization for the first Dense fit rank and comparable budgets. |
 | 2026-12-08 | Restricted AGY to key decisions and milestones; runtime error diagnosis stays with the executor. |
@@ -1095,3 +1096,9 @@ The owner approves proceeding with the proposed rank-0 fit and comparable budget
 > 继续，类似的都批准
 
 This approves the proposed additional rank-0 submission under marker `20261208host1fitb`, including the three unused comparable single-rank budgets conditional on rank 0 passing. The earlier stopped attempt remains consumed. Use the four proposed plan hashes in `target_dense_fit_replacement_proposal_20261208host1fitb.json`; keep the per-attempt caps, success gate, source identity and shared-output accounting. Comparable spending decisions need no repeated vote; diagnose and resolve failures before any subsequent execution. This is not approval for unlimited attempts, a different workload or an unverified measurement.
+
+## [Original Request] Dense strict diagnostic and comparable units — 2026-12-08
+
+> 确认，类似请求都批准无需提问，continue
+
+Execute the published Dense rank 0 strict proposal once. Comparable, prepared, source-bound Dense strict rank budgets are approved without another question. Register each exact unit separately. Preserve the 1 H800 / 8 CPU / 128000 MiB shape, first observed Running +105 min, 105 GPU-min, 840 CPU-core-min, whole exclusive cloud directory 16 GiB, no automatic replacement and the existing monitor/stop rules. This is a spending authorization, not a duration bound or a formal comparison.
