@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Archived TP CPU qualification and deferred the Expert rank 1 diagnostic until after TP. |
 | 2026-12-09 | Checked all three Expert unprofiled repetitions and their thirty distributed steps. |
 | 2026-12-09 | Verified the running Expert allocation, eight worker devices and first native window. |
 | 2026-12-09 | Verified current Dense replay readiness and the independent CPU worker start. |
@@ -11052,3 +11053,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 Qwen Expert: the actual 8-H800 owner `exp-1209-005844-642168` / `ef31152d-9814-42ba-8e96-316a32fcf87d` is Running on `gpu-h800-0227`. The worker saw eight distinct H800 devices; all eight original rank JSON files passed in the first of six native windows. 120 rank-steps, of which 80 measured, and ten original distributed maxima verified (median 859.969 ms). No final release, timing comparison or accuracy verdict yet.
 
 09: Reopened the 24 unprofiled Expert originals (360 rank-steps, 240 measured). All thirty per-ordinal rank maxima matched the reported values, medians 859.969/738.139/729.258 ms. Exact evidence in `phase_m_qwen_expert_replicas_20261209_three_off_windows.json`. Original eight-GPU owner is still running. Dense's qualification verifier is bound to its existing CPU owner; it will compare the three published cloud artifacts and the per-rank 106/106/301/301 expected native reduction ordinals before reporting success. The prior 572 historical reduction groups are not assumed.
+
+09: The original TP CPU job passed on eight ranks, 120 rank-steps and 8,662 container seconds. Verified the qualification SHA against both published copies and the cloud receipt; the verifier SHA is distinct. The separate Expert strict rank 1 proposal was priced against the original rank, and its decision review timed out without a verdict. It remains unregistered behind TP native. See the 2026-12-09 Qwen native intake report.
