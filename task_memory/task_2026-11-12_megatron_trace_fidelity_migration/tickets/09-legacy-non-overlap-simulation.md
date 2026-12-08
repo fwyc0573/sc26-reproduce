@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all four original Dense rank reports, same-UID release and whole-directory usage. |
 | 2026-12-09 | Verified the independent eight-rank Expert CPU qualification and real plan intake. |
 | 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
 | 2026-12-08 | Verified the four-rank prospective Dense controls and capture-policy source matching. |
@@ -111,3 +112,5 @@ All four Dense rank/rep0 controls have independently released 14 originals each.
 Ticket 09: The fit publisher and its downstream readers now select the same immutable file for the registered Dense operand qualification. The real archive `20261208host1fitb` was preserved and refused even when renamed as the new generation. The isolated fit source is `caf421b89`; see `test_report_2026-12-09_dense_fit_publication.md`. No current fit, native timing, budget or formal bound was released.
 
 Expert operand release: 120 rank-steps and eight snapshot digests verified from original owner and cloud. The six-window native and rank-zero strict plans bind that qualification; initial SDK dry-run refused capacity with 4+8/8. Native timing and formal acceptance remain open. [Verification](../test_report_2026-12-09_qwen_native_intake.md).
+
+09 Dense: `exp-1209-001631-307313` released the current operands on its original UID. All four original rank report hashes and 60 steps passed. Snapshot sizes were verified for all four ranks; snapshot contents and replay readiness are separate CPU checks. Total container usage: 2,165 s, 144.33 GPU-min and 1,154.67 CPU-core-min. No timing comparison was made. [Terminal evidence](../phase_m_dense_20261209_operand_capture_terminal.json).

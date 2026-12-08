@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all four original Dense rank reports, same-UID release and whole-directory usage. |
 | 2026-12-09 | Verified eight Expert strict plans and the actual residual/reference readers. |
 | 2026-12-09 | Verified the original Expert CPU qualification and matched six-window/strict plans. |
 | 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
@@ -11037,3 +11038,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 Expert: eight actual snapshot SHA and 120 rank-steps qualified under the original CPU UID; current native/strict entrypoints reopened all 1,846 pins. SDK serialization and unregistered one-attempt budget checks passed; observed 4+8/8 fails capacity as expected. See `test_report_2026-12-09_qwen_native_intake.md`.
 
 09: Eight real Expert strict rank plans each pass production reconstruction; all are diagnostic and unsubmitted. Old native residual policy still refused on current observer; prospective native receipt is also refused until execution. The one-shot continuation waits for the original Dense terminal proof, then reacquires locked capacity.
+
+09 Dense: `exp-1209-001631-307313` released the current operands on its original UID. All four original rank report hashes and 60 steps passed. Snapshot sizes were verified for all four ranks; snapshot contents and replay readiness are separate CPU checks. Total container usage: 2,165 s, 144.33 GPU-min and 1,154.67 CPU-core-min. No timing comparison was made.
