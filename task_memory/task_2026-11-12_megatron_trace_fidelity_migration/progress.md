@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Preserved the actual Dense rank0 input-schema failure and closed-source release; stopped unchanged-input submissions and began CPU recovery. |
 | 2026-12-07 | Closed Ticket11 functional acceptance after four independent raw-artifact reviews; preserved CPU inventory drift and disclosed the supplementary AGY timeout. |
 | 2026-12-07 | Verified317b56a remote; queued first fresh B.4 job; froze Dense preparation and registered exact four-rank diagnostic budgets. |
@@ -10696,3 +10697,14 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Prepared09:** realSDK/budgetserializationPASS for4H800/32CPU/256GB,bothdeclaredmounts,105min/2TiB,oneattempt0/noreplacement. Thesearespendingallowances,notmeasuredbounds. OriginalexecutorwillperformliveadmissionbeforeanyGPUallocation.
 - **Completedcleanup:** sevencompletedfixturetreesremoved,34508800allocatedbytes; observedfree+33423360. Alllogs/JUnit,actualinputs,plans/reviewsandactiveownersretained;113unreadableprocFDdirectorieslimitobservation.
 - **Pending09:** actualfreshnativeflags/60ranksteps,successfulrelease,completeCPUoperandqualification,strictreplayandformal5/10/3matrix. Ticket09/10remainin-progress,11done,12/MGandPhaseCformalblocked. Do notconvertCPUresultsorallowancesintonumericalPASS.
+
+
+### 2026-12-08 — Ticket09 isolated prepared CPU qualification started
+
+- **In-progress09:** resumed existing `trace-fidelity-dense-inputs` at032ce96 with five supplied untracked frozen native/plan JSONs; no production file is edited. This assignment is0GPU/16CPU/64GB/codesign only.
+- **Completed preflight:** frozen plan1855/1855, native1848/1848 and CPU argument1661/1661 pins match. Actual cloud business digest95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9 matches the frozen binding. Four rank-audit digests, native dataloader sends/receives `[1,1,1]`,15 iterations0–14 and per-iteration4F/4B/1finalization/1optimizer pass; total60rank-steps. Final report, submission and cloud qualification directory are absent. Evidence: `target_dense_operand_qualification_preflight_20261208flags1.json`.
+- **Observed diagnostic errors:** initial metadata inspection incorrectly assumed step field `ordinal`, then `step`; actual rank audit uses `iteration`, confirmed by a read of its schema. These inspection failures did not run qualification or change inputs. The second empty metadata file also caused a local JSONDecodeError. The shell lacks unqualified `python`; known absolute project/SDK interpreters are used.
+- **In-progress:** existing SDK dry-run performs unchanged cross-worktree GPU accounting and real CPU serialization under personal auth. No worker has been submitted yet.
+
+- **Observed exact native read:** at 2026-12-08T02:32:57Z, personal API returned HTTP200 for exp-1207-155550-430928 with the same saved UID bb2da58e-6abb-4283-b80c-812020219f8c, Succeeded, creator i-fengyicheng. New query evidence is separate from the earlier user-reported404 and original immutable release.
+- **Checkpoint:** check-progress found D2 on the inspection field guesses and S5 on stale ticket status; actual schema inspection and a dated Ticket09 update corrected both routes. Existing SDK accounting remains active and has read more than 2 GB across the30 worktrees. No worker submission or admission bypass occurred.

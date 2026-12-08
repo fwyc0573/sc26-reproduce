@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Published vertical Phase M tickets09-12 and separate05a/05b/05c; corrected MG order and moved CP-only export work after MG. |
 | 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
 | 2026-12-06 | Completed the CPU gate fixture repair and focused verification; source identity is now tested from a complete relocated checkout, while Criterion6/9 and Ticket01 evidence boundaries remain unchanged. |
@@ -769,3 +770,15 @@ The dependency graph and gates are unchanged: `05 -> {06, 07} -> 08 -> 04`; Tick
 The source-bound approval regression initially failed because its relocated-checkout fixture copied the integration harness but omitted the path-loaded `megatron-sim-engine/src/core/megatron_trace.py` parser and left `TRACE_PARSER` bound to the original worktree. The fixture now copies and rebinds that parser under the temporary `ROOT`; the production source containment logic remains unchanged.
 
 The repaired red loop passed `2` nodes, the selected P2P source/reopen checks passed `9` nodes, and the complete staged-budget check passed `9` nodes. The test scratch root was then removed after ownership, direct-parent, symlink, process-command-line, `/proc/*/fd` and `lsof` checks. This verifies the CPU/source path only. Criterion6 still lacks qualified 32 MiB H800 transport, worker-runtime and current output-storage upper bounds; Criterion9 remains TODO/open; Ticket01 still lacks fresh formal native inputs/qualification, formal replay and matched comparison. Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; route check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.
+
+
+## Ticket09 isolated CPU continuation — 2026-12-08
+
+Assignment dependency: `{frozen1855-pin plan, released native metadata, actual SDK serialization} -> existing standard admission -> one CPU qualification -> exact-job terminal/artifact/source release -> isolated commit/push`. No production or GPU work belongs to this continuation.
+
+1. Verify frozen plan/native/CPU argument pins, exact business/argument digests, four actual native dataloader flag records and the complete15-step window. Independently inspect SDK16CPU/0GPU/64GB serialization and the codesign cloud mount. These reads can run in parallel.
+2. If prerequisites and unchanged standard admission pass, execute the existing submitter once with the frozen plan. Keep its local launcher alive and immediately publish the exact created identity/session. If setup/prerequisites/admission fail, preserve and diagnose the first error once; do not alter admission or submit substitutes.
+3. Inspect only that CPU job, its current-host NFS source, creator, image, replica/container exit/restart and actual qualification counts. Verify all1855 source pins and original input/report bytes after execution. A native-owner404 is not a fresh terminal observation.
+4. Record test evidence and check-progress at the milestone, reread requirements, commit task-scoped changes and push this isolated branch normally. Ticket09 formal strict replay, timing and numerical gates remain open.
+
+Acceptance for this slice: complete source-bound qualification over4 ranks x15 steps, actual initialization/reduction/pipeline counts and native flags, successful worker/platform termination and release, or a truthful diagnosed prerequisite/admission failure with no duplicate/bypass.

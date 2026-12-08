@@ -1,0 +1,70 @@
+# Ticket09 prepared Dense CPU qualification
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-08 | Recorded exact input preflight and ongoing standard SDK admission; actual CPU execution remains pending. |
+
+## Scope and environment
+
+Existing isolated worktree: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs`; branch `trace-fidelity-dense-inputs`; starting HEAD `032ce96`. Only task evidence/documentation is changed. The supplied native files and1855-pin qualification plan remain immutable. This continuation requests one0GPU/16CPU/64GB codesign worker through local personal `i-fengyicheng` StepMind Python RJobBackend. It performs no GPU/native recapture, production edit or cc-review.
+
+Project interpreter: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Python3.12.13. SDK interpreter: `/data/ycfeng/tmp/stepmind-env/bin/python`; actual SDK version is recorded in the serialized-resource evidence. No conda activation. Current local date: December8,2026, Asia/Hong_Kong. Local raw logs: `/data/ycfeng/tmp/ticket09-dense-cpu-qualification-20261208/`.
+
+Required skill/runbook read before platform operations: `/data/ycfeng/codex-home/skills/stepmind-gpu-worker/SKILL.md` and `/data/ycfeng/stepfun-env-handbook/stepmind-python-rjob.md`. Existing personal setup is sourced, with credentials neither printed nor archived.
+
+## Exact inputs and passing conditions
+
+Frozen plan: `target_dense_operand_qualification_plan_20261207flags1.json`; SHA256 `7c6a1facdb0a3098cf3b389cd4806d47f30fcdd3614da50893f71712a36ebcd7`. Case `dense`, full15-step native/operand marker `20261207flags1`. The existing `--recording-marker` option selects two-step CP recording and is intentionally not supplied to this full Dense plan.
+
+Native business digest: `95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9`. CPU argument report digest: `993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96`. Actual cloud source: `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1`; read-only metadata inspection through `ssh shai-ycfeng` uses the corresponding `/mnt/ws-jfs/ycfeng/...` directory. No remote submission or remote mount source is used.
+
+| Check | Expected / passing condition | Observed | Result |
+| --- | --- | --- | --- |
+| Frozen qualification inputs | All1855 original pins current | 1855/1855 MATCH | PASS |
+| Native sources | All1848 original pins current | 1848/1848 MATCH | PASS |
+| CPU argv sources | All1661 original pins current | 1661/1661 MATCH | PASS |
+| Native business and argument identity | Exact frozen SHA256s and original native release binding | Local/cloud business digest and verified/native release evidence agree | PASS |
+| Actual rank audit digests | Four published report hashes equal actual raw bytes | 4/4 MATCH | PASS |
+| Actual dataloader flags | Valid source send and identical receive on all ranks | Sent/received `[1,1,1]` on4 ranks, checked by unchanged `qualify_dataloader_flags` | PASS |
+| Actual native work window |4ranks x15 iterations0–14; each4F/4B/1finalization/1optimizer |60rank-steps; full work counters match | PASS |
+| Output uniqueness before submission | Qualification report/submission/cloud directory absent | All three absent | PASS |
+| Saved native release | Exact owner, UID, Succeeded/exit0/released | Original owner exp-1207-155550-430928 and UIDbb2da58e-6abb-4283-b80c-812020219f8c retained | PASS |
+| New exact native API observation | Record exact returned status separately from historical absence | At02:32:57Z API200, same UID, Succeeded, creatori-fengyicheng | PASS |
+| SDK resource/mount serialization and admission |0GPU/16CPU/64000Mi/1replica, expected company image, codesign personal cloud mount, unchanged admission | In progress | PENDING |
+| Actual CPU qualification |4 initial states,60rank-steps; all input-only reductions/pipeline operands exact | Not yet run | PENDING |
+| New CPU terminal/source release | Successful worker/platform, exit0/restart0,1855 original pins unchanged | Not yet available | PENDING |
+
+Native summary predicts814 reduction records (106,106,301,301 by rank) and240 pipeline receive operands (60per rank). These are expected native inventories, not claims that the CPU qualifier has already checked them.
+
+## Commands and retained evidence
+
+The exact personal initialization and actual SDK dry-run entry are:
+
+```bash
+cd /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs
+set -euo pipefail
+source /data/ycfeng/steptron/task_memory/task_2026-09-23_mopd_r1distill1p5b_math_disagg/rjob_env.sh
+export PYTHONPATH=/data/ycfeng/steptron:/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/tests/integration/megatron_fidelity
+```
+
+In the sourced SDK Python process, the unchanged entry called is `execute(plan, True, ResourceConfig, RJob, Task, RJobWorkers, spawn_tasks, get_rjob_client())`, with `plan = json.loads(Path("task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_plan_20261207flags1.json").read_text())`. It performs actual source/digest verification, the original `account_gpus` across worktrees, and actual SDK serialization. Its output is `sdk_dry_run.log`. Only allowlisted template/resource fields are retained in repository evidence; full secret-bearing API payloads are not archived.
+
+The actual execution command, after that preflight and standard admission pass, is:
+
+```bash
+"$STEPMIND_PYTHON" -u tests/integration/megatron_fidelity/submit_target_dense_overlap_qualification.py \
+  --case dense \
+  --plan task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_plan_20261207flags1.json
+```
+
+No preparation, marker substitution, source resnapshot, admission bypass or duplicate worker is permitted. The existing executor repeats its current-source and admission checks before creating its exclusive receipt and spawning the worker; its launcher must remain alive through terminal/release.
+
+`target_dense_operand_qualification_preflight_20261208flags1.json` retains checked timestamps, exact plan/input digests, actual native rank metadata and interpreter identity. `target_dense_operand_native_owner_query_20261208flags1.json` records the new exact API200 independently. The prior user-reported API404 and original Succeeded release are not overwritten or conflated.
+
+Initial inspection errors are preserved in `inspection_errors.txt`: the shell had no unqualified `python`; two inspection field guesses used `ordinal` then `step`, whereas the actual audit uses `iteration`; an empty intermediate metadata read raised JSONDecodeError. These are inspection errors, not workload failures. The actual schema was inspected, fields corrected and all four real rank checks completed. Existing production validators and frozen inputs were unchanged. The standard SDK dry-run has not been restarted.
+
+## Verification limits
+
+This assignment can establish exact CPU input/reduction/pipeline reconstruction and source/terminal release only. It cannot establish strict GPU replay, fake/native timing,5% compute or10% end-to-end fidelity, Ticket09 completion, MG, or Phase C readiness. No timing comparison is performed; predicted/actual milliseconds and absolute/relative timing errors are not applicable. A current native API read is recorded by exact UID and timestamp, independently of historical query availability.

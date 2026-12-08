@@ -1,0 +1,571 @@
+{
+  "checked_at": "2026-12-08T02:30:09.135597+00:00",
+  "passed": true,
+  "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_plan_20261207flags1.json",
+  "plan_sha256": "7c6a1facdb0a3098cf3b389cd4806d47f30fcdd3614da50893f71712a36ebcd7",
+  "source_count": 1855,
+  "source_matches": 1855,
+  "native_source_count": 1848,
+  "native_source_matches": 1848,
+  "cpu_argument_source_count": 1661,
+  "cpu_argument_source_matches": 1661,
+  "native_saved_name": "exp-1207-155550-430928",
+  "native_saved_terminal": "Succeeded",
+  "native_saved_exit": 0,
+  "native_saved_release": true,
+  "dataloader_flags_sent": [
+    1,
+    1,
+    1
+  ],
+  "rank_count": 4,
+  "steps_per_rank": 15,
+  "total_rank_steps": 60,
+  "warmup_steps": 5,
+  "measured_steps": 10,
+  "native_metadata": {
+    "read_only_source": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "ranks": [
+      {
+        "rank": 0,
+        "expected_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+        "actual_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+        "logical_rank": 0,
+        "dataloader_flags": {
+          "src": 0,
+          "sent": [
+            1,
+            1,
+            1
+          ],
+          "received": [
+            1,
+            1,
+            1
+          ],
+          "effective": [
+            1,
+            1,
+            1
+          ]
+        },
+        "execution_completed": true,
+        "optimizer_norms_finite": true,
+        "step_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "step_work": [
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "rank": 1,
+        "expected_sha256": "450983227ea7efce037fba6a7a49fd008e4931fc803516e196d989d7dc7f2883",
+        "actual_sha256": "450983227ea7efce037fba6a7a49fd008e4931fc803516e196d989d7dc7f2883",
+        "logical_rank": 1,
+        "dataloader_flags": {
+          "src": 0,
+          "received": [
+            1,
+            1,
+            1
+          ],
+          "effective": [
+            1,
+            1,
+            1
+          ]
+        },
+        "execution_completed": true,
+        "optimizer_norms_finite": true,
+        "step_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "step_work": [
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "rank": 2,
+        "expected_sha256": "abe7be734fc35a43c80eece9caa1f81b29842f7781966e9dc7bda94674692577",
+        "actual_sha256": "abe7be734fc35a43c80eece9caa1f81b29842f7781966e9dc7bda94674692577",
+        "logical_rank": 2,
+        "dataloader_flags": {
+          "src": 0,
+          "received": [
+            1,
+            1,
+            1
+          ],
+          "effective": [
+            1,
+            1,
+            1
+          ]
+        },
+        "execution_completed": true,
+        "optimizer_norms_finite": true,
+        "step_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "step_work": [
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "rank": 3,
+        "expected_sha256": "9bc84e966b45fda7bfee55434087064464087b6af0262c2cdce9c9555f5a25dc",
+        "actual_sha256": "9bc84e966b45fda7bfee55434087064464087b6af0262c2cdce9c9555f5a25dc",
+        "logical_rank": 3,
+        "dataloader_flags": {
+          "src": 0,
+          "received": [
+            1,
+            1,
+            1
+          ],
+          "effective": [
+            1,
+            1,
+            1
+          ]
+        },
+        "execution_completed": true,
+        "optimizer_norms_finite": true,
+        "step_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "step_work": [
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ],
+          [
+            4,
+            4,
+            1,
+            1
+          ]
+        ]
+      }
+    ],
+    "qualification_directory_exists": false
+  },
+  "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "cpu_qualification_sha256": "993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96",
+  "original_files_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_plan_20261207flags1.json": "7c6a1facdb0a3098cf3b389cd4806d47f30fcdd3614da50893f71712a36ebcd7",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_20261207flags1_plan.json": "3eefb31ba9e3f6121a84088092727748cc635f7b761d17edac24304a7bae563d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261207flags1.json": "8a9f11bf50876bbd469dc0451bff878d83162bb60e9881b25c57073379fbb84e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_business_20261207flags1.json": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_20261207flags1_verified.json": "b0e5ca8ef017749f4cc691113e635a3cfc08fa4511226c278472391885eb606e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_cpu_20261207flags1.json": "993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96"
+  },
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "python_executable": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "scope": "CPU qualification only; saved native terminal is historical evidence, not a new API observation."
+}

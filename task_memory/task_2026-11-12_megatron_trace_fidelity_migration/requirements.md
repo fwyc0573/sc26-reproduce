@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
 | 2026-12-07 | Initial two-phase plan (CC attribution corrected below): organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
 | 2026-12-05 | User requested cleanup of task smoke/history scratch and prompt publication of the latest verified GitHub progress; durable evidence and the main branch remain protected. |
@@ -1046,3 +1047,12 @@ Preserve target685fb8b, deterministic S4096/PP4/CP2 world8 and its matched CP1 w
 This authorizes necessary in-scope admission/consumer/registry changes for the stated contract, not an unrelated refactor or silent generic bypass. Identify and verify the affected interfaces before implementation. Existing source/evidence ownership and exact historical producer inventories remain strict. Keep `t05_spending_evidence.py` and its empty physical approval sets protected unless a later concrete implementation decision explicitly requires their modification; the empirical route must not impersonate their old certificates.
 
 All new GPU operations still require a concrete prepared-input/resource/time/storage budget and explicit approval. No GPU allocation, large formal store, automatic retry, or unbounded cost is approved by this contract decision. `measurement_contract_proposal_2026-12-03.md` records the disclosed changes; The Slice1 empirical price contract and public scheduler path passed CPU software verification on 2026-12-04; this does not establish an H800 price or pass Ticket05 Criteria2/6/7/9. Continue `05 -> {06,07} -> 08 -> 04`, plus Ticket01's effective remaining regression, until the tickets' revised, explicit criteria are verified.
+
+
+## [Original Request] Ticket09 prepared Dense CPU qualification — 2026-12-08
+
+Continue actual prepared CPU qualification in existing isolated worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs`, branch `trace-fidelity-dense-inputs`, starting commit `032ce96`. The user authorized task CPU/GPU requirements with an aggregate eight-H800 ceiling; this assignment requests only one zero-GPU worker with16 CPUs and64 GB in codesign. Reuse frozen `target_dense_operand_qualification_plan_20261207flags1.json`, case `dense`, operand marker `20261207flags1`; do not regenerate source pins, edit production code, run cc-review, allocate GPUs or recapture native inputs.
+
+The original native owner `exp-1207-155550-430928` has saved Succeeded/exit0/released evidence and1848 source pins. Its current personal API404 must remain a separate observation, never a replacement terminal verdict. Verify actual native flags/window/business digests and actual SDK CPU/mount serialization; use the unchanged submitter and its normal admission through local personal StepMind RJobBackend. Submit once only if prerequisites/admission pass, keep the launcher alive, inspect the exact created job and preserve first errors without blind retries. Use existing personal `rjob_env.sh`, current-host source mounts, personal codesign cloud paths and `/data/ycfeng/tmp` logs. Scope repository changes to task documentation and new submission/output evidence in this worktree. Commit and normally push verified evidence on the existing isolated branch; main consolidates later. Report early identity/preflight, then actual counts, source release, platform terminal and verification limits.
+
+Implementation decision from the inspected unchanged registry: `20261207flags1` is Dense's native/operand marker for the full15-step case. The CLI `--recording-marker` selects an unrelated two-step CP recording contract, so execute the exact frozen plan using `--case dense --plan <frozen path>` without that flag. This preserves the requested inputs and case.

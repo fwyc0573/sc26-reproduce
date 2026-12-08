@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded actual released fresh Dense native inputs and the isolated frozen-plan CPU continuation; formal criteria remain open. |
 | 2026-12-07 | Replaced stale missing-os status with actual Dense failure, verified CPU flags refusal and fresh-input recovery prerequisites; criteria unchanged. |
 | 2026-12-07 | Published independently verified shared CODE candidate atc8738a4; retained Ticket10producer defect, formal inputs/bounds/numerical gates as open. |
 | 2026-12-07 | Published the reviewed two-phase migration slice; historical evidence is not promoted. |
@@ -26,3 +27,8 @@ CPU implementation is an intermediate milestone. Historical dense timing PASS do
 
 
 Shared CODE candidate publication: `c8738a4296be5d992ffdc2c4637fa18fb03157aa`, adopted after `review_2026-12-07_phase_m_source_candidate.md` verified19/19changed component hashes and supporting capture/simulator evidence. This is criterion5only; the ticket remainsin-progress. Ticket10's former missing-os-import producer defect was fixed and its three CLI branches verified at aedc45f. The later actual Dense rank0 preparation failed before training on missing native dataloader flags; CPU preflight now refuses those old inputs, with24/24stable-source regressions. Fresh native capture, real qualification and same-input planner/child binding remain open. Native executor mount consistency is independently reviewed separately; no unchanged-input Dense retry is allowed. Neither this milestone nor candidate source identity supplies formal input qualification,bounds,numerical acceptance,wholeB.4completion orMG.
+
+
+### Current Dense CPU continuation, 2026-12-08
+
+In isolated `trace-fidelity-dense-inputs` at032ce96, the supplied `20261207flags1` native release retains saved owner `exp-1207-155550-430928`, Succeeded/exit0/released,1848/1848current source pins and native verification passed. The user-supplied earlier API404 remains a separate absence observation. At 02:32:57 UTC a new exact personal API read returned HTTP200, the same original UID and Succeeded phase; original release files are unchanged. The unchanged qualification plan has1855/1855current pins; actual cloud business/rank digests, four dataloader flag records `[1,1,1]` and all60rank-steps pass local metadata preflight. CPU argument preparation has1661/1661current pins. This closes the fresh native-input prerequisite only. The0GPU/16CPU/64GB qualification, source release, strict replay, timing matrices and numerical gates remain open. The same-input source candidate032ce96 is preserved; this continuation edits evidence/docs only.

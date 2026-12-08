@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived the isolated Ticket09 exact-input CPU preflight; standard SDK admission and actual qualification remain pending. |
 | 2026-12-07 | Verified Ticket11 engine code milestone, fresh Qwen-overlap CPU qualification and original-record native input binding; fresh captures remain pending. |
 | 2026-12-07 | Updated integrated software results and necessary Ticket11 engine repair; formal Phase M and source candidate remain open. |
 | 2026-12-07 | Recorded parallel allocation/D1/native-reference implementation, selected CPU results, unchanged historical-policy failures and incomplete hardware admission. |
@@ -241,3 +242,12 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 - The first cleanup checker self-matched its command-line target and performed no deletion. A guarded `/tmp` checker then found no external process, descriptor or `lsof` references and removed `312` files, `37` directories and `16` symlinks, releasing `18,907,136` allocated bytes.
 - This is CPU/mock/source evidence only. Ticket05 remains `7/9`, Criterion6 is `FAILED/open`, Criterion9 is `TODO/open`, and Ticket01 still needs fresh formal native inputs/qualification, formal replay and matched comparison. No GPU/RJob, cloud write/delete, approval change or main-branch update occurred.
 - Evidence: `test_report_2026-12-06_cpu_gate_and_fixture_repair.md`; self-check: `check_progress_2026-12-06_cpu_gate_and_fixture_repair.md`.
+
+
+## Isolated Ticket09 CPU input checkpoint — 2026-12-08
+
+Worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs`, starting commit `032ce96`, retains the supplied frozen Dense plan/native evidence unchanged. Verified deliverables are `task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_preflight_20261208flags1.json`, `target_dense_operand_native_owner_query_20261208flags1.json` in that same task directory, `check_progress_2026-12-08_ticket09_cpu.md`, and `test_report_2026-12-08_ticket09_dense_cpu_qualification.md`.
+
+Observed results: all 1,855 qualification pins, 1,848 native pins and 1,661 CPU argument pins match; four actual native rank report digests, dataloader flags `[1, 1, 1]` and all 60 rank-steps match. At 02:32:57 UTC the exact native API returned HTTP 200 with the original UID and Succeeded phase; this new observation is recorded separately from the earlier reported HTTP 404 and original saved release. The unchanged SDK dry-run is still scanning standard cross-worktree accounting. No CPU qualification job has been created and no qualification result is claimed.
+
+This checkpoint makes no production changes or GPU allocation. Actual CPU execution, terminal/source release, strict replay, timing and formal numerical fidelity remain open.
