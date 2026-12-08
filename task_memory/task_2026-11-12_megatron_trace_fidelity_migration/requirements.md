@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound the TP native measurement to the released CPU inputs and available eight GPUs. |
 | 2026-12-09 | Bound the one-attempt Qwen Expert native measurement to its qualified inputs. |
 | 2026-12-09 | Recorded the source-bound 4-H800 Dense capture under the existing comparable decision. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
@@ -1155,3 +1156,9 @@ Apply the standing same-workload decision once to the current-source capture `20
 > 类型决策都采纳无需提问，继续
 
 Apply the standing comparable decision only to Expert `20261208archive1native`, one attempt after locked 0+8/8: 8 H800/codesign, 64 CPU, 256000 MiB, first observed Running +45 minutes, 360 GPU-min, 2,880 CPU-core-min, 6 GiB whole directory. No replacement, concurrent eight-GPU owner or formal timing assertion. The separate TP and Dense budgets do not follow from this registration.
+
+## [Original Request] Qualified TP native timing — 2026-12-09
+
+> 继续，类似的预算都批准
+
+Apply the comparable spending authorization to the source-bound TP plan `5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a` and original CPU qualification `3bdc35c2-1500-45de-8394-08069be74fce` after verified Expert release and a fresh locked 0+8/8. One attempt: 8 H800/codesign, 64 CPU, 256000 MiB, first observed Running +55 minutes, 440 GPU-min, 3,520 CPU-core-min, 8 GiB whole-directory. No replacement or numerical timing verdict.
