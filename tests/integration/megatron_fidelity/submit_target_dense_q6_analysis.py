@@ -12,7 +12,7 @@ import socket
 import stat
 
 from analyze_target_dense_q6 import (CLOUD_BASE, PYTHON, ROOT, TASK, json_sha256, prediction_manifest,
-                                     read_json, sha256, write_json)
+                                     read_json, require_policy_capture, sha256, write_json)
 import target_dense_timing_matrix as timing
 from target_timing_release import MatrixRelease
 from target_timing_cases import CASES, get_case
@@ -83,15 +83,20 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     if kind == "admission":
         files.update(Path(filename) for filename in read_json(matrix)["source_sha256"])
         return sorted(files)
-    policies = ((fake_policy or case.residual_policies["fake"],) if kind == "predict" else
-                (native_policy or case.residual_policies["native"], fake_policy or case.residual_policies["fake"]))
-    for policy in policies:
+    policies = {"fake": fake_policy or case.residual_policies["fake"]}
+    if kind != "predict":
+        policies["native"] = native_policy or case.residual_policies["native"]
+    for capture_kind, policy in policies.items():
         if isinstance(policy, (str, Path)) and policy != "dense":
             policy = Path(policy).resolve()
             files.add(policy)
             policy = read_json(policy)
         if isinstance(policy, dict):
             verify_sources(policy["source_sha256"])
+            if capture_kind == "native" or kind != "native":
+                source = (matrix if capture_kind == "fake" else
+                          task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+                require_policy_capture(case, capture_kind, policy, read_json(source))
             files.update(Path(filename).resolve() for filename in policy["source_sha256"])
     if kind == "predict":
         return sorted(files)

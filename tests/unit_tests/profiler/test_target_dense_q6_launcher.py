@@ -221,11 +221,22 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     module = importlib.reload(importlib.import_module("submit_target_dense_q6_analysis"))
     tmp_path.chmod(0o755)
     matrix = setup_task(module, tmp_path)
-    source = tmp_path / "bound_source.py"
+    source = tmp_path / "megatron/profiler/core020_capture.py"
+    source.parent.mkdir(parents=True)
     source.write_text("bound")
-    source.chmod(0o644)
+    relative_runner = Path("tests/integration/megatron_fidelity/target_dense_fake_work.py")
+    runner = tmp_path / relative_runner
+    runner.parent.mkdir(parents=True)
+    runner.write_text("runner")
+    pins = {str(path): module.sha256(path) for path in (source, runner)}
+    other = tmp_path / "worker"
+    worker_pins = {str(other / Path(path).relative_to(tmp_path)): digest for path, digest in pins.items()}
+    capture = json.loads(matrix.read_bytes()) | {"commands": [{"mode": "nvtx", "command":
+        ["python", "-u", str(other / relative_runner), "--target-source", str(module.timing.TARGET)]}],
+        "source_sha256": pins | worker_pins}
+    matrix.write_text(json.dumps(capture))
     policy = tmp_path / "relative_policy.json"
-    policy.write_text(json.dumps({"source_sha256": {str(source): module.sha256(source)}}))
+    policy.write_text(json.dumps({"case": "dense", "capture_kind": "fake", "source_sha256": pins}))
     policy.chmod(0o644)
     monkeypatch.chdir(tmp_path)
     fake_rel = Path("relative_policy.json")
@@ -233,6 +244,11 @@ def test_relative_fake_policy_resolves_to_absolute_source_keys(monkeypatch, tmp_
     files = module.source_files("formal", Path("."), Path("matrix.json"), fake_rel)
     assert all(path.is_absolute() for path in files)
     assert policy.resolve() in files and source.resolve() in files
+    # The old checkout still matches every policy digest; only the worker's source differs.
+    capture["source_sha256"][str(other / source.relative_to(tmp_path))] = "0" * 64
+    matrix.write_text(json.dumps(capture))
+    with pytest.raises(ValueError, match="fake residual source differs from the executed capture"):
+        module.source_files("predict", Path("."), Path("matrix.json"), fake_rel)
     monkeypatch.setattr(module, "verify_sources", lambda hashes: None)
     monkeypatch.setattr(module, "require_prerequisites", lambda *args, **kwargs: [])
     # Verify prepare_plan preserves absolute paths in source_sha256 even when given relative Paths.
@@ -354,8 +370,16 @@ def test_fresh_dense_native_marker_binds_only_current_reference(launcher, monkey
 def test_native_policy_and_bound_sources_are_frozen_and_mutation_refuses(launcher, monkeypatch, tmp_path):
     importlib.reload(launcher)
     matrix = setup_task(launcher, tmp_path)
-    source = tmp_path / "native_source.py"
-    source.write_text("original")
+    relative = Path("megatron/profiler/core020_capture.py")
+    source = tmp_path / relative
+    source.parent.mkdir(parents=True)
+    source.write_bytes((launcher.ROOT / relative).read_bytes())
+    owner = tmp_path / f"target_dense_native_timing_submission_{launcher.get_case().native_timing_marker}.json"
+    receipt = json.loads(owner.read_bytes())
+    worker = launcher.ROOT / "tests/integration/megatron_fidelity/capture_target_native_timing.py"
+    receipt["commands"] = [{"mode": "nvtx", "command": ["python", "-m", "torch.distributed.run",
+        "--nproc-per-node", "4", str(worker), "--target-source", str(launcher.timing.TARGET)]}]
+    owner.write_text(json.dumps(receipt))
     policy = tmp_path / "native_policy.json"
     policy.write_text(json.dumps({"case": "dense", "capture_kind": "native",
         "source_sha256": {str(source): launcher.sha256(source)}}))
@@ -407,3 +431,31 @@ def test_native_plan_freezes_current_capture_files_until_execution(launcher, mon
     source.write_text("changed after plan preparation")
     with pytest.raises(ValueError, match="Bound analysis source changed"):
         verify_sources({str(source): plan["source_sha256"][str(source)]})
+
+
+def test_direct_native_cli_checks_registered_policy_before_opening_profiles(monkeypatch, tmp_path):
+    directory = Path(__file__).resolve().parents[3] / "tests/integration/megatron_fidelity"
+    monkeypatch.syspath_prepend(str(directory))
+    analysis = importlib.import_module("analyze_target_dense_q6")
+    case = analysis.get_case("expert_replicas")
+    monkeypatch.setattr(analysis, "TASK", tmp_path)
+    policy = tmp_path / "policy.json"
+    observer = directory.parents[2] / "megatron/profiler/core020_capture.py"
+    policy.write_text(json.dumps({"case": case.name, "capture_kind": "native",
+                                  "source_sha256": {str(observer): analysis.sha256(observer)}}))
+    monkeypatch.setitem(case.residual_policies, "native", policy)
+    marker = "capture"
+    submission = tmp_path / f"{case.prefix}_native_timing_submission_{marker}.json"
+    submission.write_text(json.dumps({"case": case.name, "terminal": {"phase": "Succeeded"},
+        "freeze_released": True, "owner_exit_code": 0, "source_sha256": {str(observer): "0" * 64},
+        "commands": [{"mode": "nvtx", "command": ["python", "-m", "torch.distributed.run",
+            "--nproc-per-node", "8", str(directory / "capture_target_native_timing.py"),
+            "--target-source", str(analysis.timing.TARGET)]}]}))
+    matrix = tmp_path / "matrix.json"
+    matrix.write_text(json.dumps({"marker": "matrix"}))
+    output = tmp_path / "analysis"
+    monkeypatch.setattr(analysis.sys, "argv", ["analyze", "--kind", "native", "--case", case.name,
+        "--native-marker", marker, "--matrix", str(matrix), "--output-directory", str(output)])
+    with pytest.raises(ValueError, match="native residual source differs from the executed capture"):
+        analysis.main()
+    assert not output.exists()

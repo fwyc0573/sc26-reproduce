@@ -113,6 +113,52 @@ class Inputs:
         return {"manifest": str(path), "verified_files": len(manifest["files"])}
 
 
+def require_policy_capture(case, kind, policy, capture):
+    """Match residual sources to the checkout and target actually run by each profiled command."""
+    observer = Path("megatron/profiler/core020_capture.py")
+    pins = {Path(path): digest for path, digest in policy["source_sha256"].items()}
+    observers = [path for path in pins if path.parts[-len(observer.parts):] == observer.parts]
+    timing.require(capture.get("case", "dense") == case.name == policy.get("case")
+                   and policy.get("capture_kind") == kind and len(observers) == 1,
+                   f"{case.name}: expected a {kind} residual policy bound to its capture observer")
+    policy_root = observers[0].parents[2]
+    script = (f"target_{case.family}_fake_work.py" if kind == "fake" else "capture_target_native_timing.py")
+    entry = Path("tests/integration/megatron_fidelity") / script
+    if kind == "fake":
+        timing.require(policy_root / entry in pins, "Fake residual policy does not bind its replay script")
+    roots = set()
+    for row in capture["commands"]:
+        if row["mode"] not in ("nvtx", "on_nvtx"):
+            continue
+        argv = row["command"]
+        script_at = argv.index("-u") + 1 if kind == "fake" else argv.index("--nproc-per-node") + 2
+        executed = Path(argv[script_at])
+        target = Path(argv[argv.index("--target-source") + 1])
+        timing.require(executed.is_absolute() and executed.parts[-len(entry.parts):] == entry.parts
+                       and target == timing.TARGET, f"Unexpected {kind} capture command: {executed}")
+        roots.add(executed.parents[3])
+    timing.require(roots, f"No profiled {kind} capture commands")
+    for root in roots:
+        for path, digest in pins.items():
+            if path.is_relative_to(timing.TARGET):
+                executed = path
+            else:
+                timing.require(path.is_relative_to(policy_root), f"Residual source outside the policy checkout: {path}")
+                executed = root / path.relative_to(policy_root)
+            timing.require(capture["source_sha256"].get(str(executed)) == digest,
+                           f"{case.name}: {kind} residual source differs from the executed capture: {executed}")
+
+
+def capture_residual_policy(inputs, case, kind, override, capture):
+    policy = override if override is not None else case.residual_policies[kind]
+    if policy is None or policy == "dense":
+        return None
+    if not isinstance(policy, dict):
+        policy = inputs.json(policy)
+    require_policy_capture(case, kind, policy, capture if isinstance(capture, dict) else inputs.json(capture))
+    return policy
+
+
 def native_steps(inputs, business_path, verified_path, case="dense"):
     case = get_case(case)
     verified = inputs.json(verified_path)
@@ -790,7 +836,6 @@ def predict_empirical(inputs, matrix, output, plan, fake_policy=None):
     submitted = plan['source_sha256']
     attention_budget = plan.get('attention_budget')
     candidates = prediction_candidates(case, attention_budget, inputs, submitted=submitted)
-    fake_residual_policy = inputs.json(fake_policy) if fake_policy else None
     output = Path(output)
     exports = output / 'exports'
     exports.mkdir(parents=True, exist_ok=True)
@@ -826,7 +871,7 @@ def predict_empirical(inputs, matrix, output, plan, fake_policy=None):
             if any(f'|rank={rank}|' not in step['label'] for step in analysis['steps']):
                 raise ValueError('Fake profile rank differs from the matrix identity')
             summary = summarize_steps(analysis, 5, 10, case.world, residual_kind='fake',
-                                     residual_policy=fake_residual_policy, **case_options)
+                                     residual_policy=fake_policy, **case_options)
             rank_summary = next(row for row in summary['ranks'] if row['rank'] == rank)
             if (len(analysis['steps']) != 15
                     or sorted(int(step['label'].split('sample=')[1]) for step in analysis['steps']) != list(range(15))):
@@ -1220,9 +1265,16 @@ def main():
         inputs.expected.update({str(inputs.resolve(k)): v for k, v in selection["artifacts"].items()})
         matrix = {**release.plan, "commands": selection["commands"]}
         if options.kind == "formal":
-            native = release.plan["prerequisite_evidence"]["native_timing_reference"]
+            reference = release.plan["prerequisite_evidence"]["native_timing_reference"]
             alias = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}" / "native_controls.json"
-            inputs.expected[str(inputs.resolve(alias))] = release.plan["source_sha256"][native["business"]]
+            inputs.expected[str(inputs.resolve(alias))] = release.plan["source_sha256"][reference["business"]]
+    if options.kind in ("native", "formal"):
+        task = Path(plan["task_directory"]) if plan else TASK
+        owner = (reference["submission"] if options.kind == "formal" else
+                 task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
+        native_policy = capture_residual_policy(inputs, case, "native", options.native_residual_policy, owner)
+    if options.kind in ("formal", "predict"):
+        policy = capture_residual_policy(inputs, case, "fake", options.fake_residual_policy, matrix)
     output.mkdir(parents=True, exist_ok=False)
     report = {"schema_version": 1, "kind": options.kind, "python": sys.version,
               "case": case.name,
@@ -1265,14 +1317,12 @@ def main():
         native = None
         if options.kind in ("native", "formal"):
             directory = CLOUD_BASE / f"{case.prefix}_native_timing_{native_marker}"
-            native_policy = inputs.json(options.native_residual_policy) if options.native_residual_policy else None
             native = attribute_native(inputs, directory, output / "native", residual_policy=native_policy, **case_options)
             report["attribution"] = {"native_reference": native}
             report["native_compute_qualified"] = native["qualified_compute"]
         if options.kind == "admission":
             report.update(analyze_admission(inputs, matrix, output, **({"attention_budget": budget} if budget else {})))
         elif options.kind == "predict":
-            policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             if budget:
                 report['attention_budget'] = budget
             report.update(predict_empirical(inputs, matrix, output, plan or {
@@ -1281,7 +1331,6 @@ def main():
                 'attention_budget': budget}, policy))
             report["prediction_complete"] = report["prediction_complete"] and not report["simulation_failures"]
         elif options.kind == "formal":
-            policy = inputs.json(options.fake_residual_policy) if options.fake_residual_policy else None
             if budget:
                 report['attention_budget'] = budget
             if case.acceptance_contract is not None:

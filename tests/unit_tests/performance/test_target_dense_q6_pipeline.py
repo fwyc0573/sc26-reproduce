@@ -243,7 +243,10 @@ def test_prediction_aggregates_real_orphan_counts_and_unqualifies_compute(analys
             for ordinal in range(15)
         ], 'repetition': repetition, 'mode': mode}
 
+    policy = {"case": case.name, "capture_kind": "fake"}
+
     def summarize(observed, *args, **kwargs):
+        assert kwargs["residual_policy"] is policy
         orphan_count = observed['repetition'] + 1
         samples = [{
             'ordinal': ordinal, 'qualified': True,
@@ -267,7 +270,7 @@ def test_prediction_aggregates_real_orphan_counts_and_unqualifies_compute(analys
     result = analysis.predict_empirical(inputs, matrix, tmp_path / 'prediction', {
         'case': case.name, 'matrix_sha256': 'm' * 64,
         'replay_release': {'commands': [], 'chain': {}, 'artifacts': {}},
-        'source_sha256': {}, 'attention_budget': None})
+        'source_sha256': {}, 'attention_budget': None}, policy)
 
     payload = analysis.read_json(Path(result['prediction_manifest']).with_name('prediction.json'))
     repetitions = payload['fake_compute']['repetitions']
