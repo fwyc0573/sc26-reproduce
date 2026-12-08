@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed the actual operand-input prerequisite and separated conditional fit spending from strict replay. |
 | 2026-12-08 | Scheduled the confirmed CPU qualification and the separate overlap clock implementation. |
 | 2026-12-08 | Recorded the isolated Ticket 10 CPU milestone and its independent hardware dependency. |
 | 2026-12-08 | Separated fresh qualification, formal readiness and the proposed timing format from completed original evidence. |
@@ -800,3 +801,7 @@ The repaired red loop passed `2` nodes, the selected P2P source/reopen checks pa
 ## Confirmed execution, 2026-12-08
 
 09: register the separate readiness and qualification destinations while retaining the native owner -> validate the shared readiness contract and freeze actual sources -> generate the exclusive plan, serialize and inspect live admission -> run one CPU worker -> compare its terminal, host, worker and cloud evidence and exercise both actual consumers. In parallel, 10: implement the new clock in a separate checkout -> exercise both launch orders and real consumer paths on CPU -> independent AGY review -> prepare the separately budgeted hardware probe. These steps do not release a formal performance cell.
+
+## Dense independent CPU release and next spending decision
+
+Ticket 09: the four rank snapshots and 60 rank-steps passed CPU qualification; both real consumers reopened the same output (`ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`). The four fit plans are prospective and distinct from the separate rank-1 strict diagnostic. Request only rank 0. Stop after its single attempt, verify the workload, original artifacts, source release and spending, and seek a separate decision for any further rank. The per-rank terms and stop conditions are in `target_dense_gpu_proposal_20261208host1.json`. Ticket 10’s clock implementation and necessary EP 321 input are independent; full-bucket physical causality is open. Ticket 12, MG and Phase C remain gated.

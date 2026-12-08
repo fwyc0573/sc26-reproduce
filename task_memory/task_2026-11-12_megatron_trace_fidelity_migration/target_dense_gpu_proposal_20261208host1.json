@@ -1,0 +1,478 @@
+{
+  "scope": "Proposal only; five SDK dry-runs with read-only live accounting, no new user approval, registration, GPU job or timing measurement.",
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+  "budget_task": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+  "optional_rank1_strict": {
+    "max_gpu": 1,
+    "max_gpu_minutes": 105,
+    "max_cpu_minutes": 840,
+    "max_output_GiB": 16
+  },
+  "rows": [
+    {
+      "rank": 1,
+      "unit": "strict",
+      "plan_file": "phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan.json",
+      "canonical_plan_sha256": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+      "plan_file_sha256": "2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9",
+      "contract_sha256": "5c7e2714abd538b4e276aca6ed1c789a2b4e8c8fea664f00eb3e43f0e7bd1253",
+      "sources": 1773,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "commands": 1,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict",
+      "owner_report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+      "approval_registered": false,
+      "proposed_per_attempt": {
+        "prior_max_time_min": 105,
+        "prior_max_storage_bytes": 17179869184,
+        "prior_max_cpu_min": 840
+      },
+      "archive_file": "phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan_prepared.json",
+      "sdk": {
+        "plan": "phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan.json",
+        "canonical_plan_sha256": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+        "rank": 1,
+        "unit": "strict",
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          },
+          "requests": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          }
+        },
+        "tags": [
+          "H800"
+        ],
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "personal_cloud": true,
+        "accounting": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": 8,
+          "blockers": []
+        },
+        "job_created": false
+      }
+    },
+    {
+      "rank": 0,
+      "unit": "fit",
+      "plan_file": "target_dense_preparation_20261208host1fit_rank0_plan.json",
+      "canonical_plan_sha256": "4ecffd28fc676a9bfa2187aab0b716e3c324c4e0634ba0e8026b51094b7e501f",
+      "plan_file_sha256": "2584427fcdf5eba0e3c0337a17ee19d0aafa997a1511beb760cb28714da44754",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "sources": 1766,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "commands": 2,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fit",
+      "owner_report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+      "approval_registered": false,
+      "proposed_per_attempt": {
+        "prior_max_time_min": 105,
+        "prior_max_storage_bytes": 17179869184,
+        "prior_max_cpu_min": 840
+      },
+      "archive_file": "target_dense_preparation_20261208host1fit_rank0_plan_prepared.json",
+      "sdk": {
+        "plan": "target_dense_preparation_20261208host1fit_rank0_plan.json",
+        "canonical_plan_sha256": "4ecffd28fc676a9bfa2187aab0b716e3c324c4e0634ba0e8026b51094b7e501f",
+        "rank": 0,
+        "unit": "fit",
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          },
+          "requests": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          }
+        },
+        "tags": [
+          "H800"
+        ],
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "personal_cloud": true,
+        "accounting": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": 8,
+          "blockers": []
+        },
+        "job_created": false
+      }
+    },
+    {
+      "rank": 1,
+      "unit": "fit",
+      "plan_file": "target_dense_preparation_20261208host1fit_rank1_plan.json",
+      "canonical_plan_sha256": "3262e8e36ac090db1cfbaee254b43cb26f6fb615294bff183883bdbe160fc23d",
+      "plan_file_sha256": "7af04f666edec142381de6f03a52ee62197f763f48ca3d423948edd0de062888",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "sources": 1766,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "commands": 2,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fit",
+      "owner_report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+      "approval_registered": false,
+      "proposed_per_attempt": {
+        "prior_max_time_min": 105,
+        "prior_max_storage_bytes": 17179869184,
+        "prior_max_cpu_min": 840
+      },
+      "archive_file": "target_dense_preparation_20261208host1fit_rank1_plan_prepared.json",
+      "sdk": {
+        "plan": "target_dense_preparation_20261208host1fit_rank1_plan.json",
+        "canonical_plan_sha256": "3262e8e36ac090db1cfbaee254b43cb26f6fb615294bff183883bdbe160fc23d",
+        "rank": 1,
+        "unit": "fit",
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          },
+          "requests": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          }
+        },
+        "tags": [
+          "H800"
+        ],
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "personal_cloud": true,
+        "accounting": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": 8,
+          "blockers": []
+        },
+        "job_created": false
+      }
+    },
+    {
+      "rank": 2,
+      "unit": "fit",
+      "plan_file": "target_dense_preparation_20261208host1fit_rank2_plan.json",
+      "canonical_plan_sha256": "cd31e4f0d78a3bc815e8dcd2aaca7cf94b03c795b3114cd29cf662b0c1a76b1b",
+      "plan_file_sha256": "a8e35564125798fa9ae750bd5d4c4aea3fb50ea43a76d8d0e2036edefc8300c1",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "sources": 1766,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "commands": 2,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fit",
+      "owner_report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+      "approval_registered": false,
+      "proposed_per_attempt": {
+        "prior_max_time_min": 105,
+        "prior_max_storage_bytes": 17179869184,
+        "prior_max_cpu_min": 840
+      },
+      "archive_file": "target_dense_preparation_20261208host1fit_rank2_plan_prepared.json",
+      "sdk": {
+        "plan": "target_dense_preparation_20261208host1fit_rank2_plan.json",
+        "canonical_plan_sha256": "cd31e4f0d78a3bc815e8dcd2aaca7cf94b03c795b3114cd29cf662b0c1a76b1b",
+        "rank": 2,
+        "unit": "fit",
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          },
+          "requests": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          }
+        },
+        "tags": [
+          "H800"
+        ],
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "personal_cloud": true,
+        "accounting": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": 8,
+          "blockers": []
+        },
+        "job_created": false
+      }
+    },
+    {
+      "rank": 3,
+      "unit": "fit",
+      "plan_file": "target_dense_preparation_20261208host1fit_rank3_plan.json",
+      "canonical_plan_sha256": "94f59a252343385d0c05213623116ac323df57a7524db2d5a2dab4c4f0333c7b",
+      "plan_file_sha256": "1ea0a492606d3d8efefbdc14348eb4196202b9784d49ff134f959bf372046bd9",
+      "contract_sha256": "484dabcd92c5b4c2a5f056682866a6465e5277d659264f55e975de0a8e1a211a",
+      "sources": 1766,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "commands": 2,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fit",
+      "owner_report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+      "approval_registered": false,
+      "proposed_per_attempt": {
+        "prior_max_time_min": 105,
+        "prior_max_storage_bytes": 17179869184,
+        "prior_max_cpu_min": 840
+      },
+      "archive_file": "target_dense_preparation_20261208host1fit_rank3_plan_prepared.json",
+      "sdk": {
+        "plan": "target_dense_preparation_20261208host1fit_rank3_plan.json",
+        "canonical_plan_sha256": "94f59a252343385d0c05213623116ac323df57a7524db2d5a2dab4c4f0333c7b",
+        "rank": 3,
+        "unit": "fit",
+        "replicas": 1,
+        "resources": {
+          "limits": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          },
+          "requests": {
+            "cpu": "8",
+            "nvidia.com/gpu": "1",
+            "memory": "128000Mi"
+          }
+        },
+        "tags": [
+          "H800"
+        ],
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "personal_cloud": true,
+        "accounting": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": 8,
+          "blockers": []
+        },
+        "job_created": false
+      }
+    }
+  ],
+  "execution_commit": "66fd064ca92f3cc57fe8b8640b21b31105cd4801",
+  "readiness_sha256": "0619603835bff835ef1263d3093face52027320e1475089ddebf0f85f45e5623",
+  "qualification_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+  "generated_from": "Independent host1 release, fixed original Dense acquisition, same frozen capture and readiness sources. The new fit executor includes personal-mount readback and nameless GPU reservation checking.",
+  "cloud_preflight": {
+    "at": "2026-12-08T06:33:01.303664+00:00",
+    "destinations": [
+      {
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict",
+        "absent": true
+      },
+      {
+        "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fit",
+        "absent": true
+      }
+    ]
+  },
+  "serialized_at": "2026-12-08T06:33:00.560175+00:00",
+  "historical_single_mode_reference": {
+    "case": "Dense 20261119zzdj, on_nvtx only",
+    "seconds_by_rank": [
+      1019.0,
+      921.0,
+      967.0,
+      982.0
+    ],
+    "retained_bytes_by_rank": [
+      19438376,
+      19267212,
+      20341031,
+      20269620
+    ],
+    "limits": "These are observations of one older mode, not upper bounds for two new modes."
+  },
+  "decision": {
+    "status": "PROPOSAL_ONLY",
+    "stage_order": [
+      [
+        0
+      ]
+    ],
+    "gate": "Require live terminal success, exit 0 and zero restarts, both complete 15-step modes, released host receipt and seven verified original digests. Report measured time and storage even on failure. Stop after this one attempt; later ranks require a fresh decision.",
+    "limits": {
+      "max_concurrent_gpus": 1,
+      "max_total_gpu_minutes": 105,
+      "max_total_cpu_minutes": 840,
+      "max_retained_bytes": 17179869184,
+      "attempts_per_rank": 1
+    },
+    "retention": "Retain all original artifacts through the downstream decision. No automatic replacement or further rank. No strict diagnostic or formal matrix.",
+    "stop": "Request a stop via rjob_stop.sh at first observed Running +105 min or when sampled complete marker reaches 16 GiB. Stop on loss of tracking; preserve native errors. No other rank may write here.",
+    "activation": "If explicitly authorized, activate only this rank-0 fit plan (attempt 0). Under this request no outcome permits registering or starting another job.",
+    "storage_observation": {
+      "unit": "logical regular-file bytes currently under the output marker",
+      "per_rank": "Charge the rankN subtree plus all shared files outside rank0 through rank3 to each active rank, including root-level NCCL_DEBUG_FILE=nccl.%h.%p.log. Treat unknown owners or unreadable output as unverified.",
+      "combined": "This request has only one rank: count the complete new marker once against 16 GiB. Other rank output is unexpected. The hypothetical four-rank comparison has a 64 GiB allocation, not requested here.",
+      "enforcement": "If the marker reaches 16 GiB, request a stop of the rank-0 owner via rjob_stop.sh. If tracking becomes unavailable, stop the owner and record the uncertainty. Size and stop observations may lag writes; there is no hard filesystem quota.",
+      "verified_readback": {
+        "command": "ssh -o BatchMode=yes shai-ycfeng 'python3 - target_dense_timing_fit_20261119zzdj_rank0 target_dense_timing_fit_20261119zzdj_rank1 target_dense_timing_fit_20261119zzdj_rank2 target_dense_timing_fit_20261119zzdj_rank3' < /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-executor/observed-bytes.py",
+        "historical_regular_file_bytes": [
+          19438376,
+          19267212,
+          20341031,
+          20269620
+        ],
+        "matches_independent_totals": 4
+      }
+    },
+    "time_observation": "The native watchdog polls for Running every 5 seconds and requests a stop at 105 minutes from its first Running observation. Queue delay is excluded; stop latency and intervals between polls prevent a hard upper bound on billed device time. Retain platform times and watchdog outcome before advancing.",
+    "excludes": [
+      "Rank1 strict diagnostic",
+      "Qwen bucket observation",
+      "All-rank simulator admission on a CPU host with the cloud output mounted",
+      "Any formal accuracy or timing matrix"
+    ],
+    "requested_plan_sha256": [
+      "4ecffd28fc676a9bfa2187aab0b716e3c324c4e0634ba0e8026b51094b7e501f"
+    ],
+    "next_decision_requires": [
+      "Require live Succeeded, exit 0, zero restarts, the original plan and source hashes, released host receipt, both complete 15-step modes, and all seven original output hashes. Retain the rank0 receipt, mode counts, elapsed time and observed cloud bytes.",
+      "Before each later submission, check current plan/source/SDK resources, the rank-specific untouched output/receipt paths, exact budget and live capacity. A live GPU reservation without a platform name or node prevents further admissions. An unresolved predecessor, changed source, unexpected existing output or unverified accounting stops new submissions; do not recreate or replace jobs.",
+      "Report the observed rank0 elapsed time, logical bytes and any cap/stop latency; ask for a new allocation before activating ranks 1\u20133."
+    ],
+    "independent_review": {
+      "skill": "agy-review",
+      "model": "gemini-4-carbon-medium",
+      "scope": "Key resource sequencing decision only",
+      "timeout_seconds": 420,
+      "exit_code": 124,
+      "output": "error: interrupted",
+      "review_findings": null,
+      "retry": false,
+      "lead_decision": "Request rank 0 only. An earlier CPU readiness review returned findings; it did not review or authorize expenditure."
+    }
+  },
+  "capture_readback": {
+    "variable": "DENSE_CAPTURE_SSH_ROOT",
+    "value": "i-fengyicheng@shai-ycfeng:/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112",
+    "reader_source_sha256": "308f1adea4a09a62d1e50997b705b8885a141d7a2726802ed4dfc0881a09a954",
+    "mode": "read-only; compare every original capture digest on the personal mount; fail closed"
+  },
+  "budget_registries": [
+    {
+      "registry": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+      "entries_at_read": 5,
+      "actual_plan_matches": 0,
+      "registry_source_sha256": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b"
+    },
+    {
+      "registry": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+      "entries_at_read": 10,
+      "actual_plan_matches": 0,
+      "registry_source_sha256": "949d1cd24409dcea32e7b3b0859bb41ffb1adfa5c40eeeb48351a274a5da7997"
+    }
+  ],
+  "four_fit_comparison_only": {
+    "stage_order": [
+      [
+        0
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "resources": {
+      "max_gpu_minutes": 420,
+      "max_cpu_minutes": 3360,
+      "max_output_GiB": 64,
+      "total_rank_allocations": 4,
+      "max_concurrent_gpu": 3
+    },
+    "later_ranks": [
+      1,
+      2,
+      3
+    ],
+    "activation": "Not requested or conditionally authorized. A further explicit owner decision is required after rank 0 publishes."
+  }
+}

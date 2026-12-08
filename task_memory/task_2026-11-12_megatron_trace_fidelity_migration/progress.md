@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Prepared five source-bound GPU review copies after verifying the cloud read path. |
+| 2026-12-08 | Verified the new Dense host release and reopened CPU preparation against the actual delivery evidence. |
 | 2026-12-08 | Published real Dense CPU readiness and sealed the one-worker qualification plan. |
 | 2026-12-08 | Verified original/current source ownership across consumers after AGY prelaunch findings. |
 | 2026-12-08 | Started the authorized Dense and overlap work from the verified delivery baseline. |
@@ -10843,3 +10845,15 @@ In progress: final readiness review and CPU preparation regressions; next publis
 Completed: `20261208host1` readiness was published with SHA `06196038…` after 110 tests, seven functional probes, 73 source-removal counterexamples and checks with both interpreters. Two ways of combining records from different original owners are refused; the source and archive contracts are common to both consumers. The exclusive operand plan `95b75d1b…` pins 1,902 inputs. Its release requires a separate successful CPU worker and a matching host/worker/cloud report digest. The older `20261207flags1` receipt remains unchanged. In progress: final SDK accounting and independent review. See `test_report_2026-12-08_dense_host_qualification.md`.
 
 At 13:54 HKT, after final SDK preflight, one job was created and independently observed Running: `exp-1208-135407-369017`, 16 CPU, zero GPU, 64000 MiB. Its terminal source release and both real downstream opens are pending. The launcher stays attached; do not resubmit.
+
+## Dense 20261208host1 terminal release
+
+`exp-1208-135407-369017` (UID `c3b8bb72-f7b9-4abe-b160-04d73559e100`) Succeeded; exit 0, zero restarts, 2021 s in the container (2026-12-08T05:54:12Z to 2026-12-08T06:27:53Z). The host, worker and personal cloud report all give SHA-256 `ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`. All 1,902 execution inputs and seven reconstruction sources matched. Four initial snapshots, 60 rank-steps, 240 pipeline operands and 572 reduction reconstructions covering 814 distinct native participant ordinals were exact. The original host release `20261207flags1` is byte-identical to `2b62d68` and still has no output digest.
+
+Actual plans: on the frozen Dense checkout, both against its own task evidence and against the delivery task archive, the four two-mode rank preparation plans and the rank1 strict diagnostic plan rebuilt and passed their own `check_plan`. All five pin the released output digest and the 1,726 readiness sources. No formal plan, GPU receipt or budget entry was created by these opens. The integrated checkout itself refuses the changed capture files, as intended. Next decision: a separately approved H800 diagnostic allocation. The proposed rank preparations and separate rank1 strict command do not establish numerical accuracy. Ticket 10 hardware, Ticket 12 and the MG source freeze remain open.
+
+## Proposed fit spending after the actual Dense release
+
+Completed on CPU: the prospective executor `phase-m-dense-fit-release` at `66fd064` retained the complete readiness set and native capture source identities. The two actual consumers produced five frozen plans against the delivery evidence; every fixed-image/one-H800 dry run passed, both proposed cloud destinations were vacant, and neither current registry authorized any proposal. Six integration regressions passed at `a8e1544`. `target_dense_gpu_proposal_20261208host1.json` and `test_report_2026-12-08_dense_host_qualification.md` give the hashes, commands and observed limits.
+
+Pending: request rank 0 only, one attempt, 105 GPU-minutes / 840 CPU-minutes / 16 GiB for both 15-step modes. The independent AGY budget review timed out at 420 seconds, exit 124, and returned no findings. Verify its released seven original output digests, actual elapsed time and whole-marker storage before seeking a new decision for any other rank. No automatic progression or strict diagnostic.

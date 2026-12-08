@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded frozen fit proposals and exact authorization boundary. |
+| 2026-12-08 | Archived the independently released Dense CPU qualification and prospective diagnostic budgets. |
 | 2026-12-08 | Recorded the published Dense readiness and authenticated CPU job start, pending terminal release. |
 | 2026-12-08 | Archived the isolated Ticket 10 overlap-clock CPU milestone; hardware fidelity remains open. |
 | 2026-12-08 | Archived Dense release-consumer behavior, local checks and remaining hardware prerequisites. |
@@ -293,3 +295,13 @@ The main branch `origin/sc26-ae-functional` remains `f43a0510bf2468c615f53e08480
 ## Dense qualification checkpoint — 2026-12-08
 
 `target_dense_timing_cpu_20261208host1.json` contains the 110-node, seven-probe readiness for the original Dense recorder. `target_dense_operand_qualification_plan_20261208host1.json` binds 1,902 inputs. `target_dense_qualification_preflight_20261208host1.json` records the matched cloud inputs, serialized resources, and Running receipt for the one authorized CPU job. See `test_report_2026-12-08_dense_host_qualification.md` for commands, results and limits. This checkpoint does not establish terminal release, downstream GPU timing or any numerical Phase M cell.
+
+## Dense `20261208host1` terminal release
+
+`exp-1208-135407-369017` (UID `c3b8bb72-f7b9-4abe-b160-04d73559e100`) Succeeded; exit 0, zero restarts, 2021 s in the container (2026-12-08T05:54:12Z to 2026-12-08T06:27:53Z). The host, worker and personal cloud report all give SHA-256 `ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`. All 1,902 execution inputs and seven reconstruction sources matched. Four initial snapshots, 60 rank-steps, 240 pipeline operands and 572 reduction reconstructions covering 814 distinct native participant ordinals were exact. The original host release `20261207flags1` is byte-identical to `2b62d68` and still has no output digest.
+
+Retained artifacts: `target_dense_operand_qualification_20261208host1.json`, `target_dense_operand_qualification_submission_20261208host1.json`, `target_dense_operand_qualification_worker_20261208host1.json`, `target_dense_operand_qualification_log_20261208host1.txt` and `target_dense_qualification_release_20261208host1.json`. Actual plans: on the frozen Dense checkout, both against its own task evidence and against the delivery task archive, the four two-mode rank preparation plans and the rank1 strict diagnostic plan rebuilt and passed their own `check_plan`. All five pin the released output digest and the 1,726 readiness sources. No formal plan, GPU receipt or budget entry was created by these opens. The integrated checkout itself refuses the changed capture files, as intended. The unapproved H800 proposal is `target_dense_gpu_proposal_20261208host1.json`; the historical reference is one `on_nvtx` mode only. The complete test report is `test_report_2026-12-08_dense_host_qualification.md`. Formal Phase M numerical passes remain zero.
+
+## Dense fit proposals (not executed)
+
+`target_dense_gpu_proposal_20261208host1.json` identifies four fit plans and one separate strict diagnostic; all five original plan copies end in `_plan_prepared.json`. The SDK resource checks passed for all five. None was registered or submitted. The separate AGY spending review timed out (124) with no findings. The executor requests rank 0 only: one H800, 8 CPUs, 128000 MiB, 105 minutes and 16 GiB. The other three fit plans need a new decision after rank 0; the four-rank alternative is not requested. Per-rank and shared-file accounting, stop conditions and exact hashes are in `test_report_2026-12-08_dense_host_qualification.md`; `test_report_2026-12-08_dense_fit_release.md` covers readback and owner verification. No formal timing comparison was produced.

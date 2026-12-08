@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the separate Dense fit budget review timeout and the executor’s rank-0-only recommendation. |
 | 2026-12-08 | Reconciled lead review, independent audit, the AGY timeout and verified corrections before selective publication. |
 
 ## Scope and requirements
@@ -32,3 +33,13 @@ See test_report_2026-12-08_phase_m_contracts.md for exact commands and observati
 
 
 Published code: ee6271d (source/worker boundary),758f7a5 (Qwen lifecycle),df7ce91 (full-profile release). Exact remote readback matches df7ce91629109126c2e156b13f65d69f3e810b99. This publication closes the software findings above; no whole-ticket or formal fidelity completion is asserted.
+
+## Independent Dense spending decision review
+
+The single independent AGY spending review (`/home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print`, 420-second limit, working directory `phase-m-dense-fit-release`) ended with exit 124; the full output was `error: interrupted`. No verdict or findings were returned, and the request was not resubmitted. Its scope was the sequencing decision only; no runtime error was referred to AGY. The completed independent CPU readiness review at `$SCRATCH/agy-final-delta.log` covers the earlier input milestone only.
+
+The executor recommends **requesting rank 0 only**. This is a spending proposal, not approval: one `codesign` H800, 8 CPUs, 128000 MiB RAM, one attempt, up to 105 minutes from first observed Running (105 GPU-minutes, 840 CPU-minutes) and 16 GiB of observed cloud output. Both modes must run 5 warmup and 10 measured steps; require `Succeeded`, exit 0, zero restarts, an independently reopened host receipt and all seven original artifact digests. Count the entire marker including root-level NCCL logs. Request a stop via `rjob_stop.sh` at either observed cap or if tracking fails; polling or stop latency can overshoot. Report actual elapsed time, bytes and failed evidence and do not retry. **Stop after rank 0 even if it succeeds.** Further ranks need a new user decision.
+
+The four-rank alternative (rank 0 then, conditionally, ranks 1–3; up to 3 concurrent, 420 GPU-minutes, 3,360 CPU-minutes, 64 GiB) was considered but is not the current request. Historical single-mode output and time do not establish the new two-mode costs. Rank-1 strict, Qwen observation, all-rank simulator admission and formal measurements are separate.
+
+Evidence supplied: the five original plans in `$SCRATCH/fit-executor/budget-input/`, their canonical hashes, SDK and cloud receipts, and both historical storage/time inventories. No inspection is attributed to the reviewer without a returned report. Exact call and raw exit/output: `$SCRATCH/fit-executor/{request-spending-review.py,spending-review.txt,agy-spending.exit,agy-spending.log}`; `$SCRATCH=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT`. See `target_dense_gpu_proposal_20261208host1.json` for the executor’s checked inputs and final requested plan.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Independent Dense CPU release and real consumer inputs are complete; timing remains open. |
 | 2026-12-08 | Registered the confirmed independent Dense CPU release and retained its original owner. |
 | 2026-12-08 | Recorded the current CPU checks and separate qualification path; no numerical admission. |
 | 2026-12-08 | Verified original Dense CPU operands; formal consumption still requires host-bound output bytes. |
@@ -73,3 +74,5 @@ Reviewed integration: 110/110 current CPU tests and 7/7 functional probes pass l
 December 8 confirmation: independently qualify `20261207flags1` at `20261208host1` on one 16-CPU, zero-GPU worker. Registry paths and all 18 original artifacts verified; formal readiness, new host release and GPU stages are distinct. See `../test_report_2026-12-08_dense_host_qualification.md`.
 
 The new readiness (110 tests, seven probes) is published. The 1,902-source qualification plan started one CPU job at 13:54 HKT (`exp-1208-135407-369017`). Await matching terminal, worker and cloud evidence; no GPU allocation or numerical cell follows from the starts or fixtures.
+
+**Dense CPU prerequisite complete (20261208host1).** `exp-1208-135407-369017` (UID `c3b8bb72-f7b9-4abe-b160-04d73559e100`) Succeeded; exit 0, zero restarts, 2021 s in the container (2026-12-08T05:54:12Z to 2026-12-08T06:27:53Z). The host, worker and personal cloud report all give SHA-256 `ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`. All 1,902 execution inputs and seven reconstruction sources matched. Four initial snapshots, 60 rank-steps, 240 pipeline operands and 572 reduction reconstructions covering 814 distinct native participant ordinals were exact. The original host release `20261207flags1` is byte-identical to `2b62d68` and still has no output digest. Both real plan consumers accepted the new evidence from the frozen producer. Four rank preparations and one rank1 strict diagnostic were inspected only. No formal cell or downstream GPU stage is marked complete.
