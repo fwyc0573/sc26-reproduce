@@ -74,7 +74,12 @@ def exercise(plan, evidence, prefix, manifest):
         events.append(label)
         yield
     class FC2:
-        def __init__(self, *args):
+        def __init__(self, model, evidence, operands, mark):
+            layer = evidence['example']['layer'].split('.', 1)[1] + '.experts.linear_fc2'
+            fc2 = model.get_submodule(layer)
+            bucket, = (r for r in evidence['bucket_evidence'] if r['buffer'] == 'expert' and r['bucket'] == 0)
+            weights = [name for name in bucket['parameters'] if name.rpartition('.')[0] == layer]
+            assert weights and all(model.get_parameter(name) is fc2.get_parameter(name.rpartition('.')[2]) for name in weights)
             self.result = {}
         @contextmanager
         def step(self):

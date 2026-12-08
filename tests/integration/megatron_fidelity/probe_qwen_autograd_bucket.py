@@ -17,6 +17,7 @@ def probe(evidence, *, observe=observe_native_backward):
     from megatron.core.distributed import param_and_grad_buffer as buffers
     from megatron.core.distributed.distributed_data_parallel import DistributedDataParallel
     from megatron.core.distributed.distributed_data_parallel_config import DistributedDataParallelConfig
+    from megatron.core.transformer.module import Float16Module
     from megatron.core.pipeline_parallel import schedules
 
     row, = (r for r in evidence['bucket_evidence'] if r['buffer'] == 'expert' and r['bucket'] == 0)
@@ -30,18 +31,19 @@ def probe(evidence, *, observe=observe_native_backward):
                 parent.add_module(part, torch.nn.Module())
             parent = getattr(parent, part)
         parent.register_parameter(leaf, torch.nn.Parameter(torch.ones(())))
+    wrapped = Float16Module(SimpleNamespace(fp16=False, bf16=True, virtual_pipeline_model_parallel_size=None), module)
     params = [module.get_parameter(name) for name in names]
     bucket = buffers._ParamAndGradBucket(params, None, torch.ones(len(params)), 0, len(params),
         1., 0, {p: (i, i + 1, i) for i, p in enumerate(params)}, [])
     dp = object()
     config = DistributedDataParallelConfig(overlap_grad_reduce=True, use_distributed_optimizer=False)
     group = buffers._ParamAndGradBucketGroup([bucket], config, dp, 2)
-    chunk = SimpleNamespace(module=module, expert_parallel_buffers=[SimpleNamespace(buckets=[bucket],
+    chunk = SimpleNamespace(module=wrapped, expert_parallel_buffers=[SimpleNamespace(buckets=[bucket],
         data_parallel_group=dp)], param_to_bucket_group=dict.fromkeys(params, group), ddp_config=config,
         force_all_reduce=False)
     accumulators = []
     for param in params:
-        param.main_grad = torch.zeros_like(param)
+        param.main_grad = torch.zeros_like(param, dtype=torch.float32)
         param.grad_added_to_main_grad = False
         accumulator = param.expand_as(param).grad_fn.next_functions[0][0]
         accumulator.register_hook(DistributedDataParallel._make_backward_post_hook(chunk, param))

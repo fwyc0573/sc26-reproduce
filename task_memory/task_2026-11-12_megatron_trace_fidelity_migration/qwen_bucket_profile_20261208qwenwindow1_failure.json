@@ -1,0 +1,361 @@
+{
+  "job": "exp-1208-221900-185833",
+  "uid": "5b117968-4294-4133-8838-9d70f09c134d",
+  "creator": "i-fengyicheng",
+  "replica": "exp-1208-221900-185833-cfcd2084",
+  "replica_uid": "931ad7ce-3ab5-4721-82b3-bc4fa77341bd",
+  "node": "gpu-h800-0326.host.platform.shaipower.com",
+  "phase": "Failed",
+  "container": {
+    "startedAt": "2026-12-08T14:19:16Z",
+    "finishedAt": "2026-12-08T14:20:23Z",
+    "exitCode": 1,
+    "reason": "Error"
+  },
+  "container_seconds": 67,
+  "restarts": 0,
+  "owner_exit": 1,
+  "watcher_exit": 0,
+  "source_freeze_released": false,
+  "source_hashes_unchanged": true,
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261208qwenwindow1",
+  "originals": {
+    "capture.log": {
+      "bytes": 124870,
+      "sha256": "aba6c4701cc09d7674f90b809bd4d8144f107acf4fde90903b4fbc43ec1e1fae"
+    },
+    "ranks/rank0.json": {
+      "bytes": 3040,
+      "sha256": "b99b1935d0a676651b81cbf2a8231496cb509572c9bbe5c0685e2bd364ba218c",
+      "report": {
+        "rank": 0,
+        "arguments": [
+          "--kv-channels",
+          "128",
+          "--qk-layernorm",
+          "--use-mcore-models",
+          "--transformer-impl",
+          "transformer_engine",
+          "--mock-data",
+          "--dataloader-type",
+          "cyclic",
+          "--tokenizer-type",
+          "NullTokenizer",
+          "--vocab-size",
+          "49152",
+          "--make-vocab-size-divisible-by",
+          "128",
+          "--tensor-model-parallel-size",
+          "1",
+          "--pipeline-model-parallel-size",
+          "2",
+          "--context-parallel-size",
+          "1",
+          "--expert-model-parallel-size",
+          "2",
+          "--sequence-parallel",
+          "--num-layers",
+          "12",
+          "--hidden-size",
+          "1024",
+          "--ffn-hidden-size",
+          "3072",
+          "--num-attention-heads",
+          "16",
+          "--group-query-attention",
+          "--num-query-groups",
+          "4",
+          "--position-embedding-type",
+          "rope",
+          "--rotary-percent",
+          "1.0",
+          "--rotary-base",
+          "1000000",
+          "--max-position-embeddings",
+          "8192",
+          "--normalization",
+          "RMSNorm",
+          "--norm-epsilon",
+          "1e-6",
+          "--swiglu",
+          "--untie-embeddings-and-output-weights",
+          "--disable-bias-linear",
+          "--num-experts",
+          "32",
+          "--moe-layer-freq",
+          "1",
+          "--moe-ffn-hidden-size",
+          "512",
+          "--moe-router-load-balancing-type",
+          "aux_loss",
+          "--moe-router-topk",
+          "4",
+          "--moe-grouped-gemm",
+          "--moe-aux-loss-coeff",
+          "1e-3",
+          "--moe-token-dispatcher-type",
+          "alltoall",
+          "--seq-length",
+          "256",
+          "--micro-batch-size",
+          "1",
+          "--global-batch-size",
+          "32",
+          "--train-iters",
+          "15",
+          "--lr",
+          "1.2e-4",
+          "--min-lr",
+          "1.2e-5",
+          "--lr-decay-style",
+          "cosine",
+          "--lr-decay-iters",
+          "15",
+          "--lr-warmup-iters",
+          "1",
+          "--attention-dropout",
+          "0.0",
+          "--hidden-dropout",
+          "0.0",
+          "--weight-decay",
+          "0.1",
+          "--clip-grad",
+          "1.0",
+          "--log-interval",
+          "1",
+          "--eval-interval",
+          "10000",
+          "--bf16",
+          "--overlap-grad-reduce",
+          "--ddp-bucket-size",
+          "40000000",
+          "--exit-interval",
+          "6"
+        ],
+        "profile_id": "ranks:801",
+        "native_pid": 801,
+        "native_exit_after_prefix": false,
+        "formal_eligible": false,
+        "scope": "Native prefix identity, host ranges and operands; device ordering requires the matching trace.",
+        "backward": {},
+        "exchange": {},
+        "completed_iterations": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "initial": {
+          "weights": "5b3fcc82800eaae97321135ae56eb91f1f6658a3dfa3373b0d8a9a304ceb82fe",
+          "optimizer": "1873491e668f466887111b8f519468c1226d5d00d95d650d658a1cc7e4b3679a",
+          "scheduler": "1dd2b451da2eb2d020fe0e8c51c0951f50355b14d277eddac9a270a5764986d9",
+          "rng": "367d27acfc76e32463b57f0931609d117f076860b6aeae6e6a1a33bda267a462"
+        },
+        "prefix": {
+          "weights": "4dc5efdf91df0f1a733762b3de1cb9a433e378a2aacb2a15c89a3db26ff7977b",
+          "optimizer": "d8a97775249406496622b89bf028a11c28fad43b62825b47ff59518ba4bbecfe",
+          "scheduler": "203b317ae681c6b693ff1091198f6a6c7073c802c8b2b10dcc380118eddb4523",
+          "rng": "7f1e00d4bd2bf87738c4e0891edf6ea8bc409724e674bd94e327d71cf71d463d"
+        }
+      }
+    },
+    "ranks/rank1.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank2.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank3.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank4.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank5.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank6.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ranks/rank7.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "original_bytes": 127910,
+  "terminal_storage_poll": {
+    "total": 122639,
+    "files": 9,
+    "absent": false
+  },
+  "error": "KeyError: 'decoder.layers.5.mlp.experts.linear_fc2.weight15'",
+  "cause": "On selected iteration 5 the observer resolved canonical parameter names against Float16Module rather than its wrapped model. Other ranks received SIGTERM after the rank-zero traceback.",
+  "platform_queries": {
+    "rjob-live-events": {
+      "ok": true,
+      "count": 1
+    },
+    "replica-live-events": {
+      "ok": true,
+      "count": 4
+    },
+    "replica-historical-events": {
+      "ok": true,
+      "count": 0
+    },
+    "rjob-historical-events": {
+      "ok": true,
+      "count": 1
+    },
+    "incident-logs": {
+      "ok": true,
+      "http_status": 200,
+      "count": 39
+    },
+    "existing-deepscan": {
+      "ok": true,
+      "count": 0
+    },
+    "rjob-audit": {
+      "ok": false,
+      "error": "ReadTimeout"
+    },
+    "replica-audit": {
+      "ok": false,
+      "error": "ReadTimeout"
+    }
+  },
+  "system_stop_annotations": {
+    "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+  },
+  "manual_stop_actor": null,
+  "successful_eight_rank_prefix": false,
+  "matched_device_result": "unknown",
+  "replacement_authorized": false,
+  "cpu_regression": {
+    "target": "685fb8b",
+    "commands_script": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window/probe.bash",
+    "sha256": {
+      "probe.bash": "750fafd6cba2202b7e89530678bf866b3003931b4f2cbccec399fcb7156502fc",
+      "cpu-before.log": "9ca3eae1b42eba25b3c2a848303d9c247f812701a4d9d327c6a494a33fc4ae14",
+      "cpu-after-autograd_bucket.json": "8d1acb160e863e09dba9f76be2adeb44474ad7c87f9ffce6bbf1245d0f0bc0f7",
+      "cpu-after-profile_window.json": "2888c113f46eb72db266a681b6207cd939222c62c79f02d195f97ce2af28737a"
+    },
+    "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+    "torch": "2.11.0+cu130",
+    "registered_parameters": 55,
+    "sync": [
+      {
+        "registering_parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight15",
+        "counts_match": true,
+        "first_batch": false
+      }
+    ],
+    "all_gradients_matched": true,
+    "profile": {
+      "native_argument_delta": [
+        "--exit-interval",
+        "6"
+      ],
+      "completed_fixture_iterations": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "1": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "2": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "3": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "4": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "5": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "6": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "7": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "profiled_ddp_events": [
+        "start",
+        "qwen:bucket:0:5:expert:0",
+        "qwen:bucket:0:5:expert:0:all_reduce",
+        "stop",
+        "post-step FC2 readback"
+      ],
+      "control_ranges": [
+        "qwen:ep:0:5:321",
+        "qwen:ep:0:5:322"
+      ],
+      "refused_exits": [
+        "early",
+        "nonzero",
+        "no_interval"
+      ],
+      "native_ddp_registrations": 55,
+      "native_ddp_transport": [
+        {
+          "elements": 55,
+          "dtype": "torch.float32",
+          "op": "RedOpType.SUM"
+        }
+      ],
+      "scope": "CPU control flow and native DDP call; FC2 readback boundary, profiler, transport and prefix state reads are fixtures."
+    },
+    "hardware_validation": false
+  }
+}

@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Recorded independent Running observation, UID and live reservation. |
 | 2026-12-08 | Resolved the conditional spending review before registration. |
 | 2026-12-08 | Bound the Qwen CPU preparation and a single profile-inclusive spending proposal. |
@@ -84,3 +85,20 @@ AGY `gemini-4-carbon-medium` read the proposal, input source map, prior physical
 `bash "$Y/env.bash" "$Y/decision.py"` verified all 1,726 workload hashes, 73 reader hashes, raw serializer, approved directory vacancy and no existing local plan/receipt/business. Initial inspection of the decorated SDK client raised `TypeError` before any registry or platform write; `inspect.unwrap` identified its defining file. Actual command output: `$Y/decision-unwrapped.log`. No numerical gate or full-bucket evidence follows from this decision.
 
 At 22:18:52 HKT the real native admission under lock saw 0+8/8, no blockers, and an absent cloud directory. `bash "$Y/start.bash"` (gated on the four-mode owner and watcher exiting successfully) created only `exp-1208-221900-185833`, UID `5b117968-4294-4133-8838-9d70f09c134d`. First independent Running poll 22:19:25 HKT on gpu-h800-0326, resource/creator/mount checks passed. Attempt 1 was refused. See `qwen_bucket_profile_20261208qwenwindow1_start.json`. Independent CPU verification: `bash "$Y/after.bash"`.
+
+## Attempt 0 failure and CPU regression
+
+The exact job `exp-1208-221900-185833` and replica `931ad7ce-3ab5-4721-82b3-bc4fa77341bd` both failed. The container ran from 14:19:16 to 14:20:23 UTC (67 seconds), exit 1, zero restarts. The rank-zero observer failed before the sixth step's backward at `names[name]`: `KeyError: 'decoder.layers.5.mlp.experts.linear_fc2.weight15'`. The training setup places `Float16Module` between DDP and the model; its registration of a child called `module` prefixes its parameter names. Historical operand names come from the unwrapped model. The other seven ranks received SIGTERM after this traceback. Nsight reported no generated report. The entire final directory contained the capture log (124,870 B), partial rank-zero JSON (3,040 B) and seven empty rank files: 127,910 B total. Rank zero recorded steps 0–4, initial and prefix fields, but no selected backward or exchange; eight-rank equivalence and device dependency are **unknown**. The worker sources remain frozen in the original execution checkout. No replacement or verified receipt.
+
+The independent platform collector returned the exact objects, one RJob and four replica live events, one historical RJob event and no historical replica events, 39 incident log entries and no existing DeepScan. Both all-operation audit reads timed out at 35 seconds; no manual stop actor is inferred. The job's system cleanup annotation follows the application error. The redacted inventory, hashes, source-freeze flags and CPU observations are in `qwen_bucket_profile_20261208qwenwindow1_failure.json`.
+
+With the real target BF16 wrapper in the CPU fixture, the pre-fix observer raised the identical KeyError. The observer now uses native `unwrap_model` for both bucket name lookup and FC2; DDP owns the original buffer and hook, and object identity/order checks remain strict. Both post-fix probes passed with Python 3.12.13, Torch 2.11.0+cu130, target 685fb8b and `CUDA_VISIBLE_DEVICES=''`. All 55 BF16 weights accumulated the exact expected gradients in FP32, produced 55 registrations and one synchronization. The FC2 fixture resolved the canonical layer and its actual parameter objects, all eight prefix-control fixtures reached six steps, and early, nonzero and missing native exits were rejected. No GPU/device ordering inference follows from these CPU tests.
+
+```bash
+Y=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window
+bash "$Y/probe.bash" before autograd_bucket  # pre-fix: exit 1, matching KeyError
+bash "$Y/probe.bash" after autograd_bucket   # fixed: exit 0
+bash "$Y/probe.bash" after profile_window   # fixed: exit 0
+```
+
+For reproduction use fresh output names. The script executes the existing integration probes in the consolidation checkout against `/data/ycfeng/tmp/megatron-target-685fb8b` with `/data/ycfeng/envs/megatron-core020-cu130/bin/python`; source and results are bound to the failure record.

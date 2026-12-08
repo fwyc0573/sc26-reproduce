@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Verified the H800 recording capability and its limits. |
 | 2026-12-08 | Admitted one bounded physical CUDA sample. |
 | 2026-12-08 | Verified diagnostic prefix and backend method boundaries; physical event attribution remains open. |
@@ -70,3 +71,5 @@ The six-step diagnostic and event reader are CPU-verified (`test_report_2026-12-
 The `20261208events1` one-H800 decision covers a four-case CUDA sample. Verify the raw report and capture log against the same UID, and run the reader after equivalent CPU export. A positive only qualifies the collector; missing evidence remains unknown. No matched Qwen observation or eight-rank budget follows.
 
 Ticket 10: the four physical CUDA controls in `20261208events1` passed. The same event object had recording IDs 1, 2 and 3; its actual waits targeted 1 and 3. The native Qwen measurement still requires its own trace-inclusive spending decision, actual distributed prefix/operand identity, consumer and DDP evidence.
+
+Attempt 0 of `20261208qwenwindow1` failed at the rank-zero BF16 model name lookup before the selected backward. CPU repair verified on the native wrapper. No matched device trace, complete eight-rank prefix, or replacement is available under this budget. See the [failure and regression report](../test_report_2026-12-08_qwen_profile_window.md).

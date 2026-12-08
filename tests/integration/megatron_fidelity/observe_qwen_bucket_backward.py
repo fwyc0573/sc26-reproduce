@@ -64,7 +64,10 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
         (runtime_bucket, communication_group), = ((b, buf.data_parallel_group) for buf in chunk.expert_parallel_buffers
                            if distributed.get_process_group_ranks(buf.data_parallel_group) == bucket['group']
                            for b in buf.buckets if b.bucket_id == bucket['bucket'])
-        names = dict(chunk.module.named_parameters())
+        from megatron.core.utils import unwrap_model
+
+        model = unwrap_model(chunk.module)
+        names = dict(model.named_parameters())
         members = [names[name] for name in bucket['parameters']]
         if [id(p) for p in members] != [id(p) for p in runtime_bucket.params_list]:
             raise ValueError('Native bucket membership or ordering differs from operand evidence')
@@ -80,7 +83,7 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
             sync_range = nullcontext
             if mark is not None:
                 from observe_qwen_fc2_wgrad import FC2WeightGradient
-                fc2 = observations.enter_context(FC2WeightGradient(chunk.module, evidence, fc2_operands, mark).step())
+                fc2 = observations.enter_context(FC2WeightGradient(model, evidence, fc2_operands, mark).step())
                 result['fc2_wgrad'] = fc2.result
 
                 @contextmanager

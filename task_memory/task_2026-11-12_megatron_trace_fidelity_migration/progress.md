@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Recorded first matched diagnostic accuracy values using pre-existing predictions. |
 | 2026-12-08 | Recorded Qwen eight-H800 admission and the three distinct prospective Dense controls. |
 | 2026-12-08 | Closed the rank-zero four-mode measurement. |
@@ -10986,3 +10987,5 @@ Ticket 09 rank-zero four-mode diagnostic passed all 14 originals after release. 
 10: Qwen attempt 0 Running as `exp-1208-221900-185833`, UID `5b117968-4294-4133-8838-9d70f09c134d`, on gpu-h800-0326. Under-lock 0+8/8, no blockers; output absent. 09: CPU checked and published three distinct rank1–3 rep0 plans, each 1,773 pins and 60 pipeline operands; no registration or GPU submission for those plans.
 
 Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%), event-on simulator 392.875 ms versus measured 399.312 ms (1.612%); all ten steps included. Only one repetition. Details: `dense_matched_20261208_repetition0_diagnostic.json`.
+
+10: Attempt 0 ended Failed (67 s, exit 1); CPU reproduced the identical BF16 name lookup and verified canonical lookup for all 55 members and FC2 after repair. Eight-rank/device evidence remains absent; no replacement. See `qwen_bucket_profile_20261208qwenwindow1_failure.json` and `test_report_2026-12-08_qwen_profile_window.md`.
