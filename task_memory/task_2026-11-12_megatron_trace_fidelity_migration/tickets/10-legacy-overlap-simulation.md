@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the selected native backward and DDP hook with CPU autograd. |
 | 2026-12-08 | Verified the host hook attribution on two CPU arrival orders using the retained 55-member bucket. |
 | 2026-12-08 | Identified one real rank-zero expert gradient dependency from retained native operands. |
 | 2026-12-08 | User approved the CUDA prefix for new timed captures. |
@@ -55,3 +56,5 @@ Expanded expert-parallel backward remains **unqualified**. The CPU counterexampl
 In the retained eight-rank native run, both operand hashes of rank 0, step 5, microbatch 7 identify EP group ordinal 321 as a necessary input to the FC2 weight gradient of expert 15 in layer 4. The parameter belongs to expert bucket 0. No recorded device event or last-ready hook identifies the full wait set. The four-rank synthetic timing counterexample above is a separate experiment. See [the native evidence and proposed single-bucket observation](../test_report_2026-12-08_qwen_ep_bucket_dependency.md). No GPU measurement was made.
 
 The CPU observer now identifies the actual registration that calls `start_grad_sync` for the selected bucket and distinguishes a first-batch launch outside registration. See [the two-order probe](../test_report_2026-12-08_qwen_bucket_ready_hook.md). The FC2 weight requiring EP 321 can be first or last in a fixture; the device dependency and actual launch on hardware remain unverified.
+
+The native backward and DDP post-hook now run through a CPU autograd graph with the 55 names from the selected expert bucket. Only rank 0, iteration 5, last backward contributed observed registrations. The CPU graph’s sync caller is in layer 5; the historical EP 321 witness concerns a layer 4 gradient. Neither establishes the real device trigger. See [the backward verification](../test_report_2026-12-08_qwen_autograd_bucket.md).
