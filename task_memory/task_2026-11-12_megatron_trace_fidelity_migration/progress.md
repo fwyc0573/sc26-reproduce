@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified all four non-profiled inputs and their twelve original file hashes. |
 | 2026-12-08 | Bound the three admitted remaining fits to their actual running workers. |
 | 2026-12-08 | Replacement rank 0 passed both modes, source, seven original digests and elapsed/storage budgets. |
 | 2026-12-08 | First mode passed on the replacement worker; the profiled mode started. |
@@ -10889,3 +10890,5 @@ At 17:26 HKT rank 0 `on` passed, all three original digests matched a separate r
 At 17:41:58 HKT, `verify_rank.py 0` accepted `exp-1208-170848-593968`: seven originals, 1,766 source pins, both fifteen-step modes, 1,955 container seconds, 25,992,722 bytes, terminal/restart/exit checks passed. `target_dense_fit_verification_20261208host1fitb_rank0.json` binds the actual receipts and files. Rank 0 met the condition for the three unused same-marker fits. AGY was invoked only for this successful milestone and the spending decision; await its recorded outcome. No numerical result.
 
 Remaining Dense fit workers independently reached Running: rank 1: `exp-1208-174801-352271`, `gpu-h800-0390`; rank 2: `exp-1208-175014-617713`, `gpu-h800-0501`; rank 3: `exp-1208-175229-215494`, `gpu-h800-0195`. No second rank-0 owner. The single zero-GPU CPU continuation waits on the existing coordinator and four verified releases. A failure prevents dependent work; do not resubmit. Exact UIDs, resource requests/limits, source pins and observed times: `target_dense_fit_parallel_starts_20261208host1fitb.json`.
+
+For `20261208host1fitb`, all four `on` modes completed their 5 warmup and 10 measured steps. The log, trace and rank business file for every rank were reopened from the personal cloud mount: 12/12 original SHA-256 values matched. `target_dense_fit_on_inputs_20261208host1fitb.json` records their paths and per-rank counts. `on_nvtx`, the complete fit releases and the zero-GPU admission are separate checks.

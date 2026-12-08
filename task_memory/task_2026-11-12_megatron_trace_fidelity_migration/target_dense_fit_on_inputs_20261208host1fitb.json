@@ -1,0 +1,118 @@
+{
+  "marker": "20261208host1fitb",
+  "observed_at": "2026-12-08T10:06:43.346760+00:00",
+  "scope": "Four original on modes only; no complete batch or simulator admission inferred.",
+  "hash_count": 12,
+  "ranks": [
+    {
+      "rank": 0,
+      "job": "exp-1208-170848-593968",
+      "uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+      "canonical_plan_sha256": "5a9f139e2fb21231098551f5c31a969b915c382275be9d966cd34348a2ccca49",
+      "counts": {
+        "recorded_steps": 15,
+        "measured_steps": 10,
+        "coarse_records": 160,
+        "pp_records": 80,
+        "raw_records": 240,
+        "pipeline_receives": 60,
+        "strict_reductions": 15
+      },
+      "started_at": "2026-12-08T09:09:54.770758+00:00",
+      "finished_at": "2026-12-08T09:26:00.700505+00:00",
+      "originals": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank0/repetition0_rank0_on/fake.log": "eb68ebf521d1b4bc3483d2862101dfa79b353c24d0129219f8daab2bdf8ca20a",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank0/repetition0_rank0_on/samples/business.json": "ccd9111598c71cd2939c840d7d29ad2f6193e78d83847c3465d8b231c756cb33",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank0/repetition0_rank0_on/samples/rank0.txt": "8e9690f9f5ae6d2366c85d6d4cf8d36d96eb3216a2ec22d76fb2e065bdacaf82"
+      }
+    },
+    {
+      "rank": 1,
+      "job": "exp-1208-174801-352271",
+      "uid": "f100eaff-3126-40a1-82ba-6f4bb61fb2d0",
+      "canonical_plan_sha256": "d03ad7f9a1f5e990822079c20a0f06da33a2d0ee15df9c704984b429981471e7",
+      "counts": {
+        "recorded_steps": 15,
+        "measured_steps": 10,
+        "coarse_records": 160,
+        "pp_records": 80,
+        "raw_records": 240,
+        "pipeline_receives": 60,
+        "strict_reductions": 15
+      },
+      "started_at": "2026-12-08T09:48:35.345447+00:00",
+      "finished_at": "2026-12-08T10:02:41.635486+00:00",
+      "originals": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/fake.log": "3a544ce867c2bf8e15ae42f1ad0f84610290d03d2037a0ec24667d04b8ce65ff",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/business.json": "574ed6d06c44fe0e9da2294a07b59ebeabeab84a0042db12f7b61e3d2b2590ad",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on/samples/rank1.txt": "b4aad86883d7652f4608f81e2dbb467f8f93f1d14e42a4248ee5adf8cd6f4934"
+      }
+    },
+    {
+      "rank": 2,
+      "job": "exp-1208-175014-617713",
+      "uid": "596d86ee-95b7-4a24-93bb-a208de72f15c",
+      "canonical_plan_sha256": "afde7537f056ef29a77e9bf816576f3ef288e7211be1b6bf6ccfcd09117b879e",
+      "counts": {
+        "recorded_steps": 15,
+        "measured_steps": 10,
+        "coarse_records": 200,
+        "pp_records": 80,
+        "raw_records": 280,
+        "pipeline_receives": 60,
+        "strict_reductions": 15
+      },
+      "started_at": "2026-12-08T09:50:32.562311+00:00",
+      "finished_at": "2026-12-08T10:03:06.771595+00:00",
+      "originals": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/fake.log": "1b2001910e53093aaef95b49ee53aa1825d813939c7ec8fcfd1b780e327ce30d",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/samples/business.json": "9710d621dc41a3b284f607e3f6ba91b42cb1ed38025ced881b74b4d0b2a68c21",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on/samples/rank2.txt": "be099391e4d58a1a3813107cb5e2d68d6b2e920e1bad9a978e48457ad4669425"
+      }
+    },
+    {
+      "rank": 3,
+      "job": "exp-1208-175229-215494",
+      "uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+      "canonical_plan_sha256": "8ac03f3168ffdc9deb47a8a1f0e7a4bafce5f347107cf747880df185ffc766a3",
+      "counts": {
+        "recorded_steps": 15,
+        "measured_steps": 10,
+        "coarse_records": 200,
+        "pp_records": 80,
+        "raw_records": 280,
+        "pipeline_receives": 60,
+        "strict_reductions": 15
+      },
+      "started_at": "2026-12-08T09:52:50.373306+00:00",
+      "finished_at": "2026-12-08T10:06:32.169229+00:00",
+      "originals": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/fake.log": "f39dac604978f5ab09af3299549aeba928e29169acd9811ef015a75ad27b66f1",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/samples/business.json": "343787cc4cb3ff5e495fcd40aa774eb6c2921f4c1a9d3ccdc722dab3d67a8d0d",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/samples/rank3.txt": "26e3e25860c3b0ba5f141ef6f1b7bfd252e6bd0a9a421feac1d574c9c350fda5"
+      }
+    }
+  ],
+  "separate_strict_local_readback": {
+    "at": "2026-12-08T10:01:21.890294+00:00",
+    "purpose": "Local read-only check of the previously prepared separate strict diagnostic; no platform, approval or GPU operation.",
+    "marker": "20261208host1r1",
+    "rank": 1,
+    "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan_prepared.json",
+    "canonical_plan_sha256": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+    "fresh_canonical_sha256": "04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3",
+    "source_count": 1773,
+    "changed_fields": [],
+    "changed_inputs": [],
+    "occupied_local_paths": [],
+    "matching_registered_budgets": [],
+    "accepted_by_original_check_plan": true,
+    "limits_from_existing_proposal": {
+      "max_gpu": 1,
+      "max_gpu_minutes": 105,
+      "max_cpu_minutes": 840,
+      "max_output_GiB": 16
+    },
+    "formal_accuracy_passed": false
+  }
+}
