@@ -1,0 +1,778 @@
+{
+  "case": "expert_replicas_overlap",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "rank": 0,
+  "step": 5,
+  "cloud_root": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261121b3inputsb",
+  "source_digests": {
+    "business": "320eb629e462bbe4eff87488dbb471e8cbbc073a72f20bf12404e2316d3c7f82",
+    "audit": "fb3b71d6f51d649e73702db4111e74f5e59521199ce2113cccb88e4bdebd558a",
+    "samples/rank0.json": "15075b773bd3fc10a3448c43187c9963896ae2c13a5dec9b7503ecaf36ca3d9e",
+    "ep_manifest": "df5dbcf34c24af4f9968bca8e0ada4924cf01e5e519819c60f916fa6e150fa1b",
+    "reduction_manifest": "556baf1550b6d1509225e5dc093402f8b404fb2b7e5f41e69f3e6b7543bab06a",
+    "moe_data.pkl_only": "8d959a1574b5dfc1a25ada7a551e6cee3909522ce7a82c3c7cf80dc3e4ca4846"
+  },
+  "args": [
+    "--kv-channels",
+    "128",
+    "--qk-layernorm",
+    "--use-mcore-models",
+    "--transformer-impl",
+    "transformer_engine",
+    "--mock-data",
+    "--dataloader-type",
+    "cyclic",
+    "--tokenizer-type",
+    "NullTokenizer",
+    "--vocab-size",
+    "49152",
+    "--make-vocab-size-divisible-by",
+    "128",
+    "--tensor-model-parallel-size",
+    "1",
+    "--pipeline-model-parallel-size",
+    "2",
+    "--context-parallel-size",
+    "1",
+    "--expert-model-parallel-size",
+    "2",
+    "--sequence-parallel",
+    "--num-layers",
+    "12",
+    "--hidden-size",
+    "1024",
+    "--ffn-hidden-size",
+    "3072",
+    "--num-attention-heads",
+    "16",
+    "--group-query-attention",
+    "--num-query-groups",
+    "4",
+    "--position-embedding-type",
+    "rope",
+    "--rotary-percent",
+    "1.0",
+    "--rotary-base",
+    "1000000",
+    "--max-position-embeddings",
+    "8192",
+    "--normalization",
+    "RMSNorm",
+    "--norm-epsilon",
+    "1e-6",
+    "--swiglu",
+    "--untie-embeddings-and-output-weights",
+    "--disable-bias-linear",
+    "--num-experts",
+    "32",
+    "--moe-layer-freq",
+    "1",
+    "--moe-ffn-hidden-size",
+    "512",
+    "--moe-router-load-balancing-type",
+    "aux_loss",
+    "--moe-router-topk",
+    "4",
+    "--moe-grouped-gemm",
+    "--moe-aux-loss-coeff",
+    "1e-3",
+    "--moe-token-dispatcher-type",
+    "alltoall",
+    "--seq-length",
+    "256",
+    "--micro-batch-size",
+    "1",
+    "--global-batch-size",
+    "32",
+    "--train-iters",
+    "15",
+    "--lr",
+    "1.2e-4",
+    "--min-lr",
+    "1.2e-5",
+    "--lr-decay-style",
+    "cosine",
+    "--lr-decay-iters",
+    "15",
+    "--lr-warmup-iters",
+    "1",
+    "--attention-dropout",
+    "0.0",
+    "--hidden-dropout",
+    "0.0",
+    "--weight-decay",
+    "0.1",
+    "--clip-grad",
+    "1.0",
+    "--log-interval",
+    "1",
+    "--eval-interval",
+    "10000",
+    "--bf16",
+    "--overlap-grad-reduce",
+    "--ddp-bucket-size",
+    "40000000"
+  ],
+  "rank_step_keys": [
+    "iteration",
+    "forward_count",
+    "backward_count",
+    "finalization_count",
+    "optimizer_count",
+    "batches",
+    "pipeline",
+    "rng_before_step",
+    "moe",
+    "pre_dp_grads",
+    "post_dp_grads",
+    "grads_before_optimizer",
+    "optimizer",
+    "optimizer_state",
+    "model_weights_after_optimizer",
+    "scheduler_before_step",
+    "native_reduction_inputs",
+    "collective_count",
+    "ddp_bucket_collectives",
+    "rng_after_step",
+    "native_moe_snapshot"
+  ],
+  "counts": {
+    "EP_all_to_all": 288,
+    "parallel_all_gather": 48,
+    "MoE_boundaries": 48,
+    "named_parameters": 235,
+    "reductions": 10
+  },
+  "bucket_evidence": [
+    {
+      "buffer": "expert",
+      "bucket": 0,
+      "group": [
+        0,
+        2
+      ],
+      "ddp_reduction_ordinal": 0,
+      "param_count": 55,
+      "parameters": [
+        "decoder.layers.5.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight9"
+      ],
+      "file_mtime_ns": 1796628503226583279,
+      "parallel_files_strictly_before": 322,
+      "ep_or_gather_files_at_equal_mtime": 0,
+      "last_parallel_file_before": 321,
+      "first_parallel_file_after": 322
+    },
+    {
+      "buffer": "expert",
+      "bucket": 1,
+      "group": [
+        0,
+        2
+      ],
+      "ddp_reduction_ordinal": 1,
+      "param_count": 52,
+      "parameters": [
+        "decoder.layers.4.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.3.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.3.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight5"
+      ],
+      "file_mtime_ns": 1796628504532069596,
+      "parallel_files_strictly_before": 328,
+      "ep_or_gather_files_at_equal_mtime": 0,
+      "last_parallel_file_before": 327,
+      "first_parallel_file_after": 328
+    },
+    {
+      "buffer": "expert",
+      "bucket": 2,
+      "group": [
+        0,
+        2
+      ],
+      "ddp_reduction_ordinal": 2,
+      "param_count": 49,
+      "parameters": [
+        "decoder.layers.2.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.2.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.2.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.1.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight4"
+      ],
+      "file_mtime_ns": 1796628505543728098,
+      "parallel_files_strictly_before": 331,
+      "ep_or_gather_files_at_equal_mtime": 0,
+      "last_parallel_file_before": 330,
+      "first_parallel_file_after": 331
+    },
+    {
+      "buffer": "expert",
+      "bucket": 3,
+      "group": [
+        0,
+        2
+      ],
+      "ddp_reduction_ordinal": 3,
+      "param_count": 36,
+      "parameters": [
+        "decoder.layers.1.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.1.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.0.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.0.mlp.experts.linear_fc1.weight0"
+      ],
+      "file_mtime_ns": 1796628506459048755,
+      "parallel_files_strictly_before": 334,
+      "ep_or_gather_files_at_equal_mtime": 0,
+      "last_parallel_file_before": 333,
+      "first_parallel_file_after": 334
+    },
+    {
+      "buffer": "dense",
+      "bucket": 0,
+      "group": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ddp_reduction_ordinal": 4,
+      "param_count": 43,
+      "parameters": [
+        "decoder.layers.5.mlp.router.weight",
+        "decoder.layers.5.pre_mlp_layernorm.weight",
+        "decoder.layers.5.self_attention.k_layernorm.weight",
+        "decoder.layers.5.self_attention.q_layernorm.weight",
+        "decoder.layers.5.self_attention.linear_qkv.weight",
+        "decoder.layers.5.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.5.self_attention.linear_proj.weight",
+        "decoder.layers.4.mlp.router.weight",
+        "decoder.layers.4.pre_mlp_layernorm.weight",
+        "decoder.layers.4.self_attention.k_layernorm.weight",
+        "decoder.layers.4.self_attention.q_layernorm.weight",
+        "decoder.layers.4.self_attention.linear_qkv.weight",
+        "decoder.layers.4.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.4.self_attention.linear_proj.weight",
+        "decoder.layers.3.mlp.router.weight",
+        "decoder.layers.3.pre_mlp_layernorm.weight",
+        "decoder.layers.3.self_attention.k_layernorm.weight",
+        "decoder.layers.3.self_attention.q_layernorm.weight",
+        "decoder.layers.3.self_attention.linear_qkv.weight",
+        "decoder.layers.3.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.3.self_attention.linear_proj.weight",
+        "decoder.layers.2.mlp.router.weight",
+        "decoder.layers.2.pre_mlp_layernorm.weight",
+        "decoder.layers.2.self_attention.k_layernorm.weight",
+        "decoder.layers.2.self_attention.q_layernorm.weight",
+        "decoder.layers.2.self_attention.linear_qkv.weight",
+        "decoder.layers.2.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.2.self_attention.linear_proj.weight",
+        "decoder.layers.1.mlp.router.weight",
+        "decoder.layers.1.pre_mlp_layernorm.weight",
+        "decoder.layers.1.self_attention.k_layernorm.weight",
+        "decoder.layers.1.self_attention.q_layernorm.weight",
+        "decoder.layers.1.self_attention.linear_qkv.weight",
+        "decoder.layers.1.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.1.self_attention.linear_proj.weight",
+        "decoder.layers.0.mlp.router.weight",
+        "decoder.layers.0.pre_mlp_layernorm.weight",
+        "decoder.layers.0.self_attention.k_layernorm.weight",
+        "decoder.layers.0.self_attention.q_layernorm.weight",
+        "decoder.layers.0.self_attention.linear_qkv.weight",
+        "decoder.layers.0.self_attention.linear_qkv.layer_norm_weight",
+        "decoder.layers.0.self_attention.linear_proj.weight",
+        "embedding.word_embeddings.weight"
+      ],
+      "file_mtime_ns": 1796628507661671323,
+      "parallel_files_strictly_before": 336,
+      "ep_or_gather_files_at_equal_mtime": 0,
+      "last_parallel_file_before": 335,
+      "first_parallel_file_after": null
+    }
+  ],
+  "EP_fields": [
+    "async_op",
+    "bytes",
+    "group_ordinal",
+    "input_identity",
+    "input_splits",
+    "kind",
+    "members",
+    "mtime_ns",
+    "op",
+    "ordinal",
+    "output_identity",
+    "output_splits",
+    "path",
+    "rank",
+    "step"
+  ],
+  "DDP_fields": [
+    "bytes",
+    "ddp_bucket",
+    "ddp_bucket_metadata",
+    "input_identity",
+    "members",
+    "op",
+    "ordinal",
+    "output_identity",
+    "path",
+    "rank",
+    "step"
+  ],
+  "moe_snapshot_fields": [
+    "layer",
+    "microbatch",
+    "input",
+    "routing_scores",
+    "routing_indices",
+    "dispatched_input",
+    "tokens_per_expert",
+    "expert_output",
+    "output",
+    "output_gradient",
+    "expert_output_gradient",
+    "dispatched_input_gradient",
+    "routing_scores_gradient",
+    "input_gradient"
+  ],
+  "example": {
+    "layer": "0.decoder.layers.4.mlp",
+    "microbatch": 7,
+    "local_expert15_tokens": 21,
+    "all_local_expert_tokens": 1236,
+    "retained_storages": {
+      "routing_indices": {
+        "bytes_read": 8192,
+        "sha256": "b974f4443e0c29725eb291de46547fce45fc911425d141b996e8b5851200b296",
+        "shape": [
+          256,
+          32
+        ],
+        "storage_type": "BoolStorage"
+      },
+      "output_gradient": {
+        "bytes_read": 524288,
+        "sha256": "474d0503b9cbcec852cdfa91169ec323b8ae11156489144af668cfdd94dbc544",
+        "shape": [
+          256,
+          1,
+          1024
+        ],
+        "storage_type": "BFloat16Storage"
+      },
+      "expert_output_gradient": {
+        "bytes_read": 2531328,
+        "sha256": "22dad265e931b5a3c27ca09657c99c572b06e5e0a274a4389d088c510bc72a05",
+        "shape": [
+          1236,
+          1024
+        ],
+        "storage_type": "BFloat16Storage"
+      }
+    },
+    "reconstructed_inverse_combine_input_raw_sha256": "abf9cd64398fafa6e577bf8b4d1030a07b8c17c0b18be055560f5ab6619db6fe",
+    "exact_matching_EP_group_ordinals": [
+      321
+    ],
+    "reconstructed_inverse_combine_output_raw_sha256": "b88d612360efd098e0408a08f25b05c676b0e88cdc0092f1fe9dc71a6d96a37d",
+    "exact_matching_EP_output_group_ordinals": [
+      321
+    ],
+    "EP_tail": [
+      {
+        "group_ordinal": 318,
+        "input_splits": [
+          414,
+          610
+        ],
+        "output_splits": [
+          414,
+          445
+        ],
+        "mtime_ns": 1796628502706717711
+      },
+      {
+        "group_ordinal": 319,
+        "input_splits": [
+          414,
+          445
+        ],
+        "output_splits": [
+          414,
+          610
+        ],
+        "mtime_ns": 1796628502732062072
+      },
+      {
+        "group_ordinal": 320,
+        "input_splits": [
+          414,
+          445
+        ],
+        "output_splits": [
+          414,
+          610
+        ],
+        "mtime_ns": 1796628502752852165
+      },
+      {
+        "group_ordinal": 321,
+        "input_splits": [
+          612,
+          412
+        ],
+        "output_splits": [
+          612,
+          624
+        ],
+        "mtime_ns": 1796628502785243407
+      },
+      {
+        "group_ordinal": 322,
+        "input_splits": [
+          612,
+          624
+        ],
+        "output_splits": [
+          612,
+          412
+        ],
+        "mtime_ns": 1796628503993684400
+      },
+      {
+        "group_ordinal": 323,
+        "input_splits": [
+          612,
+          624
+        ],
+        "output_splits": [
+          612,
+          412
+        ],
+        "mtime_ns": 1796628504013970235
+      },
+      {
+        "group_ordinal": 324,
+        "input_splits": [
+          172,
+          852
+        ],
+        "output_splits": [
+          172,
+          651
+        ],
+        "mtime_ns": 1796628504048188504
+      },
+      {
+        "group_ordinal": 325,
+        "input_splits": [
+          172,
+          651
+        ],
+        "output_splits": [
+          172,
+          852
+        ],
+        "mtime_ns": 1796628504073188384
+      },
+      {
+        "group_ordinal": 326,
+        "input_splits": [
+          172,
+          651
+        ],
+        "output_splits": [
+          172,
+          852
+        ],
+        "mtime_ns": 1796628504092724764
+      },
+      {
+        "group_ordinal": 327,
+        "input_splits": [
+          574,
+          450
+        ],
+        "output_splits": [
+          574,
+          404
+        ],
+        "mtime_ns": 1796628504123712761
+      },
+      {
+        "group_ordinal": 328,
+        "input_splits": [
+          574,
+          404
+        ],
+        "output_splits": [
+          574,
+          450
+        ],
+        "mtime_ns": 1796628505056436398
+      },
+      {
+        "group_ordinal": 329,
+        "input_splits": [
+          574,
+          404
+        ],
+        "output_splits": [
+          574,
+          450
+        ],
+        "mtime_ns": 1796628505075179040
+      },
+      {
+        "group_ordinal": 330,
+        "input_splits": [
+          212,
+          812
+        ],
+        "output_splits": [
+          212,
+          481
+        ],
+        "mtime_ns": 1796628505105178566
+      },
+      {
+        "group_ordinal": 331,
+        "input_splits": [
+          212,
+          481
+        ],
+        "output_splits": [
+          212,
+          812
+        ],
+        "mtime_ns": 1796628506058488280
+      },
+      {
+        "group_ordinal": 332,
+        "input_splits": [
+          212,
+          481
+        ],
+        "output_splits": [
+          212,
+          812
+        ],
+        "mtime_ns": 1796628506082247766
+      },
+      {
+        "group_ordinal": 333,
+        "input_splits": [
+          627,
+          397
+        ],
+        "output_splits": [
+          627,
+          452
+        ],
+        "mtime_ns": 1796628506117981572
+      },
+      {
+        "group_ordinal": 334,
+        "input_splits": [
+          627,
+          452
+        ],
+        "output_splits": [
+          627,
+          397
+        ],
+        "mtime_ns": 1796628506837241804
+      },
+      {
+        "group_ordinal": 335,
+        "input_splits": [
+          627,
+          452
+        ],
+        "output_splits": [
+          627,
+          397
+        ],
+        "mtime_ns": 1796628506856451878
+      }
+    ]
+  }
+}

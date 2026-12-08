@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Identified one real rank-zero expert gradient dependency from retained native operands. |
 | 2026-12-08 | User approved the CUDA prefix for new timed captures. |
 | 2026-12-08 | Confirmed the missing CMD-relative launch time and preserved the Qwen rank1 owner refusal. |
 | 2026-12-08 | Actual retained four-rank capture validation passes, but ordinal5 simulator replay fails on a negative launch offset; timing semantics diagnosis remains open. |
@@ -49,3 +50,5 @@ The retained 1,320 buckets bind to their triggers; none binds to a parent sub-op
 CPU milestone (2026-12-08): new timed core_v0.20.0 buckets carry `compute_launch_offset_ms` from the trigger CMD compute stream, excluding completed replay intervals. Analytical and metadata-only PROFILE scheduling use the prefix, including self-launched finalize waits; actual PROFILE retains host observations. See [the clock report](../test_report_2026-12-08_overlap_compute_clock.md) for measured fixture evidence, historical-source refusal and verification limits. The hardware scheduling criterion remains open: lead integration -> separate hardware budget -> new source-bound timed captures and all-rank comparisons. No old sample or formal cell was upgraded.
 
 Expanded expert-parallel backward remains **unqualified**. The CPU counterexample in the clock report has an exchange ending at 43.96 ms but a bucket at 42.30 ms. Before formal Qwen acceptance, establish the bucket dependency on the expanded synchronous exchanges, including ambiguous equal prefixes. No GPU evidence or cost was inferred.
+
+In the retained eight-rank native run, both operand hashes of rank 0, step 5, microbatch 7 identify EP group ordinal 321 as a necessary input to the FC2 weight gradient of expert 15 in layer 4. The parameter belongs to expert bucket 0. No recorded device event or last-ready hook identifies the full wait set. The four-rank synthetic timing counterexample above is a separate experiment. See [the native evidence and proposed single-bucket observation](../test_report_2026-12-08_qwen_ep_bucket_dependency.md). No GPU measurement was made.
