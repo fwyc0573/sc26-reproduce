@@ -1,0 +1,300 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "44b40cb7f6eb83d8de675e07f7dc895c4e0d8f9c4bc93eefc2c192b38c8f9977",
+  "case": "dense",
+  "rank": 3,
+  "unit": "rep0",
+  "marker": "20261208pctrl3",
+  "owner": {
+    "name": "exp-1208-223502-861920",
+    "uid": "cb8449a3-2ceb-4bd0-9b58-829180610185",
+    "replica": "exp-1208-223502-861920-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "repetition0_rank3_off",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_off/samples",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "off",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_off/fake.log",
+          "sha256": "9a47efe6442259c9617bf06963c6dd0bbeed505f842c1d8eb1571f544bead760",
+          "bytes": 6829
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_off/samples/business.json",
+          "sha256": "d7562a825285d57cf77f9740e08b968bf02a30cf13320dadaca51bfb8f328e59",
+          "bytes": 66865
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_off/samples/rank3.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "pipeline_receives": 60,
+          "strict_reductions": 15,
+          "trace_name_counts": {}
+        }
+      }
+    },
+    {
+      "ordinal": 1,
+      "tag": "repetition0_rank3_on",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on/samples",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "on",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on/fake.log",
+          "sha256": "280440e884956cb05d9956c39b6142db102de037ad1aa346cf60cc6c85cee256",
+          "bytes": 6829
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on/samples/business.json",
+          "sha256": "a30629404e05a64eb83bf9bc87fb76f67fa678f9095e5bfc1fc92f9224ba2ea9",
+          "bytes": 290984
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on/samples/rank3.txt",
+          "sha256": "4fc6fdcd0f3bb4f69963d2e76d55e929c603dcc6583c7e008572ce5e948bed9a",
+          "bytes": 144182
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 200,
+          "pp_records": 80,
+          "raw_records": 280,
+          "pipeline_receives": 60,
+          "strict_reductions": 15,
+          "trace_name_counts": {
+            "optimizer_step": 30,
+            "recv_forward": 40,
+            "get_batch": 40,
+            "forward_step": 40,
+            "loss_func": 40,
+            "backward_step": 40,
+            "send_backward": 40,
+            "dp_allreduce": 10
+          }
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "tag": "repetition0_rank3_nvtx",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/samples",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/fake.log",
+          "sha256": "7945fc8f8ef562b2f49215fc325acb74574c08df70475bc95bdcaa67b5ec39da",
+          "bytes": 11156
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/samples/business.json",
+          "sha256": "25374e626a66f26640f1c2c47d07bed8a5767e3d860980bc056e0f6a37068439",
+          "bytes": 66868
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/samples/rank3.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        },
+        {
+          "name": "profile",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_nvtx/capture.nsys-rep",
+          "sha256": "f7400dcf8557ef738278d888b6dba50859bb7dc9537e0f3b6b007119a56a67d0",
+          "bytes": 26204844
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "pipeline_receives": 60,
+          "strict_reductions": 15,
+          "trace_name_counts": {}
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "tag": "repetition0_rank3_on_nvtx",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "on_nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/fake.log",
+          "sha256": "ecf45b2c67f6f841693768f63d6e5de70023c53c5da6a239edd965f7ccc7c77b",
+          "bytes": 11162
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples/business.json",
+          "sha256": "321850683a057496c3521632100e737e73667ae9f4d767419394da6f173a0033",
+          "bytes": 290993
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples/rank3.txt",
+          "sha256": "68f778086a1ab8a7edf0214775e6b9ffd3a4fe5f82c64c24609ee61b75b2674b",
+          "bytes": 144199
+        },
+        {
+          "name": "profile",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0/capture/repetition0_rank3_on_nvtx/capture.nsys-rep",
+          "sha256": "14056b90d93eec7c52b9f71c2e23ef829269c3b02a03658d36f993aae7122dcd",
+          "bytes": 26266549
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 200,
+          "pp_records": 80,
+          "raw_records": 280,
+          "pipeline_receives": 60,
+          "strict_reductions": 15,
+          "trace_name_counts": {
+            "optimizer_step": 30,
+            "recv_forward": 40,
+            "get_batch": 40,
+            "forward_step": 40,
+            "loss_func": 40,
+            "backward_step": 40,
+            "send_backward": 40,
+            "dp_allreduce": 10
+          }
+        }
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0_business.json",
+    "sha256": "5f4f611de97e8ac4ccc81aca6822b1eb8b8acfc478b683280a4e42d94b7fcf1a"
+  },
+  "report_sha256": "5f4f611de97e8ac4ccc81aca6822b1eb8b8acfc478b683280a4e42d94b7fcf1a",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0_observations.jsonl",
+  "journal_prefix_sha256": "e8d5973fdf92fdaee4165f9594604461fbe552c4f3d1f97401389771c110e296",
+  "summary_sha256": "bf00978f9c271af2b3fc7534894d329f4a47d1b55892059f7c2fa3a96cd32e03"
+}

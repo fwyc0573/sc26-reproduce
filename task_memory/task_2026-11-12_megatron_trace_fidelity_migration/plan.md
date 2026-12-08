@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed the four-rank rep0 control milestone; scoped the next decision to formal source and cost evidence. |
 | 2026-12-08 | Defined per-case spending limits conditional on verified inputs and locked capacity. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
@@ -854,3 +855,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: The archive intake and current replay CPU evidence are ready; both 0-GPU producers are Running. At their individual terminal receipts, check UID, replica, source plan, worker/cloud/local bytes, and eight snapshot digests. Then reopen the actual native/strict entrypoints with each released report. The new matched native marker, resource caps and locked admission must have their own binding. The two historical 8-GPU runs and both residual policy documents bind older capture sources. They can inform cost, never timing or numeric release.
 
 09: The deterministic historical Expert and TP captures support separate conditional spending proposals, at most 45 min / 6 GiB and 55 min / 8 GiB respectively. After each independent CPU verifier publishes, run the actual current native and strict consumers; bind its exact native plan, mount/resource serialization and full-directory monitoring separately. Admit only one eight-H800 case at a time with task-wide 0+8/8 and no blockers. Keep numerical acceptance separate.
+
+09: Four independent rep0 captures and the prospective residual checks are complete. Before later Dense measurements choose a single execution source, check the real formal native/operand/replay entrypoints and the allocation bound requirements on that source, and freeze the prospective prediction and separate spend. No rep1/rep2 launch follows from rep0. In parallel, keep the two existing Qwen qualification owners and their existing verifiers; only a successful case-specific release can feed its native plan. 10 remains open on same-backward device evidence.
