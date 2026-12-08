@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-08T17:56:19.786587+00:00",
+  "plan": "3a4a17a48f5692fdba18e1fdce9f01a0c73d33c3c3fc7e135d62662b793f361b",
+  "budget_sha256": "7551976d20987f1ca3cfe0300a488534635c506320dd4839723b68788d06658c",
+  "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+  "historical_rank_seconds": 665,
+  "historical_rank_bytes": 24164799,
+  "proposed": {
+    "attempt": 0,
+    "gpu": 1,
+    "cpu": 8,
+    "memory_mib": 128000,
+    "max_minutes": 20,
+    "gpu_minutes": 20,
+    "cpu_core_minutes": 160,
+    "max_bytes": 67108864
+  },
+  "source_pins": 1846,
+  "review": {
+    "exit": 124,
+    "stderr": "error: interrupted",
+    "stdout_bytes": 0,
+    "verdict": null,
+    "repeated": false
+  },
+  "proceed_if_admitted": true,
+  "original_tp_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "tp_source_refusal": "TP native reference missing; no Expert strict rank 1 admission",
+  "conditions": [
+    "Require successful same-UID TP native reference and Expert original reference.",
+    "Require independently verified original rank inputs, exact reconstructed plan and budget, current personal SDK resources, vacant cloud and receipt paths, and fresh locked accounting.",
+    "Only one strict card; may share with the separately budgeted and identified Dense rank 0 for a total of two. No other active GPU, additional rank or automatic replacement."
+  ],
+  "gpu_submitted": false,
+  "formal_error_passed": false
+}

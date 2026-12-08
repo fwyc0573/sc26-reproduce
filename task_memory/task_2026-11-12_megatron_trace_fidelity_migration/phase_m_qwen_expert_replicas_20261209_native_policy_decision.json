@@ -1,0 +1,25 @@
+{
+  "case": "expert_replicas",
+  "capture_kind": "native",
+  "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "candidate_sha256": "70ea274017a39f677ad93bd3ca090f18b46983ba79131de9fc878b5178c3f196",
+  "review": {
+    "model": "gemini-4-carbon-medium",
+    "exit": 124,
+    "stdout_bytes": 0,
+    "stderr": "error: interrupted",
+    "prompt_sha256": "24fd1353ecaa43505ea157b6d9c0ef50a9f0de6b985fc055678d22033afbcfae",
+    "verdict": null,
+    "resubmitted": false
+  },
+  "use": "Explicit override for analysis of the three matched profiles of this native UID only.",
+  "grounds": [
+    "The registered historical selector counts and shapes are unchanged across all 240 measured samples.",
+    "All three original profile digests and all eight training processes per repetition were checked.",
+    "The current capture-source check rejects the historical observer and accepts the candidate on the original plan.",
+    "The unmodified production timing summary passes all 80 measured rank samples in repetition 0. Other repetitions must pass their own timing summaries."
+  ],
+  "default_changed": false,
+  "fake_admitted": false,
+  "formal_accuracy": false
+}

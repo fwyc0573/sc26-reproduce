@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the first complete Expert compute summary and the scope of both decisions. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
 | 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
 | 2026-12-09 | Checked Expert rep0 profiler coverage and the single Dense spending review disposition. |
@@ -11072,3 +11073,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: Real Expert receipt reader and Q6 passed under independent CPU reader `7812a9a`; no recapture, no change to TP's 1,845 pinned sources. Repetition 1's 80 samples and both completed process inventories are archived. The third original profile has exported and matched its terminal source SHA; all-rank attribution is separate.
 
 09: Expert three-profile coverage is complete (240 measured rank samples, 13,560 identified activities). The source-bound candidate passed the production binding; native compute qualification and simulator error are still open. The six-window milestone review timed out without a verdict. TP has one original owner, `exp-1209-015010-736382` / `00c142c3-2a05-495f-877d-a90fdebfde47`; locked 0+8/8 and the approved plan did not change.
+
+09: First Expert NVTX repetition has 80/80 qualified measured rank samples under the actual production timing summary; native compute is open for repetitions 1–2. No fake or simulator comparison. Recorded the one-shot candidate review timeout and scope, and the conditional strict rank 1 decision. The current TP allocation blocks all subsequent GPU spending until verified native release.
