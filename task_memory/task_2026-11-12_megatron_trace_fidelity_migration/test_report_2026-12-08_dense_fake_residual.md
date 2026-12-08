@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Tested formal intake on three real source versions and prepared fresh arguments on CPU. |
 | 2026-12-08 | Verified all four rep0 owners, measured controls and capture-bound policy intake. |
 | 2026-12-08 | Recorded the second prospective rank-zero profile. |
 | 2026-12-08 | Reopened the command-off rank-zero profile against the frozen selectors. |
@@ -63,3 +64,23 @@ From the integration checkout, with `PYTHONPATH="$PWD:$PWD/tests/integration/meg
 The four measured Dense manifests passed; the old Dense capture was refused. Both Qwen historical native policies matched their own manifests and correctly refused a different observer. The direct CLI (`analyze_target_dense_q6.py --kind native --case "$case" --native-marker 20261120qwennativedet --native-residual-policy "$A/$case-foreign-observer.json" --matrix "$R/target_qwen_${case}_timing_plan_20261120qwenformal3.json" --output-directory "$A/refuse-$case"`, run in `phase-m-qwen-operand-intake` with absolute paths) rejected both before writing output. All 70 launcher, comparison and pipeline tests passed in each checkout. The Qwen readiness check on the archive inputs produced identical results before and after integration; both actual CPU owners pin their original `phase-m-qwen-operand-provenance` source. This does not claim a terminal qualification or a completed formal matrix. Original logs: `$A/{integrated-tests.log,integrated-archives.log,ready-before.log,ready-after.log,*-cli.log}`.
 
 **Milestone review.** AGY `gemini-4-carbon-medium` reviewed the four-rank evidence and its registration boundary under a 420-second timeout. Exit 124; stdout 0 bytes, stderr `error: interrupted`. No independent verdict or findings; no resubmission. Exact scope and process output: `$A/review.{prompt,md,err,exit}`. The policy decision above is the executor's conclusion.
+
+## Formal source preflight and current operand producer
+
+`phase_m_dense_20261208_formal_source_intake.json` preserves the stage-by-stage results. The integration matrix and the historical worktrees independently refused at `rank0/strict`: no registered allocation upper bound. Calling the prerequisite functions separately exposed additional gates. Against the archived preparation and matched native owner, the integration code rejected `cmd.py`. The matched-native executor accepted the native capture digests but rejected the fit producer's argv on its own checkout. The fit producer accepted the native digests but could not reopen the required cloud capture files on this host. Neither historical checkout has the matched native plan at its default task path. No old reference, release or source manifest was edited.
+
+On the clean integration revision `98182be`, six of seven Dense reconstruction modules matched the qualifier; the changed module was `target_timing_cases.py`. The original operand recorder differed on `cmd.py` and `core020_capture.py`, while `core020_process_groups.py` and `cp_primitives.py` matched. The clean and integration working trees both refused a new fit at the actual reconstruction check. Forty-one named operand-submission receipt copies in the visible worktrees resolved to three records; none contained a released matching observer/CMD pair. This is a repository search, not a claim that no other artifact exists elsewhere.
+
+CPU argument preparation on the clean checkout passed for all four ranks and verified all 1,661 aggregate source digests. Target `685fb8bd970185e9ac3283fe32a5d6667bf4b268`, 5 warmup, 15 total steps. The original producer refused the occupied marker. A separately named prospective configuration produced a 1,832-pin plan for 4 H800, 32 CPUs, 256000 MiB; the worker's current case registry still selects the previous operand identity. No registry change, signed plan or spending decision was inferred from that call. The independent original `20261207flags1` owner took 2,071 container seconds. Exact read-only directory inspection found 1,128 files / 520,488,789,135 bytes (largest file 20,641,258,927 bytes), and the candidate cloud destination was absent. These figures are from the operand recorder, not the smaller timing profiles.
+
+Execution: `S=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-formal-source`; `R` below is the absolute integration task directory. In each of `trace-fidelity-cp2-consolidation`, `phase-m-dense-matched-native`, and `phase-m-dense-fit-release`, run `PYTHONPATH="$PWD/tests/integration/megatron_fidelity" "$PY" -B "$S/intake.py" "$R"`. For the clean and working integrations use `current-fit.py` with the same environment. In the clean checkout (`phase-m-qwen-operand-intake` at `98182be`), run:
+
+```bash
+D=tests/integration/megatron_fidelity
+T=/data/ycfeng/tmp/megatron-target-685fb8b
+CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 TMPDIR="$S/tmp" TORCHINDUCTOR_CACHE_DIR="$S/tmp/inductor" PYTHONPATH="$T:$PWD" SIMULATOR_HARDWARE_TYPE=H800_SXM OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 timeout 600s systemd-run --user --scope --quiet -p MemoryMax=30G "$PY" -B "$D/prepare_target_overlap_cpu.py" --case dense --target-source "$T" --temporary-directory "$S/cpu-args" --output "$S/cpu-arguments.json"
+PYTHONPATH="$PWD/$D" "$PY" -B "$S/producer-plan.py"
+ssh -o BatchMode=yes -o ConnectTimeout=8 shai-ycfeng 'timeout 55s python3 -' < "$S/operand-footprint.py"
+```
+
+Full CPU argument result is `TARGET_OVERLAP_ARGUMENTS_CPU_PASS dense`; the plan preview and input checks did not submit an RJob. At 23:58 HKT, both original Qwen CPU jobs and replicas remained Running, same UIDs, zero restarts. Keep Qwen's shared-readiness owner bound to the historical marker in its sealed receipt when rotating the Dense operand selection. Check that the new producer and its real consumer resolve the same marker before staging any new capture budget.

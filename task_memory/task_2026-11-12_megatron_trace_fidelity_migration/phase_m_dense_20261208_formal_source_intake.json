@@ -1,0 +1,449 @@
+{
+  "integration": {
+    "checkout": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation",
+    "commit": "98182bedbc81d9ed488c9fa0f85b556aad5ee350",
+    "records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "native_uid": "49e8d510-bb75-480b-8472-418a417879c6",
+    "stages": {
+      "preparation_from_original_records": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Native timing capture source changed; recapture with the current source: cmd.py"
+      },
+      "replay_and_operand_source_paths": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Native timing capture source changed; recapture with the current source: cmd.py"
+      },
+      "native_owner_executed_capture_bytes": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Native timing capture source changed; recapture with the current source: cmd.py"
+      },
+      "native_reference_at_default_task": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Native timing capture source changed; recapture with the current source: cmd.py"
+      },
+      "formal_matrix": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      },
+      "allocation_contract": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      }
+    },
+    "current_capture_and_runner": {
+      "megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "megatron/profiler/cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+      "tests/integration/megatron_fidelity/target_dense_fake_work.py": "f0db15440aee16c223021b454aec939a57c96c0083c8e52a05741b6712ff8005"
+    },
+    "formal_plan_written": false,
+    "gpu_submitted": false
+  },
+  "measured": {
+    "checkout": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native",
+    "commit": "4efb61b3f785862239b42a6d20eea6476e014918",
+    "records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "native_uid": "49e8d510-bb75-480b-8472-418a417879c6",
+    "stages": {
+      "preparation_from_original_records": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense preparation plan commands or protocol changed"
+      },
+      "replay_and_operand_source_paths": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense preparation plan commands or protocol changed"
+      },
+      "native_owner_executed_capture_bytes": {
+        "passed": true,
+        "matched": {
+          "cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+          "core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+          "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+          "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+          "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+        }
+      },
+      "native_reference_at_default_task": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_timing_plan_20261208host1matched.json"
+      },
+      "formal_matrix": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      },
+      "allocation_contract": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      }
+    },
+    "current_capture_and_runner": {
+      "megatron/profiler/core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+      "megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "tests/integration/megatron_fidelity/target_dense_fake_work.py": "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+    },
+    "formal_plan_written": false,
+    "gpu_submitted": false
+  },
+  "original-fit": {
+    "checkout": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+    "commit": "66fd064ca92f3cc57fe8b8640b21b31105cd4801",
+    "records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "native_uid": "49e8d510-bb75-480b-8472-418a417879c6",
+    "stages": {
+      "preparation_from_original_records": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense preparation capture artifacts changed or are missing"
+      },
+      "replay_and_operand_source_paths": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense preparation capture artifacts changed or are missing"
+      },
+      "native_owner_executed_capture_bytes": {
+        "passed": true,
+        "matched": {
+          "cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+          "core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+          "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+          "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+          "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+        }
+      },
+      "native_reference_at_default_task": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_timing_plan_20261208host1matched.json"
+      },
+      "formal_matrix": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      },
+      "allocation_contract": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "dense rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+      }
+    },
+    "current_capture_and_runner": {
+      "megatron/profiler/core020_capture.py": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+      "megatron/profiler/cmd.py": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+      "tests/integration/megatron_fidelity/target_dense_fake_work.py": "10839dc13583b63cd817a20c5f7ed4ab0ceb8bf1693310f1ab17c848e7f6f75b"
+    },
+    "formal_plan_written": false,
+    "gpu_submitted": false
+  },
+  "integration-fit": {
+    "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation",
+    "prerequisite_directory": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "qualification": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+      "sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+    },
+    "captured_now": false,
+    "submitted": false,
+    "stages": {
+      "dataloader_flags": {
+        "passed": true,
+        "ranks": 4
+      },
+      "fresh_rank0_fit": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense qualification did not observe the current reconstruction sources"
+      }
+    }
+  },
+  "clean-fit": {
+    "root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake",
+    "prerequisite_directory": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "qualification": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+      "sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+    },
+    "captured_now": false,
+    "submitted": false,
+    "stages": {
+      "dataloader_flags": {
+        "passed": true,
+        "ranks": 4
+      },
+      "fresh_rank0_fit": {
+        "passed": false,
+        "type": "ValueError",
+        "message": "Dense qualification did not observe the current reconstruction sources"
+      }
+    }
+  },
+  "producer-source": {
+    "qualified_modules": {
+      "qualify_target_dense_operands.py": {
+        "current": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+            "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e"
+          ]
+        ],
+        "match": true
+      },
+      "dense_reduction_replay.py": {
+        "current": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+            "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13"
+          ]
+        ],
+        "match": true
+      },
+      "target_work_audit.py": {
+        "current": "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_work_audit.py",
+            "ba3e3511a50e848a68387eaa462e7cf6803633813250d1e61da3e27ca99327c1"
+          ]
+        ],
+        "match": true
+      },
+      "target_timing_cases.py": {
+        "current": "89c0263f1cdb2fd894f933bd75c2cd44bd36dbdbf51892b448f39bf6c47ecdd0",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_timing_cases.py",
+            "b58c4593ed40d46b06b9e48c47fb3cc11a48e356fdf79095aaae3e27b706393b"
+          ]
+        ],
+        "match": false
+      },
+      "audit_old_dense_work.py": {
+        "current": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+            "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f"
+          ]
+        ],
+        "match": true
+      },
+      "compare_dense_work_audits.py": {
+        "current": "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/compare_dense_work_audits.py",
+            "a922f4a56f3f029175961245767eb13dc98e6cfbc9ee947259b8e3e759ed1fde"
+          ]
+        ],
+        "match": true
+      },
+      "target_dataloader_flags.py": {
+        "current": "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e",
+        "recorded": [
+          [
+            "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/target_dataloader_flags.py",
+            "50e2d1aa963552fcf44c6943a88510edd15e189d171aff1745992679ff75499e"
+          ]
+        ],
+        "match": true
+      }
+    },
+    "recorded_capture": {
+      "cmd.py": {
+        "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/megatron/profiler/cmd.py",
+        "source": "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb",
+        "current": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+        "match": false
+      },
+      "core020_capture.py": {
+        "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/megatron/profiler/core020_capture.py",
+        "source": "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb",
+        "current": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+        "match": false
+      },
+      "core020_process_groups.py": {
+        "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/megatron/profiler/core020_process_groups.py",
+        "source": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+        "current": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+        "match": true
+      },
+      "cp_primitives.py": {
+        "executed": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/megatron/profiler/cp_primitives.py",
+        "source": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+        "current": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+        "match": true
+      }
+    }
+  },
+  "recorder-search": {
+    "file_pattern": "target_dense_operand_submission_*.json",
+    "search": "main checkout and visible worktrees",
+    "paths": 41,
+    "distinct_records": [
+      {
+        "receipt": "target_dense_operand_submission_1115ez.json",
+        "uid": null,
+        "cmd_sha256": [
+          "78f6af9a1cc10cb01d8ef134113f0c9673ec386f59c633ff8b0d448d7e8252ba"
+        ],
+        "observer_sha256": [
+          "0a4580604e16cb730b8de34daced519b9d1811cb4071d19bd233ec47567b5673"
+        ],
+        "copies": 31,
+        "one_copy": "/data/ycfeng/sc26-reproduce/.worktrees/approval-registry-source-closure/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115ez.json",
+        "source_released": true
+      },
+      {
+        "receipt": "target_dense_operand_submission_20261207flags1.json",
+        "uid": "bb2da58e-6abb-4283-b80c-812020219f8c",
+        "cmd_sha256": [
+          "9da17c246538f2dffc8e969863c2f1fd9dd62e2a7aa806fdaf3b21729eeff0eb"
+        ],
+        "observer_sha256": [
+          "33de01ef2cb0a939c3806f1031399ccb80d13ad2ff6eaba856e83e6cb9f264eb"
+        ],
+        "copies": 9,
+        "one_copy": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261207flags1.json",
+        "source_released": true
+      },
+      {
+        "receipt": "target_dense_operand_submission_1115fk.json",
+        "uid": null,
+        "cmd_sha256": [
+          "78f6af9a1cc10cb01d8ef134113f0c9673ec386f59c633ff8b0d448d7e8252ba"
+        ],
+        "observer_sha256": [
+          "0a4580604e16cb730b8de34daced519b9d1811cb4071d19bd233ec47567b5673"
+        ],
+        "copies": 1,
+        "one_copy": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_1115fk.json",
+        "source_released": true
+      }
+    ],
+    "exact_pairs": 0
+  },
+  "producer-plan": {
+    "case": "dense",
+    "argument_sha256": "46ccf09c40ae35768d73cc9b5b42f31aa503e92b6f9e84b5411f4267955d6d87",
+    "cpu_sources": 1661,
+    "ranks_checked": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+    "current_producer_root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake",
+    "stages": {
+      "20261207flags1": {
+        "passed": false,
+        "message": "Native operand marker already exists: /data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-intake/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_20261207flags1_plan.json"
+      },
+      "20261208densecurrent1": {
+        "passed": true,
+        "pins": 1832,
+        "destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1",
+        "marker": "20261208densecurrent1",
+        "worker_registered_native_marker": "20261207flags1",
+        "cpu": 32,
+        "gpu": 4,
+        "memory_gb": 256,
+        "steps": 15,
+        "capture_sources": {
+          "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+          "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+          "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+          "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+        }
+      }
+    },
+    "registered": false,
+    "submitted": false
+  },
+  "operand-footprint": {
+    "historical_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "files": 1128,
+    "bytes": 520488789135,
+    "largest_file": "samples/audit/initial/rank0.pt",
+    "largest_bytes": 20641258927,
+    "candidate_directory_exists": false
+  },
+  "original_operand_capture": {
+    "uid": "bb2da58e-6abb-4283-b80c-812020219f8c",
+    "name": "exp-1207-155550-430928",
+    "container_seconds": 2071.0,
+    "source": "target_dense_operand_submission_20261207flags1.json",
+    "sha256": "8a9f11bf50876bbd469dc0451bff878d83162bb60e9881b25c57073379fbb84e",
+    "shape": {
+      "gpu": 4,
+      "cpu": 32,
+      "memory_gb": 256
+    },
+    "retrieved_cloud_bytes_are_current_directory_size": true
+  },
+  "argument_report": {
+    "path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-formal-source/cpu-arguments.json",
+    "sha256": "46ccf09c40ae35768d73cc9b5b42f31aa503e92b6f9e84b5411f4267955d6d87",
+    "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+    "rank_steps": [
+      {
+        "rank": 0,
+        "warmup_steps": 5,
+        "helper_calls_exact": 2
+      },
+      {
+        "rank": 1,
+        "warmup_steps": 5,
+        "helper_calls_exact": 2
+      },
+      {
+        "rank": 2,
+        "warmup_steps": 5,
+        "helper_calls_exact": 2
+      },
+      {
+        "rank": 3,
+        "warmup_steps": 5,
+        "helper_calls_exact": 2
+      }
+    ]
+  },
+  "qwen_snapshot": [
+    {
+      "at": "2026-12-08T15:58:25.421455+00:00",
+      "case": "expert_replicas",
+      "name": "exp-1208-225012-539869",
+      "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0123.host.platform.shaipower.com"
+    },
+    {
+      "at": "2026-12-08T15:58:25.761375+00:00",
+      "case": "tensor_parallel",
+      "name": "exp-1208-225011-939566",
+      "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0128.host.platform.basemind.com"
+    }
+  ],
+  "limits": [
+    "Different worktrees were inspected, with and without the explicit original task directory. No cloud artifacts were staged on the local host for the historical fit check. Its local failure is not evidence of remote corruption.",
+    "Only a named in-memory candidate was tested for the fresh operand producer; the active registry still selects the old marker. It is not a registered executable spending decision.",
+    "No new GPU allocation, numerical result or new formal bounds."
+  ]
+}

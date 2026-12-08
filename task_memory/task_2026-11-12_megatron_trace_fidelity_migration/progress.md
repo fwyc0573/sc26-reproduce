@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Tested formal source intake and qualified current native arguments on all four Dense ranks. |
 | 2026-12-08 | Joined four released Dense rep0 controls and verified the source-specific Q6 policy fix. |
 | 2026-12-08 | Priced the two current-source Qwen native cases without consuming a GPU attempt. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
@@ -11016,3 +11017,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09 Qwen: both 0-GPU owners and replicas still Running at 23:28:56 HKT, no restarts. The source-bound consumer refused to proceed without their individual final proofs. Reopened the twelve original timing commands and all eight archival digests. Conditional Expert 45 min / 6 GiB and TP 55 min / 8 GiB, one eight-H800 case at a time, pending released inputs and separate concrete approvals bound to their own native plans. See `phase_m_qwen_nonoverlap_20261208_native_spending_proposal.json` and the actual-input test report. No registration or spend. The budget review timed out without a CLI verdict.
 
 09: Reopened four released owners, 56 originals and eight independent profiles; 80/80 prospective controls matched (40 fit observations excluded). Recorded final storage, ordinal membership and source bytes in `dense_fake_residual_20261208_four_rank_controls.json`. Scoped policy use to the six matching executed sources; historical mismatch refused, 70 integration tests passed at `d746098`, and both archive readiness checks remained identical. The milestone AGY timed out without a verdict; see the Dense fake-residual report. Only strict/rep0 durations are observed (8/16). Expert/TP 0-GPU workers were Running at 23:42 HKT, zero restarts, original UIDs. No new submission or policy registration.
+
+09: Actual formal intake rejected the missing elapsed bound and separately rejected old capture sources on the current integration. Current clean arguments passed on all four ranks (1,661 pins). The old recorder has 1,128 files / 520,488,789,135 bytes; no equivalent released current recorder in 41 local receipt copies. The prospective 1,832-pin producer and its default consumer still select different markers. No new GPU submission or formal registration. Qwen original CPU jobs Running with zero restarts at 23:58 HKT. See `phase_m_dense_20261208_formal_source_intake.json`.
