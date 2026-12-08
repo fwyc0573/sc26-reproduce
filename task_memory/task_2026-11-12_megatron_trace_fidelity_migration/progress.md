@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Rank 3 passed on the original UID; one zero-GPU CPU simulator job was submitted. |
 | 2026-12-08 | Verified ranks 1 and 2; preserved the initial host digest rejection and subsequent native recheck. |
 | 2026-12-08 | Verified all four non-profiled inputs and their twelve original file hashes. |
 | 2026-12-08 | Bound the three admitted remaining fits to their actual running workers. |
@@ -10895,3 +10896,5 @@ Remaining Dense fit workers independently reached Running: rank 1: `exp-1208-174
 For `20261208host1fitb`, all four `on` modes completed their 5 warmup and 10 measured steps. The log, trace and rank business file for every rank were reopened from the personal cloud mount: 12/12 original SHA-256 values matched. `target_dense_fit_on_inputs_20261208host1fitb.json` records their paths and per-rank counts. `on_nvtx`, the complete fit releases and the zero-GPU admission are separate checks.
 
 Rank 1 and rank 2 released all seven original artifacts apiece. Rank 1 first refused the host release despite a successful worker, SDK owner exit 0 and zero restarts. A separate same-UID native `release_fit` then matched all seven original SHA-256 values and the unchanged plan, inputs and business report. The initial host launcher exit 1 and its byte-identical failed receipt are preserved. The original GPU coordinator and CPU waiter exited 1 without submitting any CPU job. No GPU work was repeated.
+
+The original rank 3 verifier exited 0: both modes, all seven files, 1,766 source entries and the same-UID native release passed. The single CPU continuation found no prior CPU owner and bound `exp-1208-182355-037540` (UID `1384d2a6-6dfc-49ad-a193-347e8c3fb7d1`). CPU admission, original simulation readback and the milestone review are pending at this checkpoint.

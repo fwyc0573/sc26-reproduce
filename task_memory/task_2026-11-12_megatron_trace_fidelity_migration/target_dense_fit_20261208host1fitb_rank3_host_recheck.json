@@ -1,0 +1,46 @@
+{
+  "marker": "20261208host1fitb",
+  "rank": 3,
+  "job": "exp-1208-175229-215494",
+  "uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+  "initial_receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_fit_20261208host1fitb_rank3_unreleased_owner.json",
+  "initial_receipt_sha256": "556996651ddbf755e2f0b24f66c13ba4ad09baf4939489b5cbf2213ca27f1adb",
+  "release_receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank3_submission.json",
+  "release_receipt_sha256": "5b4a575bf1ac275695d7bcdcaca02f1f70a07fd994a3f98f0cf915faca605a39",
+  "first_error": {
+    "type": "ValueError",
+    "message": "Dense preparation capture artifacts changed or are missing"
+  },
+  "original_host_launcher_exit": 1,
+  "original_sdk_owner_exit": 0,
+  "original_watch_exit": 0,
+  "native_release_checked_at": "2026-12-08T10:22:35.712609+00:00",
+  "native_release": {
+    "name": "exp-1208-175229-215494",
+    "uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1766,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "original_business_sha256": "845905c5e31130b55fa0a9fab904a66d72b373d8faf87182ef7b193fa132da8a",
+  "all_seven_originals": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/fake.log": "f39dac604978f5ab09af3299549aeba928e29169acd9811ef015a75ad27b66f1",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/samples/business.json": "343787cc4cb3ff5e495fcd40aa774eb6c2921f4c1a9d3ccdc722dab3d67a8d0d",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on/samples/rank3.txt": "26e3e25860c3b0ba5f141ef6f1b7bfd252e6bd0a9a421feac1d574c9c350fda5",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/fake.log": "434fcbb5c82a5b857beffa4be76e6122c6cf1cbb9ce7b0f81a91c720a9b2ef68",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/samples/business.json": "69bcc32af6ec3c041bccf4d885e445b39b71a8e479c50150eef3d28e81130b21",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/samples/rank3.txt": "fcd2996110444c9ff808b32321df1f0de6a6e6da6f233654519cfec78d302219",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/capture.nsys-rep": "8630040ade47c9639a87e3cb90e5145f6ce7cf5d30d8c379d6d1a398f71691bd"
+  },
+  "original_first_mismatched_path": null,
+  "reason_first_read_differed": "UNKNOWN: original reader retained no per-file mismatch; later exact reopens matched.",
+  "verification_command": "recheck_host_release.py 3"
+}
