@@ -34,7 +34,7 @@ QUALIFICATION = TASK / "target_full_profile_cpu_qualification_20261121recompute.
 TARGET_IDENTITY = TASK / "target_source.json"
 WORKER_ENV_SUBMISSION = TASK / "target_qwen_tp_native_work_submission_20261118r.json"
 TARGET = Path("/data/ycfeng/tmp/megatron-target-685fb8b")
-MOUNTS = ["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"]
+MOUNTS = list(timing.phase_m_mounts())
 
 
 def sha256(path):
@@ -66,6 +66,7 @@ def source_hashes():
     # Reuse the capture entry's manifest for path-loaded modules such as cp_primitives.
     paths.update(rank_sources(ROOT, TARGET, None))
     paths.update(map(Path, simulator_source_hashes()))
+    paths = timing.execution_source_paths(paths)
     return {str(path): sha256(path) for path in sorted(paths)}
 
 
@@ -161,6 +162,25 @@ def prepare(case, rank, marker, output_directory, submission_report):
     }
 
 
+def worker_business_evidence(report):
+    """Validate the worker's durable business report before releasing the owner."""
+    path = Path(report["worker_business"])
+    require(path.is_file(), "Full-profile worker business report is missing")
+    business = json.loads(path.read_text())
+    require(business.get("passed") is True and business.get("execution_completed") is True,
+            "Full-profile worker business report is incomplete")
+    require(business.get("case") == report["case"] and business.get("rank") == report["rank"],
+            "Full-profile worker business report is bound to another case or rank")
+    require(business.get("worker_returncode") == 0,
+            "Full-profile worker returned a non-zero business status")
+    require(business.get("source_hashes_unchanged") is True
+            and business.get("source_sha256") == report["source_sha256"],
+            "Full-profile worker source release evidence is incomplete")
+    return {"business": str(path), "business_sha256": sha256(path),
+            "business_passed": True, "execution_completed": True,
+            "worker_returncode": 0, "source_hashes_unchanged": True}
+
+
 def execute(report, dry_run, client, resource_type, job_type, task_type,
             workers_type, spawn, reader=inspect_job):
     config = resource_type(cpu=report["cpu"], gpu=report["gpu"], mem_gb=report["mem_gb"],
@@ -192,6 +212,10 @@ def execute(report, dry_run, client, resource_type, job_type, task_type,
     receipt_path = Path(report["submission_report"])
     require(receipt_path.is_relative_to(TASK.resolve()) and not receipt_path.exists(),
             "Submission receipt path is outside the task or already exists")
+    report["freeze_released"] = False
+    report.pop("source_release_evidence", None)
+    report.pop("source_release_checked_at", None)
+    report.pop("release_error", None)
     timing.write_json(receipt_path, report, exclusive=True)
     previous_wait = workers_type.wait
 
@@ -225,15 +249,41 @@ def execute(report, dry_run, client, resource_type, job_type, task_type,
             os.environ["EXP_ID"] = previous_exp
         report["owner_exit_code"] = owner_exit
         report["source_hashes_unchanged"] = all(timing.verify_hashes(report["source_sha256"]).values())
+        report["freeze_released"] = False
+        report.pop("source_release_evidence", None)
+        report.pop("source_release_checked_at", None)
         if report.get("name"):
             try:
                 job, replicas = reader(client, report["name"], replicas=True)
                 phase = job["status"]["phase"]
                 report["terminal"] = {"phase": phase, "replicas": replicas,
                                        **container_evidence(replicas)}
-                report["freeze_released"] = phase in timing.TERMINAL_PHASES and report["source_hashes_unchanged"]
+                require(owner_exit == 0 and phase == "Succeeded",
+                        "Full-profile owner did not complete successfully")
+                require(report["source_hashes_unchanged"]
+                        and report["terminal"].get("replica_exit_codes") == [0]
+                        and report["terminal"].get("restart_counts") == [0],
+                        "Full-profile owner terminal evidence is incomplete")
+                live_spec = json.dumps(job["spec"])
+                require(report["image"] in live_spec and report["expected_nfs"] in live_spec
+                        and "/mnt/codesign-exp" in live_spec,
+                        "Full-profile owner image, source mount or cloud mount differs")
+                business = worker_business_evidence(report)
+                report["source_release_evidence"] = {
+                    "name": report["name"],
+                    "uid": job.get("metadata", {}).get("uid"),
+                    "live_phase": phase,
+                    "owner_exit_code": owner_exit,
+                    "source_mount_verified": True,
+                    "image_verified": True,
+                    **business,
+                }
+                report["source_release_checked_at"] = datetime.now(timezone.utc).isoformat()
+                report["freeze_released"] = True
             except Exception as error:
                 report["release_error"] = {"type": type(error).__name__, "message": str(error)}
+        elif not report.get("release_error"):
+            report["release_error"] = {"type": "RuntimeError", "message": "Full-profile owner name was not recorded"}
         timing.write_json(receipt_path, report)
     require(owner_exit == 0 and report.get("freeze_released")
             and report.get("terminal", {}).get("phase") == "Succeeded"

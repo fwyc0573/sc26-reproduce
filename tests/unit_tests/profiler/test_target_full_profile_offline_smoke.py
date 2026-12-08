@@ -285,3 +285,62 @@ def test_worker_passes_admitted_microbatches_into_actual_simulator(
     for row in offline["ranks"]:
         assert row["counts"]["optimizer_step"] == 3
         assert [op["duration"] for op in row["compute"] if op["name"] == "optimizer_step"] == pytest.approx([.2, .3, .5])
+
+
+@pytest.mark.parametrize("missing", [None, "image", "source_mount", "cloud_mount"])
+def test_owner_release_checks_live_image_and_mounts(simulator, monkeypatch, tmp_path, missing):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    submit = importlib.import_module("submit_target_full_profile_fake")
+    monkeypatch.setenv("STEPMIND_BACKEND", "rjob")
+    monkeypatch.setattr(submit, "TASK", tmp_path)
+    audit = {"excluded_nodes": []}
+    monkeypatch.setattr(submit, "account_gpus", lambda *a, **k: audit)
+    monkeypatch.setattr(submit, "require_admission", lambda *a: None)
+    monkeypatch.setattr(submit, "excluded_node_templates", lambda *a: nullcontext())
+    monkeypatch.setattr(submit, "exclusions_serialized", lambda *a: True)
+    resources = {"requests": {"nvidia.com/gpu": "1"}, "limits": {"nvidia.com/gpu": "1"}}
+    payload = {"replicas": 1, "positiveTags": ["H800"],
+               "template": {"spec": {"containers": [{"resources": resources}]}}}
+    monkeypatch.setattr(submit, "serialize_job", lambda *a: {
+        "spec": {"taskSpecs": {"default": payload}}})
+    report = {"cpu": 1, "gpu": 1, "mem_gb": 1, "image": "fixture-image",
+              "expected_nfs": "fixture-host:/fixture:/fixture", "mounts": [],
+              "command": ["fixture-worker"], "source_sha256": {},
+              "submission_report": str(tmp_path / "submission.json")}
+    checked_business = []
+
+    def business(_):
+        checked_business.append(True)
+        return {"business_passed": True}
+
+    monkeypatch.setattr(submit, "worker_business_evidence", business)
+    workers_type = SimpleNamespace(wait=lambda workers: None)
+
+    def spawn(*args, **kwargs):
+        workers_type.wait(SimpleNamespace(rjob=SimpleNamespace(meta=SimpleNamespace(name="fixture-job"))))
+        return 0
+
+    live_spec = {"image": report["image"], "source_mount": report["expected_nfs"],
+                 "cloud_mount": "/mnt/codesign-exp"}
+    if missing:
+        live_spec.pop(missing)
+    job = {"metadata": {"uid": "fixture-uid"}, "status": {"phase": "Succeeded"}, "spec": live_spec}
+    replicas = [{"status": {"containerStatuses": [
+        {"restartCount": 0, "state": {"terminated": {"exitCode": 0}}}]}}]
+    arguments = (report, False, None, lambda **kwargs: SimpleNamespace(**kwargs),
+                 object, object, workers_type, spawn)
+    reader = lambda *a, **k: (job, replicas)
+    if missing:
+        with pytest.raises(ValueError, match="Full-profile worker failed"):
+            submit.execute(*arguments, reader=reader)
+        assert report["freeze_released"] is False
+        assert "source_release_evidence" not in report
+        assert "image, source mount or cloud mount differs" in report["release_error"]["message"]
+        assert checked_business == []
+    else:
+        assert submit.execute(*arguments, reader=reader)["freeze_released"] is True
+        assert report["source_release_evidence"]["source_mount_verified"] is True
+        assert report["source_release_evidence"]["image_verified"] is True
+        assert checked_business == [True]
