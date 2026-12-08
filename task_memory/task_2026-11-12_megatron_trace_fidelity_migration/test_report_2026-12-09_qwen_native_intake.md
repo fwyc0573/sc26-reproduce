@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the compute milestone review outcome and exact-UID TP placement recheck. |
+| 2026-12-09 | Verified the original four-mode replay costs and refused the strict-only budget for rep0. |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Froze the TP profile prediction and recorded the original scheduling events. |
 | 2026-12-09 | Recorded the first complete Expert compute summary and the scope of both decisions. |
@@ -75,3 +77,16 @@ Expert compute milestone (CPU verification, Python 3.12.13). Ran `$PY -B $V/nati
 [Expert native compute](phase_m_qwen_expert_replicas_20261209_compute_summary.json) binds the three original profile and report digests and lists the 96 rank medians. Individual samples: [rep 0](phase_m_qwen_expert_replicas_20261209_compute_rep0.json), [rep 1](phase_m_qwen_expert_replicas_20261209_compute_rep1.json), [rep 2](phase_m_qwen_expert_replicas_20261209_compute_rep2.json). [Executed CPU reader sources](phase_m_qwen_expert_replicas_20261209_compute_readers.tar.gz). The 5% compute and 10% simulated step error gates remain unevaluated.
 
 Qwen fake preflight: `PYTHONPATH="$C/tests/integration/megatron_fidelity" $PY -B "$Q/prospective-fake.py"` reconstructed four first-repetition plans (Expert and TP, rank 1 on stage 0 and rank 4 on stage 1) and invoked `capture_residual_policy` on each. All four plans bind the released input UID and SHA. The producer schedules `on, off, nvtx, on_nvtx` for these Qwen cases. The initial local check assumed Dense ordering and failed; checking the producer's required four members and recording their actual order passed. The default returned no fake policy, the historic fake override was refused on source identity, and supplying the native policy as fake was refused on capture kind. Of six historical pins, the four target sources matched; both the capture observer and actual replay script differ. [Actual inputs, refused bindings and prospective per-step counts](phase_m_qwen_nonoverlap_20261209_fake_profile_preflight.json). No fake job or numerical verdict. These predictions come from the historical **fake** policy and need actual new mode-specific profile samples.
+
+Historical fake-work cost check (Python 3.12.13): `$PY -B "$Q/fake-historical-cost.py"`. Required all four original Succeeded, zero-restart single-H800 owners, their matrix and owner hashes, every command argument and its 5+10 window. Reopened all 48 rank business files via the personal cloud mount and matched every SHA; measured the 48 exclusive command directories and confirmed all 24 profile lengths. For each of the 12 quartets, wall time runs from the first command start to the fourth finish. Storage counts retained command files; it is not the peak usage of a future run. Each historical quartet contained 18 regular files.
+
+| Workload and rank | Four commands, observed seconds (min–max) | Retained bytes per quartet (min–max) |
+| --- | ---: | ---: |
+| Expert, 1 | 568.101–579.891 | 188,663,808–188,770,093 |
+| Expert, 4 | 585.505–623.965 | 191,647,968–191,718,828 |
+| TP, 1 | 647.351–665.739 | 322,936,385–322,994,650 |
+| TP, 4 | 628.856–645.991 | 327,546,730–327,591,024 |
+
+[Per-command measurements and original identities](phase_m_qwen_nonoverlap_20261209_historical_fake_cost.json); [executed source](phase_m_qwen_nonoverlap_20261209_fake_preflight_sources.tar.gz). Distinct current Expert rank 1 plan `c7e52827…` for rep0: `bash "$Q/expert-release/env.bash" "$Q/expert-fake-rank1/sdk.py"` intercepted the actual StepMind SDK controller before submission. The template selects 1 H800, 8 CPU and 128000 MiB. The production admission reader rejected 8+1/8 and the unassigned original TP job. The staged budget reader rejected both an absent registration and the exact strict-only document (`7551976d…`); its 64 MiB cap is below even the smallest observed quartet. [SDK and actual refusals](phase_m_qwen_expert_replicas_20261209_fake_rank1_preflight.json). Historical costs are not a formal bound. Future spending still requires a separate budget, a released current strict diagnostic and fresh admission.
+
+Independent review, completed Expert compute milestone: `timeout 300s /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print <prompt>` (the prompt was passed as an argument). Exit 124; stdout empty, stderr `error: interrupted`. No independent verdict, no resubmission. [Exact prompt, scope and result](phase_m_qwen_expert_replicas_20261209_compute_milestone_review.json). The [fresh personal SDK placement check](phase_m_qwen_tensor_parallel_20261209_scheduling_0212.json) at 02:12:53 HKT still found the original TP job and replica Starting, no node; both exact UIDs have a FailedScheduling event at 02:07:55 HKT with `assigned 0`. The launcher and watchdog continue; no worker timing or replacement was recorded.

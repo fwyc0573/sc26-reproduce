@@ -1,0 +1,54 @@
+{
+  "sdk": {
+    "at": "2026-12-08T18:11:24.673110+00:00",
+    "canonical_plan_sha256": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+    "accounting": {
+      "known_active_task_gpu": 8,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 9,
+      "blockers": [
+        "Non-terminal task GPU job is unbound: exp-1209-015010-736382 (Starting)",
+        "Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8"
+      ]
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "refusal_from_actual_admission_reader": "Non-terminal task GPU job is unbound: exp-1209-015010-736382 (Starting); Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8",
+  "strict_budget_comparison": {
+    "plan": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+    "historical_strict_budget_sha256": "7551976d20987f1ca3cfe0300a488534635c506320dd4839723b68788d06658c",
+    "allocation": "rank1/rep0",
+    "refusals": {
+      "no_registration": "No unique registered staged budget approves this prepared allocation",
+      "strict_only": "Staged budget stage, case or marker differs"
+    }
+  },
+  "registered": false,
+  "current_four_mode_capture": false
+}

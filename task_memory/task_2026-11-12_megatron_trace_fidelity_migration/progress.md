@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the compute milestone review outcome and exact-UID TP placement recheck. |
+| 2026-12-09 | Verified the original four-mode replay costs and refused the strict-only budget for rep0. |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Froze the TP profile prediction and recorded the original scheduling events. |
 | 2026-12-09 | Recorded the first complete Expert compute summary and the scope of both decisions. |
@@ -11081,3 +11083,7 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 TP: Published the fixed per-group profile prediction for the existing owner `00c142c3-2a05-495f-877d-a90fdebfde47`. Personal SDK events and the two watcher records around the prediction show no node or worker output. Three repetitions must independently match 18 historical TP groups, 10,440 kernels and 3,120 copies in total. These are predicted counts, not measurements.
 
 09: All three Expert NVTX repetitions passed native GPU compute attribution: 240/240 distinct measured rank-steps; 96/96 recalculated medians for total, forward, backward and optimizer agree. No matched fake timing or simulator error is available. Reconstructed four fake diagnostic plans (two workloads × two pipeline stages). The two actual changed sources prevent reuse of historical fake policies. TP forecast published before execution; downstream registrations remain closed. See the 2026-12-09 Qwen intake report.
+
+09: The four historical owners supplied 48 verified original rank reports for 12 four-mode repetitions. Their costs cannot be paid by the separate 64 MiB strict-only budget. The actual Expert rank 1 rep0 SDK preflight also refused 8+1/8, with the original TP reservation still unbound. No registration or submission.
+
+09: The Expert compute milestone AGY timed out at 300 s (exit 124, no verdict, no rerun). At 02:12:53 HKT the original TP job and replica remained Starting with no node assigned. Its live reservation excludes all further GPU spending under 8/8. The existing launcher/watchdog and two downstream executors remain in place.

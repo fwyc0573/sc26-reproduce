@@ -1,0 +1,630 @@
+{
+  "as_of": "2026-12-08T18:09:26.210592+00:00",
+  "basis": "Historical terminal releases on matching logical ranks, input directory, resource shape and four modes. Wall time covers first command start through fourth finish per repetition. Storage is the retained four command directories, not a historical peak or the whole worker directory. Current observer, fake source and qualification identity differ; not a run bound or numerical evidence.",
+  "rank_business_files_rehashed": 48,
+  "complete_quartets": 12,
+  "rows": [
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "plan_sha256": "bd20dd57488e881954809859056297d56667f5cab81a29771b807cbe84cfa4f4",
+      "owner_name": "exp-1120-075952-476463",
+      "owner_uid": "5bac01ba-1aed-400c-b0dd-721def9df315",
+      "owner_path": "target_qwen_expert_replicas_timing_submission_20261120qwenformal3_rank1.json",
+      "owner_sha256": "a44b0876aa1610e6ac5338f61a346f231ce32c962d2abf5e8055810da20f70cb",
+      "business_path": "target_qwen_expert_replicas_timing_business_20261120qwenformal3_rank1.json",
+      "business_sha256": "07fb0f2ba3454eef67fd61a4b66ac37291ed8c2e53274b19eea8fe8327351417",
+      "container_seconds_all_12_commands": 1721.0,
+      "resource_shape": [
+        1,
+        8,
+        128
+      ],
+      "periods": [
+        {
+          "repetition": 0,
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 579.891353,
+          "per_command_seconds": {
+            "on": 137.779336,
+            "off": 128.092515,
+            "nvtx": 154.280848,
+            "on_nvtx": 159.668722
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition0_rank1_on": {
+              "bytes": 15496123,
+              "files": 4,
+              "rank_business_sha256": "abf2ca0dd4422d3177e53d03c9b37ecb34308f40f7e4f6a0a26dfa879e06950e",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition0_rank1_off": {
+              "bytes": 12228699,
+              "files": 4,
+              "rank_business_sha256": "a1abc1282ecee508e508964af33bf84da8088050cf56aed25b43874b4170dc58",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition0_rank1_nvtx": {
+              "bytes": 77031221,
+              "files": 5,
+              "rank_business_sha256": "f7981cca357ae3bcd38e0de0cb34c0325bcec1d8b1425624a7258a9d8ff71533",
+              "profile_bytes": 64797906
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition0_rank1_on_nvtx": {
+              "bytes": 83907765,
+              "files": 5,
+              "rank_business_sha256": "ed9a9b435121b43d9cb5fe0b61777e0b8e40489fa4a0e41e36e3486c75a66286",
+              "profile_bytes": 68407123
+            }
+          },
+          "logical_bytes": 188663808,
+          "regular_files": 18,
+          "profile_bytes": 133205029
+        },
+        {
+          "repetition": 1,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 568.101083,
+          "per_command_seconds": {
+            "off": 129.842919,
+            "on": 126.596372,
+            "nvtx": 154.066569,
+            "on_nvtx": 157.54863
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition1_rank1_off": {
+              "bytes": 12228698,
+              "files": 4,
+              "rank_business_sha256": "7afd7bebc4d2a4429a03eee5d101da67f79b98ed1b12898c60ee488f411770d5",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition1_rank1_on": {
+              "bytes": 15496027,
+              "files": 4,
+              "rank_business_sha256": "b06ad38d7ca506ef0f22a2f034f8d3c913d08e67e40b61ca1b34701b7b3cef29",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition1_rank1_nvtx": {
+              "bytes": 77099995,
+              "files": 5,
+              "rank_business_sha256": "3ef317d5dab6d378a21fba447bf94529a3d506402f02c18d3fe574cf78e79948",
+              "profile_bytes": 64866792
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition1_rank1_on_nvtx": {
+              "bytes": 83945373,
+              "files": 5,
+              "rank_business_sha256": "e39037f3e09e0d1f12a5104807f4c6adcbdf2335b42f0caa4608c25b8998cdc4",
+              "profile_bytes": 68444747
+            }
+          },
+          "logical_bytes": 188770093,
+          "regular_files": 18,
+          "profile_bytes": 133311539
+        },
+        {
+          "repetition": 2,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 571.377675,
+          "per_command_seconds": {
+            "off": 128.783541,
+            "on": 129.719138,
+            "nvtx": 153.765957,
+            "on_nvtx": 159.058605
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition2_rank1_off": {
+              "bytes": 12228697,
+              "files": 4,
+              "rank_business_sha256": "bfecf0abcd94b82c0b2a52645aa5f25383137f98c8a85ca043d2b86aa46ecb60",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition2_rank1_on": {
+              "bytes": 15496046,
+              "files": 4,
+              "rank_business_sha256": "20b357c9ec0898fc8c457b74d78bcc570a19f3c4deaf1ce39db26add79ab2cef",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition2_rank1_nvtx": {
+              "bytes": 77037988,
+              "files": 5,
+              "rank_business_sha256": "9020c356ce3d8dfc010853e2750ae197ad8ff4387b7c91f92fdd28935206fb8d",
+              "profile_bytes": 64804781
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank1/repetition2_rank1_on_nvtx": {
+              "bytes": 83989285,
+              "files": 5,
+              "rank_business_sha256": "758a5534a6f2648b65600209c939650a8337e121175edcc36d424cb99d3c1db1",
+              "profile_bytes": 68488563
+            }
+          },
+          "logical_bytes": 188752016,
+          "regular_files": 18,
+          "profile_bytes": 133293344
+        }
+      ],
+      "current_diagnostic_plan_sha256": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607"
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "plan_sha256": "bd20dd57488e881954809859056297d56667f5cab81a29771b807cbe84cfa4f4",
+      "owner_name": "exp-1120-124136-990495",
+      "owner_uid": "71f663d4-0328-4426-abf4-3a16e6f56b6e",
+      "owner_path": "target_qwen_expert_replicas_timing_submission_20261120qwenformal3_rank4.json",
+      "owner_sha256": "dc714a4807df9d0e2fbb2b3689d5b3ba166ab0d8b491298d01dc8aae169c0926",
+      "business_path": "target_qwen_expert_replicas_timing_business_20261120qwenformal3_rank4.json",
+      "business_sha256": "7c846600ae46a187f0862c6873a2a0b9dd1197baef92606c9ef9253d9c6794e6",
+      "container_seconds_all_12_commands": 1806.0,
+      "resource_shape": [
+        1,
+        8,
+        128
+      ],
+      "periods": [
+        {
+          "repetition": 0,
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 623.964898,
+          "per_command_seconds": {
+            "on": 164.638148,
+            "off": 132.41493,
+            "nvtx": 160.427408,
+            "on_nvtx": 166.262857
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition0_rank4_on": {
+              "bytes": 15823155,
+              "files": 4,
+              "rank_business_sha256": "27439119c0aa37b4d7abf2d5f67c4afde509859d979b68653bdd22d68899f2fb",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition0_rank4_off": {
+              "bytes": 12322588,
+              "files": 4,
+              "rank_business_sha256": "3553117e2a21c38b1677eda151194caa42459cb8286f6d873137daaf747838a2",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition0_rank4_nvtx": {
+              "bytes": 77895885,
+              "files": 5,
+              "rank_business_sha256": "dab641550e59d90198ed2c09e2b7cce80070c89e12676e42def24f5f09b76da4",
+              "profile_bytes": 65568737
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition0_rank4_on_nvtx": {
+              "bytes": 85606340,
+              "files": 5,
+              "rank_business_sha256": "a903a1ed842f41f9e29b8711e34184d0200e1f930a00bc289e4ab793b94729c4",
+              "profile_bytes": 69778421
+            }
+          },
+          "logical_bytes": 191647968,
+          "regular_files": 18,
+          "profile_bytes": 135347158
+        },
+        {
+          "repetition": 1,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 595.227659,
+          "per_command_seconds": {
+            "off": 131.835364,
+            "on": 133.213507,
+            "nvtx": 168.742056,
+            "on_nvtx": 161.364007
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition1_rank4_off": {
+              "bytes": 12322586,
+              "files": 4,
+              "rank_business_sha256": "6eda5d6abf45d5b4742ea3a296f6ca9043bb843eb0bf17ce205e47c187fe6363",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition1_rank4_on": {
+              "bytes": 15823057,
+              "files": 4,
+              "rank_business_sha256": "b3273129c2f22e6fd851f6b6a740f4d43789b49ede0f9cc43f7e6c62d0cb6afb",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition1_rank4_nvtx": {
+              "bytes": 77885163,
+              "files": 5,
+              "rank_business_sha256": "3db97964aed67e5f5ee86a3358247c435cf44ad624635ff1e9d16a8ae9c9e181",
+              "profile_bytes": 65557955
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition1_rank4_on_nvtx": {
+              "bytes": 85688022,
+              "files": 5,
+              "rank_business_sha256": "17284ccce20ce082dd43078feaf959cb1aba0ced27fba90013f57412bb9b238c",
+              "profile_bytes": 69860268
+            }
+          },
+          "logical_bytes": 191718828,
+          "regular_files": 18,
+          "profile_bytes": 135418223
+        },
+        {
+          "repetition": 2,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 585.5053,
+          "per_command_seconds": {
+            "off": 132.25922,
+            "on": 131.048421,
+            "nvtx": 157.411489,
+            "on_nvtx": 164.723693
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition2_rank4_off": {
+              "bytes": 12322586,
+              "files": 4,
+              "rank_business_sha256": "4cab82fefb506e560642b66879b894905421b2f79f899d516fae695ad390a344",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition2_rank4_on": {
+              "bytes": 15823090,
+              "files": 4,
+              "rank_business_sha256": "44fbe004bffeef032031d27e00657bbece9c91839194ef5acb583cb8c530bfb5",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition2_rank4_nvtx": {
+              "bytes": 77937820,
+              "files": 5,
+              "rank_business_sha256": "f628f31d66a83c370bbf18f0761fe8a85dda974da8c9e0869203e4d9e1346da7",
+              "profile_bytes": 65610725
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_timing_20261120qwenformal3/rank4/repetition2_rank4_on_nvtx": {
+              "bytes": 85578522,
+              "files": 5,
+              "rank_business_sha256": "400877e9a1c75cbbe9f35ac0ec7bfcb49eaada196ec6f3301d4fac998de59dc2",
+              "profile_bytes": 69750862
+            }
+          },
+          "logical_bytes": 191662018,
+          "regular_files": 18,
+          "profile_bytes": 135361587
+        }
+      ],
+      "current_diagnostic_plan_sha256": "76277f12819bd8265a6a2ed9c078a551e4fb6ae6561bf831c2a0fb4cbff900b3"
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "plan_sha256": "c34ae47da81c625568dafff50433e6c882595cd96adb8f90cee1926b1016380e",
+      "owner_name": "exp-1120-125344-154884",
+      "owner_uid": "d659f57d-354b-4a01-91dc-fadae46f16c6",
+      "owner_path": "target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank1.json",
+      "owner_sha256": "0051992b04218dde0ceec58daf4330206157dd958df9379e03de4a0bdb763c28",
+      "business_path": "target_qwen_tensor_parallel_timing_business_20261120qwenformal3_rank1.json",
+      "business_sha256": "2a0367c0375c869aa3c0a3279a9f3af8612996fb3ebaee756a9237c2084bf38e",
+      "container_seconds_all_12_commands": 1966.0,
+      "resource_shape": [
+        1,
+        8,
+        128
+      ],
+      "periods": [
+        {
+          "repetition": 0,
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 665.739253,
+          "per_command_seconds": {
+            "on": 169.081102,
+            "off": 140.069423,
+            "nvtx": 173.506319,
+            "on_nvtx": 183.033677
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition0_rank1_on": {
+              "bytes": 40781005,
+              "files": 4,
+              "rank_business_sha256": "225071e5e6cfd6f5be8c5fbce2f6e0303d6efa821441373781a0830a80efa671",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition0_rank1_off": {
+              "bytes": 32975087,
+              "files": 4,
+              "rank_business_sha256": "c61f327c525646a3e973cd0850585bb7a5ab263640795835152dc5d0a862cc37",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition0_rank1_nvtx": {
+              "bytes": 110398175,
+              "files": 5,
+              "rank_business_sha256": "001bb2dacec0c699614432ec3a1c28796d34dc7a5032627194337bd246742785",
+              "profile_bytes": 77418517
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition0_rank1_on_nvtx": {
+              "bytes": 138840383,
+              "files": 5,
+              "rank_business_sha256": "f166e0445c4fdb0b2c756be2dd6b298e4a7bb4f803b4927aacbe21efc8adffe3",
+              "profile_bytes": 98054501
+            }
+          },
+          "logical_bytes": 322994650,
+          "regular_files": 18,
+          "profile_bytes": 175473018
+        },
+        {
+          "repetition": 1,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 650.609834,
+          "per_command_seconds": {
+            "off": 141.917227,
+            "on": 144.241492,
+            "nvtx": 171.016341,
+            "on_nvtx": 193.37028
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition1_rank1_off": {
+              "bytes": 32975089,
+              "files": 4,
+              "rank_business_sha256": "3e24b1038f0a781e6466bee9d5302892724548957e008f596e7fc5d42f9a7788",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition1_rank1_on": {
+              "bytes": 40780953,
+              "files": 4,
+              "rank_business_sha256": "9b7391b7597146e08795b3baac2424dfec34fe82a7d299cea9699689a0216a56",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition1_rank1_nvtx": {
+              "bytes": 110376181,
+              "files": 5,
+              "rank_business_sha256": "8e5b072670673ef236311dc6139ed37819fc3121e846a3a78c52909821d1df82",
+              "profile_bytes": 77396580
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition1_rank1_on_nvtx": {
+              "bytes": 138835888,
+              "files": 5,
+              "rank_business_sha256": "a977b86655677f1ab6ab780af530cc57ff6dd3d6ba5224504e4ed05c3046a013",
+              "profile_bytes": 98050010
+            }
+          },
+          "logical_bytes": 322968111,
+          "regular_files": 18,
+          "profile_bytes": 175446590
+        },
+        {
+          "repetition": 2,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 647.350805,
+          "per_command_seconds": {
+            "off": 139.926795,
+            "on": 147.792872,
+            "nvtx": 171.20492,
+            "on_nvtx": 188.364943
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition2_rank1_off": {
+              "bytes": 32975090,
+              "files": 4,
+              "rank_business_sha256": "d87797aedbb28517999339e1a120ddedcf1990d5caf2fd57080a1aea475c1e1c",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition2_rank1_on": {
+              "bytes": 40781115,
+              "files": 4,
+              "rank_business_sha256": "8ca9b2610326f65162f2eb15966e35df09e078f1d6ddb583f008df09c84a5675",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition2_rank1_nvtx": {
+              "bytes": 110378656,
+              "files": 5,
+              "rank_business_sha256": "c01fedc618cda1a72233004230ae0549c682e4332d24a0623b74263911720e71",
+              "profile_bytes": 77398994
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank1/repetition2_rank1_on_nvtx": {
+              "bytes": 138801524,
+              "files": 5,
+              "rank_business_sha256": "2feae4e6f563ef7e795560b72dcb8b6c1308fadc2cc774d086b49cdca4f45ea3",
+              "profile_bytes": 98015881
+            }
+          },
+          "logical_bytes": 322936385,
+          "regular_files": 18,
+          "profile_bytes": 175414875
+        }
+      ],
+      "current_diagnostic_plan_sha256": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8"
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "plan_sha256": "c34ae47da81c625568dafff50433e6c882595cd96adb8f90cee1926b1016380e",
+      "owner_name": "exp-1120-133402-934510",
+      "owner_uid": "353532c8-0881-46fa-8461-4530c93f8ea6",
+      "owner_path": "target_qwen_tensor_parallel_timing_submission_20261120qwenformal3_rank4.json",
+      "owner_sha256": "3df09e85c620901238c74d0ce49ae919fc8e32ca1330ec21bc8c8484e8aba24b",
+      "business_path": "target_qwen_tensor_parallel_timing_business_20261120qwenformal3_rank4.json",
+      "business_sha256": "07d851ac7d7674b77aa42669fa44a1ab2ff3077d696a1f295d71f96fcf1f4b53",
+      "container_seconds_all_12_commands": 1910.0,
+      "resource_shape": [
+        1,
+        8,
+        128
+      ],
+      "periods": [
+        {
+          "repetition": 0,
+          "modes": [
+            "on",
+            "off",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 645.990911,
+          "per_command_seconds": {
+            "on": 160.55688,
+            "off": 134.324733,
+            "nvtx": 164.886355,
+            "on_nvtx": 186.166211
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition0_rank4_on": {
+              "bytes": 41430302,
+              "files": 4,
+              "rank_business_sha256": "824ff467281c0771cf12e7864d0dc8a03c96ead25eb9b40d5cc8f226947a2cd0",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition0_rank4_off": {
+              "bytes": 33311527,
+              "files": 4,
+              "rank_business_sha256": "8e1e656d3ee9978a563884ecef7e7216b8000c6babc40948b614135cb562a8bc",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition0_rank4_nvtx": {
+              "bytes": 111206390,
+              "files": 5,
+              "rank_business_sha256": "e103376d424b8b3f93aa4c051abb0a990559f75fe919222c45cf1b5db7f76dc8",
+              "profile_bytes": 77890345
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition0_rank4_on_nvtx": {
+              "bytes": 141614450,
+              "files": 5,
+              "rank_business_sha256": "e509e10b247fb0a95fcc0e32b6ec071eb9702b08c84ebd8c300e832613900d88",
+              "profile_bytes": 100179542
+            }
+          },
+          "logical_bytes": 327562669,
+          "regular_files": 18,
+          "profile_bytes": 178069887
+        },
+        {
+          "repetition": 1,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 628.856014,
+          "per_command_seconds": {
+            "off": 133.739753,
+            "on": 145.021004,
+            "nvtx": 166.115548,
+            "on_nvtx": 183.915644
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition1_rank4_off": {
+              "bytes": 33311524,
+              "files": 4,
+              "rank_business_sha256": "28a7c717164323067e0336f5ef42e914f9128c89655fa896a5b3bcab1ffd82e4",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition1_rank4_on": {
+              "bytes": 41430300,
+              "files": 4,
+              "rank_business_sha256": "d68071cadc55fb3d6b632effb09949c862d9cf147efdf1e936941dd750a57d5a",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition1_rank4_nvtx": {
+              "bytes": 111249302,
+              "files": 5,
+              "rank_business_sha256": "72937b26a94d69ef1e3d445f262edf745caefb0ea4772f5cc6bbc435a05eb69c",
+              "profile_bytes": 77933261
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition1_rank4_on_nvtx": {
+              "bytes": 141599898,
+              "files": 5,
+              "rank_business_sha256": "b0d159054bfc1cf3fe4fdb667d9bc82eb50be85f4473920fa6874df40dc8f902",
+              "profile_bytes": 100164873
+            }
+          },
+          "logical_bytes": 327591024,
+          "regular_files": 18,
+          "profile_bytes": 178098134
+        },
+        {
+          "repetition": 2,
+          "modes": [
+            "off",
+            "on",
+            "nvtx",
+            "on_nvtx"
+          ],
+          "wall_seconds": 633.616352,
+          "per_command_seconds": {
+            "off": 134.700028,
+            "on": 145.878471,
+            "nvtx": 167.670544,
+            "on_nvtx": 185.318852
+          },
+          "directories": {
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition2_rank4_off": {
+              "bytes": 33311526,
+              "files": 4,
+              "rank_business_sha256": "f6f29c87ec72eecf5ec9efee76df049abd79f8975af8b13f577cb435984706f7",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition2_rank4_on": {
+              "bytes": 41430185,
+              "files": 4,
+              "rank_business_sha256": "1a508e84cbdc45f1e2bb3550dc709e19fc03e7decc9342a302797c342c5e6240",
+              "profile_bytes": 0
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition2_rank4_nvtx": {
+              "bytes": 111240041,
+              "files": 5,
+              "rank_business_sha256": "4b6f42a00f8e23335ca5a871e3772a6a87f78afe3cf96f8729c5cdaeaea50c65",
+              "profile_bytes": 77923995
+            },
+            "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_timing_20261120qwenformal3/rank4/repetition2_rank4_on_nvtx": {
+              "bytes": 141564978,
+              "files": 5,
+              "rank_business_sha256": "9373012f9dd36ed93037091ec4ed5f07f5f775db5f66b40d4522424212790902",
+              "profile_bytes": 100129982
+            }
+          },
+          "logical_bytes": 327546730,
+          "regular_files": 18,
+          "profile_bytes": 178053977
+        }
+      ],
+      "current_diagnostic_plan_sha256": "58f3303a074222f6c2979270fa8fd4125350793471d7fbfe4dc4f70f768378db"
+    }
+  ],
+  "current_runs": 0,
+  "budget_registered": false
+}

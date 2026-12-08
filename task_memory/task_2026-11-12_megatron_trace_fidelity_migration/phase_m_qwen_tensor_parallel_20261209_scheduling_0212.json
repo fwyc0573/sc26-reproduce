@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-08T18:12:53.195702+00:00",
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "job": "exp-1209-015010-736382",
+  "phase": "Starting",
+  "replicas": [
+    {
+      "uid": "05caf1e2-094a-4e0a-80b1-e5ad938a486d",
+      "phase": "Starting",
+      "node": null
+    }
+  ],
+  "events": [
+    {
+      "last_timestamp": "2026-12-08 18:07:55+00:00",
+      "event_time": "",
+      "reason": "FailedScheduling",
+      "message": "0/4631 nodes are available: coscheduling prefilter resource gap: map[] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[] member gap 1, coscheduling: podGroup shai-core/exp-1209-015010-736382-default gets rejected due to Pod exp-1209-015010-736382-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+      "count": "",
+      "object_uid": "00c142c3-2a05-495f-877d-a90fdebfde47"
+    },
+    {
+      "last_timestamp": "2026-12-08 18:07:55+00:00",
+      "event_time": "",
+      "reason": "FailedScheduling",
+      "message": "0/4631 nodes are available: coscheduling prefilter resource gap: map[] member gap 1. co-scheduling post filter, coscheduling prefilter resource gap: map[] member gap 1, coscheduling: podGroup shai-core/exp-1209-015010-736382-default gets rejected due to Pod exp-1209-015010-736382-cfcd2084 is unschedulable even after PostFilter, assigned 0.",
+      "count": "",
+      "object_uid": "05caf1e2-094a-4e0a-80b1-e5ad938a486d"
+    }
+  ]
+}

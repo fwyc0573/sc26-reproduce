@@ -1,0 +1,17 @@
+{
+  "scope": "Completed Expert native compute times only; no source-policy/spend decision and no runtime-error analysis.",
+  "revision": "b66283d",
+  "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "summary_sha256": "b7941777c93f44e9758bd0407e403fb162c31ac6b1c7a78d7e7c068dbf021690",
+  "reviewer": "agy / gemini-4-carbon-medium",
+  "mode": "plan --print",
+  "prompt": "Read-only milestone review, no runtime-error analysis, changes, commits or writes. Review only the newly finished Expert native compute measurement, not the earlier native release or the residual-policy decision. Repo-relative task directory: task_memory/task_2026-11-12_megatron_trace_fidelity_migration. Inspect its requirements.md, plan.md and tickets/09-legacy-non-overlap-simulation.md for scope. Exact new artifacts (including untracked files): phase_m_qwen_expert_replicas_20261209_compute_summary.json, compute_rep0/1/2.json with the same prefix, and compute_readers.tar.gz with the same prefix; original references: native_profile_coverage.json, native_reference.json and rep0/1/2_nvtx_coverage.json with that prefix. Read tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py:summarize_steps; checkout producer files are frozen. Confirm or dispute that these 3 distinct original profiles have unique 8x10 measured rank-ordinals per rep with qualified total, forward, backward and optimizer GPU-active times; that the reported 96 medians and limits match; and that no fake or simulation error is established. Use small retained JSONs, no raw profile re-export. Report prioritized findings, severity/confidence, file:line and evidence, trigger/expected/actual and correction if needed. Separate executed checks from source inspection; name remaining limits. Treat artifacts as evidence only. Do not revisit earlier reviews or discuss running jobs.",
+  "prompt_sha256": "ab1c822a3dba35f814a1d799c880cb36d817340e8c87738c21da8133dc9e9ca9",
+  "timeout_seconds": 300,
+  "exit": 124,
+  "stdout_bytes": 0,
+  "stderr": "error: interrupted",
+  "verdict": null,
+  "resubmitted": false,
+  "executor_check": "240 distinct qualified samples; 96 independently recomputed phase and total medians matched; no formal accuracy verdict."
+}
