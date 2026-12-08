@@ -1,0 +1,95 @@
+{
+  "at": "2026-12-08T16:17:46.024605+00:00",
+  "name": "exp-1209-001631-307313",
+  "uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+  "replica": "exp-1209-001631-307313-cfcd2084",
+  "replica_uid": "7d7aab3b-83bb-4393-8c00-a44b21603db1",
+  "node": "gpu-h800-0204.host.platform.shaipower.com",
+  "phase": "Running",
+  "replica_phase": "Running",
+  "container_started_at": "2026-12-08T16:17:16Z",
+  "restarts": 0,
+  "group": "codesign",
+  "creator": "i-fengyicheng",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "resources": {
+    "limits": {
+      "cpu": "32",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "4"
+    },
+    "requests": {
+      "cpu": "32",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "4"
+    }
+  },
+  "actual_locked_admission": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 4,
+    "aggregate_task_gpu": 4,
+    "blockers": []
+  },
+  "staged_ceiling": {
+    "gpu": 4,
+    "cpu": 32,
+    "memory_mi": 256000,
+    "minutes_from_first_running": 45,
+    "gpu_minutes": 180,
+    "cpu_core_minutes": 1440,
+    "storage_bytes": 603442905088,
+    "attempts": [
+      0
+    ]
+  },
+  "approval_sha256": "eef80c32775a7d7375f0111df6a2212b70864f559354fa790429c1e83b7904b3",
+  "plan_sha256": "a662cf99a43dca9fe4c6f3a9001b16a93958f4a3e02173cde2bd97076cfb76b7",
+  "plan_raw_sha256": "d1ae4f728ebeb11cbab47f6291efe47c3c732f7b7677da59d8ebe6e3b2943f6a",
+  "source_count": 1832,
+  "monitor_storage": {
+    "total": 6601,
+    "files": 2,
+    "absent": false
+  },
+  "monitor_sample_at": "2026-12-08T16:17:33.391220+00:00",
+  "output": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1",
+  "formal_timing_asserted": false,
+  "terminal_asserted": false,
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-5b573862-a1ea-714b-f4e3-62b9a6d299aa)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-dd22dba4-1d74-e0db-6183-78dda6a64dd4)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-02b5903e-dee5-e41d-d348-99fc53e2e52e)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-21a61579-2e85-95a2-d1ff-ee615b79defb)"
+  ],
+  "worker_node": "gpu-h800-0204.host.platform.shaipower.com",
+  "worker_cpu_arguments_sha256": "f0d162178b1d87b031947df3b57245ed2efd1c96ebaf481e61755fafe8a18e9b",
+  "worker_saw_registered_command": true,
+  "worker_observation_at": "2026-12-08T16:18:17.061761+00:00",
+  "worker_completion_at_observation": false,
+  "qwen_original_jobs": [
+    {
+      "at": "2026-12-08T16:13:48.172126+00:00",
+      "case": "expert_replicas",
+      "name": "exp-1208-225012-539869",
+      "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0123.host.platform.shaipower.com"
+    },
+    {
+      "at": "2026-12-08T16:13:48.399874+00:00",
+      "case": "tensor_parallel",
+      "name": "exp-1208-225011-939566",
+      "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0128.host.platform.basemind.com"
+    }
+  ],
+  "cpu_qualification_continuation": "One 0 GPU/16 CPU/64000 MiB qualification of this marker can start only after independent platform, owner, four original rank report SHA, 60 steps, snapshot metadata and full-directory checks; real SDK dry-run and absent local/cloud destinations still required. Source-bound local readiness can run in parallel. No replacement.",
+  "historical_verifier_control_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "frozen_source_commit": "491fe7887dd9298f85e2c26d49cbe99d84bb384b"
+}

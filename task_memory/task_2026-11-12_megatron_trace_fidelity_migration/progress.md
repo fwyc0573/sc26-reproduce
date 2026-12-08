@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the original GPU start, locked admission and worker H800 readback. |
 | 2026-12-09 | Recorded the same-workload one-attempt Dense spending decision. |
 | 2026-12-09 | Verified isolated Dense operand preparation, publication and spending preflight. |
 | 2026-12-08 | Tested formal source intake and qualified current native arguments on all four Dense ranks. |
@@ -11025,3 +11026,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 Ticket 09: current Dense operand source `20261208densecurrent1` passed all four native argument preparations (1,661 sources). Verified the 1,832-source plan and real SDK mount/resources, the original release-to-qualification digest contract and old-input refusals. Qwen stays on its original checkout. See `test_report_2026-12-09_dense_operand_capture.md`.
 
 09: Registered exactly one `20261208densecurrent1` Dense capture, 4 H800, 45 min and 562 GiB maximum. Spend is priced from the same-workload original, not from timing or profile costs. See the 2026-12-09 Dense capture report for review, source and registration evidence.
+
+09: Dense current operand recorder `exp-1209-001631-307313` / `f3e7ce02-677d-4acc-8047-77a1a6697695` is Running on `gpu-h800-0204`, with 4 H800 seen in the worker, 0 restarts, 0+4/8 under the admission lock. The worker opened the frozen 1,661-source CPU argument report. Watch the original owner; independently verify four original rank reports and 60 steps before the separately staged CPU validation. Qwen 0-GPU owners were Running with original UIDs and zero restarts at 00:13 HKT. No new timing or qualification result.
