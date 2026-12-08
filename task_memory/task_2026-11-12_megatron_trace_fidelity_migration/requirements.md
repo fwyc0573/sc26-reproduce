@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the single Dense rank-zero fit after the original TP native release. |
 | 2026-12-09 | Bound the TP native measurement to the released CPU inputs and available eight GPUs. |
 | 2026-12-09 | Bound the one-attempt Qwen Expert native measurement to its qualified inputs. |
 | 2026-12-09 | Recorded the source-bound 4-H800 Dense capture under the existing comparable decision. |
@@ -1162,3 +1163,9 @@ Apply the standing comparable decision only to Expert `20261208archive1native`, 
 > 继续，类似的预算都批准
 
 Apply the comparable spending authorization to the source-bound TP plan `5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a` and original CPU qualification `3bdc35c2-1500-45de-8394-08069be74fce` after verified Expert release and a fresh locked 0+8/8. One attempt: 8 H800/codesign, 64 CPU, 256000 MiB, first observed Running +55 minutes, 440 GPU-min, 3,520 CPU-core-min, 8 GiB whole-directory. No replacement or numerical timing verdict.
+
+## [Original Request] Qualified Dense rank-zero fit — 2026-12-09
+
+> 继续，类似的预算都批准
+
+Original TP native reference `00c142c3-2a05-495f-877d-a90fdebfde47` released. Apply the standing comparable decision to `20261209densefit1` rank 0, `on` and `on_nvtx`, attempt zero: 1 H800/codesign, 8 CPU, 128000 MiB, 45 minutes from first observed Running, 45 GPU-min, 360 CPU-core-min, 64 MiB including shared output. No replacement. Peers need independent rank-zero terminal and seven original files. Formal repetitions remain closed.
