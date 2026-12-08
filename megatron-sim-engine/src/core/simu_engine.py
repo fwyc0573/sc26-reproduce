@@ -139,6 +139,14 @@ class ExpandedDDPWait(NamedTuple):
     captured_duration_ms: float  # used only for trace-relative launch offsets
     prefix_duration_ms: float    # local interval up to the first post-DDP collective
 
+    @classmethod
+    def from_children(cls, captured_duration, children):
+        # The leading compute segment belongs to the wait; the remaining segments follow it.
+        prefix = children.pop(0).duration if children[0].op_kind == 'comp' else 0.
+        for child in children:
+            child.is_ddp_finalize_child = True
+        return cls(float(captured_duration), prefix)
+
 
 class Operation:
     def __init__(self, name="", duration=-1, buffer_id=-1, step_id=-1, batch_id=-1, wrank_id=-1, stage_id=-1, mg_state=None, op_kind=None, \
@@ -1440,31 +1448,17 @@ class TimelinesManager:
             if trigger_operation is None:
                 raise unconsumed_ddp_bucket(timeline.wrank_id, operation, f'unresolved trigger_cmd_uid={trigger_cmd_uid}')
 
-            trigger_recorded_start_ms = self._get_profile_recorded_start_ms(trigger_operation)
-            if trigger_recorded_start_ms is None:
-                raise ValueError(
-                    f'Trigger operation {trigger_cmd_uid} is missing trace start metadata for ddp_grad_comm replay'
-                )
-
-            launch_timestamp_ms = trace_metadata.get('launch_timestamp_ms', None)
-            if launch_timestamp_ms is None:
-                raise ValueError('ddp_grad_comm overlay record is missing launch_timestamp_ms')
-
-            launch_offset_ms = round(float(launch_timestamp_ms) - float(trigger_recorded_start_ms), 2)
-            if launch_offset_ms < -0.05:
-                raise ValueError(
-                    f'ddp_grad_comm overlay record {operation.name_with_id} has negative launch offset {launch_offset_ms}'
-                )
-            trigger_duration = self._ddp_trigger_duration(trigger_operation)
-            if trigger_duration is None:
-                raise ValueError(f'Trigger operation {trigger_cmd_uid} is missing duration')
-            if launch_offset_ms - float(trigger_duration) > 0.05:
-                raise ValueError(
-                    f'ddp_grad_comm overlay record {operation.name_with_id} launches outside trigger duration: '
-                    f'offset={launch_offset_ms}, trigger_duration={trigger_duration}'
-                )
-
-            launch_time = round(float(trigger_operation.join_time) + launch_offset_ms, 2)
+            offset = trace_metadata.get('compute_launch_offset_ms')
+            # The scheduled parent can be a zero-duration anchor with expanded children.
+            # The prefix was measured against the inclusive, captured parent duration.
+            captured = trigger_operation.trace_metadata.get('duration')
+            if (type(offset) not in (int, float) or not math.isfinite(offset)
+                    or type(captured) not in (int, float) or not math.isfinite(captured)
+                    or not 0 <= offset <= captured):
+                raise unconsumed_ddp_bucket(timeline.wrank_id, operation,
+                    f'invalid compute_launch_offset_ms={offset} for trigger_cmd_uid={trigger_cmd_uid} '
+                    f'with captured duration={captured}')
+            launch_time = round(trigger_operation.join_time + offset, 2)
             async_available_time = float(self.async_ddp_comm_available_by_rank.get(timeline.wrank_id, 0.0))
             join_time = max(async_available_time, launch_time)
             predicted_duration = round(self._predict_profile_overlap_comm_duration(operation), 2)
@@ -1555,7 +1549,12 @@ class TimelinesManager:
             timeline: IndividualTimeline = self.stages_timeline_process_dict[wrank_id]
             operations_list = list(timeline.waiting_queue)
             comp_available_time = 0.0
-            async_ddp_comm_available_time = 0.0
+            # Scaling-mode captures use replay-excluded CMD durations throughout the rank.
+            # Mixing their host end times back in would charge replay I/O to the next CMD.
+            metadata_clock = {op.trace_metadata['metadata_only'] for op in operations_list
+                              if self._is_trace_driven_ddp_overlap_comm(op)} == {True}
+            self_launches = {}
+            self.async_ddp_comm_available_by_rank[wrank_id] = 0.0
 
             for operation in operations_list:
                 if self._should_filter_single_gpu_comm(operation):
@@ -1568,42 +1567,40 @@ class TimelinesManager:
                 op_semantics = getattr(operation, 'op_semantics', None)
 
                 if operation.op_kind == 'comm' and trace_event_type == 'ddp_grad_comm':
-                    if self.slowdown_enabled:
-                        self._add_trace_driven_async_ddp_overlap_comm(timeline, operation)
-                        async_ddp_comm_available_time = max(
-                            async_ddp_comm_available_time,
-                            float(self.async_ddp_comm_available_by_rank.get(timeline.wrank_id, 0.0)),
-                        )
+                    metadata_only = trace_metadata.get('metadata_only', False)
+                    if metadata_only or self.slowdown_enabled:
+                        trigger = trace_metadata.get('trigger_cmd_uid')
+                        if (not self.slowdown_enabled and metadata_only and trigger is not None
+                                and trigger == trace_metadata.get('wait_cmd_uid')):
+                            # Raw capture emits these buckets before the triggering wait CMD.
+                            self_launches.setdefault(trigger, []).append(operation)
+                        else:
+                            self._add_trace_driven_async_ddp_overlap_comm(timeline, operation)
                         continue
 
                     launch_time = self._get_profile_recorded_start_ms(operation)
-                    metadata_only = bool(trace_metadata.get('metadata_only', False))
-                    if metadata_only:
-                        join_time = max(launch_time, async_ddp_comm_available_time)
-                        finish_time = join_time + self._predict_profile_overlap_comm_duration(operation)
-                    else:
-                        completion_observed_timestamp_ms = trace_metadata.get('completion_observed_timestamp_ms', None)
-                        if completion_observed_timestamp_ms is None:
-                            raise ValueError('Actual ddp_grad_comm is missing completion_observed_timestamp_ms')
-                        finish_time = float(completion_observed_timestamp_ms)
-                        recorded_duration = getattr(operation, 'duration', None)
-                        if recorded_duration is None:
-                            recorded_duration = finish_time - launch_time
-                        if recorded_duration <= 0:
-                            raise ValueError(
-                                f'Invalid ddp_grad_comm duration={recorded_duration} for comm {operation.name_with_id}'
-                            )
-                        desired_start_time = finish_time - float(recorded_duration)
-                        join_time = max(launch_time, desired_start_time, async_ddp_comm_available_time)
-                        expected_finish_time = round(join_time + float(recorded_duration), 2)
-                        if abs(expected_finish_time - finish_time) > 0.05:
-                            raise ValueError(
-                                'Inconsistent actual ddp_grad_comm timing under same-rank serialization: '
-                                f'launch={launch_time}, desired_start={desired_start_time}, '
-                                f'async_ddp_comm_available={async_ddp_comm_available_time}, duration={recorded_duration}, '
-                                f'observed_finish={finish_time}, expected_finish={expected_finish_time}'
-                            )
-                        finish_time = expected_finish_time
+                    completion_observed_timestamp_ms = trace_metadata.get('completion_observed_timestamp_ms', None)
+                    if completion_observed_timestamp_ms is None:
+                        raise ValueError('Actual ddp_grad_comm is missing completion_observed_timestamp_ms')
+                    finish_time = float(completion_observed_timestamp_ms)
+                    recorded_duration = getattr(operation, 'duration', None)
+                    if recorded_duration is None:
+                        recorded_duration = finish_time - launch_time
+                    if recorded_duration <= 0:
+                        raise ValueError(
+                            f'Invalid ddp_grad_comm duration={recorded_duration} for comm {operation.name_with_id}'
+                        )
+                    desired_start_time = finish_time - float(recorded_duration)
+                    join_time = max(launch_time, desired_start_time, self.async_ddp_comm_available_by_rank[wrank_id])
+                    expected_finish_time = round(join_time + float(recorded_duration), 2)
+                    if abs(expected_finish_time - finish_time) > 0.05:
+                        raise ValueError(
+                            'Inconsistent actual ddp_grad_comm timing under same-rank serialization: '
+                            f'launch={launch_time}, desired_start={desired_start_time}, '
+                            f'async_ddp_comm_available={self.async_ddp_comm_available_by_rank[wrank_id]}, duration={recorded_duration}, '
+                            f'observed_finish={finish_time}, expected_finish={expected_finish_time}'
+                        )
+                    finish_time = expected_finish_time
 
                     operation.comm_set_join_time(join_time)
                     operation.duration = round(finish_time - join_time, 2)
@@ -1612,69 +1609,31 @@ class TimelinesManager:
                     operation.comm_set_waiting_acc_time(0, timeline._get_last_op_waiting_acc(True))
                     timeline.comm_timeline.append(operation)
                     timeline.final_merge_timeline.append(operation)
-                    async_ddp_comm_available_time = max(async_ddp_comm_available_time, operation.finish_time)
+                    self.async_ddp_comm_available_by_rank[wrank_id] = operation.finish_time
 
                     self._register_ddp_bucket_finish(timeline, operation)
                     continue
 
                 if operation.op_kind == 'comp' and is_ddp_overlap_wait_operation(operation):
-                    if self.slowdown_enabled:
-                        current_format_operantion_name = self._get_format_operation_name(
-                            wrank_id=timeline.wrank_id,
-                            operation=operation,
-                            batch_id=operation.batch_id,
-                            description=operation.description,
-                        )
-                        join_time = comp_available_time
-                        if op_semantics == 'wait_flush_only':
-                            recorded_wait_start = self._get_profile_recorded_start_ms(operation)
-                            if recorded_wait_start is not None:
-                                join_time = max(join_time, recorded_wait_start)
-                        self._add_trace_driven_ddp_overlap_wait(
-                            timeline, operation, join_time, current_format_operantion_name
-                        )
+                    operation.self_launched_ddp_overlay = self_launches.pop(operation.cmd_uid, [])
+                    join_time = comp_available_time
+                    if not metadata_clock and op_semantics == 'wait_flush_only':
+                        recorded_start = self._get_profile_recorded_start_ms(operation)
+                        if recorded_start is not None:
+                            join_time = max(join_time, recorded_start)
+                    if metadata_clock or self.slowdown_enabled or op_semantics == 'metadata_placeholder':
+                        name = self._get_format_operation_name(wrank_id=wrank_id, operation=operation,
+                            batch_id=operation.batch_id, description=operation.description)
+                        self._add_trace_driven_ddp_overlap_wait(timeline, operation, join_time, name)
                         comp_available_time = operation.finish_time
                         continue
 
+                    self._replay_self_launched_ddp_overlap_comm(timeline, operation, join_time)
                     paired_finish_times = self._consume_pending_ddp_overlap_finish_times(timeline, operation.cmd_uid)
-
-                    join_time = comp_available_time
-                    if op_semantics == 'wait_flush_only':
-                        recorded_wait_start = self._get_profile_recorded_start_ms(operation)
-                        if recorded_wait_start is not None:
-                            join_time = max(join_time, recorded_wait_start)
                     if operation.expanded_ddp_wait is not None:
                         finish_time = max(max(paired_finish_times), join_time + operation.expanded_ddp_wait.prefix_duration_ms)
-                    elif op_semantics == 'wait_flush_only':
-                        finish_time = max(max(paired_finish_times), float(operation.end_timestamp))
                     else:
-                        explicit_base_duration_ms = trace_metadata.get('finalize_base_duration_ms', None)
-                        inferred_base_duration_ms = trace_metadata.get('inferred_base_duration_ms', None)
-                        base_duration = getattr(operation, 'duration', 0.0)
-                        if base_duration is None:
-                            base_duration = 0.0
-                        base_duration = float(base_duration)
-                        if explicit_base_duration_ms is not None:
-                            explicit_base_duration_ms = float(explicit_base_duration_ms)
-                            if explicit_base_duration_ms < 0:
-                                raise ValueError(
-                                    f'dp_allreduce wait op {operation.cmd_uid} has invalid explicit base duration {explicit_base_duration_ms}'
-                                )
-                            base_duration = explicit_base_duration_ms
-                        elif inferred_base_duration_ms is not None:
-                            inferred_base_duration_ms = float(inferred_base_duration_ms)
-                            if inferred_base_duration_ms < 0:
-                                raise ValueError(
-                                    f'dp_allreduce wait op {operation.cmd_uid} has invalid inferred base duration {inferred_base_duration_ms}'
-                                )
-                            base_duration = max(base_duration, inferred_base_duration_ms)
-                        if base_duration < 0:
-                            raise ValueError(
-                                f'dp_allreduce wait op {operation.cmd_uid} has invalid base duration {base_duration}'
-                            )
-                        baseline_finish_time = float(join_time) + base_duration
-                        finish_time = max(baseline_finish_time, max(paired_finish_times))
-
+                        finish_time = max(join_time, max(paired_finish_times), float(operation.end_timestamp))
                     operation.duration = round(finish_time - join_time, 2)
                     operation.hidden_duration = operation.duration
                     operation.comp_set_join_finish_waiting_acc_time(join_time, 0)
@@ -1685,7 +1644,7 @@ class TimelinesManager:
                     continue
 
                 if operation.op_kind == 'comp':
-                    join_time = self._get_profile_recorded_start_ms(operation)
+                    join_time = None if metadata_clock else self._get_profile_recorded_start_ms(operation)
                     if join_time is None:
                         join_time = comp_available_time
                     join_time = max(comp_available_time, join_time)
@@ -1711,7 +1670,7 @@ class TimelinesManager:
                     self._record_completed_cmd_operation(operation)
                     continue
 
-                join_time = self._get_profile_recorded_start_ms(operation)
+                join_time = comp_available_time if metadata_clock else self._get_profile_recorded_start_ms(operation)
                 if join_time is None:
                     _, last_comm_operation = timeline._get_last_operation_time_and_op([timeline.comm_timeline])
                     if last_comm_operation is None or last_comm_operation.finish_time is None:
@@ -1720,13 +1679,14 @@ class TimelinesManager:
                         join_time = float(last_comm_operation.finish_time)
                 if operation.pre_op is not None:
                     join_time = max(join_time, operation.pre_op.finish_time)
+                if metadata_clock and operation.is_ddp_finalize_child:
+                    self._calculate_comm_duration([operation])
                 operation.hidden_duration = operation.duration
                 operation.comm_set_join_time(join_time)
                 operation.comm_set_waiting_finish_time(0)
                 operation.comm_set_waiting_acc_time(0, timeline._get_last_op_waiting_acc(True))
                 timeline.comm_timeline.append(operation)
                 timeline.final_merge_timeline.append(operation)
-                async_ddp_comm_available_time = operation.finish_time
                 self._record_completed_cmd_operation(operation)
         # self._handle_final_package_operation()
 
@@ -4218,7 +4178,9 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                                     sub_operations_str = kwargs.get('sub_operations', '[]')
                                     sub_ops_list = extract_sub_operations(sub_operations_str_list=sub_operations_str,pt_start_time=start_time,\
                                                                         pt_end_time=timestamp,pt_duration=duration,wrank_id=wrank_id,is_muti_gpus_trace=True,
-                                                                        rank_instance=rank, parent_name=cmd_name, children=children)
+                                                                        rank_instance=rank, parent_name=cmd_name, children=children,
+                                                                        timed_at_launch=(cmd_name == 'dp_allreduce' and
+                                                                            op_semantics in DDP_OVERLAP_WAIT_SEMANTICS))
                             # if mpu.tp_size > 1:
                             #     # 只有TP情况下muti-gpus trace文件中包含sub_operations记录,否则读取的是scheduling plan
                             #     start_time = timestamp - float(duration)
@@ -4453,7 +4415,11 @@ def process_mg_files(my_filepath, rank_instances_dict, running_mode, torch_graph
                             if _cmd_has_parallel_suboperations(cmd_name, mpu, kwargs.get('sub_operations')):
                                 if (running_mode == MODE_PROFILE or (running_mode == MODE_SIMULATE and is_trace)) and sub_ops_list is not None:
                                     sub_operation_list = add_sub_op_prop(operation, sub_ops_list)
-                                    if operation.op_kind == "comm":
+                                    if (running_mode == MODE_PROFILE and is_ddp_overlap_wait_operation(operation)
+                                            and sub_operation_list):
+                                        operation.expanded_ddp_wait = ExpandedDDPWait.from_children(duration, sub_operation_list)
+                                        operation.duration = 0.0
+                                    elif operation.op_kind == "comm":
                                         operation.op_kind = "comp"
                                         operation.duration = 0.0
                                     else:
@@ -5167,11 +5133,8 @@ def add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict, operation, 
             if running_mode == MODE_SIMULATE and is_ddp_overlap_wait_operation(operation):
                 # Expanded segments already partition the inclusive finalize base.
                 # Only the prefix up to the first collective can overlap DDP.
-                prefix = sub_ops_list_copy.pop(0).duration if sub_ops_list_copy[0].op_kind == 'comp' else 0.
                 captured_duration = operation.trace_metadata.get('duration', operation_duration)
-                operation.expanded_ddp_wait = ExpandedDDPWait(float(captured_duration), prefix)
-                for child in sub_ops_list_copy:
-                    child.is_ddp_finalize_child = True
+                operation.expanded_ddp_wait = ExpandedDDPWait.from_children(captured_duration, sub_ops_list_copy)
         else:
             if profile_op_data is not None:
                 if isinstance(profile_op_data, dict):

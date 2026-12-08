@@ -44,6 +44,36 @@ def bucket_transport(torch, process_group):
                            waits=waits, clock=clock)
 
 
+@contextmanager
+def bucket_cuda_clock(torch, clock, ready_waits):
+    """Model one compute stream; elapsed_time is readable only after CMD synchronization."""
+    compute = SimpleNamespace(wait_event=lambda event: ready_waits.append(event))
+    state = SimpleNamespace(recorded=0, completed=0, syncs=0)
+
+    class Event:
+        def __init__(self, enable_timing):
+            assert enable_timing
+
+        def record(self, stream=None):
+            assert stream is compute
+            state.recorded += 1
+            self.ordinal = state.recorded
+            # Deliberately different from the host clock used by the transport.
+            self.ms = clock["seconds"] * 500
+
+        def elapsed_time(self, stop):
+            assert max(self.ordinal, stop.ordinal) <= state.completed
+            return stop.ms - self.ms
+
+    def synchronize():
+        state.completed = state.recorded
+        state.syncs += 1
+
+    with patch.object(torch.cuda, "Event", Event), patch.object(torch.cuda, "synchronize", synchronize), \
+            patch.object(torch.cuda, "current_stream", lambda: compute):
+        yield state
+
+
 def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, timing_mode="on"):
     """Run pinned readiness/start/finish/reset methods across the first-batch seam.
 
@@ -60,18 +90,13 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
     config = config_type(overlap_grad_reduce=True, use_distributed_optimizer=False)
     bucket_group = buffers._ParamAndGradBucketGroup(buckets, config, group, 2)
 
-    class Command(cmd.CMD):
-        def __init__(self, **kwargs):
-            super().__init__(use_cuda=False, **kwargs)
-
-    meter = capture.CoarseCapture(Command, 0, timing_mode)
+    meter = capture.CoarseCapture(cmd.CMD, 0, timing_mode)
     meter.record_overlap_events = timing_mode == "off"
     meter.rank, meter.stage = 0, 0
+    meter.cmd_args.trace_ddp_grad_overlap = True
     rows = []
     with ExitStack() as stack:
-        stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
-        stack.enter_context(patch.object(torch.cuda, "current_stream",
-            lambda: SimpleNamespace(wait_event=lambda event: None)))
+        device = stack.enter_context(bucket_cuda_clock(torch, transport.clock, []))
         stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 0))
         stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda candidate: [0, 1]))
         stack.enter_context(patch.object(torch.distributed, "all_reduce", transport.all_reduce))
@@ -85,8 +110,14 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
             meter.current = {"ordinal": ordinal, "commands": []}
             assert bucket_group.is_first_batch == (ordinal == 0)
             with meter.operation("backward_step", "backward"):
+                if ordinal:
+                    with cmd.CMD.replay_io_range(meter.cmd_args):
+                        clock["seconds"] += 1.
                 for parameter in parameters:
                     bucket_group.register_grad_ready(parameter)
+                if ordinal:
+                    with cmd.CMD.replay_io_range(meter.cmd_args):
+                        clock["seconds"] += 2.
             assert len(calls) == ordinal * 2 + (0 if ordinal == 0 else 2)
             with meter.operation("dp_allreduce", "finalize"):
                 clock["seconds"] += 0.001
@@ -95,7 +126,19 @@ def check_first_and_later_batches(torch, buffers, config_type, capture, cmd, tim
                 bucket_group.finish_grad_sync()  # Idempotent: no duplicate events.
             events = meter.current["gradient_bucket_events"]
             assert len(events) == 2
-            for event in events:
+            assert device.syncs == (2 * (ordinal + 1) if timing_mode == "on" else 0)
+            raw = [line for line in meter.traces[0] if ":ddp_grad_comm(" in line][-len(events):]
+            if timing_mode == "on":
+                expected_offsets = [.5, 1.] if ordinal == 0 else [0., .5]
+                assert [event["compute_launch_offset_ms"] for event in events] == expected_offsets
+            for event, line in zip(events, raw, strict=True):
+                assert f"comm_uid={event['comm_uid']}," in line
+                if timing_mode == "on":
+                    offset = event['compute_launch_offset_ms']
+                    assert f"compute_launch_offset_ms={offset}," in line
+                    assert meter.traces[0][-1] == meter.current["commands"][-1]["trace"]
+                else:
+                    assert "compute_launch_offset_ms" not in event and "compute_launch_offset_ms" not in line
                 assert event["status"] == "completed"
                 assert event["timing_domain"] == "actual" and event["metadata_only"] is False
                 assert event["completion_source"] == "work_future_callback"
@@ -145,11 +188,7 @@ def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timi
     config = config_type(overlap_grad_reduce=True, use_distributed_optimizer=False)
     bucket_group = buffers._ParamAndGradBucketGroup([bucket], config, group, 2)
 
-    class Command(cmd.CMD):
-        def __init__(self, **kwargs):
-            super().__init__(use_cuda=False, **kwargs)
-
-    meter = capture.CoarseCapture(Command, 0, timing_mode)
+    meter = capture.CoarseCapture(cmd.CMD, 0, timing_mode)
     meter.record_overlap_events = timing_mode == "off"
     meter.rank, meter.stage = 2, 1
 
@@ -169,9 +208,7 @@ def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timi
     model = [SimpleNamespace(ddp_config=config)]
     rows = []
     with ExitStack() as stack:
-        stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
-        stack.enter_context(patch.object(torch.cuda, "current_stream",
-            lambda: SimpleNamespace(wait_event=lambda event: None)))
+        device = stack.enter_context(bucket_cuda_clock(torch, transport.clock, []))
         stack.enter_context(patch.object(torch.distributed, "get_rank", lambda: 2))
         stack.enter_context(patch.object(torch.distributed, "get_process_group_ranks", lambda candidate: [2, 3]))
         stack.enter_context(patch.object(torch.distributed, "all_reduce", transport.all_reduce))
@@ -187,13 +224,13 @@ def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timi
             meter.current = {"ordinal": ordinal, "commands": [], "gradient_bucket_events": []}
             assert bucket_group.is_first_batch
             bucket_group.is_last_microbatch = False  # disable_grad_sync() holds the whole backward
-            with meter.operation("backward_step", "backward"):
-                for parameter in parameters:
-                    bucket_group.register_grad_ready(parameter)
-            assert len(transport.calls) == ordinal  # the backward dispatched nothing
-            bucket_group.is_last_microbatch = True  # enable_grad_sync() in the bubble
-            assert cmd.CMD.get_current_cmd() is None and meter.active_command is None
             with meter.reduction_phase(schedule, model):
+                with meter.operation("backward_step", "backward"):
+                    for parameter in parameters:
+                        bucket_group.register_grad_ready(parameter)
+                assert len(transport.calls) == ordinal  # the backward dispatched nothing
+                bucket_group.is_last_microbatch = True  # enable_grad_sync() in the bubble
+                assert cmd.CMD.get_current_cmd() is None and meter.active_command is None
                 schedule.grad_sync_func(parameters)
                 assert len(transport.calls) == ordinal + 1
                 schedule.finalize_model_grads_func([object()])
@@ -205,6 +242,8 @@ def check_pipeline_bubble_launch(torch, buffers, config_type, capture, cmd, timi
             assert event["timing_domain"] == "actual" and event["metadata_only"] is False
             assert event["param_count"] == 3 and event["bucket_numel"] == 12
             assert event["group_ranks"] == [2, 3] and event["launch_source"] == "target_start_grad_sync"
+            assert device.syncs == (2 * (ordinal + 1) if timing_mode == "on" else 0)
+            assert ("compute_launch_offset_ms" in event) == (timing_mode == "on")
             # One command covers the bubble launch and the finalize wait, so the launch references a
             # command the released stream really contains. Q6 and the simulator both resolve the
             # bucket's trigger against emitted commands and refuse a dangling or duplicated one.
@@ -432,14 +471,17 @@ def main():
                     config = DistributedDataParallelConfig(overlap_grad_reduce=overlap,
                         use_distributed_optimizer=False, average_in_collective=average)
                     bucket_group = buffers._ParamAndGradBucketGroup(buckets, config, group, len(members))
-                    meter = capture.CoarseCapture(Command, 0, 'on')
+                    meter = capture.CoarseCapture(cmd.CMD if overlap else Command, 0, 'on')
                     meter.rank, meter.stage = 0, 0
                     meter.current = {'ordinal': 0, 'commands': []}
+                    meter.cmd_args.trace_ddp_grad_overlap = overlap
                     meter.cmd_args.is_scaling_mode = metadata_only
                     with ExitStack() as stack:
                         stack.enter_context(patch.object(torch.cuda, 'synchronize', lambda: None))
                         stack.enter_context(patch.object(torch.cuda, 'current_stream',
                             lambda: SimpleNamespace(wait_event=lambda candidate: ready_waits.append(candidate))))
+                        if overlap:
+                            device = stack.enter_context(bucket_cuda_clock(torch, clock, ready_waits))
                         stack.enter_context(patch.object(torch.distributed, 'get_process_group_ranks',
                             lambda candidate: members if candidate is group else []))
                         stack.enter_context(patch.object(torch.distributed, 'get_rank', lambda: 0))
@@ -493,6 +535,13 @@ def main():
                             assert f"bucket_id={record['bucket_id']}" in line
                             assert f"bucket_numel={record['bucket_numel']}" in line
                             assert 'group_kind=dp' in line and 'comm_func=allreduce' in line
+                        offsets = [row['compute_launch_offset_ms'] for row in overlap_events]
+                        assert offsets == ([.5, 1.] if metadata_only else [.5, .5])
+                        assert device.syncs == 1
+                        assert meter.traces[0] == [*event_lines, command['trace']]
+                        for line, row in zip(event_lines, overlap_events, strict=True):
+                            _, parsed = simu_engine.parse_megatron_cmd(line.split(':', 2)[2])
+                            assert {k: parsed[k] for k in row} == row
                         completion_by_bucket = {record['bucket_id']: record['completion_observed_timestamp_ms']
                                                 for record in overlap_events}
                         assert completion_by_bucket[1] < completion_by_bucket[0]

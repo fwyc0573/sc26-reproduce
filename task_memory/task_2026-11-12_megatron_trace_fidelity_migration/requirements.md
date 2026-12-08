@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the independently assigned Ticket 10 compute clock milestone and write boundary. |
 | 2026-12-08 | Recorded the resumed execution and independent milestone review request. |
 | 2026-12-08 | Recorded the user instruction to stop all future cc-review calls; continue independent review, AGY review and ordinary progress pushes. |
 | 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
@@ -1064,3 +1065,5 @@ This replaces earlier requests for CC review; no CC approval is required or impl
 > resume and continue the task. for key decision and milestone, use agy-review to help to review
 
 Use AGY for the Dense CPU milestone and the overlap timing decision. This request does not change source ownership, acceptance criteria, the existing resource limit or the instruction not to duplicate completed work.
+
+[Original Request] 独立执行 Ticket10 overlap clock 代码与 CPU 验证里程碑。唯一写范围 /data/ycfeng/sc26-reproduce/.worktrees/phase-m-overlap-clock (新建 181026c)。按交接已批准的 compute_launch_offset_ms 同一 CUDA stream/replay 前缀方案完成生产者、两个模拟路径、必要测试 fixture；维护该树任务的专属 test_report_2026-12-08_overlap_compute_clock.md、ticket10 和必要进度记录；完成后 commit。不得改 Dense 工作树/registry，不提交平台作业或 push。请自行按用户要求使用 agy-review 审这个里程碑、check-progress，向我报告命令结果、review/修复、修改文件和 commit；我负责独立核验、集成和授权预算。

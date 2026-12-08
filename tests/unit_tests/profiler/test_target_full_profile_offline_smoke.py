@@ -55,7 +55,7 @@ def stage_trace(path, rank, *, microbatches=4, overlay=True, optimizer_resets=Tr
                    bucket_offset=0, bucket_numel=10000000, bucket_numel_unpadded=9999999,
                    param_count=1, trigger_cmd_uid=f"backward_step-r{rank}-{batch}",
                    trigger_op="backward_step", trigger_batch_id=batch,
-                   trigger_timestamp_ms=timestamp - 4, launch_timestamp_ms=timestamp - 3,
+                   compute_launch_offset_ms=1., trigger_timestamp_ms=timestamp - 4, launch_timestamp_ms=timestamp - 3,
                    launch_return_timestamp_ms=timestamp - 2.99,
                    completion_observed_timestamp_ms=timestamp,
                    timing_domain="actual", metadata_only=False, status="completed",
@@ -192,7 +192,7 @@ def test_finalize_bucket_rejects_missing_wait_semantics_or_invalid_launch(simula
             fields.pop("op_semantics")
             lines[i] = "rank:2:dp_allreduce(" + ",".join(f"{k}={v!r}" for k, v in fields.items()) + ")"
     source.write_text("\n".join(lines) + "\n")
-    error = ("negative launch offset" if wait_semantics
+    error = (r"invalid compute_launch_offset_ms=1.0.*captured duration=0.2" if wait_semantics
              else "Unconsumed DDP overlap trace overlay")
     with pytest.raises(ValueError, match=error):
         simulator.simulate_replicated_stage_smoke(source, tmp_path / "offline", source_rank=2, microbatches=4)

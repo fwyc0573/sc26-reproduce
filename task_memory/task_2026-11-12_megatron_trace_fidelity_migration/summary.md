@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived the isolated Ticket 10 overlap-clock CPU milestone; hardware fidelity remains open. |
 | 2026-12-08 | Archived Dense release-consumer behavior, local checks and remaining hardware prerequisites. |
 | 2026-12-08 | Closed original Dense CPU qualification and reviewed the overlap clock decision; no formal cells accepted. |
 | 2026-12-08 | Recorded actual overlap scheduling failure and Expert/TP producer-consumer evidence mismatches; formal Phase M remains open. |
@@ -41,6 +42,8 @@
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
 ## Current execution checkpoint — 2026-12-08
+
+Ticket 10 CPU milestone: new timed buckets are measured on the parent CUDA stream, with completed replay intervals removed. Analytical and metadata-only PROFILE scheduling consume that prefix; actual PROFILE retains host observations. [The dedicated report](test_report_2026-12-08_overlap_compute_clock.md) records the commands, results, review and remaining expanded-EP timing qualification. Integration and resource approval belong to the lead. No new formal cell.
 
 Dense integration now uses the original `20261207flags1` inputs for preparation. The original CPU qualification passed; the release consumer refuses the output because the original host omitted its digest. A distinct `20261208host1` plan reads the byte-identical native recorder inputs and passed 1,901 local source checks. The destination was absent at the timestamp in `validation_2026-12-08_phase_m/dense_prospective_qualification.json`. No job was submitted. Current-source CPU execution passed 110 tests and seven functional probes (`validation_2026-12-08_phase_m/dense_local_readiness_checks.json`); it is not a formal readiness receipt. For the actual reentry refusals and independent review dispositions see `test_report_2026-12-08_phase_m_real_inputs.md`.
 

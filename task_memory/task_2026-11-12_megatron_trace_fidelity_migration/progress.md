@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Started the isolated Ticket 10 CUDA prefix and CPU verification on base 181026c. |
 | 2026-12-08 | Recorded integration review fixes, local CPU behavior and a separate, unused qualification destination. |
 | 2026-12-08 | Archived completed AGY/lead reviews, original Dense qualification and actual overlap/fresh-rank refusals. |
 | 2026-12-08 | Resumed the Phase M contract checkpoint, recorded no further CC calls, and ran source/release regressions before selective publication. |
@@ -10815,3 +10816,10 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Completed / 09:** brought the original 18 native/CPU records into the consumer branch without changing their bytes. Fixed the strict worker case identity, checked recorded argv and rank coverage, bound CPU argument/owner/capture evidence, and kept fresh reconstruction source pins distinct from target-source ownership. Four original printed plans still refuse reentry. Detailed commands, refusals, and review dispositions are in `test_report_2026-12-08_phase_m_real_inputs.md`.
 - **Completed / local behavior only:** 110 current tests and seven functional probes passed. The prospective CPU plan consumes the original native bytes in a separate output namespace; 1,901 hashes matched. Read-only cloud metadata confirmed the native report digest and an unused destination. No plan was published and no job was submitted.
 - **Pending / 09 and 10:** decide the new qualification and current-source readiness contract and the CMD-relative bucket timing format. Keep historical evidence, thresholds and gates intact. No numerical result, MG admission or formal CP result.
+
+### 2026-12-08 — Ticket 10 overlap clock: isolated CPU milestone complete
+
+- **Completed (base `181026c`):** timed producers now measure the bucket on the parent CUDA stream before transport. Ordinary analytical and metadata-only PROFILE replay reject missing/invalid prefixes. Actual PROFILE retains observed launch and completion. Full local regression: 186 passed, 1 pre-existing warning, 10.59 s; pinned producer and bucket probes: 16 each; Qwen: 32 checks. No platform submission or push.
+- **Review/fixes:** three AGY read-only calls exited 0. Reproduced host replay leaking into metadata PROFILE, observed actual buckets being constrained by unrelated communication, and a duplicated/shifted finalize with synchronous children. Fixed these and reran all checks on the final sources. Rebased per-batch UIDs resolved 3/3; original 1,848-pin owner still rejects the changed source. Exact commands and red/green evidence: [clock report](test_report_2026-12-08_overlap_compute_clock.md).
+- **In-progress / 10:** the scalar measures elapsed local compute; the 400 MB synthetic EP exchange ends at 43.96 ms while a later local bucket launches at 42.30 ms in analytical replay. Expanded expert-backward causality is not qualified. No acceptance of Qwen multi-rank schedule, hardware error, formal cell or MG.
+- **Next:** lead independently verifies and integrates this commit; address expanded EP dependencies and obtain source-bound readiness plus separate hardware budget before physical coverage or 5/10/3 comparisons. See the [check-progress checkpoint](check_progress_2026-12-08_overlap_compute_clock.md).

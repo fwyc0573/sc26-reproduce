@@ -97,7 +97,7 @@ class CoarseCapture:
         self.cp_operands = None
         self.record_overlap_events = False
         self.cmd_args = SimpleNamespace(
-            do_trace=timing_mode in ("on", "on_nvtx"), is_scaling_mode=False,
+            do_trace=timing_mode in ("on", "on_nvtx"), is_scaling_mode=False, trace_ddp_grad_overlap=False,
             trace_kernel_ground_truth=timing_mode in ("nvtx", "on_nvtx"),
             trace_kernel_ground_truth_phase=timing_mode in ("nvtx", "on_nvtx"),
             trace_kernel_boundary_sync_mode="none", trace_subop_sync_mode="event",
@@ -119,6 +119,9 @@ class CoarseCapture:
         cmd = self.command(name, state, **metadata)
         if self.parent_timing_basis and name in ("forward_step", "backward_step"):
             cmd.timing_basis = self.parent_timing_basis
+        if (self.cmd_args.trace_ddp_grad_overlap and name in ("backward_step", "dp_allreduce")
+                and cmd.use_cuda and cmd._is_timing_enabled()):
+            cmd.compute_stream = torch.cuda.current_stream()
         previous = self.cmd_type.get_current_cmd()
         previous_active = self.active_command
         self.cmd_type.set_current_cmd(cmd)
@@ -341,6 +344,7 @@ class CoarseCapture:
                 raise
 
         with ExitStack() as patches, span:
+            patches.enter_context(patch.object(self.cmd_args, "trace_ddp_grad_overlap", semantics is not None))
             # A backward hook can leave a pending bucket even before the schedule calls launch.
             patches.callback(self._overlap_bucket_pending.clear)
             # One command spans launch and finalize, so a caller without a finalizer gets neither.
@@ -396,9 +400,6 @@ class CoarseCapture:
                 "logical_stream_role": "dp_comm",
                 "grad_dtype": str(bucket.grad_data.dtype),
                 "data_parallel_world_size": len(group_ranks),
-                "_trace_dict": current.stage_operations_trace_dict,
-                "_rank_id": current.rank_id,
-                "_event_emitted": False,
             }
             records.append(record)
             by_tensor[id(bucket.grad_data)] = record
@@ -419,6 +420,8 @@ class CoarseCapture:
             record = by_tensor.get(id(bound.arguments["tensor"]))
             if record is None:
                 return transport(*collective_args, **collective_kwargs)
+            if current._is_timing_enabled():
+                current.record_bucket_launch(record)
             record["launch_timestamp_ms"] = round(time.perf_counter() * 1000, 2)
             if nvtx_enabled:
                 torch.cuda.nvtx.range_push(
@@ -494,16 +497,12 @@ class CoarseCapture:
             observed_end = record["completion_observed_timestamp_ms"]
             record["duration"] = round(max(0.0, observed_end - record["launch_timestamp_ms"]), 2)
             record["timestamp"] = observed_end
-            fields = {key: value for key, value in record.items() if not key.startswith("_")}
-            self.cmd_type.emit_trace_event(
-                rank_id=record["_rank_id"],
-                stage_operations_trace_dict=record["_trace_dict"],
-                event_name="ddp_grad_comm",
-                fields=fields,
-            )
-            record["_event_emitted"] = True
+            if current is not None and current._is_timing_enabled():
+                current.finished_bucket_events.append(record)
+            else:
+                self.cmd_type.emit_trace_event(self.rank, self.traces, "ddp_grad_comm", record)
             if self.current is not None:
-                self.current.setdefault("gradient_bucket_events", []).append(fields)
+                self.current.setdefault("gradient_bucket_events", []).append(record)
 
     def finalization_allreduce(self, function, group_type):
         """Retain native TP or embedding reductions within their own call scope."""

@@ -620,7 +620,7 @@ def test_ddp_overlap_comm_replay_remains_offset_based_when_slowdown_disabled() -
     trigger_operation.end_timestamp = 108.0
     trigger_operation.duration = 8.0
     trigger_operation.join_time = 200.0
-    trigger_operation.trace_metadata = {"trace_event_type": "backward_step"}
+    trigger_operation.trace_metadata = {"trace_event_type": "backward_step", "duration": 8.0}
     manager.completed_cmd_operations_by_uid[(0, "cmd-bwd-1")] = trigger_operation
 
     timeline = type("Timeline", (), {})()
@@ -637,7 +637,8 @@ def test_ddp_overlap_comm_replay_remains_offset_based_when_slowdown_disabled() -
         "trace_event_type": "ddp_grad_comm",
         "metadata_only": True,
         "trigger_cmd_uid": "cmd-bwd-1",
-        "launch_timestamp_ms": 103.0,
+        "compute_launch_offset_ms": 3.0,
+        "launch_timestamp_ms": 17.0,
         "wait_cmd_uid": "wait-1",
     }
     operation.comm_set_join_time = lambda join_time: setattr(operation, "join_time", round(join_time, 2))

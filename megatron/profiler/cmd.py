@@ -41,6 +41,7 @@
         print(f"rank:{args.simu_rank}, bwd_subop num: {len(cmd.sub_operations)}, bwd_subop: {cmd.sub_operations}")
 
 """
+import math
 import time
 import torch
 import torch.cuda.nvtx as nvtx
@@ -99,6 +100,9 @@ class CMD:
         self.stop_event = None
         self.start_time = None
         self.stop_time = None
+        self.compute_stream = None
+        self._bucket_launches = []
+        self.finished_bucket_events = []
         self._replay_intervals = []
         self._replay_wall_ms = 0.0
         self._subop_timestamps = []
@@ -310,6 +314,19 @@ class CMD:
             if pushed:
                 self._pop_kernel_phase_nvtx()
 
+    def _record_compute_event(self, event):
+        if self.compute_stream is None:
+            event.record()
+        else:
+            event.record(self.compute_stream)
+
+    def record_bucket_launch(self, fields):
+        if self.compute_stream is None or self.start_event is None:
+            raise ValueError(f"Timed DDP bucket {fields['comm_uid']} requires the parent CUDA clock")
+        marker = torch.cuda.Event(enable_timing=True)
+        marker.record(self.compute_stream)
+        self._bucket_launches.append((fields, marker, len(self._replay_intervals)))
+
     @staticmethod
     @contextmanager
     def replay_io_range(args):
@@ -320,7 +337,7 @@ class CMD:
             if cmd.use_cuda:
                 start = torch.cuda.Event(enable_timing=True)
                 stop = torch.cuda.Event(enable_timing=True)
-                start.record()
+                cmd._record_compute_event(start)
             else:
                 started = time.perf_counter()
         enabled = bool(getattr(args, "trace_kernel_ground_truth", False)
@@ -334,7 +351,7 @@ class CMD:
                 nvtx.range_pop()
             if timed:
                 if cmd.use_cuda:
-                    stop.record()
+                    cmd._record_compute_event(stop)
                     cmd._replay_intervals.append((start, stop))
                 else:
                     cmd._replay_wall_ms += (time.perf_counter() - started) * 1000
@@ -415,7 +432,7 @@ class CMD:
             if self.use_cuda:
                 self.start_event = torch.cuda.Event(enable_timing=True)
                 self.stop_event = torch.cuda.Event(enable_timing=True)
-                self.start_event.record()
+                self._record_compute_event(self.start_event)
                 self._push_kernel_ground_truth_nvtx()
                 if self.group_kind is not None:
                     self._push_kernel_phase_nvtx("comm")
@@ -435,7 +452,7 @@ class CMD:
                 return
             if self.use_cuda:
                 if self.stop_event is not None:
-                    self.stop_event.record()
+                    self._record_compute_event(self.stop_event)
                     self._sync_for_cmd_timing()
                     self.stop_time = time.perf_counter()
                     if self.start_event is not None:
@@ -454,6 +471,12 @@ class CMD:
                 else:
                     self.duration = 0.0
             
+            for fields, marker, replay_before in self._bucket_launches:
+                offset = self._compute_elapsed_to(marker, replay_before)
+                if not math.isfinite(self.duration) or not 0 <= offset <= self.duration:
+                    raise ValueError(f"Invalid DDP compute prefix {offset} for {fields['comm_uid']} "
+                                     f"in {self.cmd_uid} ({self.duration} ms)")
+                fields["compute_launch_offset_ms"] = round(offset, 2)
             self.duration = round(self.duration, 2)
             if (self.op_semantics == "metadata_placeholder"
                     or self.name_cmd == "dp_allreduce" and self.mg_state == "finalize"
@@ -471,9 +494,15 @@ class CMD:
                 self.sub_operations[index] = prefix + f",timestamp={timestamp}" + separator + attributes
 
             if self.launch_error is None:
+                # A finalize CMD can launch and finish its own buckets. Their CUDA
+                # prefixes are ready now, and their trace rows must precede the wait.
+                for fields in self.finished_bucket_events:
+                    self.emit_trace_event(self.rank_id, self.stage_operations_trace_dict, "ddp_grad_comm", fields)
                 self.stage_operations_trace_dict.setdefault(self.rank_id, []).append(str(self))
             
         except Exception as e:
+            if self._bucket_launches or self.finished_bucket_events:
+                raise
             print(f"Warning: Failed to stop timing for {self.name_cmd}: {e}")
         finally:
             self._pop_all_kernel_phase_nvtx()
@@ -727,7 +756,7 @@ class CMD:
                                 and (current_cmd.start_event is not None or current_cmd.start_time is not None)):
                             if current_cmd.use_cuda:
                                 compute_marker = torch.cuda.Event(enable_timing=True)
-                                compute_marker.record()
+                                current_cmd._record_compute_event(compute_marker)
                                 replay_before = len(current_cmd._replay_intervals)
                             else:
                                 compute_marker = time.perf_counter()

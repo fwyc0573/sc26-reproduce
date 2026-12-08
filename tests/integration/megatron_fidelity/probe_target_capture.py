@@ -111,7 +111,7 @@ def main():
         tick = 0
         def __init__(self, enable_timing):
             self.value = None
-        def record(self):
+        def record(self, stream=None):
             Clock.tick += 1
             self.value = Clock.tick
         def synchronize(self):
@@ -254,6 +254,7 @@ def main():
                 stack.enter_context(patch.object(capture, "get_num_microbatches", lambda: 4))
                 stack.enter_context(patch.object(parallel_state, "get_pipeline_model_parallel_rank", lambda: stage))
                 stack.enter_context(patch.object(parallel_state, "get_pipeline_model_parallel_world_size", lambda: 2))
+                stack.enter_context(patch.object(torch.cuda, "current_stream", return_value=object()))
                 stack.enter_context(patch.object(torch.cuda, "Event", Clock))
                 stack.enter_context(patch.object(torch.cuda, "synchronize", lambda: None))
                 stack.enter_context(patch.object(torch.cuda.nvtx, "range_push", push))

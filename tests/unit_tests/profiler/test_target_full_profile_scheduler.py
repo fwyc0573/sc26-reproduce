@@ -61,7 +61,7 @@ def test_finalize_launched_bucket_waits_for_predicted_finish(
     fields = dict(parsed[bucket_index][1])
     fields.update(comm_uid=f"finalize-bucket-r{rank}", bucket_id=1, bucket_offset=10000000,
                   trigger_cmd_uid=wait["cmd_uid"], trigger_op="dp_allreduce", trigger_batch_id=25,
-                  trigger_timestamp_ms=wait_start, launch_timestamp_ms=wait_start + .1,
+                  compute_launch_offset_ms=.1, trigger_timestamp_ms=wait_start, launch_timestamp_ms=wait_start + .1,
                   launch_return_timestamp_ms=wait_start + .11,
                   completion_observed_timestamp_ms=wait["timestamp"],
                   duration=.1, timestamp=wait["timestamp"], metadata_only=metadata_only,

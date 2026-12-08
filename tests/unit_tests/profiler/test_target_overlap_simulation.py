@@ -31,14 +31,14 @@ def trace_line(rank, name, **fields):
     return f"rank:{rank}:{name}(" + ",".join(f"{key}={value}" for key, value in fields.items()) + ")"
 
 
-def bucket_line(rank, bucket, ordinal, launch, *, trigger, trigger_op, trigger_batch_id, native):
+def bucket_line(rank, bucket, ordinal, launch, offset, *, trigger, trigger_op, trigger_batch_id, native):
     return trace_line(rank, "ddp_grad_comm", comm_uid=f"fake-r{rank}-b{bucket}",
         iter=ordinal, stage_id=rank // 2, mg_state="cooldown", group_kind="dp", comm_func="allreduce",
         buffer_id=0, bucket_id=bucket, bucket_offset=bucket * 10000000,
         bucket_numel=10000000, bucket_numel_unpadded=9999999, param_count=1,
         trigger_cmd_uid=trigger, trigger_op=trigger_op,
         trigger_batch_id=trigger_batch_id, trigger_timestamp_ms=launch,
-        launch_timestamp_ms=launch, launch_return_timestamp_ms=launch + .01,
+        compute_launch_offset_ms=offset, launch_timestamp_ms=launch, launch_return_timestamp_ms=launch + .01,
         completion_observed_timestamp_ms=launch + .02,
         timing_domain="actual" if native else "metadata_only",
         metadata_only=not native, status="completed", logical_stream_role="dp_comm",
@@ -74,13 +74,13 @@ def synthetic_traces(overlap=True, ordinal=5, bubble=False, native=False):
                 if name == "backward_step" and batch == 3 and overlap and not (bubble and rank >= 2):
                     for bucket in range(3 if rank < 2 else 1):
                         lines.append(bucket_line(rank, bucket, ordinal,
-                            timestamp - duration + 1 + bucket * .01,
+                            timestamp - duration + 1 + bucket * .01, 1 + bucket * .01,
                             trigger=f"backward_step-r{rank}-3", trigger_op="backward_step",
                             trigger_batch_id=4 * ordinal + batch, native=native))
         if bubble and overlap and rank >= 2:
             # The schedule launches the buckets inside the reduction command itself, which spans
             # [timestamp, timestamp + .2] once the reduction line below closes it.
-            lines.append(bucket_line(rank, 0, ordinal, timestamp + .1, trigger=f"wait-r{rank}",
+            lines.append(bucket_line(rank, 0, ordinal, timestamp + .1, .1, trigger=f"wait-r{rank}",
                 trigger_op="dp_allreduce", trigger_batch_id=ordinal, native=native))
         timestamp += .2
         wait = {}
@@ -204,7 +204,7 @@ def test_duplicate_input_bucket_uid_is_not_two_emissions(modules, tmp_path):
 def test_bucket_observation_admission(modules, tmp_path, domain, flag, status, valid):
     from src.core.simu_engine import MODE_SIMULATE, process_mg_files
 
-    line = bucket_line(0, 0, 5, 100., trigger="bwd", trigger_op="backward_step", trigger_batch_id=3, native=True)
+    line = bucket_line(0, 0, 5, 100., 0., trigger="bwd", trigger_op="backward_step", trigger_batch_id=3, native=True)
     line = line.replace(",timing_domain=actual", "" if domain is None else f",timing_domain={domain}")
     line = line.replace("metadata_only=False", f"metadata_only={flag}")
     line = line.replace(",status=completed", "" if status is None else f",status={status}")
@@ -277,7 +277,7 @@ def test_no_pipelining_consumes_self_launch_and_existing_hooks(modules, tmp_path
             rank_lines[:] = [line for line in rank_lines if ":ddp_grad_comm(" not in line]
         wait = next(i for i, line in enumerate(rank_lines) if ":dp_allreduce(" in line)
         _, _, fields = modules[0].trace_utils.parse_trace_line(rank_lines[wait])
-        rank_lines.insert(wait, bucket_line(rank, 3, 5, float(fields['timestamp']) - .1, trigger=f"wait-r{rank}",
+        rank_lines.insert(wait, bucket_line(rank, 3, 5, float(fields['timestamp']) - .1, .1, trigger=f"wait-r{rank}",
             trigger_op="dp_allreduce", trigger_batch_id=5, native=False))
     engine = pp1_engine(modules, tmp_path, lines)
     engine.start_running()
@@ -292,6 +292,119 @@ def test_no_pipelining_consumes_self_launch_and_existing_hooks(modules, tmp_path
         assert wait.finish_time == pytest.approx(max(op.finish_time for op in timeline.comm_timeline))
         optimizer, = [op for op in timeline.comp_timeline if op.name == "optimizer_step"]
         assert optimizer.join_time >= wait.finish_time
+
+
+@pytest.mark.parametrize("profile", [False, True])
+@pytest.mark.parametrize("self_launch", [False, True])
+def test_timed_bucket_uses_parent_prefix_with_unrelated_host_clock(modules, tmp_path, profile, self_launch):
+    lines = pp1_hooks()
+    for rank, rows in lines.items():
+        rows[:] = [line for line in rows if ":ddp_grad_comm(" not in line]
+        wait = next(i for i, line in enumerate(rows) if ":dp_allreduce(" in line)
+        uid = f"wait-r{rank}" if self_launch else f"backward_step-r{rank}-3"
+        rows.insert(wait, bucket_line(rank, 0, 5, 17., .12, trigger=uid,
+            trigger_op="dp_allreduce" if self_launch else "backward_step",
+            trigger_batch_id=5 if self_launch else 23, native=False))
+    engine = pp1_engine(modules, tmp_path, lines, profile=profile)
+    engine.start_running()
+    for timeline in engine.timeline_manager.stages_timeline_process_dict.values():
+        bucket, = timeline.comm_timeline
+        trigger, = [op for op in timeline.comp_timeline if op.cmd_uid == bucket.trace_metadata['trigger_cmd_uid']]
+        wait, = [op for op in timeline.comp_timeline if op.cmd_uid == bucket.trace_metadata['wait_cmd_uid']]
+        assert bucket.join_time == pytest.approx(trigger.join_time + .12)
+        assert wait.finish_time >= bucket.finish_time
+
+
+@pytest.mark.parametrize("observed_child", [0., .06])
+@pytest.mark.parametrize("host_gap", [0., 57424.56])
+@pytest.mark.parametrize("self_launch", [False, True])
+def test_metadata_profile_expanded_wait_excludes_host_replay_and_counts_child_once(modules, tmp_path, host_gap, self_launch, observed_child):
+    lines = pp1_hooks()
+    for rank, rows in lines.items():
+        rows[:] = [line for line in rows if ":ddp_grad_comm(" not in line]
+        wait = next(i for i, line in enumerate(rows) if ":dp_allreduce(" in line)
+        _, _, fields = modules[0].trace_utils.parse_trace_line(rows[wait])
+        end = fields['timestamp'] + host_gap
+        child = (f"trace_src_func=all_reduce,duration={observed_child},timestamp={end - .02 - observed_child},input__shape=[10000000],"
+                 "input__dtype=torch.float32,group=ep,comm_func=allreduce,group_ranks=[0, 1]")
+        rows[wait] = (rows[wait].replace(f"timestamp={fields['timestamp']}", f"timestamp={end}")
+                      .replace('metadata_placeholder', 'wait_flush_only')
+                      .replace('sub_operations=[]', f'sub_operations={[child]!r}'))
+        rows[wait + 1] = rows[wait + 1].replace(f"timestamp={fields['timestamp'] + .5}", f"timestamp={end + .5}")
+        uid = f"wait-r{rank}" if self_launch else f"backward_step-r{rank}-3"
+        rows.insert(wait, bucket_line(rank, 0, 5, 17., .12, trigger=uid,
+            trigger_op='dp_allreduce' if self_launch else 'backward_step',
+            trigger_batch_id=5 if self_launch else 23, native=False))
+    engine = pp1_engine(modules, tmp_path, lines, profile=True)
+    engine.start_running()
+    for rank, timeline in engine.timeline_manager.stages_timeline_process_dict.items():
+        bucket, child = timeline.comm_timeline
+        wait, = [op for op in timeline.comp_timeline if op.cmd_uid == f'wait-r{rank}']
+        backward, = [op for op in timeline.comp_timeline if op.cmd_uid == f'backward_step-r{rank}-3']
+        optimizer, = [op for op in timeline.comp_timeline if op.name == 'optimizer_step']
+        assert wait.join_time == pytest.approx(4 * (.1 + 2 + 4))
+        assert bucket.join_time == pytest.approx((wait if self_launch else backward).join_time + .12)
+        assert child.join_time == pytest.approx(max(wait.join_time + .18 - observed_child, bucket.finish_time))
+        assert child.duration > 0
+        assert optimizer.join_time == pytest.approx(child.finish_time + .02)
+
+
+@pytest.mark.parametrize("profile", [False, True])
+@pytest.mark.parametrize("replacement", ["", "nan", "inf", "-0.01", "4.01", "True"])
+def test_timed_bucket_rejects_missing_or_invalid_compute_prefix(modules, tmp_path, profile, replacement):
+    lines = pp1_hooks()
+    lines[0] = [line.replace("compute_launch_offset_ms=1.0,",
+        f"compute_launch_offset_ms={replacement}," if replacement else "") for line in lines[0]]
+    with pytest.raises(ValueError, match="fake-r0-b0.*invalid compute_launch_offset_ms=.*captured duration=4"):
+        pp1_engine(modules, tmp_path, lines, profile=profile).start_running()
+
+
+def test_actual_profile_retains_host_launch_and_completion_without_compute_prefix(modules, tmp_path):
+    lines = pp1_hooks()
+    for rank, rows in lines.items():
+        rows[:] = [line for line in rows if ":ddp_grad_comm(" not in line]
+        wait = next(i for i, line in enumerate(rows) if ":dp_allreduce(" in line)
+        rows.insert(wait, bucket_line(rank, 0, 5, 17., .12, trigger=f"wait-r{rank}",
+            trigger_op="dp_allreduce", trigger_batch_id=5, native=True).replace("compute_launch_offset_ms=0.12,", ""))
+    engine = pp1_engine(modules, tmp_path, lines, profile=True)
+    engine.start_running()
+    for timeline in engine.timeline_manager.stages_timeline_process_dict.values():
+        bucket, = timeline.comm_timeline
+        assert (bucket.join_time, bucket.finish_time) == pytest.approx((17., 17.02))
+
+
+@pytest.mark.parametrize("unrelated_comm", [False, True])
+def test_actual_profile_replays_observed_bucket_and_expanded_finalize_once(modules, tmp_path, unrelated_comm):
+    lines = pp1_hooks()
+    for rank, rows in lines.items():
+        rows[:] = [line for line in rows if ":ddp_grad_comm(" not in line]
+        i = next(i for i, line in enumerate(rows) if ":dp_allreduce(" in line)
+        _, _, fields = modules[0].trace_utils.parse_trace_line(rows[i])
+        end = fields['timestamp']
+        child = (f"trace_src_func=all_reduce,duration=0.06,timestamp={end - .08},input__shape=[2],"
+                 "input__dtype=torch.float32,group=ep,comm_func=allreduce,group_ranks=[0, 1]")
+        rows[i] = (rows[i].replace('metadata_placeholder', 'wait_flush_only')
+                   .replace(',finalize_base_duration_ms=0.2', '')
+                   .replace('sub_operations=[]', f'sub_operations={[child]!r}'))
+        bucket = bucket_line(rank, 0, 5, end - 1., .12, trigger=f"backward_step-r{rank}-3",
+            trigger_op="backward_step", trigger_batch_id=23, native=True).replace("compute_launch_offset_ms=0.12,", "")
+        rows.insert(i, bucket)
+        if unrelated_comm:
+            rows.insert(i, trace_line(rank, 'ep_allreduce', stage_id=0, batch_id=5, mg_state='cooldown',
+                group_kind='ep', group_ranks=[0, 1], duration=.05, timestamp=end - .25,
+                input__shape=[2], input__dtype='torch.float32', cmd_uid=f'other-r{rank}', sub_operations=[]))
+    engine = pp1_engine(modules, tmp_path, lines, profile=True)
+    engine.start_running()
+    for timeline in engine.timeline_manager.stages_timeline_process_dict.values():
+        wait, = [op for op in timeline.comp_timeline if op.name == 'dp_allreduce']
+        optimizer, = [op for op in timeline.comp_timeline if op.name == 'optimizer_step']
+        bucket, = [op for op in timeline.comm_timeline if op.trace_metadata.get('trace_event_type') == 'ddp_grad_comm']
+        child, = [op for op in timeline.comm_timeline if op.name == 'ep_allreduce' and op.cmd_uid is None]
+        end = wait.end_timestamp
+        assert (bucket.join_time, bucket.finish_time) == pytest.approx((end - 1., end - .98))
+        assert (wait.join_time, wait.finish_time) == pytest.approx((end - .20, end - .08))
+        assert (child.join_time, child.finish_time) == pytest.approx((end - .08, end - .02))
+        assert optimizer.join_time == pytest.approx(end)
 
 
 @pytest.mark.parametrize("profile,field,value,error", [

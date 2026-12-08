@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | User approved the CUDA prefix for new timed captures. |
 | 2026-12-08 | Confirmed the missing CMD-relative launch time and preserved the Qwen rank1 owner refusal. |
 | 2026-12-08 | Actual retained four-rank capture validation passes, but ordinal5 simulator replay fails on a negative launch offset; timing semantics diagnosis remains open. |
 | 2026-12-08 | Recorded Qwen-overlap rank0 strict child PASS and preserved failed host release; current-source/all-rank/formal acceptance remain open. |
@@ -43,4 +44,8 @@ Dense_overlap prerequisite investigation remains separate. Native residual CMD g
 
 Actual retained-input diagnostic (2026-12-08): Dense-overlap formal6 repetition0 on captures on all four ranks pass their original plan contract, with bucket counts [65,65,1,1] per measured step. Current analytical replay of ordinal5 fails at rank2 self-launched bucket with launch offset -60788.83ms. The raw capture retains host-clock launch markers and a CMD duration with replay I/O excluded; investigate their time basis before any correction. This is historical scheduling evidence only, with actual_ms=None and formal_eligible=false. Do not run the remaining ordinals or relabel the old optimizer command count to force acceptance.
 
-The retained 1,320 buckets bind to their triggers; none binds to a parent sub-operation recording its launch. Both the raw audit and AGY review rule out recovering the compute-relative launch time from these records. Proposed change awaiting the trace-format decision: record a parent-CMD-relative launch offset on the compute stream before transport; preserve every original host timestamp. Qwen overlap rank1 also refuses its original CPU owner because the host did not bind the output digest. See `test_report_2026-12-08_phase_m_real_inputs.md`.
+The retained 1,320 buckets bind to their triggers; none binds to a parent sub-operation recording its launch. Both the raw audit and AGY review rule out recovering the compute-relative launch time from these records. Subsequently approved for new timed traces only: record a parent-CMD-relative launch offset on the compute stream before transport; preserve every original host timestamp. Qwen overlap rank1 also refuses its original CPU owner because the host did not bind the output digest. See `test_report_2026-12-08_phase_m_real_inputs.md`.
+
+CPU milestone (2026-12-08): new timed core_v0.20.0 buckets carry `compute_launch_offset_ms` from the trigger CMD compute stream, excluding completed replay intervals. Analytical and metadata-only PROFILE scheduling use the prefix, including self-launched finalize waits; actual PROFILE retains host observations. See [the clock report](../test_report_2026-12-08_overlap_compute_clock.md) for measured fixture evidence, historical-source refusal and verification limits. The hardware scheduling criterion remains open: lead integration -> separate hardware budget -> new source-bound timed captures and all-rank comparisons. No old sample or formal cell was upgraded.
+
+Expanded expert-parallel backward remains **unqualified**. The CPU counterexample in the clock report has an exchange ending at 43.96 ms but a bucket at 42.30 ms. Before formal Qwen acceptance, establish the bucket dependency on the expanded synchronous exchanges, including ambiguous equal prefixes. No GPU evidence or cost was inferred.
