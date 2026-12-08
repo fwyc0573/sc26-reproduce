@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Prepared and SDK-serialized three remaining rank controls with zero new allocations. |
 | 2026-12-08 | Independently verified all four modes and the terminal resource record. |
 | 2026-12-08 | Verified the single-attempt constraint and exact historical source-set difference after review. |
 | 2026-12-08 | Reopened the source-bound plan, inputs, prior measured fit and two dry-run receipts. |
@@ -51,3 +52,7 @@ bash "$B/verify-after.bash"
 PASS for this rank and repetition. `exp-1208-211810-497309`, UID `fc8c1579-9e65-4b69-bcc3-c50ab3357647`: one H800, successful job and replica, owner/container exit 0 and no restarts. `bash "$B/verify-after.bash"` independently reopened 14 original files (two profiles), checked four full 15-step windows, each with 10 measured steps and 15 strict reductions. Final whole-directory size 51,511,259 bytes. Container 3,504 s (58.40 GPU-min; 467.2 CPU-core-min), scheduled to finish 3,525 s, worker 3,503.700 s, observed Running 3,500.421 s. The original journal partitions the worker interval with 0.885 s unassigned. All remained within the 105-minute / 16 GiB spending limit. See `phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_verified.json` for source identities, all mode predicates, clock definitions and original hashes. This is one observation, not a bound for 16 cells.
 
 The untouched selectors defined before these profiles were opened matched 10/10 `nvtx` and 10/10 `on_nvtx` measured rank-zero samples. These tests do not register the candidate or establish the 5%/10% gates.
+
+## Prospective controls for ranks 1–3
+
+`Z=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes`; `bash "$Z/env.bash" "$Z/prepare.py"`, `bash "$Z/env.bash" "$Z/proposal.py"`. Real `prepare_plan` and SDK serialization to a local controller interception only. Each new rep0 rank plan has 1,773 pins, original initial-state identity, historical native business digest, matching audit JSON and 60 pipeline operands over 15 steps. Under the working-tree relocation, precisely two host-only sources changed from the prior strict plan: the admission timer/receipt classifier and GPU accounting; the six residual selector source digests match. No changes to the role-based four-mode sequence. Per-rank source and destination records, exact canonical/file hashes, CPU/memory, local NFS, company image and one-H800 template are in `phase_m_dense_20261208_peer_mode_proposal.json`. Three independent budgets proposed: 105 minutes, 840 CPU-core-min, 16 GiB and one attempt per rank. No conservative bound. No concurrent use with the eight-H800 Qwen diagnostic.

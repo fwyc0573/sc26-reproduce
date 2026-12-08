@@ -1,0 +1,49 @@
+{
+  "job": "exp-1208-221900-185833",
+  "uid": "5b117968-4294-4133-8838-9d70f09c134d",
+  "creator": "i-fengyicheng",
+  "node": "gpu-h800-0326.host.platform.shaipower.com",
+  "resources": {
+    "limits": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    },
+    "requests": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    }
+  },
+  "group": "codesign",
+  "at": "2026-12-08T14:19:25.770489+00:00",
+  "locked_admission": {
+    "at": "2026-12-08T14:18:52.314974+00:00",
+    "active": 0,
+    "requested": 8,
+    "blockers": [],
+    "cloud_absent": true
+  },
+  "preflight": {
+    "at": "2026-12-08T14:18:05.104177+00:00",
+    "cloud": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "attempt_1_refused": true,
+    "plan": "52fce5268b7a58402380522f60008c9c5189c28190a48e4541510faf883aa9a2",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "approval": "b16868788cd281d2c7e9d760422325a75ba2d12953df3733a193107afa8f5f37"
+  },
+  "source_count": 1726,
+  "matrix_sha256": "db9da2442f93699be61e3d5b6e6ac7ca1d7c99a48d033ff3959ed3cc829c6238",
+  "stage_attempt": 0,
+  "phase_when_seen": "Running",
+  "terminal_verified": false
+}

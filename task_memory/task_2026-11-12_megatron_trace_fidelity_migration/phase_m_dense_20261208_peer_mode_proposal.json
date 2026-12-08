@@ -1,0 +1,329 @@
+{
+  "at": "2026-12-08T14:19:34.413460+00:00",
+  "case": "dense",
+  "units": [
+    {
+      "rank": 1,
+      "marker": "20261208pctrl1",
+      "pins": 1773,
+      "canonical_plan": "034e993132ef16368b1d581af2f0624829636608fbae7e151d31e36530777fc8",
+      "prepared": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/rank1-plan.json",
+      "prior_strict_sha": "2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9",
+      "raw_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0",
+      "audit": {
+        "at": "2026-12-08T14:12:01.589431+00:00",
+        "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank1.json",
+        "audit_sha256": "450983227ea7efce037fba6a7a49fd008e4931fc803516e196d989d7dc7f2883",
+        "audit_bytes": 8246889,
+        "pipeline_count": 60,
+        "distinct_ordinals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "pipeline_sizes_match": true,
+        "cloud_write": false
+      },
+      "vacancy": {
+        "at": "2026-12-08T14:12:01.186645+00:00",
+        "reader": "i-fengyicheng",
+        "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0",
+        "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0",
+        "destination_absent": true,
+        "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+        "rank0_initial": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank1.pt",
+          "bytes": 20641258927,
+          "mtime_ns": 1796630496453900539
+        },
+        "cloud_write": false
+      },
+      "changed_controller_files": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": {
+          "current": "ab7b3281c24977372e678d28b90f0c7a661213c67e279e4f5502ab257a4ab371",
+          "previous": "9563fe9a80aa770bfcb545d127fc46d3ef46471a390f58a8f61e5e6c984787bd"
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_timing_admission.py": {
+          "current": "ba7e7c5442d8c2b9d8d8d0f32591e15da22d52a516992cc925bae931ff9812a4",
+          "previous": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e"
+        }
+      },
+      "workload_source_in_candidate_matches": true,
+      "plan_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0_plan_proposed.json",
+      "plan_file_sha256": "7fe18ab4c52156858769296212d631861deefa1112a8b0d1ad33f1f7e0766f67",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "sdk_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "required_originals": {
+        "off": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "on": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ],
+        "on_nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ]
+      },
+      "source_release": "5256d408333c7e80aadd5f7a1af2f8624bbd4ea3"
+    },
+    {
+      "rank": 2,
+      "marker": "20261208pctrl2",
+      "pins": 1773,
+      "canonical_plan": "7ee7627e039c7c589295f0e9a61cbbbd0b5a1795496fee5ab76767b7c56c87e1",
+      "prepared": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/rank2-plan.json",
+      "prior_strict_sha": "c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96",
+      "raw_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl2_rank2_rep0",
+      "audit": {
+        "at": "2026-12-08T14:14:07.970062+00:00",
+        "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank2.json",
+        "audit_sha256": "abe7be734fc35a43c80eece9caa1f81b29842f7781966e9dc7bda94674692577",
+        "audit_bytes": 8295845,
+        "pipeline_count": 60,
+        "distinct_ordinals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "pipeline_sizes_match": true,
+        "cloud_write": false
+      },
+      "vacancy": {
+        "at": "2026-12-08T14:14:07.552465+00:00",
+        "reader": "i-fengyicheng",
+        "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl2_rank2_rep0",
+        "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl2_rank2_rep0",
+        "destination_absent": true,
+        "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+        "rank0_initial": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank2.pt",
+          "bytes": 20590977109,
+          "mtime_ns": 1796630504717641363
+        },
+        "cloud_write": false
+      },
+      "changed_controller_files": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": {
+          "current": "ab7b3281c24977372e678d28b90f0c7a661213c67e279e4f5502ab257a4ab371",
+          "previous": "9563fe9a80aa770bfcb545d127fc46d3ef46471a390f58a8f61e5e6c984787bd"
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_timing_admission.py": {
+          "current": "ba7e7c5442d8c2b9d8d8d0f32591e15da22d52a516992cc925bae931ff9812a4",
+          "previous": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e"
+        }
+      },
+      "workload_source_in_candidate_matches": true,
+      "plan_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208pctrl2_rank2_rep0_plan_proposed.json",
+      "plan_file_sha256": "d5aee1b032ea9cc48a2c072c5148c65566aad13e9e2b920d5ef5a0b70cd6da68",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "sdk_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "required_originals": {
+        "off": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "on": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ],
+        "on_nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ]
+      },
+      "source_release": "5256d408333c7e80aadd5f7a1af2f8624bbd4ea3"
+    },
+    {
+      "rank": 3,
+      "marker": "20261208pctrl3",
+      "pins": 1773,
+      "canonical_plan": "7a28b769b6c158e0834fa36367fa1f0719341538224a42a6248327dc24f1cd1d",
+      "prepared": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/rank3-plan.json",
+      "prior_strict_sha": "2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273",
+      "raw_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0",
+      "audit": {
+        "at": "2026-12-08T14:16:15.311292+00:00",
+        "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank3.json",
+        "audit_sha256": "9bc84e966b45fda7bfee55434087064464087b6af0262c2cdce9c9555f5a25dc",
+        "audit_bytes": 8295845,
+        "pipeline_count": 60,
+        "distinct_ordinals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "pipeline_sizes_match": true,
+        "cloud_write": false
+      },
+      "vacancy": {
+        "at": "2026-12-08T14:16:14.873512+00:00",
+        "reader": "i-fengyicheng",
+        "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0",
+        "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0",
+        "destination_absent": true,
+        "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+        "rank0_initial": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank3.pt",
+          "bytes": 20590977109,
+          "mtime_ns": 1796630505093546733
+        },
+        "cloud_write": false
+      },
+      "changed_controller_files": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py": {
+          "current": "ab7b3281c24977372e678d28b90f0c7a661213c67e279e4f5502ab257a4ab371",
+          "previous": "9563fe9a80aa770bfcb545d127fc46d3ef46471a390f58a8f61e5e6c984787bd"
+        },
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/target_timing_admission.py": {
+          "current": "ba7e7c5442d8c2b9d8d8d0f32591e15da22d52a516992cc925bae931ff9812a4",
+          "previous": "875db72ace241e84064c258a31d37726557c4c77082e0497c0d87bda0bb3f03e"
+        }
+      },
+      "workload_source_in_candidate_matches": true,
+      "plan_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208pctrl3_rank3_rep0_plan_proposed.json",
+      "plan_file_sha256": "44b40cb7f6eb83d8de675e07f7dc895c4e0d8f9c4bc93eefc2c192b38c8f9977",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "sdk_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "required_originals": {
+        "off": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "on": [
+          "log",
+          "rank_business",
+          "trace"
+        ],
+        "nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ],
+        "on_nvtx": [
+          "log",
+          "rank_business",
+          "trace",
+          "profile"
+        ]
+      },
+      "source_release": "5256d408333c7e80aadd5f7a1af2f8624bbd4ea3"
+    }
+  ],
+  "resource_per_unit": {
+    "group": "codesign",
+    "gpu_kind": "H800",
+    "gpu": 1,
+    "cpu": 8,
+    "memory_MiB": 128000,
+    "attempts": 1,
+    "max_running_minutes": 105,
+    "max_gpu_minutes": 105,
+    "max_cpu_core_minutes": 840,
+    "max_cloud_marker_logical_bytes": 17179869184
+  },
+  "total": {
+    "allocations": 3,
+    "concurrent_gpu": 3,
+    "gpu_minutes": 315,
+    "cpu_core_minutes": 2520,
+    "cloud_bytes": 51539607552
+  },
+  "stop": "Use rjob_stop.sh for this exact personal owner if first observed Running reaches 105 minutes, sampled logical bytes in the complete exclusive cloud marker reach 16 GiB (including NCCL files), or tracking cannot be maintained. No automatic retry. Polling and shutdown may overshoot; this is not a hard billing or file-system limit.",
+  "limits": "Separate attempt zero only and no replacement. No start ahead of Qwen eight-GPU allocation; check live ledger at each admission and exclude active task nodes. No numerical comparison or elapsed bound. Three repetitions are not authorized by this proposal.",
+  "purpose": "Test frozen rank-specific residual selectors on the remaining command-off controls, and observe the four-mode allocation once per unmeasured rank. Native comparisons, source policy registration and conservative bounds are separate.",
+  "acceptance": "Released rank zero must have passed all 14 originals and both frozen profiles. Reopen all 14 records per peer, verify the four mode predicates, same UID, whole directory bytes and platform/worker clocks. Apply the previously fixed rank-dependent candidate to each new nvtx and on_nvtx trace; report failures without retuning."
+}

@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Recorded independent Running observation, UID and live reservation. |
 | 2026-12-08 | Resolved the conditional spending review before registration. |
 | 2026-12-08 | Bound the Qwen CPU preparation and a single profile-inclusive spending proposal. |
 | 2026-12-08 | Confirmed the actual eight-process launcher instruments only rank zero. |
@@ -81,3 +82,5 @@ AGY `gemini-4-carbon-medium` read the proposal, input source map, prior physical
 - F4: the storage watcher samples every 12 s plus read time; stop and publication can lag. The elapsed budget starts at first observed Running; report container, scheduled and monitored times. The 526 s historical run is not a forecast or upper bound.
 
 `bash "$Y/env.bash" "$Y/decision.py"` verified all 1,726 workload hashes, 73 reader hashes, raw serializer, approved directory vacancy and no existing local plan/receipt/business. Initial inspection of the decorated SDK client raised `TypeError` before any registry or platform write; `inspect.unwrap` identified its defining file. Actual command output: `$Y/decision-unwrapped.log`. No numerical gate or full-bucket evidence follows from this decision.
+
+At 22:18:52 HKT the real native admission under lock saw 0+8/8, no blockers, and an absent cloud directory. `bash "$Y/start.bash"` (gated on the four-mode owner and watcher exiting successfully) created only `exp-1208-221900-185833`, UID `5b117968-4294-4133-8838-9d70f09c134d`. First independent Running poll 22:19:25 HKT on gpu-h800-0326, resource/creator/mount checks passed. Attempt 1 was refused. See `qwen_bucket_profile_20261208qwenwindow1_start.json`. Independent CPU verification: `bash "$Y/after.bash"`.
