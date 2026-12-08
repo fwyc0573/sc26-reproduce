@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
 | 2026-12-09 | Verified isolated Dense operand preparation, publication and spending preflight. |
 | 2026-12-08 | Closed the four-rank rep0 control milestone; scoped the next decision to formal source and cost evidence. |
 | 2026-12-08 | Defined per-case spending limits conditional on verified inputs and locked capacity. |
@@ -860,3 +861,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Four independent rep0 captures and the prospective residual checks are complete. Before later Dense measurements choose a single execution source, check the real formal native/operand/replay entrypoints and the allocation bound requirements on that source, and freeze the prospective prediction and separate spend. No rep1/rep2 launch follows from rep0. In parallel, keep the two existing Qwen qualification owners and their existing verifiers; only a successful case-specific release can feed its native plan. 10 remains open on same-backward device evidence.
 
 09: Use the isolated Dense operand registry for one fresh capture while the two original Qwen CPU qualifications remain independent. Publish the distinct owner to the integration task for consumption by the same frozen recorder source. Only after terminal proof, regenerate current readiness and qualify actual inputs. Dense and any eight-H800 Qwen owner must be serialized; keep the existing 8-GPU task limit.
+
+09: Keep Dense capture and independent qualification on their frozen source. At the original terminal receipts, check source-bound readiness from the fit publication checkout, prepare the four fit plans and a separate rank-zero strict plan against the real qualified bytes. Require current four-rank simulator admission before a matched native plan. Preserve the earlier aggregate and the existing Qwen CPU owners.

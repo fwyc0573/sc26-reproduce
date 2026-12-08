@@ -1,0 +1,174 @@
+{
+  "observed_at": "2026-12-08T16:35:47.118775+00:00",
+  "source": "caf421b896db58dd7c33c276a21a116220ccf9d2",
+  "base": "6c9c42c2ffa2bf3c365df2af4c73e32fe8eb3187",
+  "before": {
+    "source": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands",
+    "before": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c",
+    "after": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c",
+    "observations": {
+      "existing_aggregate": "Dense preparation record already exists; retain its frozen inputs",
+      "existing_read": "Native timing capture source changed; recapture with the current source: cmd.py",
+      "budget_under_subdirectory": "Staged budget document is outside the task record"
+    },
+    "subdirectory_isolated_from_task_receipts": true
+  },
+  "after": {
+    "source": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-publication",
+    "records": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "historical": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation.json",
+      "marker": "20261208host1fitb",
+      "sha256": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c"
+    },
+    "marker": "20261208densecurrent1",
+    "mode": "after",
+    "outputs": {
+      "admit": {
+        "type": "FileNotFoundError",
+        "message": "[Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261209densefit1_rank0_plan.json'",
+        "missing": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261209densefit1_rank0_plan.json"
+      },
+      "read": {
+        "type": "ValueError",
+        "message": "Missing current Dense preparation record; run prepare_target_dense_timing.py",
+        "missing": null
+      },
+      "fit": {
+        "type": "FileNotFoundError",
+        "message": "[Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208densecurrent1.json'",
+        "missing": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208densecurrent1.json"
+      }
+    },
+    "job_created": false,
+    "registered_budgets": 22,
+    "matching_receipt_roots": 38,
+    "capture_sources_equal": {
+      "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+    },
+    "current_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208densecurrent1.json",
+    "qualified_report_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208densecurrent1.json"
+  },
+  "renamed_original": {
+    "historical": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation.json",
+    "sha256": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c",
+    "copy": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-fit-publication/relabel/target_dense_preparation_20261208densecurrent1.json",
+    "refused": "Dense preparation did not freeze the selected operand qualification and owner"
+  },
+  "fit_cost_history": {
+    "previous_fit_marker": "20261208host1fitb",
+    "aggregate_sha256": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c",
+    "rank_costs": [
+      {
+        "rank": 0,
+        "name": "exp-1208-170848-593968",
+        "uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+        "native_operand_marker": "20261208host1",
+        "mode_count": 2,
+        "artifact_count": 7,
+        "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank0_submission.json",
+        "owner_sha256": "c71e3c62229f9c91063a3f0feaf23a08354a6dea45298b3c5c169bd93378595e",
+        "container_seconds": 1955.0,
+        "reservation_to_release_seconds": 1976.148781,
+        "sampled_peak_rank_bytes": 25992722,
+        "sampled_peak_total_bytes": 25992722,
+        "released_artifact_bytes": 25992722
+      },
+      {
+        "rank": 1,
+        "name": "exp-1208-174801-352271",
+        "uid": "f100eaff-3126-40a1-82ba-6f4bb61fb2d0",
+        "native_operand_marker": "20261208host1",
+        "mode_count": 2,
+        "artifact_count": 7,
+        "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank1_submission.json",
+        "owner_sha256": "38299608feb4fd5da8e69729edb7588b6bb1603bfdcc2f848d22cd3ab286bb3f",
+        "container_seconds": 1786.0,
+        "reservation_to_release_seconds": 1956.822548,
+        "sampled_peak_rank_bytes": 25715608,
+        "sampled_peak_total_bytes": 79316525,
+        "released_artifact_bytes": 25715608
+      },
+      {
+        "rank": 2,
+        "name": "exp-1208-175014-617713",
+        "uid": "596d86ee-95b7-4a24-93bb-a208de72f15c",
+        "native_operand_marker": "20261208host1",
+        "mode_count": 2,
+        "artifact_count": 7,
+        "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_submission.json",
+        "owner_sha256": "b83dcd36b096629add4f73c04815c34f3cb9911b4d72c410380ad83493cfa54f",
+        "container_seconds": 1544.0,
+        "reservation_to_release_seconds": 1561.17737,
+        "sampled_peak_rank_bytes": 27161959,
+        "sampled_peak_total_bytes": 79316200,
+        "released_artifact_bytes": 27161959
+      },
+      {
+        "rank": 3,
+        "name": "exp-1208-175229-215494",
+        "uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+        "native_operand_marker": "20261208host1",
+        "mode_count": 2,
+        "artifact_count": 7,
+        "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank3_submission.json",
+        "owner_sha256": "5b4a575bf1ac275695d7bcdcaca02f1f70a07fd994a3f98f0cf915faca605a39",
+        "container_seconds": 1737.0,
+        "reservation_to_release_seconds": 1807.599957,
+        "sampled_peak_rank_bytes": 27134984,
+        "sampled_peak_total_bytes": 106005273,
+        "released_artifact_bytes": 27134984
+      }
+    ],
+    "distinct_files": 28,
+    "total_artifact_bytes": 106005273,
+    "upper_bound_asserted": false,
+    "new_budget_registered": false
+  },
+  "cpu_checks": {
+    "preparation_and_readiness": "65 passed, 1 warning in 571.48s (0:09:31)",
+    "dense_strict": "10 passed, 58 deselected in 5.97s"
+  },
+  "review": {
+    "scope": "selection of the immutable Dense fit publication by operand qualification",
+    "model": "gemini-4-carbon-medium",
+    "attempts": 1,
+    "exit_code": 124,
+    "stderr": "error: interrupted",
+    "verdict": null
+  },
+  "qwen_business_observation": [
+    {
+      "case": "expert",
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261208archive1/qualification.log",
+      "at": "2026-12-08T16:27:25.645560+00:00",
+      "bytes": 11882,
+      "modified": "2026-12-08T16:27:15.732247+00:00",
+      "last_business_marker": "TARGET_QWEN_REDUCTION_QUALIFIED 6 6 [1, 5]"
+    },
+    {
+      "case": "tp",
+      "path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261208archive1/qualification.log",
+      "at": "2026-12-08T16:27:25.650527+00:00",
+      "bytes": 5543,
+      "modified": "2026-12-08T15:08:59.526074+00:00",
+      "last_business_marker": "TARGET_QWEN_MOE_INPUTS_QUALIFIED 7 14"
+    }
+  ],
+  "latest_dense_monitor_observation": {
+    "at": "2026-12-08T16:35:32.979422+00:00",
+    "uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+    "phase": "Running",
+    "storage": {
+      "total": 286894072800,
+      "files": 568,
+      "absent": false
+    },
+    "signals": null
+  },
+  "formal_eligible": false,
+  "new_gpu_submission": false
+}
