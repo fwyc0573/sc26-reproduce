@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified case-specific matrix input selection on all 16 Qwen ranks. |
 | 2026-12-08 | Checked current Qwen CPU probes, live owner retention and SDK preparation for both original configurations. |
 | 2026-12-08 | Recorded three independent live admissions and distinct Dense nodes. |
 | 2026-12-08 | Reopened sixteen Expert/TP native manifests and compared the actual capture sources and commands. |
@@ -11001,3 +11002,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: All three independent rank 1–3 four-mode owners are Running. Locked counts 0+1, 1+1, 2+1; no blockers. Immutable start snapshots record different nodes 0390, 0195 and 0550. Neither a complete profile nor a terminal receipt is asserted by the starts.
 
 09: Current Gloo 40/40 and Expert 64/64 CPU checks passed. Both historical native owner reads returned 404. Actual native SDK dry-runs with newly bound readiness pass for both cases; no new GPU requested. AGY design process exited 124 after emitting actionable findings and a local plan; see the actual-input report and design review.
+
+09: Fixed case-specific native rank selection. Both original non-overlap Qwen reports reproduced the missing top-level `ranks` before the change. CPU matrix assembly now binds all 16 inputs to the intended command; three neighboring overlap tests passed. No formal gate was opened.

@@ -1128,9 +1128,12 @@ def prepare_matrix(case="dense", marker=None, native_marker=None):
     verify_readable(paths)
     commands = [row for rank in range(case.world) for row in rank_commands(cloud, rank, case, native)]
     hashes = {str(path): sha256(path) for path in paths}
+    rank_source = native
+    if case.family == "qwen" and case.configuration is None:
+        rank_source, = (command for command in native["commands"] if command["case"] == case.name)
     inputs = {}
     for rank in range(case.world):
-        row, = (row for row in native["ranks"] if row["rank"] == rank)
+        row, = (row for row in rank_source["ranks"] if row["rank"] == rank)
         initial, = (row for row in qualification["initial_states"] if row["rank"] == rank)
         require(initial["model_optimizer_rng_scheduler_exact"] and all(
             initial[field] == row["initial_state"][field] for field in ("path", "bytes")), "Unqualified initial state")
