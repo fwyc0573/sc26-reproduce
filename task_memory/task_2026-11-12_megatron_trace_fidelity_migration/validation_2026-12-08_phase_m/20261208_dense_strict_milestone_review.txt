@@ -1,0 +1,212 @@
+boss YC，以下为对 Dense 诊断里程碑 `dense-four-strict`（`20261208host1r0`–`20261208host1r3`，对应 `rank0`–`rank3`）的只读独立里程碑评审报告。
+
+---
+
+## 1. 里程碑总体结论
+
+- **操作级诊断里程碑结论：PASS（严格限定在 `operational-diagnostic-only` / `operand_diagnostic` 范围）**。4 个 rank（`TP=2, PP=2, DP=1`）均在独立 `codesign` `NVIDIA H800` 单卡作业上一次运行成功（`Succeeded`, `exitCode=0`, `restarts=0`, `owner_exit=0`, `freeze_released=true`, 1,773 个源码文件哈希前后完全一致），完成了 15 步（`steps 0..14`，含 5 步预热 + 10 步测量区间）fake-group 严格确定性回放，6 项初始状态与每步 17 项张量/状态校验全部精确相等。
+- **正式准入与性能仿真边界结论：CLOSED（未放行，且证据自身已诚实置否）**。全部 4 份记录均显式标记 `formal_eligible: false`、`formal_accuracy_passed: false`、`formal_elapsed_bound: null`、`matched_native_step: null`、`profile_bytes: 0`。本次证据仅证明单 rank 假通信组算子输入与状态回放等价，**不构成** [09-legacy-non-overlap-simulation.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/tickets/09-legacy-non-overlap-simulation.md#L76-L86) 与 [plan.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/plan.md#L223-L230) 要求的正式计时（`5 warmup + 10 measured, 3 repetitions`）、Nsight 采集或仿真误差门禁（单步计算 `<=5%`、端到端单步 `<=10%`），也**不构成**正式运行耗时或存储的保守上界。
+
+---
+
+## 2. 按优先级排序的发现
+
+### P1（Medium / 高置信度）：`budget_watchdog` 中的 `*_upper_bound` 字段命名失真，实际值严格小于容器与进程真实耗时
+- **证据**：
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json#L3719-L3730)
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_submission.json#L3719-L3728)
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_submission.json#L3734-L3743)
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_submission.json#L3747-L3756)
+- **事实**：`budget_watchdog.clock_start` 从宿主机轮询首次观测到 `Running`（`running_observed_at`）才开始计时，比容器 `startedAt` 晚 `4.603s–6.979s`（在 `r0`、`r1`、`r2` 中甚至晚于容器内 `business.started_at`）。因此 4 个 rank 的 `observed_running_seconds_upper_bound`（`2152.172s`、`2116.428s`、`2283.121s`、`2259.048s`）**全部严格小于** worker 单调时钟总耗时 `worker_complete_seconds`（`2155.263s`、`2118.284s`、`2286.806s`、`2260.039s`）与容器生命周期 `container_seconds`（`2156s`、`2119s`、`2287s`、`2261s`），更未计入 `PodScheduled -> startedAt` 的调度/拉取镜像开销（`r0` 高达 `192.0s`）。
+- **务实修正**：后续生成 schema 时将 `observed_running_seconds_upper_bound` / `gpu_seconds_upper_bound` / `cpu_core_seconds_upper_bound` 更名为 `host_polled_running_seconds`（或以 `PodScheduled -> finishTimestamp` / 轮询前一拍下界到终止观测上界计算真正的保守上界）；**不要回改**本次已冻结的不可变回执。
+
+### P2（Medium / 高置信度）：`r0_verified.json` 缺失 `receipt_clocks` 与对 `submission.json` 的摘要绑定，且同名 `*_sha256` 字段跨文件混用原始字节摘要与规范化 JSON 摘要
+- **证据**：
+  - `r0` 缺失 `receipt_clocks` 及 `submission` 哈希：[phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json#L1-L169) 对比 `r1..r3` 的 `receipt_clocks`（如 [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json#L169-L183)）。
+  - 同名字段语义分裂：
+    1. `plan_sha256` 在 `verified.json`（L7）与 `submission.json:staged_budget_reservation.plan_sha256` 中为**规范化 JSON SHA-256**，但在 `business.json`（L20）、`validation_summary.json`（L3）、`observations.jsonl`（L1–L12）及 `submission.json:matrix_sha256`（L1917）中为**原始文件字节 SHA-256**。
+    2. `summary_sha256` 在 `verified.json`（L103）与 `validation_summary.json`（L93）中为**剔除 `summary_sha256` 键后的规范化 JSON SHA-256**，而 `observations.jsonl`（L12 `summary.sha256`）与 `submission.json:source_release_evidence.validation_summary.sha256` 为**原始文件字节 SHA-256**。
+    3. `verified.json:journal_sha256`（L104）为 12 行完整 `observations.jsonl` 的原始字节 SHA-256，而 `validation_summary.json:journal_prefix_sha256`（L92）为前 11 行前缀字节 SHA-256。
+    4. `r0_submission.json` 的 `budget_watchdog`（L3724–L3725）含 `ended_before_cap` 与 `terminal_phase`，而 `r1..r3_submission.json` 删去了这两个键。
+- **务实修正**：在后续审计消费工具与新回执生成器中统一采用 `r1..r3` 的显式双字段命名（`*_file_sha256` vs `*_canonical_sha256`），并在顶层必选绑定 `submission_file_sha256`。
+
+### P3（Low–Medium / 高置信度）：`maximum_sampled_bytes` 在 `r0` 与 `r3` 严重低估最终落盘字节数，不可用作云存储峰值观测值
+- **证据**：
+  - `r0`：`maximum_sampled_bytes = 141,759`（仅采到 `strict.log`），而 `final_storage.total = 8,400,094`（低估约 **59.3 倍**），见 [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json#L158-L162)。
+  - `r3`：`maximum_sampled_bytes = 5,558`（仅采到未写完的 `strict.log`），而 `final_storage.total = 8,314,132`（低估约 **1,495.9 倍**），见 [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json#L158-L162)。
+- **原因与修正**：约 `8.25–8.30 MB` 的 `audit/rank{r}.json` 与 `11,780 B` 的 `samples/business.json` 在子进程退出前瞬间写入，宿主机轮询采样漏过了尾部突发写入；同时容器本地临时目录 `/workspace/tmp/pm-*` 不在云目录统计内。后续应定义 `observed_peak_cloud_bytes = max(maximum_sampled_bytes, final_storage.total)`。
+
+### P4（Low / 高置信度）：残差策略未评估、显式 NaN 检查标志为 `false`、`fresh_qualification_release_asserted: false` 及脚本模板重复导出
+- **证据**：
+  - 残差策略：`declared_residual_policies: {"native": "dense", "fake": null}`，`residual_policy_missing: true`，`residual_policy_evaluated: false`（各 rank `*_business.json` L96–L104、`*_validation_summary.json` L57–L65、`*_verified.json` L112–L118）。
+  - NaN 标志：`strict_business` 中 `native_nan_check: false`、`fake_admission_nan_check: false`、`restored_nan_check: false`（各 rank `*_business.json` L105–L107）。
+  - 放行断言位：`configuration_matching.fresh_qualification_release_asserted: false`（各 rank `*_plan.json` L97）。
+  - 生成命令重复：各 rank `*_plan.json` L1909 的 `recipe` 重复拼接了两次 `set -euo pipefail; umask 022` 与两次 `OMP_NUM_THREADS=8; MKL_NUM_THREADS=8`，且从兄弟 worktree `/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/...` 执行脚本（已由 1,773 项 `source_sha256` 完整锁定，不影响本次哈希溯源）。
+- **务实修正**：进入正式测量前，在 fake replay 侧显式声明并评估 `"fake": "dense"` 残差策略，打开显式有限值（NaN/Inf）门禁标志，清理 `recipe` 重复拼接，并在主合并分支上统一执行路径。
+
+---
+
+## 3. 实际回执与原始摘要核验
+
+### 3.1 作业身份、并发准入与资源回执
+
+| Rank | Marker | RJob Name / UID | 物理节点 | GPU 并发准入 (`known_active` -> `aggregate` / `limit`) | 容器运行窗口 (UTC) | 终态与源码一致性 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `rank0` | `20261208host1r0` | `exp-1208-201041-270841` / `1aed0f14-bf88-4642-a2c0-f9e05f7d090f` | `gpu-h800-0235` | `0 -> 1 / 8`（无排除节点） | `12:13:55Z` – `12:49:51Z` | `Succeeded`, `exit=0`, `1773/1773` unchanged |
+| `rank1` | `20261208host1r1` | `exp-1208-205212-020761` / `544691eb-457b-46b0-aa4b-d38b96765ab4` | `gpu-h800-0235`（`r0` 结束后复用） | `0 -> 1 / 8`（无排除节点） | `12:52:16Z` – `13:27:35Z` | `Succeeded`, `exit=0`, `1773/1773` unchanged |
+| `rank2` | `20261208host1r2` | `exp-1208-205423-484656` / `67afa166-6ff9-40bf-a355-363689535431` | `gpu-h800-0582` | `1 -> 2 / 8`（排除 `0235`） | `12:54:37Z` – `13:32:44Z` | `Succeeded`, `exit=0`, `1773/1773` unchanged |
+| `rank3` | `20261208host1r3` | `exp-1208-205636-335423` / `eb78163b-317a-4df5-ac9f-73b267d57bd1` | `gpu-h800-0157` | `2 -> 3 / 8`（排除 `0235`, `0582`） | `12:56:52Z` – `13:34:33Z` | `Succeeded`, `exit=0`, `1773/1773` unchanged |
+
+- 全部 4 个作业均验证为：`creator = i-fengyicheng`，`charged_quota_group = codesign`，`1x NVIDIA H800 (0x232410DE)`，`8 CPU / 125Gi`，镜像 `hub.i.basemind.com/mg-echo/megatron-h800@sha256:b70727756a811a26f6c506f10113d55a07918782eb5fc6b8681959b02c18c2d5`，`Python 3.12.13` / `torch 2.11.0+cu130` / `transformer_engine 2.20.2` / `triton 3.6.0`，并发峰值 3 张 GPU（符合 `requirements.md` L1106 `TASK_GPU_LIMIT=8` 与并发节点隔离要求）。
+- 4 个 rank 的 `plan.json:source_sha256` 字典（1,773 项）跨 rank 逐项比对差异为 `{}`（完全一致）。
+
+### 3.2 24 份证据文件的精确原始字节 SHA-256 与规范化摘要核验表
+
+所有内部交叉引用（`matrix_sha256`、`plan_sha256`、`business_sha256`、`report_sha256`、`journal_prefix_sha256`、`journal_sha256`、`summary_sha256`、`validation_summary.sha256` 及 `r1..r3` 的 `receipt_clocks`）均与重算结果 **100% 吻合**：
+
+| Rank | 构件后缀 | 原始文件字节 SHA-256 (`raw`) | 规范化 / 前缀 SHA-256 (`canonical` / `prefix11`) |
+| --- | --- | --- | --- |
+| `r0` | `_plan.json` | `688e61fe3e48f0af343da653fab6d9c6e91b3216a4e85bd61dd39122b902a8cc` | `6fb726d0a9e87f0f8e4615a817ef6358a73ddcaee723c6eff4e28fad0ef5a40a` (`canonical`) |
+| `r0` | `_submission.json` | `02a136686477351dc0c1d973a92a1da864124435619153508e25a713f898e9e5` | `81003c624509d3bf2240464a2a9d5258dfd9551b7d80266e459b0acc813fbb7c` (`canonical`) |
+| `r0` | `_business.json` | `27e69c4fbd6103d8183f51a37919594f0b1b881b33de40503e080c0b458b3522` | `80e9ceae8d4c7a8878d39594b0357c92e3c8a0808bf4272fb18a27c75ba4fc5a` (`canonical`) |
+| `r0` | `_observations.jsonl` | `2d3662c3b552e30ad11479de034bb5dd4b88aef1e3f1f5c52a8a4d04a9419cc6` | `7ef2baf65bdb2d8d9cbfc487647ee4889d70505fb04fc2c2fb8946e0705d070e` (`prefix11`) |
+| `r0` | `_validation_summary.json` | `ba1e16d456f08c2b3dd9a10b0291a481cab3d82c8a599d538fa6e4548afe55ca` | `a1a86aa2cb67392d9a1e5a37c052944f20de41ddee06c145819872712abd0c32` (`canon_no_sum`) |
+| `r0` | `_verified.json` | `f452700b606125cbdfcd352631e759cf18be624899a785c43f52ba3d8c07826d` | `07f962c7b60023090e1a409e8a53d261fcdb865e055da9829b16664119317a98` (`canonical`) |
+| `r1` | `_plan.json` | `2d5e0dea0b07f73221d8089129c9f01877a255cbfbdfe3217e8c5b56d5ac22d9` | `04981edbb7ed399ab814dff2ff845b4771ef95ceba311c133c67ec74ffcf32f3` (`canonical`) |
+| `r1` | `_submission.json` | `ef5d2a3cd009717116badf9ed624c6c7cefb58a662adad2308240de82e081969` | `7825857d1a1a751f9c2c355e3aa443d769865a8bc06a99ee5a02243e7a08c5c1` (`canonical`) |
+| `r1` | `_business.json` | `bd73b7f2391d2efef83c345bad6cf2486cc5d69d84b00fe68fff202b8f1a092a` | `cf41df39de3e60d84f3eb25477f668f9c427b39b9b75f8292530b366982ae462` (`canonical`) |
+| `r1` | `_observations.jsonl` | `7623d72ab0d76a9c53b615a1c7d3f55f5624a7985ac429ffcfa1666d349cfe97` | `ec917addfd71b1c42409913f9c568635c91024cb56ce071749a047db5fd72615` (`prefix11`) |
+| `r1` | `_validation_summary.json` | `d7e4f9eec3a9d676fea881990044cb324c654bdae9034ca8ea95ac84947a4dbe` | `ac3d2852f2c6cbcac9694a9bcc68b996b7297b124496a29debcf46749b494c3e` (`canon_no_sum`) |
+| `r1` | `_verified.json` | `e1ba8defc684bd872ff530230a79634778562ed601f9a94ace7d162e502b4591` | `778e0726df1f5a28ce59ddaec6462de96d7eb1df7fa2e634dba789965834458b` (`canonical`) |
+| `r2` | `_plan.json` | `c14f7f0d5c2d645617c5255c222e6228846f9d382821c3a5b58dd0aa0eb6ec96` | `b6d4457f47754e3fb31e05bcfc68c5c254af26bcd83ebafbcedb69b835cf0dc8` (`canonical`) |
+| `r2` | `_submission.json` | `063aae9e46afba213e8adb5994726dc4d79bea1d4dac6d056f08ef9c732aad93` | `76d795205752996fcb39cb9009d6783b952c30b40b8a90534539fc15f6410799` (`canonical`) |
+| `r2` | `_business.json` | `049beaa6fffc17e7ebcedc19730b0c2212237782d546eb888b8c6e139ffd2082` | `82d6564e6cfb6157263ef44827b54d024e93e1a9f517cae1aff356c700d849fd` (`canonical`) |
+| `r2` | `_observations.jsonl` | `d9be9f507839bf28fbc04a3804cc1e82ded97fcc52a638e500a4af2e5c16ac47` | `dc9c493dedf6d6a55dfb7f214cf8850fa19f10d9854b0b0aeb03c95d59f1f5a6` (`prefix11`) |
+| `r2` | `_validation_summary.json` | `82bde43c29425ca386e29771caa0ef90f1487d90ba1c09f8e701f1a32b47ac2c` | `058e96e3ea7754742e2621a304d9b80d361d9b5c297ab92f2a7b7f6072a4fb80` (`canon_no_sum`) |
+| `r2` | `_verified.json` | `703a9d0f694d7186f95258a518f757541cc71195abe4058de0f87decaeccae27` | `1dcda13eac708d5be6e694ba766a77289db44e46a8f3608e6ce99b45c1f9c6fa` (`canonical`) |
+| `r3` | `_plan.json` | `2124f2bf5984134a393ea59b23c485858b8a72c9277e5a227f7635d1ef96f273` | `78439f30a86f473359462d8a8e3da8253f0eb54fdc82df3bcdf35238db6cd23d` (`canonical`) |
+| `r3` | `_submission.json` | `ae2b1df5c9061d903d4a0d6b036e8bc5175de7cde6e1612ff97c789c6fbb79f9` | `64366076306440c20379c14238b4a9f2ddce70b36c8224f48205aa7c43213a15` (`canonical`) |
+| `r3` | `_business.json` | `3805e52321812aed54889ebe5a693afb896704b6b46612d6c8def701a5fd72a1` | `d0f6a1d1ad9a36fb5241d6e96ae8699d955cb86c1e34fa364c07d635ef2cab93` (`canonical`) |
+| `r3` | `_observations.jsonl` | `4777675c4540baed01faaa0797ecfcf2a94345d70e2e23d1cc07d0dce70fd503` | `1abea606d46428be804466c8b6850342a03aa670b7de2ecfb3af9455f84a90c8` (`prefix11`) |
+| `r3` | `_validation_summary.json` | `6db9cdf4786d781b5c95235fe77fb2baccf908d6d349ae38e8b9627cf5200e3f` | `9152b539b0907c75d3e68141ca2ad8eee2b928e333902e1932e30aafece53977` (`canon_no_sum`) |
+| `r3` | `_verified.json` | `cd63dfee789a310367ab69c5852980bceb0d6b48fbae66040b036fa624c78a2c` | `9244d8e208b7b39b192feccca1c431506afef15360111b5408add73ab5b49edb` (`canonical`) |
+
+- 外部前置产物与云端输出摘要绑定（全部 4 个 rank 一致引用）：
+  - 原生算子捕获 `native_business.sha256`（`target_dense_operands_20261207flags1/business.json`）：`95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9`
+  - 宿主机资格校验 `qualification_report.sha256`（`target_dense_operand_qualification_20261208host1.json`）：`ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8`（其 `original_qualification_owner.sha256` 为 `549ea03fa545976e6c4cf52ca9fd03a7023a0a8b1cbd794c36e5e62a4c13395a`）
+  - 各 rank 云端产出三件套（`strict.log` / `samples/business.json` / `audit/rank{r}.json`）字节与 SHA-256 在 `business.json`、`validation_summary.json`、`verified.json` 三处完全一致，且字节和精确等于 `final_storage.total`（`r0: 8,400,094 B`，`r1: 8,263,829 B`，`r2: 8,331,362 B`，`r3: 8,314,132 B`）。
+
+---
+
+## 4. 语义结论（Semantic Verdict）
+
+- **契约对齐度**：符合 [requirements.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/requirements.md#L1102-L1107)、[plan.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/plan.md#L824-L837) 及 [09-legacy-non-overlap-simulation.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/tickets/09-legacy-non-overlap-simulation.md#L27-L32) 中对 Dense 基线 `TP=2, PP=2, DP=1`（4-GPU 拓扑，`seq_length=4096, micro_batch=1, global_batch=4, 36 layers, hidden_size=4096, bf16, 1F1B, legacy non-overlap`）在测量区间（15 步 = 5 warmup + 10 measured）上的单 rank fake-group 严格确定性回放要求。
+- **逐项语义证据**（各 rank `*_business.json` L92–L511、`*_validation_summary.json` L35–L69）：
+  - `strict_audit_passed: true`，`semantic_passed: true`，`all_passed: true`，`step_count: 15`，`recorded_state_steps: 15`，`pipeline_receives: 60`（15 步 × 4 micro-batches），`collective_value_replay: true`。
+  - `initial_fields_equal` 全部 6 项（`model_config`, `parallel_layout`, `initial_weights`, `initial_optimizer_state`, `initial_scheduler`, `initial_rng`）在 4 个 rank 上均为 `true`。
+  - `steps[0..14]` 每步全部 17 项（`iteration`, `forward_count`, `backward_count`, `finalization_count`, `optimizer_count`, `batches`, `pipeline`, `rng_before_step`, `pre_dp_grads`, `post_dp_grads`, `grads_before_optimizer`, `optimizer`, `optimizer_state`, `model_weights_after_optimizer`, `scheduler_before_step`, `collective_count`, `rng_after_step`）在 4 个 rank × 15 步 = 60 个 rank-step 上全为 `true`。
+- **资格门禁结论**：由于 `purpose: "operational-diagnostic-only"`、无原生计时配对、无 Nsight profile 且 `fake` 残差策略未声明/未评估，`formal_eligible: false` 且 `formal_accuracy_passed: false`，状态诚实无越界声明。
+
+---
+
+## 5. 非重叠计时证据与“非正式上界”核验
+
+### 5.1 单调时钟（`time.monotonic_ns`）非重叠分解与多时钟对照
+
+在全部 4 份 `*_observations.jsonl`（L1–L12）中，前 11 条子事件按 `start_ns` 严格递增且满足 `prev.end_ns <= next.start_ns`（最小间隔 `0.000000000s`，**重叠事件数为 0**），第 12 条 `worker_report_complete` 精确包裹从第 1 条 `worker_entry.start_ns` 到报告落盘后的总区间：
+
+| 指标 | `r0` (`rank0`) | `r1` (`rank1`) | `r2` (`rank2`) | `r3` (`rank3`) |
+| --- | --- | --- | --- | --- |
+| `PodScheduled -> container.startedAt` | **`192.000s`** | `2.000s` | `10.000s` | `13.000s` |
+| `child`（`strict` 回放主进程） | `2148.338s` | `2111.510s` | `2281.100s` | `2254.087s` |
+| `plan_and_owner_check` + `worker_preflight` + `validation` + `source_recheck` + 5×`publication` + `worker_entry` | `6.215s` | `6.559s` | `5.414s` | `5.696s` |
+| 11 项非重叠子事件合计 (`sum11`) | `2154.553s` | `2118.070s` | `2286.513s` | `2259.783s` |
+| Worker 未归因间隙 (`worker_unattributed_seconds`) | `0.710s` | `0.215s` | `0.293s` | `0.257s` |
+| `worker_report_complete` 总单调耗时 | `2155.263s` | `2118.284s` | `2286.806s` | `2260.039s` |
+| 容器生命周期 (`startedAt -> finishedAt`) | `2156.000s` | `2119.000s` | `2287.000s` | `2261.000s` |
+| `PodScheduled -> finishTimestamp` | **`2349.000s`** | `2122.000s` | `2299.000s` | `2275.000s` |
+| `budget_watchdog.observed_running_seconds_upper_bound`（漏计前端） | `2152.172s` | `2116.428s` | `2283.121s` | `2259.048s` |
+
+- `worker_unattributed_seconds`（`0.215s–0.710s`，占 worker 总耗时 `<=0.033%`）主要由两段非重叠间隙构成：`worker_preflight -> publication`（`0.140s–0.639s`）与最后一次 `publication -> worker_report_complete.end_ns`（`0.061s–0.064s`）。
+
+### 5.2 为什么 `105` 分钟预算与每 rank `1` 次观测均不是正式上界
+
+1. **`105` 分钟是操作级看门狗熔断上限，不是工作负载时间紧上界**：`plan.json`（L46–L47）中的 `wall_clock_limit_minutes: 120`、`safety_margin_minutes: 15` -> `max_elapsed_minutes: 105`（`6300s`）只是 [requirements.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/requirements.md#L1106) 授权的防失控保护阈值（约为单次 `strict` 实测 `~35.3–38.1 min` 的 `2.76–2.97` 倍），不代表单次运行上界，也不能直接外推包含 `timed` × 3 重复 + Nsight 采样的正式多模式作业。
+2. **每 rank 仅 `N=1` 次观测（`repetitions: 1`），无分布方差与尾延迟置信度**：
+   - 节点间已可见显著差异：在 `gpu-h800-0235` 上运行的 `r0`/`r1` 子进程耗时为 `2148.3s`/`2111.5s`，而在 `0582`（`r2`）和 `0157`（`r3`）上分别增至 `2281.1s`（`+8.0%`）和 `2254.1s`（`+6.8%`）。
+   - 调度与冷启动波动剧烈：同一节点 `0235` 首次冷启动 `r0` 的 `PodScheduled -> startedAt` 耗时 **`192.0s`**，而热复用 `r1` 仅 **`2.0s`**（相差 96 倍）。
+   - GPU 频率非锁定稳态：4 份 `business.json`（L531, L551）均显示容器启动时 SM 频率处于空闲 `345 MHz`（温度 `30–34°C`），结束时处于 `1980 MHz`（`38–42°C`）。`N=1` 无法覆盖冷热节点、JuiceFS/NFS 抖动与频率爬升的尾部上界。
+
+---
+
+## 6. 数值边界与局限（Numerical Limits）
+
+1. **零性能保真度结论**：`matched_native_step: null`、`formal_elapsed_bound: null`、`profile_bytes: 0`。本次 `strict` 模式插桩重度确定性状态钩子（15 步耗时约 `35.2–38.0` 分钟，约合 `~141–152 秒/步`），该耗时包含逐张量序列化/比对开销，**严禁**当作真实训练步耗时或仿真校准基线；单步计算误差 `<=5%` 与单步端到端误差 `<=10%` 尚未测量（相对误差在当前阶段未定义/未评估）。
+2. **残差策略不完整**：`declared_residual_policies` 仅为 `{"native": "dense", "fake": null}`，`residual_policy_missing: true`。
+3. **显式有限值（NaN/Inf）门禁未开启**：`native_nan_check`、`fake_admission_nan_check`、`restored_nan_check` 均为 `false`；当前仅依赖与宿主机资格校验过的原生操作数（`qualification_report` `ce087c66...`）逐张量精确相等提供间接约束，且 `fresh_qualification_release_asserted` 在 `plan.json` L97 中仍为 `false`。
+4. **单 rank 假通信组边界**：`collective_value_replay: true` 通过预录原生通信张量喂给单卡进程来隔离检验单 rank 计算图确定性，本身不检验真实跨卡 NCCL 通信时序或网络竞争（尽管 `plan.json` L1909 设置了 `NCCL_DEBUG_FILE`，实际云端目录仅生成 3 个业务文件，未触发真实多卡 NCCL 日志）。
+
+---
+
+## 7. 已检查路径与行号清单
+
+仅检查了提示词限定的 3 份源头文档与 4 个成功证据 stem 下的 24 份不可变文件（共 27 个路径，未读取任何范围外兄弟文件、代码文件或云端路径）：
+
+- 源头需求、计划与工单：
+  - [requirements.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/requirements.md#L1-L186) 及 [requirements.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/requirements.md#L928-L1120)
+  - [plan.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/plan.md#L160-L249) 及 [plan.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/plan.md#L800-L838)
+  - [09-legacy-non-overlap-simulation.md](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/tickets/09-legacy-non-overlap-simulation.md#L1-L92)
+- `r0`（`rank0`）证据组：
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json#L1-L169)
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_plan.json#L1-L200)（及 `#L1895-L1910`，全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_submission.json#L1917-L1925)（及 `#L3597-L3778`，全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_business.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_business.json#L1-L561)
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_observations.jsonl](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_observations.jsonl#L1-L12)
+  - [phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_validation_summary.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_validation_summary.json#L1-L94)
+- `r1`（`rank1`）证据组：
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_verified.json#L1-L184)
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_plan.json#L1-L130)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_submission.json#L3597-L3776)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_business.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_business.json#L1-L561)
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_observations.jsonl](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_observations.jsonl#L1-L12)
+  - [phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_validation_summary.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r1_rank1_strict_validation_summary.json#L1-L94)
+- `r2`（`rank2`）证据组：
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_verified.json#L1-L184)
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_plan.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_plan.json#L1-L130)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_submission.json#L3610-L3791)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_business.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_business.json#L1-L561)
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_observations.jsonl](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_observations.jsonl#L1-L12)
+  - [phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_validation_summary.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r2_rank2_strict_validation_summary.json#L1-L94)
+- `r3`（`rank3`）证据组：
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_verified.json#L1-L184)
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_plan.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_plan.json#L1-L130)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_submission.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_submission.json#L3622-L3804)（全量 JSON 解析校验）
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_business.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_business.json#L1-L561)
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_observations.jsonl](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_observations.jsonl#L1-L12)
+  - [phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_validation_summary.json](file:///data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r3_rank3_strict_validation_summary.json#L1-L94)
+
+---
+
+## 8. 实际执行命令 vs 证据内审阅命令
+
+### 8.1 本次评审实际执行的只读命令
+1. `ls -la <BASE>/tickets/09* <BASE>/phase_m_allocation_measurement_dense_20261208host1r*`（定位 `tickets/09` 与 4 个证据 stem 文件名）
+2. `wc -l <BASE>/requirements.md <BASE>/plan.md` 与 `wc -l <BASE>/phase_m_allocation_measurement_dense_20261208host1r*_strict_plan.json <BASE>/phase_m_allocation_measurement_dense_20261208host1r*_strict_submission.json`（统计行数）
+3. `agy-fast_fast:read_slices`（对 `requirements.md` 和 `plan.md` 提取章节大纲）及只读 `read_file`（读取上述第 7 节所列文件与行段）
+4. 只读内联校验脚本 `python3 - <<'PY' ... PY`（仅读取 24 份证据文件字节与 JSON，独立重算 SHA-256、`time.monotonic_ns` 非重叠区间、容器/Pod/watchdog 时间差、1,773 项 `source_sha256` 跨 rank 一致性及行号；前几次因键名试探报 `SyntaxError`/`KeyError` 退出，最终零错误退出并完成全量核对，全程零文件写入/修改）
+
+### 8.2 仅在证据内审阅（未执行）的命令
+- **Worker 外层包装命令**（`*_plan.json` L1909 / `*_submission.json` L1914 `recipe`）：导出 `PYTHONHASHSEED=0`、`CUBLAS_WORKSPACE_CONFIG=:4096:8`、`NCCL_ALGO=Ring`、`NCCL_PROTO=Simple`、`TMPDIR=/workspace/tmp/pm-20261208host1r{0..3}` 等环境变量后调用：
+  `/usr/bin/python3 /data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/trace_fidelity/execute_phase_m_allocation_worker.py --plan <...>_strict_plan.json`
+- **子进程严格回放命令**（`*_plan.json` L103–L129 `commands[0].argv`、`*_business.json` L57–L84）：
+  `/usr/bin/python3 /data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/trace_fidelity/run_target_fake_replay.py --operand-dir /mnt/codesign-exp/ycfeng/sc26_trace_fidelity/target_dense_operands_20261207flags1 --rank {0..3} --mode strict --steps 15 --output-json <cloud_dir>/samples/business.json --strict-audit-json <cloud_dir>/audit/rank{0..3}.json`
+- **看门狗配置引用的停止脚本路径**（`*_submission.json` `budget_watchdog.stop_script`，因均在上限前 `Succeeded` 未触发）：
+  `/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh`
+
+---
+
+## 9. 剩余未知项与核验边界（Remaining Unknowns）
+
+1. **前置原生算子与宿主机资格报告本体未在本次审查白名单内**：`target_dense_operands_20261207flags1/business.json`（`95452154...`）、`target_dense_operand_qualification_20261208host1.json`（`ce087c66...`）与各 rank 的 `*_approval.json` / `*_receipt_clocks.json` 不在本次指定读取范围内；本报告仅验证了 24 份证据对上述摘要的一致引用，未越界读取其内部原始张量统计（因此无法仅凭当前白名单独立确认原生操作数中是否已执行过有限值/非 NaN 扫描，也无法从源码确认 `fresh_qualification_release_asserted: false` 的置位条件）。
+2. **云端产物实体未跨边界直读**：`/mnt/codesign-exp/ycfeng/sc26_trace_fidelity/phase_m_allocation_dense_20261208host1r{0..3}_rank{0..3}_strict/` 下的 `strict.log`、`samples/business.json`、`audit/rank{0..3}.json` 仅通过宿主机回执与 worker 报告中的三方一致 SHA-256 及字节数核验，未直接访问云盘挂载路径。
+3. **正式计时、Nsight trace 与仿真误差闭环仍待后续阶段完成**：Dense 在 `timed`（`5 warmup + 10 measured × 3 repetitions`）与 `profiled` 模式下的真实耗时分布、云存储峰值，以及 `megatron_LM_simulator.py` 在校准前后的单步计算误差（`<=5%`）与端到端单步误差（`<=10%`）在本诊断证据集中均属于尚未开展的未知项。

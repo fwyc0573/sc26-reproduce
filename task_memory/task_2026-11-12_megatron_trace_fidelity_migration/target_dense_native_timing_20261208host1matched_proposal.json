@@ -1,0 +1,199 @@
+{
+  "case": "dense",
+  "marker": "20261208host1matched",
+  "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_timing_plan_reviewed_20261208host1matched.json",
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native",
+  "workload_source": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+  "canonical_plan_sha256": "ee589bdbb5c82841ac0a676e6da4482087fa7852f61ca8fef4c40880de83acd2",
+  "plan_file_sha256": "a43881cf84a99248f02b975d8340cc3dda4afcd7e852d898d1cedfc0c9c05d7a",
+  "status": "proposal_only",
+  "resources": {
+    "gpu": 4,
+    "cpu": 32,
+    "memory_mi": 256000,
+    "tag": "H800",
+    "group": "codesign",
+    "replicas": 1
+  },
+  "approved_resources_under_review": {
+    "max_running_minutes": 45,
+    "max_gpu_minutes": 180,
+    "max_cpu_core_minutes": 1440,
+    "max_cloud_bytes": 4294967296
+  },
+  "attempts": [
+    0
+  ],
+  "replacement_authorized": false,
+  "clock": "First observed Running; report independent PodScheduled and container timestamps. These spending limits are not duration predictions.",
+  "stop": "Stop only the exact job name and UID under i-fengyicheng with rjob_stop.sh at 45 minutes after first observed Running, at 4 GiB logical bytes anywhere in the dedicated cloud directory, or on lost tracking or wrong hardware/placement/mount. Verify terminal. No retry.",
+  "historical_cloud": {
+    "historical_six_window": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a",
+      "total": 1464701705,
+      "files": 44,
+      "absent": false
+    },
+    "future_directory": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_native_timing_20261208host1matched",
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "old_profiles": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition0_nvtx.nsys-rep": 32521511,
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition1_nvtx.nsys-rep": 32468377,
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/old_dense_native_controls_1112a/repetition2_nvtx.nsys-rep": 32355561
+  },
+  "old_container_seconds": 215,
+  "planning_basis": "Old six-window workload occupied 1,464,701,705 bytes and ran 215 s on an older source. The current four-GPU operand run with audit took 2,071 s for a different workload. Neither bounds this run. One capped 45-minute attempt; 4 GiB includes all files including three profiles, traces, logs and rank results. No proof it will finish inside either cap.",
+  "retention": "Keep all outputs including partial failures. Hash primary rank reports, native profiles, traces, summary and logs; reopen all 6 x 4 rank reports and validate 15 ordinals and original bytes; use the maximum corresponding rank completion for each step. Collect real release and clocks. This is the native half only, no standalone 5%/10% pass.",
+  "ceilings": "8 task GPUs; this preview 1+4=5, fresh live accounting under admission lock with excluded nodes required.",
+  "bindings": {
+    "original": "2f9cd7aaf888c6c677e0755a74ffdbade37a6c0d094abf97d8892c95f345b412",
+    "revised": "ee589bdbb5c82841ac0a676e6da4482087fa7852f61ca8fef4c40880de83acd2",
+    "original_pins": 1782,
+    "additional_pins": 50,
+    "differing": {
+      "submit_target_dense_timing_matrix.py": "ab7b3281c24977372e678d28b90f0c7a661213c67e279e4f5502ab257a4ab371",
+      "target_timing_admission.py": "10ccade23382de6d4e772edd5eb28657fa30d1f4dcd9860f193dc8c0f7106ad9"
+    },
+    "worker": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-matched-native/tests/integration/megatron_fidelity/run_target_native_timing.py",
+    "commands_unchanged": true,
+    "destinations_unchanged": true
+  },
+  "preparation_cpu": {
+    "name": "exp-1208-213801-319904",
+    "uid": "1f0d2a7e-12cc-4462-b1cf-fdcfddfa8442",
+    "at": "2026-12-08T13:38:01.537042+00:00",
+    "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "phase": "Succeeded",
+    "owner_exit": 0,
+    "read_at": "2026-12-08T13:38:23.100007+00:00",
+    "replicas": [
+      {
+        "phase": "Succeeded",
+        "node": "cpu-0123.host.platform.basemind.com",
+        "uid": "7665872f-27c3-498c-8bec-de2ec94d45c5",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "terminated": {
+                "exitCode": 0,
+                "reason": "Completed",
+                "startedAt": "2026-12-08T13:38:05Z",
+                "finishedAt": "2026-12-08T13:38:20Z",
+                "containerID": "containerd://03e96de7df24d7a6910d2006c5a0ffd240072fe1294e07575ed79bf9dbd12d2b"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://03e96de7df24d7a6910d2006c5a0ffd240072fe1294e07575ed79bf9dbd12d2b",
+            "started": false
+          }
+        ]
+      }
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "4",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      },
+      "requests": {
+        "cpu": "4",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "creator": "i-fengyicheng"
+  },
+  "sdk": {
+    "at": "2026-12-08T13:48:14.464934+00:00",
+    "canonical_plan_sha256": "ee589bdbb5c82841ac0a676e6da4482087fa7852f61ca8fef4c40880de83acd2",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 4,
+      "aggregate_task_gpu": 5,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "final_source_binding": {
+    "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_native_timing_plan_bound_20261208host1matched.json",
+    "canonical_plan_sha256": "4475a810b0a533947d29f475c917d9c77783b55bdd978fb9c43164140254d7c9",
+    "file_sha256": "5708a60cd397e89cc3041590b28616e48a6c9dfa43451a6fa05e98028fb5104b",
+    "executor_commit": "8cfdf40",
+    "difference_from_review_candidate": "Only target_timing_admission.py: recheck live UID and terminal state before elapsed-cap stop; no other source, command, resource or limit changed.",
+    "sdk": {
+      "at": "2026-12-08T13:52:07.186376+00:00",
+      "canonical_plan_sha256": "4475a810b0a533947d29f475c917d9c77783b55bdd978fb9c43164140254d7c9",
+      "accounting": {
+        "known_active_task_gpu": 1,
+        "requested_gpu": 4,
+        "aggregate_task_gpu": 5,
+        "blockers": []
+      },
+      "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+      "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "cloud_mount": true,
+      "group": "codesign",
+      "pull_code": false,
+      "preemptible": false,
+      "task_specs": [
+        "default"
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "32",
+          "nvidia.com/gpu": "4",
+          "memory": "256000Mi"
+        },
+        "requests": {
+          "cpu": "32",
+          "nvidia.com/gpu": "4",
+          "memory": "256000Mi"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "positive_tags": [
+        "H800"
+      ],
+      "plan_in_worker_command": true,
+      "job_created": false
+    }
+  }
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled the four-rank milestone review with receipts and the separate rank-zero clocks. |
 | 2026-12-08 | Recomputed receipt digests and distinct host, container and scheduled intervals. |
 | 2026-12-08 | Registered and submitted the exact rank 0 plan; checked placement and prepared the other comparable rank plans. |
 
@@ -79,3 +80,18 @@ Container 2287.000 s; worker entry through final summary 2286.806304 s; containe
 | `audit` | 8295511 | `411ccff0d4f3e2298aa48d1d5c07d7221f0dc6fbc2ffb324215aa330c1b97313` |
 
 Container 2261.000 s; worker entry through final summary 2260.039148 s; container window minus worker 0.960852 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.238151 s; plan_and_owner_check 3.904733 s; publication 0.002661 s; worker_preflight 0.191419 s; publication 0.002280 s; child 2254.086605 s; validation 0.326219 s; publication 0.002534 s; publication 0.002088 s; source_recheck 1.023544 s; publication 0.002393 s. Gaps within the worker: 0.256521 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2259.048 s; container-based usage 37.683 GPU-min and 301.467 CPU-core-min. The complete directory contained 3 files, 8314132 logical bytes at final read; maximum sampled size 5558 bytes. No matched native step, formal bound or accuracy result.
+
+AGY success-milestone review `dense-four-strict` returned exit 0; stdout 37076 bytes, preserved at `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/strict-peers/dense-four-strict.review`. A nonempty review still requires executor verification of cited findings. No implied independent acceptance.
+
+## Four-rank independent milestone review
+
+AGY Gemini 4 Carbon Medium, exit 0. Verbatim review: `validation_2026-12-08_phase_m/20261208_dense_strict_milestone_review.txt`. The reviewer inspected recorded evidence, without reopening cloud files. The original independent executor did reopen the twelve files. The operational PASS and formal exclusion stand. One factual correction: the matched Dense native arguments specify TP=1, PP=2; for four ranks DP=2. The review's TP=2, DP=1 and abbreviated personal cloud path are not the source of configuration or artifact identity; use the actual plan and verified paths.
+
+| Rank | Observed Running tail (s) | Container (s) | Maximum polled cloud bytes | Final directory bytes |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 2152.172 | 2156 | 141,759 | 8,400,094 |
+| 1 | 2116.428 | 2119 | 8,263,829 | 8,263,829 |
+| 2 | 2283.121 | 2287 | 8,331,362 | 8,331,362 |
+| 3 | 2259.048 | 2261 | 5,558 | 8,314,132 |
+
+P1/P3: none of the observed tails or polled sizes is a proven upper bound. Future readbacks take the maximum including the terminal read; this still does not measure between-poll spikes. P2: rank zero already has a separate `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_receipt_clocks.json`; its raw submission SHA matches. Keep raw file and canonical JSON digests distinct. P4: this diagnostic did not verify a residual policy or establish an extra finite-value scan; these are not conclusions of its strict value comparison. No rerun.
