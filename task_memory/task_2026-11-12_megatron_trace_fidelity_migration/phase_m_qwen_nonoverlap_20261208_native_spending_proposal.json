@@ -1,0 +1,188 @@
+{
+  "stage": "native_timing",
+  "state": "conditional spending proposal only",
+  "intake_file": "phase_m_qwen_archived_20261208_cpu_intake.json",
+  "intake_sha256": "cc10048549c3dc8d55c48920a2ee984ba67c731f480e0f484922a6b07679ffe1",
+  "historical_observed_at": "2026-12-08T15:03:09.230508+00:00",
+  "resource_group": "codesign",
+  "device": "H800",
+  "task_max_concurrent_gpu": 8,
+  "proposed_concurrency": 1,
+  "attempts_per_case": [
+    0
+  ],
+  "replacement_authorized": false,
+  "submitted": false,
+  "conditions": [
+    "Independent qualification owner released and cloud/local originals verified for this case.",
+    "Build a new current-source native plan; match all six commands, the actual qualified UID, report SHA and snapshot references.",
+    "Bind a fresh resource approval to that exact plan and source set, exact paths and one attempt; inspect the actual SDK serialization.",
+    "Recheck all active task owners under the admission lock (0+8/8), quota, exclusive path vacancy and the exact personal mounts immediately before submitting.",
+    "Only one eight-GPU unit runs at a time. Independent wall and recursive byte monitoring must cover the entire marker, including incomplete outputs; no replacement."
+  ],
+  "spending_basis": "Allowance above observed container time: one longest previously measured profiled window, rounded up to five minutes. Allowance above final observed directory: one largest complete profile, rounded up to one GiB. These are stopping prices, not bounds or permission to run a seventh window. Queue time, live quota, transient peak and new-source output growth are not estimated by the historical run.",
+  "cases": {
+    "expert_replicas": {
+      "marker": "20261208archive1native",
+      "historical_uid": "05ceb12b-97f2-4b7a-b265-b010006f6294",
+      "historical_sha256": {
+        "plan": "3cf21b6c2b621fd5e1a30fbb7cd382a0a2cb5f4291db2c348d502d237b40ca2e",
+        "submission": "2ec1247c4a2ebbe96949be0a3f28d432b0b281e7efeb4dc9411e7c715a0377cb",
+        "business": "36bd272a96d994cb718edf107094f72b7b2e1b6b747125f70cfba424276cac99",
+        "verified": "407c3eddaf64088e5bf46ae54fc002231acad73c367469f5b906fa8433422e23"
+      },
+      "historical_seconds": 2067.0,
+      "historical_files": 154,
+      "historical_directory_bytes": 4549039510,
+      "historical_profile_bytes": 4514673976,
+      "historical_other_bytes": 34365534,
+      "historical_windows": [
+        {
+          "mode": "off",
+          "repetition": 0,
+          "seconds": 119.809767,
+          "profile_bytes": null
+        },
+        {
+          "mode": "off",
+          "repetition": 1,
+          "seconds": 104.563965,
+          "profile_bytes": null
+        },
+        {
+          "mode": "off",
+          "repetition": 2,
+          "seconds": 106.593897,
+          "profile_bytes": null
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 0,
+          "seconds": 573.718458,
+          "profile_bytes": 1505642396
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 1,
+          "seconds": 572.159867,
+          "profile_bytes": 1505142910
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 2,
+          "seconds": 587.433038,
+          "profile_bytes": 1503888670
+        }
+      ],
+      "largest_profile_bytes": 1505642396,
+      "longest_profiled_seconds": 587.433038,
+      "proposed_caps": {
+        "gpu": 8,
+        "cpu": 64,
+        "memory_mib": 256000,
+        "minutes_from_first_running": 45,
+        "gpu_minutes": 360,
+        "cpu_core_minutes": 2880,
+        "directory_bytes": 6442450944
+      },
+      "future_cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native",
+      "heldout_independent_measurements": false
+    },
+    "tensor_parallel": {
+      "marker": "20261208archive1native",
+      "historical_uid": "bf712cf1-4eb2-43b2-84fa-624fdc725b1e",
+      "historical_sha256": {
+        "plan": "69ca7d3f9d96bc44e8925dc5aad5747dfb501bdce8f49343de7f3f3a9eea25cd",
+        "submission": "80b2b12b0fb1bcf025377a51f57ed8fe50c1cbf238bf2cf54dbd8e7ba78717c3",
+        "business": "bccd975e9c764d6ce8bfccd76a7e5f37d06a33bd24e32e9859e4105e634b7aec",
+        "verified": "2e770134eeb04b0cd5b799f6b5c064404d642b006893fea7f08c8e4fa9d8bc24"
+      },
+      "historical_seconds": 2378.0,
+      "historical_files": 154,
+      "historical_directory_bytes": 5938282411,
+      "historical_profile_bytes": 5657131602,
+      "historical_other_bytes": 281150809,
+      "historical_windows": [
+        {
+          "mode": "off",
+          "repetition": 0,
+          "seconds": 119.13191,
+          "profile_bytes": null
+        },
+        {
+          "mode": "off",
+          "repetition": 1,
+          "seconds": 115.743342,
+          "profile_bytes": null
+        },
+        {
+          "mode": "off",
+          "repetition": 2,
+          "seconds": 113.634014,
+          "profile_bytes": null
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 0,
+          "seconds": 679.173514,
+          "profile_bytes": 1885029272
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 1,
+          "seconds": 672.104597,
+          "profile_bytes": 1886757178
+        },
+        {
+          "mode": "nvtx",
+          "repetition": 2,
+          "seconds": 675.768246,
+          "profile_bytes": 1885345152
+        }
+      ],
+      "largest_profile_bytes": 1886757178,
+      "longest_profiled_seconds": 679.173514,
+      "proposed_caps": {
+        "gpu": 8,
+        "cpu": 64,
+        "memory_mib": 256000,
+        "minutes_from_first_running": 55,
+        "gpu_minutes": 440,
+        "cpu_core_minutes": 3520,
+        "directory_bytes": 8589934592
+      },
+      "future_cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native",
+      "heldout_independent_measurements": false
+    }
+  },
+  "qualification_observation": [
+    {
+      "at": "2026-12-08T15:28:56.364023+00:00",
+      "case": "expert_replicas",
+      "name": "exp-1208-225012-539869",
+      "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0123.host.platform.shaipower.com"
+    },
+    {
+      "at": "2026-12-08T15:28:56.723726+00:00",
+      "case": "tensor_parallel",
+      "name": "exp-1208-225011-939566",
+      "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0128.host.platform.basemind.com"
+    }
+  ],
+  "review": {
+    "model": "gemini-4-carbon-medium",
+    "scope": "Conditional spending decision only",
+    "exit": 124,
+    "stdout_bytes": 0,
+    "stderr": "error: interrupted",
+    "reviewer_verdict": null
+  }
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Priced two conditional native windows from deterministic six-window originals. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Verified case-specific matrix input selection on all 16 Qwen ranks. |
@@ -167,3 +168,16 @@ Preparation originally passed pytest package files to the flat-module import che
 Cost observations only: archived six-window Expert ran 2,067 s, directory 4,549,039,510 bytes / 154 files; TP ran 2,378 s, 5,938,282,411 bytes / 154 files. Both original release/plan/business hashes and 720 rank-steps each matched. Both proposed destinations were absent at inspection. Neither old result qualifies as current pricing, a duration bound, an accepted current residual policy or a new budget. `cpu_start.json` and `cpu_running.json` (both prefixed `phase_m_qwen_archived_20261208_`) are immutable platform observations. Post-run checks use `$X/await-qualified.py` and `$X/read-qualified-originals.py`; by design they require an actual final owner and do not create jobs.
 
 The matched-timing reader also requires the native plan and its owner to carry the same fresh qualification UID, report SHA, archival provenance and training arguments used by replay. Both genuine November six-window submissions were refused by this content check independently of their stale `cmd.py` (`$X/matched-identity.log`). Positive end-to-end verification needs a real fresh release.
+
+### Conditional native spending, 23:29 HKT
+
+`Q=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget`; `R` is this task directory. Ran `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$Q/cost.py" "$R"` (Python 3.12.13). Both original plans, owner receipts, business files and verifications matched their published SHA. All six actual commands per case matched the planned command and the entire current training argument suffix, had deterministic backward enabled and contained eight qualified rank reports. The profiles, source bytes and measurements remain historical.
+
+| Case | Observed container | Whole directory / largest profile | Longest profiled window | Proposed maximum: time / storage / GPU-min / CPU-core-min |
+| --- | ---: | ---: | ---: | --- |
+| Expert | 2,067 s | 4,549,039,510 / 1,505,642,396 B | 587.433 s | 45 min / 6 GiB / 360 / 2,880 |
+| TP | 2,378 s | 5,938,282,411 / 1,886,757,178 B | 679.174 s | 55 min / 8 GiB / 440 / 3,520 |
+
+Each proposal allows headroom equal to the largest observed profile and longest profiled window, rounded up to a GiB and five minutes. This is a spending choice; completion under these ceilings is not guaranteed. Each would use 8 H800, 64 CPUs, 256000 MiB, only attempt 0. Start the running clock on first observed Running and monitor the entire exclusive cloud directory; periodic observation cannot guarantee zero overshoot. Commit neither a registry entry nor a formal plan before the per-case qualification, source checks, exact SDK resource and mount inspection and locked 0+8/8 admission. No seventh window, concurrent eight-GPU run or replacement is priced.
+
+`bash "$X/env-cpu.bash" "$Q/live.py"` used the personal StepMind SDK: both case-specific UIDs and replicas still Running at 23:28:56 HKT, zero restarts. Running `PYTHONPATH="$C/tests/integration/megatron_fidelity" /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$Q/consume.py" CASE` for each case returned pending on the absent independent final receipt, with no plan or reservation written. The positive native and rank-zero strict preparations remain due. Machine-readable costs and original identities: `phase_m_qwen_nonoverlap_20261208_native_spending_proposal.json`.

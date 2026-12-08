@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Defined per-case spending limits conditional on verified inputs and locked capacity. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
@@ -851,3 +852,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Register `20261208archive1` CPU qualification only for Expert and TP → independently reopen snapshot contents and rank inputs with current sources and a new local/worker/cloud output → verify terminal UID, zero restarts and bound SHA before any consumer admits that report. In parallel, run current replay-readiness gates; distinct Dense jobs continue. The two original operand owners remain historical; future native timing requires its own current capture.
 
 09: The archive intake and current replay CPU evidence are ready; both 0-GPU producers are Running. At their individual terminal receipts, check UID, replica, source plan, worker/cloud/local bytes, and eight snapshot digests. Then reopen the actual native/strict entrypoints with each released report. The new matched native marker, resource caps and locked admission must have their own binding. The two historical 8-GPU runs and both residual policy documents bind older capture sources. They can inform cost, never timing or numeric release.
+
+09: The deterministic historical Expert and TP captures support separate conditional spending proposals, at most 45 min / 6 GiB and 55 min / 8 GiB respectively. After each independent CPU verifier publishes, run the actual current native and strict consumers; bind its exact native plan, mount/resource serialization and full-directory monitoring separately. Admit only one eight-H800 case at a time with task-wide 0+8/8 and no blockers. Keep numerical acceptance separate.

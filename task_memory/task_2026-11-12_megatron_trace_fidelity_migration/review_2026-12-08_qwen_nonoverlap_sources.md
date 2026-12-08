@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded independent review disposition for the new conditional native spending proposal. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Checked the independent design findings against the two native records and CPU consumers. |
 
@@ -17,3 +18,5 @@ AGY Gemini 4 Carbon Medium, read-only design at `c5a58bf`; inspected requirement
 ## Archive intake CPU milestone
 
 AGY Gemini 4 Carbon Medium was asked once to review the archive reader, matrix/diagnostic integration and exact CPU records in `phase-m-qwen-operand-intake`, against Ticket 09. Source edits and runtime diagnosis were excluded. Prompt `$X/intake-milestone.prompt` (`X=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs`), `timeout 150s /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print …`. Exit 124, stderr `error: interrupted`, empty stdout, no reviewer report or verdict. No second call. Executor verification (independent from AGY): both worktrees passed the real-input tests, and the actual native release reader refused both stale capture references. No terminal release, numeric clearance or independent AGY sign-off is claimed.
+
+Conditional native spending review at `adcef98`, scoped to the two proposed six-window native timing attempts and their gates. `Q=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget`; `timeout 210s /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print "$(cat "$Q/review.prompt")"` returned 124, stderr `error: interrupted`, zero stdout. No CLI verdict or sign-off and no resubmission. Executor verified all eight original file digests, twelve command/argument rows, the two resource calculations, distinct UIDs, pending admission and the eight-GPU aggregate limit. The proposal alone does not authorize an executor to reserve either unit.

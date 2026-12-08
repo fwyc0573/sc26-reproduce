@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Priced the two current-source Qwen native cases without consuming a GPU attempt. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
 | 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Verified case-specific matrix input selection on all 16 Qwen ranks. |
@@ -11010,3 +11011,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: Accepted one independent 0-GPU, 16-CPU qualification per original Qwen workload. New markers and bound plans retain archival provenance; current-source matched GPU timing has its own gate. Verified new snapshot SHA intake, including same-size/same-mtime negative case, 25 operand tests, real SDK templates and exclusive cloud paths.
 
 09: Formal replay CPU mechanism checks passed on the current captured sources: 110 pytest nodes and seven shared probes, 40/40 Gloo boundaries and 88 native/80 captured metadata calls across 16 scenarios. Both actual historical native manifests passed (8 ranks each), while both new live qualification owners correctly refused formal native preparation. The historical timing references independently refused on current `cmd.py`. Expert and TP CPU jobs were Running on distinct nodes at 22:55 HKT, with no restart. Neither has a verified terminal report. Dedicated read-only post-run verifiers wait for those existing owners. Three Dense controls continue independently. See `phase_m_qwen_archived_20261208_cpu_intake.json` and the actual-input test report.
+
+09 Qwen: both 0-GPU owners and replicas still Running at 23:28:56 HKT, no restarts. The source-bound consumer refused to proceed without their individual final proofs. Reopened the twelve original timing commands and all eight archival digests. Conditional Expert 45 min / 6 GiB and TP 55 min / 8 GiB, one eight-H800 case at a time, pending released inputs and separate concrete approvals bound to their own native plans. See `phase_m_qwen_nonoverlap_20261208_native_spending_proposal.json` and the actual-input test report. No registration or spend. The budget review timed out without a CLI verdict.
