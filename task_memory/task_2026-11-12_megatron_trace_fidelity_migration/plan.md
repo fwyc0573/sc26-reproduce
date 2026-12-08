@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Activated the single approved four-mode measurement. |
 | 2026-12-08 | Recorded the four-mode decision boundary and the narrowed Qwen physical evidence requirement. |
 | 2026-12-08 | Activated the approved rank 0 strict observation. |
 | 2026-12-08 | Prepared the first separate strict unit and verified the host attribution part of the parallel Qwen probe. |
@@ -830,3 +831,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 ## Next measurement decisions
 
 09: verify running ranks 1–3 independently under strict budgets; in parallel the `20261208host1modes0` four-mode proposal awaits its own spending decision. If authorized, bind only attempt 0, recheck sources/live owner and directory vacancy, monitor one H800 through publication, and validate 14 originals. No subsequent repetition or formal use is implied. 10: use the exact EP and coalesced backend ranges; verify the actual EP/GEMM lane and the DDP input event recording without relying on host timing. Prove profiler capability on a smaller representative input before proposing the eight-rank observation. MG remains gated.
+
+09: The owner has now approved rank 0/rep 0. Rebuild and verify the reviewed proposal, register attempt 0 only, verify current inputs, admission and serialization, start the independent monitor, then submit once. Verify the four mode-specific predicates, 14 original artifacts, terminal UID, storage and independent clocks. Run independently of the three strict peers and Ticket 10.

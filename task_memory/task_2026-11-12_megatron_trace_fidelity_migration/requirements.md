@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded approval for the published four-mode unit and comparable decisions. |
 | 2026-12-08 | Recorded the owner’s standing approval for comparable strict diagnostics. |
 | 2026-12-08 | Recorded the confirmed replacement and standing approval for comparable Dense fit budgets. |
 | 2026-12-08 | Recorded explicit authorization for the first Dense fit rank and comparable budgets. |
@@ -1102,3 +1103,9 @@ This approves the proposed additional rank-0 submission under marker `20261208ho
 > 确认，类似请求都批准无需提问，continue
 
 Execute the published Dense rank 0 strict proposal once. Comparable, prepared, source-bound Dense strict rank budgets are approved without another question. Register each exact unit separately. Preserve the 1 H800 / 8 CPU / 128000 MiB shape, first observed Running +105 min, 105 GPU-min, 840 CPU-core-min, whole exclusive cloud directory 16 GiB, no automatic replacement and the existing monitor/stop rules. This is a spending authorization, not a duration bound or a formal comparison.
+
+## [Original Request] Dense four-mode diagnostic and comparable decisions — 2026-12-08
+
+> 类型决策都采纳无需提问，继续
+
+Proceed with the reviewed four-mode Dense rank 0/rep 0 proposal and comparable prepared spending decisions without another vote. Keep each plan, allocation, limit and monitor independent. This proposal binds one attempt and no replacement; other ranks, repetitions and formal acceptance do not follow from this measurement.
