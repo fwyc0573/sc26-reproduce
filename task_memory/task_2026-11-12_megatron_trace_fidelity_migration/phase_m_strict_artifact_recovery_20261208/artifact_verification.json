@@ -1,0 +1,49 @@
+{
+  "schema": "phase-m-strict-artifact-recovery-run-v1",
+  "finished_at": "2026-12-08T02:56:25.410228+00:00",
+  "passed": true,
+  "gpu": 0,
+  "formal_eligible": false,
+  "preflight": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208/preflight.json",
+    "sha256": "d1621364256829d253673767e351add1b2c840036cd1a4d4cdd3dcba7467f96a"
+  },
+  "validator_source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py": "7c8929ab9ea9cb8c0bf67fe6cdbe33b9d45bb899b562fc6a833dea939bdc3f35",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_fake_work.py": "12e1f29f89af2525602c17762e99e3cc71ea976ed88b7c3962f768db92e52e81",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "3bfbbcb5890c91bb024bc7e1bd845736393d38d9de238bead35a6282e4e4a35f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_cases.py": "60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_release.py": "711645404f3157c987637cdbcc36072f114fe42216a089e68cbfcee66bcb7a3a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/verify_phase_m_strict_artifacts.py": "7f0355b68ee731ef8d8c30841b796409317ee7c4c4e9cfaffb68098588ad74f9"
+  },
+  "worker": {
+    "name": "exp-1208-105613-156565",
+    "replica": "exp-1208-105613-156565-cfcd2084",
+    "node": "cpu-0121.host.platform.shaipower.com",
+    "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "python": "3.12.13"
+  },
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "owner": "exp-1207-161329-941694",
+      "passed": true,
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208/expert_replicas_artifact_recovery.json",
+      "sha256": "7c7aa0b5a0566b96e3585bea9020cfbf741598d5f86910b27b14de8b5eec577f"
+    },
+    {
+      "case": "tensor_parallel",
+      "owner": "exp-1207-161848-832997",
+      "passed": true,
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208/tensor_parallel_artifact_recovery.json",
+      "sha256": "2ed9b4e17fd3ad73237afdb0a8f166d14725bdc1328d11d0a05f48588b6eae8d"
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "owner": "exp-1207-162022-977525",
+      "passed": true,
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208/expert_replicas_overlap_artifact_recovery.json",
+      "sha256": "84c6332f6b6836f22fb749f4a14fb306079d0723465038b2b91601783de60109"
+    }
+  ]
+}

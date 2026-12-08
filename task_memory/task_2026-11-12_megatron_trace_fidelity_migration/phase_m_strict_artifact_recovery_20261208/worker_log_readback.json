@@ -1,0 +1,10 @@
+{
+  "name": "exp-1208-105613-156565",
+  "replica": "exp-1208-105613-156565-cfcd2084",
+  "method": "personal Python RJobClient.logs_replica(tail_lines=80)",
+  "returned_message_count": 0,
+  "interpretation": "No worker log messages returned by this immediate read; bound artifact outputs and terminal container evidence establish execution.",
+  "sdk_python": "3.10.6",
+  "brainpp": "2.8.6",
+  "formal_eligible": false
+}

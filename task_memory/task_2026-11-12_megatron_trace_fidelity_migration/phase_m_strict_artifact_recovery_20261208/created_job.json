@@ -1,0 +1,13 @@
+{
+  "name": "exp-1208-105613-156565",
+  "created_at": "2026-12-08T02:56:13.291115+00:00",
+  "source_host": "kun-workspace-vgen2",
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "gpu": 0,
+  "cpu": 4,
+  "memory_gb": 16,
+  "charged_group": "codesign",
+  "formal_eligible": false,
+  "command_sha256": "b3a4c8512b31ea120ae686950272cd7f6083fffbbaaac0e9e7e1caf8505f0b91",
+  "preflight_sha256": "d1621364256829d253673767e351add1b2c840036cd1a4d4cdd3dcba7467f96a"
+}

@@ -1,0 +1,17 @@
+/data/ycfeng/tmp/stepmind-env/lib/python3.10/site-packages/paramiko/pkey.py:82: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "cipher": algorithms.TripleDES,
+/data/ycfeng/tmp/stepmind-env/lib/python3.10/site-packages/paramiko/transport.py:253: CryptographyDeprecationWarning: TripleDES has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.TripleDES and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+  "class": algorithms.TripleDES,
+2026-12-08 10:56:13.147 | INFO     | steptron.exp.base_exp:find_leaf_task_specs:4512 - Get TaskSpecs from entire config tree:
+- @ResourceConfig: default
+2026-12-08 10:56:13.151 | INFO     | steptron.exp.base_exp:__iter__:4391 - For not-installed steptron code, we need to set 'PYTHONPATH=.' to start EXPs, if you need this ENV be other value, please set it in resource_cfg.envs
+2026-12-08 10:56:13.151 | INFO     | steptron.exp.base_exp:find_leaf_task_specs:4512 - Get TaskSpecs from entire config tree:
+- @ResourceConfig: default
+2026-12-08 10:56:13.156 | INFO     | steptron.exp.base_exp:find_leaf_task_specs:4512 - Get TaskSpecs from entire config tree:
+- @ResourceConfig: default
+2026-12-08 10:56:13.159 | INFO     | steptron.exp.base_exp:find_leaf_task_specs:4512 - Get TaskSpecs from entire config tree:
+- @ResourceConfig: default
+2026-12-08 10:56:13.290 | INFO     | steptron.utils.stepmind:submit:784 - Job Create: by-stepmind/b3af1(exp-1208-105613-156565)
+RECOVERY_RJOB_NAME exp-1208-105613-156565
+2026-12-08 10:56:29.489 | INFO     | steptron.utils.stepmind_control:wait_while_monitor_other:239 - Job succeeded: by-stepmind/b3af1(exp-1208-105613-156565)
+RECOVERY_TERMINAL exp-1208-105613-156565 Succeeded ARTIFACTS_PASS True

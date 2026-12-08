@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "checked_after_terminal": true,
+  "original_files": [
+    {
+      "case": "expert_replicas",
+      "kind": "plan",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_plan.json",
+      "sha256": "ea8236bc1bd339fd5e9aec21076303d584280df20b8508ff1041e6a855324373",
+      "current_sha256": "ea8236bc1bd339fd5e9aec21076303d584280df20b8508ff1041e6a855324373",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas",
+      "kind": "receipt",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_submission.json",
+      "sha256": "551d508a5801bd46af1d99fb9fdb7fa697cf04c39d627fac9f2001cfbafb0d9d",
+      "current_sha256": "551d508a5801bd46af1d99fb9fdb7fa697cf04c39d627fac9f2001cfbafb0d9d",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas",
+      "kind": "report",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_business.json",
+      "sha256": "3b91ed6b8a43564d0acbec0a8c32073b1f283376939768c71e1bb49ecb839387",
+      "current_sha256": "3b91ed6b8a43564d0acbec0a8c32073b1f283376939768c71e1bb49ecb839387",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas",
+      "kind": "journal",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_observations.jsonl",
+      "sha256": "cc9f2b9a99576bf8c0075c6d1600b878db24ed46569fd180ef308431c60c0a33",
+      "current_sha256": "cc9f2b9a99576bf8c0075c6d1600b878db24ed46569fd180ef308431c60c0a33",
+      "unchanged": true
+    },
+    {
+      "case": "tensor_parallel",
+      "kind": "plan",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261207m1tp1_rank0_strict_plan.json",
+      "sha256": "216c57da801cbc6c812d2af7171782e8e9d9d3cc1fdecc9810a99262e28254db",
+      "current_sha256": "216c57da801cbc6c812d2af7171782e8e9d9d3cc1fdecc9810a99262e28254db",
+      "unchanged": true
+    },
+    {
+      "case": "tensor_parallel",
+      "kind": "receipt",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261207m1tp1_rank0_strict_submission.json",
+      "sha256": "7ae72a71d6a5e62798c5ba6580af1b77a4f84850deb7adac3d7920ca468bb07e",
+      "current_sha256": "7ae72a71d6a5e62798c5ba6580af1b77a4f84850deb7adac3d7920ca468bb07e",
+      "unchanged": true
+    },
+    {
+      "case": "tensor_parallel",
+      "kind": "report",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261207m1tp1_rank0_strict_business.json",
+      "sha256": "814423b2b8f63ea4b57075ed1a708da0e4a32b6d629f6546d2a6f987a57c6f9c",
+      "current_sha256": "814423b2b8f63ea4b57075ed1a708da0e4a32b6d629f6546d2a6f987a57c6f9c",
+      "unchanged": true
+    },
+    {
+      "case": "tensor_parallel",
+      "kind": "journal",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261207m1tp1_rank0_strict_observations.jsonl",
+      "sha256": "8aeab00c760ace5489ee6c4b51771e3e474f205683d2581da48a28069a9e941d",
+      "current_sha256": "8aeab00c760ace5489ee6c4b51771e3e474f205683d2581da48a28069a9e941d",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "kind": "plan",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_20261207m2qov3_rank0_strict_plan.json",
+      "sha256": "1539feff33f6f46cda7a44a6ab9e92ff58d91782ec8aadf9cb095347d59011d7",
+      "current_sha256": "1539feff33f6f46cda7a44a6ab9e92ff58d91782ec8aadf9cb095347d59011d7",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "kind": "receipt",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_20261207m2qov3_rank0_strict_submission.json",
+      "sha256": "4715e57606c119a14d3b3b905c3a9946b3bffbf04b371b051856addabdc297e2",
+      "current_sha256": "4715e57606c119a14d3b3b905c3a9946b3bffbf04b371b051856addabdc297e2",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "kind": "report",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_20261207m2qov3_rank0_strict_business.json",
+      "sha256": "629f241b7878d7ffb6be8d753c934c1fbfcaf365e9f4055c364448609ffc60b4",
+      "current_sha256": "629f241b7878d7ffb6be8d753c934c1fbfcaf365e9f4055c364448609ffc60b4",
+      "unchanged": true
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "kind": "journal",
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_20261207m2qov3_rank0_strict_observations.jsonl",
+      "sha256": "8c692dfc77fb472c9d982a7f96832b26ca2b260afe64ef4513c670972899a9bd",
+      "current_sha256": "8c692dfc77fb472c9d982a7f96832b26ca2b260afe64ef4513c670972899a9bd",
+      "unchanged": true
+    }
+  ],
+  "original_receipts_still_unreleased": true,
+  "formal_eligible": false
+}

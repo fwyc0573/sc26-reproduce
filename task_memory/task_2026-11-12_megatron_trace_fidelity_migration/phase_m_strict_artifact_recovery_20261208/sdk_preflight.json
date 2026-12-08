@@ -1,0 +1,30 @@
+{
+  "preflight_sha256": "d1621364256829d253673767e351add1b2c840036cd1a4d4cdd3dcba7467f96a",
+  "gpu": 0,
+  "cpu": 4,
+  "memory_gb": 16,
+  "replicas": 1,
+  "charged_group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "mounts": [
+    "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+    "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+  ],
+  "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "command": "/bin/bash -c 'set -euo pipefail\numask 022\nset -euo pipefail\numask 022\nexport PYTHONPATH=/data/ycfeng/tmp/megatron-target-685fb8b\nexport LD_LIBRARY_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cusparselt/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nvshmem/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/nccl/lib:/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\nexport NVRTC_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CURAND_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cu13/lib\nexport CUDNN_PATH=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/nvidia/cudnn/lib\nexport CUDA_DEVICE_MAX_CONNECTIONS=1\nexport PYTHONDONTWRITEBYTECODE=1\nexport PATH=/data/ycfeng/envs/megatron-core020-cu130/bin:/data/ycfeng/envs/cpython-3.12.13-linux-x86_64-gnu/bin:$PATH\nexport TRITON_LIBCUDA_PATH=/data/ycfeng/envs/cuda-compat-13-0-580.178.04/usr/local/cuda-13.0/compat\nexport CUBLAS_WORKSPACE_CONFIG=:4096:8\nexport NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,GRAPH,TUNING\nexport OMP_NUM_THREADS=8\nexport MKL_NUM_THREADS=8\nexport REPLAY_IMAGE=hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\nmkdir -p /workspace/tmp/phase-m-strict-artifact-recovery-20261208\nexport TMPDIR=/workspace/tmp/phase-m-strict-artifact-recovery-20261208\nexport TRITON_CACHE_DIR=/workspace/tmp/phase-m-strict-artifact-recovery-20261208/triton\nexport TORCHINDUCTOR_CACHE_DIR=/workspace/tmp/phase-m-strict-artifact-recovery-20261208/inductor\nexport NCCL_DEBUG_FILE=/mnt/codesign-exp/ycfeng/phase_m_strict_artifact_recovery_20261208/nccl.%h.%p.log\nexport OMP_NUM_THREADS=4\nexport MKL_NUM_THREADS=4\ntest -x /data/ycfeng/envs/megatron-core020-cu130/bin/python\nexec /data/ycfeng/envs/megatron-core020-cu130/bin/python -B -u /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/verify_phase_m_strict_artifacts.py --task-directory /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration --output-directory /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208 --preflight-file /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_strict_artifact_recovery_20261208/preflight.json --preflight-sha256 d1621364256829d253673767e351add1b2c840036cd1a4d4cdd3dcba7467f96a'",
+  "resources": {
+    "limits": {
+      "cpu": "4",
+      "nvidia.com/gpu": "0",
+      "memory": "16000Mi"
+    },
+    "requests": {
+      "cpu": "4",
+      "nvidia.com/gpu": "0",
+      "memory": "16000Mi"
+    }
+  },
+  "formal_eligible": false,
+  "platform_calls": false
+}
