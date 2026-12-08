@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the same-workload one-attempt Dense spending decision. |
 | 2026-12-09 | Verified isolated Dense operand preparation, publication and spending preflight. |
 | 2026-12-08 | Tested formal source intake and qualified current native arguments on all four Dense ranks. |
 | 2026-12-08 | Joined four released Dense rep0 controls and verified the source-specific Q6 policy fix. |
@@ -11022,3 +11023,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: Actual formal intake rejected the missing elapsed bound and separately rejected old capture sources on the current integration. Current clean arguments passed on all four ranks (1,661 pins). The old recorder has 1,128 files / 520,488,789,135 bytes; no equivalent released current recorder in 41 local receipt copies. The prospective 1,832-pin producer and its default consumer still select different markers. No new GPU submission or formal registration. Qwen original CPU jobs Running with zero restarts at 23:58 HKT. See `phase_m_dense_20261208_formal_source_intake.json`.
 
 Ticket 09: current Dense operand source `20261208densecurrent1` passed all four native argument preparations (1,661 sources). Verified the 1,832-source plan and real SDK mount/resources, the original release-to-qualification digest contract and old-input refusals. Qwen stays on its original checkout. See `test_report_2026-12-09_dense_operand_capture.md`.
+
+09: Registered exactly one `20261208densecurrent1` Dense capture, 4 H800, 45 min and 562 GiB maximum. Spend is priced from the same-workload original, not from timing or profile costs. See the 2026-12-09 Dense capture report for review, source and registration evidence.
