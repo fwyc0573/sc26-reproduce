@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified replacement warmup and the real zero-GPU admission configuration. |
 | 2026-12-08 | Recorded the live replacement preflight and first running observation. |
 | 2026-12-08 | Recorded the stopped rank-0 attempt, corrected observer replay and unopened replacement option. |
 
@@ -44,3 +45,5 @@ The original and corrected local monitor files are `$Y/watch_initial.py` and `$Y
 ## Approved replacement, `20261208host1fitb`
 
 For rank 0, `bash "$L" "$S/fit-run-b/watch.py" 0` and `bash "$L" "$S/fit-run-b/run.py" 0` used the same StepMind venv and source checkout as above. Plan `5a9f139e…`, budget `4422c423…`, 1,766 inputs, exact image, zero active + one requested / limit eight; marker and owner paths absent immediately before submission. RJob `exp-1208-170848-593968`, UID `5d109b82-4c0a-4f00-9392-74625cb6e6c7`, progressed Pending → Starting → Running at 17:09:14 HKT. Its requests and limits correctly read `125Gi`, `8`, `1`. Native business showed `on` running, `on_nvtx` not yet started. Exact start record: `target_dense_fit_start_20261208host1fitb_rank0.json`. Platform placement is verified; raw Pod inspection for worker nvidia-smi was forbidden (403). No direct device assertion or performance result is inferred from the node label. The worker, observer and conditional advancement remain attached; terminal verification uses `bash "$L" "$S/fit-run-b/verify_rank.py" RANK` after the owner and observer have both exited.
+
+**17:16 HKT, replacement running.** Personal readback of `rank0/repetition0_rank0_on/fake.log` showed iterations 1–4 of 15 (warmup); no terminal count or device model was inferred. Before each subsequent GPU spawn the host reopens all previous reservations, latest monitoring state, live placement and command verdicts. `bash "$L" "$B/test_previous.py"` read the exact running UID and two business states, then rejected three injected changes to copies of that read: failed job, failed child despite Running platform, and restarted container. It made no platform change. The mounted CPU consumer entry is the frozen producer’s `prepare_target_dense_timing.admit` followed by both `source_paths` and `prerequisites`. `bash "$L" "$B/cpu_admission.py" preview` (SDK Python 3.10.6) serialized a single `codesign` worker: 4 CPU, zero GPU, 64000 MiB, native analysis image, local NFS and the personal cloud volume. No CPU admission, simulation sample or accuracy verdict was issued. Its independent workload timeout is 30 minutes. Exact serialized command and destination: `target_dense_fit_execution_20261208host1fitb_preparation.json`.
