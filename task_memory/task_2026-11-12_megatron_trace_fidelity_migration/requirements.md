@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the source-bound 4-H800 Dense capture under the existing comparable decision. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Bound the single Qwen eight-H800 allocation under the standing comparable-budget decision. |
 | 2026-12-08 | Applied existing comparable-budget approval to the four-H800 matched Dense native measurement. |
@@ -1139,3 +1140,10 @@ Apply the standing comparable spending decision to `20261208qwenwindow1`: one ei
 > 类型决策都采纳无需提问，继续
 
 The standing approval applies separately to `20261208pctrl1`, `20261208pctrl2` and `20261208pctrl3`, each rank’s first repetition only. One H800, 8 CPUs, 128000 MiB, 105 running minutes and 16 GiB for the full marker per rank; no replacement. Allow at most three concurrent controls on separate nodes after the eight-GPU allocation terminates. No other repetitions or formal bounds follow.
+
+## [Original Request] Current Dense operand capture — 2026-12-09
+
+> 继续，类似的预算都批准
+> 类型决策都采纳无需提问，继续
+
+Apply the standing same-workload decision once to the current-source capture `20261208densecurrent1`. Same native 15-step four-rank job as `20261207flags1`; 4 H800/codesign, 32 CPU, 256000 MiB. First observed Running +45 minutes, 180 GPU-min, 1440 CPU-core-min, 562 GiB logical bytes for the entire exclusive cloud directory, attempt 0 only and no replacement. Task-wide maximum remains eight. Do not overlap with an eight-GPU Qwen native window. Keep both original Qwen CPU owners and their shared consumer source intact. This decision does not authorize new overlap diagnostics or formal timing results.
