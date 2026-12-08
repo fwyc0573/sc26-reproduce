@@ -154,6 +154,9 @@ def main():
     check_operand_identity(case, plan, receipt)
     cloud = Path(plan["cloud_directory"])
     cloud.relative_to(timing.CLOUD)
+    if case.name == "dense":
+        timing.require(plan["marker"] == receipt["marker"] == case.native_marker and cloud == case.native_directory(),
+                       "Dense operand store differs from the registered recorder")
     if case.recording_marker is not None:
         from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, verify_cuda_compat_loader
         timing.require(cloud == case.native_directory(), "Foreign measurement store")

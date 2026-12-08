@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified isolated Dense operand preparation, publication and spending preflight. |
 | 2026-12-08 | Closed the four-rank rep0 control milestone; scoped the next decision to formal source and cost evidence. |
 | 2026-12-08 | Defined per-case spending limits conditional on verified inputs and locked capacity. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
@@ -857,3 +858,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: The deterministic historical Expert and TP captures support separate conditional spending proposals, at most 45 min / 6 GiB and 55 min / 8 GiB respectively. After each independent CPU verifier publishes, run the actual current native and strict consumers; bind its exact native plan, mount/resource serialization and full-directory monitoring separately. Admit only one eight-H800 case at a time with task-wide 0+8/8 and no blockers. Keep numerical acceptance separate.
 
 09: Four independent rep0 captures and the prospective residual checks are complete. Before later Dense measurements choose a single execution source, check the real formal native/operand/replay entrypoints and the allocation bound requirements on that source, and freeze the prospective prediction and separate spend. No rep1/rep2 launch follows from rep0. In parallel, keep the two existing Qwen qualification owners and their existing verifiers; only a successful case-specific release can feed its native plan. 10 remains open on same-backward device evidence.
+
+09: Use the isolated Dense operand registry for one fresh capture while the two original Qwen CPU qualifications remain independent. Publish the distinct owner to the integration task for consumption by the same frozen recorder source. Only after terminal proof, regenerate current readiness and qualify actual inputs. Dense and any eight-H800 Qwen owner must be serialized; keep the existing 8-GPU task limit.

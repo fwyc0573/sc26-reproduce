@@ -1,0 +1,179 @@
+{
+  "case": "dense",
+  "marker": "20261208densecurrent1",
+  "source": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands",
+  "publication_task": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+  "plan_sha256": "a662cf99a43dca9fe4c6f3a9001b16a93958f4a3e02173cde2bd97076cfb76b7",
+  "plan_sources": 1832,
+  "cpu_argument_sha256": "f0d162178b1d87b031947df3b57245ed2efd1c96ebaf481e61755fafe8a18e9b",
+  "argument_sources": 1661,
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "ranks": 4,
+  "capture_sources": {
+    "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+    "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+  },
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261208densecurrent1",
+  "refusals": {
+    "old_argument": "Dense CPU argument receipt differs from the registered recorder filename",
+    "renamed_old_source": "Dense CPU argument source differs from the recorder: tests/integration/megatron_fidelity/target_timing_cases.py",
+    "qualification_before_owner": "[Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261208densecurrent1.json'",
+    "qwen_archived_shared_on_new_registry": "Dense CPU readiness: malformed or unavailable evidence: [Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-current-operands/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261208densecurrent1.json'",
+    "qwen_retargeting_old_owner_only": "Dense CPU readiness: source inventory or digest differs from current checkout or target"
+  },
+  "reference": {
+    "owner": "exp-1207-155550-430928",
+    "uid": "bb2da58e-6abb-4283-b80c-812020219f8c",
+    "owner_sha256": "8a9f11bf50876bbd469dc0451bff878d83162bb60e9881b25c57073379fbb84e",
+    "container_seconds": 2071.0,
+    "reservation_to_release_seconds": 2343.286493,
+    "watchdog": {
+      "max_elapsed_minutes": 105,
+      "clock_start": "first observed Running phase",
+      "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+      "running_observed_at": "2026-12-07T08:00:22.459235+00:00",
+      "observed_running_seconds_upper_bound": 2070.0761336907744,
+      "gpu_seconds_upper_bound": 8280.304534763098,
+      "cpu_core_seconds_upper_bound": 66242.43627810478,
+      "owner_exit_code": 0
+    },
+    "historical_limit": 2199023255552,
+    "storage": {
+      "historical_path": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+      "files": 1128,
+      "bytes": 520488789135,
+      "largest_file": "samples/audit/initial/rank0.pt",
+      "largest_bytes": 20641258927,
+      "candidate_directory_exists": false
+    }
+  },
+  "caps": {
+    "gpu": 4,
+    "cpu": 32,
+    "memory_mi": 256000,
+    "minutes_from_first_running": 45,
+    "gpu_minutes": 180,
+    "cpu_core_minutes": 1440,
+    "storage_bytes": 603442905088,
+    "attempts": [
+      0
+    ]
+  },
+  "accounting": "45 min rounds original reservation-to-release to the next quarter hour; storage is original final logical bytes plus four simultaneous copies of the largest observed file, rounded up to GiB. Spending ceilings only; growth, queue, transient peaks and time to stop are not guaranteed. Keep originals; no replacement. Exclusive Dense and both eight-H800 Qwen windows; CPU qualifiers continue.",
+  "default_agrees_with_delivery": true,
+  "job_created": false,
+  "sdk": {
+    "at": "2026-12-08T16:09:28.203887+00:00",
+    "canonical_plan_sha256": "a662cf99a43dca9fe4c6f3a9001b16a93958f4a3e02173cde2bd97076cfb76b7",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 4,
+      "aggregate_task_gpu": 4,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "32",
+        "nvidia.com/gpu": "4",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "fresh_directory": {
+    "total": 0,
+    "files": 0,
+    "absent": true
+  },
+  "filesystem_headroom": {
+    "parent": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112",
+    "available_bytes": 71719808667648,
+    "free_inodes": 193387317,
+    "personal_quota_unverified": true
+  },
+  "qwen": [
+    {
+      "at": "2026-12-08T16:02:58.178645+00:00",
+      "case": "expert_replicas",
+      "name": "exp-1208-225012-539869",
+      "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0123.host.platform.shaipower.com"
+    },
+    {
+      "at": "2026-12-08T16:02:58.537612+00:00",
+      "case": "tensor_parallel",
+      "name": "exp-1208-225011-939566",
+      "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "phase": "Running",
+      "replica_phase": "Running",
+      "restarts": 0,
+      "node": "cpu-0128.host.platform.basemind.com"
+    }
+  ],
+  "rank_reports": [
+    {
+      "rank": 0,
+      "path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-current-operands/cpu-args/rank0/prepared/prepared.json",
+      "sha256": "9185e2c01d45a6defa547aa64868d23998c90326030e407d920ff24ba2757e6a"
+    },
+    {
+      "rank": 1,
+      "path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-current-operands/cpu-args/rank1/prepared/prepared.json",
+      "sha256": "120a297b3b133510e728b85ebc4ef2f3ebbdfa765643f0f98a6bfed22834a531"
+    },
+    {
+      "rank": 2,
+      "path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-current-operands/cpu-args/rank2/prepared/prepared.json",
+      "sha256": "f018392b88f81a7aebc4c01086c655a01e8faf3e2949b33c4e262e0b275abd4f"
+    },
+    {
+      "rank": 3,
+      "path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-current-operands/cpu-args/rank3/prepared/prepared.json",
+      "sha256": "1dba6d6afb3bc0f8259643450502e8e7f1bd1cb957382bcf1cc71dd7632ac2e7"
+    }
+  ],
+  "regression": {
+    "focused_passed": 29,
+    "registry_passed": 203,
+    "registry_failed": 12,
+    "same_failures_in_unmodified_checkout": [
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_changed_source_is_rejected_before_platform[expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_changed_source_is_rejected_before_platform[tensor_parallel]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[0-expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[0-tensor_parallel]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[1-expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[1-tensor_parallel]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[8-expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_mock_dry_run_resources_hashes_mounts_and_admission[8-tensor_parallel]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_release_verifies_bound_plan_terminal_resources_and_business[expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_native_release_verifies_bound_plan_terminal_resources_and_business[tensor_parallel]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_registry_matrix_preparation_with_qualified_fixtures[expert_replicas]",
+      "FAILED tests/unit_tests/profiler/test_target_timing_cases.py::test_registry_matrix_preparation_with_qualified_fixtures[tensor_parallel]"
+    ]
+  },
+  "scope": "CPU preparation and controller interception; no capture, qualification or admission asserted as an outcome."
+}

@@ -278,9 +278,9 @@ class TimingCase:
 
 CASES = {
     "dense": TimingCase("dense", "dense", 4, 1, 2, 1, 4, 8,
-        "target_dense_operand", "20261207flags1", "target_dense_operand", "20261208host1", "20261119formal2",
+        "target_dense_operand", "20261208densecurrent1", "target_dense_operand", "20261208densecurrent1", "20261119formal2",
         DENSE_PHASES, {"native": "dense", "fake": None},
-        operand_readiness="target_dense_timing_cpu_20261208host1.json"),
+        operand_readiness="target_dense_timing_cpu_20261208densecurrent1.json"),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261208archive1",
         "20261120qwenformal3", DENSE_PHASES,

@@ -313,6 +313,42 @@ def test_operand_release_checks_terminal_source_and_published_native_layout(modu
         modules.submit.release_operands(None, receipt, 0, terminal_reader)
 
 
+def test_dense_release_preserves_the_argument_digest_for_qualification(modules, tmp_path):
+    case = modules.cases.get_case("dense")
+    files = case.evidence(tmp_path)
+    args = files["cpu_qualification"]
+    args.write_text("{}")
+    digest = modules.timing.sha256(args)
+    plan = dict(case=case.name, marker=case.native_marker, gpu=case.world, image=modules.cases.IMAGE,
+                cpu_qualification=str(args), qualification_sha256=digest, source_sha256={str(args): digest},
+                commands=[{"steps": case.steps}], local_report=str(files["native_business"]),
+                verified_path=str(files["native_verified"]))
+    matrix = tmp_path / "plan.json"
+    matrix.write_text(json.dumps(plan))
+    business = dict(case=case.name, execution_completed=True, source_hashes_unchanged=True,
+                    qualified_native_operands=True, total_rank_steps=case.world * case.steps,
+                    ranks=[{"rank": rank} for rank in range(case.world)],
+                    configuration_report=str(args), configuration_report_sha256=digest)
+    files["native_business"].write_text(json.dumps(business))
+    receipt = dict(plan, name="native", matrix=str(matrix), matrix_sha256=modules.timing.sha256(matrix),
+                   expected_nfs="test-nfs", terminal={"phase": "Succeeded"}, source_hashes_unchanged=True)
+    resources = Resources(cpu=32, gpu=case.world, replica=1, image=plan["image"],
+                          positive_tags=["H800"], mounts=["/mnt/codesign-exp"])
+    job = {"metadata": {"uid": "fixture-native"}, "status": {"phase": "Succeeded"},
+           "spec": Job("native", "codesign", resources, "native").to_k8s_template("shai-core")["spec"]}
+    job["spec"]["nfs"] = receipt["expected_nfs"]
+    replicas = [{"status": {"containerStatuses": [{"restartCount": 0, "state": {"terminated": {"exitCode": 0}}}]}}]
+    def reader(*args, **kwargs):
+        return job, replicas
+    modules.submit.release_operands(None, receipt, 0, reader)
+    assert modules.timing.require_dense_recorder(case, files, receipt, json.loads(files["native_verified"].read_text())) == digest
+    business["configuration_report_sha256"] = "0" * 64
+    files["native_business"].write_text(json.dumps(business))
+    with pytest.raises(ValueError, match="Dense worker arguments differ"):
+        modules.submit.release_operands(None, receipt, 0, reader)
+    assert receipt["freeze_released"] is False
+
+
 def test_dense_overlap_qualification_plan_and_dry_run_are_cpu_only(modules, monkeypatch, tmp_path):
     case = modules.cases.get_case("dense_overlap")
     evidence = case.evidence(tmp_path)

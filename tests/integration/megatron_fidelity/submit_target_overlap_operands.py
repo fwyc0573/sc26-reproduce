@@ -90,6 +90,12 @@ def validate_cpu_manifest(case, qualified, pinned):
     timing.require(aggregate[str(frozen)] == timing.sha256(DENSE_ARGUMENT_SOURCE if case.name == "dense" else case.configuration)
                    and all(aggregate[path] == digest for path, digest in target.items()),
                    'CPU aggregate source manifest differs from frozen arguments or pinned target')
+    if case.name == "dense":
+        for name, digest in aggregate.items():
+            path = Path(name)
+            if path.is_relative_to(root) and path.suffix == ".py":
+                timing.require(timing.sha256(timing.ROOT / path.relative_to(root)) == digest,
+                               f"Dense CPU argument source differs from the recorder: {path.relative_to(root)}")
     for rank, row in enumerate(qualified['prepared_ranks']):
         manifest = row.get('source_sha256')
         timing.require(isinstance(manifest, dict), f'CPU rank {rank} source manifest missing')
@@ -116,6 +122,9 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         from target_timing_cases import fit_cpu_paths
         expected_arg, _ = fit_cpu_paths(case.name, recording_marker=recording_marker)
         timing.require(qualification_path == expected_arg.resolve(), 'Foreign measurement argument receipt')
+    if case.name == "dense":
+        timing.require(qualification_path.name == case.evidence(task)["cpu_qualification"].name,
+                       "Dense CPU argument receipt differs from the registered recorder filename")
     qualified = json.loads(qualification_path.read_text())
     if recording_marker is not None or "recording_marker" in qualified:
         from target_timing_cases import check_operand_identity
@@ -291,7 +300,6 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     receipt["freeze_released"] = False
     receipt.pop("source_release_evidence", None)
     receipt.pop("source_release_checked_at", None)
-    receipt.pop("qualification_sha256", None)
     receipt.pop("release_error", None)
     evidence = verify_release(client, receipt, owner_exit_code, reader)
     job, _ = reader(client, receipt["name"], replicas=True)
@@ -304,6 +312,15 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
     if owner_exit_code == 0:
         business = json.loads(Path(receipt["local_report"]).read_text())
         case = recorded_window(receipt)
+        if case.name == "dense":
+            plan = json.loads(Path(receipt["matrix"]).read_bytes())
+            arguments = plan["cpu_qualification"]
+            timing.require(plan["marker"] == receipt["marker"] == case.native_marker
+                           and Path(arguments).name == case.evidence()["cpu_qualification"].name
+                           and arguments == receipt["cpu_qualification"] == business.get("configuration_report")
+                           and plan["qualification_sha256"] == plan["source_sha256"].get(arguments)
+                           == receipt.get("qualification_sha256") == business.get("configuration_report_sha256")
+                           == timing.sha256(arguments), "Dense worker arguments differ from the frozen recording plan")
         if receipt.get("capture_exchanges"):
             timing.require(not business["qualified_native_operands"] and business["exchanges"]["matched_transfers"] > 0,
                            "Native CP trace lacks matched transfers")

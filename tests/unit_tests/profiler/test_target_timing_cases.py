@@ -1345,7 +1345,7 @@ def test_dense_training_arguments_refuse_changed_native_topology_or_window(modul
 
 def test_dense_operand_evidence_names_bind_fresh_receipts_without_copying(modules, tmp_path):
     case = modules.cases.get_case("dense")
-    marker, qualification = "20261207flags1", "20261208host1"
+    marker = qualification = "20261208densecurrent1"
     expected = {
         "native_submission": f"target_dense_operand_submission_{marker}.json",
         "native_business": f"target_dense_operand_business_{marker}.json",
@@ -1353,7 +1353,7 @@ def test_dense_operand_evidence_names_bind_fresh_receipts_without_copying(module
         "cpu_qualification": f"target_dense_operand_cpu_{marker}.json",
         "qualification_submission": f"target_dense_operand_qualification_submission_{qualification}.json",
         "qualification": f"target_dense_operand_qualification_{qualification}.json",
-        "readiness": "target_dense_timing_cpu_20261208host1.json",
+        "readiness": "target_dense_timing_cpu_20261208densecurrent1.json",
     }
     files = {key: modules.timing.TASK / name for key, name in expected.items()}
     local_files = {key: tmp_path / name for key, name in expected.items()}
