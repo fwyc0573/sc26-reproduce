@@ -1,0 +1,35 @@
+{
+  "scope": "Two CPU Gloo ranks, one peer reconstructed from split sizes. DDP here uses WORLD; native Qwen uses [0,2]. No NCCL stream or native Qwen model execution.",
+  "ep": {
+    "method": "alltoall_base",
+    "thread": 1782104,
+    "backend": "gloo",
+    "members": [
+      0,
+      1
+    ],
+    "async_op": false,
+    "returns_work": true
+  },
+  "ddp": {
+    "method": "allreduce_coalesced",
+    "thread": 1782104,
+    "backend": "gloo",
+    "members": [
+      0,
+      1
+    ],
+    "async_op": true,
+    "returns_work": true
+  },
+  "events": [
+    "ep:alltoall_base",
+    "public_all_reduce_return",
+    "ddp:allreduce_coalesced"
+  ],
+  "reduced": [
+    3.0,
+    6.0
+  ],
+  "distinct_buffer_refused": true
+}

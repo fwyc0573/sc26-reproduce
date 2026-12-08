@@ -39,7 +39,12 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
             host_events=dict(registrations=[dict(parameter=p) for p in params],start_grad_sync=[dict(
                 registering_parameter=params[-1],counts_match=True,first_batch=False)]),
             fc2_wgrad=dict(layer=layer,gemm_calls=[{}],grad_output=operands['parameters'])))
-    for start,end,label in [(1,200,'window:fixture:23'),(2,22,'ep:0:5:321'),(36,47,'wgrad:0:5:7:'+layer),
+    ep_call = dict(method='alltoall_base', async_op=False, returns_work=False, members=original['members'],
+                   backend='nccl', thread=tid-pid, device=0, stream_handle=10)
+    native['exchange']['backend_calls'] = {'321':ep_call.copy(), '322':ep_call.copy()}
+    native['backward']['backend_call'] = dict(ep_call, method='allreduce_coalesced', async_op=True, returns_work=True, members=bucket['group'])
+    for start,end,label in [(3,21,'ep:0:5:321:alltoall_base'),(71,79,'ep:0:5:322:alltoall_base'),
+             (51,63,'bucket:0:5:expert:0:allreduce_coalesced'),(1,200,'window:fixture:23'),(2,22,'ep:0:5:321'),(36,47,'wgrad:0:5:7:'+layer),
              (48,65,'bucket:0:5:expert:0'),(49,51,'bucket:0:5:expert:0:all_reduce'),(70,80,'ep:0:5:322')]:
         db.execute('insert into NVTX_EVENTS values(?,?,?,?)',(start,end,tid,'qwen:'+label))
     for i,t,k in [(1,5,1),(2,10,2),(3,15,3),(4,40,1),(5,52,2),(6,54,3),(7,56,1),(8,72,1)]:
@@ -77,6 +82,10 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
         other=deepcopy(native);other['exchange'][key]=replacement
         rejected=read(other);assert rejected['status']=='unknown'
         refused['ep_'+key]=rejected['reason']
+    for field, value in [('backend','gloo'),('returns_work',True),('thread',17),('device',1)]:
+        other=deepcopy(native);other['exchange']['backend_calls']['321'][field]=value
+        rejected=read(other);assert rejected['status']=='unknown'
+        refused['backend_'+field]=rejected['reason']
     db.close()
     historical = None
     if historical_profile is not None:

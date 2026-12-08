@@ -15,6 +15,7 @@ from audit_old_dense_work import deterministic_backward
 from observe_qwen_bucket_backward import observe_native_backward
 from observe_qwen_ep_exchange import observe_native_exchange
 from qwen_prefix_identity import digest
+from qwen_process_group_calls import ProcessGroupCalls
 
 
 def arguments(plan, evidence, prefix):
@@ -170,10 +171,11 @@ def main():
                 def window():
                     with torch.cuda.profiler.profile(), torch.cuda.nvtx.range('qwen:window:' + profile_id):
                         yield
+                dispatch = ProcessGroupCalls(torch.distributed, torch.cuda.nvtx.range, torch.cuda.current_stream)
                 report['backward'] = stack.enter_context(observe_native_backward(training, schedules, torch.distributed,
-                    evidence, mark=torch.cuda.nvtx.range, fc2_operands=operands, profile_window=window))
+                    evidence, mark=torch.cuda.nvtx.range, fc2_operands=operands, profile_window=window, dispatch=dispatch))
                 report['exchange'] = stack.enter_context(observe_native_exchange(training, torch.distributed,
-                    evidence, manifest, torch.cuda.nvtx.range, mark_neighbor=True))
+                    evidence, manifest, torch.cuda.nvtx.range, mark_neighbor=True, dispatch=dispatch))
                 ref = prefix['ranks'][str(native.rank)]
                 stack.enter_context(deterministic_prefix(training, step, ref, report))
                 run_prefix(lambda: entry.pretrain(config, entry.train_valid_test_datasets_provider,

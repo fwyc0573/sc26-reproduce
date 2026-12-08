@@ -1,6 +1,6 @@
 """Identify the pinned inverse-combine in a native step without waiting on its transport."""
 
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from functools import wraps
 from inspect import signature
 from unittest.mock import patch
@@ -9,7 +9,9 @@ from unittest.mock import patch
 class ExpertExchange:
     """Mark only the native API call; validate retained operands after the step."""
 
-    def __init__(self, record, mark, neighbor=None):
+    def __init__(self, record, mark, neighbor=None, dispatch=None):
+        self.dispatch = dispatch
+        self.backend_calls = {}
         self.record = record
         self.neighbor = neighbor
         self.neighbor_seen = False
@@ -30,8 +32,12 @@ class ExpertExchange:
                     list(output_splits) if output_splits is not None else [], async_op) != (
                     ref['kind'], ref['input_splits'], ref['output_splits'], ref['async_op']):
                 raise ValueError('Selected expert exchange differs from the original native call')
-            with self.mark(f"qwen:ep:{ref['rank']}:{ref['step']}:{ref['group_ordinal']}"):
+            label = f"qwen:ep:{ref['rank']}:{ref['step']}:{ref['group_ordinal']}"
+            scope = self.dispatch.exchange(label, input_, output, ref) if self.dispatch else nullcontext()
+            with self.mark(label), scope as calls:
                 result = original()
+            if calls is not None:
+                self.backend_calls[str(ref['group_ordinal'])], = calls
             if selected:
                 self.operands = input_.detach(), output.detach()
             else:
@@ -75,7 +81,7 @@ def exchange_record(evidence, manifest):
 
 
 @contextmanager
-def observe_native_exchange(training, distributed, evidence, manifest, mark, *, mark_neighbor=False):
+def observe_native_exchange(training, distributed, evidence, manifest, mark, *, mark_neighbor=False, dispatch=None):
     from capture_target_qwen_parallel_inputs import patch_target_tp_collective_aliases, target_parallel_groups
     from parallel_collective_replay import capture_parallel_collectives
 
@@ -94,11 +100,13 @@ def observe_native_exchange(training, distributed, evidence, manifest, mark, *, 
             return step(*args, **kwargs)
         if result:
             raise ValueError('Selected exchange iteration repeated')
-        capture = ExpertExchange(ref, mark, neighbor)
+        capture = ExpertExchange(ref, mark, neighbor, dispatch)
         with capture_parallel_collectives(distributed, lambda: capture, target_parallel_groups), \
                 patch_target_tp_collective_aliases(distributed):
             value = step(*args, **kwargs)
         result.update(capture.finish())
+        if dispatch is not None:
+            result['backend_calls'] = capture.backend_calls
         if neighbor is not None:
             result['control_group_ordinal'] = neighbor['group_ordinal']
         expected = sum(r['members'] == ref['members'] for r in manifest['records'])

@@ -120,6 +120,17 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
     labels = dict(window='qwen:window:'+native['profile_id'], ep=f'qwen:ep:{rank}:{step}:{selected}',
                   control=f'qwen:ep:{rank}:{step}:{selected+1}', wgrad=f"qwen:wgrad:{rank}:{step}:{ex['microbatch']}:{fc2['layer']}",
                   bucket=label, all_reduce=label+':all_reduce')
+    parents = {'ep_dispatch':'ep', 'control_dispatch':'control', 'ddp_dispatch':'bucket'}
+    calls_by_scope = {k: exchange['backend_calls'][str(i)] for k,i in [('ep_dispatch', selected), ('control_dispatch',selected+1)]}
+    calls_by_scope['ddp_dispatch'] = backward['backend_call']
+    for k,parent in parents.items():
+        c = calls_by_scope[k]
+        is_ddp = k == 'ddp_dispatch'
+        method = 'allreduce_coalesced' if is_ddp else 'alltoall_base'
+        need(c['method'] == method and c['backend'] == 'nccl' and c['async_op'] is is_ddp and c['returns_work'] is is_ddp
+             and c['members'] == (bucket['group'] if is_ddp else original['members']) and type(c['stream_handle']) is int,
+             'unexpected native process group backend, call or transport result')
+        labels[k] = labels[parent]+':'+method
     cols = columns(conn,'NVTX_EVENTS')
     need(cols and columns(conn,'CUPTI_ACTIVITY_KIND_KERNEL'), 'missing NVTX or kernel activity')
     text = 'coalesce(n.text,s.value)' if 'textId' in cols else 'n.text'
@@ -131,9 +142,15 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
     need((pid >> 24) & 0xffffff == native['native_pid'] and all(window['start'] <= r['start'] < r['end'] <= window['end']
          and breakdown.derive_global_pid(r['tid']) == pid for r in scopes.values()), 'range belongs to another process/window')
     need(contained(scopes['all_reduce'], scopes['bucket']), 'wrong host owner for native bucket reduction')
+    for k,parent in parents.items():
+        need(contained(scopes[k], scopes[parent]) and (scopes[k]['tid'] & breakdown.GLOBAL_TID_LOCAL_MASK) == calls_by_scope[k]['thread'],
+             'backend call outside its submitting thread or host range')
+    need(scopes['all_reduce']['end'] <= scopes['ddp_dispatch']['start'], 'coalesced dispatch predates the Python submission')
     deps = ProcessDependencies(conn,pid); recordings = EventRecordings(conn,pid,dependencies=deps)
-    nodes = {k: kernel(conn,pid,scopes[k],deps,op) for k,op in [('ep','exchange'),('control','exchange'),
-             ('wgrad','gemm'),('bucket','reduce')]}
+    nodes = {k: kernel(conn,pid,scopes[scope],deps,op) for k,scope,op in [('ep','ep_dispatch','exchange'),
+             ('control','control_dispatch','exchange'),('wgrad','wgrad','gemm'),('bucket','ddp_dispatch','reduce')]}
+    for k,parent in parents.items():
+        need(nodes[parent]['device'] == calls_by_scope[k]['device'], 'backend call on a different CUDA device')
     tids = {tid for tab in deps.apis for tid, in conn.execute(f'select distinct globalTid from {tab} '
             'where (globalTid & ?)=? and start>=? and end<=?', (~breakdown.GLOBAL_TID_LOCAL_MASK,pid,window['start'],window['end']))}
     apis = [c for tid in tids for c in calls(conn, window | {'tid':tid})]

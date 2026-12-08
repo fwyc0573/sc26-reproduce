@@ -41,7 +41,7 @@ def observe_ready_hooks(group, parameter_names, sync_range=nullcontext):
 
 
 @contextmanager
-def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None, profile_window=None):
+def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None, profile_window=None, dispatch=None):
     """Collect host events from the selected backward through the end of its step."""
     if evidence['case'] != 'expert_replicas_overlap':
         raise ValueError('Expected the Qwen expert overlap operand evidence')
@@ -61,7 +61,7 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
         if result:
             raise ValueError('Selected iteration was repeated')
         chunk, = bound['model']
-        runtime_bucket, = (b for buf in chunk.expert_parallel_buffers
+        (runtime_bucket, communication_group), = ((b, buf.data_parallel_group) for buf in chunk.expert_parallel_buffers
                            if distributed.get_process_group_ranks(buf.data_parallel_group) == bucket['group']
                            for b in buf.buckets if b.bucket_id == bucket['bucket'])
         names = dict(chunk.module.named_parameters())
@@ -99,8 +99,11 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
                         return work
                     # For coalesced DDP the NCCL launch may occur after the Python
                     # all_reduce returns, at group exit inside this outer range.
-                    with mark(label), patch.object(distributed, 'all_reduce', all_reduce):
+                    scope = dispatch.bucket(label, runtime_bucket.grad_data, communication_group) if dispatch else nullcontext()
+                    with mark(label), patch.object(distributed, 'all_reduce', all_reduce), scope as transports:
                         yield
+                    if transports is not None:
+                        result['backend_call'], = transports
 
             @wraps(backward)
             def backward_step(*args, **kwargs):

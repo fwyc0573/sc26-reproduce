@@ -47,7 +47,11 @@
     "wrong_context": "CUDA context 10 does not resolve to exactly one device for process 23",
     "wrong_consumer_stream": "no matching device event recording instance on the producer and consumer streams",
     "ep_members": "native EP group or operands differ",
-    "ep_group_calls": "native EP group or operands differ"
+    "ep_group_calls": "native EP group or operands differ",
+    "backend_backend": "unexpected native process group backend, call or transport result",
+    "backend_returns_work": "unexpected native process group backend, call or transport result",
+    "backend_thread": "backend call outside its submitting thread or host range",
+    "backend_device": "backend call on a different CUDA device"
   },
   "mismatched_native_run_refused": true
 }

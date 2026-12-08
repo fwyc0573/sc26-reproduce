@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Bound the EP and DDP backend methods and checked the recorded NCCL source branches against the installed binary. |
 | 2026-12-08 | Verified the historical eight-rank identities, six-step CPU path, native argument parser and scope of the old H800 export. |
 
 The diagnostic retains the 15-step native training and LR schedule. It exits through Megatron at the end of step index 5. On rank 0 only, it opens the profiler at the last backward and closes it at step return, before reading the FC2 or EP tensors back. No eight-GPU replay or formal timing has been run.
@@ -28,3 +29,27 @@ ssh -o BatchMode=yes shai-ycfeng 'python3 -' < "$E/nsys-native-schema.py"
 ```
 
 The Gloo/TE/DDP commands are in `test_report_2026-12-08_qwen_fc2_exchange.md`, repeated here with outputs `$X/{gloo,te,ddp}.json` rather than `$E/*.check.json`. All three `cmp` checks passed. The temporary profile was read from the personal cloud path in `qwen_ep_bucket_20261208_export_schema.json`, without changing the source. No CPU fixture estimates a device duration. Device order on the same stream does not identify an input value dependency; a local cross-stream event does not identify the complete bucket wait set or peer completion. A separate observation method and new profile-inclusive budget are required before spending on Qwen.
+
+## Native group methods and remaining recording requirement
+
+The retained rank-0 manifest gives EP 321 and 322 `async_op=false` and inverse split sizes `[612,412] / [612,624]`. The installed Torch `2.11.0+cu130` reports Git commit `70d99e998b4955e0049d13a98d77ae1b14db1f45`. The matching upstream `torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp` (file SHA `1811985ad18a4b51bf2a27d763be56ebf627bf7cda81ebdbce86c32de846f1e3`, local `$X/ProcessGroupNCCL.cpp`) passes the option into the unequal-split `alltoall_base` at lines 5313–5361. Its synchronous collective uses the current stream and returns no Work (3691–3697, 3835); installed `distributed_c10d.py:4829–4838` only waits on a non-null Work. A Python `Work.wait` hook alone therefore cannot establish this EP edge on NCCL. Whether the FC2 GEMM really ran on that same device stream must still be observed.
+
+The pinned Megatron DDP group queues one tensor inside `_coalescing_manager` (`param_and_grad_buffer.py:767–795`); on scope exit Python calls `ProcessGroup.allreduce_coalesced` with `asyncOp=true`. In the matching C++ source (4528–4578, 3894–3901, 199–205), `syncStream` records on the current stream and blocks the NCCL stream on that same event object. The installed `libtorch_cuda.so` build ID is `d5a8ca54ade703f346f36090e67116f56c5e3a64`; the local unstripped symbol table contains this function and disassembly shows the record call and `cudaStreamWaitEvent`. This predicts a specific DDP input handoff; source alone cannot establish the observed recording instance, exclude concurrent event reuse, or prove that the wgrad was on the producer stream.
+
+The capture now places separate NVTX ranges around **the actual two c10d backend methods**. It checks process group, options, split sizes, operand/bucket object and records the calling host thread, current CUDA stream handle and device without introducing a wait. The reader requires the corresponding inner ranges within the correct outer ranges, live CUDA device and threads, and the expected method, backend and return semantics. The coalesced DDP method must start after the public Python submission returns. A raw CUDA stream handle is not compared directly to an Nsight stream ID. Unknown event recording identities still yield `unknown`.
+
+Two real CPU Gloo ranks passed `probe_qwen_process_group_calls.py` while using the native Torch group methods. The synchronous Gloo EP call returns a Work; that verified control is explicitly distinct from the predicted NCCL return. The DDP backend call occurred after the public call returned, the original bucket was summed to `[3,6]`, and a same-size different tensor was rejected. The device fixture also rejected a Gloo backend, unexpected Work, wrong TID and wrong device. The existing EP and scoped backward CPU regressions were repeated and remained byte-identical. The temporary initial native mapping fixture selected CUDA on the CPU-only host; using the existing CPU device fixture distinguished that preparation error from backend behavior (`$X/dispatch{,-cpu}.log`). No GPU job was required.
+
+```bash
+source /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-profile-4nju/env
+cd "$D"
+"$PY" -B -m torch.distributed.run --standalone --nproc-per-node=2 probe_qwen_process_group_calls.py --bucket-evidence "$T/qwen_ep_bucket_20261208_rank0_step5.json" --manifest "$E/qwen-ep-manifest.json" --output "$X/dispatch.check.json"
+curl -fsSL 'https://raw.githubusercontent.com/pytorch/pytorch/70d99e998b4955e0049d13a98d77ae1b14db1f45/torch/csrc/distributed/c10d/ProcessGroupNCCL.cpp' -o "$X/ProcessGroupNCCL.check.cpp"
+sha256sum "$X/ProcessGroupNCCL.check.cpp"
+lib=/data/ycfeng/envs/megatron-core020-cu130/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so
+readelf -n "$lib" | rg 'Build ID'
+nm -S -C "$lib" | rg ' (t|T) c10d::\(anonymous namespace\)::syncStream\('
+objdump -d -C --start-address=0xef7a40 --stop-address=0xef7ba2 "$lib"
+```
+
+The old SQLite metadata identifies Nsight Systems `2024.4.2.133`, schema `3.11.3`, `SHOW_BACKTRACE=false`; none of the three event API classes has a non-null `callchainId` and there is no driver API table. The NVIDIA 2024.4 User Guide documents `--cudabacktrace` and its CPU sampling requirement (downloaded as `$X/nsys-guide.html`). Exact native call-site attribution is a narrower candidate than wrapping every CUDA API, but API stacks, recording identity, overwrite exclusion and the device stream mapping still need a demonstrable witness. No stacks were recovered from the old capture. Do not use host adjacency or a bare event ID to promote an edge or spend eight GPUs to test profiler capability.
