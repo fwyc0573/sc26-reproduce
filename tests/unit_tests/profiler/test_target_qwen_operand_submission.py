@@ -40,6 +40,13 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
         receipt = json.loads((task / "submission.json").read_text())
         assert receipt["name"] == "operand-job"
         observed.append(receipt)
+        if not wait_error:
+            Path(receipt["qualification_report"]).write_text(json.dumps({
+                "passed": True, "execution_completed": True,
+                "case": "tensor_parallel", "ranks": 8, "steps": 15,
+                "total_rank_steps": 120,
+                "native_business_sha256": receipt["native_business_sha256"],
+            }))
         if wait_error:
             raise RuntimeError("Injected platform wait failure")
 
@@ -53,8 +60,14 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
             self.__dict__.update(kwargs)
 
     def inspect(client, name):
-        return {"status": {"phase": "Succeeded"}}, [
-            {"status": {"containerStatuses": [{"state": {"terminated": {"exitCode": 0}}}]}}]
+        receipt = json.loads((task / "submission.json").read_text())
+        return {"metadata": {"uid": "operand-uid", "labels": {
+                    "kubebrain.brainpp.cn/creator": "i-fengyicheng"}},
+                "status": {"phase": "Succeeded"},
+                "spec": {"image": receipt["image"], "nfs": receipt["expected_nfs"],
+                         "cloud": "/mnt/codesign-exp"}}, [
+            {"name": "operand-replica", "status": {"containerStatuses": [{
+                "restartCount": 0, "state": {"terminated": {"exitCode": 0}}}]}}]
 
     def spawn(config, **kwargs):
         assert config.gpu == 0
@@ -87,7 +100,16 @@ def test_relative_receipt_survives_platform_callback(monkeypatch, tmp_path, wait
     assert Workers.wait is wait
     receipt = json.loads((task / "submission.json").read_text())
     assert receipt["terminal"]["phase"] == "Succeeded"
-    assert receipt["source_hashes_unchanged"]
+    if wait_error:
+        assert receipt["source_hashes_unchanged"] is False
+        assert receipt["freeze_released"] is False
+        assert "source_release_evidence" not in receipt
+        assert "qualification_sha256" not in receipt
+    else:
+        assert receipt["source_hashes_unchanged"] is True
+        assert receipt["freeze_released"] is True
+        assert receipt["qualification_sha256"]
+        assert receipt["source_release_evidence"]["image_verified"] is True
     assert receipt["native_completion"]["container_evidence"] == "saved native terminal receipt"
     saved_native = json.loads(native.read_text())
     saved_native["terminal"]["replicas"][0]["status"]["containerStatuses"][0]["state"]["terminated"]["exitCode"] = 1

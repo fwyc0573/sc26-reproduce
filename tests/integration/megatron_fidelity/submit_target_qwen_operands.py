@@ -16,9 +16,44 @@ from steptron.utils.stepmind_control import RJobWorkers
 
 from submit_qwen_parallel_capture import inspect
 from submit_target_qwen_native_work import verify_hashes
+import target_dense_timing_matrix as timing
 
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def qualification_terminal_evidence(client, report, job, replicas):
+    """Return live evidence only for one successful, unrestarted CPU owner."""
+    phase = job.get("status", {}).get("phase")
+    timing.require(phase == "Succeeded", "Qwen qualification owner did not succeed")
+    labels = job.get("metadata", {}).get("labels", {})
+    timing.require(labels.get("kubebrain.brainpp.cn/creator") == "i-fengyicheng",
+                   "Qwen qualification owner belongs to an unapproved creator")
+    timing.require(report.get("terminal", {}).get("job_uid") == job.get("metadata", {}).get("uid"),
+                   "Saved Qwen qualification job identity differs from the live owner")
+    containers = [container for row in replicas
+                  for container in row.get("status", {}).get("containerStatuses", [])]
+    timing.require(len(replicas) == 1 and len(containers) == 1,
+                   "Expected exactly one Qwen qualification replica and container")
+    container = containers[0]
+    terminated = container.get("state", {}).get("terminated")
+    timing.require(container.get("restartCount") == 0 and terminated is not None
+                   and terminated.get("exitCode") == 0,
+                   "Qwen qualification container did not complete successfully")
+    spec = json.dumps(job.get("spec", {}))
+    timing.require(report.get("image") and report["image"] in spec
+                   and report.get("expected_nfs") and report["expected_nfs"] in spec
+                   and "/mnt/codesign-exp" in spec,
+                   "Qwen qualification image, NFS or cloud mount is not verified")
+    source_hashes = timing.execution_source_hashes(report.get("source_sha256", {}))
+    timing.require(report.get("source_hashes_unchanged") is True
+                   and source_hashes and all(timing.verify_hashes(source_hashes).values()),
+                   "Qwen qualification sources changed before release")
+    return {"name": report["name"], "uid": job["metadata"]["uid"],
+        "current_phase": phase, "creator": labels["kubebrain.brainpp.cn/creator"],
+        "image_verified": True, "nfs_verified": True, "cloud_mount_verified": True,
+        "container_evidence": "live terminal CPU receipt",
+        "saved_replica_names": [row.get("name") for row in replicas]}
 
 
 def completed_native(client, receipt):
@@ -38,6 +73,51 @@ def completed_native(client, receipt):
     return {"name": receipt["name"], "current_phase": job["status"]["phase"],
         "job_uid": job["metadata"]["uid"], "container_evidence": "saved native terminal receipt",
         "saved_replica_names": [row["name"] for row in replicas]}
+
+
+def finalize_receipt(report, client, owner_exit_code, reader=inspect):
+    """Persist the CPU qualification receipt and release it only after all checks pass."""
+    report["freeze_released"] = False
+    report.pop("source_release_evidence", None)
+    report.pop("qualification_sha256", None)
+    report["source_hashes_unchanged"] = False
+    report["owner_exit_code"] = owner_exit_code if type(owner_exit_code) is int else 1
+    try:
+        if not report.get("name"):
+            raise ValueError("Qwen qualification owner name was not recorded")
+        job, replicas = reader(client, report["name"])
+        phase = job.get("status", {}).get("phase")
+        report["terminal"] = {"phase": phase, "replicas": replicas,
+                               "job_uid": job.get("metadata", {}).get("uid"),
+                               "container_evidence": "live terminal CPU receipt"}
+        if report["owner_exit_code"] != 0:
+            raise ValueError("Qwen qualification owner process returned non-zero")
+        verify_hashes(report["source_sha256"])
+        report["source_hashes_unchanged"] = True
+        qualification = json.loads(Path(report["qualification_report"]).read_text())
+        timing.require(qualification.get("passed") is True
+                       and qualification.get("execution_completed") is True
+                       and qualification.get("case") == report["case"]
+                       and qualification.get("ranks") == 8
+                       and qualification.get("steps") == 15
+                       and qualification.get("total_rank_steps") == 8 * 15
+                       and qualification.get("native_business_sha256") == report["native_business_sha256"],
+                       "Qwen qualification report is incomplete or bound to different operands")
+        evidence = qualification_terminal_evidence(client, report, job, replicas)
+        report["qualification_sha256"] = hashlib.sha256(Path(report["qualification_report"]).read_bytes()).hexdigest()
+        report["source_release_evidence"] = evidence
+        report["source_release_checked_at"] = datetime.now(timezone.utc).isoformat()
+        report["freeze_released"] = True
+        report.pop("release_error", None)
+        return True
+    except Exception as error:
+        report["owner_exit_code"] = report["owner_exit_code"] if report["owner_exit_code"] != 0 else 1
+        report["source_hashes_unchanged"] = False
+        report.pop("source_release_evidence", None)
+        report.pop("qualification_sha256", None)
+        report["freeze_released"] = False
+        report["release_error"] = {"type": type(error).__name__, "message": str(error)}
+        return False
 
 
 def main():
@@ -77,7 +157,7 @@ def main():
     worker_command = ["/bin/bash", "-c", recipe + "exec " + shlex.join(command)]
     config = ResourceConfig(cpu=options.threads, gpu=0, mem_gb=64, replica=1, image=receipt["image"],
         positive_tags=[], extra_requirements=[], custom_resources=[], envs={}, command="{COMMAND}",
-        mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"], pull_code=False,
+        mounts=list(timing.phase_m_mounts()), pull_code=False,
         preemptible=False, task_specs={"default": {"is_critical": True}})
     if options.dry_run:
         job = RJob("target-qwen-operands", "codesign", cfg=config, exp_id="target-qwen-operands")
@@ -93,7 +173,7 @@ def main():
         raise ValueError("CPU qualification requires the personal Python RJob backend")
     client = get_rjob_client()
     native_completion = completed_native(client, receipt)
-    sources = dict(receipt["source_sha256"])
+    sources = timing.execution_source_hashes(receipt["source_sha256"])
     for name in ("qualify_target_qwen_operands.py", "qualify_target_dense_operands.py", "compare_dense_work_audits.py",
                  "qwen_parallel_replay.py", "submit_target_qwen_operands.py", "submit_qwen_parallel_capture.py",
                  "dense_reduction_replay.py", "parallel_collective_replay.py", "audit_old_dense_work.py",
@@ -104,11 +184,15 @@ def main():
     if options.ring_schedule:
         path = options.ring_schedule.resolve()
         sources[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    native_business_sha256 = hashlib.sha256(options.native_work_report.read_bytes()).hexdigest()
     report = {"created_at": datetime.now(timezone.utc).isoformat(), "case": options.case, "gpu": 0,
         "cpu_per_worker": options.threads, "mem_gb_per_worker": 64, "workers": 1,
         "image": receipt["image"], "charged_group": "codesign", "command": worker_command,
         "expected_nfs": f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
-        "source_sha256": sources, "freeze_released": False,
+        "source_sha256": sources, "freeze_released": False, "owner_exit_code": None,
+        "source_hashes_unchanged": False, "qualification_report": str(options.local_report.resolve()),
+        "qualification_sha256": None, "native_business": str(options.native_work_report.resolve()),
+        "native_business_sha256": native_business_sha256,
         "source_commit": subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
         "native_job": receipt["name"], "native_completion": native_completion,
         "scope": "CPU-only original Qwen operand qualification; no GPU, fake state or timing acceptance."}
@@ -119,6 +203,9 @@ def main():
         options.submission_report.write_text(json.dumps(report, indent=2) + "\n")
 
     previous_wait = RJobWorkers.wait
+    previous_cwd = Path.cwd()
+    previous_exp = os.environ.get("EXP_ID")
+    owner_exit_code = 0
 
     def record(workers):
         report["name"] = workers.rjob.meta.name
@@ -126,20 +213,29 @@ def main():
         return previous_wait(workers)
 
     RJobWorkers.wait = record
-    os.chdir("/data/ycfeng")
-    os.environ["EXP_ID"] = "megatron-target-qwen-operands"
     try:
-        spawn_tasks(config, command=shlex.join(worker_command), charged_group="codesign", use_image=True,
+        os.chdir("/data/ycfeng")
+        os.environ["EXP_ID"] = "megatron-target-qwen-operands"
+        result = spawn_tasks(config, command=shlex.join(worker_command), charged_group="codesign", use_image=True,
             code_mount_point="/data/ycfeng")
+        if isinstance(result, int):
+            owner_exit_code = result
+    except BaseException:
+        owner_exit_code = owner_exit_code or 1
+        raise
     finally:
         RJobWorkers.wait = previous_wait
+        os.chdir(previous_cwd)
+        if previous_exp is None:
+            os.environ.pop("EXP_ID", None)
+        else:
+            os.environ["EXP_ID"] = previous_exp
+        finalize_receipt(report, client, owner_exit_code)
+        save()
         if "name" in report:
-            job, replicas = inspect(client, report["name"])
-            report["terminal"] = {"phase": job["status"]["phase"], "replicas": replicas}
-            verify_hashes(report["source_sha256"])
-            report["source_hashes_unchanged"] = True
-            save()
-            print("TARGET_QWEN_OPERANDS_TERMINAL", report["name"], job["status"]["phase"], flush=True)
+            print("TARGET_QWEN_OPERANDS_TERMINAL", report["name"], report.get("terminal", {}).get("phase"), flush=True)
+    timing.require(report["owner_exit_code"] == 0 and report.get("freeze_released") is True,
+                   "Qwen qualification worker/release failed; inspect receipt")
     return 0
 
 
