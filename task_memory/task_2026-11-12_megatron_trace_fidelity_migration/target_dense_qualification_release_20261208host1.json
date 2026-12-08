@@ -1,0 +1,156 @@
+{
+  "scope": "CPU qualification of Dense native inputs; no timing accuracy claim or GPU submission",
+  "verified": {
+    "name": "exp-1208-135407-369017",
+    "uid": "c3b8bb72-f7b9-4abe-b160-04d73559e100",
+    "replica_uid": "8766ded8-b934-4ce5-b5e0-e903639a5326",
+    "phase": "Succeeded",
+    "container": {
+      "restarts": 0,
+      "exit_code": 0,
+      "started_at": "2026-12-08T05:54:12Z",
+      "finished_at": "2026-12-08T06:27:53Z"
+    },
+    "source_count": 1902,
+    "reconstruction_sources": 7,
+    "rank_steps": 60,
+    "initial_states": 4,
+    "pipeline_operands": 240,
+    "input_only_reductions": 572,
+    "participant_ordinals": 814,
+    "report_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+    "worker_sha256": "bdaceb2755c5f7d7cd674a48ac4eb9ae21122f97d944de870048db9d66b7c9b2",
+    "log_sha256": "15f3b44a8a6aaad3b593110f65b806313eb940b47773872b4154758588187c48",
+    "scope": "CPU input qualification only",
+    "old_host_qualification_sha256": null,
+    "original_host_receipt_sha256": "7b5d97e8f0b7f9b049dafb204e45eff18f24d645ed9af981b792d005f39e8167",
+    "formal_cells": 0
+  },
+  "platform": {
+    "time": "2026-12-08T06:28:16.003416+00:00",
+    "name": "exp-1208-135407-369017",
+    "uid": "c3b8bb72-f7b9-4abe-b160-04d73559e100",
+    "creator": "i-fengyicheng",
+    "phase": "Succeeded",
+    "role": "qualification",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "resources": {
+      "limits": {
+        "cpu": "16",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      },
+      "requests": {
+        "cpu": "16",
+        "memory": "64000Mi",
+        "nvidia.com/gpu": "0"
+      }
+    },
+    "replica_count": 1,
+    "queue": null,
+    "annotations": {
+      "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    },
+    "replicas": [
+      {
+        "name": "exp-1208-135407-369017-cfcd2084",
+        "uid": "8766ded8-b934-4ce5-b5e0-e903639a5326",
+        "phase": "Succeeded",
+        "node": "cpu-0131.host.platform.basemind.com",
+        "containers": [
+          {
+            "restarts": 0,
+            "exit_code": 0,
+            "started_at": "2026-12-08T05:54:12Z",
+            "finished_at": "2026-12-08T06:27:53Z"
+          }
+        ]
+      }
+    ],
+    "local_nfs_present": true
+  },
+  "consumer_plans": {
+    "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs",
+    "prerequisites": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "no_job_created": true,
+    "plans": [
+      {
+        "rank": 0,
+        "unit": "fit",
+        "source_count": 1765,
+        "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_m2denseprep_rank0_plan.json",
+        "resources": {
+          "gpu": 1,
+          "cpu": 8,
+          "memory_gb": 128
+        },
+        "commands": 2,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_m2denseprep",
+        "host_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+        "readiness_sources": 1726
+      },
+      {
+        "rank": 1,
+        "unit": "fit",
+        "source_count": 1765,
+        "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_m2denseprep_rank1_plan.json",
+        "resources": {
+          "gpu": 1,
+          "cpu": 8,
+          "memory_gb": 128
+        },
+        "commands": 2,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_m2denseprep",
+        "host_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+        "readiness_sources": 1726
+      },
+      {
+        "rank": 2,
+        "unit": "fit",
+        "source_count": 1765,
+        "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_m2denseprep_rank2_plan.json",
+        "resources": {
+          "gpu": 1,
+          "cpu": 8,
+          "memory_gb": 128
+        },
+        "commands": 2,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_m2denseprep",
+        "host_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+        "readiness_sources": 1726
+      },
+      {
+        "rank": 3,
+        "unit": "fit",
+        "source_count": 1765,
+        "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_m2denseprep_rank3_plan.json",
+        "resources": {
+          "gpu": 1,
+          "cpu": 8,
+          "memory_gb": 128
+        },
+        "commands": 2,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_m2denseprep",
+        "host_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+        "readiness_sources": 1726
+      },
+      {
+        "rank": 1,
+        "unit": "strict",
+        "source_count": 1765,
+        "plan": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_m2denser1_rank1_strict_plan.json",
+        "resources": {
+          "gpu": 1,
+          "cpu": 8,
+          "memory_gb": 128
+        },
+        "commands": 1,
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_m2denser1_rank1_strict",
+        "host_sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8",
+        "readiness_sources": 1726
+      }
+    ]
+  },
+  "readiness": "0619603835bff835ef1263d3093face52027320e1475089ddebf0f85f45e5623",
+  "sdk_plan": "95b75d1b9fe8d61ca18f53dcda3c546d5ee0a23720bfe357f6ea6883d2200e57"
+}
