@@ -1,0 +1,108 @@
+{
+  "case": "expert_replicas_overlap",
+  "rank": 0,
+  "step": 5,
+  "microbatch": 7,
+  "group_ordinal": 321,
+  "bucket": 0,
+  "source_sha256": {
+    "business": "320eb629e462bbe4eff87488dbb471e8cbbc073a72f20bf12404e2316d3c7f82",
+    "audit": "fb3b71d6f51d649e73702db4111e74f5e59521199ce2113cccb88e4bdebd558a",
+    "samples/rank0.json": "15075b773bd3fc10a3448c43187c9963896ae2c13a5dec9b7503ecaf36ca3d9e",
+    "ep_manifest": "df5dbcf34c24af4f9968bca8e0ada4924cf01e5e519819c60f916fa6e150fa1b",
+    "reduction_manifest": "556baf1550b6d1509225e5dc093402f8b404fb2b7e5f41e69f3e6b7543bab06a",
+    "moe_data.pkl_only": "8d959a1574b5dfc1a25ada7a551e6cee3909522ce7a82c3c7cf80dc3e4ca4846"
+  },
+  "collective_file_bytes": 4630821,
+  "collective_file_sha256": "e5245a667467cd0e14b40a80adbb2d9b86132c2acc09a961dde5377e4f08e890",
+  "total_counts": [
+    2,
+    1,
+    4,
+    22,
+    210,
+    0,
+    49,
+    122,
+    278,
+    40,
+    236,
+    0,
+    16,
+    0,
+    235,
+    21
+  ],
+  "rank0_rows": [
+    2,
+    0,
+    0,
+    2,
+    210,
+    0,
+    49,
+    4,
+    48,
+    22,
+    19,
+    0,
+    0,
+    0,
+    235,
+    21
+  ],
+  "expert_output_gradient_sha256": "22dad265e931b5a3c27ca09657c99c572b06e5e0a274a4389d088c510bc72a05",
+  "parameters": {
+    "decoder.layers.4.mlp.experts.linear_fc2.weight10": {
+      "slot": 10,
+      "rows": 236,
+      "rank0_rows": 19,
+      "rank1_rows": 217,
+      "output_interval_rank0": [
+        337,
+        356
+      ],
+      "output_interval_rank1": [
+        1003,
+        1220
+      ],
+      "expert_interval": [
+        728,
+        964
+      ],
+      "shape": [
+        236,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "raw_sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17",
+      "rank1_nonzero_elements": 222175
+    },
+    "decoder.layers.4.mlp.experts.linear_fc2.weight15": {
+      "slot": 15,
+      "rows": 21,
+      "rank0_rows": 21,
+      "rank1_rows": 0,
+      "output_interval_rank0": [
+        591,
+        612
+      ],
+      "output_interval_rank1": [
+        1236,
+        1236
+      ],
+      "expert_interval": [
+        1215,
+        1236
+      ],
+      "shape": [
+        21,
+        1024
+      ],
+      "dtype": "torch.bfloat16",
+      "raw_sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804",
+      "rank1_nonzero_elements": 0
+    }
+  },
+  "scope": "Native operand values and row origins, not physical launch/completion, ready order or a cross-stream wait."
+}

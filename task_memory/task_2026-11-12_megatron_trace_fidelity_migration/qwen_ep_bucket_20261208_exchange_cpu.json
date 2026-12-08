@@ -1,0 +1,40 @@
+{
+  "input_identity": {
+    "shape": [
+      1024,
+      1024
+    ],
+    "dtype": "torch.bfloat16",
+    "sha256": "abf9cd64398fafa6e577bf8b4d1030a07b8c17c0b18be055560f5ab6619db6fe",
+    "raw_sha256": "abf9cd64398fafa6e577bf8b4d1030a07b8c17c0b18be055560f5ab6619db6fe"
+  },
+  "output_identity": {
+    "shape": [
+      1236,
+      1024
+    ],
+    "dtype": "torch.bfloat16",
+    "sha256": "b88d612360efd098e0408a08f25b05c676b0e88cdc0092f1fe9dc71a6d96a37d",
+    "raw_sha256": "b88d612360efd098e0408a08f25b05c676b0e88cdc0092f1fe9dc71a6d96a37d"
+  },
+  "group_calls": 336,
+  "rank": 0,
+  "step": 5,
+  "members": [
+    0,
+    1
+  ],
+  "group_ordinal": 321,
+  "scope": "One two-rank native CPU mapping with historical rank-0 bytes; peer send reconstructed from the receive suffix. Other calls exercise order only; no CUDA activity measured.",
+  "python": "3.12.13",
+  "torch": "2.11.0+cu130",
+  "backend": "gloo",
+  "group_kinds": {
+    "all_gather": 48,
+    "all_to_all": 288
+  },
+  "selected_ranges": 1,
+  "aliases_restored": true,
+  "split_refusal": true,
+  "mutation_refusal": true
+}

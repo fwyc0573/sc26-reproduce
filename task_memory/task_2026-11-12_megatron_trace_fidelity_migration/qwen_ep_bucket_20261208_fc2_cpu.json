@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "backend": "general_grouped_gemm",
+      "deferred": false,
+      "actual_wgrad_operands": {
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10": {
+          "shape": [
+            236,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17",
+          "raw_sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17"
+        },
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15": {
+          "shape": [
+            21,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804",
+          "raw_sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804"
+        }
+      },
+      "marked_gemm_calls": 1,
+      "unmarked_other_layer": 1,
+      "gradients_exact": 16,
+      "expert15_rows": 21
+    },
+    {
+      "backend": "general_grouped_gemm",
+      "deferred": true,
+      "actual_wgrad_operands": {
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10": {
+          "shape": [
+            236,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17",
+          "raw_sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17"
+        },
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15": {
+          "shape": [
+            21,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804",
+          "raw_sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804"
+        }
+      },
+      "marked_gemm_calls": 1,
+      "unmarked_other_layer": 1,
+      "gradients_exact": 16,
+      "expert15_rows": 21
+    },
+    {
+      "backend": "general_grouped_gemm_for_grouped_tensor",
+      "deferred": false,
+      "actual_wgrad_operands": {
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10": {
+          "shape": [
+            236,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17",
+          "raw_sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17"
+        },
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15": {
+          "shape": [
+            21,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804",
+          "raw_sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804"
+        }
+      },
+      "marked_gemm_calls": 1,
+      "unmarked_other_layer": 1,
+      "gradients_exact": 16,
+      "expert15_rows": 21
+    },
+    {
+      "backend": "general_grouped_gemm_for_grouped_tensor",
+      "deferred": true,
+      "actual_wgrad_operands": {
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10": {
+          "shape": [
+            236,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17",
+          "raw_sha256": "924870f1b651a193bcf3b986669a980b6127080f61a8c6cee9e60fa7b5f40f17"
+        },
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15": {
+          "shape": [
+            21,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804",
+          "raw_sha256": "18b3abc9750dea05734a70e106f856060d8e1a237f4fa61f5e0fb88739e89804"
+        }
+      },
+      "marked_gemm_calls": 1,
+      "unmarked_other_layer": 1,
+      "gradients_exact": 16,
+      "expert15_rows": 21
+    }
+  ],
+  "torch": "2.11.0+cu130",
+  "transformer_engine": "2.20.2",
+  "scope": "Real TE backward dispatch and WeightGradStore; native BF16 output gradients, CPU input matrices, and CPU matrix multiply. No CUDA launch or completion is inferred."
+}

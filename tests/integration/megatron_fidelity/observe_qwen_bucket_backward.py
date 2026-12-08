@@ -1,6 +1,6 @@
 """Bind the rank 0 expert bucket observer to its native training step and backward."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, nullcontext
 from contextvars import ContextVar
 from functools import wraps
 from inspect import signature
@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 
 @contextmanager
-def observe_ready_hooks(group, parameter_names):
+def observe_ready_hooks(group, parameter_names, sync_range=nullcontext):
     """Record which registration actually calls start_grad_sync for this group."""
     if set(parameter_names) != group.params:
         raise ValueError("The parameter names must cover this bucket group exactly")
@@ -33,14 +33,15 @@ def observe_ready_hooks(group, parameter_names):
             'counts_match': group.per_param_grad_ready_counts == group.golden_per_param_grad_ready_counts,
             'first_batch': group.is_first_batch,
         })
-        return start(*args, **kwargs)
+        with sync_range():
+            return start(*args, **kwargs)
 
     with patch.object(group, 'register_grad_ready', record_ready), patch.object(group, 'start_grad_sync', record_start):
         yield records
 
 
 @contextmanager
-def observe_native_backward(training, schedules, distributed, evidence):
+def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None):
     """Collect host events from the selected backward through the end of its step."""
     if evidence['case'] != 'expert_replicas_overlap':
         raise ValueError('Expected the Qwen expert overlap operand evidence')
@@ -75,6 +76,16 @@ def observe_native_backward(training, schedules, distributed, evidence):
         result.update(rank=rank, iteration=step, microbatch=example['microbatch'],
                       buffer=bucket['buffer'], bucket=bucket['bucket'], group=bucket['group'])
         with ExitStack() as observations:
+            fc2 = None
+            sync_range = nullcontext
+            if mark is not None:
+                from observe_qwen_fc2_wgrad import FC2WeightGradient
+                fc2 = observations.enter_context(FC2WeightGradient(chunk.module, evidence, fc2_operands, mark).step())
+                result['fc2_wgrad'] = fc2.result
+
+                def sync_range():
+                    return mark(f"qwen:bucket:{rank}:{step}:{bucket['buffer']}:{bucket['bucket']}")
+
             @wraps(backward)
             def backward_step(*args, **kwargs):
                 nonlocal calls
@@ -84,9 +95,10 @@ def observe_native_backward(training, schedules, distributed, evidence):
                     return backward(*args, **kwargs)
                 if not group.is_last_microbatch:
                     raise ValueError('Selected native backward is not the DDP last microbatch')
-                events = observations.enter_context(observe_ready_hooks(group, dict(zip(members, bucket['parameters'], strict=True))))
+                events = observations.enter_context(observe_ready_hooks(group, dict(zip(members, bucket['parameters'], strict=True)), sync_range))
                 result['host_events'] = events
-                value = backward(*args, **kwargs)
+                with fc2.selected_backward() if fc2 is not None else nullcontext():
+                    value = backward(*args, **kwargs)
                 result['registrations_at_backward_return'] = len(events['registrations'])
                 result['sync_entries_at_backward_return'] = len(events['start_grad_sync'])
                 return value
