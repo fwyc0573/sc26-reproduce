@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Recorded the second prospective rank-zero profile. |
 | 2026-12-08 | Reopened the command-off rank-zero profile against the frozen selectors. |
 | 2026-12-08 | Tested the historical policy and the unchanged selectors against 40 measured rank/steps. |
 
@@ -30,3 +31,5 @@ timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B candidate.py 
 Original refusal retained in `rank0.log` through `rank3.log`; the second pass records the refusal as evidence. Historical control: expected refusal on a changed source, observed 4/4. Positive: pre-existing groups checked on the 5 warmup/10 measured profile, only ordinals 5–14 assessed; 40/40. Held-out mode: pending.
 
 `holdout.py` in the execution directory reopened the original 25,109,724-byte `nvtx` profile (SHA `b7a22656ab82ee9649f5aed66ff6a52732fb740e1e0d2d291ab0cc08f134feef`), exported SQLite and tested unchanged rules. Rank 0 ordinals 5–14: **10/10 matched**. No missing or unexplained measured sample. This is a prospectively specified, command-off diagnostic from this rank alone. The full allocation and other ranks/repetitions require independent evidence.
+
+The fresh `on_nvtx` original also matched all ten ordinals (5–14) under the unchanged candidate. Both held-out rank-zero results are retained in `dense_fake_residual_20261208host1modes0_rank0_{nvtx,on_nvtx}.json`. The four-mode owner was independently released; the other ranks have no fresh command-off controls yet.
