@@ -91,17 +91,15 @@ def operand_sources(case, root, files):
         timing.require(native_directory == case.native_directory(), "Configured native directory differs from registered input")
     paths = {Path(path).resolve() for path in files.values()}
     paths.update(map(Path, pins))
+    if case.family == "dense" and case.configuration is None:
+        for key in ("native_submission", "qualification_submission"):
+            timing.require_dense_release_owner(docs[key])
     # The released native owner already inventories the pinned target checkout.
     paths.update(Path(path) for path in docs["native_submission"]["source_sha256"]
                  if Path(path).is_relative_to(timing.TARGET))
     if native.get("configuration_report"):
         paths.add(Path(native["configuration_report"]))
     if case.family == "dense" and case.configuration is None:
-        for key in ("native_submission", "qualification_submission"):
-            owner = docs[key]
-            timing.require(owner.get("freeze_released") is True and owner.get("owner_exit_code") == 0
-                           and owner.get("terminal", {}).get("phase") == "Succeeded",
-                           "Dense original native/qualification owner is not released")
         timing.require_qualification_release(
             case, files, docs["qualification_submission"], qualified,
             owner_report_path=get_case(case.name).evidence(root)["qualification"],

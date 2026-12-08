@@ -657,3 +657,18 @@ def test_dense_diagnostic_refuses_split_owners(env, changed):
     with pytest.raises(ValueError, match="Unbound verified native business|CPU argument qualification is stale or unbound"):
         plan(env, selected, "strict")
     assert not list(env.task.glob("*plan.json"))
+
+
+@pytest.mark.parametrize(("record", "field", "value"), [
+    ("native_submission", "terminal", None), ("native_submission", "source_sha256", None),
+    ("qualification_submission", "owner_exit_code", False), ("qualification_submission", "qualification_report", None),
+])
+def test_dense_plans_refuse_malformed_release_records(env, record, field, value):
+    selected = inputs(env, "dense")
+    path = selected.files[record]
+    owner = env.prep.read(path)
+    owner[field] = value
+    env.timing.write_json(path, owner)
+    with pytest.raises(ValueError):
+        plan(env, selected, "strict")
+    assert not list(env.task.glob("*plan.json"))

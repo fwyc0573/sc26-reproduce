@@ -34,18 +34,20 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
             timing.require(evidence[key].is_file(), f'{case.name}: missing native operand {key}: {evidence[key]}')
     native_owner = json.loads(evidence["native_submission"].read_text())
     if case.name == "dense":
+        timing.require_dense_release_owner(native_owner)
         # A new qualification can consume copies, but its frozen native inputs must identify the recorder.
         for key, field in (("native_submission", "receipt_path"), ("native_business", "local_report"),
                            ("native_verified", "verified_path"), ("cpu_qualification", "cpu_qualification")):
+            timing.require(isinstance(native_owner.get(field), str), f"Missing Dense recorder path: {field}")
             original = Path(native_owner[field])
             timing.require(original.name == evidence[key].name and
                            timing.sha256(original) == timing.sha256(evidence[key]),
                            f"Selected Dense {key} differs from the original native recording")
             evidence[key] = original
-        timing.require(timing.sha256(evidence["cpu_qualification"]) == native_owner["qualification_sha256"],
-                       "Dense native CPU argument receipt changed")
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
+    if case.name == "dense":
+        timing.require_dense_recorder(case, evidence, native_owner, native_verified)
     if case.pilot_steps is not None:
         from target_timing_cases import check_operand_identity
         check_operand_identity(case, native, native_owner, native_verified)

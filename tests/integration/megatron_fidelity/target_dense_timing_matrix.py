@@ -548,6 +548,28 @@ def verify_readable(paths):
         verify_traversable(path)
 
 
+def require_dense_release_owner(owner):
+    require(isinstance(owner, dict) and owner.get("freeze_released") is True
+            and type(owner.get("owner_exit_code")) is int and owner["owner_exit_code"] == 0
+            and isinstance(owner.get("terminal"), dict) and owner["terminal"].get("phase") == "Succeeded"
+            and isinstance(owner.get("source_sha256"), dict), "Dense original native/qualification owner is not released")
+
+
+def require_dense_recorder(case, files, owner, verifier):
+    require_dense_release_owner(owner)
+    ordinary_capture(owner)
+    require(owner.get("case") == case.name and owner.get("marker") == case.native_marker and owner.get("image") == IMAGE
+            and owner.get("source_hashes_unchanged") is True, "Dense native recording is foreign or its sources changed")
+    require(isinstance(verifier, dict) and verifier.get("passed") is True
+            and verifier.get("business_sha256") == sha256(files["native_business"])
+            and isinstance(owner.get("source_release_evidence"), dict)
+            and verifier.get("release_evidence") == owner["source_release_evidence"], "Unbound verified native business")
+    digest = sha256(files["cpu_qualification"])
+    require(owner.get("qualification_sha256") == owner["source_sha256"].get(owner.get("cpu_qualification")) == digest,
+            "Dense CPU argument qualification is stale or unbound")
+    return digest
+
+
 def check_frozen_native_inputs(case, files, native_owner, native_verified, qualification_owner,
                                *, owner_bytes=None, business_digest=None, verifier_bytes=None):
     """Verify that the qualification owner froze the exact native submission, business, and verifier bytes."""
@@ -583,11 +605,11 @@ def check_frozen_native_inputs(case, files, native_owner, native_verified, quali
 
 def require_qualification_release(case, files, owner, report, *, owner_report_path=None, native_business_digest=None):
     """Require a released historical owner and validate the independently selected report."""
-    selected_report_path = files["qualification"].resolve()
-    historical_report_path = Path(owner.get("qualification_report", "")).resolve()
-    expected_owner_path = (Path(owner_report_path).resolve() if owner_report_path is not None else None)
-    require(isinstance(owner, dict) and isinstance(report, dict),
+    require(isinstance(owner, dict) and isinstance(report, dict) and isinstance(owner.get("qualification_report"), str),
             f"{case.name}: invalid qualification release records")
+    selected_report_path = files["qualification"].resolve()
+    historical_report_path = Path(owner["qualification_report"]).resolve()
+    expected_owner_path = (Path(owner_report_path).resolve() if owner_report_path is not None else None)
     require(owner.get("case") == case.name, f"{case.name}: foreign qualification release owner")
     if case.name == "dense" and expected_owner_path is not None and historical_report_path != expected_owner_path:
         # An archive may move the release pair, while its original owner and output stay immutable.
@@ -618,6 +640,8 @@ def require_qualification_release(case, files, owner, report, *, owner_report_pa
         require(sha256(selected_report_path) == owner["qualification_sha256"],
                 "Selected Dense qualification differs from the released output")
         pins = report.get("source_sha256", {})
+        require(isinstance(pins, dict) and isinstance(owner.get("source_sha256"), dict),
+                "Dense qualification is missing its reconstruction sources")
         modules = {Path(name).name: digest for name, digest in pins.items()}
         require(pins.items() <= owner["source_sha256"].items()
                 and len(pins) == len(DENSE_RECONSTRUCTION_MODULES) and modules == {
@@ -821,17 +845,14 @@ def prerequisites(paths, case="dense", task=None):
 
 def require_dense_native_owner(case, files, prior, native, native_verified, qualification_receipt, cpu):
     """Tie readiness, argument qualification, and replay operands to the same released recorder."""
-    ordinary_capture(prior)
-    require(prior.get("case") == native.get("case") == case.name and prior.get("image") == IMAGE
-            and prior.get("source_hashes_unchanged") is True, "Dense native recording is foreign or its sources changed")
+    cpu_digest = require_dense_recorder(case, files, prior, native_verified)
+    require(native.get("case") == case.name, "Dense native business belongs to another case")
     check_frozen_native_inputs(case, files, prior, native_verified, qualification_receipt)
     arguments = training_arguments(case, native)
-    cpu_digest = sha256(files["cpu_qualification"])
     require(cpu.get("passed") is True and cpu.get("execution_completed") is True and cpu.get("case") == case.name
             and cpu.get("target_source") == str(TARGET) and cpu.get("arguments") == arguments
-            and prior.get("qualification_sha256") == qualification_receipt.get("cpu_qualification_sha256") == cpu_digest
-            and all(owner["source_sha256"].get(owner.get("cpu_qualification")) == cpu_digest
-                    for owner in (prior, qualification_receipt)), "Dense CPU argument qualification is stale or unbound")
+            and qualification_receipt.get("cpu_qualification_sha256") == cpu_digest
+            and qualification_receipt["source_sha256"].get(qualification_receipt.get("cpu_qualification")) == cpu_digest, "Dense CPU argument qualification is stale or unbound")
     return arguments
 
 
@@ -846,10 +867,9 @@ def dense_operand_prerequisites(paths, task=None):
     native = json.loads(native_path.read_text())
     native_verified = json.loads(files["native_verified"].read_text())
     for receipt in (prior, qualification_receipt):
+        require_dense_release_owner(receipt)
         ordinary_capture(receipt)
-        require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
-                and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
-                "Native operands/qualification are not released")
+        require(receipt.get("image") == IMAGE, "Native operands/qualification image differs")
     ordinary_capture(qualified)
     ordinary_capture(native)
     require_qualification_release(case, files, qualification_receipt, qualified,

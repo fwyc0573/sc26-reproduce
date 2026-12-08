@@ -584,3 +584,20 @@ def test_fit_release_reads_original_capture_files_on_selected_mount(modules, mon
     assert not Path(plan["receipt_path"]).exists()
     assert release_plan(modules, plan)["freeze_released"]
     assert modules.prep.released_fit(modules.task, "fresh", 0)[1] == artifacts
+
+
+def test_operand_qualification_requires_the_same_released_dense_recorder(modules):
+    from submit_target_dense_overlap_qualification import prepare_plan
+
+    files = modules.timing.get_case("dense").evidence(modules.task)
+    owner = json.loads(files["native_submission"].read_bytes())
+    original = files["native_submission"].read_bytes()
+    for change in ({"case": "dense_overlap"}, {"owner_exit_code": False}, {"terminal": None},
+                   {"source_hashes_unchanged": False}, {"budget_diagnostic": True},
+                   {"source_release_evidence": {"name": "different"}},
+                   {"source_sha256": {**owner["source_sha256"], owner["cpu_qualification"]: "0" * 64}}):
+        modules.timing.write_json(files["native_submission"], {**owner, **change})
+        with pytest.raises(ValueError):
+            prepare_plan("dense", modules.task)
+    files["native_submission"].write_bytes(original)
+    assert not list(modules.task.glob("*plan.json"))
