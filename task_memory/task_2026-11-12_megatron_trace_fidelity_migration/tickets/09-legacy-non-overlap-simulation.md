@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified TP CPU qualification and advanced only its six-window native admission. |
 | 2026-12-09 | Verified the running Expert allocation, eight worker devices and first native window. |
 | 2026-12-09 | Verified all four original Dense rank reports, same-UID release and whole-directory usage. |
 | 2026-12-09 | Verified the independent eight-rank Expert CPU qualification and real plan intake. |
@@ -117,3 +118,5 @@ Expert operand release: 120 rank-steps and eight snapshot digests verified from 
 09 Dense: `exp-1209-001631-307313` released the current operands on its original UID. All four original rank report hashes and 60 steps passed. Snapshot sizes were verified for all four ranks; snapshot contents and replay readiness are separate CPU checks. Total container usage: 2,165 s, 144.33 GPU-min and 1,154.67 CPU-core-min. No timing comparison was made. [Terminal evidence](../phase_m_dense_20261209_operand_capture_terminal.json).
 
 09 Qwen Expert: the actual 8-H800 owner `exp-1209-005844-642168` / `ef31152d-9814-42ba-8e96-316a32fcf87d` is Running on `gpu-h800-0227`. The worker saw eight distinct H800 devices; all eight original rank JSON files passed in the first of six native windows. 120 rank-steps, of which 80 measured, and ten original distributed maxima verified (median 859.969 ms). No final release, timing comparison or accuracy verdict yet. [First native window](../phase_m_qwen_expert_replicas_20261209_first_native_window.json).
+
+TP qualification complete: original 0-GPU owner `exp-1208-225011-939566` verified all 8 initial snapshots, 120 rank-steps, 960 pipeline operands and 3,993 input-only reductions. All eight diagnostic strict plans prepared. The next TP action is single-attempt native timing after Expert releases and live locked 0+8/8; no native time, formal replay or numerical acceptance from these preparations. [Release evidence](../phase_m_qwen_tensor_parallel_20261209_operand_release.json).

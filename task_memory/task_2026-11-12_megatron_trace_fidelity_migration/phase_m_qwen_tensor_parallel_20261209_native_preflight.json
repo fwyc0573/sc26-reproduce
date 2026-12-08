@@ -1,0 +1,331 @@
+{
+  "case": "tensor_parallel",
+  "qualification": {
+    "case": "tensor_parallel",
+    "qualification_owner_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "verifier_sha256": "96cd68943dfafe024969042d968ec8992eb78d83301f497daf1b48b21499aca4",
+    "rank_snapshots": 8,
+    "native_canonical_sha256": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+    "native_source_count": 1845,
+    "native_capture_sources": {
+      "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+      "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+    },
+    "strict_rank": 0,
+    "strict_canonical_sha256": "047ff37b0e8c2cca4fcbe6b74a95cb452765d5dbf4a4a86dfd5989a12a641af6",
+    "strict_sources": 1845,
+    "gpu_admission_asserted": false,
+    "job_created": false
+  },
+  "all_rank_strict_plans": {
+    "at": "2026-12-08T17:21:06.807204+00:00",
+    "case": "tensor_parallel",
+    "report_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "source_count": 1845,
+    "rank_plans": [
+      {
+        "rank": 0,
+        "canonical_plan_sha256": "047ff37b0e8c2cca4fcbe6b74a95cb452765d5dbf4a4a86dfd5989a12a641af6",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank0_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "595d6797c3ecc2478fbf7453fad1b16013a5a4f841a520f0096792682c4dccca",
+        "original_rank_audit_sha256": "d5d95e3925dab0339759210be4f0c428f3b740c8d3b5956482de9b48a1c27cf4",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 1,
+        "canonical_plan_sha256": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "f4589b232b3a3f447dd4f9f65f99bf9aa2c05731cb79ae116c446fe186169284",
+        "original_rank_audit_sha256": "70f5dfada0a8a388c04ea65f6d08560d5804f71600236b1cd21995079d23a626",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 2,
+        "canonical_plan_sha256": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "df46a1eee1aaabf2623b4b0050b4b6121f78ae9aa84f951b043a924450cd6256",
+        "original_rank_audit_sha256": "4463c3180ec6d3d83f1c0f4f31dbf76f68ac9c3334d43bb32951ad99c5391c73",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 3,
+        "canonical_plan_sha256": "48cfa1968ea71273ad9fd44560bfc02ac9dfc66e7808182408a1aaa40f552ab0",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank3_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "97dce51b9f658fd4fc02788c1fca25c2a406addc78dc2a2bbd1da08936f84bb7",
+        "original_rank_audit_sha256": "56e5a9e4454de2c7e262fec14f5bacb74b1c44005eb547198f26c66f48e3d0dd",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 4,
+        "canonical_plan_sha256": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank4_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "e60bd9ddf05785513ddbf309828730daa933b64da9b9f3a4019ab34232ca52ef",
+        "original_rank_audit_sha256": "155dc7e043b9deb7c00cca4095d31ff5864c2a2d5781a483979c35cb11ad5888",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 5,
+        "canonical_plan_sha256": "08e525a0584dcad1548e23b482fb338bd98d33aa8c21e034cf5cc3366bea40e7",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank5_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "359cb2e6087e037bd0e688222108f3fdbebf6c864a8396bdd6ffddc49b06bb06",
+        "original_rank_audit_sha256": "0fac04e548f651dea0a9c868acffbfc47f4d8485e4657c3401d90207af5c1478",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 6,
+        "canonical_plan_sha256": "9de343ea5c401a8c2ffbffa424b6c1334ad852f75b51b0ae5fb2bfb3a07f7b09",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank6_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "bcc7101c2e5d8ceb8580cadbbeac788ccdac1fc599a697ea7639dc4da1cd2185",
+        "original_rank_audit_sha256": "c3d70d4f4eaac5766ffe1a05364a08ef56cde1d35a1aa8ba9bcc2a7512807d29",
+        "command_tag": "strict",
+        "formal_eligible": false
+      },
+      {
+        "rank": 7,
+        "canonical_plan_sha256": "f8661685d8538ddbbfa95061e2f047bd0bd71e125f0a188824fb62b9506a7c4a",
+        "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank7_strict",
+        "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "snapshot_sha256": "505bede9c4648eca1f9e8e7ae42467083b6f9d8891b6ac44001e8a6c64d1074f",
+        "original_rank_audit_sha256": "0e29c45a60bc37e5e908edbae573675061b389e9937133031c00de25e17a9bcc",
+        "command_tag": "strict",
+        "formal_eligible": false
+      }
+    ],
+    "all_sources_identical": true,
+    "all_destinations_distinct": true,
+    "missing_policy": "fake",
+    "gpu_work_requested": false,
+    "formal_accuracy_result": null
+  },
+  "sdk": {
+    "at": "2026-12-08T17:22:07.882843+00:00",
+    "canonical_plan_sha256": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+    "accounting": {
+      "known_active_task_gpu": 8,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 16,
+      "blockers": [
+        "Eight-GPU task ceiling exceeded: 8 active + 8 requested > 8"
+      ]
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "input_and_budget": {
+    "at": "2026-12-08T17:22:19.432056+00:00",
+    "approval_digest": "52a0becf8fc79445229ef2006160990c1be30d7da66c4bcc4217fad77a8446d5",
+    "plan": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+    "sources": 1845,
+    "read": {
+      "snapshot_stat_count": 8,
+      "rank_audit_sha_count": 8,
+      "qualification_and_worker_matched": true,
+      "full_snapshot_sha_previously_reopened": true
+    },
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "attempt_1_refused": true,
+    "registration": false
+  },
+  "native_reference_control": {
+    "at": "2026-12-08T17:22:21.749454+00:00",
+    "plan": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+    "before_gpu_registration": true,
+    "historical_plan": "69ca7d3f9d96bc44e8925dc5aad5747dfb501bdce8f49343de7f3f3a9eea25cd",
+    "case": "tensor_parallel",
+    "policy": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_residual_policy_20261120.json",
+    "policy_sha256": "f1d84080438e9104d087995d918adf28812887642863c2eed526c6c92eca1c9a",
+    "unchanged_historical_groups": 18,
+    "historic_policy_on_its_original_plan": "accepted",
+    "historic_policy_on_current_plan": "refused",
+    "raw_policy_refusal": "tensor_parallel: native residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+    "source_comparison": [
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py",
+        "historical_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+        "current_sha256": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py",
+        "historical_sha256": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+        "current_sha256": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py",
+        "historical_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+        "current_sha256": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py",
+        "historical_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+        "current_sha256": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+        "current_source": "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py",
+        "historical_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+        "current_sha256": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+        "match": true
+      },
+      {
+        "policy_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+        "current_source": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+        "historical_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+        "current_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+        "match": false
+      }
+    ],
+    "native_reference_before_current_release": "refused",
+    "raw_reference_refusal": "tensor_parallel: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_plan_20261208archive1native.json",
+    "native_receipt_asserted": false,
+    "policy_registered": false
+  },
+  "historical_costs": {
+    "historical_uid": "bf712cf1-4eb2-43b2-84fa-624fdc725b1e",
+    "historical_seconds": 2378.0,
+    "historical_directory_bytes": 5938282411,
+    "historical_files": 154,
+    "historical_windows": [
+      {
+        "mode": "off",
+        "repetition": 0,
+        "seconds": 119.13191,
+        "profile_bytes": null
+      },
+      {
+        "mode": "off",
+        "repetition": 1,
+        "seconds": 115.743342,
+        "profile_bytes": null
+      },
+      {
+        "mode": "off",
+        "repetition": 2,
+        "seconds": 113.634014,
+        "profile_bytes": null
+      },
+      {
+        "mode": "nvtx",
+        "repetition": 0,
+        "seconds": 679.173514,
+        "profile_bytes": 1885029272
+      },
+      {
+        "mode": "nvtx",
+        "repetition": 1,
+        "seconds": 672.104597,
+        "profile_bytes": 1886757178
+      },
+      {
+        "mode": "nvtx",
+        "repetition": 2,
+        "seconds": 675.768246,
+        "profile_bytes": 1885345152
+      }
+    ],
+    "proposed_caps": {
+      "gpu": 8,
+      "cpu": 64,
+      "memory_mib": 256000,
+      "minutes_from_first_running": 55,
+      "gpu_minutes": 440,
+      "cpu_core_minutes": 3520,
+      "directory_bytes": 8589934592
+    }
+  },
+  "decision": {
+    "at": "2026-12-08T17:27:51.737334+00:00",
+    "plan": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+    "approval_digest": "52a0becf8fc79445229ef2006160990c1be30d7da66c4bcc4217fad77a8446d5",
+    "proceed_if_admitted": true,
+    "review": {
+      "model": "gemini-4-carbon-medium",
+      "mode": "plan",
+      "exit": 0,
+      "stdout_bytes": 17505,
+      "stdout_sha256": "d0ba985d94276dcc8ddafc67cbfc1a57c130dd6f12cd46e49b01837f0d8cd77b",
+      "stdout_path": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/release.md",
+      "stderr": "",
+      "verdict": "TP CPU operand release is sufficient for preparing native windows; the separate single-use expenditure is appropriately scoped conditional on live locked admission.",
+      "findings": [
+        "P2: spend is a stop condition only; current-source profile attribution and numerical gates remain open.",
+        "P3: preserve and recheck the three exact scratch inputs through release and consumption.",
+        "P3: synchronize the plan and Ticket 09 with the original successful TP CPU qualification."
+      ],
+      "frozen_scratch_sources": {
+        "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/cpu-job.py": "19bd65ff215ef230b1704324d2ca4795add02ea7467b8e08450e422e82523565",
+        "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/env-cpu.bash": "42befd36a41d9013aa4898f443dc5ef69b86ac196b7324ead5ac5529223bdbd2",
+        "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-nonoverlap-inputs/prepare-archived.py": "57443e072b3f8409b14efc813183455a4101806437cd9dacb773a1d31b4b4516"
+      },
+      "verified_by_lead": true,
+      "reviewer_did_not_requery_cluster": true,
+      "resubmitted": false,
+      "prompt_sha256": "9caed922805e85a0d0759c7b0a0dc99c9a8481a8f2793a16719d9453d176bf7d"
+    },
+    "disposition": "Apply the standing comparable decision to this six-window TP unit only. The source-specific CPU proof, original ranks, real SDK serialization, resource schema and cost support the proposed cap. Current 8+8/8 is refused. Require the verified Expert native reference, live release, untouched sources and paths, and a fresh 0+8/8 with no blockers before registration. No automatic replacement."
+  },
+  "job_created": false,
+  "registered": false
+}
