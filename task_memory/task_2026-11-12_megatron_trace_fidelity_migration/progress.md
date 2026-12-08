@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed the Dense preparation milestone review and kept formal acceptance open. |
+| 2026-12-08 | Rechecked the formal Dense allocation gate and the separate rank 1 strict plan after CPU publication. |
 | 2026-12-08 | Four current Dense fits and their mounted ten-sample simulator admission passed. |
 | 2026-12-08 | Rank 3 passed on the original UID; one zero-GPU CPU simulator job was submitted. |
 | 2026-12-08 | Verified ranks 1 and 2; preserved the initial host digest rejection and subsequent native recheck. |
@@ -10901,3 +10903,7 @@ Rank 1 and rank 2 released all seven original artifacts apiece. Rank 1 first ref
 The original rank 3 verifier exited 0: both modes, all seven files, 1,766 source entries and the same-UID native release passed. The single CPU continuation found no prior CPU owner and bound `exp-1208-182355-037540` (UID `1384d2a6-6dfc-49ad-a193-347e8c3fb7d1`). CPU admission, original simulation readback and the milestone review are pending at this checkpoint.
 
 The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5+10 capture modes, 28 original capture digests) and the mounted zero-GPU simulator admission `exp-1208-182355-037540`. Native `source_paths` and `prerequisites` reopened the published preparation. All ten actual-capture ordinals 5–14 were simulated once; no native step reference is present. Formal accuracy, Ticket 09 completion, the Qwen physical probe, MG and Phase C remain open. Verified records, device observations and measured resource use: `target_dense_fit_result_20261208host1fitb.json`.
+
+After publishing the Dense CPU milestone at `cc4f0ce`, the actual formal unit contract still refused the absent Dense elapsed bounds. The pre-existing independent rank-1 strict diagnostic plan reproduced with no changed fields or matching budget record. The exact error, plan hash and scope are in the Dense fit execution report.
+
+The complete independent AGY review of `cc4f0ce` accepted Dense capture and CPU simulator preparation only. The executor checked the evidence and corrected the count of files carrying an explicit accuracy flag (8 of 9; the remaining file is device-only). See `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/review_2026-12-08_phase_m_contracts.md`. The ten predictions have no matched native observations. The formal Dense allocation contract still refuses missing per-unit elapsed bounds.

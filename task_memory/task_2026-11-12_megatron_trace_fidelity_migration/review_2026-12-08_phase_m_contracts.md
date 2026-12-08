@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Disposed the completed AGY review of the four captures and ten CPU simulations. |
 | 2026-12-08 | Recorded rank-0 milestone review timeout, partial response, independent evidence and release disposition. |
 | 2026-12-08 | Recorded the separate replacement-batch decision review outcome and executor verification. |
 | 2026-12-08 | Recorded the separate Dense fit budget review timeout and the executor’s rank-0-only recommendation. |
@@ -57,3 +58,11 @@ Executor findings: `admit()` requires all four `released_fit()` calls to accept 
 Independent reviewer: `agy-review`, Gemini 4 Carbon Medium, read-only plan mode for 240 seconds. Scope: the verified `20261208host1fitb` rank-0 release JSON; replacement proposal; effective final requirements and plan; Ticket 09; `prepare_target_dense_timing.py`. No runtime errors or platform/log investigations were submitted. The report began with a PASS specifically for the rank-0 capture/simulator-preparation milestone, then was interrupted mid-sentence (exit 124). No complete findings, recommendation to spend, or independent signoff on ranks 1–3 is asserted. Prompt/output/exit: `$B/milestone-review.txt`, `$B/milestone-agy.log`, `$B/milestone-agy.exit` in the execution scratch cited in the test report.
 
 Executor disposition: the actual original `released_fit` check, personal platform UID and replica, zero exit/restarts, both 5+10 captures, 7/7 original digests, 1,766 source pins, 1,955 s container time and 25,992,722 bytes meet every rank-0 gate. Rechecked canonical hashes and source equality on all four plans. The effective replacement authorization in `requirements.md` covers the three unused comparable fits; the older proposal records the prior approval state. Registered exactly one submission per remaining rank in `97998f4`; their individual live admissions still apply. No strict diagnostic, Qwen probe, formal matrix or numerical accuracy result follows.
+
+## Four Dense captures and mounted CPU preparation — completed milestone
+
+AGY (`gemini-4-carbon-medium`, read-only `--mode plan --print`) returned 0 on `cc4f0ce35c90ca54b663f458d3b96a88101cbf14`. It reviewed the nine local JSON files (four rank verifications, Dense preparation, admission, consumer, profile devices and aggregate result) and the final relevant portions of requirements, plan, Ticket 09 and the execution report. Its PASS covers only capture and simulator preparation. The review did not access the platform or cloud and did not independently export the original Nsight profiles. The exact prompt, response, raw-output digest and completion receipt are in `validation_2026-12-08_phase_m/20261208host1fitb_milestone_review.json`. The earlier partial rank-0 review remains partial. No CC review was invoked.
+
+Executor disposition: accept the milestone verdict; no code or production artifact changes requested. Independently rehashed the 1,766 local source files and 13 preparation inputs. All 28 capture paths and digests agree across the four releases and the preparation record. Each of the ten cloud simulation readbacks has all four ranks, no pending work and an exact match between max finish minus min start and its prediction. The four GPU profiles have different device UUIDs, kernel device ID 0 on their respective workers, and model NVIDIA H800. The profile digest and original job receipt establish job ownership; the hardware table alone does not contain the RJob UID.
+
+One review wording correction: eight of the nine top-level JSON files contain `formal_accuracy_passed: false`. The ninth (the profile devices report) only records devices and has no accuracy field. All recorded accuracy flags are false; all ten native values and errors are null. This correction is to the review, with no change to the measurements or acceptance criteria. Ticket 09/10, MG (Ticket 12) and Phase C remain open.
