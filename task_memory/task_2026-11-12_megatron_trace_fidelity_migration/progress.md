@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded three independent live admissions and distinct Dense nodes. |
 | 2026-12-08 | Reopened sixteen Expert/TP native manifests and compared the actual capture sources and commands. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
@@ -10995,3 +10996,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: Three rank-specific rep0 four-mode budgets registered; actual reader accepted attempt 0 and refused attempt 1 for each. Registration and independent execution controls are in `phase_m_dense_20261208_peer_mode_decision.json`. Rank-zero milestone and peer-spend AGY both timed out; no reviewer verdict and no resubmission.
 
 09 Expert/TP: 16/16 historical rank manifest digests and both original business records matched; 16 initial snapshots matched size/mtime. Current case-specific producer arguments match, but original capture source bytes do not. No formal source release or additional GPU spend. See `phase_m_qwen_nonoverlap_20261208_native_inputs.json`.
+
+09: All three independent rank 1–3 four-mode owners are Running. Locked counts 0+1, 1+1, 2+1; no blockers. Immutable start snapshots record different nodes 0390, 0195 and 0550. Neither a complete profile nor a terminal receipt is asserted by the starts.

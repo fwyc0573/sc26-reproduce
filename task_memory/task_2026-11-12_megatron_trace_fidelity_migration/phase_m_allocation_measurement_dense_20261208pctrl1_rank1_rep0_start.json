@@ -1,0 +1,94 @@
+{
+  "name": "exp-1208-223027-906984",
+  "uid": "fd19a7c3-5f7b-49f4-8660-b3a8ce1e1966",
+  "observed_at": "2026-12-08T14:30:41.407540+00:00",
+  "case": "dense",
+  "rank": 1,
+  "marker": "20261208pctrl1",
+  "attempt": 0,
+  "approval_sha256": "3c19cddda735b02732a739e2c98e51a81de9dc1b38cefa9197c9ecc34b70b990",
+  "plan_file_sha256": "7fe18ab4c52156858769296212d631861deefa1112a8b0d1ad33f1f7e0766f67",
+  "creator": "i-fengyicheng",
+  "replica": "exp-1208-223027-906984-cfcd2084",
+  "replica_uid": "c861981c-93ec-4f19-a12b-93eee0810557",
+  "node": "gpu-h800-0390.host.platform.shaipower.com",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "group": "codesign",
+  "phase": "Running",
+  "locked_admission": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 1,
+    "gpu_limit": 8,
+    "blockers": [],
+    "excluded_nodes": []
+  },
+  "preflight": {
+    "at": "2026-12-08T14:29:28.521643+00:00",
+    "plan": "034e993132ef16368b1d581af2f0624829636608fbae7e151d31e36530777fc8",
+    "approval": "3c19cddda735b02732a739e2c98e51a81de9dc1b38cefa9197c9ecc34b70b990",
+    "cloud": {
+      "at": "2026-12-08T14:28:39.289503+00:00",
+      "reader": "i-fengyicheng",
+      "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0",
+      "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208pctrl1_rank1_rep0",
+      "destination_absent": true,
+      "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+      "rank0_initial": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank1.pt",
+        "bytes": 20641258927,
+        "mtime_ns": 1796630496453900539
+      },
+      "cloud_write": false
+    },
+    "inputs": {
+      "at": "2026-12-08T14:28:39.785650+00:00",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank1.json",
+      "audit_sha256": "450983227ea7efce037fba6a7a49fd008e4931fc803516e196d989d7dc7f2883",
+      "audit_bytes": 8246889,
+      "pipeline_count": 60,
+      "distinct_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "pipeline_sizes_match": true,
+      "cloud_write": false
+    },
+    "sources": 1773,
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": 8,
+      "blockers": []
+    },
+    "attempt_1_refused": "Requested stage, unit or attempt is not explicitly approved"
+  },
+  "scope": "Creation and placement only. No terminal verdict or formal eligibility."
+}

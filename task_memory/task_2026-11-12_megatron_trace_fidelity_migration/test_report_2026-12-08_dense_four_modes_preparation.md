@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Recorded three independent live admissions and distinct Dense nodes. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Prepared and SDK-serialized three remaining rank controls with zero new allocations. |
 | 2026-12-08 | Independently verified all four modes and the terminal resource record. |
@@ -63,3 +64,5 @@ The untouched selectors defined before these profiles were opened matched 10/10 
 The rank-zero success milestone AGY review (420 s) and rank 1–3 spending AGY review (440 s), both Gemini 4 Carbon Medium, exited 124 with empty stdout and `error: interrupted`. Neither supplied an independent verdict; neither was resubmitted. The executor reopened rank zero’s bound 14 originals inventory and both prospective 10/10 selector results, checked three different marker/plan/file identities and all 1,773 source hashes per rank, confirmed 60 input rows per rank, and checked native and wrapped `require_admission` immediately before reservation under the same repository lock. Each plan has one H800, eight CPUs, 128000 MiB, 105 running minutes and 16 GiB across the whole directory. The three source/plan/approval pairs and exact local controls are in `phase_m_dense_20261208_peer_mode_decision.json`.
 
 Host check: `bash /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/env.bash /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/registered-check.py` on the personal StepMind CPU environment. All three actual registrations returned their own approval SHA, exact limits and an explicit refusal of attempt 1. This is admission evidence only, not a terminal result. Subsequent under-lock checks require live Qwen terminal identity, peer placement, node exclusion, output vacancy and a live independent watcher. The two per-rank prospective profiles must be compared without changing the selector.
+
+At independent first Running observations, rank 1 `exp-1208-223027-906984` ran on `gpu-h800-0390`, rank 2 `exp-1208-223247-937018` on `gpu-h800-0195`, rank 3 `exp-1208-223502-861920` on `gpu-h800-0550`. Exact UID, replica, image, local NFS, resources, input checks, refusal of attempt 1 and under-lock task accounting are in the three `phase_m_allocation_measurement_dense_20261208pctrl*_start.json` snapshots. Active owner and monitor remain independent per unit; terminal validation and the two frozen selectors per rank are pending.
