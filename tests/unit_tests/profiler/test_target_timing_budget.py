@@ -320,6 +320,34 @@ def test_staged_watchdog_stops_at_elapsed_cap_and_records_observed_cost(staged_b
     assert reads[-1] is True
 
 
+def test_elapsed_cap_does_not_stop_a_replacement_uid(staged_budget, monkeypatch):
+    state = staged_budget
+    replacement_read = threading.Event()
+    calls, stops = [], []
+    def read(client, name, replicas=False):
+        calls.append(replicas)
+        uid = "original" if len(calls) <= 2 else "replacement"
+        if uid == "replacement":
+            replacement_read.set()
+        return {"metadata": {"uid": uid}, "status": {"phase": "Running"}}, []
+
+    ticks = iter((0, 61, 62))
+    monkeypatch.setattr(state.admission.time, "monotonic", lambda: next(ticks))
+    monkeypatch.setattr(state.admission.subprocess, "run", lambda *args, **kwargs: stops.append(args))
+    receipt = {"staged_budget_reservation": {}}
+    workers = SimpleNamespace(rjob=SimpleNamespace(meta=SimpleNamespace(name="same-name")))
+    def wait(_):
+        assert replacement_read.wait(2)
+        return 0
+
+    state.admission.wait_with_staged_budget(workers, wait, state.task / "submission.json", receipt,
+        {"approval_sha256": "d" * 64, "gpu": 1, "max_elapsed_minutes": 1, "resources": {"cpu": 8}},
+        object(), read, poll_seconds=0.001)
+    assert not stops and receipt["uid"] == "original"
+    assert "UID changed" in receipt["budget_watchdog"]["last_inspection_error"]["message"]
+    assert "terminal" not in receipt
+
+
 def test_staged_budget_refusal_precedes_platform_loading(staged_budget, monkeypatch):
     import builtins
     import importlib

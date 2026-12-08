@@ -309,15 +309,15 @@ def wait_with_staged_budget(workers, wait, receipt_path, receipt, authorization,
 
     def monitor():
         while not finished.wait(poll_seconds):
-            if clock["started"] is not None and time.monotonic() - clock["started"] >= authorization["max_elapsed_minutes"] * 60:
-                request_stop()
-                return
             try:
                 current, _ = reader(client, name, replicas=False)
                 require(current["metadata"]["uid"] == uid, "Staged job UID changed during budget monitoring")
                 phase = current.get("status", {}).get("phase")
                 if phase in timing.TERMINAL_PHASES:
                     monitor_record.update(ended_before_cap=True, terminal_phase=phase)
+                    return
+                if clock["started"] is not None and time.monotonic() - clock["started"] >= authorization["max_elapsed_minutes"] * 60:
+                    request_stop()
                     return
                 if phase == "Running" and clock["started"] is None:
                     clock["started"] = time.monotonic()
