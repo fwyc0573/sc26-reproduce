@@ -251,3 +251,8 @@ Worktree `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs`, s
 Observed results: all 1,855 qualification pins, 1,848 native pins and 1,661 CPU argument pins match; four actual native rank report digests, dataloader flags `[1, 1, 1]` and all 60 rank-steps match. At 02:32:57 UTC the exact native API returned HTTP 200 with the original UID and Succeeded phase; this new observation is recorded separately from the earlier reported HTTP 404 and original saved release. The unchanged SDK dry-run is still scanning standard cross-worktree accounting. No CPU qualification job has been created and no qualification result is claimed.
 
 This checkpoint makes no production changes or GPU allocation. Actual CPU execution, terminal/source release, strict replay, timing and formal numerical fidelity remain open.
+
+
+### Actual CPU worker started
+
+The unchanged live executor passed standard admission with no blockers and aggregate taskGPU0, then created exactly one job `exp-1208-103851-948846` (UID `e5f78874-8af7-4e2a-a6b4-b80bdce8b530`). Its02:39:39UTC exact API read is Running on CPU nodecpu-0113, with16CPU/0GPU/64000Mi,personal creator,codesign-default,correct image/current-host NFS and personal cloud mount. Launcher session39516/PID996595 is alive. The first actual initial checkpoint passed; full qualification, terminal and source release remain pending. Evidence is `target_dense_operand_qualification_first_status_20261208flags1.json` and `target_dense_operand_qualification_sdk_preflight_20261208flags1.json` in the task directory.

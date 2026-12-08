@@ -68,3 +68,23 @@ Initial inspection errors are preserved in `inspection_errors.txt`: the shell ha
 ## Verification limits
 
 This assignment can establish exact CPU input/reduction/pipeline reconstruction and source/terminal release only. It cannot establish strict GPU replay, fake/native timing,5% compute or10% end-to-end fidelity, Ticket09 completion, MG, or Phase C readiness. No timing comparison is performed; predicted/actual milliseconds and absolute/relative timing errors are not applicable. A current native API read is recorded by exact UID and timestamp, independently of historical query availability.
+
+## Actual SDK serialization checkpoint
+
+The unchanged serializer independently completed at10:36:54HKT with requests and limits exactly `cpu=16,nvidia.com/gpu=0,memory=64000Mi`, one replica and the approved image. Its actual cloud mount annotation is `mount.brainpp.cn/juicefs: s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp`. `target_dense_operand_qualification_sdk_serialization_20261208flags1.json` retains the allowlisted original output and log digest.
+
+The inspection script's last assertion failed because it expected the input `juicefs+s3://...` URI verbatim in serialized JSON. The SDK deliberately uses the `s3://...` value under its JuiceFS annotation. The exact existing output was parsed and compared to that actual representation; all resource/mount conditions passed without a second serialization run, production edit, or platform submission. Original `sdk_serialization_only.log` is retained. Standard cross-worktree admission is still pending in its first dry-run; serialization alone grants no admission or execution PASS.
+
+## Standard SDK/admission result and actual launcher
+
+At10:37:50HKT the first unchanged dry-run completed successfully, after its cross-worktree historical-accounting scan. `target_dense_operand_qualification_sdk_preflight_20261208flags1.json` records `blockers=[]`, known active taskGPU0,requestedGPU0,aggregateGPU0,limit8 and actual resources CPU16/GPU0/memory64000Mi. SDKPython3.10.6,brainpp2.8.6. No worker was created by the dry-run.
+
+The exact actual CLI shown above was then started once in persistent session39516; stdout/stderr go to `/data/ycfeng/tmp/ticket09-dense-cpu-qualification-20261208/qualification_launcher.log`. The unchanged executor repeats source/digest/admission checks before its exclusive receipt and job creation. Launcher must remain alive until platform/workload/release completion.
+
+## Actual created CPU job
+
+Unique job `exp-1208-103851-948846`, UID `e5f78874-8af7-4e2a-a6b4-b80bdce8b530`, created02:38:51UTC (10:38:51HKT). Exact personal API02:39:39UTC returned Running, creatori-fengyicheng,queuecodesign-default. Replica `exp-1208-103851-948846-cfcd2084`,UID194cc787-558c-437e-a6c4-573df1d109b3 runs on `cpu-0113.host.platform.basemind.com`,restart0. Requests and limits are CPU16/GPU0/memory64000Mi; actual image digest equals the approved image. NFS `100.96.128.195:/data/ycfeng:/data/ycfeng` equals both receipt and current host DNS. Codesign mount is present in actual JuiceFS annotation; the platform also attached tenant. All workload paths remain under personal codesign storage. Exact fields are in `target_dense_operand_qualification_first_status_20261208flags1.json`.
+
+The first live-status inspector raised AssertionError on whole-string equality for the cloud URI because the actual annotation has two semicolon-separated mounts. The original error is retained in `qualification_first_status.log`; an observation-only read retained the real fields in `qualification_status_observed.log`, then membership/resource/NFS/identity checks passed on those saved fields without another platform call. No source change, workload rerun or admission bypass occurred.
+
+Launcher session39516/PID996595 remains alive. At the first cloud log inspection the actual qualifier had completed initial-state rank0,20641258927bytes. Final report and worker report were still absent. This is an execution progress marker, not completed qualification.
