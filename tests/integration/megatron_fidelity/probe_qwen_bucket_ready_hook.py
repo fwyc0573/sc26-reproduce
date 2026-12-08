@@ -1,47 +1,15 @@
 """Observe the pinned Qwen expert bucket's ready hook on CPU with two input orders."""
 
 import argparse
-from contextlib import ExitStack, contextmanager
-from contextvars import ContextVar
+from contextlib import ExitStack
 import hashlib
 import json
 from pathlib import Path
 import sys
 from unittest.mock import patch
 
+from observe_qwen_bucket_backward import observe_ready_hooks
 from probe_target_gradient_buckets import bucket_transport
-
-
-@contextmanager
-def observe_ready_hooks(group, parameter_names):
-    """Record which registration actually calls start_grad_sync for this group."""
-    if set(parameter_names) != group.params:
-        raise ValueError("The parameter names must cover this bucket group exactly")
-    register, start = group.register_grad_ready, group.start_grad_sync
-    active = ContextVar('ready_parameter', default=None)
-    records = {'registrations': [], 'start_grad_sync': []}
-
-    def record_ready(param, *args, **kwargs):
-        before = group.per_param_grad_ready_counts.get(param, 0)
-        event = {'parameter': parameter_names[param], 'count_before': before}
-        records['registrations'].append(event)
-        token = active.set(parameter_names[param])
-        try:
-            return register(param, *args, **kwargs)
-        finally:
-            active.reset(token)
-            event['count_after'] = group.per_param_grad_ready_counts.get(param, 0)
-
-    def record_start(*args, **kwargs):
-        records['start_grad_sync'].append({
-            'registering_parameter': active.get(),
-            'counts_match': group.per_param_grad_ready_counts == group.golden_per_param_grad_ready_counts,
-            'first_batch': group.is_first_batch,
-        })
-        return start(*args, **kwargs)
-
-    with patch.object(group, 'register_grad_ready', record_ready), patch.object(group, 'start_grad_sync', record_start):
-        yield records
 
 
 def probe(torch, buffers, config_type, names, target):

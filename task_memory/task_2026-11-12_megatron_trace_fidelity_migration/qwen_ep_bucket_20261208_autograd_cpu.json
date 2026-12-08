@@ -1,0 +1,307 @@
+{
+  "rank": 0,
+  "iteration": 5,
+  "microbatch": 7,
+  "buffer": "expert",
+  "bucket": 0,
+  "group": [
+    0,
+    2
+  ],
+  "host_events": {
+    "registrations": [
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight9",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight10",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight11",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight12",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight13",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight14",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight15",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight0",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight1",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight2",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight3",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight4",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight5",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight6",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight7",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight8",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight9",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight10",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight11",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight12",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight13",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight14",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.4.mlp.experts.linear_fc2.weight15",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight0",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight1",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight2",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight3",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight4",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight5",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight6",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight7",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight8",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight9",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight10",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight11",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight12",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight13",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight14",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc1.weight15",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight0",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight1",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight2",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight3",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight4",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight5",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight6",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight7",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight8",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight9",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight10",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight11",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight12",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight13",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight14",
+        "count_before": 0,
+        "count_after": 1
+      },
+      {
+        "parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight15",
+        "count_before": 0,
+        "count_after": 1
+      }
+    ],
+    "start_grad_sync": [
+      {
+        "registering_parameter": "decoder.layers.5.mlp.experts.linear_fc2.weight15",
+        "counts_match": true,
+        "first_batch": false
+      }
+    ]
+  },
+  "registrations_at_backward_return": 55,
+  "sync_entries_at_backward_return": 1,
+  "backward_calls": 8,
+  "cpu_fixture": true,
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "torch": "2.11.0+cu130",
+  "total_fixture_steps": 7,
+  "fixture_steps_recorded": 1,
+  "all_gradients_matched": true,
+  "scope": "Native backward_step, AccumulateGrad and DDP post-hook on scalar CPU parameters; step driver and transport are fixtures. No Qwen hardware order or device completion."
+}

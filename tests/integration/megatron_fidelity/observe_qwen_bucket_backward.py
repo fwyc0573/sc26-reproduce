@@ -1,0 +1,102 @@
+"""Bind the rank 0 expert bucket observer to its native training step and backward."""
+
+from contextlib import ExitStack, contextmanager
+from contextvars import ContextVar
+from functools import wraps
+from inspect import signature
+from unittest.mock import patch
+
+
+@contextmanager
+def observe_ready_hooks(group, parameter_names):
+    """Record which registration actually calls start_grad_sync for this group."""
+    if set(parameter_names) != group.params:
+        raise ValueError("The parameter names must cover this bucket group exactly")
+    register, start = group.register_grad_ready, group.start_grad_sync
+    active = ContextVar('ready_parameter', default=None)
+    records = {'registrations': [], 'start_grad_sync': []}
+
+    def record_ready(param, *args, **kwargs):
+        before = group.per_param_grad_ready_counts.get(param, 0)
+        event = {'parameter': parameter_names[param], 'count_before': before}
+        records['registrations'].append(event)
+        token = active.set(parameter_names[param])
+        try:
+            return register(param, *args, **kwargs)
+        finally:
+            active.reset(token)
+            event['count_after'] = group.per_param_grad_ready_counts.get(param, 0)
+
+    def record_start(*args, **kwargs):
+        records['start_grad_sync'].append({
+            'registering_parameter': active.get(),
+            'counts_match': group.per_param_grad_ready_counts == group.golden_per_param_grad_ready_counts,
+            'first_batch': group.is_first_batch,
+        })
+        return start(*args, **kwargs)
+
+    with patch.object(group, 'register_grad_ready', record_ready), patch.object(group, 'start_grad_sync', record_start):
+        yield records
+
+
+@contextmanager
+def observe_native_backward(training, schedules, distributed, evidence):
+    """Collect host events from the selected backward through the end of its step."""
+    if evidence['case'] != 'expert_replicas_overlap':
+        raise ValueError('Expected the Qwen expert overlap operand evidence')
+    rank, step = evidence['rank'], evidence['step']
+    example = evidence['example']
+    bucket, = (row for row in evidence['bucket_evidence']
+               if row['buffer'] == 'expert' and row['bucket'] == 0)
+    original_step = training.train_step
+    arguments = signature(original_step)
+    result = {}
+
+    @wraps(original_step)
+    def train_step(*args, **kwargs):
+        bound = arguments.bind(*args, **kwargs).arguments
+        if distributed.get_rank() != rank or bound['iteration'] != step:
+            return original_step(*args, **kwargs)
+        if result:
+            raise ValueError('Selected iteration was repeated')
+        chunk, = bound['model']
+        runtime_bucket, = (b for buf in chunk.expert_parallel_buffers
+                           if distributed.get_process_group_ranks(buf.data_parallel_group) == bucket['group']
+                           for b in buf.buckets if b.bucket_id == bucket['bucket'])
+        names = dict(chunk.module.named_parameters())
+        members = [names[name] for name in bucket['parameters']]
+        if [id(p) for p in members] != [id(p) for p in runtime_bucket.params_list]:
+            raise ValueError('Native bucket membership or ordering differs from operand evidence')
+        group, = {chunk.param_to_bucket_group[p] for p in members}
+        if group.is_first_batch or set(group.golden_per_param_grad_ready_counts) != set(members):
+            raise ValueError('Selected native group has no learned counts for these members')
+        backward = schedules.backward_step
+        calls = 0
+        result.update(rank=rank, iteration=step, microbatch=example['microbatch'],
+                      buffer=bucket['buffer'], bucket=bucket['bucket'], group=bucket['group'])
+        with ExitStack() as observations:
+            @wraps(backward)
+            def backward_step(*args, **kwargs):
+                nonlocal calls
+                mb = calls
+                calls += 1
+                if mb != example['microbatch']:
+                    return backward(*args, **kwargs)
+                if not group.is_last_microbatch:
+                    raise ValueError('Selected native backward is not the DDP last microbatch')
+                events = observations.enter_context(observe_ready_hooks(group, dict(zip(members, bucket['parameters'], strict=True))))
+                result['host_events'] = events
+                value = backward(*args, **kwargs)
+                result['registrations_at_backward_return'] = len(events['registrations'])
+                result['sync_entries_at_backward_return'] = len(events['start_grad_sync'])
+                return value
+
+            observations.enter_context(patch.object(schedules, 'backward_step', backward_step))
+            value = original_step(*args, **kwargs)
+        if calls != example['microbatch'] + 1 or 'host_events' not in result:
+            raise ValueError('Native step did not execute the selected final backward')
+        result['backward_calls'] = calls
+        return value
+
+    with patch.object(training, 'train_step', train_step):
+        yield result
