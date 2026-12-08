@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-12-08T02:46:15.150345+00:00",
+  "scope": "Read-only comparison of existing exact native query records and current qualifier client context. No native platform call, broad query, retry, release change or historical overwrite.",
+  "native_name": "exp-1207-155550-430928",
+  "old": {
+    "script": "/data/ycfeng/tmp/phase-m-platform-readback-20261208.py",
+    "script_sha256": "42626bddbfda1835f9bacfde68b205eb6ea0c95acaf225e1b53334329af7f309",
+    "report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_platform_readback_2026-12-08.json",
+    "report_sha256": "7dca4c016b819b0f5fdf2ba1fc4e01d86ea27e0505b4e4be1c23fb730e3036d0",
+    "checked_at": "2026-12-08T02:24:08.571744+00:00",
+    "row": {
+      "name": "exp-1207-155550-430928",
+      "error_type": "NotFoundException",
+      "error": "(404)\nReason: Not Found\nHTTP response headers: HTTPHeaderDict({'audit-id': 'a8a89238-acf2-43a8-abe7-a83bfb15c098, a8a89238-acf2-43a8-abe7-a83bfb15c098', 'cache-control': 'no-cache, private,no-cache, private', 'content-length': '228', 'content-type': 'application/json', 'date': 'Tue, 08 Dec 2026 02:24:08 GMT', 'x-kubernetes-pf-flowschema-uid': 'bb9a21e1-c624-4681-a37b-f9e9cefbadb6', 'x-kubernetes-pf-prioritylevel-uid': '6cc3b69b-3d5d-4f36-8276-a0fe04161ae2', 'x-envoy-upstream-service-time': '7', "
+    },
+    "client_factory": "steptron.utils.stepmind.get_rjob_client() without explicit cluster/namespace overrides",
+    "cluster_entry_at_query": "UNKNOWN: not retained",
+    "namespace_at_query": "UNKNOWN: not retained",
+    "query_sequence": [
+      "exact rjobs GET",
+      "get_rjob_infos(name)",
+      "exact replicas GET for each returned member"
+    ],
+    "error_boundary": "One try/except wraps job and subsequent replica reads; str(exception)[:500] omits resource body.",
+    "failed_query_kind": "UNKNOWN: saved error does not distinguish job, get_rjob_infos or replica GET",
+    "inspect_job_current_source": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py",
+      "function_sha256": "96d3e730aca4a89198df1da0c881b309c6f78004cfb956f0e08b61ee628ffdb3"
+    }
+  },
+  "new": {
+    "report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_native_owner_query_20261208flags1.json",
+    "report_sha256": "5e96cef1d57c7207e5e65e1a46f83781b163a7f3c0a4cff2d811ceb564a191e5",
+    "checked_at": "2026-12-08T02:32:57.468817+00:00",
+    "name": "exp-1207-155550-430928",
+    "scope": "Current exact-name API read; saved native release evidence is not modified.",
+    "query_status": 200,
+    "uid": "bb2da58e-6abb-4283-b80c-812020219f8c",
+    "phase": "Succeeded",
+    "creator": "i-fengyicheng",
+    "query_sequence": [
+      "exact job-only rjobs GET"
+    ],
+    "cluster_entry_at_query": "UNKNOWN: not retained in saved native observation",
+    "namespace_at_query": "UNKNOWN: not retained in saved native observation",
+    "inspect_job_current_source": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/tests/integration/megatron_fidelity/submit_target_dense_timing_matrix.py",
+      "function_sha256": "96d3e730aca4a89198df1da0c881b309c6f78004cfb956f0e08b61ee628ffdb3"
+    }
+  },
+  "current_qualifier_client": {
+    "cluster_entry": "https://platform.shaipower.com",
+    "namespace": "shai-core",
+    "group": "rjob.brainpp.cn",
+    "version": "v1alpha1",
+    "plural": "rjobs",
+    "retries": 0
+  },
+  "current_qualifier_client_checked_at": "2026-12-08T02:45:20.226783+00:00",
+  "launcher_environment": {
+    "KUBEBRAIN_CLUSTER_ENTRY": "https://platform.shaipower.com",
+    "KUBEBRAIN_NAMESPACE": "shai-core",
+    "STEPMIND_BACKEND": "rjob",
+    "pid": 996595
+  },
+  "client_resolution": "get_rjob_client passes personal auth only; brainpp2.8.6 resolves cluster_entry and namespace from KUBEBRAIN_CLUSTER_ENTRY/KUBEBRAIN_NAMESPACE.",
+  "same_current_inspect_job_function": true,
+  "disposition": "The later exact job-only 200 confirms the original UID was Succeeded at that later timestamp. The older composite-call 404 remains a separate historical observation; its originating query and historical client routing cannot be reconstructed from retained fields. Neither record establishes a new native terminal transition."
+}

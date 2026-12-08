@@ -36,7 +36,7 @@ Native business digest: `95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac
 | Actual CPU qualification |4 initial states,60rank-steps; all input-only reductions/pipeline operands exact | Not yet run | PENDING |
 | New CPU terminal/source release | Successful worker/platform, exit0/restart0,1855 original pins unchanged | Not yet available | PENDING |
 
-Native summary predicts814 reduction records (106,106,301,301 by rank) and240 pipeline receive operands (60per rank). These are expected native inventories, not claims that the CPU qualifier has already checked them.
+Native summary contains814 rank-level reduction records (106,106,301,301 by rank) and240 pipeline receive operands (60per rank). Reading the original60 reduction manifests and applying the existing minimum-member ownership rule derives572 unique reconstructed collectives, covering814 participant records. These are expected native inventories, not claims that the CPU qualifier has already checked them. The expected qualifier `input_only_reductions` is572.
 
 ## Commands and retained evidence
 
@@ -88,3 +88,12 @@ Unique job `exp-1208-103851-948846`, UID `e5f78874-8af7-4e2a-a6b4-b80bdce8b530`,
 The first live-status inspector raised AssertionError on whole-string equality for the cloud URI because the actual annotation has two semicolon-separated mounts. The original error is retained in `qualification_first_status.log`; an observation-only read retained the real fields in `qualification_status_observed.log`, then membership/resource/NFS/identity checks passed on those saved fields without another platform call. No source change, workload rerun or admission bypass occurred.
 
 Launcher session39516/PID996595 remains alive. At the first cloud log inspection the actual qualifier had completed initial-state rank0,20641258927bytes. Final report and worker report were still absent. This is an execution progress marker, not completed qualification.
+
+
+## Resume and native query reconciliation
+
+At02:45:20Z the unique CPU owner and its exact known replica remained Running/restart0 under the same UIDs. Current personal client and launcher both resolve cluster entry `https://platform.shaipower.com`, namespace `shai-core`, API `rjob.brainpp.cn/v1alpha1`. This inspection issued one exact job GET and one exact replica GET with retries0; it did not discover/list jobs or repeat a native-owner query. The saved snapshot is `/data/ycfeng/tmp/ticket09-dense-cpu-qualification-20261208/qualification_resume_status.json`.
+
+The original Phase M observation at02:24:08Z used `/data/ycfeng/tmp/phase-m-platform-readback-20261208.py` and `inspect_job(...,replicas=True)`. Its single exception handler covers the job GET, get_rjob_infos and each replica GET; its500-character exception truncation omits the resource body. The saved404 cannot distinguish those query kinds. The newer02:32:57Z native job-only200 confirms original UID/Succeeded at that later time. Both currently inspected inspect_job implementations are identical and the client factory supplies no cluster/namespace override, but neither historical observation retained its actual route; historical route equality and the404 origin remain UNKNOWN. This is a query-method/evidence-limit reconciliation, not a proven404 root cause or new terminal transition. `target_dense_operand_native_query_reconciliation_20261208flags1.json` retains exact original hashes and current route. No original report was overwritten.
+
+The cloud qualifier has completed4 initial states and rank0 iterations0–1. Expected final572reconstructions/240pipeline/60rank-steps remain pending. Launcher39516/PID996595 is retained.
