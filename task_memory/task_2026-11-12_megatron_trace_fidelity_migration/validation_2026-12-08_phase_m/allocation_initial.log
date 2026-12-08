@@ -1,0 +1,284 @@
+......................................................FF..FFF.           [100%]
+=================================== FAILURES ===================================
+______ test_dense_uses_the_real_qualifier_single_pin_without_rewriting_it ______
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid..._uses_the_real_quali0/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a34a0>)
+
+    def test_dense_uses_the_real_qualifier_single_pin_without_rewriting_it(env):
+        selected = inputs(env, "dense")
+        qualified = env.prep.read(selected.fresh)
+        qualifier = INTEGRATION / "qualify_target_dense_operands.py"
+>       assert qualified["source_sha256"] == {str(qualifier): env.timing.sha256(qualifier)}
+E       AssertionError: assert {'/data/ycfen...9f264eb', ...} == {'/data/ycfen...1ddb724c444e'}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Left contains 48 more items:
+E         {'/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/src/core/megatron_trace.py': '4ac75c439d36ca944921fb3d0191db206737d47aa4a1c3388173cc2ccc80f48b',
+E          '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py': '4b949e6a0ae06506c1a0f6f1ea60001786db22f1a0b0989a5492848afc81ae2f',
+E          '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/cmd.py': '9da...
+E         
+E         ...Full output truncated (47 lines hidden), use '-vv' to show
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:555: AssertionError
+___________ test_dense_real_qualifier_pin_remains_required[missing] ____________
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid..._real_qualifier_pin_0/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a0b60>)
+fault = 'missing'
+
+    @pytest.mark.parametrize("fault", ("missing", "stale"))
+    def test_dense_real_qualifier_pin_remains_required(env, fault):
+        selected = inputs(env, "dense")
+        qualified = env.prep.read(selected.fresh)
+        qualifier = str(INTEGRATION / "qualify_target_dense_operands.py")
+        if fault == "missing":
+            qualified["source_sha256"].pop(qualifier)
+        else:
+            qualified["source_sha256"][qualifier] = "0" * 64
+        env.timing.write_json(selected.fresh, qualified)
+        with pytest.raises(ValueError, match="Qualification source pins are missing or stale"):
+>           plan(env, selected, "strict")
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:574: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:168: in plan
+    return env.prep.prepare_plan(selected.case.name, "cpu_fixture", rank, unit,
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:154: in prepare_plan
+    paths, evidence, docs, native_directory = operand_sources(case, root, files)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:79: in operand_sources
+    timing.require(any(Path(path).name == name and digest == timing.sha256(current) for path, digest in pins.items()),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'Qualification did not observe the current reconstruction source: qualify_target_dense_operands.py'
+
+    def require(condition, message):
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: Qualification did not observe the current reconstruction source: qualify_target_dense_operands.py
+
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:110: ValueError
+
+During handling of the above exception, another exception occurred:
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid..._real_qualifier_pin_0/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a0b60>)
+fault = 'missing'
+
+    @pytest.mark.parametrize("fault", ("missing", "stale"))
+    def test_dense_real_qualifier_pin_remains_required(env, fault):
+        selected = inputs(env, "dense")
+        qualified = env.prep.read(selected.fresh)
+        qualifier = str(INTEGRATION / "qualify_target_dense_operands.py")
+        if fault == "missing":
+            qualified["source_sha256"].pop(qualifier)
+        else:
+            qualified["source_sha256"][qualifier] = "0" * 64
+        env.timing.write_json(selected.fresh, qualified)
+>       with pytest.raises(ValueError, match="Qualification source pins are missing or stale"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'Qualification source pins are missing or stale'
+E        Input: 'Qualification did not observe the current reconstruction source: qualify_target_dense_operands.py'
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:573: AssertionError
+_ test_original_native_target_identity_refuses_current_rehash[pin-expert_replicas] _
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id1/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a2510>)
+name = 'expert_replicas', fault = 'pin'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+        with pytest.raises(ValueError, match="Frozen native target source changed"):
+>           plan(env, selected, "strict")
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:590: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:168: in plan
+    return env.prep.prepare_plan(selected.case.name, "cpu_fixture", rank, unit,
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:154: in prepare_plan
+    paths, evidence, docs, native_directory = operand_sources(case, root, files)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:122: in operand_sources
+    evidence = timing.prerequisites(paths, case, root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:757: in prerequisites
+    native_target, native_drift = require_current_execution_source_closure(
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:470: in require_current_execution_source_closure
+    require(all(verdict[path] for path in target_paths),
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'native operand target or immutable source changed or is incomplete'
+
+    def require(condition, message):
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: native operand target or immutable source changed or is incomplete
+
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:110: ValueError
+
+During handling of the above exception, another exception occurred:
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id1/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a2510>)
+name = 'expert_replicas', fault = 'pin'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+>       with pytest.raises(ValueError, match="Frozen native target source changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'Frozen native target source changed'
+E        Input: 'native operand target or immutable source changed or is incomplete'
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:589: AssertionError
+__ test_original_native_target_identity_refuses_current_rehash[source-dense] ___
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id2/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a0ad0>)
+name = 'dense', fault = 'source'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+        with pytest.raises(ValueError, match="Frozen native target source changed"):
+>           plan(env, selected, "strict")
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:590: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:168: in plan
+    return env.prep.prepare_plan(selected.case.name, "cpu_fixture", rank, unit,
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:154: in prepare_plan
+    paths, evidence, docs, native_directory = operand_sources(case, root, files)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:68: in operand_sources
+    timing.require(pins and not stale, "Qualification source pins are missing or stale: " + ", ".join(stale))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id2/target/pretrain_gpt.py'
+
+    def require(condition, message):
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id2/target/pretrain_gpt.py
+
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:110: ValueError
+
+During handling of the above exception, another exception occurred:
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id2/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a0ad0>)
+name = 'dense', fault = 'source'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+>       with pytest.raises(ValueError, match="Frozen native target source changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'Frozen native target source changed'
+E        Input: 'Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id2/target/pretrain_gpt.py'
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:589: AssertionError
+_ test_original_native_target_identity_refuses_current_rehash[source-expert_replicas] _
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id3/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a3800>)
+name = 'expert_replicas', fault = 'source'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+        with pytest.raises(ValueError, match="Frozen native target source changed"):
+>           plan(env, selected, "strict")
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:590: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:168: in plan
+    return env.prep.prepare_plan(selected.case.name, "cpu_fixture", rank, unit,
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:154: in prepare_plan
+    paths, evidence, docs, native_directory = operand_sources(case, root, files)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py:68: in operand_sources
+    timing.require(pins and not stale, "Qualification source pins are missing or stale: " + ", ".join(stale))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False
+message = 'Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id3/target/pretrain_gpt.py'
+
+    def require(condition, message):
+        if not condition:
+>           raise ValueError(message)
+E           ValueError: Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id3/target/pretrain_gpt.py
+
+tests/integration/megatron_fidelity/target_dense_timing_matrix.py:110: ValueError
+
+During handling of the above exception, another exception occurred:
+
+env = namespace(prep=<module 'prepare_phase_m_allocation_measurement' from '/data/ycfeng/sc26-reproduce/.worktrees/trace-fid...nal_native_target_id3/target/pretrain_gpt.py'), monkeypatch=<_pytest.monkeypatch.MonkeyPatch object at 0x7f3bb54a3800>)
+name = 'expert_replicas', fault = 'source'
+
+    @pytest.mark.parametrize("name", ("dense", "expert_replicas"))
+    @pytest.mark.parametrize("fault", ("pin", "source"))
+    def test_original_native_target_identity_refuses_current_rehash(env, name, fault):
+        selected = inputs(env, name)
+        native_owner = env.prep.read(selected.files["native_submission"])
+        if fault == "pin":
+            native_owner["source_sha256"][str(env.source)] = "0" * 64
+            env.timing.write_json(selected.files["native_submission"], native_owner)
+        else:
+            env.source.write_text("# Native target changed after original publication.\n")
+        original = selected.files["native_submission"].read_bytes()
+>       with pytest.raises(ValueError, match="Frozen native target source changed"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E        Regex: 'Frozen native target source changed'
+E        Input: 'Qualification source pins are missing or stale: /data/ycfeng/tmp/phase-m-allocation-current-20261208/test_original_native_target_id3/target/pretrain_gpt.py'
+
+tests/unit_tests/profiler/test_phase_m_allocation_measurement.py:589: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit_tests/profiler/test_phase_m_allocation_measurement.py::test_dense_uses_the_real_qualifier_single_pin_without_rewriting_it
+FAILED tests/unit_tests/profiler/test_phase_m_allocation_measurement.py::test_dense_real_qualifier_pin_remains_required[missing]
+FAILED tests/unit_tests/profiler/test_phase_m_allocation_measurement.py::test_original_native_target_identity_refuses_current_rehash[pin-expert_replicas]
+FAILED tests/unit_tests/profiler/test_phase_m_allocation_measurement.py::test_original_native_target_identity_refuses_current_rehash[source-dense]
+FAILED tests/unit_tests/profiler/test_phase_m_allocation_measurement.py::test_original_native_target_identity_refuses_current_rehash[source-expert_replicas]
+5 failed, 57 passed in 202.83s (0:03:22)

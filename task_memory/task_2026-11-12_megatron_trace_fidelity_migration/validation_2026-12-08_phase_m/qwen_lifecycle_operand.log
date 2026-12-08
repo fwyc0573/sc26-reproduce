@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.7.0 -- /data/ycfeng/envs/megatron-core020-cu130/bin/python
+rootdir: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_writes_evidence_only_after_all_checks PASSED [  5%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_failures_persist_nonzero_and_stay_frozen[fault0] PASSED [ 11%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_failures_persist_nonzero_and_stay_frozen[fault1] PASSED [ 16%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_failures_persist_nonzero_and_stay_frozen[fault2] PASSED [ 22%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_source_change_is_fail_closed PASSED [ 27%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_verify_hashes_rejects_empty_execution_manifest PASSED [ 33%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_empty_execution_manifest_stays_frozen PASSED [ 38%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_rejects_invalid_rank_coverage[duplicate] PASSED [ 44%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_rejects_invalid_rank_coverage[missing] PASSED [ 50%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_rejects_invalid_rank_coverage[out_of_range] PASSED [ 55%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_rejects_invalid_rank_coverage[boolean] PASSED [ 61%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_rejects_invalid_rank_coverage[zero_world] PASSED [ 66%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_native_release_worker_report_failure_is_fail_closed PASSED [ 72%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_fake_release_binds_inputs_and_worker_business PASSED [ 77%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_fake_release_qualification_binding_change_is_fail_closed PASSED [ 83%]
+tests/unit_tests/profiler/test_qwen_release_lifecycle.py::test_fake_release_missing_local_report_is_fail_closed PASSED [ 88%]
+tests/unit_tests/profiler/test_target_qwen_operand_submission.py::test_relative_receipt_survives_platform_callback[False] PASSED [ 94%]
+tests/unit_tests/profiler/test_target_qwen_operand_submission.py::test_relative_receipt_survives_platform_callback[True] PASSED [100%]
+
+============================== 18 passed in 0.39s ==============================

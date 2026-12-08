@@ -39,6 +39,14 @@
 
 ## Current execution checkpoint — 2026-12-08
 
+The source/worker boundary, Qwen lifecycle and touched full-profile release are fixed and
+published in ee6271d,758f7a5 and df7ce91. Allocation contracts62/62, source/prerequisite55,
+full timing cases215, Qwen lifecycle/operand18 and full-profile focused5 pass on CPU.
+The historical CP matrix failure remains explicit. AGY timed out after900seconds without
+a final verdict; independent findings were verified, and no CC call occurred. Actual Dense
+qualification exp-1208-103851-948846 continues on16CPU/0GPU/64GB; completion is not yet
+asserted. Nine completed scratch trees released64,626,688allocated bytes.
+
 The task is in progress. Phase M legacy qualification must precede MG source freeze and Phase C
 formal context-parallel acquisition. The target remains core_v0.20.0 at
 685fb8bd970185e9ac3283fe32a5d6667bf4b268. The reviewed vertical slices are09 non-overlap,

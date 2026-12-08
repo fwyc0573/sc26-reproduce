@@ -10756,3 +10756,32 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Observed CPU checks:** Initial source/collector26PASS. The broader first run53PASS/1FAIL identified a missing-target manifest gap; the direct negative regression and target presence check close that gap. Final source/prerequisite suite55PASS/223deselected. Native release fixture first10FAIL/1PASS because its manifest omitted the path-loaded cp_primitives dependency; fixture now freezes the actual recursive closure, and the affected suite11PASS/204deselected. These are CPU contract results, not numerical validation.
 - **Parallel work:** Hilbert independently audits Phase M allocation/release and publication scope; Wegener hardens CP owner/selected/native binding with disjoint files while CP empirical changes remain parked. Separate AGY plan-mode review covers staged/unstaged/untracked Phase M code/tests at the same HEAD. No CC call or new RJob submission/stop.
 - **Remaining:** Finish affected regressions and adjudicate independent/AGY findings, record exact evidence, selectively commit/push verified Phase M files, then resume fresh Dense qualification and all-rank legacy replay. Historical expert/TP/overlap rank0 child business PASS does not establish release or formal acceptance.
+
+
+### 2026-12-08 — Publication and allocation fixture diagnosis
+
+- **Published status:** b1cefdcb922a3880f70a35f49c20063580c86025matches origin/trace-fidelity-cp2-consolidation; protected main remainsf43a0510bf2468c615f53e0848041f63c1f74748. Source changes remain under review.
+- **Observed current source suites:** full timing cases215PASS; full matrix277PASS/1historicalCPFAIL(target source manifest unavailable). Qwen lifecycle then operand-submission18PASS, including empty manifest/rank coverage and module isolation regressions.
+- **Allocation hypothesis before rerun:** independent allocation run10PASS/52FAILhas incomplete synthetic source manifests: readiness omits dynamically loadedcp_primitives; qualification pins only direct qualifier filenames and omits target/reachableimports. Fix the fixture to use the realrecursivecollector+immutabletarget; if this is the cause, the unchanged strict production gate and actual worker/host release tests should pass. Do not weaken the gate.
+- **Parallel:** exact fresh Dense1855pinCPUqualification continues in isolatedworktree. No new GPU capture or old strict child rerun.
+
+
+### 2026-12-08 — Allocation regression hypothesis after the completed run
+
+- **Observed:** allocation suite57PASS/5FAILin202.83s. Four failures are fixture/expected-error mismatches after adding full source closure; one positive Dense test expects its real producer's single-file qualification manifest. The production Dense qualifier atqualify_target_dense_operands.py:395actually publishes one self pin, while its released native owner carries target identity.
+- **Hypothesis before the affected rerun:** keep the Dense non-overlap fixture faithful to that real single-pin producer; use full recursive qualification sources only for the other cases that traverse the new closure gate. Match the negative tests to the observed earliest refusal (stale qualification, or immutable native target), retaining the no-plan/no-receipt-rewrite assertions. Expected result: all affected negative and positive checks pass without changing production behavior.
+- **AGY limitation:** the original plan-mode process exceeded900seconds and raisedsubprocess.TimeoutExpired; no final findings or approval returned. Do not automatically retry or switch model. Independent source review and worker audit continue.
+
+
+### 2026-12-08 — Independent findings closed and real CPU work running
+
+- **09/10 software:** allocation affected7PASSafter restoring real Dense one-pin producer semantics and matching exact negative refusal; final full rerun in progress. Qwen audit fixes empty manifests/rank IDs/module leakage and18PASS. Full-profile P1 (unsupported verified-image/mount claims) is closed by actual live-spec checks;5focusedchecksPASS. See review_2026-12-08_phase_m_contracts.md for independent scope and AGY900s timeout, with no approval claim or automatic retry.
+- **09 actual:** isolated Dense qualification jobexp-1208-103851-948846/UIDe5f78874-8af7-4e2a-a6b4-b80bdce8b530isRunning oncpu-0113with16CPU/0GPU/64GB. Launcher39516/PID996595is kept alive. Native initial staterank0qualified; final operand report/release not yet present. The isolated branch publishedb46cc71058e1bde5db104b1241a2ca9b4c00c7b4. A newer exact query returned200for Dense native owner; preserve earlier404observations and investigate the query boundary rather than infer deletion.
+- **Cleanup:** removed9completedreconstructiblepytesttreesafter ownership,process,cwd/FDandlsofchecks;64,626,688allocatedbytesfreed. Evidence:scratch_cleanup_2026-12-08_phase_m.json. No live job/input/historical artifact removed.
+- **Next:** publish verified Phase M code in source/boundary, Qwen lifecycle and full-profile groups; then finish actual Dense operands and bounded09/10next-execution prerequisites. CP owner draft remains separate; formalcells0andMGblocked.
+
+
+### 2026-12-08 — Verified Phase M code published
+
+- **Completed09/10software step:** final allocation suite62/62PASSin197.49s. Published ee6271d (source/worker boundary),758f7a5 (Qwen lifecycle),df7ce91 (full-profile release). ExactremoteSHA=df7ce91629109126c2e156b13f65d69f3e810b99; protectedmain=f43a0510bf2468c615f53e0848041f63c1f74748. The deliberate CP timing-matrix index split was retained through publication.
+- **Check-progress:** the verified software milestone is complete; stop extending its harness. Mainline09 actualDensequalification and next-rankpreconditions continue in parallel with10 actualoverlap scheduling/inputpreconditions. No formalacceptedcell,allocationbound orMGcompletion follows from CPUchecks. The original historicalCPfailure staysvisible.

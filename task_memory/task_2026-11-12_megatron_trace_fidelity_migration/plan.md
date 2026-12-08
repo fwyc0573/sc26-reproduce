@@ -154,9 +154,9 @@
 
 Current checkpoint (2026-12-08): Ticket09 and Ticket10 are in progress; Ticket11 is done
 within its offline functional-smoke scope only; Ticket12/MG and formal Phase C are blocked.
-Formal Phase M timing/numerical accepted cells remain zero. Current work closes the recorded
-09/10 host-release/source-manifest defects, verifies the affected CPU contracts and publishes
-the reviewed Phase M files. CP-only empirical work remains parked; shared-source edits
+Formal Phase M timing/numerical accepted cells remain zero. The recorded09/10 host-release/source-manifest software defects are fixed and their affected
+CPU contracts verified; code commits ee6271d,758f7a5 and df7ce91 are published. The execution
+frontier is actual Dense qualification and all-rank legacy/overlap replay prerequisites. CP-only empirical work remains parked; shared-source edits
 require a fresh candidate before subsequent formal measurement. The user's latest instruction
 prohibits all future cc-review calls; independent review and AGY review continue.
 

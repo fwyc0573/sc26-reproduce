@@ -13,8 +13,9 @@ starting HEAD `15178550efedf7c43a87f48d77ceef9b6eb0fba0`. Python
 `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, version3.12.13. Fixed target
 core_v0.20.0/685fb8bd970185e9ac3283fe32a5d6667bf4b268. No formal timing or numerical
 comparison is performed by these CPU tests. No cc-review call is made; the user prohibits
-further calls. AGY plan-mode review and independent subagent review are in progress at this
-status checkpoint. Code publication follows their findings and focused verification.
+further calls. AGY plan-mode review timed out after900seconds without final findings. Independent audit
+and lead review findings are reconciled in review_2026-12-08_phase_m_contracts.md; no AGY
+approval is claimed. Code publication follows affected verification.
 
 ## Commands and observed results
 
@@ -71,3 +72,32 @@ formal_timing_fidelity=false. Formal Phase M accepted timing/numerical cells rem
 allocation bounds and all-rank/three-repetition evidence remain open. MG and formal Phase C
 remain blocked. No predicted/actual numerical timing values are produced by this checkpoint;
 relative errors are therefore not measured. Existing5/10/3and5%/10%criteria are unchanged.
+
+
+## Final bounded corrections after the initial checkpoint
+
+```bash
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q tests/unit_tests/profiler/test_phase_m_allocation_measurement.py --basetemp=/data/ycfeng/tmp/phase-m-allocation-current-20261208
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q tests/unit_tests/profiler/test_phase_m_allocation_measurement.py -k 'dense_uses_the_real or dense_real_qualifier or original_native_target' --basetemp=/data/ycfeng/tmp/phase-m-allocation-affected-20261208
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q tests/unit_tests/profiler/test_phase_m_allocation_measurement.py --basetemp=/data/ycfeng/tmp/phase-m-allocation-final-20261208
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q tests/unit_tests/profiler/test_target_full_profile_offline_smoke.py -k 'owner_release_checks_live_image_and_mounts or submission_manifest' --basetemp=/data/ycfeng/tmp/phase-m-full-profile-release-20261208
+```
+
+Initial complete allocation run57PASS/5FAILin202.83s; fixture and error-expectation corrections then7PASS/55deselectedin3.48s. These two observations are not combined into a full-suite PASS. **Final complete allocation suite: 62 passed in 197.49s, exit0.** The final output is retained as validation_2026-12-08_phase_m/allocation_final.log. Qwen lifecycle followed by operand-submission18PASSin0.39s. Full-profile release fault injection plus recursive manifest checks5PASS/14deselectedin0.59s. The missing-image/source-mount/cloud-mount cases each leave the receipt unreleased before validating business success. All are CPU fixtures, not GPU/fidelity measurements.
+
+Guarded cleanup removed nine completed reconstructible pytest trees:64,626,688allocated bytes. Exact ownership, process command lines, /proc cwd/FD and lsof checks found no references; scratch_cleanup_2026-12-08_phase_m.json records the paths and results. Raw selected logs, durable reports, immutable target checkout, live allocation run, AGY directory and actual qualification launcher were retained.
+
+
+## Publication and current execution boundary
+
+The verified code is published in three ordinary commits:
+
+| Commit | Deliverable | Required evidence |
+| --- | --- | --- |
+| ee6271d | Phase M source closure, worker validation summary and successful host release | Allocation 62/62; source/prerequisite 55; timing cases 215; historical matrix limitation retained |
+| 758f7a5 | Qwen native/CPU/fake lifecycle and exact rank coverage | Lifecycle followed by operand submission 18/18 |
+| df7ce91 | Full-profile business and live image/mount release checks | Focused manifest/fault-injection 5/5 |
+
+Remote readback verified df7ce91629109126c2e156b13f65d69f3e810b99 on origin/trace-fidelity-cp2-consolidation; protected main remains f43a0510bf2468c615f53e0848041f63c1f74748. The Git index's timing-matrix version deliberately retained the old CP caller, so these commits do not depend on the unpublished CP owner API. All20previously staged Python modules compiled from the index; the21st new test compiled during pytest. Whitespace checks passed.
+
+A newer exact Dense-native query at02:32:57Z returned HTTP200 with the original UID and Succeeded status; the earlier02:24:08Z 404 observations remain original evidence. The isolated qualifier exp-1208-103851-948846 is Running on16CPU/0GPU/64GB, with launcher39516 alive. This does not establish completed qualification or release. Query-boundary reconciliation and final qualification evidence continue on the isolated branch.

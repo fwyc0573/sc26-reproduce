@@ -1,0 +1,34 @@
+# Phase M source and release contract review — 2026-12-08
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-08 | Reconciled lead review, independent audit, the AGY timeout and verified corrections before selective publication. |
+
+## Scope and requirements
+
+Starting code revision15178550efedf7c43a87f48d77ceef9b6eb0fba0; b1cefdc subsequently published documentation/evidence only. Review covers the current Phase M source-closure and allocation worker/host boundary, Qwen native/qualification/fake lifecycle, their fixtures, and the touched full-profile release. Requirements, authoritative plan and Tickets09–12 are the acceptance context. The21candidate code/test paths are recorded by the resulting commits; CP owner/callers and mutable approval registries are excluded from those commits.
+
+Phase M remains CP-disabled on core_v0.20.0/685fb8bd970185e9ac3283fe32a5d6667bf4b268. CPU contract PASS never satisfies all-rank5/10/3, compute5% or simulated-step10% acceptance. Original failed receipts are preserved. No CC invocation is allowed or performed.
+
+## Reviewers and findings
+
+- **Lead independent inspection:** inspected the staged source/worker/release diffs and affected real producer schemas. The final source gate refuses empty/missing target manifests, stale immutable bytes, newly reachable omitted dependencies and incomplete harness refreezes. A full current path-to-digest map is required for a changed harness; approval registries remain admission records outside execution pins. Historical missing CP evidence remains a failure.
+- **Hilbert independent audit:** confirmed and fixed empty Qwen execution manifests, duplicate/missing/out-of-range rank identities, and test module leakage. Native world size must be a positive integer and rank IDs exactly0..world_size-1. Changes are submit_target_qwen_native_work.py and test_qwen_release_lifecycle.py; lifecycle followed by operand submission18PASS.
+- **P1, full-profile release, lead and Hilbert:** the touched release code emitted source_mount_verified/image_verified without reading live spec. Fixed by checking live image, expected_nfs and cloud mount before worker business validation and success evidence. Focused fault injection and manifest checks5PASS; removing each required spec field leaves the receipt unreleased and writes the real release error.
+- **Allocation fixture diagnosis:** first complete current run57PASS/5FAIL. The Dense non-overlap fixture incorrectly replaced its real qualifier's one-file source manifest with a full closure. Restore its actual producer shape; keep complete recursive pins for cases that invoke the closure contract. Negative tests now match the actual earliest refusal while preserving no-plan/no-rewrite assertions. Affected7PASS; the final complete suite passed62/62 in197.49s, as recorded in the test report. Production validation was not relaxed.
+- **Worker/host boundary:** the worker validates actual cloud artifacts and publishes digest/size/semantic facts tied to plan, report and observation journal. Host release consumes that shared summary rather than opening worker-only raw paths. Negative checks retain freeze_released=false on invalid content or failed terminal evidence. This is a software contract; old successful GPU children have not been rerun to repair host readback.
+
+## AGY execution and limits
+
+Requested reviewer: /home/brainpp/.local/bin/agy --model gemini-4-carbon-medium --mode plan --print <prompt>, invoked from the delivery worktree with an explicit read-only scope, task context, staged/unstaged/untracked Phase M paths and Chinese findings contract. The original command had a CLI syntax failure (flag needs an argument:-print); the corrected invocation then raised subprocess.TimeoutExpired after900seconds. Its last output says it inspected the target paths/diff and was waiting for task-108 short CPU/import checks. No final findings report or approval returned. The invocation was not automatically retried and the model was not changed.
+
+The exact prompt remains /data/ycfeng/tmp/phase-m-contract-review-20261208/prompt.md. Selected original stdout is validation_2026-12-08_phase_m/agy_incomplete.log. These observations do not establish AGY agreement, completed AGY tests, or unanimous approval. The previously accepted two-phase plan is unchanged.
+
+## Verification and disposition
+
+See test_report_2026-12-08_phase_m_contracts.md for exact commands and observations, including known historical/CP fixture failures. Source/worker/lifecycle software changes may be selectively published after their affected checks pass. No formal timing/numerical result, allocation bound, MG source freeze or CP acquisition is admitted by this review. CP owner-binding draft remains a separate CPU-contract change.
+
+
+Published code: ee6271d (source/worker boundary),758f7a5 (Qwen lifecycle),df7ce91 (full-profile release). Exact remote readback matches df7ce91629109126c2e156b13f65d69f3e810b99. This publication closes the software findings above; no whole-ticket or formal fidelity completion is asserted.

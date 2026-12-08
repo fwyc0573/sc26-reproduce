@@ -36,9 +36,11 @@ Fresh Dense producer/consumer binding is verified and pushed on isolated branch
 `trace-fidelity-dense-inputs` at032ce96. The retained native owner
 `exp-1207-155550-430928` has stored Succeeded/exit0/source1848unchanged/release=true and a
 passing native verifier. Its fresh CPU qualification plan matches1855/1855current pins;
-qualification report and submission were absent at the resume preflight. Current exact API
-readback returns404, so no live platform status is inferred from retained evidence. Actual
-CPU qualification and consolidation remain required before fresh Dense replay.
+qualification report and submission were absent at the resume preflight. Earlier exact API
+readback returned404 and is retained. A newer02:32:57Z query returned200 with the same UID
+and Succeeded native status. Actual CPU qualification exp-1208-103851-948846 is Running
+on16CPU/0GPU/64GB with launcher39516 alive; final report/release and consolidation remain
+required before fresh Dense replay.
 
 Expert and TP qualification contents independently passed37/37checks each; their original
 wrapper/platform failures and fresh_qualification_release_asserted=false remain. Both rank0
@@ -50,3 +52,10 @@ summary to the host-visible plan/report/journal; affected CPU checks precede pub
 Other ranks, repetitions, allocation bounds and formal numerical criteria remain open.
 The2026-12-08 exact personalAPI readback is404for both strict owners; no new terminal or
 release assertion follows. The shared source candidate must be refreshed after these fixes.
+
+
+The shared software fixes are published in ee6271d/758f7a5/df7ce91 with allocation62/62,
+source/prerequisite55, full timing cases215, Qwen lifecycle/operand18 and full-profile
+focused5 CPU checks passing. This updates the implementation candidate, not the unchecked
+formal criteria. AGY timed out without final findings; independent review limitations are
+recorded in review_2026-12-08_phase_m_contracts.md.

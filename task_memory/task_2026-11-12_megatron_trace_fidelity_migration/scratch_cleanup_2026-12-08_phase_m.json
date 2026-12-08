@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-08",
+  "scope": "completed, reconstructible pytest scratch only",
+  "references": [],
+  "lsof": [
+    {
+      "root": "/data/ycfeng/tmp/phase-m-closure-regression-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-prerequisite-fixtures-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-prerequisite-fixtures-20261208b",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-release-fixtures-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-release-fixtures-20261208b",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-timing-cases-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-matrix-full-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/phase-m-overlap-release-20261208",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    },
+    {
+      "root": "/data/ycfeng/tmp/target-overlap-operands-fixture-fix",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "lsof: WARNING: can't stat() virtiofs file system /run/secrets/kubernetes.io/serviceaccount\n      Output information may be incomplete.\nlsof: WARNING: can't stat() nsfs file system /run/docker/netns/default\n      Output information may be incomplete.\n"
+    }
+  ],
+  "removed": [
+    {
+      "path": "/data/ycfeng/tmp/phase-m-closure-regression-20261208",
+      "allocated_bytes": 155648,
+      "logical_bytes": 370
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-prerequisite-fixtures-20261208",
+      "allocated_bytes": 3239936,
+      "logical_bytes": 1474495
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-prerequisite-fixtures-20261208b",
+      "allocated_bytes": 3252224,
+      "logical_bytes": 1474802
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-release-fixtures-20261208",
+      "allocated_bytes": 417792,
+      "logical_bytes": 83609
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-release-fixtures-20261208b",
+      "allocated_bytes": 507904,
+      "logical_bytes": 143061
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-timing-cases-20261208",
+      "allocated_bytes": 5197824,
+      "logical_bytes": 1049787
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-matrix-full-20261208",
+      "allocated_bytes": 26132480,
+      "logical_bytes": 19631700
+    },
+    {
+      "path": "/data/ycfeng/tmp/phase-m-overlap-release-20261208",
+      "allocated_bytes": 24072192,
+      "logical_bytes": 23095646
+    },
+    {
+      "path": "/data/ycfeng/tmp/target-overlap-operands-fixture-fix",
+      "allocated_bytes": 1650688,
+      "logical_bytes": 1529334
+    }
+  ],
+  "allocated_bytes_removed": 64626688,
+  "free_bytes_after": 183977287680
+}
