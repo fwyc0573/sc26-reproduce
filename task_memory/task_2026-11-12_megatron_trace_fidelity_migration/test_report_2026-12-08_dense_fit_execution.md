@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the live replacement preflight and first running observation. |
 | 2026-12-08 | Recorded the stopped rank-0 attempt, corrected observer replay and unopened replacement option. |
 
 **Result: rank 0 did not run; no fit or numerical result.** The native submission and original plan were archived verbatim at `53f1e7e`. `target_dense_fit_observation_20261208host1fit_rank0.json` contains the selected SDK observations, stop audit, evidence hashes and counterexamples. `target_dense_fit_replacement_proposal_20261208host1fitb.json` identifies the four exact proposed plans and the one additional attempt requiring authorization.
@@ -39,3 +40,7 @@ bash "$L" "$Y/check_replacement_sdk.py"
 The RCA collector exited 1 for the two audit timeouts; absence of audit coverage is not an empty audit result. The observer replay, rejected-release check, plan rebuilds and SDK dry run exited 0. Raw logs and selected observations remain at `$Y`. No AGY review was used for diagnosis. The all-rank simulator requires four successful reports at one marker. Existing ranks 1–3 were never registered/submitted, and the proposed replacement has no active budget. Strict, Qwen hardware and the formal matrix were not run.
 
 The original and corrected local monitor files are `$Y/watch_initial.py` and `$Y/watch.py`. The change is also archived in `dense_fit_observer_20261208host1.patch` for review and recovery.
+
+## Approved replacement, `20261208host1fitb`
+
+For rank 0, `bash "$L" "$S/fit-run-b/watch.py" 0` and `bash "$L" "$S/fit-run-b/run.py" 0` used the same StepMind venv and source checkout as above. Plan `5a9f139e…`, budget `4422c423…`, 1,766 inputs, exact image, zero active + one requested / limit eight; marker and owner paths absent immediately before submission. RJob `exp-1208-170848-593968`, UID `5d109b82-4c0a-4f00-9392-74625cb6e6c7`, progressed Pending → Starting → Running at 17:09:14 HKT. Its requests and limits correctly read `125Gi`, `8`, `1`. Native business showed `on` running, `on_nvtx` not yet started. Exact start record: `target_dense_fit_start_20261208host1fitb_rank0.json`. Platform placement is verified; raw Pod inspection for worker nvidia-smi was forbidden (403). No direct device assertion or performance result is inferred from the node label. The worker, observer and conditional advancement remain attached; terminal verification uses `bash "$L" "$S/fit-run-b/verify_rank.py" RANK` after the owner and observer have both exited.

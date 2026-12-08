@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Bound the replacement worker and verified the first running capture. |
 | 2026-12-08 | Started the authorized replacement batch using the verified observer. |
 | 2026-12-08 | Closed the first Dense fit attempt and verified the memory-unit repair without another job. |
 | 2026-12-08 | Started execution of the approved Dense fit sequence. |
@@ -10874,3 +10875,5 @@ Pending decision: `target_dense_fit_replacement_proposal_20261208host1fitb.json`
 ## Dense fit replacement, December 8
 
 In progress: the owner confirmed the replacement and comparable budgets. Register only the new rank 0 first. The earlier attempt is retained. New owner, observer and raw logs use `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-run-b`. Ranks 1–3 remain conditional on the actual rank-0 release and measured spending.
+
+At 17:09:14 HKT the independent observer confirmed `exp-1208-170848-593968`, UID `5d109b82-4c0a-4f00-9392-74625cb6e6c7`, Running on `gpu-h800-0582.host.platform.shaipower.com`; the corrected comparison accepted `125Gi` for both requests and limits. The host worker report opened its first mode. No terminal release is implied. The time, logical bytes and two business modes are monitored. `fit-run-b/advance.py` waits on the original exits and the complete `verify_rank.py` gate; it cannot activate rank 1–3 before rank 0 passes. CPU qualification remains valid; direct Pod read for nvidia-smi returned 403.

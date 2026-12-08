@@ -1,0 +1,110 @@
+{
+  "observed_at": "2026-12-08T09:10:30.193652+00:00",
+  "scope": "Start observation only; not a terminal fit release.",
+  "preflight": {
+    "at": "2026-12-08T09:07:55.605090+00:00",
+    "audit": {
+      "known_active_task_gpu": 0,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": 8,
+      "blockers": []
+    },
+    "cloud": {
+      "absent_rank": 0,
+      "new_marker": true
+    },
+    "authorization": "4422c423531cf9fa3649b436150d8d58292e836b795add81c6bb87353523796a",
+    "plan_sha256": "5a9f139e2fb21231098551f5c31a969b915c382275be9d966cd34348a2ccca49",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "submission": false
+  },
+  "first_running": {
+    "at": "2026-12-08T09:09:14.816933+00:00",
+    "name": "exp-1208-170848-593968",
+    "uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+    "phase": "Running",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1208-170848-593968-cfcd2084",
+        "uid": "6a7944d4-9421-47d7-97ff-4191151ca724",
+        "node": "gpu-h800-0582.host.platform.shaipower.com",
+        "phase": "Running",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-08T09:09:05Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://04aaa88272198ce9a3f76dc53dcae839a5c5291196a9c99fca805b4f04eca573",
+            "started": true
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "marker": "target_dense_preparation_20261208host1fitb",
+      "absent": true,
+      "total": 0,
+      "charged": {
+        "rank0": 0,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0
+      },
+      "file_bytes": {
+        "rank0": 0,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0,
+        "shared": 0
+      }
+    }
+  },
+  "asof_modes": [
+    [
+      "on",
+      "RUNNING"
+    ],
+    [
+      "on_nvtx",
+      "NOT_RUN"
+    ]
+  ],
+  "device_read": "Pod inspection returned HTTP 403; no nvidia-smi result recorded.",
+  "terminal_verified": false
+}
