@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | First mode passed on the replacement worker; the profiled mode started. |
 | 2026-12-08 | Verified replacement warmup and the real zero-GPU admission configuration. |
 | 2026-12-08 | Bound the replacement worker and verified the first running capture. |
 | 2026-12-08 | Started the authorized replacement batch using the verified observer. |
@@ -10880,3 +10881,5 @@ In progress: the owner confirmed the replacement and comparable budgets. Registe
 At 17:09:14 HKT the independent observer confirmed `exp-1208-170848-593968`, UID `5d109b82-4c0a-4f00-9392-74625cb6e6c7`, Running on `gpu-h800-0582.host.platform.shaipower.com`; the corrected comparison accepted `125Gi` for both requests and limits. The host worker report opened its first mode. No terminal release is implied. The time, logical bytes and two business modes are monitored. `fit-run-b/advance.py` waits on the original exits and the complete `verify_rank.py` gate; it cannot activate rank 1–3 before rank 0 passes. CPU qualification remains valid; direct Pod read for nvidia-smi returned 403.
 
 At 17:16 HKT the original `on` log had reached warmup step 4/15. Ranks 1–3 had not been submitted. Reopened the predecessor health gate on the real UID. Prepared the downstream zero-GPU `admit` and consumer command without allocating a CPU worker (4 CPU, 64000 MiB, 30-minute command cap). The checkpoint now reflects the authorized, running replacement. Wait for both capture modes and original release before the next GPU stage.
+
+At 17:26 HKT rank 0 `on` passed, all three original digests matched a separate read and `on_nvtx` began. No additional GPU submission was made at this checkpoint. The host release still needs the second mode, seven digests, source verification and both terminal clocks.
