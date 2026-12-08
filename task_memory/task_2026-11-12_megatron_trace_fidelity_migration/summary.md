@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived the completed Dense CPU input qualification and the formal release limitation. |
 | 2026-12-08 | Archived the isolated Ticket09 exact-input CPU preflight; standard SDK admission and actual qualification remain pending. |
 | 2026-12-07 | Verified Ticket11 engine code milestone, fresh Qwen-overlap CPU qualification and original-record native input binding; fresh captures remain pending. |
 | 2026-12-07 | Updated integrated software results and necessary Ticket11 engine repair; formal Phase M and source candidate remain open. |
@@ -256,3 +257,9 @@ This checkpoint makes no production changes or GPU allocation. Actual CPU execut
 ### Actual CPU worker started
 
 The unchanged live executor passed standard admission with no blockers and aggregate taskGPU0, then created exactly one job `exp-1208-103851-948846` (UID `e5f78874-8af7-4e2a-a6b4-b80bdce8b530`). Its02:39:39UTC exact API read is Running on CPU nodecpu-0113, with16CPU/0GPU/64000Mi,personal creator,codesign-default,correct image/current-host NFS and personal cloud mount. Launcher session39516/PID996595 is alive. The first actual initial checkpoint passed; full qualification, terminal and source release remain pending. Evidence is `target_dense_operand_qualification_first_status_20261208flags1.json` and `target_dense_operand_qualification_sdk_preflight_20261208flags1.json` in the task directory.
+
+## Dense CPU operand milestone, 2026-12-08
+
+The original Dense CPU owner `exp-1208-103851-948846` finished at 03:20:21 UTC with container exit 0, zero restarts and a released, unchanged 1,855-file plan. The worker and local/cloud reports agree on SHA-256 `b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f`. All four native initialization states, 60 rank-steps, 240 pipeline operands and 572 reductions (814 distinct native participant ordinals) passed. No worker was resubmitted.
+
+The original host receipt did not store `qualification_sha256` for this ordinary Dense case. The worker did. The isolated checkpoint proves CPU operand qualification and original source release. The consolidation shared release check on these exact bytes refuses with `dense: historical qualification report is not bound to its release owner`. Preserve both original records; no formal rank, timing result or MG admission follows. See `test_report_2026-12-08_ticket09_dense_cpu_qualification.md` in this directory for exact inputs, artifacts and checks.

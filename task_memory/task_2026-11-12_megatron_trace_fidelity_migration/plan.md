@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Closed original Dense CPU execution and isolated diagnostic planning; formal reuse remains gated. |
 | 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Published vertical Phase M tickets09-12 and separate05a/05b/05c; corrected MG order and moved CP-only export work after MG. |
 | 2026-12-07 | Added the authoritative Wave 0-4 plan: Phase M CP-disabled legacy gate, MG source freeze, Phase C dependency graph, D1-D5 controls, and explicit deferrals. |
@@ -782,3 +783,5 @@ Assignment dependency: `{frozen1855-pin plan, released native metadata, actual S
 4. Record test evidence and check-progress at the milestone, reread requirements, commit task-scoped changes and push this isolated branch normally. Ticket09 formal strict replay, timing and numerical gates remain open.
 
 Acceptance for this slice: complete source-bound qualification over4 ranks x15 steps, actual initialization/reduction/pipeline counts and native flags, successful worker/platform termination and release, or a truthful diagnosed prerequisite/admission failure with no duplicate/bypass.
+
+Dense continuation outcome: original CPU execution and terminal/source validation are complete. All four isolated diagnostic plans prepare and check successfully; the delivery shared release check refuses the original host receipt because it lacks the output digest. Keep the original owner and worker evidence; no formal numerical result is implied. See `test_report_2026-12-08_ticket09_dense_cpu_qualification.md`.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the resumed milestone and key-decision review routing. |
 | 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Recorded explicit to-tickets/publication/parallel execution and CPU/GPU authorization; corrected CC attribution and the vertical dependency graph. |
 | 2026-12-07 | Initial two-phase plan (CC attribution corrected below): organize the migration as Phase M legacy validation followed by Phase C context-parallel support; record D1-D5, MG source freeze, Wave 0-4, and explicit deferrals. |
@@ -1056,3 +1057,14 @@ Continue actual prepared CPU qualification in existing isolated worktree `/data/
 The original native owner `exp-1207-155550-430928` has saved Succeeded/exit0/released evidence and1848 source pins. Its current personal API404 must remain a separate observation, never a replacement terminal verdict. Verify actual native flags/window/business digests and actual SDK CPU/mount serialization; use the unchanged submitter and its normal admission through local personal StepMind RJobBackend. Submit once only if prerequisites/admission pass, keep the launcher alive, inspect the exact created job and preserve first errors without blind retries. Use existing personal `rjob_env.sh`, current-host source mounts, personal codesign cloud paths and `/data/ycfeng/tmp` logs. Scope repository changes to task documentation and new submission/output evidence in this worktree. Commit and normally push verified evidence on the existing isolated branch; main consolidates later. Report early identity/preflight, then actual counts, source release, platform terminal and verification limits.
 
 Implementation decision from the inspected unchanged registry: `20261207flags1` is Dense's native/operand marker for the full15-step case. The CLI `--recording-marker` selects an unrelated two-step CP recording contract, so execute the exact frozen plan using `--case dense --plan <frozen path>` without that flag. This preserves the requested inputs and case.
+
+
+## [Original Request] Retain the actual Dense CPU owner through release — 2026-12-08
+
+The user confirmed actual Running owner `exp-1208-103851-948846`, launcher session39516/PID996595, and explicitly requested completion/terminal validation without duplicate work, replacement or source edits while frozen. Briefly reconcile the older `/data/ycfeng/tmp/phase-m-platform-readback-20261208.py`404 with the newer exact native200 by inspecting client namespace/cluster and job-versus-replica query choices; no broad query or retry, and no historical evidence overwrite. The newer200 remains a separate later exact observation. Continue the existing0GPU/16CPU/64GB job and commit/push verified final evidence on this isolated branch. Use recent exact snapshots for concise status updates. The user also reports historical rank0 recovery3/3PASS through0GPU and asks for no old reruns; this statement is not a new verification or CPU-qualification completion claim by this worker.
+
+## [Original Request] Resume and review milestones — 2026-12-08
+
+> resume and continue the task. for key decision and milestone, use agy-review to help to review
+
+Use independent read-only AGY review for the terminal Dense evidence and for the overlap timing decision. Existing numerical criteria and the no-duplicate-owner requirement remain unchanged.

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the final isolated Dense qualification and documented the formal owner-binding refusal. |
 | 2026-12-08 | Recorded actual released fresh Dense native inputs and the isolated frozen-plan CPU continuation; formal criteria remain open. |
 | 2026-12-07 | Replaced stale missing-os status with actual Dense failure, verified CPU flags refusal and fresh-input recovery prerequisites; criteria unchanged. |
 | 2026-12-07 | Published independently verified shared CODE candidate atc8738a4; retained Ticket10producer defect, formal inputs/bounds/numerical gates as open. |
@@ -32,3 +33,9 @@ Shared CODE candidate publication: `c8738a4296be5d992ffdc2c4637fa18fb03157aa`, a
 ### Current Dense CPU continuation, 2026-12-08
 
 In isolated `trace-fidelity-dense-inputs` at032ce96, the supplied `20261207flags1` native release retains saved owner `exp-1207-155550-430928`, Succeeded/exit0/released,1848/1848current source pins and native verification passed. The user-supplied earlier API404 remains a separate absence observation. At 02:32:57 UTC a new exact personal API read returned HTTP200, the same original UID and Succeeded phase; original release files are unchanged. The unchanged qualification plan has1855/1855current pins; actual cloud business/rank digests, four dataloader flag records `[1,1,1]` and all60rank-steps pass local metadata preflight. CPU argument preparation has1661/1661current pins. This closes the fresh native-input prerequisite only. The0GPU/16CPU/64GB qualification, source release, strict replay, timing matrices and numerical gates remain open. The same-input source candidate032ce96 is preserved; this continuation edits evidence/docs only.
+
+### Dense original CPU qualification and release
+
+The original Dense CPU owner `exp-1208-103851-948846` finished at 03:20:21 UTC with container exit 0, zero restarts and a released, unchanged 1,855-file plan. The worker and local/cloud reports agree on SHA-256 `b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f`. All four native initialization states, 60 rank-steps, 240 pipeline operands and 572 reductions (814 distinct native participant ordinals) passed. No worker was resubmitted.
+
+The original host receipt did not store `qualification_sha256` for this ordinary Dense case. The worker did. The isolated checkpoint proves CPU operand qualification and original source release. The consolidation shared release check on these exact bytes refuses with `dense: historical qualification report is not bound to its release owner`. Preserve both original records; no formal rank, timing result or MG admission follows.

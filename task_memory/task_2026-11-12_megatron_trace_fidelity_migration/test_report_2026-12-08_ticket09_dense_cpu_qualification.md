@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Reconciled the independent AGY review against the original worker and host records. |
+| 2026-12-08 | Verified the final real CPU result, worker digest, platform release and downstream limits. |
 | 2026-12-08 | Recorded exact input preflight and ongoing standard SDK admission; actual CPU execution remains pending. |
 
 ## Scope and environment
@@ -14,7 +16,7 @@ Project interpreter: `/data/ycfeng/envs/megatron-core020-cu130/bin/python`, Pyth
 
 Required skill/runbook read before platform operations: `/data/ycfeng/codex-home/skills/stepmind-gpu-worker/SKILL.md` and `/data/ycfeng/stepfun-env-handbook/stepmind-python-rjob.md`. Existing personal setup is sourced, with credentials neither printed nor archived.
 
-## Exact inputs and passing conditions
+## Exact inputs and passing conditions (pre-submission snapshot; terminal results below)
 
 Frozen plan: `target_dense_operand_qualification_plan_20261207flags1.json`; SHA256 `7c6a1facdb0a3098cf3b389cd4806d47f30fcdd3614da50893f71712a36ebcd7`. Case `dense`, full15-step native/operand marker `20261207flags1`. The existing `--recording-marker` option selects two-step CP recording and is intentionally not supplied to this full Dense plan.
 
@@ -97,3 +99,30 @@ At02:45:20Z the unique CPU owner and its exact known replica remained Running/re
 The original Phase M observation at02:24:08Z used `/data/ycfeng/tmp/phase-m-platform-readback-20261208.py` and `inspect_job(...,replicas=True)`. Its single exception handler covers the job GET, get_rjob_infos and each replica GET; its500-character exception truncation omits the resource body. The saved404 cannot distinguish those query kinds. The newer02:32:57Z native job-only200 confirms original UID/Succeeded at that later time. Both currently inspected inspect_job implementations are identical and the client factory supplies no cluster/namespace override, but neither historical observation retained its actual route; historical route equality and the404 origin remain UNKNOWN. This is a query-method/evidence-limit reconciliation, not a proven404 root cause or new terminal transition. `target_dense_operand_native_query_reconciliation_20261208flags1.json` retains exact original hashes and current route. No original report was overwritten.
 
 The cloud qualifier has completed4 initial states and rank0 iterations0–1. Expected final572reconstructions/240pipeline/60rank-steps remain pending. Launcher39516/PID996595 is retained.
+
+## Terminal verification (supersedes pending rows above)
+
+The original Dense CPU owner `exp-1208-103851-948846` finished at 03:20:21 UTC with container exit 0, zero restarts and a released, unchanged 1,855-file plan. The worker and local/cloud reports agree on SHA-256 `b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f`. All four native initialization states, 60 rank-steps, 240 pipeline operands and 572 reductions (814 distinct native participant ordinals) passed. No worker was resubmitted.
+
+| Check | Passing condition | Observed |
+| --- | --- | --- |
+| Rank and step coverage | Exactly ranks 0–3 × steps 0–14 in original order | PASS: all 60 worker log entries; four exact initialization rows |
+| Pipeline | Each rank/step/microbatch 0–3 exactly once with received bytes equal to peer send | PASS: 240/240 |
+| Reduction | Every native `(rank,step,ordinal)` exactly once with original inputs and completed outputs exact | PASS: 572 distinct collective reconstructions; 814/814 participant ordinals |
+| Plan and job | Original plan digest, source bytes, job UID, replica UID/image/node, actual release/exit/restart | PASS: 1,855/1,855 rehashed; CPU16/GPU0; Succeeded / 0 / 0 |
+| Copies and input identity | Cloud/local qualification bytes equal worker-reported hash; worker input hashes equal frozen plan | PASS; original worker SHA-256 `8fbfa4603c7d2b292a0a1492bbd65e5da38e7ebd2a1be2ac9754ff6063d63623`, log `3eab573e8a82d067d86f730c30ba14a7a7c94a48ba3094ebdda90463629b7858` |
+
+Verification ran in the producing worktree with the existing Python 3.12.13 environment. The three selected cloud files were read from `shai-ycfeng:/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261207flags1/` under personal identity. The retained worker and log are `target_dense_operand_qualification_worker_20261207flags1.json` and `target_dense_operand_qualification_log_20261207flags1.txt`. To reproduce this session's exact CPU checks:
+
+```bash
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/dense-release-20261208.JtsjofE2/verify.py
+/data/ycfeng/envs/megatron-core020-cu130/bin/python -B tests/integration/megatron_fidelity/prepare_target_dense_timing.py plan --marker 20261208flags1prep1
+```
+
+The isolated planner returned four separate diagnostic plans with 1,754 pins each, for `on` and `on_nvtx`, one repetition, five warmup and ten measured steps. It only printed plans. `plan_path`, `receipt_path` and `local_report` were unused, and no formal numerical observations exist. The consolidated checkout at `22e4731` still defaults to the old Dense operands. A direct call to its `require_qualification_release` used the original producing report path and correct native digest, so the following refusal was independent of relocation.
+
+The original host receipt did not store `qualification_sha256` for this ordinary Dense case. The worker did. The isolated checkpoint proves CPU operand qualification and original source release. The consolidation shared release check on these exact bytes refuses with `dense: historical qualification report is not bound to its release owner`. Preserve both original records; no formal rank, timing result or MG admission follows.
+
+## Independent milestone review
+
+AGY (`gemini-4-carbon-medium`, read-only, exit 0) reviewed producer `4091d82` against consumer `22e4731`; delivery `3fa46c3` changes historical recovery records, not this consumer. AGY checked the 1,855 source hashes and expanded the reduction rows independently. Its P1 host-digest finding agrees with the real consumer refusal: the worker binds the output, but the historical host receipt does not. Its downstream prerequisites remain open: Dense needs actual preparation/admission, elapsed bounds and a matched native baseline. Its stale-document observation described the earlier checkout; the terminal section and the archived original receipts now address it. The 60 steps have direct communication coverage; their 4 forward, 4 backward, 1 finalization and 1 optimizer counts come from the pinned per-rank audits checked by the qualifier, not from 60 separate compute rows in the qualification JSON. AGY did not inspect cloud files or repeat any worker. The lead independently compared worker, host, cloud and local records as described above. Acceptance remains compute ≤5% and step ≤10%.

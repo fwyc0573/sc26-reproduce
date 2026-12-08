@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Validated Dense terminal evidence and ran the actual isolated downstream planner. |
 | 2026-12-08 | Recorded isolated Ticket09 frozen-plan CPU qualification authorization, scope and execution evidence. |
 | 2026-12-07 | Preserved the actual Dense rank0 input-schema failure and closed-source release; stopped unchanged-input submissions and began CPU recovery. |
 | 2026-12-07 | Closed Ticket11 functional acceptance after four independent raw-artifact reviews; preserved CPU inventory drift and disclosed the supplementary AGY timeout. |
@@ -10724,3 +10725,16 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **In-progress09:** retained launcher session39516/PID996595 and sole CPU job exp-1208-103851-948846. Exact job plus known-replica GET at02:45:20Z confirms Running/restart0, same UIDs and CPU node. Client route is https://platform.shaipower.com, namespace shai-core, rjob.brainpp.cn/v1alpha1. No list/discovery, native requery, retry, duplicate or new allocation was used. Current cloud log has4/4initial-state completions and rank0 iterations0–1; final reports remain absent.
 - **Completed requested404/200 comparison:** the old02:24:08Z script requests job plus get_rjob_infos plus replica reads in one exception boundary, then truncates the error before its resource body. Its saved404 cannot identify which read failed. New02:32:57Z job-only200 retains the original native UID/Succeeded. Both current inspect_job implementations match; their factory has no explicit cluster/namespace override. Historical client route values were not retained, so routing equality and the precise404 cause remain UNKNOWN. The current qualifier client and launcher route are recorded separately. Original404/new200/native release evidence bytes remain unchanged. New evidence: target_dense_operand_native_query_reconciliation_20261208flags1.json.
 - **Handoff/next actions:** (1) keep39516alive and inspect this exact owner/log only; (2) verify actual complete counts, cloud/local output identity and source/platform/container release when published; (3) update existing test report/checkpoint/summary, reread requirements and commit/push scoped evidence on this branch. No production edits, cc-review, native capture, repinning or GPU allocation. Final CPU qualification, source release and Ticket09 numerical acceptance are not yet claimed.
+
+
+### 2026-12-08 — Dense CPU half-window completed, original owner retained
+
+- **Observed at03:02:23Z/11:02:23HKT:**4/4initial states; rank0andrank1each15/15steps,30/60rank-steps total;182reconstructions and120pipeline operands. Final local qualification/worker/release remain pending. The sole owner is exp-1208-103851-948846; launcher39516/PID996595 remains alive. Latest exact platform snapshot at02:54:36Z is Running/restart0 under the same UIDs,creator,codesignqueue andCPU node.
+- **Published reconciliation:** commit4091d8298d51e5ba0a20b2d75d2e7e978daff147 equals origin/trace-fidelity-dense-inputs. Old404/new200/native originals unchanged. No additional native read, broad query, duplicate, old rerun or production edit.
+- **Monitor/handoff:** read-only log monitor session41313 appends `/data/ycfeng/tmp/ticket09-dense-cpu-qualification-20261208/qualification_monitor.jsonl` every45seconds; it stops on report publication, owner closure, launcher absence or first inspection error. It is not the workload launcher. Preserve39516andall1855pins until actual release; then verify complete output counts, exact cloud/local report identity, original inputs and platform/container/source closure before final publication.
+
+### Dense CPU qualification complete; delivery owner contract remains open
+
+The original Dense CPU owner `exp-1208-103851-948846` finished at 03:20:21 UTC with container exit 0, zero restarts and a released, unchanged 1,855-file plan. The worker and local/cloud reports agree on SHA-256 `b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f`. All four native initialization states, 60 rank-steps, 240 pipeline operands and 572 reductions (814 distinct native participant ordinals) passed. No worker was resubmitted.
+
+The original host receipt did not store `qualification_sha256` for this ordinary Dense case. The worker did. The isolated checkpoint proves CPU operand qualification and original source release. The consolidation shared release check on these exact bytes refuses with `dense: historical qualification report is not bound to its release owner`. Preserve both original records; no formal rank, timing result or MG admission follows. Four independent rank plans printed without submission. Ticket09 remains in progress.
