@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound the one-attempt Qwen Expert native measurement to its qualified inputs. |
 | 2026-12-09 | Recorded the source-bound 4-H800 Dense capture under the existing comparable decision. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Bound the single Qwen eight-H800 allocation under the standing comparable-budget decision. |
@@ -1147,3 +1148,10 @@ The standing approval applies separately to `20261208pctrl1`, `20261208pctrl2` a
 > 类型决策都采纳无需提问，继续
 
 Apply the standing same-workload decision once to the current-source capture `20261208densecurrent1`. Same native 15-step four-rank job as `20261207flags1`; 4 H800/codesign, 32 CPU, 256000 MiB. First observed Running +45 minutes, 180 GPU-min, 1440 CPU-core-min, 562 GiB logical bytes for the entire exclusive cloud directory, attempt 0 only and no replacement. Task-wide maximum remains eight. Do not overlap with an eight-GPU Qwen native window. Keep both original Qwen CPU owners and their shared consumer source intact. This decision does not authorize new overlap diagnostics or formal timing results.
+
+## [Original Request] Qualified Expert six-window native timing — 2026-12-09
+
+> 继续，类似的预算都批准
+> 类型决策都采纳无需提问，继续
+
+Apply the standing comparable decision only to Expert `20261208archive1native`, one attempt after locked 0+8/8: 8 H800/codesign, 64 CPU, 256000 MiB, first observed Running +45 minutes, 360 GPU-min, 2,880 CPU-core-min, 6 GiB whole directory. No replacement, concurrent eight-GPU owner or formal timing assertion. The separate TP and Dense budgets do not follow from this registration.

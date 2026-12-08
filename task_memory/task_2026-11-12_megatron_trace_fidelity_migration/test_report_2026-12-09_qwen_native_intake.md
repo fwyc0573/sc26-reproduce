@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the actual single-attempt Expert registration after the Dense release. |
 | 2026-12-09 | Verified eight Expert strict plans and the actual residual/reference readers. |
 | 2026-12-09 | Verified the original Expert CPU result and real planning consumers; priced the exact six-window plan and tested live admission. |
 
@@ -24,3 +25,5 @@ Independent assessment: The single milestone/decision review reached the 300-sec
 No current GPU timing has been observed. Native timing does not record per-step MoE routing tensors. No fake/native pairing, numerical score, formal elapsed bound, MG release, or Ticket 10 device evidence follows from these checks. TP has its own owner and requires separate evidence.
 
 `PYTHONPATH="$C/tests/integration/megatron_fidelity" "$PY" -B "$Q/strict-ranks.py" expert_replicas`: all eight actual rank strict plans pass the production `prepare_plan` and `check_plan` readers. Each uses its own rank CLI, distinct output tree, matching original snapshot/audit and the same released qualification and 1,846 sources. Rank zero reproduces the first consumer's canonical digest. The previous rank-one planning rejection is resolved for this case. No strict unit ran and none is formally eligible. `PYTHONPATH="$C/tests/integration/megatron_fidelity" "$PY" -B "$B/reference.py"`: the production reader accepts the 18-group historical native residual policy against its historical plan and rejects it for this prepared plan at `megatron/profiler/core020_capture.py` (five other source pins agree). The native reference reader separately refuses the prepared-only marker because the executed plan is absent. No old policy was relabeled. `bash "$B/env.bash" "$B/unregistered.py"` also checked all 27 registered budgets and 38 task roots; no registered budget accepted this plan. The first scratch check incorrectly looked for the Dense owner in the execution checkout; the corrected check uses its published plan's `receipt_path`. Detailed plan identities and checks: `phase_m_qwen_expert_replicas_20261209_strict_rank_inputs.json`.
+
+`bash "$B/env.bash" "$B/register.py"` required the original Dense terminal UID and exit 0, rebuilt the exact Expert plan, verified local/cloud path vacancy and all sources, then confirmed 0 active + 8 requested under the repository lock. Registered SHA `bba4bee6b2c0a4b0c58c773ea70f3c6e471be3908f3238f02a3aad87d599e164` in the existing registry, preserving other entries. The real budget reader reopened that SHA for attempt 0. Registration is not job creation or a timing result.
