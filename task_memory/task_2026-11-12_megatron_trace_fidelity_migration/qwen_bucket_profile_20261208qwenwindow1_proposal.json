@@ -1,0 +1,127 @@
+{
+  "marker": "20261208qwenwindow1",
+  "plan_sha256": "52fce5268b7a58402380522f60008c9c5189c28190a48e4541510faf883aa9a2",
+  "plan_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_bucket_profile_20261208qwenwindow1_plan_proposed.json",
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-host1-integration",
+  "case": "expert_replicas_overlap",
+  "source_count": 1726,
+  "inputs": {
+    "archive_digest": "091b2db258583648b23741184ba07ce29f2ae436ae69a53d605620b9809bb0ee",
+    "compared_files": 3510,
+    "excluded_archive_links": [
+      ".agents/skills",
+      ".claude/skills",
+      "CLAUDE.md",
+      "examples/post_training/modelopt/conf/nvidia/NVIDIA-Nemotron-Nano-9B-v2-Base.sh",
+      "megatron/core/models/hybrid/CLAUDE.md"
+    ],
+    "ignored_runtime_artifacts": "__pycache__",
+    "changed": [],
+    "missing": [],
+    "extra": [
+      "megatron/core/datasets/helpers_cpp.cpython-312-x86_64-linux-gnu.so"
+    ],
+    "raw_inputs": {
+      "business.json": {
+        "size": 330710,
+        "sha256": "320eb629e462bbe4eff87488dbb471e8cbbc073a72f20bf12404e2316d3c7f82"
+      },
+      "collectives.json": {
+        "size": 392284,
+        "sha256": "df5dbcf34c24af4f9968bca8e0ada4924cf01e5e519819c60f916fa6e150fa1b"
+      }
+    },
+    "verified_ranks": 8,
+    "vacancy": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "resources_preview": {
+    "at": "2026-12-08T14:01:44.404781+00:00",
+    "canonical_plan_sha256": "52fce5268b7a58402380522f60008c9c5189c28190a48e4541510faf883aa9a2",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 9,
+      "blockers": [
+        "Eight-GPU task ceiling exceeded: 1 active + 8 requested > 8"
+      ]
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "worker_python": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+  "protocol": {
+    "profile_rank": 0,
+    "profile_flags": [
+      "--sample=none",
+      "--cpuctxsw=none",
+      "--trace=cuda,nvtx",
+      "--cuda-event-trace=true",
+      "--capture-range=cudaProfilerApi",
+      "--capture-range-end=stop"
+    ],
+    "target_step": 5,
+    "target_microbatch": 7,
+    "expected_prefix_ranks": 8,
+    "formal_eligible": false,
+    "unknown_on_missing": true
+  },
+  "scope": "Six native iterations on all eight ranks; rank 0 alone profiles the last backward of iteration 5, microbatch 7. Verify all eight initial/prefix states. No gradient wait set or formal timing claim.",
+  "approved_resources_under_review": {
+    "gpu": 8,
+    "gpu_type": "H800",
+    "cpu": 64,
+    "memory_mib": 256000,
+    "group": "codesign",
+    "attempts": [
+      0
+    ],
+    "max_submission_count": 1,
+    "replacement": false,
+    "max_running_minutes": 15,
+    "max_gpu_minutes": 120,
+    "max_cpu_core_minutes": 960,
+    "max_cloud_bytes": 268435456
+  },
+  "basis": {
+    "historical_15_step_operand_container_seconds": 526.0,
+    "historical_job": "exp-1207-152429-354250",
+    "prior_unrelated_h800_profile_bytes": 14681614,
+    "single_gpu_toy_profile_bytes": 69097,
+    "summary_allowance_bytes": 16777216,
+    "added_allowance_for_raw_profile_and_all_other_files_bytes": 251658240,
+    "scope": "Explicit spending choice, not a forecast or a profiler memory bound. Includes original profile, eight rank reports, capture log and any NCCL files across the entire exclusive directory. Temporary profiler buffers and export use local storage. Polls may miss short peaks."
+  },
+  "stop": "Re-read exact name, UID and personal creator before rjob_stop.sh on tracking loss, excluded placement, wrong mount/resource/identity, first observed Running +15 minutes, or >=256 MiB total logical file bytes in the exclusive cloud directory. No replacement. Confirm terminal.",
+  "admission": "No eight-card allocation while any other task GPU is active. Live under-lock 0+8/8 with zero blockers and vacancy required.",
+  "acceptance": "Evaluate only same PID, step, bucket, EP321 actual native operands and group, matched GPU order and an event read inside the associated DDP dispatch. Adjacent EP322 is a control. Preserve unknown for missing/ambiguous recording or attribution; partial/failed prefix is not evidence. Independently reopen every output and export/read with the pinned tool on CPU.",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261208qwenwindow1"
+}

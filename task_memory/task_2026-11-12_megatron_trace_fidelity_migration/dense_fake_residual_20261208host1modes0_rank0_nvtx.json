@@ -1,0 +1,1019 @@
+{
+  "job": {
+    "name": "exp-1208-211810-497309",
+    "uid": "fc8c1579-9e65-4b69-bcc3-c50ab3357647",
+    "replica": "exp-1208-211810-497309-cfcd2084"
+  },
+  "candidate_source": "dense_fake_residual_20261208host1fitb_observations.json",
+  "mode": "nvtx",
+  "profile": {
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0/capture/repetition0_rank0_nvtx/capture.nsys-rep",
+    "sha256": "b7a22656ab82ee9649f5aed66ff6a52732fb740e1e0d2d291ab0cc08f134feef",
+    "bytes": 25109724
+  },
+  "samples": [
+    {
+      "ordinal": 5,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 6,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 7,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 8,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 9,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 10,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 11,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 12,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 13,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    },
+    {
+      "ordinal": 14,
+      "matched": true,
+      "unexplained": [],
+      "groups": [
+        {
+          "group": "fake_token_initialization",
+          "count": 1,
+          "expected_counts": {
+            "kernel": 1
+          },
+          "counts": {
+            "kernel": 1
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_token_accumulation",
+          "count": 4,
+          "expected_counts": {
+            "kernel": 4
+          },
+          "counts": {
+            "kernel": 4
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_pre_optimizer_scalar_read",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_construct",
+          "count": 2,
+          "expected_counts": {
+            "memcpy": 2
+          },
+          "counts": {
+            "memcpy": 2
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_post_optimizer_scalar_read",
+          "count": 5,
+          "expected_counts": {
+            "memcpy": 5
+          },
+          "counts": {
+            "memcpy": 5
+          },
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_cat",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_sum",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        },
+        {
+          "group": "fake_loss_reporting_div",
+          "count": 0,
+          "expected_counts": {
+            "kernel": 0
+          },
+          "counts": {},
+          "exact_counts": true
+        }
+      ]
+    }
+  ],
+  "matched": 10,
+  "policy_registered": false,
+  "scope": "Fresh capture from one rank only; terminal release and independent artifact check recorded separately."
+}

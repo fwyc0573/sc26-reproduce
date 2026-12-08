@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified the Qwen native CLI and all archive sources, and recorded the eight-GPU proposal. |
 | 2026-12-08 | Recorded the bounded matched Dense native decision and independent review status. |
 | 2026-12-08 | Verified physical collector selection on eight local CPU processes. |
 | 2026-12-08 | Rebound the four-GPU native proposal and verified original cloud and SDK evidence. |
@@ -10968,3 +10969,5 @@ Ticket 10: CPU rank dispatch verified with the actual eight-child torchrun and N
 Ticket 09: the single four-H800 spending decision was checked against all 1,832 sources and six unchanged commands, 38 prepared cloud inputs and current destination vacancy. AGY timed out (124, empty stdout, no verdict); no repeat. Executor accepts the final bound plan under existing user authorization subject to live admission. See `target_dense_native_timing_20261208host1matched_decision.json`.
 
 09: `exp-1208-220100-730966` / `49e8d510-bb75-480b-8472-418a417879c6` Running with 4 H800. Admission 5/8 and attempt 1 refused. The existing four-mode job continues. No second submission.
+
+Ticket 10: source archive 3510/3510, extra compiled extension pinned, 1726/1726 plan pins, eight historical rank identities, real input manifest, native CLI and SDK serialization checked. Published a 15-minute / 256 MiB eight-H800 proposal. Decision and an empty live task GPU ledger are both required. Ticket 09: parallel first fresh command-off nvtx control, 10/10 by predeclared selectors, no policy registration.

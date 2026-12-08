@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Bound the Qwen CPU preparation and a single profile-inclusive spending proposal. |
 | 2026-12-08 | Confirmed the actual eight-process launcher instruments only rank zero. |
 | 2026-12-08 | Bound the EP and DDP backend methods and checked the recorded NCCL source branches against the installed binary. |
 | 2026-12-08 | Verified the historical eight-rank identities, six-step CPU path, native argument parser and scope of the old H800 export. |
@@ -60,3 +61,11 @@ The old SQLite metadata identifies Nsight Systems `2024.4.2.133`, schema `3.11.3
 `run_qwen_bucket_profile.py` launches all native ranks with no elastic restart. Only rank zero executes the pinned `nsys profile` with `--capture-range=cudaProfilerApi --capture-range-end=stop`; the existing native code starts the range at the selected backward and exits it after train_step, before offline operand checks. The profiler's own `--help` states that `stop` ends collection without terminating the application. The seven other ranks run the native command directly. If the model finishes but the collector produces no report, the device edge remains unknown.
 
 Actual CPU role check (`Y=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window`, `C` = consolidation worktree): `C="$C" TMPDIR="$Y" CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 PYTHONPATH="$C/tests/integration/megatron_fidelity" /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$Y/roles.py"`. Eight CPU payloads ran with the production rank selection, real torchrun and pinned Nsight. Exactly rank 0 had `nsys-launcher` as parent and the CUPTI injection environment; ranks 1–7 had `pt_elastic` and no injection. See `validation_2026-12-08_phase_m/20261208_qwen_profile_rank_selection.json`. This check does not measure a model, GPU time, performance or the actual device edge.
+
+## Eight-rank diagnostic preparation
+
+`20261208qwenwindow1`, canonical plan `52fce5268b7a58402380522f60008c9c5189c28190a48e4541510faf883aa9a2`. Reopened the published archive (`091b2db2…`): all 3,510 regular source files matched byte for byte. Five predeclared archive links were not extracted. The only non-cache addition, the compiled dataset extension, matched the historical and new plan pin. All 1,726 plan pins matched, including the 1,653 native pins. The historical cloud business (330,710 bytes) and rank-zero EP manifest (392,284 bytes) matched the canonical inputs. The eight prefix identities matched the historical rank-report digests. No new GPU work in this check.
+
+`Y=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-window`. `python3 -B "$Y/inputs.py"`; `bash "$Y/cli.bash"`; `bash "$Y/env.bash" "$Y/mount.py"`; `bash "$Y/env.bash" "$Y/propose.py"`. Native Python 3.12.13, Torch 2.11.0+cu130, TE 2.20.2 parsed the real rank 0/world 8 arguments: TP1/PP2/EP2, six of 15 iterations, global batch 32. Full native validation reached the CUDA device capability query, which correctly cannot execute on this CPU host. No GPU result is inferred. The SDK used Python 3.10, serialized one H800-tagged replica, 8 GPUs, 64 CPU and 256000 MiB, the pinned company image, local NFS and personal volume; its worker command uses the mounted 3.12 interpreter. Dry run observed 1+8/8 denied; its accounting snapshot started before the matched Dense submission and is not a current admission. No job was created.
+
+The proposal includes the original rank-zero Nsight report. The prior 15-iteration operand job took 526 container seconds. Neither its time, the old unrelated 14,681,614-byte raw trace, nor the 69,097-byte CUDA toy is an upper bound. Proposed: one 15-minute attempt, 120 GPU-min, 960 CPU-core-min, 256 MiB across all files. Only a fresh 0+8/8 under the lock permits submission. Missing or ambiguous device evidence remains `unknown`. The complete CPU record is `validation_2026-12-08_phase_m/20261208qwenwindow1_cpu.json`.
