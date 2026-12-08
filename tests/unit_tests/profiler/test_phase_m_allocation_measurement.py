@@ -30,7 +30,17 @@ def env(monkeypatch, tmp_path):
     task, records, cloud, target = (tmp_path / name for name in ("task", "original", "captures", "target"))
     for path in (task, records, cloud, target):
         path.mkdir()
-    for path in (tmp_path, tmp_path.parent, task, records):
+    # pytest may place tmp_path below the task scratch root without execute permission;
+    # production verify_traversable() must still exercise the real safety check.
+    fixture_root = Path("/data/ycfeng/tmp").resolve()
+    path = tmp_path.resolve()
+    if path.is_relative_to(fixture_root):
+        while True:
+            path.chmod(path.stat().st_mode | 0o111)
+            if path == fixture_root:
+                break
+            path = path.parent
+    for path in (task, records):
         path.chmod(0o755)
     source = target / "pretrain_gpt.py"
     source.write_text("# CPU test target identity; never executed.\n")
@@ -47,8 +57,8 @@ def env(monkeypatch, tmp_path):
 def inputs(env, name="expert_replicas"):
     case = env.cases.get_case(name)
     files = case.evidence(env.records)
-    pins = {str(env.source): env.timing.sha256(env.source),
-            str(ROOT / "megatron/profiler/core020_capture.py"): env.timing.sha256(ROOT / "megatron/profiler/core020_capture.py")}
+    pins = {str(path): env.timing.sha256(path) for path in (
+        env.source, *env.timing.task_module_sources([ROOT / "megatron/profiler/core020_capture.py"]))}
     if case.configuration:
         _, files, docs, _ = env.fixtures.qwen_overlap_prerequisites(env, env.monkeypatch, env.records, case)
         # That existing fixture provides an independent immutable target checkout.
@@ -104,8 +114,11 @@ def inputs(env, name="expert_replicas"):
     elif case.overlap_grad_reduce:
         names += ["dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
                   "audit_old_dense_work.py", "compare_dense_work_audits.py"]
+    qualification_sources = ([INTEGRATION / n for n in names]
+        if case.family == "dense" and case.configuration is None
+        else [env.source, *env.timing.task_module_sources([INTEGRATION / n for n in names])])
     docs["qualification"].update(initial_states=initial_states, native_directory=str(native_directory),
-        source_sha256={str(INTEGRATION / n): env.timing.sha256(INTEGRATION / n) for n in names})
+        source_sha256={str(path): env.timing.sha256(path) for path in qualification_sources})
     env.timing.write_json(files["native_business"], docs["native_business"])
     digest = env.timing.sha256(files["native_business"])
     docs["qualification"]["native_business_sha256"] = digest
@@ -113,10 +126,43 @@ def inputs(env, name="expert_replicas"):
         docs["native_verified"]["business_sha256"] = digest
     for key, doc in docs.items():
         env.timing.write_json(files[key], doc)
+    # The historical owner receipts and the selected fresh report are separate
+    # evidence layers, but both must carry an explicit successful release contract.
+    owner_release = {"case": name, "source_hashes_unchanged": True,
+                     "source_release_evidence": {"fixture": "cpu-phase-m"}}
+    docs["native_submission"].update(owner_release)
+    docs["qualification_submission"].update(owner_release,
+        qualification_report=str(files["qualification"].resolve()),
+        qualification_sha256=env.timing.sha256(files["qualification"]))
+    env.timing.write_json(files["native_submission"], docs["native_submission"])
+    env.timing.write_json(files["qualification_submission"], docs["qualification_submission"])
     (native_directory / "business.json").write_bytes(files["native_business"].read_bytes())
     # Only this independent path is selected; the registry's report remains untouched.
     fresh = env.task / "fresh-qualification.json"
     fresh.write_bytes(files["qualification"].read_bytes())
+    # The production source verifier intentionally requires world-traversable parents.
+    # pytest may recreate its private root with mode 0700 between cases, so repair every
+    # fixture artifact parent immediately before the worker path is consumed.
+    fixture_root = Path("/data/ycfeng/tmp").resolve()
+    fixture_paths = [*files.values(), fresh, native_directory, *native_directory.glob("*")]
+    for doc in docs.values():
+        if not isinstance(doc, dict):
+            continue
+        fixture_paths.extend(Path(path) for path in doc.get("source_sha256", {})
+                             if Path(path).is_relative_to(fixture_root))
+        for key in ("configuration_report", "qualification_report", "native_business", "native_verified"):
+            value = doc.get(key)
+            if value and Path(value).is_relative_to(fixture_root):
+                fixture_paths.append(Path(value))
+    for artifact in fixture_paths:
+        path = Path(artifact).resolve()
+        if not path.is_relative_to(fixture_root):
+            continue
+        while True:
+            path.chmod(path.stat().st_mode | 0o111)
+            if path == fixture_root:
+                break
+            path = path.parent
     return SimpleNamespace(case=case, files=files, docs=docs, fresh=fresh, native_directory=native_directory)
 
 
@@ -218,6 +264,10 @@ def test_five_cases_use_explicit_reports_and_real_worker_validation(env, name, u
     assert prepared["formal_eligible"] is False and prepared["formal_accuracy_passed"] is False
     assert prepared["residual_policy_missing"] is True and prepared["residual_policy_evaluated"] is False
     assert prepared["protocol"]["recorded_steps"] == 15
+    assert prepared["mounts"] == [
+        "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+        "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant",
+    ]
     assert not {"units", "upper_elapsed_minutes", "bounds"}.intersection(prepared)
     assert len(prepared["commands"]) == (1 if unit == "strict" else 4)
     for row in prepared["commands"]:
@@ -287,7 +337,7 @@ def test_diagnostic_collects_before_residual_policy_exists_or_is_reaccepted(env,
     assert receipt["freeze_released"]
 
 
-@pytest.mark.parametrize("fault", ("command", "protocol", "resource", "recipe", "source"))
+@pytest.mark.parametrize("fault", ("command", "protocol", "resource", "mounts", "recipe", "source"))
 def test_worker_refuses_plan_tampering_before_runner(env, fault):
     selected = inputs(env)
     prepared = plan(env, selected)
@@ -297,6 +347,8 @@ def test_worker_refuses_plan_tampering_before_runner(env, fault):
         prepared["protocol"]["recorded_steps"] = 2
     elif fault == "resource":
         prepared["gpu"] = 2
+    elif fault == "mounts":
+        prepared["mounts"].pop()
     elif fault == "recipe":
         prepared["recipe"] += "echo changed\n"
     else:
@@ -323,15 +375,47 @@ def test_real_runner_refusals_retain_observations_and_failure(env, fault):
     assert events[-1]["kind"] == "worker_report_complete" and events[-1]["passed"] is False
 
 
-@pytest.mark.parametrize("fault", ("restart", "uid", "artifact", "journal", "observation_identity", "observation_elapsed"))
-def test_release_refuses_unbound_or_changed_evidence(env, fault):
+@pytest.mark.parametrize("fault", ("summary_missing", "wrong_plan", "wrong_owner", "missing_command",
+                                      "artifact", "capture_expected", "summary_tampered", "journal",
+                                      "observation_identity", "observation_elapsed"))
+def test_release_refuses_unbound_or_changed_shared_evidence(env, fault):
     selected = inputs(env)
-    prepared = plan(env, selected, "strict")
+    unit = "rep0" if fault == "capture_expected" else "strict"
+    prepared = plan(env, selected, unit)
     receipt = owner(env, prepared)
     callback, _ = runner(env, prepared)
     assert env.worker.run(prepared, runner=callback, observe=placement) == 0
-    if fault == "artifact":
-        Path(prepared["commands"][0]["audit"]).write_text("{}")
+    summary_path = Path(prepared["validation_summary"])
+    if fault == "summary_missing":
+        summary_path.unlink()
+    elif fault == "wrong_plan":
+        summary = env.prep.read(summary_path)
+        summary["plan_sha256"] = "0" * 64
+        env.timing.write_json(summary_path, summary)
+    elif fault == "wrong_owner":
+        summary = env.prep.read(summary_path)
+        summary["owner"]["uid"] = "foreign-owner"
+        summary["summary_sha256"] = env.prep._summary_digest(summary)
+        env.timing.write_json(summary_path, summary)
+    elif fault == "missing_command":
+        summary = env.prep.read(summary_path)
+        summary["commands"].pop()
+        summary["summary_sha256"] = env.prep._summary_digest(summary)
+        env.timing.write_json(summary_path, summary)
+    elif fault == "artifact":
+        summary = env.prep.read(summary_path)
+        summary["commands"][0]["artifacts"][0]["sha256"] = "0" * 64
+        summary["summary_sha256"] = env.prep._summary_digest(summary)
+        env.timing.write_json(summary_path, summary)
+    elif fault == "capture_expected":
+        summary = env.prep.read(summary_path)
+        summary["commands"][0]["semantic"]["validation"]["coarse_records"] += 1
+        summary["summary_sha256"] = env.prep._summary_digest(summary)
+        env.timing.write_json(summary_path, summary)
+    elif fault == "summary_tampered":
+        summary = env.prep.read(summary_path)
+        summary["validation_result"] = "FAIL"
+        env.timing.write_json(summary_path, summary)
     if fault == "journal":
         path = Path(prepared["observation_path"])
         path.write_text("\n".join(path.read_text().splitlines()[:-1]) + "\n")
@@ -344,9 +428,34 @@ def test_release_refuses_unbound_or_changed_evidence(env, fault):
         else:
             child["elapsed_ns"] += 1
         path.write_text("".join(json.dumps(row) + "\n" for row in events))
+    with pytest.raises((ValueError, KeyError, FileNotFoundError)):
+        env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"] is False
+
+
+def test_release_succeeds_without_worker_only_cloud_artifacts(env):
+    selected = inputs(env)
+    prepared = plan(env, selected, "strict")
+    receipt = owner(env, prepared)
+    callback, _ = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
+    for row in prepared["commands"]:
+        for name in ("log", "rank_business", "audit", "trace", "profile"):
+            if row.get(name):
+                Path(row[name]).unlink(missing_ok=True)
+    env.prep.release_measurement(None, receipt, 0, reader(env, prepared))
+    assert receipt["freeze_released"] is True
+    assert receipt["source_release_evidence"]["validation_summary_sha256"]
+
+
+def test_release_failure_preserves_original_receipt_freeze_state(env):
+    selected = inputs(env)
+    prepared = plan(env, selected, "strict")
+    receipt = owner(env, prepared)
+    callback, _ = runner(env, prepared)
+    assert env.worker.run(prepared, runner=callback, observe=placement) == 0
     with pytest.raises((ValueError, KeyError)):
-        env.prep.release_measurement(None, receipt, 0, reader(env, prepared,
-            restart=int(fault == "restart"), uid="foreign" if fault == "uid" else receipt["uid"]))
+        env.prep.release_measurement(None, receipt, 0, reader(env, prepared, restart=1))
     assert receipt["freeze_released"] is False
 
 
@@ -479,7 +588,13 @@ def test_original_native_target_identity_refuses_current_rehash(env, name, fault
     else:
         env.source.write_text("# Native target changed after original publication.\n")
     original = selected.files["native_submission"].read_bytes()
-    with pytest.raises(ValueError, match="Frozen native target source changed"):
+    if name == "dense":
+        refusal = "Frozen native target source changed"
+    elif fault == "source":
+        refusal = "Qualification source pins are missing or stale"
+    else:
+        refusal = "native operand target or immutable source changed or is incomplete"
+    with pytest.raises(ValueError, match=refusal):
         plan(env, selected, "strict")
     assert selected.files["native_submission"].read_bytes() == original
     assert not list(env.task.glob("*plan.json"))

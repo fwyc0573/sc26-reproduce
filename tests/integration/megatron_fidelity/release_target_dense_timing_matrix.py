@@ -13,17 +13,26 @@ from target_timing_release import MatrixRelease, attempt_rows, ref, utc
 
 
 def verify_release(client, receipt, owner_exit_code, reader=inspect_job):
+    """Release a source freeze only after an independently successful owner.
+
+    A terminal platform phase is evidence of completion, not success.  The owner
+    process, job, replica and container must all report the same successful result;
+    any failed, stopped, empty or non-zero path remains unreleased.
+    """
+    timing.require(type(owner_exit_code) is int and owner_exit_code == 0,
+                   "Owner process failed; source freeze remains unreleased")
     job, replicas = reader(client, receipt["name"], replicas=True)
     phase = job["status"]["phase"]
-    timing.require(phase in timing.TERMINAL_PHASES and receipt["terminal"]["phase"] == phase,
-                   "Live/saved terminal phases do not agree")
+    timing.require(phase == "Succeeded" and receipt["terminal"]["phase"] == "Succeeded",
+                   "Owner job did not succeed; source freeze remains unreleased")
     containers = [container for row in replicas for container in row["status"].get("containerStatuses", [])]
-    timing.require(len(containers) == 1 and all(container.get("restartCount") == 0
-                   and "terminated" in container.get("state", {}) for container in containers),
+    timing.require(len(containers) == 1,
+                   "Expected exactly one terminal timing container")
+    container = containers[0]
+    timing.require(container.get("restartCount") == 0 and "terminated" in container.get("state", {}),
                    "Timing container is not terminal with zero restarts")
-    codes = [container["state"]["terminated"]["exitCode"] for container in containers]
-    timing.require(all((code == 0) == (owner_exit_code == 0) for code in codes)
-                   and (phase == "Succeeded") == (owner_exit_code == 0), "Owner/container exit verdicts disagree")
+    timing.require(container["state"]["terminated"].get("exitCode") == 0,
+                   "Timing container exited non-zero; source freeze remains unreleased")
     spec = json.dumps(job["spec"])
     timing.require(receipt["image"] in spec and receipt["expected_nfs"] in spec, "Frozen image/NFS mount not found")
     timing.require(receipt["source_hashes_unchanged"] and all(timing.verify_hashes(receipt["source_sha256"]).values())

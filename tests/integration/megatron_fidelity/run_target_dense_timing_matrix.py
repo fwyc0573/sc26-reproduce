@@ -106,11 +106,18 @@ def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, bin
                 if row["profile"]:
                     timing.require(Path(row["profile"]).stat().st_size > 0, "Empty Nsight profile")
                     names.append("profile")
-            result["artifacts"] = {name: ref(row[name]) for name in names}
+            result["artifacts"] = {
+                name: {**ref(row[name]), "bytes": Path(row[name]).stat().st_size}
+                for name in names
+            }
             result["rank_business_sha256"] = result["artifacts"]["rank_business"]["sha256"]
             result["profile_bytes"] = Path(row["profile"]).stat().st_size if "profile" in names else 0
-            if binding and not strict:
-                timing.require(result['trace_sha256'] == result['artifacts']['trace']['sha256'], 'CP raw trace differs from sidecar')
+            if not strict:
+                if binding:
+                    timing.require(result.get('trace_sha256') == result['artifacts']['trace']['sha256'],
+                                   'CP raw trace differs from sidecar')
+                else:
+                    result["trace_sha256"] = result["artifacts"]["trace"]["sha256"]
             if observe:
                 result["finished_placement"] = observe()
                 same_device(report["placement"], result["finished_placement"])

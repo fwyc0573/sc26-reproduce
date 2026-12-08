@@ -59,7 +59,7 @@ def validate_control_readiness(case, readiness, qualification_path, *, window=No
         timing.require(readiness['replay'].get('pipeline_receives_by_stage') == [
             2 * case.pipeline_receives_per_step(case.stage_ranks(i)[0]) for i in range(case.pp)],
             f'{case.name}: missing exact two-step CPU replay of both interior pipeline boundaries')
-    hashes = readiness["source_sha256"]
+    hashes = timing.execution_source_hashes(readiness["source_sha256"])
     required = (qualification_path, case.configuration.resolve(), Path(__file__).with_name("probe_target_model_constructors.py"),
                 timing.TARGET / "pretrain_gpt.py", timing.TARGET / "megatron/core/extensions/transformer_engine.py")
     timing.require(all(str(path) in hashes for path in required) and all(timing.verify_hashes(hashes).values()),
@@ -68,7 +68,7 @@ def validate_control_readiness(case, readiness, qualification_path, *, window=No
 
 def validate_cpu_manifest(case, qualified, pinned):
     """Require the inventories the CPU writers emit, at their original checkout paths."""
-    aggregate = qualified.get('source_sha256')
+    aggregate = timing.execution_source_hashes(qualified.get('source_sha256', {}))
     timing.require(isinstance(aggregate, dict) and aggregate, 'CPU aggregate source manifest missing or empty')
     relative = Path('tests/integration/megatron_fidelity')
     capture = relative / 'capture_target_native.py'
@@ -142,12 +142,15 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         recipe_receipt = RECIPE_RECEIPT
     prior = json.loads(recipe_receipt.read_text())
     validate_cpu_manifest(case, qualified, prior["source_sha256"])
-    timing.require(all(timing.verify_hashes(qualified["source_sha256"]).values()), "CPU qualified source changed")
+    qualified_sources = timing.execution_source_hashes(qualified["source_sha256"])
+    timing.require(qualified_sources and all(timing.verify_hashes(qualified_sources).values()),
+                   "CPU qualified source changed")
     timing.require(prior["freeze_released"] and prior["owner_exit_code"] == 0
         and prior["terminal"]["phase"] == "Succeeded" and prior["image"] == IMAGE
         and prior["target_commit"] == TARGET_COMMIT, "Original Dense native recipe is not released/qualified")
     # Reuse the installed native runtime, not old operands or historical observer sources.
-    runtime = {name: digest for name, digest in prior["source_sha256"].items()
+    prior_sources = timing.execution_source_hashes(prior["source_sha256"])
+    runtime = {name: digest for name, digest in prior_sources.items()
                if Path(name).is_relative_to("/data/ycfeng/envs")}
     if measurement:
         verify_cuda_compat_loader()
@@ -173,7 +176,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         paths.add(timing._checked_local_source(Path(__file__).with_name('operand_pilot_costs.py')))
     else:
         paths.add(RECIPE_RECEIPT)
-    paths.update(Path(name) for name in qualified["source_sha256"])
+    paths.update(Path(name) for name in qualified_sources)
     paths.update(Path(name) for name in runtime)
     if window.requires_attention_readback:
         packages = Path(timing.PYTHON).parents[1] / 'lib/python3.12/site-packages'
@@ -221,7 +224,7 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
         paths.update(cp_paths)
     case = window
     arguments = training_arguments(case, None)
-    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
+    paths = timing.execution_source_paths(paths)
     timing.verify_readable(paths)
     native_stem = f"{case.prefix}_exchanges" if exchanges else case.native_stem
     stem = f"{native_stem}_{case.native_marker}"
@@ -284,6 +287,11 @@ def prepare_plan(case, qualification_path, task=None, *, exchanges=False, pilot_
 
 
 def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
+    receipt["freeze_released"] = False
+    receipt.pop("source_release_evidence", None)
+    receipt.pop("source_release_checked_at", None)
+    receipt.pop("qualification_sha256", None)
+    receipt.pop("release_error", None)
     evidence = verify_release(client, receipt, owner_exit_code, reader)
     job, _ = reader(client, receipt["name"], replicas=True)
     payload = job["spec"]["taskSpecs"]["default"]
@@ -338,8 +346,9 @@ def release_operands(client, receipt, owner_exit_code, reader=inspect_job):
             timing.require(json.loads(destination.read_text()) == verified, "Native operand verification changed")
         else:
             timing.write_json(destination, verified, exclusive=True)
-    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
-                   source_release_checked_at=datetime.now(timezone.utc).isoformat())
+    if owner_exit_code == 0:
+        receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
+                       source_release_checked_at=datetime.now(timezone.utc).isoformat())
     return evidence
 
 
@@ -365,7 +374,15 @@ def main():
         path = (timing.TASK / f"{case.prefix}_exchanges_submission_{case.native_marker}.json"
                 if options.capture_exchanges else case.evidence()["native_submission"])
         receipt = json.loads(path.read_text())
-        result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
+        try:
+            result = release_operands(get_rjob_client(), receipt, options.release_owner_exit_code)
+        except Exception as error:
+            receipt["freeze_released"] = False
+            receipt.pop("source_release_evidence", None)
+            receipt.pop("source_release_checked_at", None)
+            receipt["release_error"] = {"type": type(error).__name__, "message": str(error)}
+            timing.write_json(path, receipt)
+            raise
         timing.write_json(path, receipt)
     else:
         plan = prepare_plan(options.case, options.cpu_qualification, exchanges=options.capture_exchanges,

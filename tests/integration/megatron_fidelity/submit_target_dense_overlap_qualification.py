@@ -47,7 +47,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                        'Pilot recorder CPU argument receipt changed')
     timing.require(evidence['cpu_qualification'].is_file(), f"{case.name}: missing native operand cpu_qualification")
     cpu = json.loads(evidence["cpu_qualification"].read_text())
-    native_sources = native_owner.get("source_sha256")
+    native_sources = timing.execution_source_hashes(native_owner.get("source_sha256", {}))
     if case.recording_marker is not None:
         from operand_pilot_evidence import CUDA_COMPAT_LIBRARY, CheckoutBinding
         from operand_pilot_bounds import shared_pins
@@ -87,7 +87,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         "Native overlap release verification is stale")
     timing.require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
         and cpu["target_source"] == str(timing.TARGET)
-        and all(timing.verify_hashes(cpu["source_sha256"]).values())
+        and all(timing.verify_hashes(timing.execution_source_hashes(cpu["source_sha256"])).values())
         and cpu["arguments"] == training_arguments(base, None) and training_arguments(case, native) == training_arguments(case, None),
         "Native overlap CPU preparation is incomplete or differs from the frozen command")
     if case.dense_te:
@@ -131,7 +131,7 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
                   *[Path(name) for name in cpu["source_sha256"]]))
     paths.update((evidence["native_submission"], evidence["native_business"], evidence["native_verified"],
                   evidence["cpu_qualification"]))
-    paths = sorted(path.resolve() for path in paths)
+    paths = sorted(timing.execution_source_paths(paths))
     timing.verify_readable(paths)
     recipe = worker_recipe(prior, "/tmp/b3-dense-overlap-qualification", cloud, cpu=16, case=case)
     recipe += "export CUDA_VISIBLE_DEVICES=''\n"
@@ -189,7 +189,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
         "--plan", plan["plan_path"]])]
     config = resource_type(cpu=plan["cpu"], gpu=0, mem_gb=plan["memory_gb"], replica=1,
         image=plan["image"], positive_tags=[], extra_requirements=[], custom_resources=[],
-        mounts=["juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"], envs={},
+        mounts=list(timing.phase_m_mounts()), envs={},
         command="{COMMAND}", pull_code=False, preemptible=False,
         task_specs={"default": {"is_critical": True}})
     serialized = serialize_job(job_type, config, command)
@@ -208,6 +208,9 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
         gpu_admission=audit, excluded_nodes=[], workers=1,
         expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng",
         freeze_released=False)
+    receipt.pop("source_release_evidence", None)
+    receipt.pop("source_release_checked_at", None)
+    receipt.pop("release_error", None)
     timing.write_json(receipt_path, receipt, exclusive=True)
     previous_wait = workers_type.wait
 
@@ -222,8 +225,10 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
     try:
         os.chdir("/data/ycfeng")
         os.environ["EXP_ID"] = "target-dense-overlap-qualification"
-        spawn(config, command=shlex.join(command), charged_group="codesign", use_image=True,
-              code_mount_point="/data/ycfeng")
+        result = spawn(config, command=shlex.join(command), charged_group="codesign", use_image=True,
+                       code_mount_point="/data/ycfeng")
+        if isinstance(result, int):
+            owner_exit_code = result
     except BaseException:
         owner_exit_code = 1
         raise
@@ -234,8 +239,13 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
             os.environ.pop("EXP_ID", None)
         else:
             os.environ["EXP_ID"] = previous_exp
+        receipt["freeze_released"] = False
+        receipt.pop("source_release_evidence", None)
+        receipt.pop("source_release_checked_at", None)
+        receipt.pop("qualification_sha256", None)
         receipt["owner_exit_code"] = owner_exit_code
         receipt["source_hashes_unchanged"] = all(timing.verify_hashes(receipt["source_sha256"]).values())
+        release_validated = False
         if "name" in receipt:
             try:
                 job, replicas = reader(client, receipt["name"], replicas=True)
@@ -243,7 +253,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                 if phase in timing.TERMINAL_PHASES:
                     receipt["terminal"] = {"phase": phase, "replicas": replicas, **container_evidence(replicas)}
                 if phase in timing.TERMINAL_PHASES:
-                    receipt["source_release_evidence"] = verify_release(client, receipt, owner_exit_code, reader)
+                    release_evidence = verify_release(client, receipt, owner_exit_code, reader)
                     if owner_exit_code == 0:
                         report = json.loads(Path(plan["qualification_report"]).read_text())
                         timing.require(report["passed"] and report["execution_completed"]
@@ -259,12 +269,19 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                             case = recorded_window(plan)
                             business = json.loads(Path(plan['native_business']).read_text())
                             admit(case, business, report, plan['native_business_sha256'], 'all')
-                        if get_case(plan['case']).context_operands or plan.get('pilot_steps') is not None:
-                            timing.require(report.get('pilot_steps') == plan.get('pilot_steps'), 'Qualification pilot window changed')
-                            receipt['qualification_sha256'] = timing.sha256(plan['qualification_report'])
-                receipt["freeze_released"] = phase in timing.TERMINAL_PHASES and receipt["source_hashes_unchanged"]
+                        timing.require(Path(plan["qualification_report"]).is_file(),
+                                       "CPU qualification report is missing")
+                        receipt["qualification_sha256"] = timing.sha256(plan["qualification_report"])
+                        receipt["qualification_report"] = plan["qualification_report"]
+                        receipt["source_release_evidence"] = release_evidence
+                        release_validated = True
+                if not release_validated:
+                    receipt.pop("source_release_evidence", None)
+                receipt["freeze_released"] = release_validated and receipt["source_hashes_unchanged"]
             except Exception as error:
                 receipt["release_error"] = {"type": type(error).__name__, "message": str(error)}
+        elif not receipt.get("release_error"):
+            receipt["release_error"] = {"type": "RuntimeError", "message": "Qualification owner name was not recorded"}
         timing.write_json(receipt_path, receipt)
     timing.require(owner_exit_code == 0 and receipt.get("freeze_released"),
                    "Qualification worker/release failed; inspect receipt")

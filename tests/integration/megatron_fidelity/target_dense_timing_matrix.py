@@ -36,6 +36,73 @@ TERMINAL_PHASES = ("Succeeded", "Failed", "Stopped")
 LIVE_PHASES = ("Pending", "Starting", "Running")
 MARKER = get_case("dense").marker
 DEFAULT_MATRIX = TASK / f"target_dense_timing_plan_{MARKER}.json"
+APPROVAL_REGISTRY = Path(__file__).with_name("target_timing_resource_approvals.py").resolve()
+SPENDING_APPROVAL_REGISTRY = Path(__file__).with_name("t05_spending_approvals.py").resolve()
+APPROVAL_REGISTRIES = frozenset((APPROVAL_REGISTRY, SPENDING_APPROVAL_REGISTRY))
+# These modules are CP-only harnesses. They may be included explicitly by Phase C,
+# but must not silently enter the Phase M execution closure through conditional imports.
+CP_ONLY_MODULES = frozenset({
+    'context_attention_landmarks.py', 'context_budget.py', 'context_budget_analysis.py',
+    'context_budget_diagnostic.py', 'context_budget_protocol.py', 'context_exchanges.py',
+    'context_operand_runtime.py', 'context_operands.py', 'context_readiness.py',
+    'context_replay_completion.py', 'cp_p2p_protocol.py', 'fit_screen_memory.py',
+    'late_peer_native.py', 'late_peer_plan.py', 'late_peer_profile.py',
+    'late_peer_rule.py', 'regime_acquisition.py', 'report_late_peer.py',
+    'submit_late_peer.py',
+})
+PHASE_M_TENANT_MOUNT = "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+
+
+def phase_m_mounts():
+    """Return the complete Phase M mount contract, including the SDK tenant mount."""
+    return (*registry.CLOUD_MOUNTS, PHASE_M_TENANT_MOUNT)
+
+# These modules are loaded by path at runtime, so the AST import walk cannot discover them.
+# Keep this table beside the closure walker so every caller gets the same execution manifest.
+DYNAMIC_SOURCE_PATHS = {
+    # Fake timing workers load the native capture modules by path.
+    "target_dense_fake_work.py": (
+        "target_dense_replay.py", "target_work_audit.py", "capture_target_native.py",
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+    ),
+    "target_qwen_fake_work.py": (
+        "target_dense_replay.py", "target_work_audit.py", "capture_target_native.py",
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+    ),
+    "capture_target_native.py": (
+        "target_work_audit.py", "target_qwen_work_audit.py", "target_moe_work_audit.py",
+        "target_reduction_capture.py", "dense_reduction_replay.py", "audit_old_dense_work.py",
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+        "megatron/profiler/cp_primitives.py", "megatron/profiler/core020_process_groups.py",
+    ),
+    # core020_capture loads this module with spec_from_file_location(), so every
+    # entrypoint that loads core020_capture must inherit the same runtime source pin.
+    "core020_capture.py": ("megatron/profiler/cp_primitives.py",),
+    "probe_target_capture.py": (
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+    ),
+    "probe_target_process_groups.py": ("megatron/profiler/core020_process_groups.py",),
+    "probe_target_p2p_metadata.py": ("megatron/profiler/core020_process_groups.py",),
+    "probe_target_model_constructors.py": ("megatron/profiler/core020_process_groups.py",),
+    "probe_target_gradient_buckets.py": (
+        "probe_target_capture.py", "target_dense_replay.py", "target_work_audit.py",
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+    ),
+    "probe_cmd_replay_timing.py": ("megatron/profiler/cmd.py",),
+    "probe_target_loss_scale_provenance.py": (
+        "megatron/profiler/cmd.py", "megatron/profiler/core020_capture.py",
+    ),
+    "nsys_oracle_probe.py": ("megatron/profiler/cmd.py",),
+    "nsys_autograd_probe.py": ("megatron/profiler/cmd.py",),
+    "prepare_qwen_pipeline_replay.py": ("audit_old_dense_work.py",),
+    "target_rank_groups.py": ("megatron/profiler/sim_parallel_state.py",),
+    "build_active_compute_trace.py": (
+        "analyze_nsys_launches.py", "megatron-sim-engine/tools/data_prep/common/megatron_trace_utils.py",
+    ),
+    "analyze_nsys_launches.py": ("tests/performance/analyze_nsys_cmd_kernel_breakdown.py",),
+    "target_dense_timing_matrix.py": ("megatron-sim-engine/src/core/megatron_trace.py",),
+    "prepare_target_overlap_cpu.py": ("capture_target_native.py",),
+}
 
 
 def require(condition, message):
@@ -206,7 +273,21 @@ def _task_imports(node, path, integration):
                 yield integration, name, False
 
 
-def task_module_sources(entries, *, include_memory=False, include_operand_pilot=False):
+def is_approval_registry(path):
+    return Path(path).resolve() in APPROVAL_REGISTRIES
+
+
+def execution_source_paths(paths):
+    """Return execution and readiness sources without mutable admission data."""
+    return {Path(path).resolve() for path in paths if not is_approval_registry(path)}
+
+
+def execution_source_hashes(hashes):
+    """Return source pins for execution code, excluding mutable admission data."""
+    return {path: digest for path, digest in hashes.items() if not is_approval_registry(path)}
+
+
+def task_module_sources(entries, *, include_memory=False, include_operand_pilot=False, include_cp=False):
     # These conditional imports run only in the separate fit/marked protocol. Walk
     # them for its owners; a formal replay must not acquire its proof dependencies.
     optional = set() if include_memory or include_operand_pilot else {'memory_pilot', 'memory_pilot_work', 'fit_wire_preparation'}
@@ -218,9 +299,16 @@ def task_module_sources(entries, *, include_memory=False, include_operand_pilot=
     found = set()
     while pending:
         path = _checked_local_source(pending.pop())
+        if not include_cp and path.name in CP_ONLY_MODULES:
+            continue
+        if is_approval_registry(path):
+            continue
         if path in found:
             continue
         found.add(path)
+        for relative in DYNAMIC_SOURCE_PATHS.get(path.name, ()):
+            candidate = (ROOT / relative) if "/" in relative else (integration / relative)
+            pending.append(candidate)
         for node in ast.walk(ast.parse(path.read_text())):
             for directory, name, explicit_local in _task_imports(node, path, integration):
                 stem, nested, _ = name.partition('.')
@@ -236,13 +324,12 @@ def task_module_sources(entries, *, include_memory=False, include_operand_pilot=
                 if isinstance(node, ast.ImportFrom) and node.level and not (module.is_symlink() or module.exists()):
                     raise ValueError(f'Missing relative module file: {module}')
                 # Unknown absolute imports must resolve to a checked local file, even if deleted.
-                pending.append(module)
-    # These two source files are loaded by path, so the import walk cannot see them.
-    if Path(__file__).resolve() in found:
-        found.add(_checked_local_source(TRACE_PARSER))
-    if Path(__file__).resolve().with_name("analyze_nsys_launches.py") in found:
-        found.add(_checked_local_source(ROOT / "tests/performance/analyze_nsys_cmd_kernel_breakdown.py"))
-    return found
+                if include_cp or module.name not in CP_ONLY_MODULES:
+                    pending.append(module)
+    # Dynamic modules were queued above, so their own imports were traversed by
+    # the same closure walk. This keeps path-loaded and ordinary imports under one
+    # fail-closed source manifest.
+    return execution_source_paths(found)
 
 
 def require_context_evidence(case, files):
@@ -285,7 +372,7 @@ def dense_preparation_sources(task=None):
         "target_dense_operand_qualification_submission_1115fo.json",
         "target_dense_operand_qualification_1115fo.json"))
     paths.add(Path(task or TASK) / "target_qwen_timing_replay_cpu_20261119zzdi.json")
-    return sorted(paths)
+    return sorted(execution_source_paths(paths))
 
 
 def source_paths(case="dense", task=None):
@@ -295,7 +382,8 @@ def source_paths(case="dense", task=None):
         evidence = case.evidence(task or TASK)
         require_context_evidence(case, evidence)
         paths = task_module_sources([integration / f"target_{case.family}_fake_work.py"],
-                                    include_operand_pilot=case.attention_deterministic)
+                                    include_operand_pilot=case.attention_deterministic,
+                                    include_cp=case.context_operands is not None)
         paths.update(TARGET.rglob("*.py"))
         paths.update(integration / name for name in (
             "target_timing_cases.py", "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
@@ -312,7 +400,7 @@ def source_paths(case="dense", task=None):
         paths.update(Path(path) for path in qualified["source_sha256"])
         readiness = json.loads(evidence["readiness"].read_text())
         paths.update(Path(path) for path in readiness["source_sha256"])
-        return sorted(paths)
+        return sorted(execution_source_paths(paths))
     if case.family != "dense":
         evidence = case.evidence(task or TASK)
         paths = task_module_sources([integration / "target_qwen_fake_work.py"])
@@ -326,11 +414,12 @@ def source_paths(case="dense", task=None):
         paths.add(Path(business["configuration_report"]))
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
-        return sorted(paths)
+        return sorted(execution_source_paths(paths))
     from prepare_target_dense_timing import read_preparation
     preparation = read_preparation(task or TASK)
-    return sorted(set(dense_preparation_sources(task)) | {Path(task or TASK) / "target_dense_preparation.json"}
-                  | set(map(Path, preparation["source_sha256"])) | set(map(Path, preparation["input_sha256"])))
+    return sorted(execution_source_paths(
+        set(dense_preparation_sources(task)) | {Path(task or TASK) / "target_dense_preparation.json"}
+        | set(map(Path, preparation["source_sha256"])) | set(map(Path, preparation["input_sha256"]))))
 
 
 def verify_hashes(hashes):
@@ -344,14 +433,19 @@ def verify_hashes(hashes):
 
 
 def target_source_drift(frozen, submitted=(), *, immutable=()):
-    """Split a frozen set into the immutable target checkout and harness entries that moved.
+    """Split execution sources into target and harness entries that moved.
 
     A released artifact stays valid only while the target source it observed is unchanged, so
     those digests and any explicit immutable inputs gate consumption. The harness files keep
     evolving; the artifact's content checks establish that it still describes this case, so we
-    report their movement instead of blocking it. ``refrozen`` entries are recorded again
-    by the submission being prepared; ``unobserved`` entries moved without any receipt noting it.
+    report their movement instead of blocking it. Mutable budget admission data is excluded
+    before this comparison. ``refrozen`` entries are recorded again by the submission being
+    prepared; ``unobserved`` entries moved without any receipt noting it.
     """
+    frozen = {str(path): digest for path, digest in frozen.items()
+              if not is_approval_registry(path)}
+    submitted = execution_source_paths(submitted)
+    immutable = {str(path) for path in execution_source_paths(immutable)}
     verdict = verify_hashes(frozen)
     under_target = {path: passed for path, passed in verdict.items()
                     if Path(path).is_relative_to(TARGET) or path in immutable}
@@ -360,6 +454,43 @@ def target_source_drift(frozen, submitted=(), *, immutable=()):
     drift = {"refrozen": sorted(path for path in moved if path in submitted),
              "unobserved": sorted(path for path in moved if path not in submitted)}
     return under_target, drift
+
+
+def require_current_execution_source_closure(frozen, submitted=(), *, immutable=(), label="execution"):
+    """Verify immutable producer pins and the complete current execution closure."""
+    frozen = {str(Path(path).resolve()): digest
+              for path, digest in execution_source_hashes(frozen).items()}
+    require(frozen, f"{label} source manifest is empty")
+    immutable = {str(path) for path in execution_source_paths(immutable)}
+    require(immutable <= frozen.keys(), f"{label} immutable source manifest is incomplete")
+    verdict = verify_hashes(frozen)
+    require(any(Path(path).is_relative_to(TARGET) for path in frozen),
+            f"{label} target source manifest is empty or incomplete")
+    target_paths = {path for path in frozen if Path(path).is_relative_to(TARGET) or path in immutable}
+    require(all(verdict[path] for path in target_paths),
+            f"{label} target or immutable source changed or is incomplete")
+
+    entries = [Path(path) for path in frozen
+               if Path(path).is_relative_to(ROOT) and Path(path).suffix == ".py"]
+    names = {path.name for path in entries}
+    reachable = task_module_sources(entries,
+        include_memory=bool(names & {"memory_pilot.py", "memory_pilot_work.py", "fit_wire_preparation.py"}),
+        include_operand_pilot="operand_pilot_protocol.py" in names,
+        include_cp=bool(names & CP_ONLY_MODULES))
+    missing = {str(path) for path in reachable} - frozen.keys()
+    moved = {path for path, current in verdict.items() if not current and path not in target_paths}
+    target, drift = target_source_drift(frozen, submitted, immutable=immutable)
+    if moved or missing:
+        require(isinstance(submitted, dict),
+                f"{label} source changed without a complete refreeze: {sorted(moved | missing)}")
+        manifest = {str(Path(path).resolve()): digest
+                    for path, digest in execution_source_hashes(submitted).items()}
+        required = frozen.keys() | {str(path) for path in reachable}
+        require(required <= manifest.keys(),
+                f"{label} source changed without a complete refreeze: {sorted(required - manifest.keys())}")
+        require(all(verify_hashes(manifest).values()), f"{label} refrozen source digest is not current")
+        drift = {"refrozen": sorted(moved | missing), "unobserved": []}
+    return target, drift
 
 
 def require_current_capture_sources(frozen):
@@ -383,9 +514,10 @@ def readiness_source_drift(receipt, submitted):
     if "target_source" in receipt:
         require(Path(receipt["target_source"]).resolve() == TARGET,
                 "CPU readiness observed a different target checkout")
-    target, drift = target_source_drift(receipt["source_sha256"], submitted)
-    require(target and all(target.values()),
-            "CPU readiness has missing or changed pinned target sources")
+    target, drift = require_current_execution_source_closure(
+        receipt["source_sha256"],
+        submitted if isinstance(submitted, dict) else {str(path): sha256(path) for path in submitted},
+        label="CPU readiness")
     return drift
 
 
@@ -434,10 +566,53 @@ def check_frozen_native_inputs(case, files, native_owner, native_verified, quali
             "Unbound native business or verifier in qualification release")
 
 
+def require_qualification_release(case, files, owner, report, *, owner_report_path=None, native_business_digest=None):
+    """Require a released historical owner and validate the independently selected report."""
+    selected_report_path = files["qualification"].resolve()
+    historical_report_path = Path(owner.get("qualification_report", "")).resolve()
+    expected_owner_path = (Path(owner_report_path).resolve() if owner_report_path is not None else None)
+    require(isinstance(owner, dict) and isinstance(report, dict),
+            f"{case.name}: invalid qualification release records")
+    require(owner.get("case") == case.name, f"{case.name}: foreign qualification release owner")
+    require(historical_report_path.is_file()
+            and (expected_owner_path is None or historical_report_path == expected_owner_path)
+            and owner.get("qualification_sha256") == sha256(historical_report_path),
+            f"{case.name}: historical qualification report is not bound to its release owner")
+    require(owner.get("freeze_released") is True
+            and type(owner.get("owner_exit_code")) is int
+            and owner["owner_exit_code"] == 0
+            and isinstance(owner.get("terminal"), dict)
+            and owner["terminal"].get("phase") == "Succeeded"
+            and owner.get("source_hashes_unchanged") is True
+            and owner.get("source_release_evidence") is not None
+            and owner.get("image") == IMAGE,
+            f"{case.name}: qualification release is incomplete")
+    ordinary_capture(owner)
+    selected_report = json.loads(selected_report_path.read_text())
+    require(selected_report == report,
+            f"{case.name}: selected qualification report bytes differ from the selected evidence")
+    ordinary_capture(selected_report)
+    released_report = json.loads(historical_report_path.read_text())
+    ordinary_capture(released_report)
+    for candidate, label in ((released_report, "released"), (selected_report, "selected")):
+        require(candidate.get("passed") is True and candidate.get("execution_completed") is True
+                and candidate.get("case") == case.name
+                and candidate.get("ranks") == case.world
+                and candidate.get("steps") == 15
+                and candidate.get("total_rank_steps") == case.world * 15,
+                f"{case.name}: {label} qualification report is incomplete or foreign")
+        if native_business_digest is not None:
+            require(candidate.get("native_business_sha256") == native_business_digest,
+                    f"{case.name}: {label} qualification report binds different native operands")
+
+
+
 def prerequisites(paths, case="dense", task=None):
+    paths = paths if isinstance(paths, dict) else {str(path): sha256(path) for path in paths}
     case = get_case(case)
     if case.configuration is not None:
         files = case.evidence(task or TASK)
+        registered_files = get_case(case.name).evidence(task or TASK)
         require_context_evidence(case, files)
         native_owner = json.loads(files["native_submission"].read_text())
         native = json.loads(files["native_business"].read_text())
@@ -455,16 +630,23 @@ def prerequisites(paths, case="dense", task=None):
                 raise ValueError('CP rank all exchange manifest binding: wrong case or pilot native receipt at formal timing matrix')
             _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
             require_release(case, qualification_owner, sha256(files['qualification']), 'all')
-        for receipt in (native_owner, qualification_owner):
-            if case.dense_te:
-                require(receipt.get("case") == case.name, f"{case.name}: foreign operand release owner")
-                # A terminal owner can otherwise be paired with somebody else's full-window business.
-                ordinary_capture(receipt)
-            require(receipt.get("freeze_released") is True and type(receipt.get("owner_exit_code")) is int
-                    and receipt["owner_exit_code"] == 0
-                    and isinstance(receipt.get("terminal"), dict) and receipt["terminal"].get("phase") == "Succeeded"
-                    and receipt.get("image") == IMAGE,
-                    "Dense overlap prerequisite is not successfully released")
+        require(native_owner.get("freeze_released") is True and type(native_owner.get("owner_exit_code")) is int
+                and native_owner["owner_exit_code"] == 0
+                and isinstance(native_owner.get("terminal"), dict)
+                and native_owner["terminal"].get("phase") == "Succeeded"
+                and native_owner.get("source_hashes_unchanged") is True
+                and native_owner.get("source_release_evidence") is not None
+                and native_owner.get("image") == IMAGE,
+                "Native prerequisite is not successfully released")
+        require(native_owner.get("case") == case.name, f"{case.name}: foreign native operand release owner")
+        ordinary_capture(native_owner)
+        # CP operand qualification may be produced by the separately published
+        # historical CP producer checkout. The selected report remains bound by
+        # bytes and digest; only ordinary cases require the current registry path.
+        owner_report_path = None if case.context_operands else registered_files["qualification"]
+        require_qualification_release(case, files, qualification_owner, qualified,
+                                      owner_report_path=owner_report_path,
+                                      native_business_digest=sha256(files["native_business"]))
         require(native["execution_completed"] and native["qualified_native_operands"]
                 and native["source_hashes_unchanged"] and native["case"] == case.name
                 and native["total_rank_steps"] == case.world * 15
@@ -482,13 +664,14 @@ def prerequisites(paths, case="dense", task=None):
             check_frozen_native_inputs(case, files, native_owner, native_verified, qualification_owner)
             from probe_target_model_constructors import check_qualified_attention
             check_qualified_attention(case, native, qualified, native_owner=native_owner, native_verified=native_verified)
-        qualified_target, qualified_drift = target_source_drift(qualified["source_sha256"], paths)
-        require(all(qualified_target.values()), "Dense overlap qualification target source changed")
+        qualified_target, qualified_drift = require_current_execution_source_closure(
+            qualified["source_sha256"], paths, label="Dense overlap qualification")
         cpu = json.loads(files["cpu_qualification"].read_text())
-        cpu_target, cpu_drift = target_source_drift(cpu["source_sha256"], paths)
+        cpu_target, cpu_drift = require_current_execution_source_closure(
+            cpu["source_sha256"], paths, label="Dense overlap CPU qualification")
         require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
                 and cpu["arguments"] == training_arguments(case, native)
-                and all(cpu_target.values()),
+                and cpu_target and all(cpu_target.values()),
                 "Dense overlap native CPU preparation is incomplete or stale")
         readiness_drift = readiness_source_drift(readiness, paths)
         require(readiness["passed"] and readiness["execution_completed"]
@@ -509,8 +692,8 @@ def prerequisites(paths, case="dense", task=None):
         require(native["deterministic_backward"] is case.deterministic_backward,
                 "Native operand deterministic_backward differs from case registry")
         arguments = training_arguments(case, native)
-        native_target, native_drift = target_source_drift(native_owner["source_sha256"], paths)
-        require(all(native_target.values()), "Frozen native target source changed")
+        native_target, native_drift = require_current_execution_source_closure(
+            native_owner["source_sha256"], paths, label="native operand")
         evidence = {"native_operands_released": True, "native_release_verified": True,
             "qualification_released": True, "cpu_replay_readiness": True, "training_arguments": arguments,
             "native_business_sha256": sha256(files["native_business"]),
@@ -549,22 +732,30 @@ def prerequisites(paths, case="dense", task=None):
         files = case.evidence(task or TASK)
         native = json.loads(files["native_submission"].read_text())
         qualification = json.loads(files["qualification_submission"].read_text())
-        for receipt in (native, qualification):
-            require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
-                    and receipt["terminal"]["phase"] == "Succeeded", "Qwen prerequisite is not successfully released")
-            require(receipt["image"] == IMAGE, "Qwen prerequisite image differs from frozen company digest")
+        require(native.get("freeze_released") is True and native.get("owner_exit_code") == 0
+                and native.get("case") == case.name
+                and native.get("terminal", {}).get("phase") == "Succeeded"
+                and native.get("image") == IMAGE
+                and native.get("source_hashes_unchanged") is True
+                and native.get("source_release_evidence") is not None,
+                "Qwen native prerequisite is not successfully released")
+        ordinary_capture(native)
         business = json.loads(files["native_business"].read_text())
         qualified = json.loads(files["qualification"].read_text())
+        registered_files = get_case(case.name).evidence(task or TASK)
+        require_qualification_release(case, files, qualification, qualified,
+                                      owner_report_path=registered_files["qualification"],
+                                      native_business_digest=sha256(files["native_business"]))
         arguments = training_arguments(case, business)
         require(business["execution_completed"] and business["qualified_native_operands"], "Incomplete native Qwen work")
         require(qualified["passed"] and qualified["execution_completed"] and qualified["case"] == case.name
                 and qualified["ranks"] == case.world and qualified["steps"] == 15
                 and qualified["native_business_sha256"] == sha256(files["native_business"])
                 and qualified["native_directory"] == str(case.native_directory()), "Qwen operands are not source-bound/complete")
-        qualified_target, qualified_drift = target_source_drift(qualified["source_sha256"], paths)
-        require(all(qualified_target.values()), "Qualified Qwen reconstruction target source changed")
-        native_target, native_drift = target_source_drift(native["source_sha256"], paths)
-        require(all(native_target.values()), "Frozen native target source changed")
+        qualified_target, qualified_drift = require_current_execution_source_closure(
+            qualified["source_sha256"], paths, label="qualification")
+        native_target, native_drift = require_current_execution_source_closure(
+            native["source_sha256"], paths, label="native operand")
         require(sha256(business["configuration_report"]) == business["configuration_report_sha256"], "Qwen configuration source changed")
         configuration = json.loads(Path(business["configuration_report"]).read_text())
         accepted = next(row["arguments"] for row in configuration["cases"] if row["case"] == case.name)
@@ -601,8 +792,11 @@ def dense_operand_prerequisites(paths, task=None):
     native_path = ORIGINAL / "target_dense_operand_business_1115fk.json"
     native = json.loads(native_path.read_text())
     for receipt in (prior, qualification_receipt):
+        ordinary_capture(receipt)
         require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
                 and receipt["terminal"]["phase"] == "Succeeded", "Native operands/qualification are not released")
+    ordinary_capture(qualified)
+    ordinary_capture(native)
     require(qualified["passed"] and qualified["execution_completed"]
             and qualified["total_rank_steps"] == 60 and qualified["pipeline_operands"] == 240
             and qualified["native_business_sha256"] == sha256(native_path), "Native qualification is not complete/source-bound")
@@ -673,8 +867,9 @@ def released_native_reference(case, paths, native_marker=None):
             "Replay retry requires the released native timing reference")
     capture_sources = require_current_capture_sources(owner["source_sha256"])
     paths.update(native.values())
-    target, drift = target_source_drift(owner["source_sha256"], paths)
-    require(target and all(target.values()), "Native timing reference target source changed")
+    target, drift = require_current_execution_source_closure(
+        owner["source_sha256"], {str(path): sha256(path) for path in paths},
+        label="native timing reference")
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
     evidence["harness_source_drift"]["native_timing_submission"] = drift
@@ -823,7 +1018,7 @@ def replay_resources(policy, *, include_mounts=False):
     resources = {"gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_mi": 128000, "replicas": 1,
                  "positive_tags": ["H800"], "aggregate_gpu_limit": policy["aggregate_gpu_limit"]}
     if include_mounts:
-        resources["mounts"] = list(registry.CLOUD_MOUNTS)
+        resources["mounts"] = list(phase_m_mounts())
     return resources
 
 
@@ -844,8 +1039,7 @@ def prepare_matrix(case="dense", marker=None, native_marker=None):
     paths, evidence = _matrix_prerequisites(case, source_paths(case), native_marker)
     paths = set(paths) | task_module_sources([Path(__file__).with_name(name) for name in
         ("submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py")])
-    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
-    paths = sorted(paths)
+    paths = sorted(execution_source_paths(paths))
     files = operand_evidence(case)
     native = json.loads(files["native_business"].read_text())
     qualification = json.loads(files["qualification"].read_text())

@@ -10,7 +10,9 @@ import os
 from pathlib import Path
 import subprocess
 
-from prepare_phase_m_allocation_measurement import check_plan, read, ref, timing, utc
+from prepare_phase_m_allocation_measurement import (
+    _sha256_bytes, check_plan, read, ref, timing, utc, write_validation_summary,
+)
 from run_target_dense_timing_matrix import placement, run_commands
 
 
@@ -113,9 +115,25 @@ def run(plan, runner=subprocess.run, observe=placement):
             event("source_recheck", opened, monotonic_ns(), unchanged=report["source_hashes_unchanged"])
             report["finished_at"] = utc()
             save()
-            event("worker_report_complete", _ENTRY_NS, monotonic_ns(), report=ref(report_path),
-                  publication_count=publications, passed=report["passed"],
-                  scope="Through final report publication; final journal append/close and process exit remain in container window")
+            summary = None
+            summary_ref = None
+            journal_prefix_sha256 = None
+            if report["passed"]:
+                try:
+                    journal_prefix_sha256 = _sha256_bytes(journal_path.read_bytes())
+                    summary, summary_ref = write_validation_summary(plan, report, journal_prefix_sha256)
+                except Exception as error:
+                    report.update(passed=False, execution_completed=False,
+                                  validation_summary_error_type=type(error).__name__,
+                                  validation_summary_error=str(error))
+                    save()
+            completion = {"report": ref(report_path), "publication_count": publications,
+                          "passed": report["passed"],
+                          "scope": "Through final report publication; final journal append/close and process exit remain in container window"}
+            if summary is not None:
+                completion.update(summary=summary_ref, summary_sha256=summary["summary_sha256"],
+                                  journal_prefix_sha256=summary["journal_prefix_sha256"])
+            event("worker_report_complete", _ENTRY_NS, monotonic_ns(), **completion)
     return code if report["passed"] else (code or 1)
 
 

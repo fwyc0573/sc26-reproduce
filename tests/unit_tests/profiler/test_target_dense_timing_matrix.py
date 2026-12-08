@@ -677,8 +677,7 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
     monkeypatch.setattr(timing, "TARGET", target)
     source_hashes = {}
     for name in ("native", "cpu", "qualification", "readiness"):
-        # Every real receipt freezes the immutable target checkout alongside the harness that
-        # produced it, and only the target half gates consumption.
+        # Every real receipt freezes both the immutable target and the producing harness.
         sources = (target / f"{name}.py", task / f"{name}.py")
         for source in sources:
             source.write_text(f"# {name} {source.parent.name}\n")
@@ -698,11 +697,15 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
                 "members": bucket["group_ranks"], "ddp_bucket_metadata": bucket})
     docs = {
         "native_business": business,
-        "native_submission": {"freeze_released": True, "owner_exit_code": 0,
+        "native_submission": {"case": case.name, "freeze_released": True, "owner_exit_code": 0,
+            "source_hashes_unchanged": True,
+            "source_release_evidence": {"fixture": "qwen-overlap"},
             "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE,
             "source_sha256": source_hashes["native"],
             "command": ["/bin/bash", "-c", "exec native"]},
-        "qualification_submission": {"freeze_released": True, "owner_exit_code": 0,
+        "qualification_submission": {"case": case.name, "freeze_released": True, "owner_exit_code": 0,
+            "source_hashes_unchanged": True,
+            "source_release_evidence": {"fixture": "qwen-overlap"},
             "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE},
         "qualification": {"passed": True, "execution_completed": True, "case": case.name,
             "ranks": case.world, "steps": 15, "total_rank_steps": case.world * 15,
@@ -723,7 +726,13 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
         files["native_business"].write_text(json.dumps(docs["native_business"]))
         docs["qualification"]["native_business_sha256"] = timing.sha256(files["native_business"])
         docs["native_verified"]["business_sha256"] = timing.sha256(files["native_business"])
+        files["qualification"].write_text(json.dumps(docs["qualification"]))
+        docs["qualification_submission"].update(
+            qualification_report=str(files["qualification"].resolve()),
+            qualification_sha256=timing.sha256(files["qualification"]))
         for key, value in docs.items():
+            if key == "qualification":
+                continue
             files[key].write_text(json.dumps(value))
 
     save()
@@ -808,15 +817,16 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         modules.timing.prerequisites([], case)
 
 
-def test_overlap_prerequisites_report_a_moved_harness_source_without_refusing_it(
+def test_overlap_prerequisites_require_a_complete_refreeze_for_moved_harness_source(
         modules, monkeypatch, tmp_path):
     case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
     moved = next(path for path in docs["readiness"]["source_sha256"]
                  if not Path(path).is_relative_to(modules.timing.TARGET))
     Path(moved).write_text("# moved\n")
-    drift = modules.timing.prerequisites([], case)["harness_source_drift"]["readiness"]
-    assert drift == {"refrozen": [], "unobserved": [moved]}
-    drift = modules.timing.prerequisites([Path(moved)], case)["harness_source_drift"]["readiness"]
+    with pytest.raises(ValueError, match="complete refreeze"):
+        modules.timing.prerequisites([], case)
+    paths = set().union(*(doc.get("source_sha256", {}) for doc in docs.values()))
+    drift = modules.timing.prerequisites(paths, case)["harness_source_drift"]["readiness"]
     assert drift == {"refrozen": [moved], "unobserved": []}
 
 
@@ -955,12 +965,15 @@ def strict_reports(modules, case, rank):
 
 
 def serialized_unit(command, excluded):
-    from target_timing_cases import CLOUD_MOUNTS, IMAGE
+    from target_timing_cases import IMAGE
+    import target_dense_timing_matrix as timing
     return {"replicas": 1, "positiveTags": ["H800"], "template": {"spec": {
-        "containers": [{"image": IMAGE, "mounts": list(CLOUD_MOUNTS),
+        "containers": [{"image": IMAGE, "mounts": list(timing.phase_m_mounts()),
             "resources": {"limits": {"cpu": 8, "nvidia.com/gpu": 1, "memory": "128000Mi"}}}],
         "affinity": {"nodeAffinity": {"requiredDuringSchedulingIgnoredDuringExecution": {"nodeSelectorTerms": [
-            {"matchFields": [dict(key="metadata.name", operator="NotIn", values=[node]) for node in excluded]}]}}}}}}
+            {"matchFields": [dict(key="metadata.name", operator="NotIn", values=[node]) for node in excluded]}]}}}},
+        "metadata": {"annotations": {"mount.brainpp.cn/juicefs": ";".join(
+            mount.removeprefix("juicefs+") for mount in timing.phase_m_mounts())}}}}
 
 
 @pytest.fixture
@@ -1157,6 +1170,147 @@ def test_replay_plan_binds_admission_validator_but_not_approval_registry(replay,
     plan = replay.timing.prepare_matrix(replay.case, "admission-source-binding")
     assert str(admission) in plan["source_sha256"]
     assert str(approval_table) not in plan["source_sha256"]
+
+
+@pytest.mark.parametrize("entry_name", (
+    "target_dense_timing_matrix.py",
+    "target_dense_fake_work.py",
+    "target_qwen_fake_work.py",
+    "capture_target_native.py",
+    "probe_target_capture.py",
+    "probe_target_model_constructors.py",
+    "prepare_target_dense_overlap_timing_cpu.py",
+    "prepare_target_overlap_cpu.py",
+    "probe_target_qwen_parallel_replay.py",
+    "probe_target_qwen_overlap_replay.py",
+    "build_active_compute_trace.py",
+    "analyze_nsys_launches.py",
+))
+def test_actual_entrypoint_closure_contains_path_loaded_capture_dependencies(modules, entry_name):
+    sources = modules.timing.task_module_sources([INTEGRATION / entry_name])
+    profiler = modules.timing.ROOT / "megatron/profiler"
+    if entry_name == "target_dense_timing_matrix.py":
+        assert modules.timing.TRACE_PARSER in sources
+    elif entry_name in {"build_active_compute_trace.py", "analyze_nsys_launches.py"}:
+        # These entrypoints convert or analyze completed traces and do not load
+        # the capture runtime. Their closure must not claim capture ownership.
+        assert profiler / "core020_capture.py" not in sources
+        assert profiler / "cp_primitives.py" not in sources
+    else:
+        assert profiler / "core020_capture.py" in sources
+        assert profiler / "cp_primitives.py" in sources
+    if entry_name == "prepare_target_overlap_cpu.py":
+        assert INTEGRATION / "capture_target_native.py" in sources
+
+
+def test_source_collector_fails_closed_for_missing_dynamic_module(modules, monkeypatch):
+    monkeypatch.setitem(modules.timing.DYNAMIC_SOURCE_PATHS, "core020_capture.py",
+                        ("megatron/profiler/missing_dynamic_capture_dependency.py",))
+    with pytest.raises(ValueError, match=r"Missing regular file.*missing_dynamic_capture_dependency"):
+        modules.timing.task_module_sources([INTEGRATION / "probe_target_capture.py"])
+
+
+def test_source_collector_and_drift_ignore_all_approval_registries(modules, tmp_path):
+    approval_tables = modules.timing.APPROVAL_REGISTRIES
+    source = tmp_path / "runner.py"
+    source.write_text("value = 1\n")
+
+    collected = modules.timing.execution_source_paths([*approval_tables, source])
+    assert collected == {source.resolve()}
+    assert modules.timing.execution_source_hashes({str(path): "0" * 64 for path in approval_tables}) == {}
+    for approval_table in approval_tables:
+        assert modules.timing.task_module_sources([approval_table]) == set()
+
+    under_target, drift = modules.timing.target_source_drift(
+        {str(path): "0" * 64 for path in approval_tables},
+        submitted=approval_tables, immutable=approval_tables)
+    assert under_target == {}
+    assert drift == {"refrozen": [], "unobserved": []}
+
+
+@pytest.fixture
+def source_closure(modules, tmp_path, monkeypatch):
+    harness = tmp_path / "runner.py"
+    dependency = tmp_path / "dynamic.py"
+    target = tmp_path / "target" / "entry.py"
+    target.parent.mkdir()
+    harness.write_text("value = 1\n")
+    dependency.write_text("value = 2\n")
+    target.write_text("value = 3\n")
+    monkeypatch.setattr(modules.timing, "ROOT", tmp_path)
+    monkeypatch.setattr(modules.timing, "TARGET", target.parent)
+    reachable = {harness}
+    monkeypatch.setattr(modules.timing, "task_module_sources", lambda entries, **kw: reachable)
+    pins = {str(path): modules.timing.sha256(path) for path in (harness, target)}
+    return SimpleNamespace(timing=modules.timing, harness=harness, dependency=dependency,
+                           target=target, reachable=reachable, pins=pins)
+
+
+def test_execution_source_closure_refuses_empty_manifest(source_closure):
+    with pytest.raises(ValueError, match="manifest is empty"):
+        source_closure.timing.require_current_execution_source_closure({})
+
+
+def test_execution_source_closure_refuses_manifest_without_target(source_closure):
+    f = source_closure
+    with pytest.raises(ValueError, match="target source manifest is empty"):
+        f.timing.require_current_execution_source_closure({str(f.harness): f.pins[str(f.harness)]})
+
+
+@pytest.mark.parametrize("kind", ["target", "immutable"])
+def test_execution_source_closure_refuses_immutable_drift_even_with_refreeze(source_closure, kind):
+    f = source_closure
+    path = f.target if kind == "target" else f.harness
+    path.write_text("value = 4\n")
+    manifest = {name: f.timing.sha256(name) for name in f.pins}
+    with pytest.raises(ValueError, match="target or immutable"):
+        f.timing.require_current_execution_source_closure(f.pins, manifest,
+            immutable=[f.harness] if kind == "immutable" else [])
+
+
+def test_execution_source_closure_refuses_unpinned_immutable_source(source_closure):
+    f = source_closure
+    with pytest.raises(ValueError, match="immutable source manifest is incomplete"):
+        f.timing.require_current_execution_source_closure(f.pins, immutable=[f.dependency])
+
+
+@pytest.mark.parametrize("submitted", ["absent", "paths", "partial", "stale"])
+def test_execution_source_closure_refuses_incomplete_harness_refreeze(source_closure, submitted):
+    f = source_closure
+    f.harness.write_text("value = 4\n")
+    candidate = {"absent": (), "paths": list(f.pins),
+                 "partial": {str(f.harness): f.timing.sha256(f.harness)}, "stale": f.pins}[submitted]
+    with pytest.raises(ValueError, match="complete refreeze|digest is not current"):
+        f.timing.require_current_execution_source_closure(f.pins, candidate)
+
+
+def test_execution_source_closure_accepts_complete_current_refreeze(source_closure):
+    f = source_closure
+    f.harness.write_text("value = 4\n")
+    manifest = {name: f.timing.sha256(name) for name in f.pins}
+    target, drift = f.timing.require_current_execution_source_closure(f.pins, manifest)
+    assert target == {str(f.target): True}
+    assert drift == {"refrozen": [str(f.harness)], "unobserved": []}
+
+
+@pytest.mark.parametrize("refreeze", [False, True])
+def test_execution_source_closure_detects_new_reachable_dependency(source_closure, refreeze):
+    f = source_closure
+    f.reachable.add(f.dependency)
+    candidate = dict(f.pins)
+    if refreeze:
+        candidate[str(f.dependency)] = f.timing.sha256(f.dependency)
+        _, drift = f.timing.require_current_execution_source_closure(f.pins, candidate)
+        assert drift == {"refrozen": [str(f.dependency)], "unobserved": []}
+    else:
+        with pytest.raises(ValueError, match="complete refreeze"):
+            f.timing.require_current_execution_source_closure(f.pins, candidate)
+
+
+def test_execution_source_closure_accepts_unchanged_manifest_without_refreeze(source_closure):
+    f = source_closure
+    _, drift = f.timing.require_current_execution_source_closure(f.pins)
+    assert drift == {"refrozen": [], "unobserved": []}
 
 
 @pytest.mark.parametrize("fault", ["missing", "rank", "matrix", "runtime", "alias", "audit", "stopped"])

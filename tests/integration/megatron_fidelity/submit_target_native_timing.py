@@ -20,10 +20,10 @@ from submit_target_dense_timing_matrix import (
     inspect_job, require_admission, serialize_job,
 )
 import target_dense_timing_matrix as timing
-from target_timing_cases import CLOUD_MOUNTS, CASES, IMAGE, get_case, socket_path, training_arguments, worker_recipe
+from target_timing_cases import CASES, IMAGE, get_case, socket_path, training_arguments, worker_recipe
 
 
-MOUNTS = list(CLOUD_MOUNTS)
+MOUNTS = list(timing.phase_m_mounts())
 
 
 def native_commands(case, business, cloud):
@@ -73,9 +73,7 @@ def prepare_plan(case, marker, task=None, *, prerequisite_records=None):
         Path(__file__).with_name("run_target_native_timing.py"),
         Path(__file__).with_name("capture_target_native_timing.py"),
     ]))
-    paths = set(paths)
-    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
-    paths = sorted(paths)
+    paths = sorted(timing.execution_source_paths(paths))
     timing.verify_readable(paths)
     plan = {"case": case.name, "marker": marker, "image": IMAGE, "gpu": case.world,
         "cpu": 8 * case.world, "memory_gb": 256, "mounts": MOUNTS, "cloud_directory": str(cloud),
@@ -114,6 +112,10 @@ def prepare_plan(case, marker, task=None, *, prerequisite_records=None):
 
 
 def release_native(client, receipt, owner_exit_code, reader=inspect_job):
+    receipt["freeze_released"] = False
+    receipt.pop("source_release_evidence", None)
+    receipt.pop("source_release_checked_at", None)
+    receipt.pop("release_error", None)
     evidence = verify_release(client, receipt, owner_exit_code, reader)
     job, _ = reader(client, receipt["name"], replicas=True)
     payload = job["spec"]["taskSpecs"]["default"]
@@ -147,8 +149,9 @@ def release_native(client, receipt, owner_exit_code, reader=inspect_job):
                 "Existing native verification differs from current business")
         else:
             timing.write_json(receipt["verified_path"], verified, exclusive=True)
-    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
-        source_release_checked_at=datetime.now(timezone.utc).isoformat())
+    if owner_exit_code == 0:
+        receipt.update(freeze_released=True, owner_exit_code=owner_exit_code, source_release_evidence=evidence,
+            source_release_checked_at=datetime.now(timezone.utc).isoformat())
     return evidence
 
 
@@ -200,7 +203,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
             matrix=plan["plan_path"], matrix_sha256=timing.sha256(plan["plan_path"]), gpu_admission=audit,
             staged_budget_reservation=staged_reservation, excluded_nodes=audit["excluded_nodes"], workers=1,
             expected_nfs=f"{socket.gethostbyname(socket.gethostname())}:/data/ycfeng:/data/ycfeng", freeze_released=False,
-            gpu=0, reservation=True)
+            gpu=plan["gpu"], reservation=True)
         timing.write_json(plan["receipt_path"], receipt, exclusive=True)
     original_wait = workers_type.wait
 
@@ -230,6 +233,9 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
             os.environ["EXP_ID"] = previous_exp
         receipt["owner_exit_code"] = owner_exit_code
         receipt["source_hashes_unchanged"] = all(timing.verify_hashes(receipt["source_sha256"]).values())
+        receipt["freeze_released"] = False
+        receipt.pop("source_release_evidence", None)
+        receipt.pop("source_release_checked_at", None)
         if "name" in receipt:
             try:
                 job, replicas = reader(client, receipt["name"], replicas=True)
@@ -239,6 +245,8 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                 release(client, receipt, owner_exit_code, reader)
             except Exception as failure:
                 receipt["release_error"] = {"type": type(failure).__name__, "message": str(failure)}
+        elif not receipt.get("release_error"):
+            receipt["release_error"] = {"type": "RuntimeError", "message": "Native owner name was not recorded"}
         timing.write_json(plan["receipt_path"], receipt)
     timing.require(owner_exit_code == 0 and receipt["freeze_released"], "Native owner/release failed; inspect receipt")
     return {"job_created": True, "receipt": plan["receipt_path"], "name": receipt["name"], "freeze_released": True}
@@ -259,7 +267,15 @@ def main():
         case = get_case(options.case)
         path = timing.TASK / f"{case.prefix}_native_timing_submission_{options.marker}.json"
         receipt = json.loads(path.read_text())
-        result = release_native(get_rjob_client(), receipt, options.release_owner_exit_code)
+        try:
+            result = release_native(get_rjob_client(), receipt, options.release_owner_exit_code)
+        except Exception as error:
+            receipt["freeze_released"] = False
+            receipt.pop("source_release_evidence", None)
+            receipt.pop("source_release_checked_at", None)
+            receipt["release_error"] = {"type": type(error).__name__, "message": str(error)}
+            timing.write_json(path, receipt)
+            raise
         timing.write_json(path, receipt)
     else:
         plan = prepare_plan(options.case, options.marker, prerequisite_records=options.prerequisite_records)

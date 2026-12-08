@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import IMAGE, CLOUD_MOUNTS, worker_recipe
+from target_timing_cases import IMAGE, worker_recipe
 from target_timing_release import ref, utc
 
 
@@ -32,8 +32,7 @@ def preparation_sources(task):
     simulator = timing.ROOT / "megatron-sim-engine"
     paths.update(path for suffix in ("*.json", "*.yaml", "*.yml", "*.csv") for path in simulator.rglob(suffix)
                  if not {"tests", "examples", ".git", "__pycache__"}.intersection(path.relative_to(simulator).parts))
-    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
-    return sorted(paths)
+    return sorted(timing.execution_source_paths(paths))
 
 
 def require_dataloader_flags():
@@ -61,7 +60,7 @@ def prepare_plan(marker, rank, task=None):
     plan = {"format": FORMAT, "case": "dense", "marker": marker, "rank": rank,
         "purpose": "capture-and-simulator-preparation", "formal_accuracy_passed": False,
         "image": IMAGE, "gpu": 1, "cpu": policy["runtime"]["cpu"], "memory_gb": 128,
-        "mounts": list(CLOUD_MOUNTS), "cloud_directory": str(cloud),
+        "mounts": list(timing.phase_m_mounts()), "cloud_directory": str(cloud),
         "resource_stage": "operand_diagnostic", "resource_allocation_id": f"rank{rank}",
         "protocol": protocol(), "configuration_matching": evidence,
         "commands": capture_commands(cloud, rank), "source_sha256": {str(path): timing.sha256(path) for path in paths},
@@ -107,6 +106,7 @@ def capture_artifacts(plan, report):
 
 
 def release_fit(client, receipt, owner_exit_code, reader):
+    receipt["freeze_released"] = False
     from release_target_dense_timing_matrix import verify_release
 
     evidence = verify_release(client, receipt, owner_exit_code, reader)
@@ -118,8 +118,9 @@ def release_fit(client, receipt, owner_exit_code, reader):
         timing.require(all(timing.verify_hashes(capture_artifacts(plan, report)).values()),
                        "Dense fit artifacts changed before release")
         receipt["business_sha256"] = timing.sha256(receipt["local_report"])
-    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code,
-                   source_release_evidence=evidence, source_release_checked_at=utc())
+    if owner_exit_code == 0:
+        receipt.update(freeze_released=True, owner_exit_code=owner_exit_code,
+                       source_release_evidence=evidence, source_release_checked_at=utc())
     return evidence
 
 

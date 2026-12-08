@@ -25,21 +25,52 @@ def modules(monkeypatch):
         ("qualification_submit", "submit_target_dense_overlap_qualification"),
         ("native", "submit_target_native_timing"), ("reductions", "dense_reduction_replay"))})
     monkeypatch.setattr(result.timing, "verify_readable", lambda paths: None)
-    # The local release pins the same native recipe, target and runtime.
-    monkeypatch.setattr(result.submit, 'RECIPE_RECEIPT', result.cases.get_case('dense_te_cp1').evidence()['native_submission'])
-    monkeypatch.setattr(result.submit, 'worktree_roots', lambda: [ROOT])
     return result
 
 
-def archived_cpu_producer(modules, monkeypatch, receipt):
-    # Interpret the archived path as an identity without accessing that checkout.
-    suffix = '/tests/integration/megatron_fidelity/capture_target_native.py'
-    producer, = (Path(p.removesuffix(suffix)) for p in receipt['source_sha256'] if p.endswith(suffix))
-    monkeypatch.setattr(modules.submit, 'worktree_roots', lambda: [producer])
+def synthetic_native_recipe(modules, case, tmp_path, monkeypatch):
+    """Create a private historical producer and native recipe receipt for CPU admission tests."""
+    producer = tmp_path / "historical-producer"
+    for source in modules.submit.rank_sources(ROOT, modules.timing.TARGET, case):
+        if source.is_relative_to(ROOT):
+            destination = producer / source.relative_to(ROOT)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(source.read_bytes())
+    for source in (case.configuration, INTEGRATION / "prepare_target_overlap_cpu.py",
+                   INTEGRATION / "target_timing_cases.py"):
+        destination = producer / source.relative_to(ROOT)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(source.read_bytes())
+
+    target_sources = {str(path): modules.timing.sha256(path)
+                      for path in modules.timing.TARGET.rglob("*.py")}
+    extensions = list((modules.timing.TARGET / "megatron/core/datasets").glob("helpers_cpp*.so"))
+    assert len(extensions) == 1
+    target_sources[str(extensions[0])] = modules.timing.sha256(extensions[0])
+    receipt = {
+        "case": case.name,
+        "target_commit": modules.submit.TARGET_COMMIT,
+        "target_source": str(modules.timing.TARGET),
+        "image": modules.cases.IMAGE,
+        "freeze_released": True,
+        "owner_exit_code": 0,
+        "source_hashes_unchanged": True,
+        "terminal": {"phase": "Succeeded"},
+        "source_sha256": target_sources,
+        "command": ["/bin/bash", "-c", "set -euo pipefail\numask 022\nexport TRITON_LIBCUDA_PATH=/usr/local/cuda/lib64\n"
+                    + ("export CUDA_DEVICE_MAX_CONNECTIONS=1\n" if case.cp > 1 else "")
+                    + "exec native"],
+    }
+    receipt_path = tmp_path / "native_recipe_submission.json"
+    receipt_path.write_text(json.dumps(receipt))
+    monkeypatch.setattr(modules.submit, "RECIPE_RECEIPT", receipt_path)
+    monkeypatch.setattr(modules.submit, "worktree_roots", lambda: [producer])
+    return producer
 
 
-def qualification(modules, case, tmp_path):
+def qualification(modules, case, tmp_path, monkeypatch):
     case = modules.cases.get_case(case)
+    producer = synthetic_native_recipe(modules, case, tmp_path, monkeypatch)
     config = {"world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
         "global_batch_size": case.global_batch, "overlap_grad_reduce": True, "ddp_bucket_size": case.bucket_size}
     arguments = modules.cases.training_arguments(case, None)
@@ -47,17 +78,22 @@ def qualification(modules, case, tmp_path):
     pinned = json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256']
     target = {k: v for k, v in pinned.items() if Path(k).is_relative_to(modules.timing.TARGET)}
     sources = {str(path): modules.timing.sha256(path)
-               for path in modules.submit.rank_sources(ROOT, modules.timing.TARGET, case)}
+               for path in modules.submit.rank_sources(producer, modules.timing.TARGET, case)}
     sources.update({k: v for k, v in target.items() if k.endswith('.so')})
-    aggregate = {**target, **sources, **{str(p): modules.timing.sha256(p) for p in
-                 (case.configuration, INTEGRATION / 'prepare_target_overlap_cpu.py', INTEGRATION / 'target_timing_cases.py')}}
+    aggregate = {**target, **sources, **{str(producer / p.relative_to(ROOT)): modules.timing.sha256(producer / p.relative_to(ROOT))
+                 for p in (case.configuration, INTEGRATION / 'prepare_target_overlap_cpu.py', INTEGRATION / 'target_timing_cases.py')}}
+    if case.overlap_grad_reduce:
+        rank_fields = {"overlap_configuration": config}
+    else:
+        from probe_target_model_constructors import expected_control
+        rank_fields = {"case": case.name, "resolved_configuration": expected_control(case)}
     path = tmp_path / "cpu.json"
     path.write_text(json.dumps({"passed": True, "execution_completed": True, "case": case.name,
         "world_size": case.world, "target_commit": modules.submit.TARGET_COMMIT,
         "target_source": str(modules.timing.TARGET), "bucket_size": case.bucket_size,
         "native_deterministic_backward": case.deterministic_backward, "arguments": arguments,
         "prepared_ranks": [{"rank": rank, "execution_completed": True, "arguments": arguments,
-            "microbatches": case.microbatches, "overlap_configuration": config, "source_sha256": sources}
+            "microbatches": case.microbatches, **rank_fields, "source_sha256": sources}
             for rank in range(case.world)], "source_sha256": aggregate}))
     return path
 
@@ -99,8 +135,8 @@ def reader(client, name, replicas=False):
 
 
 @pytest.mark.parametrize("name,world", [("dense_overlap", 4), ("expert_replicas_overlap", 8)])
-def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(modules, tmp_path, name, world):
-    path = qualification(modules, name, tmp_path)
+def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(modules, tmp_path, monkeypatch, name, world):
+    path = qualification(modules, name, tmp_path, monkeypatch)
     plan = modules.submit.prepare_plan(name, path, tmp_path)
     admission = INTEGRATION / "target_timing_admission.py"
     approval_table = INTEGRATION / "target_timing_resource_approvals.py"
@@ -132,14 +168,18 @@ def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(module
     assert "active-node" in json.dumps(payload["template"]["spec"]["affinity"])
     assert not Path(plan["plan_path"]).exists() and not Path(plan["receipt_path"]).exists()
     if world == 8:
+        # The production registry points at released task records; this unit fixture owns no
+        # staged budget, so isolate the admission lookup and assert the intended fail-closed path.
+        import target_timing_admission as admission
+        monkeypatch.setattr(admission, "_registered_budgets", lambda task: [])
         with pytest.raises(ValueError, match="No unique registered staged budget"):
             modules.native.execute(plan, False, Resources, Job, Task, Workers, forbidden, None, reader,
                 worker_entry="run_target_overlap_operands.py", release=modules.submit.release_operands)
 
 
 @pytest.mark.parametrize("change", ["rank", "arguments", "source", "bucket"])
-def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, change):
-    path = qualification(modules, "dense_overlap", tmp_path)
+def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, monkeypatch, change):
+    path = qualification(modules, "dense_overlap", tmp_path, monkeypatch)
     value = json.loads(path.read_text())
     if change == "rank":
         value["prepared_ranks"].pop()
@@ -157,9 +197,8 @@ def test_plan_refuses_incomplete_or_changed_admission(modules, tmp_path, change)
 @pytest.mark.parametrize('change', ['empty', 'target file', 'preparation', 'rank empty', 'rank file', 'digest'])
 def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change, monkeypatch):
     case = modules.cases.get_case('dense_te_cp2')
-    path = modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json'
+    path = qualification(modules, case, tmp_path, monkeypatch)
     receipt = json.loads(path.read_text())
-    archived_cpu_producer(modules, monkeypatch, receipt)
     aggregate = receipt['source_sha256']
     rank = receipt['prepared_ranks'][2]['source_sha256']
     if change == 'empty':
@@ -184,12 +223,10 @@ def test_cp_plan_refuses_incomplete_cpu_manifests(modules, tmp_path, change, mon
 
 
 @pytest.mark.parametrize('name', ['dense_overlap', 'expert_replicas_overlap', 'dense_te_cp1', 'dense_te_cp2'])
-def test_published_cpu_source_inventories(modules, name, monkeypatch):
+def test_published_cpu_source_inventories(modules, name, tmp_path, monkeypatch):
     case = modules.cases.get_case(name)
-    path = (case.evidence()['cpu_qualification'] if case.cp == 1 else
-            modules.timing.TASK / f'{case.prefix}_exchange_cpu_{case.native_marker}.json')
+    path = qualification(modules, case, tmp_path, monkeypatch)
     receipt = json.loads(path.read_text())
-    archived_cpu_producer(modules, monkeypatch, receipt)
     modules.submit.validate_cpu_manifest(case, receipt,
         json.loads(modules.submit.RECIPE_RECEIPT.read_text())['source_sha256'])
 
@@ -224,21 +261,21 @@ def test_overlap_off_registry_and_commands_are_byte_identical_to_head(modules):
         sys.modules.pop(spec.name, None)
 
 
-def test_pinned_native_layout_and_audit_probe(tmp_path):
+def test_pinned_native_layout_and_audit_probe(modules, tmp_path):
     import os
     import subprocess
     environment = dict(os.environ, CUDA_VISIBLE_DEVICES="", PYTHONDONTWRITEBYTECODE="1")
     completed = subprocess.run(["/data/ycfeng/envs/megatron-core020-cu130/bin/python", "-B",
         str(INTEGRATION / "probe_target_overlap_operands.py"), "--target-source",
-        "/data/ycfeng/tmp/megatron-target-685fb8b", "--output-directory", str(tmp_path / "native")],
+        str(modules.timing.TARGET), "--output-directory", str(tmp_path / "native")],
         env=environment, text=True, capture_output=True)
     assert completed.returncode == 0, completed.stdout + completed.stderr
     assert "TARGET_OVERLAP_OPERANDS_CPU_PASS" in completed.stdout
 
 
 @pytest.mark.parametrize("name", ["dense_overlap", "expert_replicas_overlap"])
-def test_operand_release_checks_terminal_source_and_published_native_layout(modules, tmp_path, name):
-    plan = modules.submit.prepare_plan(name, qualification(modules, name, tmp_path), tmp_path)
+def test_operand_release_checks_terminal_source_and_published_native_layout(modules, tmp_path, monkeypatch, name):
+    plan = modules.submit.prepare_plan(name, qualification(modules, name, tmp_path, monkeypatch), tmp_path)
     Path(plan["plan_path"]).write_text(json.dumps(plan))
     case = modules.cases.get_case(name)
     ranks = []
@@ -272,7 +309,7 @@ def test_operand_release_checks_terminal_source_and_published_native_layout(modu
     with pytest.raises(ValueError, match="changed"):
         modules.submit.release_operands(None, receipt, 0, terminal_reader)
     job["status"]["phase"] = "Running"
-    with pytest.raises(ValueError, match="terminal phases"):
+    with pytest.raises(ValueError, match="Owner job did not succeed"):
         modules.submit.release_operands(None, receipt, 0, terminal_reader)
 
 
@@ -343,7 +380,7 @@ def test_marked_recorder_and_child_freeze_runtime(modules, tmp_path, monkeypatch
     c10d = pkg / 'torch/distributed/distributed_c10d.py'
     extension, = (pkg / 'transformer_engine/wheel_lib').glob('transformer_engine_torch*.so')
     expected = {str(p): timing.sha256(p) for p in (c10d, extension.resolve())}
-    q = qualification(modules, base, tmp_path)
+    q = qualification(modules, base, tmp_path, monkeypatch)
     prepared = json.loads(q.read_bytes())
     for row in prepared['prepared_ranks']:
         row.update(case=base.name, resolved_configuration=expected_control(base))
@@ -359,8 +396,8 @@ def test_marked_recorder_and_child_freeze_runtime(modules, tmp_path, monkeypatch
     recorder = modules.submit.prepare_plan(base, q, tmp_path, pilot_steps=2, memory_marker=case.memory_marker)
     assert expected.items() <= recorder['source_sha256'].items()
     timing.write_json(e['native_submission'], dict(recorder, command=['sh', '-c', recorder['recipe']]))
-    timing.write_json(e['qualification_submission'], dict(**operand_identity(case), qualification_sha256=timing.sha256(q),
-                      freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded')))
+    timing.write_json(e['qualification_submission'], dict(**operand_identity(case), qualification_report=str(q),
+                      qualification_sha256=timing.sha256(q), freeze_released=True, owner_exit_code=0, terminal=dict(phase='Succeeded')))
     monkeypatch.setattr(type(case), 'evidence', lambda self: e)
     monkeypatch.setattr(timing, 'TASK', tmp_path)
     class PlanBuilt(Exception):
@@ -390,7 +427,7 @@ def test_deterministic_worker_recipes_and_allocations(modules, tmp_path, monkeyp
     from probe_target_model_constructors import expected_control
     base = modules.cases.get_case(f'dense_te_cp{cp}_s4096_pp4_det')
     window, timing = base.operand_window(2), modules.timing
-    cpu = qualification(modules, base, tmp_path)
+    cpu = qualification(modules, base, tmp_path, monkeypatch)
     args = json.loads(cpu.read_bytes())
     for r in args['prepared_ranks']:
         r.update(case=base.name, resolved_configuration=expected_control(base))
@@ -426,7 +463,8 @@ def test_deterministic_worker_recipes_and_allocations(modules, tmp_path, monkeyp
     qual = modules.qualification_submit.prepare_plan(base, tmp_path, pilot_steps=2)
     check(qual, [0, 16, 64])
     assert qual['command'][qual['command'].index('--case')+1] == base.name
-    timing.write_json(e['qualification_submission'], released | dict(case=base.name, pilot_steps=2, qualification_sha256=timing.sha256(cpu)))
+    timing.write_json(e['qualification_submission'], released | dict(case=base.name, pilot_steps=2,
+            qualification_report=str(cpu), qualification_sha256=timing.sha256(cpu)))
     monkeypatch.setattr(type(window), 'evidence', lambda self: e)
     monkeypatch.setattr(timing, 'TASK', tmp_path)
     class Planned(Exception): pass

@@ -3,19 +3,25 @@
 import argparse
 from copy import deepcopy
 from dataclasses import dataclass
+import hashlib
 import json
 from pathlib import Path
+import re
 import shlex
 
 import target_dense_timing_matrix as timing
-from target_timing_cases import CLOUD_MOUNTS, IMAGE, TimingCase, get_case, worker_recipe
-from target_timing_release import attempt_rows, check_placement, ref, strict_verdict, utc
+from target_timing_cases import IMAGE, TimingCase, get_case, worker_recipe
+from target_timing_release import (
+    attempt_rows, check_audit_window, check_placement, ref, strict_content, strict_verdict, utc,
+)
 
 
 FORMAT = "phase-m-allocation-measurement-v1"
 CASES = ("dense", "expert_replicas", "tensor_parallel", "dense_overlap", "expert_replicas_overlap")
 UNITS = ("strict", "rep0", "rep1", "rep2")
 PERSONAL_CLOUD = Path("/mnt/codesign-exp/ycfeng")
+# ResourceConfig.__iter__ requires this tenant mount before yielding its task.
+MOUNTS = list(timing.phase_m_mounts())
 
 
 @dataclass(frozen=True)
@@ -57,7 +63,7 @@ def operand_sources(case, root, files):
                    "Qualification is incomplete or belongs to different native work")
     if case.family != "dense" or case.configuration is not None:
         timing.require(qualified.get("case") == case.name, "Qualification belongs to another case")
-    pins = qualified.get("source_sha256", {})
+    pins = timing.execution_source_hashes(qualified.get("source_sha256", {}))
     stale = [path for path, passed in timing.verify_hashes(pins).items() if not passed]
     timing.require(pins and not stale, "Qualification source pins are missing or stale: " + ", ".join(stale))
     names = {"qualify_target_dense_operands.py"}
@@ -96,6 +102,10 @@ def operand_sources(case, root, files):
             timing.require(owner.get("freeze_released") is True and owner.get("owner_exit_code") == 0
                            and owner.get("terminal", {}).get("phase") == "Succeeded",
                            "Dense original native/qualification owner is not released")
+        timing.require_qualification_release(
+            case, files, docs["qualification_submission"], qualified,
+            owner_report_path=get_case(case.name).evidence(root)["qualification"],
+            native_business_digest=timing.sha256(files["native_business"]))
         native_target, native_drift = timing.target_source_drift(docs["native_submission"]["source_sha256"], paths)
         timing.require(native_target and all(native_target.values()), "Frozen native target source changed")
         timing.training_arguments(case, native)
@@ -144,7 +154,7 @@ def prepare_plan(case_name, marker, rank, unit, *, qualification_report, prerequ
     paths, evidence, docs, native_directory = operand_sources(case, root, files)
     paths.update(timing.task_module_sources([Path(__file__), Path(__file__).with_name("run_phase_m_allocation_measurement.py"),
                                            Path(__file__).with_name(f"target_{case.family}_fake_work.py")]))
-    paths.discard(Path(__file__).with_name("target_timing_resource_approvals.py").resolve())
+    paths = timing.execution_source_paths(paths)
     timing.verify_readable(paths)
     runtime_policy, _ = timing.registered_policy(timing.registry.ACTIVE_POLICY)
     temporary = f"/workspace/tmp/pm-{marker}-r{rank}-{unit}"
@@ -157,7 +167,7 @@ def prepare_plan(case_name, marker, rank, unit, *, qualification_report, prerequ
             "purpose": "operational-diagnostic-only", "formal_accuracy_passed": False, "formal_eligible": False,
             "resource_stage": "operand_diagnostic", "resource_allocation_id": f"rank{rank}/{unit}",
             "image": IMAGE, "gpu": 1, "cpu": runtime_policy["runtime"]["cpu"], "memory_gb": 128,
-            "mounts": list(CLOUD_MOUNTS), "policy": deepcopy(runtime_policy), "cloud_directory": str(cloud),
+            "mounts": list(MOUNTS), "policy": deepcopy(runtime_policy), "cloud_directory": str(cloud),
             "protocol": protocol(unit), "prerequisite_records": str(root), "qualification_report": str(qualification_report),
             "residual_policy_missing": any(value is None for value in case.residual_policies.values()),
             "missing_residual_policies": [kind for kind, value in case.residual_policies.items() if value is None],
@@ -170,11 +180,12 @@ def prepare_plan(case_name, marker, rank, unit, *, qualification_report, prerequ
             "source_sha256": {str(path): timing.sha256(path) for path in sorted(paths)},
             "plan_path": str(stem) + "_plan.json", "receipt_path": str(stem) + "_submission.json",
             "local_report": report, "observation_path": str(stem) + "_observations.jsonl",
+            "validation_summary": str(stem) + "_validation_summary.json",
             "recipe": worker_recipe(docs["native_submission"], temporary, cloud,
                                     runtime_policy["runtime"]["cpu"], case=case)
                       + f"export REPLAY_IMAGE={shlex.quote(runtime_policy['runtime']['image'])}\n"}
     if check_unused:
-        for key in ("plan_path", "receipt_path", "local_report", "observation_path"):
+        for key in ("plan_path", "receipt_path", "local_report", "observation_path", "validation_summary"):
             timing.require(not Path(plan[key]).exists(), "Diagnostic output already exists: " + plan[key])
     return plan
 
@@ -186,34 +197,230 @@ def check_plan(plan):
     timing.require(plan == expected, "Diagnostic plan, commands, protocol, input or source identity changed")
 
 
-def capture_artifacts(plan, report):
-    check_plan(plan)
+def _summary_digest(summary):
+    payload = {key: value for key, value in summary.items() if key != "summary_sha256"}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _sha256_bytes(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _required_artifact_names(row):
+    """Derive the worker artifact contract from the immutable command row."""
+    if row["tag"] == "strict":
+        return ("log", "rank_business", "audit")
+    return ("log", "rank_business", "trace", *(('profile',) if row.get("profile") else ()))
+
+
+def _artifact_facts(plan, row, result):
+    required = _required_artifact_names(row)
+    reported = result.get("artifacts")
+    timing.require(isinstance(reported, dict) and set(reported) == set(required),
+                   "Worker artifact set differs from the frozen command contract")
+    facts = []
+    for name in required:
+        entry = reported[name]
+        expected_path = row.get(name)
+        timing.require(isinstance(entry, dict) and expected_path is not None
+                       and entry.get("path") == expected_path,
+                       "Worker artifact path differs from the frozen command")
+        path = Path(expected_path)
+        timing.require(path.is_file(), "Worker artifact is missing: " + expected_path)
+        digest = timing.sha256(path)
+        size = path.stat().st_size
+        timing.require(entry.get("sha256") == digest
+                       and type(entry.get("sha256")) is str and len(entry["sha256"]) == 64
+                       and type(entry.get("bytes")) is int and entry["bytes"] == size,
+                       "Worker artifact digest or byte count changed before summary publication")
+        if name == "profile":
+            timing.require(size > 0, "Empty Nsight profile")
+        facts.append({"name": name, "path": expected_path, "sha256": digest, "bytes": size})
+    timing.require(result.get("rank_business_sha256") == next(
+        item["sha256"] for item in facts if item["name"] == "rank_business"),
+                   "Worker rank business digest is not bound to its artifact")
+    if row["tag"] != "strict" and row.get("profile"):
+        timing.require(result.get("profile_bytes") == next(
+            item["bytes"] for item in facts if item["name"] == "profile"),
+                       "Worker profile byte count is not bound to its artifact")
+    if row["tag"] != "strict" and result.get("trace_sha256") is not None:
+        timing.require(result["trace_sha256"] == next(
+            item["sha256"] for item in facts if item["name"] == "trace"),
+                       "Worker trace digest is not bound to its artifact")
+    return facts
+
+
+def _semantic_facts(plan, row, result):
+    """Re-run the worker semantic validators while their raw artifacts are available."""
+    case = get_case(plan["case"])
+    business = read(row["rank_business"])
+    if row["tag"] == "strict":
+        audit = read(row["audit"])
+        window = strict_verdict(case, plan["rank"], business, audit)
+        timing.require(result.get("strict_business") == business
+                       and result.get("audit_window") == window,
+                       "Worker strict semantic result differs from the raw artifacts")
+        return {"kind": "strict", "audit_window": window,
+                "strict_business_sha256": timing.sha256(row["rank_business"])}
+    lines = Path(row["trace"]).read_text().splitlines()
+    capture = timing.validate_capture(business, row, lines)
+    for key, value in capture.items():
+        timing.require(result.get(key) == value,
+                       "Worker capture semantic result differs for " + key)
+    return {"kind": "capture", "validation": capture}
+
+
+def write_validation_summary(plan, report, journal_prefix_sha256):
+    """Publish worker-verified artifact facts without requiring host artifact access."""
     timing.require(report.get("passed") is True and report.get("execution_completed") is True
                    and report.get("source_hashes_unchanged") is True
-                   and all(report.get(k) == plan[k] for k in ("format", "case", "rank", "unit", "marker"))
-                   and report.get("plan_sha256") == timing.sha256(plan["plan_path"])
-                   and len(report["commands"]) == len(plan["commands"]), "Incomplete diagnostic capture")
-    artifacts = {}
-    for row, result in zip(plan["commands"], report["commands"], strict=True):
-        timing.require(all(result.get(k) == v for k, v in row.items()) and result.get("returncode") == 0
-                       and result.get("verdict") == "PASS", "Diagnostic child identity/verdict changed")
-        business = read(row["rank_business"])
+                   and report.get("formal_accuracy_passed") is False
+                   and report.get("formal_eligible") is False,
+                   "Cannot publish a validation summary for an incomplete or formal worker report")
+    commands = []
+    for ordinal, (row, result) in enumerate(zip(plan["commands"], report["commands"], strict=True)):
+        timing.require(all(result.get(key) == value for key, value in row.items())
+                       and result.get("tag") == row["tag"] and result.get("verdict") == "PASS"
+                       and result.get("returncode") == 0,
+                       "Worker command result is not a passing frozen command")
+        commands.append({"ordinal": ordinal, "tag": row["tag"], "command": list(row["command"]),
+                         "validation_result": "PASS", "returncode": 0,
+                         "artifacts": _artifact_facts(plan, row, result),
+                         "semantic": _semantic_facts(plan, row, result)})
+    report_ref = ref(plan["local_report"])
+    summary = {
+        "format": "phase-m-validation-summary-v1",
+        "plan_sha256": report["plan_sha256"],
+        "case": plan["case"], "rank": plan["rank"], "unit": plan["unit"], "marker": plan["marker"],
+        "owner": report["owner"], "validation_result": "PASS",
+        "formal_accuracy_passed": False, "formal_eligible": False,
+        "commands": commands, "report": report_ref, "report_sha256": report_ref["sha256"],
+        "observation_path": plan["observation_path"], "journal_prefix_sha256": journal_prefix_sha256,
+    }
+    summary["summary_sha256"] = _summary_digest(summary)
+    path = Path(plan["validation_summary"])
+    timing.write_json(path, summary, exclusive=True)
+    return summary, ref(path)
+
+
+def validate_validation_summary(plan, report, events, summary, summary_path, journal_path):
+    """Validate shared semantic evidence; worker-only raw artifacts stay off the host path."""
+    timing.require(summary.get("format") == "phase-m-validation-summary-v1"
+                   and summary.get("summary_sha256") == _summary_digest(summary)
+                   and summary.get("formal_accuracy_passed") is False
+                   and summary.get("formal_eligible") is False,
+                   "Validation summary digest or formal status is invalid")
+    timing.require(summary.get("plan_sha256") == timing.sha256(plan["plan_path"])
+                   and report.get("plan_sha256") == summary["plan_sha256"],
+                   "Validation summary or report belongs to another plan")
+    timing.require(all(summary.get(key) == plan[key] for key in ("case", "rank", "unit", "marker"))
+                   and report.get("owner") == summary.get("owner")
+                   and report.get("formal_accuracy_passed") is False
+                   and report.get("formal_eligible") is False
+                   and report.get("observations") == summary.get("observation_path") == plan["observation_path"],
+                   "Validation summary identity differs from the worker report or plan")
+    report_ref = ref(plan["local_report"])
+    timing.require(summary.get("report") == report_ref
+                   and summary.get("report_sha256") == report_ref["sha256"]
+                   and summary.get("validation_result") == "PASS"
+                   and report.get("passed") is True and report.get("execution_completed") is True
+                   and report.get("source_hashes_unchanged") is True,
+                   "Worker validation summary is not a passing result")
+    timing.require(len(summary.get("commands", [])) == len(plan["commands"]) == len(report.get("commands", [])),
+                   "Validation summary command coverage is incomplete")
+    for ordinal, (row, result, checked) in enumerate(zip(plan["commands"], report["commands"], summary["commands"], strict=True)):
+        timing.require(checked.get("ordinal") == ordinal
+                       and checked.get("tag") == row["tag"] == result.get("tag")
+                       and checked.get("command") == row["command"]
+                       and all(result.get(key) == value for key, value in row.items())
+                       and checked.get("validation_result") == "PASS"
+                       and result.get("verdict") == "PASS" and result.get("returncode") == 0,
+                       "Validation summary command identity or verdict differs")
+        required = _required_artifact_names(row)
+        actual = checked.get("artifacts")
+        timing.require(isinstance(actual, list) and len(actual) == len(required)
+                       and [item.get("name") for item in actual] == list(required),
+                       "Validation summary artifact coverage or order is incomplete")
+        reported_artifacts = result.get("artifacts")
+        timing.require(isinstance(reported_artifacts, dict)
+                       and set(reported_artifacts) == set(required),
+                       "Worker report artifact coverage is incomplete")
+        expected_artifacts = []
+        for artifact in actual:
+            name = artifact.get("name")
+            timing.require(name in required
+                           and artifact.get("path") == row[name]
+                           and type(artifact.get("sha256")) is str
+                           and re.fullmatch(r"[0-9a-f]{64}", artifact["sha256"])
+                           and type(artifact.get("bytes")) is int and artifact["bytes"] >= 0,
+                           "Validation summary artifact identity is invalid")
+            reported = reported_artifacts.get(name)
+            timing.require(isinstance(reported, dict)
+                           and artifact == {"name": name, **reported},
+                           "Validation summary artifact differs from worker report")
+            expected_artifacts.append({"name": name, **reported})
+        timing.require(actual == expected_artifacts,
+                       "Validation summary artifact order or facts differ from worker report")
+        if "profile" in required:
+            timing.require(next(item["bytes"] for item in actual if item["name"] == "profile") > 0
+                           and result.get("profile_bytes") == next(
+                               item["bytes"] for item in actual if item["name"] == "profile"),
+                           "Validation summary profile bytes are not bound to the worker report")
+        if "trace" in required:
+            timing.require(result.get("trace_sha256") == next(
+                item["sha256"] for item in actual if item["name"] == "trace"),
+                           "Validation summary trace digest is not bound to the worker report")
+        semantic = checked.get("semantic")
+        timing.require(isinstance(semantic, dict), "Validation summary semantic evidence is missing")
         if row["tag"] == "strict":
-            strict_verdict(get_case(plan["case"]), plan["rank"], business, read(row["audit"]))
-            names = ("log", "rank_business", "audit")
+            timing.require(semantic.get("kind") == "strict"
+                           and semantic.get("strict_business_sha256") == result["artifacts"]["rank_business"]["sha256"]
+                           and semantic.get("audit_window") == result.get("audit_window"),
+                           "Strict semantic evidence is not bound to the worker result")
+            strict_content(get_case(plan["case"]), plan["rank"], result["strict_business"])
+            check_audit_window(get_case(plan["case"]), plan["rank"], semantic["audit_window"], None)
         else:
-            timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines())
-            names = ("log", "rank_business", "trace", *(("profile",) if row["profile"] else ()))
-        for name in names:
-            entry = result["artifacts"][name]
-            timing.require(entry == ref(row[name]), "Diagnostic artifact changed: " + row[name])
-            if name == "profile":
-                timing.require(Path(row[name]).stat().st_size > 0, "Empty Nsight profile")
-            artifacts[entry["path"]] = entry["sha256"]
-    return artifacts
+            validation = semantic.get("validation")
+            timing.require(semantic.get("kind") == "capture" and isinstance(validation, dict)
+                           and {
+                               "recorded_steps", "measured_steps", "coarse_records", "pp_records",
+                               "raw_records", "pipeline_receives", "strict_reductions", "trace_name_counts"
+                           }.issubset(validation)
+                           and validation == {key: result[key] for key in validation},
+                           "Capture semantic evidence is not bound to the worker result")
+            expected = row["expected"]
+            expected_trace_names = dict(expected.get("coarse_per_measured_step", {}))
+            expected_trace_names.update(expected.get("pp_per_measured_step", {}))
+            expected_trace_names = {name: count * 10 for name, count in expected_trace_names.items()}
+            if expected.get("ddp_grad_comm_records"):
+                expected_trace_names["ddp_grad_comm"] = expected["ddp_grad_comm_records"]
+            expected_counts = {
+                "recorded_steps": 15,
+                "measured_steps": 10,
+                "coarse_records": expected["coarse_records"],
+                "pp_records": expected["pp_records"],
+                "raw_records": expected["raw_records"] + expected.get("ddp_grad_comm_records", 0),
+                "pipeline_receives": expected["pipeline_receives"],
+                "strict_reductions": 15,
+                "trace_name_counts": expected_trace_names,
+            }
+            timing.require(all(validation[key] == value for key, value in expected_counts.items()),
+                           "Capture semantic evidence differs from the frozen expected counts")
+    timing.require(events and events[-1]["kind"] == "worker_report_complete"
+                   and events[-1]["report"] == ref(plan["local_report"])
+                   and events[-1]["summary"] == ref(summary_path)
+                   and events[-1]["summary_sha256"] == summary["summary_sha256"]
+                   and events[-1]["journal_prefix_sha256"] == summary["journal_prefix_sha256"],
+                   "Worker completion event is not bound to the validation summary")
+    raw_lines = Path(journal_path).read_bytes().splitlines(keepends=True)
+    timing.require(raw_lines and _sha256_bytes(b"".join(raw_lines[:-1])) == summary["journal_prefix_sha256"],
+                   "Observation journal prefix differs from the worker completion binding")
+    return summary
 
 
 def release_measurement(client, receipt, owner_exit_code, reader):
+    receipt["freeze_released"] = False
     from release_target_dense_timing_matrix import verify_release
 
     job, replicas = reader(client, receipt["name"], replicas=True)
@@ -221,11 +428,19 @@ def release_measurement(client, receipt, owner_exit_code, reader):
                    "Diagnostic owner or replica identity changed")
     evidence = verify_release(client, receipt, owner_exit_code, lambda *args, **kwargs: (job, replicas))
     if owner_exit_code == 0:
+        timing.require(receipt.get("matrix") == receipt.get("plan_path")
+                       and receipt.get("matrix_sha256") == timing.sha256(receipt["matrix"]),
+                       "Diagnostic receipt matrix binding is invalid")
         plan = read(receipt["plan_path"])
-        timing.require(receipt["source_sha256"] == plan["source_sha256"]
-                       and receipt["local_report"] == plan["local_report"], "Diagnostic receipt differs from plan")
+        timing.require(receipt["matrix"] == plan.get("plan_path") == receipt["plan_path"]
+                       and receipt["source_sha256"] == plan["source_sha256"]
+                       and receipt["local_report"] == plan["local_report"]
+                       and receipt["validation_summary"] == plan["validation_summary"],
+                       "Diagnostic receipt differs from plan")
+        check_plan(plan)
         report = read(plan["local_report"])
-        capture_artifacts(plan, report)
+        summary_path = Path(plan["validation_summary"])
+        summary = read(summary_path)
         replica = replicas[0]
         timing.require(report["owner"] == {"name": receipt["name"], "uid": receipt["uid"], "replica": replica["name"]}
                        and report["placement"]["node"] == replica["status"]["nodeName"], "Diagnostic worker identity differs")
@@ -235,6 +450,7 @@ def release_measurement(client, receipt, owner_exit_code, reader):
                        and events[-1]["passed"] is True and events[-1]["report"] == ref(plan["local_report"])
                        and all(event["plan_sha256"] == report["plan_sha256"] for event in events),
                        "Diagnostic publication observations are incomplete or foreign")
+        validate_validation_summary(plan, report, events, summary, summary_path, plan["observation_path"])
         timing.require(all(type(event["start_ns"]) is int and type(event["end_ns"]) is int
                        and event["end_ns"] >= event["start_ns"]
                        and event["elapsed_ns"] == event["end_ns"] - event["start_ns"] for event in events)
@@ -264,10 +480,13 @@ def release_measurement(client, receipt, owner_exit_code, reader):
                         job_window={"creationTimestamp": job["metadata"].get("creationTimestamp"),
                                     "startTime": job["status"].get("startTime"),
                                     "finishTime": job["status"].get("finishTime")},
-                        worker_report=ref(plan["local_report"]), observations=ref(plan["observation_path"]))
+                        worker_report=ref(plan["local_report"]), observations=ref(plan["observation_path"]),
+                        validation_summary=ref(summary_path),
+                        validation_summary_sha256=summary["summary_sha256"])
         receipt["business_sha256"] = timing.sha256(plan["local_report"])
-    receipt.update(freeze_released=True, owner_exit_code=owner_exit_code,
-                   source_release_evidence=evidence, source_release_checked_at=utc())
+    if owner_exit_code == 0:
+        receipt.update(freeze_released=True, owner_exit_code=owner_exit_code,
+                       source_release_evidence=evidence, source_release_checked_at=utc())
     return evidence
 
 

@@ -28,14 +28,14 @@ def source_paths(case, target, probe_scripts, *, include_memory=False):
     # The native preparation probe runs the all-rank capture as a subprocess, so import tracing
     # cannot reach it even though the readiness evidence comes out of it.
     capture = Path(__file__).with_name("capture_target_native.py").resolve()
-    paths.update([capture] if case.overlap_grad_reduce else timing.task_module_sources([capture], include_memory=include_memory))
+    paths.update(timing.task_module_sources([capture], include_memory=include_memory))
     paths.add(timing.ROOT / "megatron-sim-engine/src/core/simu_engine.py")
     paths.update(target.rglob("*.py"))
     paths.update(timing.ROOT / "megatron/profiler" / name for name in (
         "core020_capture.py", "cp_primitives.py", "cmd.py"
     ))
     paths.add(case.configuration.resolve())
-    return sorted(path.resolve() for path in paths)
+    return sorted(timing.execution_source_paths(paths))
 
 
 def capture_fixture_ready(capture):
@@ -50,7 +50,7 @@ def capture_fixture_ready(capture):
 def source_manifest(paths, children):
     hashes = {str(path): timing.sha256(path) for path in paths}
     for child in children:
-        for path, observed in child["source_sha256"].items():
+        for path, observed in timing.execution_source_hashes(child["source_sha256"]).items():
             timing.require(hashes.setdefault(path, observed) == observed,
                            f"CPU readiness probes observed different digests for {path}")
     timing.verify_readable(hashes)

@@ -37,38 +37,117 @@ def native_fixture(modules, case, task, monkeypatch):
     target.mkdir()
     target_entry = target / "pretrain_gpt.py"
     target_entry.write_text("# synthetic pinned entry\n")
+
+    # verify_traversable checks every parent of each worker source. Preserve all existing
+    # permissions while adding only the execute bit required for fixture traversal.
+    for directory in (task.parent, task, target):
+        directory.chmod(directory.stat().st_mode | 0o111)
     monkeypatch.setattr(modules.timing, "TARGET", target)
-    task.chmod(0o755)
-    task.parent.chmod(0o755)
+
     specification = modules.cases.get_case(case)
     arguments = ["--tensor-model-parallel-size", str(specification.tp), "--pipeline-model-parallel-size", "2",
         "--expert-model-parallel-size", "2", "--global-batch-size", str(specification.global_batch),
         "--train-iters", "15", "--transformer-impl", "transformer_engine", "--moe-router-topk", "4"]
     configuration = task / "configuration.json"
     configuration.write_text(json.dumps({"cases": [{"case": case, "arguments": arguments}]}))
-    business = {"execution_completed": True, "qualified_native_operands": True,
-        "configuration_report": str(configuration), "configuration_report_sha256": modules.timing.sha256(configuration),
-        "deterministic_backward": True, "commands": [{"case": case, "world_size": 8, "steps": 15,
-            "command": ["python", "capture_target_qwen_parallel_inputs.py", "--target-source", "target",
+
+    source_pins = {
+        str(target_entry.resolve()): modules.timing.sha256(target_entry),
+        **{str(path): modules.timing.sha256(path) for path in modules.timing.task_module_sources(
+            [modules.timing.ROOT / "megatron/profiler/core020_capture.py"])},
+    }
+    business = {"case": case, "execution_completed": True, "qualified_native_operands": True,
+        "source_hashes_unchanged": True, "total_rank_steps": specification.world * 15,
+        "scope": "structural-release-fixture-only", "formal_accuracy_passed": False,
+        "formal_timing_fidelity": False,
+        "configuration_report": str(configuration),
+        "configuration_report_sha256": modules.timing.sha256(configuration),
+        "deterministic_backward": True, "commands": [{"case": case, "world_size": specification.world,
+            "steps": 15, "command": ["python", "capture_target_qwen_parallel_inputs.py", "--target-source", "target",
                 "--parallel-input-directory", "parallel", "--output-directory", "samples",
                 "--warmup-steps", "5", "--timing-mode", "off", "--audit-work", "--deterministic-backward", *arguments]}]}
     evidence = specification.evidence(task)
-    prior = {"image": modules.cases.IMAGE, "freeze_released": True, "owner_exit_code": 0,
-        "terminal": {"phase": "Succeeded"}, "source_sha256": {},
+    native_submission = evidence["native_submission"].resolve()
+    native_business = evidence["native_business"].resolve()
+    native_verified = (task / f"{specification.prefix}_native_verified_fixture.json").resolve()
+    selected_qualification = evidence["qualification"].resolve()
+    historical_qualification = task / f"historical_{selected_qualification.name}"
+    release_evidence = {"case": case, "source_sha256": source_pins, "source_count": len(source_pins)}
+
+    business["source_sha256"] = source_pins
+    native_business.write_text(json.dumps(business, sort_keys=True))
+    business_digest = modules.timing.sha256(native_business)
+    verified = {"passed": True, "business_sha256": business_digest,
+        "release_evidence": release_evidence, "case": case,
+        "scope": "release-binding-only", "formal_accuracy_passed": False,
+        "formal_timing_fidelity": False}
+    native_verified.write_text(json.dumps(verified, sort_keys=True))
+
+    native_owner = {"case": case, "image": modules.cases.IMAGE, "freeze_released": True,
+        "owner_exit_code": 0, "terminal": {"phase": "Succeeded"},
+        "source_hashes_unchanged": True, "source_release_evidence": release_evidence,
+        "source_sha256": source_pins, "receipt_path": str(native_submission),
+        "local_report": str(native_business), "verified_path": str(native_verified),
         "command": ["/bin/bash", "-c", "export PYTHONPATH=target\nexport TMPDIR=/very/long/path\nexec python native"]}
-    for key in ("native_submission", "qualification_submission"):
-        evidence[key].write_text(json.dumps(prior))
-    evidence["native_business"].write_text(json.dumps(business))
-    evidence["qualification"].write_text(json.dumps({"passed": True, "execution_completed": True,
-        "case": case, "ranks": 8, "steps": 15, "native_business_sha256": modules.timing.sha256(evidence["native_business"]),
-        "native_directory": str(specification.native_directory()), "source_sha256": {}}))
-    core = modules.timing.ROOT / "megatron/profiler/core020_capture.py"
-    evidence["readiness"].write_text(json.dumps({"passed": True, "execution_completed": True,
-        "dense_replay": {"passed": True}, "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40,
-            "timed_parallel_metadata_records": 40}, "source_sha256": {str(path): modules.timing.sha256(path)
-                for path in (core, target_entry)}}))
+    evidence["native_submission"].write_text(json.dumps(native_owner, sort_keys=True))
+
+    qualification = {"passed": True, "execution_completed": True, "case": case,
+        "ranks": specification.world, "steps": 15, "total_rank_steps": specification.world * 15,
+        "scope": "structural-qualification-fixture-only", "formal_accuracy_passed": False,
+        "formal_timing_fidelity": False,
+        "native_business_sha256": business_digest,
+        "native_directory": str(specification.native_directory()), "source_sha256": source_pins}
+    selected_qualification.write_text(json.dumps(qualification, sort_keys=True))
+    historical_qualification.write_bytes(selected_qualification.read_bytes())
+    qualification_digest = modules.timing.sha256(historical_qualification)
+    qualification_owner = {"case": case, "image": modules.cases.IMAGE, "freeze_released": True,
+        "owner_exit_code": 0, "terminal": {"phase": "Succeeded"},
+        "source_hashes_unchanged": True, "source_release_evidence": release_evidence,
+        "source_sha256": source_pins, "qualification_report": str(historical_qualification),
+        "qualification_sha256": qualification_digest, "native_business": str(native_business),
+        "native_business_sha256": business_digest, "native_submission": str(native_submission)}
+    evidence["qualification_submission"].write_text(json.dumps(qualification_owner, sort_keys=True))
+
+    # Ordinary Qwen admission compares the owner path with the registry case's path.
+    # Keep that historical path distinct from the selected evidence path in this fixture.
+    original_get_case = modules.timing.get_case
+
+    class HistoricalEvidenceCase:
+        def __init__(self, wrapped):
+            self._wrapped = wrapped
+            self.name = wrapped.name
+
+        def evidence(self, evidence_task):
+            files = dict(self._wrapped.evidence(evidence_task))
+            files["qualification"] = historical_qualification
+            return files
+
+        def __getattr__(self, name):
+            return getattr(self._wrapped, name)
+
+    historical_case = HistoricalEvidenceCase(specification)
+
+    def fixture_get_case(name):
+        caller = sys._getframe(1)
+        local_case = caller.f_locals.get("case")
+        if (caller.f_code.co_name == "prerequisites"
+                and getattr(local_case, "name", None) == specification.name
+                and name == specification.name):
+            return historical_case
+        return original_get_case(name)
+
+    monkeypatch.setattr(modules.timing, "get_case", fixture_get_case)
+
+    readiness = {"passed": True, "execution_completed": True, "case": case,
+        "scope": "structural-readiness-fixture-only", "formal_accuracy_passed": False,
+        "formal_timing_fidelity": False,
+        "dense_replay": {"passed": True},
+        "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40,
+            "timed_parallel_metadata_records": 40}, "source_sha256": source_pins}
+    evidence["readiness"].write_text(json.dumps(readiness, sort_keys=True))
     for path in task.glob("*.json"):
         path.chmod(0o644)
+    historical_qualification.chmod(0o644)
     return business
 
 
@@ -345,7 +424,7 @@ def test_native_release_verifies_bound_plan_terminal_resources_and_business(modu
     assert receipt["freeze_released"] and json.loads(Path(plan["verified_path"]).read_text())["passed"]
     modules.native.release_native(None, receipt, 0, reader)
     job["status"]["phase"] = "Running"
-    with pytest.raises(ValueError, match="terminal phases"):
+    with pytest.raises(ValueError, match="Owner job did not succeed"):
         modules.native.release_native(None, receipt, 0, reader)
 
 
