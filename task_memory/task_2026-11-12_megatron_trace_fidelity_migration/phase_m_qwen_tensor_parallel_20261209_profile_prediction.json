@@ -1,0 +1,337 @@
+{
+  "at": "2026-12-08T18:00:34.324114+00:00",
+  "case": "tensor_parallel",
+  "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "native_plan": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+  "tp_historical_policy": "target_qwen_tensor_parallel_native_residual_policy_20261120.json",
+  "tp_historical_policy_sha256": "f1d84080438e9104d087995d918adf28812887642863c2eed526c6c92eca1c9a",
+  "historical_source_refusal": "tensor_parallel: native residual source differs from the executed capture: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py",
+  "source_witness": {
+    "case": "tensor_parallel",
+    "marker": "20261208archive1native",
+    "command_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation",
+    "target": "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "historical_policy_sha256": "f1d84080438e9104d087995d918adf28812887642863c2eed526c6c92eca1c9a",
+    "historical_observer_sha256": "a50a7360b9c55a1f062e76b4297cf24cee10e3ad187a920721aa1f723b48f0c8",
+    "executed_observer_sha256": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "candidate_pins": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_utils.py": "d1aff14179353c469d891aa367ca7dc8ff756add1999eb9b5e897a19ca234295",
+      "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33"
+    },
+    "source_locations": {
+      "token_or_step_zeros_empty": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:2357 (total_num_tokens / step scalar zeros allocation)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            2357,
+            "total_num_tokens = torch.zeros([], dtype=torch.int, device=\"cuda\")"
+          ]
+        ]
+      },
+      "token_or_step_zeros_zero": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:2357 (total_num_tokens / step scalar zero_ fill)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            2357,
+            "total_num_tokens = torch.zeros([], dtype=torch.int, device=\"cuda\")"
+          ]
+        ]
+      },
+      "stage0_moe_loss_scale_ones_alloc": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:261,361 (_compute_loss_scale torch.ones on stage 0)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            261,
+            "return torch.ones(1, device=device)"
+          ],
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            361,
+            "loss_scale = _get_moe_loss_scale(config, device)"
+          ]
+        ]
+      },
+      "stage0_moe_loss_scale_ones_fill": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:261,361 (_compute_loss_scale ones fill_ on stage 0)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            261,
+            "return torch.ones(1, device=device)"
+          ],
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            361,
+            "loss_scale = _get_moe_loss_scale(config, device)"
+          ]
+        ]
+      },
+      "stage0_moe_loss_scale_mul": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:367 (MoEAuxLossAutoScaler scale multiply on stage 0)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            367,
+            "MoEAuxLossAutoScaler.set_loss_scale(loss_scale * cp_size_for_scaling / num_microbatches)"
+          ]
+        ]
+      },
+      "stage0_moe_loss_scale_div": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:367 (MoEAuxLossAutoScaler / num_microbatches on stage 0)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            367,
+            "MoEAuxLossAutoScaler.set_loss_scale(loss_scale * cp_size_for_scaling / num_microbatches)"
+          ]
+        ]
+      },
+      "stage0_moe_loss_scale_copy": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:367 (stage 0 MoE loss scale copy_)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            367,
+            "MoEAuxLossAutoScaler.set_loss_scale(loss_scale * cp_size_for_scaling / num_microbatches)"
+          ],
+          [
+            "megatron/core/transformer/moe/moe_utils.py",
+            363,
+            "MoEAuxLossAutoScaler.main_loss_backward_scale.copy_(scale)"
+          ]
+        ]
+      },
+      "token_accumulation": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:2397,2444 (8 microbatches total_num_tokens += num_tokens)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            2397,
+            "total_num_tokens += num_tokens"
+          ],
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            2444,
+            "total_num_tokens += num_tokens"
+          ]
+        ]
+      },
+      "microbatch_scalar_buffer_fill": {
+        "citation": "megatron/core/pipeline_parallel/schedules.py:329 (8 microbatches per-microbatch scalar fill)",
+        "executed_source_lines": [
+          [
+            "megatron/core/pipeline_parallel/schedules.py",
+            329,
+            "num_tokens = torch.tensor(0, dtype=torch.int)"
+          ]
+        ]
+      },
+      "pre_optimizer_scalar_construct_kernel": {
+        "citation": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+        "executed_source_lines": [
+          [
+            "megatron/core/rerun_state_machine.py",
+            268,
+            "val_tensor: torch.Tensor = torch.tensor([value], dtype=torch.int32, device='cuda')"
+          ],
+          [
+            "megatron/training/training.py",
+            3287,
+            "samples_seen = torch.tensor([-1], dtype=torch.int64, device=torch.cuda.current_device())"
+          ]
+        ]
+      },
+      "pre_optimizer_scalar_construct_memcpy": {
+        "citation": "megatron/core/rerun_state_machine.py:268; megatron/training/training.py:3287",
+        "executed_source_lines": [
+          [
+            "megatron/core/rerun_state_machine.py",
+            268,
+            "val_tensor: torch.Tensor = torch.tensor([value], dtype=torch.int32, device='cuda')"
+          ],
+          [
+            "megatron/training/training.py",
+            3287,
+            "samples_seen = torch.tensor([-1], dtype=torch.int64, device=torch.cuda.current_device())"
+          ]
+        ]
+      },
+      "pre_optimizer_scalar_read": {
+        "citation": "megatron/core/rerun_state_machine.py:270; megatron/training/training.py:3294",
+        "executed_source_lines": [
+          [
+            "megatron/core/rerun_state_machine.py",
+            270,
+            "return val_tensor.item() > 0"
+          ],
+          [
+            "megatron/training/training.py",
+            3294,
+            "samples_seen_value = samples_seen.item()"
+          ]
+        ]
+      },
+      "post_optimizer_scalar_construct_kernel": {
+        "citation": "megatron/training/utils/common_utils.py:379,402",
+        "executed_source_lines": [
+          [
+            "megatron/training/utils/common_utils.py",
+            379,
+            "stat = torch.tensor([stat], dtype=torch.float32, device=torch.cuda.current_device())"
+          ],
+          [
+            "megatron/training/utils/common_utils.py",
+            402,
+            "input = torch.tensor([input], dtype=torch.int, device=torch.cuda.current_device())"
+          ]
+        ]
+      },
+      "post_optimizer_scalar_construct_memcpy": {
+        "citation": "megatron/training/utils/common_utils.py:379,402",
+        "executed_source_lines": [
+          [
+            "megatron/training/utils/common_utils.py",
+            379,
+            "stat = torch.tensor([stat], dtype=torch.float32, device=torch.cuda.current_device())"
+          ],
+          [
+            "megatron/training/utils/common_utils.py",
+            402,
+            "input = torch.tensor([input], dtype=torch.int, device=torch.cuda.current_device())"
+          ]
+        ]
+      },
+      "post_optimizer_scalar_read": {
+        "citation": "megatron/profiler/core020_capture.py:676; megatron/training/utils/common_utils.py:381,385,404",
+        "executed_source_lines": [
+          [
+            "megatron/profiler/core020_capture.py",
+            676,
+            "grad_norm = None if norm is None else float(norm)"
+          ],
+          [
+            "megatron/training/utils/common_utils.py",
+            381,
+            "if stat.item() == -1.0:"
+          ],
+          [
+            "megatron/training/utils/common_utils.py",
+            385,
+            "return stat.item()"
+          ],
+          [
+            "megatron/training/utils/common_utils.py",
+            404,
+            "return bool(input.item())"
+          ]
+        ]
+      },
+      "last_stage_loss_reporting_vstack": {
+        "citation": "megatron/training/training.py:3601 (torch.vstack loss reduction on stage 1)",
+        "executed_source_lines": [
+          [
+            "megatron/training/training.py",
+            3601,
+            "val = torch.vstack(val).sum(dim=0)"
+          ]
+        ]
+      },
+      "last_stage_loss_reporting_sum": {
+        "citation": "megatron/training/training.py:3601 (torch.vstack(...).sum(dim=0) on stage 1)",
+        "executed_source_lines": [
+          [
+            "megatron/training/training.py",
+            3601,
+            "val = torch.vstack(val).sum(dim=0)"
+          ]
+        ]
+      },
+      "last_stage_loss_reporting_div": {
+        "citation": "megatron/training/training.py:3603 (val[0] / val[1] on stage 1)",
+        "executed_source_lines": [
+          [
+            "megatron/training/training.py",
+            3603,
+            "loss_reduced[key] = val[0] / val[1]"
+          ]
+        ]
+      }
+    },
+    "limit": "Source lines are compatible explanations for observed patterns and counts; an NVTX group is not proof of a unique Python caller. No current policy admitted by this inspection."
+  },
+  "observed_at_prediction": {
+    "last_platform_observation": "Starting",
+    "worker_business_present": false,
+    "original_profile_read": false
+  },
+  "expected_measured_rank_samples": 240,
+  "expected_activity_totals": {
+    "kernel": 10440,
+    "memcpy": 3120
+  },
+  "expected_group_totals": {
+    "token_or_step_zeros_empty": 240,
+    "token_or_step_zeros_zero": 240,
+    "stage0_moe_loss_scale_ones_alloc": 960,
+    "stage0_moe_loss_scale_ones_fill": 960,
+    "stage0_moe_loss_scale_mul": 1920,
+    "stage0_moe_loss_scale_div": 960,
+    "stage0_moe_loss_scale_copy": 960,
+    "token_accumulation": 1920,
+    "microbatch_scalar_buffer_fill": 1920,
+    "pre_optimizer_scalar_construct_kernel": 480,
+    "pre_optimizer_scalar_construct_memcpy": 480,
+    "pre_optimizer_scalar_read": 480,
+    "post_optimizer_scalar_construct_kernel": 480,
+    "post_optimizer_scalar_construct_memcpy": 480,
+    "post_optimizer_scalar_read": 720,
+    "last_stage_loss_reporting_vstack": 120,
+    "last_stage_loss_reporting_sum": 120,
+    "last_stage_loss_reporting_div": 120
+  },
+  "expected_counts_per_rank_per_step": {
+    "0": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "1": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "2": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "3": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "4": {
+      "kernel": 25,
+      "memcpy": 9
+    },
+    "5": {
+      "kernel": 25,
+      "memcpy": 9
+    },
+    "6": {
+      "kernel": 25,
+      "memcpy": 9
+    },
+    "7": {
+      "kernel": 25,
+      "memcpy": 9
+    }
+  },
+  "prospective_test": "Require all three exact profile digests from the successful TP terminal verifier; all 360 explicit step ranges, 240 unique measured rank samples, zero unassigned activities, orphans, count mismatches and outside-training-process device rows. Counts are fixed; any mismatch remains a failed prediction. No retrospective changes.",
+  "native_compute_qualified": false,
+  "simulator_accuracy_verified": false
+}
