@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Bound the single Qwen eight-H800 allocation under the standing comparable-budget decision. |
 | 2026-12-08 | Applied existing comparable-budget approval to the four-H800 matched Dense native measurement. |
 | 2026-12-08 | Recorded the single-H800 CUDA diagnostic decision. |
@@ -1132,3 +1133,9 @@ Apply those standing decisions to the published `20261208events1` diagnostic: on
 > 类型决策都采纳无需提问，继续
 
 Apply the standing comparable spending decision to `20261208qwenwindow1`: one eight-H800/codesign allocation, 64 CPU, 256000 MiB, 15 minutes from first observed Running, 120 GPU-min, 960 CPU-core-min and 256 MiB logical bytes for the entire exclusive directory. Attempt 0 only; no replacement. Require locked task-wide 0+8/8 and no blockers. Unknown physical edges remain unknown.
+
+## [Original Request] Comparable Dense four-mode controls, 2026-12-08
+
+> 类型决策都采纳无需提问，继续
+
+The standing approval applies separately to `20261208pctrl1`, `20261208pctrl2` and `20261208pctrl3`, each rank’s first repetition only. One H800, 8 CPUs, 128000 MiB, 105 running minutes and 16 GiB for the full marker per rank; no replacement. Allow at most three concurrent controls on separate nodes after the eight-GPU allocation terminates. No other repetitions or formal bounds follow.

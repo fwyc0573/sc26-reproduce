@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Recorded the conditional Qwen execution and independent offline validation. |
 | 2026-12-08 | Activated the single matched Dense native timing attempt. |
 | 2026-12-08 | Bound the profiler capability test to one physical CUDA sample. |
@@ -842,3 +843,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Register the final bound source, recheck live admission and vacancy, execute the six native windows, verify the same terminal UID and all original files, and recompute 60 corresponding rank maxima. In parallel continue the existing four-mode observation and prepare Ticket 10 without occupying eight GPUs.
 
 10: Freeze host and offline reader sources and validate original matrix serialization → one single-use registration → wait for the earlier four-mode job to release → real 0+8/8 admission with vacancy and live watcher → compare all eight rank prefixes and recursive inventory after terminal release → report the selected device edge or unknown. Continue independent Dense evidence work.
+
+09: Check verified rank-zero receipts and the two frozen prospective selectors → register the other three ranks with separate one-attempt budgets → require a bound node with no errors before each independent next launch → verify 14 originals per rank, all receipts and the two prospective 10-step controls. 10: the eight-rank attempt is spent; the real BF16 wrapper regression passes on CPU. Preserve the failed original and the unknown device edge.

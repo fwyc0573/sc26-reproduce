@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Recorded first matched diagnostic accuracy values using pre-existing predictions. |
 | 2026-12-08 | Recorded Qwen eight-H800 admission and the three distinct prospective Dense controls. |
@@ -10989,3 +10990,5 @@ Ticket 09 rank-zero four-mode diagnostic passed all 14 originals after release. 
 Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%), event-on simulator 392.875 ms versus measured 399.312 ms (1.612%); all ten steps included. Only one repetition. Details: `dense_matched_20261208_repetition0_diagnostic.json`.
 
 10: Attempt 0 ended Failed (67 s, exit 1); CPU reproduced the identical BF16 name lookup and verified canonical lookup for all 55 members and FC2 after repair. Eight-rank/device evidence remains absent; no replacement. See `qwen_bucket_profile_20261208qwenwindow1_failure.json` and `test_report_2026-12-08_qwen_profile_window.md`.
+
+09: Three rank-specific rep0 four-mode budgets registered; actual reader accepted attempt 0 and refused attempt 1 for each. Registration and independent execution controls are in `phase_m_dense_20261208_peer_mode_decision.json`. Rank-zero milestone and peer-spend AGY both timed out; no reviewer verdict and no resubmission.

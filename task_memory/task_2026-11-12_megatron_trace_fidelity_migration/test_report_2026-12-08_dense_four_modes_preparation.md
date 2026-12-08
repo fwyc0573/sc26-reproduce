@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Prepared and SDK-serialized three remaining rank controls with zero new allocations. |
 | 2026-12-08 | Independently verified all four modes and the terminal resource record. |
 | 2026-12-08 | Verified the single-attempt constraint and exact historical source-set difference after review. |
@@ -56,3 +57,9 @@ The untouched selectors defined before these profiles were opened matched 10/10 
 ## Prospective controls for ranks 1–3
 
 `Z=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes`; `bash "$Z/env.bash" "$Z/prepare.py"`, `bash "$Z/env.bash" "$Z/proposal.py"`. Real `prepare_plan` and SDK serialization to a local controller interception only. Each new rep0 rank plan has 1,773 pins, original initial-state identity, historical native business digest, matching audit JSON and 60 pipeline operands over 15 steps. Under the working-tree relocation, precisely two host-only sources changed from the prior strict plan: the admission timer/receipt classifier and GPU accounting; the six residual selector source digests match. No changes to the role-based four-mode sequence. Per-rank source and destination records, exact canonical/file hashes, CPU/memory, local NFS, company image and one-H800 template are in `phase_m_dense_20261208_peer_mode_proposal.json`. Three independent budgets proposed: 105 minutes, 840 CPU-core-min, 16 GiB and one attempt per rank. No conservative bound. No concurrent use with the eight-H800 Qwen diagnostic.
+
+## Three peer budgets and review disposition
+
+The rank-zero success milestone AGY review (420 s) and rank 1–3 spending AGY review (440 s), both Gemini 4 Carbon Medium, exited 124 with empty stdout and `error: interrupted`. Neither supplied an independent verdict; neither was resubmitted. The executor reopened rank zero’s bound 14 originals inventory and both prospective 10/10 selector results, checked three different marker/plan/file identities and all 1,773 source hashes per rank, confirmed 60 input rows per rank, and checked native and wrapped `require_admission` immediately before reservation under the same repository lock. Each plan has one H800, eight CPUs, 128000 MiB, 105 running minutes and 16 GiB across the whole directory. The three source/plan/approval pairs and exact local controls are in `phase_m_dense_20261208_peer_mode_decision.json`.
+
+Host check: `bash /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/env.bash /data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-peer-modes/registered-check.py` on the personal StepMind CPU environment. All three actual registrations returned their own approval SHA, exact limits and an explicit refusal of attempt 1. This is admission evidence only, not a terminal result. Subsequent under-lock checks require live Qwen terminal identity, peer placement, node exclusion, output vacancy and a live independent watcher. The two per-rank prospective profiles must be compared without changing the selector.

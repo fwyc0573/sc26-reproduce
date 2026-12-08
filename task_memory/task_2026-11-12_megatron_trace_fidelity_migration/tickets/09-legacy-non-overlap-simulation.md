@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Verified rank-zero four-mode diagnostic and prospective controls. |
 | 2026-12-08 | Recorded matched native observation and scoped profile attribution. |
 | 2026-12-08 | Verified all four strict diagnostic ranks. |
@@ -96,3 +97,5 @@ Dense diagnostic ranks 0–3 each completed 15/15 on their own writer/UID and pa
 Matched Dense native controls passed: 360 rank-steps, 60 measured distributed maxima, 120/120 qualified NVTX rank-steps. The fake matrix, per-unit elapsed bounds and formal comparison remain open. See `test_report_2026-12-08_dense_matched_native.md`.
 
 Four-mode rank 0/rep 0 is verified: 14 originals, all four capture predicates, 20/20 prospective selector checks. 3,504 container seconds is a measurement for this unit; other ranks/repetitions and formal accuracy are open.
+
+Rank 1–3 now have separate four-mode rep0 budgets. Each allows one attempt and 14 originals. The two AGY calls on the rank-zero milestone and these budgets timed out; the executor checked the original receipts, inputs and registered limits independently. No formal timing or later repetitions are implied.
