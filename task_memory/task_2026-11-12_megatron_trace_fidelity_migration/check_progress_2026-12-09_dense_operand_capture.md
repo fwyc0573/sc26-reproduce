@@ -24,7 +24,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert 原 CPU 资格、八个 strict 计划和六窗口 native 计划已验证；Dense 四卡终态及 60 步通过，TP CPU 原作业继续。无新 fit 或正式 timing。 |
+| 09 non-overlap | TODO | Expert 原 CPU 资格、八个 strict 计划和六窗口 native 计划已验证；Dense 四卡终态、60 步和本地 readiness 已通过；独立 Dense 与 TP CPU 作业运行中。无新 fit 或正式 timing。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -54,7 +54,7 @@
 需停止的偏离行为：无。
 
 **接下去的路线：**
-1. 09：原 GPU 采集已通过；独立 CPU 内容资格与本地 readiness 均通过后，才生成四个真实 fit 计划。
+1. 09：本地回放检查已通过 110 个测试和 7 个探针；等待独立 CPU 内容资格终态后生成四个 fit 计划。
 2. 并行 09：Dense 已释放；Expert 仍需实时 0+8/8、单次正式登记和真实八卡执行；TP 由原 verifier、consumer 独立完成，再串行使用八卡。10 保留无设备证据的失败。12 和 Phase C 继续等待。
 
 ## 4. 最值得关注的 3 点

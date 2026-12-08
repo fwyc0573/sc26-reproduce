@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-08T16:58:09.067278+00:00",
+  "name": "exp-1209-005652-487213",
+  "uid": "652d540b-dccd-463f-a939-a53b3938b9d7",
+  "replica_uid": "2c7ae4b8-4f5f-47ac-9267-c9dd956b466e",
+  "node": "cpu-0121.host.platform.shaipower.com",
+  "phase": "Running",
+  "replica_phase": "Running",
+  "container": {
+    "running": {
+      "startedAt": "2026-12-08T16:56:55Z"
+    }
+  },
+  "restarts": 0,
+  "creator": "i-fengyicheng",
+  "native_uid": "f3e7ce02-677d-4acc-8047-77a1a6697695",
+  "native_business_sha256": "0245f6b30dceef8b2e8511621665348b84ef456e1b6dd442a8b1e0cd1ff4a7af",
+  "resources": {
+    "limits": {
+      "cpu": "16",
+      "memory": "64000Mi",
+      "nvidia.com/gpu": "0"
+    },
+    "requests": {
+      "cpu": "16",
+      "memory": "64000Mi",
+      "nvidia.com/gpu": "0"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "mount": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant",
+  "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208densecurrent1",
+  "plan": "715291c5d24b8e3accdd963f2a4cc4a12e9eb008a936afc2768a56a3ea46cb04",
+  "source_count": 1838,
+  "readiness": {
+    "at": "2026-12-08T16:55:46.255015+00:00",
+    "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_timing_cpu_20261208densecurrent1.json",
+    "sha256": "9d4d891f5905f3f4a051f71b313865b9f7c5c9f7a74f4bb603257884792c0e97",
+    "native_owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261208densecurrent1.json",
+    "native_owner_sha256": "3f3352d73301c0c62519eb2fe3c6f5df53f683e4de01852ecd13f3ab5ab011f0",
+    "result": {
+      "source_count": 1726,
+      "pytest_node_count": 110,
+      "probe_count": 7,
+      "refrozen": [],
+      "unobserved": []
+    }
+  },
+  "qualification_result": null
+}

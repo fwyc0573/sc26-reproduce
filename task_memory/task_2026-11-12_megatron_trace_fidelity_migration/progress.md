@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified current Dense replay readiness and the independent CPU worker start. |
 | 2026-12-09 | Registered the source-specific Qwen Expert allocation after the Dense owner released. |
 | 2026-12-09 | Verified all four original Dense rank reports, same-UID release and whole-directory usage. |
 | 2026-12-09 | Verified eight Expert strict plans and the actual residual/reference readers. |
@@ -11043,3 +11044,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09 Dense: `exp-1209-001631-307313` released the current operands on its original UID. All four original rank report hashes and 60 steps passed. Snapshot sizes were verified for all four ranks; snapshot contents and replay readiness are separate CPU checks. Total container usage: 2,165 s, 144.33 GPU-min and 1,154.67 CPU-core-min. No timing comparison was made.
 
 09 Expert: original Dense capture terminal proof exists. Verified live locked 0+8/8 and no blockers; registered only attempt 0 of the six-window native plan. See `resource_budget_target_qwen_expert_replicas_native_timing_20261208archive1native.json` and the 2026-12-09 Qwen intake report.
+
+09 Dense: replay readiness passed (110 tests, seven probes, all 1,726 sources observed). The independent 0-GPU, 16-CPU validator `exp-1209-005652-487213` / `652d540b-dccd-463f-a939-a53b3938b9d7` is Running on `cpu-0121`. The fit consumer still awaits its final four-rank qualification; no GPU fit was admitted.
