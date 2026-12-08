@@ -1,0 +1,29 @@
+# Ticket 09: Dense rank 0, repetition 0 four-mode diagnostic preparation
+
+| Date | Modification History |
+| --- | --- |
+| 2026-12-08 | Reopened the source-bound plan, inputs, prior measured fit and two dry-run receipts. |
+
+The frozen executor prepared `off`, `on`, `nvtx`, `on_nvtx`, 15 steps per mode. This is a proposal for **one** rank and repetition. No platform submission or budget registration took place. The plan, proposed cap and individual evidence files carry marker `20261208host1modes0`.
+
+| Check | Expectation and observation | Result |
+| --- | --- | --- |
+| Source and workload | 1,773 pins, canonical plan `16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b`, 60 native pipeline inputs, initialization metadata and native business SHA matched. Four mode verdicts would require 3, 3, 4, 4 originals, including two native profiles. | PASS (preparation) |
+| Destinations and authorization | Five local destinations and exclusive personal cloud directory vacant at inspection; real gate refused an unregistered budget. | PASS (expected refusal) |
+| SDK and final mount | Local Python 3.10.6 StepMind config and controller interception serialized the frozen image, 1 H800, 8 CPU, 128000 MiB, NFS `100.96.128.195:/data/ycfeng:/data/ycfeng` and cloud volume. Preview requested aggregate 2/8 task GPUs at that instant. No job was created. | PASS (dry runs) |
+| Measured basis | Prior independent two-mode fits: 1,544–1,955 container seconds. Rank 0: 1,955 s, 25,992,722 bytes. Twice that rank's two-mode result is **3,910 s / 51,985,444 bytes**, a planning estimate only. `off`/`nvtx` have no comparable cold measurements. | Four-mode runtime and size unmeasured |
+
+Commands executed on the local host (exclusive paths; do not overwrite or repeat the recorded run). The launcher uses `/data/ycfeng/tmp/stepmind-env/bin/python` with the frozen executor and personal SDK environment:
+
+```bash
+S=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT
+L=$S/fit-executor/launch.bash
+E=$S/strict-r0/execution
+B=$S/dense-modes-r0
+bash "$L" "$E/dense_rep_preparation.py"
+bash "$L" "$B/check.py"
+bash "$L" "$B/sdk.py"
+bash "$L" "$B/mount.py"
+```
+
+The proposed cap is 105 GPU-min, 840 CPU-core-min, 16 GiB across the exclusive directory, one attempt. A fresh live admission and the new four-mode spending decision are required. A successful run would supply one observed duration; it cannot establish 16 conservative per-unit bounds or the matched native numerical gates. Machine results: `validation_2026-12-08_phase_m/20261208host1modes0_rank0_rep0_{local,sdk,mount}.json`.

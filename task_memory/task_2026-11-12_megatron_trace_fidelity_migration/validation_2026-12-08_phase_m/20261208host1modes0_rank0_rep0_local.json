@@ -1,0 +1,79 @@
+{
+  "at": "2026-12-08T12:43:36.673615+00:00",
+  "proposed_file": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_plan_proposed.json",
+  "canonical_plan_sha256": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+  "file_sha256": "181725548f329877709ddf6555d252509d409ebc1e440d3586678d6c50aa3a53",
+  "local_destinations": {
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_plan.json",
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_submission.json",
+    "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_business.json",
+    "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_observations.jsonl",
+    "validation_summary": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_validation_summary.json"
+  },
+  "cloud": {
+    "at": "2026-12-08T12:43:35.820121+00:00",
+    "reader": "i-fengyicheng",
+    "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0",
+    "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0",
+    "destination_absent": true,
+    "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "rank0_initial": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank0.pt",
+      "bytes": 20641258927,
+      "mtime_ns": 1796630496478026274
+    },
+    "cloud_write": false
+  },
+  "inputs": {
+    "at": "2026-12-08T12:43:36.657212+00:00",
+    "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank0.json",
+    "audit_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+    "audit_bytes": 8246936,
+    "pipeline_count": 60,
+    "distinct_ordinals": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pipeline_sizes_match": true,
+    "cloud_write": false
+  },
+  "refusal": "No unique registered staged budget approves this prepared allocation",
+  "attempts": 0,
+  "outputs": {
+    "off": [
+      "log",
+      "rank_business",
+      "trace"
+    ],
+    "on": [
+      "log",
+      "rank_business",
+      "trace"
+    ],
+    "nvtx": [
+      "log",
+      "rank_business",
+      "trace",
+      "profile"
+    ],
+    "on_nvtx": [
+      "log",
+      "rank_business",
+      "trace",
+      "profile"
+    ]
+  }
+}

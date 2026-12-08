@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-08T12:44:29.327169+00:00",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+  "plan": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "replicas": 1,
+  "tags": [
+    "H800"
+  ],
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "128000Mi"
+    },
+    "requests": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "128000Mi"
+    }
+  },
+  "cloud_mount": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+  "expected_live_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "nfs_in_preview": null,
+  "accounting": {
+    "known_active_task_gpu": 1,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 2,
+    "gpu_limit": 8,
+    "blockers": []
+  },
+  "job_created": false
+}

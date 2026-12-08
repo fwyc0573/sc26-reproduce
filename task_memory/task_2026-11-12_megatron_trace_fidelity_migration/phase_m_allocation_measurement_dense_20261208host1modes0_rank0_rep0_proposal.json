@@ -1,0 +1,115 @@
+{
+  "status": "proposed_only",
+  "case": "dense",
+  "rank": 0,
+  "unit": "rep0",
+  "marker": "20261208host1modes0",
+  "purpose": "Observe actual cold elapsed, output size and semantic results for one complete four-mode sequence. This is one diagnostic measurement.",
+  "reason_for_separate_decision": "The current strict authorization covers strict only. The four two-mode fit attempts are spent. This sequence introduces off and nvtx and captures two profiles.",
+  "plan_file": "phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_plan_proposed.json",
+  "canonical_plan_sha256": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+  "plan_file_sha256": "181725548f329877709ddf6555d252509d409ebc1e440d3586678d6c50aa3a53",
+  "executor": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release",
+  "executor_commit": "66fd064ca92f3cc57fe8b8640b21b31105cd4801",
+  "protocol": {
+    "warmup_steps": 5,
+    "measured_steps": 10,
+    "recorded_steps": 15,
+    "repetitions": 1,
+    "repetition": 0,
+    "modes": [
+      "off",
+      "on",
+      "nvtx",
+      "on_nvtx"
+    ],
+    "preserve_all_samples": true,
+    "trimming": false,
+    "scaling": false
+  },
+  "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "qualification": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+    "sha256": "ce087c66bb6b0a9e871c128f2b923602b1dd03cb560b006adb331001f30c86e8"
+  },
+  "source_count": 1773,
+  "local_destinations": {
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_plan.json",
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_submission.json",
+    "local_report": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_business.json",
+    "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_observations.jsonl",
+    "validation_summary": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_validation_summary.json"
+  },
+  "exclusive_cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0",
+  "resources": {
+    "group": "codesign",
+    "gpu_kind": "H800",
+    "gpu": 1,
+    "cpu": 8,
+    "memory_MiB": 128000,
+    "attempts": 1,
+    "max_running_minutes": 105,
+    "max_gpu_minutes": 105,
+    "max_cpu_core_minutes": 840,
+    "max_cloud_marker_logical_bytes": 17179869184
+  },
+  "stop": "Use rjob_stop.sh for this exact personal owner if first observed Running reaches 105 minutes, sampled logical bytes in the complete exclusive cloud marker reach 16 GiB (including NCCL files), or tracking cannot be maintained. No automatic retry. Polling and shutdown may overshoot; this is not a hard billing or file-system limit.",
+  "basis": {
+    "verified_two_mode_files": [
+      "target_dense_fit_verification_20261208host1fitb_rank0.json",
+      "target_dense_fit_verification_20261208host1fitb_rank1.json",
+      "target_dense_fit_verification_20261208host1fitb_rank2.json",
+      "target_dense_fit_verification_20261208host1fitb_rank3.json"
+    ],
+    "two_mode_container_seconds": [
+      1955.0,
+      1786.0,
+      1544.0,
+      1737.0
+    ],
+    "two_mode_rank0_artifact_bytes": 25992722,
+    "planning_extrapolation_only": {
+      "method": "2 x measured rank0 on + on_nvtx; off and nvtx costs unmeasured",
+      "seconds": 3910.0,
+      "bytes": 51985444
+    }
+  },
+  "before_submission": [
+    "Obtain authorization for this diagnostic. Rebuild the identical plan, verify released qualification/readiness and live inputs; recheck vacancy, capacity and lack of prior submission.",
+    "Bind the exact plan to one staged budget and confirm resource serialization; start the whole-marker and owner monitor before spawn."
+  ],
+  "required_originals": {
+    "off": [
+      "log",
+      "rank_business",
+      "trace"
+    ],
+    "on": [
+      "log",
+      "rank_business",
+      "trace"
+    ],
+    "nvtx": [
+      "log",
+      "rank_business",
+      "trace",
+      "profile"
+    ],
+    "on_nvtx": [
+      "log",
+      "rank_business",
+      "trace",
+      "profile"
+    ]
+  },
+  "expected_original_count": 14,
+  "success": [
+    "Verify platform and replica, personal owner, same UID, device, image, NFS, zero exit/restarts and release.",
+    "Verify each mode against its native per-mode semantic predicate. Reopen and hash all 14 originals including both Nsight profiles, bind journal and summary, and measure full directory and both clocks.",
+    "Publish actual times and bytes, preserving any failure without automatic replacement. No other rank or repetition, bound, or comparison follows."
+  ],
+  "formal_bound": null,
+  "matched_native": null,
+  "formal_accuracy_passed": false,
+  "job_created": false
+}

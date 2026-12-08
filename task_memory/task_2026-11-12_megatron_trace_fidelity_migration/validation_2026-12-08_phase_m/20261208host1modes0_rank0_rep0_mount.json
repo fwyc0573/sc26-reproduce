@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-08T12:45:21.921375+00:00",
+  "canonical_plan_sha256": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+  "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+  "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "cloud_mount": true,
+  "group": "codesign",
+  "pull_code": false,
+  "preemptible": false,
+  "task_specs": [
+    "default"
+  ],
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "128000Mi"
+    },
+    "requests": {
+      "cpu": "8",
+      "nvidia.com/gpu": "1",
+      "memory": "128000Mi"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "positive_tags": [
+    "H800"
+  ],
+  "plan_in_worker_command": true,
+  "job_created": false
+}
