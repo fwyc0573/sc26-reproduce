@@ -543,3 +543,44 @@ def test_no_preparation_never_uses_historical_fit_or_admission(modules):
     with pytest.raises(FileNotFoundError):
         modules.prep.admit("fresh", modules.task / "no-fit", modules.task)
     assert not (modules.task / "target_dense_preparation.json").exists()
+
+
+def test_fit_release_reads_original_capture_files_on_selected_mount(modules, monkeypatch):
+    import getpass
+    import shlex
+    import subprocess
+
+    plan = modules.prep.prepare_plan("fresh", 0, modules.task)
+    assert capture_plan(modules, monkeypatch, plan) == 0
+    cloud = modules.timing.CLOUD
+    reader = importlib.import_module("dense_capture_files")
+    remote = modules.task.parent / "mounted cloud"
+    remote.mkdir()
+    report = json.loads(Path(plan["local_report"]).read_bytes())
+    artifacts = modules.prep.capture_artifacts(plan, report)
+    for filename in artifacts:
+        source = Path(filename)
+        mounted = remote / source.relative_to(cloud)
+        mounted.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(mounted)
+    with pytest.raises(ValueError, match="capture artifacts changed"):
+        release_plan(modules, plan)
+    assert not Path(plan["receipt_path"]).exists()
+    run = subprocess.run
+    host = getpass.getuser() + "@fixture"
+    monkeypatch.setenv("DENSE_CAPTURE_SSH_ROOT", host + ":" + str(remote))
+
+    def remote_python(argv, **options):
+        assert argv[:-1] == ["ssh", "-o", "BatchMode=yes", "--", host]
+        python, *args = shlex.split(argv[-1])
+        assert python == "python3"
+        return run([sys.executable, *args], **options)
+
+    monkeypatch.setattr(reader.subprocess, "run", remote_python)
+    changed = remote / Path(plan["commands"][-1]["profile"]).relative_to(cloud)
+    with mutated_artifact(changed, "changed"):
+        with pytest.raises(ValueError, match="capture artifacts changed"):
+            release_plan(modules, plan)
+    assert not Path(plan["receipt_path"]).exists()
+    assert release_plan(modules, plan)["freeze_released"]
+    assert modules.prep.released_fit(modules.task, "fresh", 0)[1] == artifacts

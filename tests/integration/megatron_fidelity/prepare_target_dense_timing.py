@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 import target_dense_timing_matrix as timing
@@ -112,6 +113,19 @@ def capture_artifacts(plan, report):
     return artifacts
 
 
+def verify_capture_artifacts(artifacts):
+    """Reopen capture bytes on the selected filesystem and compare all producer digests."""
+    from dense_capture_files import ssh_digests
+
+    location = os.environ.get("DENSE_CAPTURE_SSH_ROOT")
+    if location:
+        actual = ssh_digests(location, timing.CLOUD, artifacts)
+        passed = actual == artifacts
+    else:
+        passed = all(timing.verify_hashes(artifacts).values())
+    timing.require(passed, "Dense preparation capture artifacts changed or are missing")
+
+
 def release_fit(client, receipt, owner_exit_code, reader):
     receipt["freeze_released"] = False
     from release_target_dense_timing_matrix import verify_release
@@ -122,8 +136,7 @@ def release_fit(client, receipt, owner_exit_code, reader):
         timing.require(receipt["matrix_sha256"] == timing.sha256(plan["plan_path"])
                        and receipt["source_sha256"] == plan["source_sha256"], "Dense fit owner differs from plan")
         report = json.loads(Path(receipt["local_report"]).read_text())
-        timing.require(all(timing.verify_hashes(capture_artifacts(plan, report)).values()),
-                       "Dense fit artifacts changed before release")
+        verify_capture_artifacts(capture_artifacts(plan, report))
         receipt["business_sha256"] = timing.sha256(receipt["local_report"])
     if owner_exit_code == 0:
         receipt.update(freeze_released=True, owner_exit_code=owner_exit_code,
@@ -151,7 +164,7 @@ def released_fit(task, marker, rank):
                    "Dense preparation needs a successfully released fit owner")
     report = json.loads(Path(plan["local_report"]).read_text())
     artifacts = capture_artifacts(plan, report)
-    timing.require(all(timing.verify_hashes(artifacts).values()), "Dense preparation capture artifacts changed")
+    verify_capture_artifacts(artifacts)
     inputs = {str(path): timing.sha256(path) for path in (plan_path, receipt_path, Path(plan["local_report"]))}
     return plan, artifacts, inputs
 

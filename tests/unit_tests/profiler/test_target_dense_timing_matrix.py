@@ -453,6 +453,14 @@ def test_worktree_gpu_inventory_counts_and_excludes_sibling(modules, monkeypatch
     assert modules.launcher.receipt_roots(sibling) == [current, sibling]
     assert modules.launcher.account_gpus(None, sibling, requested=4, reader=read)['aggregate_task_gpu'] == 6
 
+    reservation = sibling / "new_submission.json"
+    reservation.write_text(json.dumps({"reservation": True, "gpu": 1}))
+    reserved = modules.launcher.account_gpus(None, current, reader=read)
+    assert reserved["aggregate_task_gpu"] is None
+    with pytest.raises(ValueError, match="Outstanding unbound GPU reservation"):
+        modules.launcher.require_admission(reserved)
+    reservation.write_text(json.dumps({"name": None, "gpu": 1}))  # Historical failures before reservation.
+
     receipt(current, 'copy.json', 'cp1', 2)
     receipt(sibling, 'unbound.json', 'unbound', 3)
     calls.clear()

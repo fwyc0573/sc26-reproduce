@@ -73,7 +73,11 @@ def account_gpus(client, task, requested=1, reader=inspect_job):
             else:
                 ignored.append(path.name)
             continue
-        if not isinstance(receipt, dict) or not receipt.get("name") or "gpu" not in receipt:
+        if not isinstance(receipt, dict) or "gpu" not in receipt:
+            continue
+        if not receipt.get("name"):
+            if receipt.get("reservation") is True and receipt["gpu"] != 0:
+                blockers.append(f"Outstanding unbound GPU reservation: {path}")
             continue
         terminal = receipt.get("terminal") or {}
         if isinstance(terminal, dict) and terminal.get("phase") in timing.TERMINAL_PHASES:
@@ -123,7 +127,7 @@ def account_gpus(client, task, requested=1, reader=inspect_job):
     if active + requested > 8:
         blockers.append(f"Eight-GPU task ceiling exceeded: {active} active + {requested} requested > 8")
     unknown = any("query_error" in entry for entry in jobs.values()) or any(
-        error.startswith(("Malformed", "Invalid", "Conflicting")) for error in blockers)
+        error.startswith(("Malformed", "Invalid", "Conflicting", "Outstanding")) for error in blockers)
     return {"known_active_task_gpu": active, "requested_gpu": requested,
             "aggregate_task_gpu": None if unknown else active + requested,
             "gpu_limit": 8, "resource_jobs": jobs, "excluded_nodes": excluded,
