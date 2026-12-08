@@ -1,0 +1,23 @@
+# Qwen non-overlap qualification and current native timing intake
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-09 | Verified the original Expert CPU result and real planning consumers; priced the exact six-window plan and tested live admission. |
+
+Ticket 09. `S=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT`, `X=$S/qwen-nonoverlap-inputs`, `Q=$S/qwen-native-budget`, `B=$Q/expert-release`, `C=/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation`. `R` is this task directory, `PY=/data/ycfeng/envs/megatron-core020-cu130/bin/python` (3.12.13); personal SDK uses `/data/ycfeng/tmp/stepmind-env/bin/python` (3.10). Qualification worker Python 3.12.13. No new GPU allocation in this checkpoint.
+
+| Expert check | Expected and observed |
+| --- | --- |
+| Original CPU owner and replica | `exp-1208-225012-539869` / `19554c81-0dac-406e-a187-f1c9c394eaac`, `cpu-0123`, both Succeeded, owner/container exit 0 and no restarts. 16 CPU, zero GPU, 6,238 container seconds (1,663.47 CPU-core-min). The native operand source remains historical. |
+| Snapshot content and rank metadata | Original worker verified exact model, optimizer, RNG and scheduler state. The independently read qualification, worker and local report agree. All eight original snapshot SHA, sizes, mtimes and eight audit digests match; 11,185,373,232 snapshot bytes, 120 rank-steps. Exact references are in `phase_m_qwen_expert_replicas_20261209_operand_release.json`. |
+| Actual downstream readers | Existing verifier and consumer exited 0. Both real consumers bind UID `19554c81-0dac-406e-a187-f1c9c394eaac` and qualification SHA `fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621`. Native canonical SHA `be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e`, rank 0 strict SHA `b3cd215ed7eb846960e778801b576dcf0b52e38220f3829028acffa532e69fb8`; 1,846 pinned files each. Six eight-rank commands: repetitions 0–2 for off and NVTX; each 5 warmup + 10 measured steps. Rank 0 strict is prepared only. |
+| New source-specific spending | Historical six-window native run: 2,067 s and 4,549,039,510 B. Independent single-use spend: 8 H800 / 64 CPU / 256000 MiB, 45 minutes from first observed Running, 360 GPU-min, 2,880 CPU-core-min and 6 GiB logical bytes over the entire dedicated directory. No replacement. Real budget schema rejects attempt 1. |
+| SDK, mounts and capacity | Exact plan rebuilt from the qualified inputs. Intercepted the real `spawn_tasks` before control-plane submission. One non-preemptible H800/codesign replica, correct image, local NFS and cloud mounts; exclusive cloud directory and four local destinations vacant. Actual accounting at 00:41:05 HKT was 4 active + 8 requested = 12, above eight; sole blocker. Registration and execution require a fresh locked reading of 0+8/8, source check and independent monitor. |
+
+Reproduction (original producers must not be relaunched): existing `bash "$X/env-cpu.bash" "$X/await-qualified.py" expert_replicas` with the original owner, followed by the existing consumer `PYTHONPATH="$C/tests/integration/megatron_fidelity" "$PY" -B "$Q/consume.py" expert_replicas`. These use exclusive output paths. The separate archive invocation was `PYTHONPATH="$C/tests/integration/megatron_fidelity" "$PY" -B "$Q/archive-qualification.py" expert_replicas`; `bash "$B/env.bash" "$B/mount.py"` and `bash "$B/env.bash" "$B/check.py"` verified actual SDK serialization, rebuilt plan equality, original identity and unregistered schema. The SHA of the actual native plan file is `2b3a93adf95652d41e022cf721e1fd8bee1855cc2bc95a54f5b941134f2a629b`; the canonical SHA above is the identity used by the budget reader. The eight snapshot SHA were fully recomputed by the independent verifier once; the later inexpensive check compares size/mtime, rehashes all eight audit files and both qualification originals.
+
+Independent assessment: The single milestone/decision review reached the 300-second limit (exit 124, empty stdout, stderr `error: interrupted`); no independent verdict, no resubmission. The executor verified both consumers and the exact inputs, six commands, spending limits and SDK template under standing comparable approval. A fresh 0+8/8 check with no blockers is still mandatory. Review scope was this successful release and its single source-specific spending decision, not runtime error diagnosis. Exact disposition: `phase_m_qwen_expert_replicas_20261209_native_preflight.json`.
+
+No current GPU timing has been observed. Native timing does not record per-step MoE routing tensors. No fake/native pairing, numerical score, formal elapsed bound, MG release, or Ticket 10 device evidence follows from these checks. TP has its own owner and requires separate evidence.

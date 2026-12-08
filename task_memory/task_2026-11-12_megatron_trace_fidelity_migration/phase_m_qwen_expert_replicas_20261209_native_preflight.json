@@ -1,0 +1,108 @@
+{
+  "qualified_inputs": {
+    "case": "expert_replicas",
+    "qualification_owner_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+    "verifier_sha256": "85c7f6550229505b15e5662496bacd9c7e5c64905a209796e795bb34cd4a1b71",
+    "rank_snapshots": 8,
+    "native_canonical_sha256": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+    "native_source_count": 1846,
+    "native_capture_sources": {
+      "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+      "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+    },
+    "strict_rank": 0,
+    "strict_canonical_sha256": "b3cd215ed7eb846960e778801b576dcf0b52e38220f3829028acffa532e69fb8",
+    "strict_sources": 1846,
+    "gpu_admission_asserted": false,
+    "job_created": false
+  },
+  "sdk": {
+    "at": "2026-12-08T16:41:05.447949+00:00",
+    "canonical_plan_sha256": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+    "accounting": {
+      "known_active_task_gpu": 4,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 12,
+      "blockers": [
+        "Eight-GPU task ceiling exceeded: 4 active + 8 requested > 8"
+      ]
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "off_platform_checks": {
+    "at": "2026-12-08T16:42:31.695224+00:00",
+    "approval_digest": "bba4bee6b2c0a4b0c58c773ea70f3c6e471be3908f3238f02a3aad87d599e164",
+    "plan": "be908e1d7c00f930aaea1199922d8785d7b076967acd6e4d3fc323476ddea12e",
+    "sources": 1846,
+    "read": {
+      "snapshot_stat_count": 8,
+      "rank_audit_sha_count": 8,
+      "qualification_and_worker_matched": true,
+      "full_snapshot_sha_previously_reopened": true
+    },
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "attempt_1_refused": true,
+    "registration": false
+  },
+  "proposed_spend": {
+    "gpu": 8,
+    "cpu": 64,
+    "memory_mib": 256000,
+    "minutes_from_first_running": 45,
+    "gpu_minutes": 360,
+    "cpu_core_minutes": 2880,
+    "directory_bytes": 6442450944
+  },
+  "historical_reference": {
+    "uid": "05ceb12b-97f2-4b7a-b265-b010006f6294",
+    "seconds": 2067.0,
+    "bytes": 4549039510
+  },
+  "review": {
+    "model": "gemini-4-carbon-medium",
+    "mode": "plan",
+    "timeout_s": 300,
+    "exit": 124,
+    "stderr": "error: interrupted",
+    "stdout_bytes": 0,
+    "verdict": null,
+    "resubmitted": false,
+    "prompt_sha256": "e3ba99b59438285d09a8c656c58c3d4c40bc6c34837984189232a8ab12f14e8a"
+  },
+  "reservation": false,
+  "formal_accuracy_result": null
+}

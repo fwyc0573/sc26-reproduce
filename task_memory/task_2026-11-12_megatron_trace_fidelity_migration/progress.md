@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the original Expert CPU qualification and matched six-window/strict plans. |
 | 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
 | 2026-12-09 | Verified the original GPU start, locked admission and worker H800 readback. |
 | 2026-12-09 | Recorded the same-workload one-attempt Dense spending decision. |
@@ -11031,3 +11032,5 @@ Ticket 09: current Dense operand source `20261208densecurrent1` passed all four 
 09: Dense current operand recorder `exp-1209-001631-307313` / `f3e7ce02-677d-4acc-8047-77a1a6697695` is Running on `gpu-h800-0204`, with 4 H800 seen in the worker, 0 restarts, 0+4/8 under the admission lock. The worker opened the frozen 1,661-source CPU argument report. Watch the original owner; independently verify four original rank reports and 60 steps before the separately staged CPU validation. Qwen 0-GPU owners were Running with original UIDs and zero restarts at 00:13 HKT. No new timing or qualification result.
 
 Ticket 09: The fit publisher and its downstream readers now select the same immutable file for the registered Dense operand qualification. The real archive `20261208host1fitb` was preserved and refused even when renamed as the new generation. The isolated fit source is `caf421b89`; see `test_report_2026-12-09_dense_fit_publication.md`. No current fit, native timing, budget or formal bound was released.
+
+09 Expert: eight actual snapshot SHA and 120 rank-steps qualified under the original CPU UID; current native/strict entrypoints reopened all 1,846 pins. SDK serialization and unregistered one-attempt budget checks passed; observed 4+8/8 fails capacity as expected. See `test_report_2026-12-09_qwen_native_intake.md`.

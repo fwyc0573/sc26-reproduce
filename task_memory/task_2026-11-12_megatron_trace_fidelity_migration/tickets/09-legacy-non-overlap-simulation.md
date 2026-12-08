@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the independent eight-rank Expert CPU qualification and real plan intake. |
 | 2026-12-09 | Verified the generation-specific Dense fit publication and real historical refusal. |
 | 2026-12-08 | Verified the four-rank prospective Dense controls and capture-policy source matching. |
 | 2026-12-08 | Verified both independent Qwen CPU starts, current replay readiness and archive intake limits. |
@@ -108,3 +109,5 @@ Expert and TP archival input selection passed for all 16 ranks. The shared curre
 All four Dense rank/rep0 controls have independently released 14 originals each. All 80 prospective rank/mode/ordinal results matched. Eight of the 16 strict/timed units now have observations only. No upper bound or further repetition is released. The actual runner and observer differ from the integration versions; retain the candidate only for byte-matched captures, enforced by `d746098`. See `test_report_2026-12-08_dense_fake_residual.md`. Both non-overlap Qwen 0-GPU workers remained Running with zero restarts at 23:42 HKT.
 
 Ticket 09: The fit publisher and its downstream readers now select the same immutable file for the registered Dense operand qualification. The real archive `20261208host1fitb` was preserved and refused even when renamed as the new generation. The isolated fit source is `caf421b89`; see `test_report_2026-12-09_dense_fit_publication.md`. No current fit, native timing, budget or formal bound was released.
+
+Expert operand release: 120 rank-steps and eight snapshot digests verified from original owner and cloud. The six-window native and rank-zero strict plans bind that qualification; initial SDK dry-run refused capacity with 4+8/8. Native timing and formal acceptance remain open. [Verification](../test_report_2026-12-09_qwen_native_intake.md).
