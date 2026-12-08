@@ -30,3 +30,17 @@ bash "$L" "$B/mount.py"
 The proposed cap is 105 GPU-min, 840 CPU-core-min, 16 GiB across the exclusive directory, one attempt. A fresh live admission and the new four-mode spending decision are required. A successful run would supply one observed duration; it cannot establish 16 conservative per-unit bounds or the matched native numerical gates. Machine results: `validation_2026-12-08_phase_m/20261208host1modes0_rank0_rep0_{local,sdk,mount}.json`.
 
 Post-review: `PYTHONPATH="$F/tests/integration/megatron_fidelity" python3 -B "$B/decision-check.py"` (with `T` exported to the delivery task directory, `F` the frozen executor). An in-memory one-attempt policy rejected attempt 1 while the production registry remained unmodified. Reopened qualification SHA, listed all file-set differences (10 added, 3 removed, all 1,763 common hashes equal), checked `fake` residual policy is absent and `fresh_qualification_release_asserted=false`. Full evidence in `validation_2026-12-08_phase_m/20261208host1modes0_rank0_rep0_budget_checks.json`.
+
+## Authorized execution
+
+At 2026-12-08T13:18:35.879667+00:00 the independent watcher observed Running, `exp-1208-211810-497309` / UID `fc8c1579-9e65-4b69-bcc3-c50ab3357647`. `phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0_start.json` binds SDK, owner and physical placement. Rebuilt complete plan equal; five destinations vacant; qualification/native/audit and 60 pipeline sizes matched; attempt 1 refused. Whole exclusive cloud marker monitoring and owner remained attached. Platform and worker H800, 8 CPU, 128000 MiB, personal owner and NFS matched. Terminal and original-readback criteria remain pending. Source: `/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release`; owner Python 3.10.6, worker 3.12.13. Exact commands (run once in order):
+
+```bash
+B=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/dense-modes-r0/execution
+L=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/fit-executor/launch.bash
+bash "$L" "$B/register.py"
+bash "$L" "$B/mount.py"
+bash "$B/start.bash"
+# Separate verifier, waiting for terminal receipts:
+bash "$B/verify-after.bash"
+```

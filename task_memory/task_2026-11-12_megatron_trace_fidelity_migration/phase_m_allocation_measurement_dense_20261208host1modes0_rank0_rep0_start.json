@@ -1,0 +1,135 @@
+{
+  "at": "2026-12-08T13:19:18.225565+00:00",
+  "name": "exp-1208-211810-497309",
+  "uid": "fc8c1579-9e65-4b69-bcc3-c50ab3357647",
+  "marker": "20261208host1modes0",
+  "plan_file_sha256": "181725548f329877709ddf6555d252509d409ebc1e440d3586678d6c50aa3a53",
+  "plan_canonical_sha256": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+  "preflight": {
+    "at": "2026-12-08T13:17:16.293052+00:00",
+    "plan": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+    "approval": "13ad963e1b0fafaf766572c55c71b6869d43a2fc1e74d706b357f3cdb5535b4b",
+    "cloud": {
+      "at": "2026-12-08T13:16:27.145007+00:00",
+      "reader": "i-fengyicheng",
+      "worker_destination": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0",
+      "remote_destination": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1modes0_rank0_rep0",
+      "destination_absent": true,
+      "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+      "rank0_initial": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/initial/rank0.pt",
+        "bytes": 20641258927,
+        "mtime_ns": 1796630496478026274
+      },
+      "cloud_write": false
+    },
+    "inputs": {
+      "at": "2026-12-08T13:16:28.027860+00:00",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1/samples/audit/rank0.json",
+      "audit_sha256": "09e556f61bb1f6b53393d8b1c9f8e5cd7fae7a65aa1f0ccec8c0b6b11cf4503c",
+      "audit_bytes": 8246936,
+      "pipeline_count": 60,
+      "distinct_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "pipeline_sizes_match": true,
+      "cloud_write": false
+    },
+    "sources": 1773,
+    "accounting": {
+      "known_active_task_gpu": 3,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 4,
+      "gpu_limit": 8,
+      "blockers": []
+    },
+    "attempt_1_refused": "Requested stage, unit or attempt is not explicitly approved"
+  },
+  "sdk": {
+    "at": "2026-12-08T13:16:13.867411+00:00",
+    "canonical_plan_sha256": "16aba07b60347c526982976ce1d3dfc8a35a1a366cc7661445a112d14910952b",
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "first_running": "2026-12-08T13:18:35.879667+00:00",
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "creator": "i-fengyicheng",
+  "group": "codesign",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "placement": {
+    "node": "gpu-h800-0390.host.platform.shaipower.com",
+    "uuid": "GPU-e1ff1c1a-bdea-4829-49c2-2f2c0fa109dc",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "platform_phase": "Running",
+  "final_verification_pending": true
+}
