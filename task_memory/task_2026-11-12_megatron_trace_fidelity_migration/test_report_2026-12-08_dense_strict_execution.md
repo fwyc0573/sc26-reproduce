@@ -26,3 +26,15 @@ bash "$E/verify-after.bash"
 ```
 
 `start.bash` starts the independent byte/identity monitor through `$L` and calls `$L "$E/preflight.py"` once; the latter refreshes both personal cloud reads, rebuilds the native plan, calls `require_staged_budget` in a fresh interpreter, serializes the SDK shape and calls the native `execute`. `verify-after.bash` waits for both exit codes before any original-readback verdict. Raw monitoring and launcher logs are in `$E`. `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_start.json` contains the independently read inputs, frozen peer plan digests and live worker evidence.
+
+## Rank 0: observed strict completion
+
+`exp-1208-201041-270841` (UID `1aed0f14-7d65-426b-8871-c137ee4853e3`), gpu-h800-0235.host.platform.shaipower.com: platform and replica Succeeded, container exit 0/restart 0, source freeze released. The same-UID report, summary and journal matched and all 15 strict ordinals passed against the qualified native inputs. The three cloud originals were reopened, hashed and checked with `strict_verdict`; full paths and identities are in `phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_verified.json`.
+
+| Original | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `log` | 141759 | `1e27d472374f2481e0870a19f334886594da76550b2aa881463f521ddd1976bd` |
+| `rank_business` | 11780 | `6c920127f08c94ef4e77eb7d1097c7f6acd63de2fc00b3995b0bbb7750f3809d` |
+| `audit` | 8246555 | `e2fd6592f62fda9cc013e2d88f6f1177422ec1d64cd9b2c64ab3bf67560ca51d` |
+
+Container 2156.000 s; worker entry through final summary 2155.262549 s; container window minus worker 0.737451 s (platform timestamps have limited precision). Disjoint recorded worker spans: worker_entry 0.233190 s; plan_and_owner_check 4.535031 s; publication 0.002024 s; worker_preflight 0.315010 s; publication 0.001767 s; child 2148.338169 s; validation 0.293703 s; publication 0.002398 s; publication 0.001888 s; source_recheck 0.827304 s; publication 0.002278 s. Gaps within the worker: 0.709786 s. The aggregate completion span is not added to the nested work. Watchdog Running observation 2152.172 s; container-based usage 35.933 GPU-min and 287.467 CPU-core-min. The complete directory contained 3 files, 8400094 logical bytes at final read; maximum sampled size 141759 bytes. No matched native step, formal bound or accuracy result.

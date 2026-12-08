@@ -1,0 +1,94 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "688e61fe3e48f0af343da653fab6d9c6e91b3216a4e85bd61dd39122b902a8cc",
+  "case": "dense",
+  "rank": 0,
+  "unit": "strict",
+  "marker": "20261208host1r0",
+  "owner": {
+    "name": "exp-1208-201041-270841",
+    "uid": "1aed0f14-7d65-426b-8871-c137ee4853e3",
+    "replica": "exp-1208-201041-270841-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-release/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples",
+        "--rank",
+        "0",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/strict.log",
+          "sha256": "1e27d472374f2481e0870a19f334886594da76550b2aa881463f521ddd1976bd",
+          "bytes": 141759
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples/business.json",
+          "sha256": "6c920127f08c94ef4e77eb7d1097c7f6acd63de2fc00b3995b0bbb7750f3809d",
+          "bytes": 11780
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict/capture/samples/audit/rank0.json",
+          "sha256": "e2fd6592f62fda9cc013e2d88f6f1177422ec1d64cd9b2c64ab3bf67560ca51d",
+          "bytes": 8246555
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 0,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "6c920127f08c94ef4e77eb7d1097c7f6acd63de2fc00b3995b0bbb7750f3809d"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_business.json",
+    "sha256": "27e69c4fbd6103d8183f51a37919594f0b1b881b33de40503e080c0b458b3522"
+  },
+  "report_sha256": "27e69c4fbd6103d8183f51a37919594f0b1b881b33de40503e080c0b458b3522",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_dense_20261208host1r0_rank0_strict_observations.jsonl",
+  "journal_prefix_sha256": "7ef2baf65bdb2d8d9cbfc487647ee4889d70505fb04fc2c2fb8946e0705d070e",
+  "summary_sha256": "a1a86aa2cb67392d9a1e5a37c052944f20de41ddee06c145819872712abd0c32"
+}
