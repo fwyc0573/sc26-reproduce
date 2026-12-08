@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Verified case-specific matrix input selection on all 16 Qwen ranks. |
 | 2026-12-08 | Checked current Qwen CPU probes, live owner retention and SDK preparation for both original configurations. |
 | 2026-12-08 | Recorded three independent live admissions and distinct Dense nodes. |
@@ -11004,3 +11005,5 @@ Ticket 09 Dense rep0 diagnostic: 16/16 compute medians within 5% (maximum 0.705%
 09: Current Gloo 40/40 and Expert 64/64 CPU checks passed. Both historical native owner reads returned 404. Actual native SDK dry-runs with newly bound readiness pass for both cases; no new GPU requested. AGY design process exited 124 after emitting actionable findings and a local plan; see the actual-input report and design review.
 
 09: Fixed case-specific native rank selection. Both original non-overlap Qwen reports reproduced the missing top-level `ranks` before the change. CPU matrix assembly now binds all 16 inputs to the intended command; three neighboring overlap tests passed. No formal gate was opened.
+
+09: Accepted one independent 0-GPU, 16-CPU qualification per original Qwen workload. New markers and bound plans retain archival provenance; current-source matched GPU timing has its own gate. Verified new snapshot SHA intake, including same-size/same-mtime negative case, 25 operand tests, real SDK templates and exclusive cloud paths.

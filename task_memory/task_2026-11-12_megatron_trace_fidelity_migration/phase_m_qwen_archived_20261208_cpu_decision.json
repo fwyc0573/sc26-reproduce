@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-08T14:48:53.785805+00:00",
+  "owner_decision": "Proceed once per reviewed immutable input and new marker under comparable CPU approval. No historical release, GPU budget or numerical admission is granted.",
+  "cases": {
+    "expert_replicas": {
+      "sdk": {
+        "at": "2026-12-08T14:48:17.560768+00:00",
+        "case": "expert_replicas",
+        "plan_sha256": "bf5d1b21401bad28e76381b33f36e6811131885e676d1da8e87ac53660161ef3",
+        "sources": 1718,
+        "resources": {
+          "limits": {
+            "cpu": "16",
+            "nvidia.com/gpu": "0",
+            "memory": "64000Mi"
+          },
+          "requests": {
+            "cpu": "16",
+            "nvidia.com/gpu": "0",
+            "memory": "64000Mi"
+          }
+        },
+        "mounts_verified": true,
+        "job_created": false,
+        "blockers": [],
+        "committed": 3,
+        "cloud_absent": true
+      },
+      "plan": "target_qwen_expert_operand_qualification_plan_20261208archive1.json",
+      "native": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+      "output": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_operands_20261208archive1",
+      "historical_seconds": 5898.658522051
+    },
+    "tensor_parallel": {
+      "sdk": {
+        "at": "2026-12-08T14:48:17.006302+00:00",
+        "case": "tensor_parallel",
+        "plan_sha256": "2784cb72e274c55fe1944e630b2785a1f341af0923fa6278e3c300e3ab26c2ba",
+        "sources": 1717,
+        "resources": {
+          "limits": {
+            "cpu": "16",
+            "nvidia.com/gpu": "0",
+            "memory": "64000Mi"
+          },
+          "requests": {
+            "cpu": "16",
+            "nvidia.com/gpu": "0",
+            "memory": "64000Mi"
+          }
+        },
+        "mounts_verified": true,
+        "job_created": false,
+        "blockers": [],
+        "committed": 3,
+        "cloud_absent": true
+      },
+      "plan": "target_qwen_tp_operand_qualification_plan_20261208archive1.json",
+      "native": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+      "output": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_operands_20261208archive1",
+      "historical_seconds": 7811.948997008
+    }
+  },
+  "source_review": "review_2026-12-08_qwen_nonoverlap_sources.md",
+  "attempts_per_case": 1,
+  "workers_per_case": 1,
+  "per_worker": {
+    "gpu": 0,
+    "cpu": 16,
+    "memory_mi": 64000
+  },
+  "source_code_verification": "25 Qwen operand tests plus actual Torch checkpoint mutation at fixed byte count and mtime; matrix prerequisites remain closed."
+}

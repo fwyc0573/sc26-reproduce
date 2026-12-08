@@ -282,13 +282,15 @@ CASES = {
         DENSE_PHASES, {"native": "dense", "fake": None},
         operand_readiness="target_dense_timing_cpu_20261208host1.json"),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
-        "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",
+        "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261208archive1",
         "20261120qwenformal3", DENSE_PHASES,
-        {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine"),
+        {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
+        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
-        "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261118v",
+        "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261208archive1",
         "20261120qwenformal3", DENSE_PHASES,
-        {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine"),
+        {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
+        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
 }
 
 # Each overlap case owns fresh initialization, reductions, TP/EP and PP operands.

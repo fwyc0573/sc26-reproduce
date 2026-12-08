@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Bound two independent CPU qualification plans for archived Qwen operands. |
 | 2026-12-08 | Recorded the three comparable rank-specific Dense control budgets. |
 | 2026-12-08 | Recorded the conditional Qwen execution and independent offline validation. |
 | 2026-12-08 | Activated the single matched Dense native timing attempt. |
@@ -845,3 +846,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 10: Freeze host and offline reader sources and validate original matrix serialization → one single-use registration → wait for the earlier four-mode job to release → real 0+8/8 admission with vacancy and live watcher → compare all eight rank prefixes and recursive inventory after terminal release → report the selected device edge or unknown. Continue independent Dense evidence work.
 
 09: Check verified rank-zero receipts and the two frozen prospective selectors → register the other three ranks with separate one-attempt budgets → require a bound node with no errors before each independent next launch → verify 14 originals per rank, all receipts and the two prospective 10-step controls. 10: the eight-rank attempt is spent; the real BF16 wrapper regression passes on CPU. Preserve the failed original and the unknown device edge.
+
+09: Register `20261208archive1` CPU qualification only for Expert and TP → independently reopen snapshot contents and rank inputs with current sources and a new local/worker/cloud output → verify terminal UID, zero restarts and bound SHA before any consumer admits that report. In parallel, run current replay-readiness gates; distinct Dense jobs continue. The two original operand owners remain historical; future native timing requires its own current capture.

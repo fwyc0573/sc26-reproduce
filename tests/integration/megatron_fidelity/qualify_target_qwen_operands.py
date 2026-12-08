@@ -44,11 +44,13 @@ def qualify_initial(audit, directory):
         raise ValueError("Native Qwen initial RNG differs from its audited initialization")
     if initial["scheduler"] != audit["scheduler_initial_state"]:
         raise ValueError("Native Qwen initial scheduler differs from its audited initialization")
+    with path.open("rb") as stream:
+        snapshot_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
     after = path.stat()
     if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
         raise ValueError("Native Qwen initial checkpoint changed during qualification")
     return {"rank": audit["logical_rank"], "path": str(path), "bytes": after.st_size,
-            "mtime_ns": after.st_mtime_ns, "model_optimizer_rng_scheduler_exact": True}
+            "mtime_ns": after.st_mtime_ns, "sha256": snapshot_sha256, "model_optimizer_rng_scheduler_exact": True}
 
 
 def qualify_pipeline(audits, row):

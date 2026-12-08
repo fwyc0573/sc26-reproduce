@@ -188,6 +188,8 @@ class MatrixRelease:
                 initial_sha = sha256(path)
                 self.artifacts[str(initial["path"])] = initial_sha
         require(initial_sha and re.fullmatch(r"[0-9a-f]{64}", initial_sha), "Missing strict initial state digest")
+        if "sha256" in initial:
+            require(initial_sha == initial["sha256"], "Initial state differs from the qualified checkpoint bytes")
         self.artifact({"path": initial["path"], "sha256": initial_sha}, initial["path"])
         return initial_sha
 
