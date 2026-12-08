@@ -59,6 +59,14 @@ def inputs(env, name="expert_replicas"):
     files = case.evidence(env.records)
     pins = {str(path): env.timing.sha256(path) for path in (
         env.source, *env.timing.task_module_sources([ROOT / "megatron/profiler/core020_capture.py"]))}
+    if name == "dense":
+        cmd = ROOT / "megatron/profiler/cmd.py"
+        pins[str(cmd)] = env.timing.sha256(cmd)
+        readiness_fixture = importlib.import_module("test_dense_cpu_readiness")
+        schedule = env.target / "megatron/core/pipeline_parallel/schedules.py"
+        schedule.parent.mkdir(parents=True)
+        schedule.write_text("# Synthetic CPU readiness target.\n")
+        pins[str(schedule)] = env.timing.sha256(schedule)
     if case.configuration:
         _, files, docs, _ = env.fixtures.qwen_overlap_prerequisites(env, env.monkeypatch, env.records, case)
         # That existing fixture provides an independent immutable target checkout.
@@ -88,10 +96,11 @@ def inputs(env, name="expert_replicas"):
                  "image": env.cases.IMAGE, "source_sha256": pins,
                  "command": ["/bin/bash", "-c", "set -e\nexec native"]}
         readiness = {"passed": True, "execution_completed": True, "source_sha256": pins,
-            "capture": {"passed": True}, "dense_replay": {"passed": True},
-            "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40, "timed_parallel_metadata_records": 40},
-            "simulation2": {"execution_completed": True}, "simulation8": {"execution_completed": True},
-            "pytest": {"stdout": "97 passed"}, "late_root": {"execution_completed": True, "cases": [1, 2, 3, 4]}}
+            "dense_replay": {"passed": True},
+            "parallel_replay": {"timed_parallel_replay_boundaries_exact": 40, "timed_parallel_metadata_records": 40}}
+        if name == "dense":
+            owner.update(marker=case.native_marker, target_source=str(env.target),
+                         target_commit=readiness_fixture.readiness.TARGET_COMMIT)
         docs = {"native_business": native, "native_submission": deepcopy(owner), "qualification_submission": deepcopy(owner),
                 "qualification": {"passed": True, "execution_completed": True, "case": name,
                     "ranks": case.world, "steps": 15, "total_rank_steps": case.world * 15, "pipeline_operands": 240},
@@ -106,7 +115,7 @@ def inputs(env, name="expert_replicas"):
         initial_states.append({"rank": rank, "path": str(initial), "bytes": stat.st_size,
                                "mtime_ns": stat.st_mtime_ns, "model_optimizer_rng_scheduler_exact": True})
     # Match the successful source inventory published by each existing qualifier.
-    names = ["qualify_target_dense_operands.py"]
+    names = list(env.timing.DENSE_RECONSTRUCTION_MODULES) if name == "dense" else ["qualify_target_dense_operands.py"]
     if case.family != "dense":
         names += ["qualify_target_qwen_operands.py", "dense_reduction_replay.py", "parallel_collective_replay.py"]
         if case.overlap_grad_reduce:
@@ -123,7 +132,7 @@ def inputs(env, name="expert_replicas"):
     digest = env.timing.sha256(files["native_business"])
     docs["qualification"]["native_business_sha256"] = digest
     if name == "dense":
-        docs["cpu_qualification"] = dict(case=name, arguments=arguments, passed=True,
+        docs["cpu_qualification"] = dict(case=name, target_source=str(env.target), arguments=arguments, passed=True,
                                          execution_completed=True, source_sha256=pins)
         docs["native_verified"] = dict(passed=True)
     if "native_verified" in docs:
@@ -140,6 +149,25 @@ def inputs(env, name="expert_replicas"):
         qualification_sha256=env.timing.sha256(files["qualification"]))
     env.timing.write_json(files["native_submission"], docs["native_submission"])
     env.timing.write_json(files["qualification_submission"], docs["qualification_submission"])
+    if name == "dense":
+        prior, owner = docs["native_submission"], docs["qualification_submission"]
+        docs["native_verified"]["release_evidence"] = prior["source_release_evidence"]
+        env.timing.write_json(files["native_verified"], docs["native_verified"])
+        args_digest = env.timing.sha256(files["cpu_qualification"])
+        prior.update(receipt_path=str(files["native_submission"]), local_report=str(files["native_business"]),
+                     verified_path=str(files["native_verified"]), cpu_qualification=str(files["cpu_qualification"]),
+                     qualification_sha256=args_digest)
+        prior["source_sha256"][str(files["cpu_qualification"])] = args_digest
+        env.timing.write_json(files["native_submission"], prior)
+        owner.update(native_submission=prior["receipt_path"], native_business=prior["local_report"],
+                     native_verified=prior["verified_path"], cpu_qualification=prior["cpu_qualification"],
+                     cpu_qualification_sha256=args_digest, qualification_submission=str(files["qualification_submission"]))
+        owner["source_sha256"] = pins | docs["qualification"]["source_sha256"] | {
+            str(files[k]): env.timing.sha256(files[k]) for k in ("native_submission", "native_business", "native_verified", "cpu_qualification")}
+        env.timing.write_json(files["qualification_submission"], owner)
+        docs["readiness"] = readiness_fixture.synthetic_readiness(case, target=env.target, monkeypatch=env.monkeypatch,
+                                                               native_submission=files["native_submission"])
+        env.timing.write_json(files["readiness"], docs["readiness"])
     (native_directory / "business.json").write_bytes(files["native_business"].read_bytes())
     # Only this independent path is selected; the registry's report remains untouched.
     fresh = env.task / "fresh-qualification.json"
@@ -554,16 +582,16 @@ def test_socket_length_refuses_before_a_gpu_worker_is_allocated(env):
     assert not list(env.task.glob("*plan.json"))
 
 
-def test_dense_uses_the_real_qualifier_single_pin_without_rewriting_it(env):
+def test_dense_freezes_all_reconstruction_and_readiness_sources_without_rewriting_the_report(env):
     selected = inputs(env, "dense")
     qualified = env.prep.read(selected.fresh)
-    qualifier = INTEGRATION / "qualify_target_dense_operands.py"
-    assert qualified["source_sha256"] == {str(qualifier): env.timing.sha256(qualifier)}
+    assert set(Path(path).name for path in qualified["source_sha256"]) == set(env.timing.DENSE_RECONSTRUCTION_MODULES)
     original = selected.fresh.read_bytes()
     strict, repeated = plan(env, selected, "strict"), plan(env, selected, "rep0")
     assert strict["qualification_report"] == repeated["qualification_report"] == str(selected.fresh)
     assert selected.fresh.read_bytes() == original
-    assert str(INTEGRATION / "dense_reduction_replay.py") in strict["source_sha256"]
+    assert qualified["source_sha256"].items() <= strict["source_sha256"].items()
+    assert selected.docs["readiness"]["source_sha256"].items() <= strict["source_sha256"].items()
 
 
 @pytest.mark.parametrize("fault", ("missing", "stale"))
@@ -576,7 +604,7 @@ def test_dense_real_qualifier_pin_remains_required(env, fault):
     else:
         qualified["source_sha256"][qualifier] = "0" * 64
     env.timing.write_json(selected.fresh, qualified)
-    with pytest.raises(ValueError, match="Qualification source pins are missing or stale"):
+    with pytest.raises(ValueError, match="Qualification source pins are missing or stale|did not observe the current reconstruction source"):
         plan(env, selected, "strict")
     assert not list(env.task.glob("*plan.json"))
 
@@ -604,15 +632,28 @@ def test_original_native_target_identity_refuses_current_rehash(env, name, fault
     assert not list(env.task.glob("*plan.json"))
 
 
-def test_dense_keeps_original_native_harness_drift_observational(env):
+def test_dense_readiness_rejects_a_different_native_owner(env):
     selected = inputs(env, "dense")
     native_owner = env.prep.read(selected.files["native_submission"])
     harness = str(INTEGRATION / "dense_reduction_replay.py")
     native_owner["source_sha256"][harness] = "0" * 64
     env.timing.write_json(selected.files["native_submission"], native_owner)
     original = selected.files["native_submission"].read_bytes()
-    prepared = plan(env, selected, "strict")
-    drift = prepared["configuration_matching"]["harness_source_drift"]["native_submission"]
-    assert harness in drift["refrozen"] + drift["unobserved"]
-    assert prepared["source_sha256"][harness] == env.timing.sha256(harness)
+    with pytest.raises(ValueError, match="native owner or target pins"):
+        plan(env, selected, "strict")
     assert selected.files["native_submission"].read_bytes() == original
+
+
+@pytest.mark.parametrize("changed", ("native_verified", "cpu_qualification"))
+def test_dense_diagnostic_refuses_split_owners(env, changed):
+    selected = inputs(env, "dense")
+    path = selected.files[changed]
+    record = env.prep.read(path)
+    if changed == "native_verified":
+        record["release_evidence"] = {"fixture": "different native recording"}
+    else:
+        record["arguments"] += ["--overlap-grad-reduce"]
+    env.timing.write_json(path, record)
+    with pytest.raises(ValueError, match="Unbound verified native business|CPU argument qualification is stale or unbound"):
+        plan(env, selected, "strict")
+    assert not list(env.task.glob("*plan.json"))

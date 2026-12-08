@@ -108,16 +108,16 @@ def operand_sources(case, root, files):
             native_business_digest=timing.sha256(files["native_business"]))
         native_target, native_drift = timing.target_source_drift(docs["native_submission"]["source_sha256"], paths)
         timing.require(native_target and all(native_target.values()), "Frozen native target source changed")
-        timing.training_arguments(case, native)
+        timing.require_current_capture_sources(docs["native_submission"]["source_sha256"])
         timing.require(qualified.get("pipeline_operands") == 240, "Incomplete Dense pipeline qualification")
         ready = docs["readiness"]
-        timing.require(ready["passed"] and ready["execution_completed"] and ready["capture"]["passed"]
-                       and ready["dense_replay"]["passed"] and ready["simulation2"]["execution_completed"]
-                       and ready["simulation8"]["execution_completed"] and "97 passed" in ready["pytest"]["stdout"]
-                       and ready["late_root"]["execution_completed"] and len(ready["late_root"]["cases"]) == 4,
-                       "Dense CPU replay readiness is incomplete")
-        evidence = {"harness_source_drift": {"native_submission": native_drift,
-                                            "readiness": timing.readiness_source_drift(ready, paths)}}
+        from dense_cpu_readiness import require_dense_readiness
+        ready_evidence = require_dense_readiness(case, ready, files["native_submission"])
+        timing.require_dense_native_owner(case, files, docs["native_submission"], native, docs["native_verified"],
+                                        docs["qualification_submission"], docs["cpu_qualification"])
+        paths.update(timing.dense_readiness_sources(case, ready, files["native_submission"]))
+        paths.update(Path(__file__).with_name(name) for name in timing.DENSE_RECONSTRUCTION_MODULES)
+        evidence = {"harness_source_drift": {"native_submission": native_drift, "readiness": ready_evidence}}
     else:
         evidence = timing.prerequisites(paths, case, root)
     # A new CPU report is bound directly. The historical owner proves original release only.

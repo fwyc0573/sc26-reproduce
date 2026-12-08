@@ -1345,22 +1345,22 @@ def test_dense_training_arguments_refuse_changed_native_topology_or_window(modul
 
 def test_dense_operand_evidence_names_bind_fresh_receipts_without_copying(modules, tmp_path):
     case = modules.cases.get_case("dense")
-    marker = "20261207flags1"
+    marker, qualification = "20261207flags1", "20261208host1"
     expected = {
         "native_submission": f"target_dense_operand_submission_{marker}.json",
         "native_business": f"target_dense_operand_business_{marker}.json",
         "native_verified": f"target_dense_operand_{marker}_verified.json",
         "cpu_qualification": f"target_dense_operand_cpu_{marker}.json",
-        "qualification_submission": f"target_dense_operand_qualification_submission_{marker}.json",
-        "qualification": f"target_dense_operand_qualification_{marker}.json",
-        "readiness": "target_qwen_timing_replay_cpu_20261119zzdi.json",
+        "qualification_submission": f"target_dense_operand_qualification_submission_{qualification}.json",
+        "qualification": f"target_dense_operand_qualification_{qualification}.json",
+        "readiness": "target_dense_timing_cpu_20261208host1.json",
     }
     files = {key: modules.timing.TASK / name for key, name in expected.items()}
     local_files = {key: tmp_path / name for key, name in expected.items()}
     assert case.configuration is None
-    assert (case.native_marker, case.operand_marker) == (marker, marker)
+    assert (case.native_marker, case.operand_marker) == (marker, qualification)
     assert case.native_directory() == modules.cases.CLOUD / f"target_dense_operands_{marker}"
-    assert case.qualification_directory() == modules.cases.CLOUD / f"target_dense_qualification_{marker}"
+    assert case.qualification_directory() == modules.cases.CLOUD / f"target_dense_qualification_{qualification}"
     assert case.evidence() == files
     assert case.evidence(tmp_path) == local_files
     assert modules.timing.operand_evidence("dense") == files

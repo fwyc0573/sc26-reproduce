@@ -239,7 +239,7 @@ class TimingCase:
             "native_business": Path(task) / f"{self.native_stem}_business_{self.native_marker}.json",
             "qualification_submission": Path(task) / f"{qualification_stem}_submission_{self.operand_marker}.json",
             "qualification": Path(task) / f"{qualification_name}_{self.operand_marker}.json",
-            "readiness": Path(task) / "target_qwen_timing_replay_cpu_20261119zzdi.json",
+            "readiness": Path(task) / (self.operand_readiness or "target_qwen_timing_replay_cpu_20261119zzdi.json"),
         }
         if self.family == "dense":
             evidence.update(
@@ -278,8 +278,9 @@ class TimingCase:
 
 CASES = {
     "dense": TimingCase("dense", "dense", 4, 1, 2, 1, 4, 8,
-        "target_dense_operand", "20261207flags1", "target_dense_operand", "20261207flags1", "20261119formal2",
-        DENSE_PHASES, {"native": "dense", "fake": None}),
+        "target_dense_operand", "20261207flags1", "target_dense_operand", "20261208host1", "20261119formal2",
+        DENSE_PHASES, {"native": "dense", "fake": None},
+        operand_readiness="target_dense_timing_cpu_20261208host1.json"),
     "expert_replicas": TimingCase("expert_replicas", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261118d",
         "20261120qwenformal3", DENSE_PHASES,

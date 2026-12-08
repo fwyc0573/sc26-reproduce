@@ -438,6 +438,7 @@ def test_worktree_gpu_inventory_counts_and_excludes_sibling(modules, monkeypatch
     current.mkdir(parents=True)
     sibling.mkdir(parents=True)
     monkeypatch.setattr(modules.timing, 'ROOT', roots[0])
+    monkeypatch.setattr(modules.timing, 'TASK', current)
 
     def listing(command):
         assert command == ['git', '-C', str(roots[0]), 'worktree', 'list', '--porcelain']
@@ -449,6 +450,8 @@ def test_worktree_gpu_inventory_counts_and_excludes_sibling(modules, monkeypatch
     audit = modules.launcher.account_gpus(None, current, requested=4, reader=read)
     assert audit['known_active_task_gpu'] == 2 and audit['aggregate_task_gpu'] == 6
     assert audit['excluded_nodes'] == ['cp1-node'] and not audit['blockers']
+    assert modules.launcher.receipt_roots(sibling) == [current, sibling]
+    assert modules.launcher.account_gpus(None, sibling, requested=4, reader=read)['aggregate_task_gpu'] == 6
 
     receipt(current, 'copy.json', 'cp1', 2)
     receipt(sibling, 'unbound.json', 'unbound', 3)

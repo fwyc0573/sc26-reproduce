@@ -56,8 +56,11 @@ def main():
             and qualified["native_business_sha256"] == plan["native_business_sha256"]
             and qualified["total_rank_steps"] == case.steps * case.world,
             "CPU qualifier did not publish complete source-bound overlap evidence")
+        digest = timing.sha256(local_report)
+        timing.require(timing.sha256(cloud / "qualification.json") == digest,
+                       "Cloud qualification report differs from the local release output")
         report.update(execution_completed=True, passed=True,
-            qualification_sha256=timing.sha256(local_report),
+            qualification_sha256=digest,
             input_only_reductions=qualified["input_only_reductions"],
             pipeline_operands=qualified["pipeline_operands"])
     except Exception as error:

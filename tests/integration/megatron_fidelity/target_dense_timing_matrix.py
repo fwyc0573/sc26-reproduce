@@ -356,6 +356,20 @@ def operand_evidence(case="dense", task=None):
     return case.evidence(task or TASK)
 
 
+DENSE_RECONSTRUCTION_MODULES = (
+    "qualify_target_dense_operands.py", "dense_reduction_replay.py", "target_work_audit.py",
+    "target_timing_cases.py", "audit_old_dense_work.py", "compare_dense_work_audits.py", "target_dataloader_flags.py",
+)
+
+
+def dense_readiness_sources(case, ready, native_submission):
+    from dense_cpu_readiness import observed_sources, target_owner
+    try:
+        return observed_sources(ready, target_owner(case, native_submission)[1]).values()
+    except (KeyError, TypeError, IndexError, AttributeError, OSError, OverflowError) as error:
+        raise ValueError(f"Dense CPU readiness: malformed or unavailable evidence: {error}") from error
+
+
 def dense_preparation_sources(task=None):
     """Freeze Dense replay inputs before a new fit or simulator admission exists."""
     integration = Path(__file__).parent
@@ -370,6 +384,9 @@ def dense_preparation_sources(task=None):
         "native_submission", "native_business", "native_verified", "cpu_qualification",
         "qualification_submission", "qualification"))
     paths.add(evidence["readiness"])
+    ready = json.loads(evidence["readiness"].read_bytes())
+    paths.update(dense_readiness_sources(get_case("dense"), ready, evidence["native_submission"]))
+    paths.update(integration / name for name in DENSE_RECONSTRUCTION_MODULES)
     return sorted(execution_source_paths(paths))
 
 
@@ -572,6 +589,17 @@ def require_qualification_release(case, files, owner, report, *, owner_report_pa
     require(isinstance(owner, dict) and isinstance(report, dict),
             f"{case.name}: invalid qualification release records")
     require(owner.get("case") == case.name, f"{case.name}: foreign qualification release owner")
+    if case.name == "dense" and expected_owner_path is not None and historical_report_path != expected_owner_path:
+        # An archive may move the release pair, while its original owner and output stay immutable.
+        producer = Path(owner.get("qualification_submission", "")).resolve()
+        registered = get_case("dense").evidence(producer.parent)
+        require(producer == registered["qualification_submission"] and historical_report_path == registered["qualification"]
+                and expected_owner_path == get_case("dense").evidence(files["qualification_submission"].parent)["qualification"]
+                and producer.is_file() and expected_owner_path.is_file()
+                and sha256(producer) == sha256(files["qualification_submission"])
+                and sha256(expected_owner_path) == owner.get("qualification_sha256"),
+                "dense: archived qualification is not bound to its original release owner")
+        expected_owner_path = historical_report_path
     require(historical_report_path.is_file()
             and (expected_owner_path is None or historical_report_path == expected_owner_path)
             and owner.get("qualification_sha256") == sha256(historical_report_path),
@@ -586,6 +614,15 @@ def require_qualification_release(case, files, owner, report, *, owner_report_pa
             and owner.get("image") == IMAGE,
             f"{case.name}: qualification release is incomplete")
     ordinary_capture(owner)
+    if case.name == "dense":
+        require(sha256(selected_report_path) == owner["qualification_sha256"],
+                "Selected Dense qualification differs from the released output")
+        pins = report.get("source_sha256", {})
+        modules = {Path(name).name: digest for name, digest in pins.items()}
+        require(pins.items() <= owner["source_sha256"].items()
+                and len(pins) == len(DENSE_RECONSTRUCTION_MODULES) and modules == {
+            name: sha256(Path(__file__).with_name(name)) for name in DENSE_RECONSTRUCTION_MODULES},
+            "Dense qualification did not observe the current reconstruction sources")
     selected_report = json.loads(selected_report_path.read_text())
     require(selected_report == report,
             f"{case.name}: selected qualification report bytes differ from the selected evidence")
@@ -782,6 +819,22 @@ def prerequisites(paths, case="dense", task=None):
     return evidence
 
 
+def require_dense_native_owner(case, files, prior, native, native_verified, qualification_receipt, cpu):
+    """Tie readiness, argument qualification, and replay operands to the same released recorder."""
+    ordinary_capture(prior)
+    require(prior.get("case") == native.get("case") == case.name and prior.get("image") == IMAGE
+            and prior.get("source_hashes_unchanged") is True, "Dense native recording is foreign or its sources changed")
+    check_frozen_native_inputs(case, files, prior, native_verified, qualification_receipt)
+    arguments = training_arguments(case, native)
+    cpu_digest = sha256(files["cpu_qualification"])
+    require(cpu.get("passed") is True and cpu.get("execution_completed") is True and cpu.get("case") == case.name
+            and cpu.get("target_source") == str(TARGET) and cpu.get("arguments") == arguments
+            and prior.get("qualification_sha256") == qualification_receipt.get("cpu_qualification_sha256") == cpu_digest
+            and all(owner["source_sha256"].get(owner.get("cpu_qualification")) == cpu_digest
+                    for owner in (prior, qualification_receipt)), "Dense CPU argument qualification is stale or unbound")
+    return arguments
+
+
 def dense_operand_prerequisites(paths, task=None):
     """Qualify the registered Dense operands without depending on a later timing capture."""
     case = get_case("dense")
@@ -799,7 +852,6 @@ def dense_operand_prerequisites(paths, task=None):
                 "Native operands/qualification are not released")
     ordinary_capture(qualified)
     ordinary_capture(native)
-    check_frozen_native_inputs(case, files, prior, native_verified, qualification_receipt)
     require_qualification_release(case, files, qualification_receipt, qualified,
                                   owner_report_path=files["qualification"],
                                   native_business_digest=sha256(native_path))
@@ -811,31 +863,16 @@ def dense_operand_prerequisites(paths, task=None):
     require(native["execution_completed"] and native["qualified_native_operands"]
             and sorted(row["rank"] for row in native["ranks"]) == list(range(4))
             and all(len(row["steps"]) == 15 for row in native["ranks"]), "Native window is not four complete 15-step ranks")
-    require(prior.get("case") == native.get("case") == case.name and prior.get("source_hashes_unchanged") is True,
-            "Dense native recording is foreign or its sources changed")
     cpu = json.loads(files["cpu_qualification"].read_bytes())
-    arguments = training_arguments(case, native)
-    cpu_digest = sha256(files["cpu_qualification"])
-    require(cpu.get("passed") is True and cpu.get("execution_completed") is True and cpu.get("case") == case.name
-            and cpu.get("target_source") == str(TARGET) and cpu.get("arguments") == arguments
-            and prior.get("qualification_sha256") == qualification_receipt.get("cpu_qualification_sha256") == cpu_digest
-            and all(owner["source_sha256"].get(owner.get("cpu_qualification")) == cpu_digest
-                    for owner in (prior, qualification_receipt)), "Dense CPU argument qualification is stale or unbound")
-    require(sha256(files["qualification"]) == qualification_receipt["qualification_sha256"],
-            "Selected Dense qualification differs from the released output")
+    arguments = require_dense_native_owner(case, files, prior, native, native_verified, qualification_receipt, cpu)
     require_current_capture_sources(prior["source_sha256"])
     submitted = paths if isinstance(paths, dict) else {str(path): sha256(path) for path in paths}
     drift = {label: require_current_execution_source_closure(receipt["source_sha256"], submitted, label=label)[1]
              for label, receipt in (("native_submission", prior), ("qualification", qualification_receipt),
                                     ("cpu_qualification", cpu))}
     readiness = json.loads(files["readiness"].read_text())
-    require(readiness["passed"] and readiness["execution_completed"]
-            and readiness["capture"]["passed"] and readiness["dense_replay"]["passed"]
-            and readiness["simulation2"]["execution_completed"] and readiness["simulation8"]["execution_completed"]
-            and "97 passed" in readiness["pytest"]["stdout"]
-            and readiness["late_root"]["execution_completed"] and len(readiness["late_root"]["cases"]) == 4,
-            "CPU readiness is incomplete")
-    drift["readiness"] = readiness_source_drift(readiness, submitted)
+    from dense_cpu_readiness import require_dense_readiness
+    drift["readiness"] = require_dense_readiness(case, readiness, files["native_submission"])
     return {"operands_qualified_and_released": True, "native_business_sha256": sha256(native_path),
             "training_arguments": arguments, "harness_source_drift": drift}
 

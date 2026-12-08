@@ -31,7 +31,7 @@ def modules(monkeypatch, tmp_path):
     task.mkdir()
     for path in (task, tmp_path, tmp_path.parent):
         path.chmod(0o755)
-    readiness = "target_qwen_timing_replay_cpu_20261119zzdi.json"
+    readiness = importlib.import_module("test_dense_cpu_readiness")
     original = timing.ORIGINAL
     case = timing.get_case("dense")
     files = case.evidence(task)
@@ -58,11 +58,6 @@ def modules(monkeypatch, tmp_path):
     )})
     pins.update({str(path): timing.sha256(path) for path in timing.task_module_sources(
         [Path(name) for name in pins if Path(name).is_relative_to(timing.ROOT)])})
-    ready = json.loads((timing.TASK / readiness).read_bytes())
-    ready_sources = timing.task_module_sources([INTEGRATION / "capture_target_native.py"])
-    ready_sources.update(timing.TARGET.rglob("*.py"))
-    timing.write_json(files["readiness"], dict(ready, **synthetic,
-        source_sha256={str(path): timing.sha256(path) for path in ready_sources}))
     timing.write_json(files["cpu_qualification"], dict(synthetic, case=case.name, passed=True,
         execution_completed=True, target_source=str(timing.TARGET), world_size=case.world,
         arguments=arguments, source_sha256=pins,
@@ -79,22 +74,28 @@ def modules(monkeypatch, tmp_path):
         terminal={"phase": "Succeeded"}, source_hashes_unchanged=True,
         cpu_qualification=str(files["cpu_qualification"]), qualification_sha256=pins[str(files["cpu_qualification"])],
         source_release_evidence=release, source_sha256=dict(pins))
+    native_owner.update(marker=case.native_marker, target_commit=readiness.readiness.TARGET_COMMIT,
+                        target_source=str(timing.TARGET))
     timing.write_json(files["native_submission"], native_owner)
+    ready = readiness.synthetic_readiness(case, target=timing.TARGET, monkeypatch=monkeypatch,
+                                          native_submission=files["native_submission"])
+    timing.write_json(files["readiness"], ready)
     timing.write_json(files["native_verified"], dict(synthetic, passed=True,
         business_sha256=timing.sha256(files["native_business"]), release_evidence=release))
     qualified = json.loads(json.dumps(qualified).replace(historical_directory, str(case.native_directory())))
     qualified.update(synthetic, case=case.name, native_business_sha256=timing.sha256(files["native_business"]),
-                     dataloader_flags_sent=[1, 1, 1], source_sha256=dict(pins))
+                     dataloader_flags_sent=[1, 1, 1], source_sha256={str(INTEGRATION / name): timing.sha256(INTEGRATION / name)
+                         for name in timing.DENSE_RECONSTRUCTION_MODULES})
     timing.write_json(files["qualification"], qualified)
     qualification_owner = dict(synthetic, case=case.name, name="synthetic-qualification", image=timing.IMAGE,
         cpu_qualification=str(files["cpu_qualification"]), cpu_qualification_sha256=pins[str(files["cpu_qualification"])],
-        receipt_path=str(files["qualification_submission"]), local_report=str(files["qualification"]),
+        qualification_submission=str(files["qualification_submission"]), local_report=str(files["qualification"]),
         qualification_report=str(files["qualification"]), qualification_sha256=timing.sha256(files["qualification"]),
         source_release_evidence=dict(release, name="synthetic-qualification"),
         freeze_released=True, owner_exit_code=0, terminal={"phase": "Succeeded"}, source_hashes_unchanged=True,
         native_submission=str(files["native_submission"]), native_business=str(files["native_business"]),
         native_verified=str(files["native_verified"]), native_business_sha256=timing.sha256(files["native_business"]),
-        source_sha256=pins | {str(files[key]): timing.sha256(files[key])
+        source_sha256=pins | qualified["source_sha256"] | {str(files[key]): timing.sha256(files[key])
                             for key in ("native_submission", "native_business", "native_verified")})
     timing.write_json(files["qualification_submission"], qualification_owner)
     monkeypatch.setattr(timing, "TASK", task)
@@ -278,6 +279,25 @@ def test_preparation_rejects_changed_producer_inputs(modules, fault, reason):
     with pytest.raises(ValueError, match=reason):
         modules.prep.prepare_plan("stale-input", 0, modules.task)
     assert not list(modules.task.glob("*stale-input*"))
+
+
+def test_dense_archived_release_matches_both_original_files(modules, tmp_path):
+    timing, original = modules.timing, modules.evidence
+    case = timing.get_case('dense')
+    archive = tmp_path / 'archive'
+    archive.mkdir()
+    files = case.evidence(archive)
+    for key in ('qualification', 'qualification_submission'):
+        files[key].write_bytes(original[key].read_bytes())
+    report = json.loads(files['qualification'].read_bytes())
+    owner = json.loads(files['qualification_submission'].read_bytes())
+    def check():
+        timing.require_qualification_release(case, files, owner, report, owner_report_path=files['qualification'])
+    check()
+    with original['qualification_submission'].open('ab') as stream:
+        stream.write(b' ')
+    with pytest.raises(ValueError, match='not bound to its original release owner'):
+        check()
 
 
 def test_fresh_plans_reuse_actual_commands_operands_and_source_closure(modules):

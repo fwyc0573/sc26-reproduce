@@ -47,10 +47,18 @@ def worktree_roots():
 
 def receipt_roots(task):
     task = Path(task).resolve()
-    if not task.is_relative_to(timing.ROOT):  # Standalone receipt directory (e.g. an offline audit).
-        return [task]
-    relative = task.relative_to(timing.ROOT)
-    return [root / relative for root in worktree_roots() if (root / relative).is_dir()]
+    if task.is_relative_to(timing.ROOT):
+        relative = task.relative_to(timing.ROOT)
+        roots = worktree_roots()
+    else:
+        # A frozen executor can publish to the budget owner's task in a sibling checkout.
+        if task.name != timing.TASK.name:
+            return [task]
+        relative = timing.TASK.relative_to(timing.ROOT)
+        roots = worktree_roots()
+        if task not in {root / relative for root in roots}:
+            return [task]
+    return [root / relative for root in roots if (root / relative).is_dir()]
 
 
 def account_gpus(client, task, requested=1, reader=inspect_job):
