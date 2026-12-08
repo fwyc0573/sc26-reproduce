@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the confirmed replacement and standing approval for comparable Dense fit budgets. |
 | 2026-12-08 | Recorded explicit authorization for the first Dense fit rank and comparable budgets. |
 | 2026-12-08 | Restricted AGY to key decisions and milestones; runtime error diagnosis stays with the executor. |
 | 2026-12-08 | Confirmed independent Dense CPU qualification and the new overlap CUDA launch field. |
@@ -1088,3 +1089,9 @@ Use AGY only for key decisions and milestones. The executor diagnoses runtime or
 > 继续，类似的预算都批准
 
 The owner approves proceeding with the proposed rank-0 fit and comparable budgets. For this batch the immediately executable like-for-like scope is the four archived Dense two-mode plans at `66fd064`: one codesign H800, 8 CPUs, 128000 MiB, first observed Running +105 minutes, 16 GiB logical cloud output and one attempt per rank. This later decision supersedes the previous request for a new vote after rank 0, while retaining its success, digest, budget and source gate. Up to three of ranks 1–3 may overlap after rank 0 succeeds (batch budget 420 GPU-minutes, 3360 CPU-minutes, 64 GiB). No automatic replacement of a failed execution. The separate strict command, Qwen observation and formal matrix are not charged to these four fit plans. The earlier proposal remains an immutable record of what was asked.
+
+## [Original Request] Dense fit replacement authorization — 2026-12-08
+
+> 继续，类似的都批准
+
+This approves the proposed additional rank-0 submission under marker `20261208host1fitb`, including the three unused comparable single-rank budgets conditional on rank 0 passing. The earlier stopped attempt remains consumed. Use the four proposed plan hashes in `target_dense_fit_replacement_proposal_20261208host1fitb.json`; keep the per-attempt caps, success gate, source identity and shared-output accounting. Comparable spending decisions need no repeated vote; diagnose and resolve failures before any subsequent execution. This is not approval for unlimited attempts, a different workload or an unverified measurement.

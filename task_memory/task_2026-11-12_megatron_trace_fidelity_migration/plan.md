@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Activated the source-bound replacement batch after explicit confirmation. |
 | 2026-12-08 | Activated the approved Dense staged budget with conditional later ranks. |
 | 2026-12-08 | Closed the actual operand-input prerequisite and separated conditional fit spending from strict replay. |
 | 2026-12-08 | Scheduled the confirmed CPU qualification and the separate overlap clock implementation. |
@@ -810,3 +811,7 @@ Ticket 09: the four rank snapshots and 60 rank-steps passed CPU qualification; b
 ## Authorized Dense fit
 
 Verify owner, plan bytes, sources, vacant destination, live task capacity and active budget → run rank 0 → reopen the two mode verdicts, seven artifacts, runtime and storage → if valid, register and submit ranks 1, 2 and 3 with independent live admission and the same limits → inspect all original results. Stop advancement on any unresolved failure. This is capture preparation, not numerical acceptance.
+
+## Approved fit replacement
+
+Execute the published `20261208host1fitb` proposal with the corrected observer: rank 0 → actual released host receipt, two modes, seven original files, measured storage/runtime → ranks 1–3 (separate admission; parallel where placed) → all-rank original review and mounted CPU admission. Stop progression on unresolved failures. Keep historical `20261208host1fit` immutable.
