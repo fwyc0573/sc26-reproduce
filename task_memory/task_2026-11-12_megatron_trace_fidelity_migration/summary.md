@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Archived Dense release-consumer behavior, local checks and remaining hardware prerequisites. |
 | 2026-12-08 | Closed original Dense CPU qualification and reviewed the overlap clock decision; no formal cells accepted. |
 | 2026-12-08 | Recorded actual overlap scheduling failure and Expert/TP producer-consumer evidence mismatches; formal Phase M remains open. |
 | 2026-12-08 | Reconciled the resumed software checkpoint, removed stale Ticket11 pending-capture claims, and recorded that future CC reviews are prohibited. |
@@ -40,6 +41,8 @@
 | 2026-12-03 | Archived Criterion 5 acceptance, reviewed A/B negative measurements, bounded F031/P2 acceptance, durable evidence publication and remaining blockers. |
 
 ## Current execution checkpoint — 2026-12-08
+
+Dense integration now uses the original `20261207flags1` inputs for preparation. The original CPU qualification passed; the release consumer refuses the output because the original host omitted its digest. A distinct `20261208host1` plan reads the byte-identical native recorder inputs and passed 1,901 local source checks. The destination was absent at the timestamp in `validation_2026-12-08_phase_m/dense_prospective_qualification.json`. No job was submitted. Current-source CPU execution passed 110 tests and seven functional probes (`validation_2026-12-08_phase_m/dense_local_readiness_checks.json`); it is not a formal readiness receipt. For the actual reentry refusals and independent review dispositions see `test_report_2026-12-08_phase_m_real_inputs.md`.
 
 Historical strict raw artifact recovery is complete for the three retained rank0 diagnostics:9/9hashes and3/3full15-step semantic checks pass on one0GPUcodesign job exp-1208-105613-156565. The12originalrecords remain unchanged, all originalfreeze_released=false, and everynewresultformal_eligible=false. Focused fault injection9PASS; exact evidence is in phase_m_strict_artifact_recovery_20261208/. This recovers integrity evidence without repeating successful GPU children.
 

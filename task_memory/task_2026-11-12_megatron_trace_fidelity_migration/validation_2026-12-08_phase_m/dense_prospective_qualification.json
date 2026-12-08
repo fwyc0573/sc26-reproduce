@@ -1,0 +1,69 @@
+{
+  "case": "dense",
+  "marker": "20261208host1",
+  "native_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208host1",
+  "qualification_report": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json",
+  "qualification_submission": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_submission_20261208host1.json",
+  "cpu_qualification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_cpu_20261207flags1.json",
+  "cpu_qualification_sha256": "993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96",
+  "native_submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_submission_20261207flags1.json",
+  "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "gpu": 0,
+  "cpu": 16,
+  "memory_gb": 64,
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--native-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "--case",
+    "dense",
+    "--chunk-elements",
+    "4194304",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261208host1/qualification.json",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261208host1.json"
+  ],
+  "pin_count": 1901,
+  "all_pins_current": true,
+  "original_receipts_verified": true,
+  "local_slots_free": true,
+  "scope": "In-memory qualification plan. Independent read-only cloud check and real SDK offline serialization only; no reservation, live admission, RJob or release.",
+  "cloud_preflight": {
+    "checked_utc": "2026-12-08T04:48:41.830245+00:00",
+    "method": "ssh shai-ycfeng; SHA-256 of native business.json; lstat of prospective qualification directory under /mnt/ws-jfs/ycfeng",
+    "business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+    "destination_absent": true
+  },
+  "sdk_serialization_only": {
+    "scope": "Real SDK serialization; no account query, worker or submission; not an admission result",
+    "python": "3.10.6",
+    "dry_run": true,
+    "job_created": false,
+    "replicas": 1,
+    "resources": {
+      "limits": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      },
+      "requests": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "pins": 1901
+  },
+  "submission_prerequisites": [
+    "Not a launcher input: this file intentionally omits executable plan and full source pins.",
+    "Select the new qualifier marker before running: the generated report binds target_timing_cases.py. Keep the original native marker and producing paths.",
+    "Regenerate the full exclusive CLI plan against stable source, verify live admission and recheck cloud availability."
+  ]
+}

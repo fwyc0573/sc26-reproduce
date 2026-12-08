@@ -359,13 +359,12 @@ def run_replay(options, case, native, memory_pilot):
             if case.context_operands:
                 need(False, options.rank, 'manifest binding', 'native rank audit changed after publication')
             raise ValueError("Native rank audit changed after publication")
-        if case.configuration is not None:
-            if (business.get("case") != case.name or qualified.get("case") != case.name
-                    or native != case.native_directory()):
-                raise ValueError("Native operands belong to another registered case")
-            if (len(business.get("ranks", [])) != case.world
-                    or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
-                raise ValueError("Native operand capture does not cover every rank and step")
+        if (business.get("case") != case.name or qualified.get("case") != case.name
+                or native != case.native_directory()):
+            raise ValueError("Native operands belong to another registered case")
+        if (len(business.get("ranks", [])) != case.world
+                or any(len(item.get("steps", [])) != case.steps for item in business["ranks"])):
+            raise ValueError("Native operand capture does not cover every rank and step")
         if case.dense_te:
             check_qualified_attention(case, business, qualified, read=read)
             check_recorded_attention(case, reference)
@@ -382,10 +381,9 @@ def run_replay(options, case, native, memory_pilot):
     target = options.target_source.resolve()
     if case.configuration is not None:
         command = next(item["command"] for item in business["commands"] if item["case"] == case.name)
-        training_args = training_arguments(case, business)
     else:
         command = business["command"]
-        training_args = command[command.index("--audit-work") + 1:]
+    training_args = training_arguments(case, business)
     if target != Path(command[command.index("--target-source") + 1]).resolve():
         raise ValueError("Fake target source differs from the native capture source")
     sys.path.insert(0, str(target))
@@ -455,12 +453,11 @@ def run_replay(options, case, native, memory_pilot):
         cp.memory_pilot = memory_pilot
         observation = cp.installed(audit=audit, capture=capture)
     entry.train_valid_test_datasets_provider.is_distributed = True
-    report = {"execution_completed": False, "rank": options.rank, "python": sys.version,
+    report = {"execution_completed": False, "case": case.name, "rank": options.rank, "python": sys.version,
               "torch": torch.__version__, "native_nan_check": native_nan_check,
               "fake_admission_nan_check": fake_nan_check, "restored_nan_check": args.check_for_nan_in_loss_and_grad,
               "scope": "Native target fake-group training with strict original operands and recorded state boundaries; no timing acceptance."}
     if case.configuration is not None:
-        report["case"] = case.name
         if case.pilot_steps is not None:
             report.update(pilot_steps=case.pilot_steps, qualification_sha256=qualification_sha)
         if case.context_operands:

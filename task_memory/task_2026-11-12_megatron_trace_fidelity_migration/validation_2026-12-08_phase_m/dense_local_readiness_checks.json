@@ -1,0 +1,184 @@
+{
+  "scope": "Local Python 3.12.13 CPU execution, no GPU. No formal source-bound readiness or qualification release.",
+  "suite": {
+    "command": [
+      "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "megatron-sim-engine/tests/unit/test_simu_engine_batch_compute.py",
+      "megatron-sim-engine/tests/unit/test_simu_engine_pipeline_batch_compute.py",
+      "megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py",
+      "megatron-sim-engine/tests/unit/test_simu_engine_ep_exp_semantics.py",
+      "megatron-sim-engine/tests/unit/test_simu_engine_gradient_finalize_compute.py",
+      "megatron-sim-engine/tests/unit/test_simu_engine_tp_finalization_compute.py",
+      "tests/unit_tests/performance/test_cmd_subop_compute_timestamps.py",
+      "tests/unit_tests/profiler/test_core020_backward_provenance.py",
+      "tests/unit_tests/profiler/test_cmd_trace_controls.py",
+      "tests/unit_tests/profiler/test_cmd_kernel_ground_truth_nvtx.py",
+      "tests/unit_tests/profiler/test_native_compute_scopes.py",
+      "tests/unit_tests/profiler/test_native_cmd_activity.py",
+      "tests/unit_tests/profiler/test_native_event_activity.py",
+      "--tb=short",
+      "--basetemp=/data/ycfeng/tmp/dense-reviewed-readiness-20261208-local"
+    ],
+    "returncode": 0,
+    "summary": "110 passed in 2.46s"
+  },
+  "probes": [
+    {
+      "name": "dense_replay",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/probe_target_dense_replay.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/dense_replay.json",
+        "--directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/dense_fixture"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/dense_replay.json",
+      "report_sha256": "03fe4009f253e59d87ab733037aa3764cadbf1817cdcd3eda7c7c94bb874c15f",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "capture",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/probe_target_capture.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/capture.json"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/capture.json",
+      "report_sha256": "c978f1ef206262a72fb1bab39b9aa67e0e1dddf964cc37f000b32f18b33a0d6a",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "late_root",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/probe_target_loss_scale_provenance.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/late_root.json"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/late_root.json",
+      "report_sha256": "c3c57f4305d05df8e2ed0114d08c673b3ce71b5088c6e187f51692b3f5b5fdea",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "pipeline2",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/probe_target_pipeline_schedule.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline2",
+        "--pipeline-stages",
+        "2"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline2/business.json",
+      "report_sha256": "9405c152e24e5ada5e89d5bc71e29d79582198f817bc464bd6df51863d6b048d",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "simulation2",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline2",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/schedule2",
+        "--report",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/simulation2.json",
+        "--world-size",
+        "4",
+        "--local-size",
+        "4",
+        "--pp-size",
+        "2",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "4"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/simulation2.json",
+      "report_sha256": "bfd23bb5aaaab061d7aee4f74980188ef66b03b2ef9d29b939d8817619dd4ba8",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "pipeline8",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/probe_target_pipeline_schedule.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--output-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline8",
+        "--pipeline-stages",
+        "8"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline8/business.json",
+      "report_sha256": "1d28f96342312f570763d02c3b9f4f75843dac8fcf016746a1c1ed9e6327d1e1",
+      "execution_completed": true,
+      "semantic_pass": true
+    },
+    {
+      "name": "simulation8",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-B",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/tests/integration/megatron_fidelity/simulate_trace_step.py",
+        "--trace-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/pipeline8",
+        "--schedule-directory",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/schedule8",
+        "--report",
+        "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/simulation8.json",
+        "--world-size",
+        "8",
+        "--local-size",
+        "8",
+        "--pp-size",
+        "8",
+        "--tp-size",
+        "1",
+        "--exp-size",
+        "1",
+        "--microbatches",
+        "8"
+      ],
+      "returncode": 0,
+      "report": "/data/ycfeng/tmp/dense-release-20261208.JtsjofE2/final-readiness/current-readiness/simulation8.json",
+      "report_sha256": "74b732c8e82e4faaa858b726acae0610f28b515855c426f08992ef866d5bac9d",
+      "execution_completed": true,
+      "semantic_pass": true
+    }
+  ]
+}

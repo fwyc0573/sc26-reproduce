@@ -29,8 +29,6 @@ ORIGINAL = Path("/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp
 TARGET = Path("/data/ycfeng/tmp/megatron-target-685fb8b")
 PYTHON = "/data/ycfeng/envs/megatron-core020-cu130/bin/python"
 CLOUD = Path("/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112")
-NATIVE = CLOUD / "target_dense_operands_1115fk"
-QUALIFICATION = CLOUD / "target_dense_qualification_1115fo/qualification.json"
 MODES = ("off", "on", "nvtx", "on_nvtx")
 TERMINAL_PHASES = ("Succeeded", "Failed", "Stopped")
 LIVE_PHASES = ("Pending", "Starting", "Running")
@@ -178,8 +176,8 @@ def rank_commands(cloud, rank, case="dense", native_business=None):
             samples = directory / "samples"
             if case.family == "dense":
                 command = [PYTHON, "-u", str(Path(__file__).with_name("target_dense_fake_work.py")),
-                           "--target-source", str(TARGET), "--native-directory", str(case.native_directory() if case.configuration else NATIVE),
-                           "--qualification-report", str(case.evidence(TASK)["qualification"] if case.configuration else QUALIFICATION),
+                           "--target-source", str(TARGET), "--native-directory", str(case.native_directory()),
+                           "--qualification-report", str(case.evidence(TASK)["qualification"] if case.configuration else case.qualification_directory() / "qualification.json"),
                            "--output-directory", str(samples), "--rank", str(rank),
                            "--timing-mode", mode, "--warmup-steps", "5"]
                 if case.configuration is not None:
@@ -355,7 +353,7 @@ def require_context_evidence(case, files):
 
 def operand_evidence(case="dense", task=None):
     case = get_case(case)
-    return case.evidence(ORIGINAL if case.name == "dense" else (task or TASK))
+    return case.evidence(task or TASK)
 
 
 def dense_preparation_sources(task=None):
@@ -367,11 +365,11 @@ def dense_preparation_sources(task=None):
         "target_dense_timing_matrix.py", "run_target_dense_timing_matrix.py",
         "submit_target_dense_timing_matrix.py", "release_target_dense_timing_matrix.py", "target_timing_cases.py"))
     paths.update(ROOT / "megatron/profiler" / name for name in ("core020_capture.py", "cp_primitives.py", "cmd.py"))
-    paths.update(ORIGINAL / name for name in (
-        "target_dense_operand_submission_1115fk.json", "target_dense_operand_business_1115fk.json",
-        "target_dense_operand_qualification_submission_1115fo.json",
-        "target_dense_operand_qualification_1115fo.json"))
-    paths.add(Path(task or TASK) / "target_qwen_timing_replay_cpu_20261119zzdi.json")
+    evidence = operand_evidence("dense", task)
+    paths.update(evidence[name] for name in (
+        "native_submission", "native_business", "native_verified", "cpu_qualification",
+        "qualification_submission", "qualification"))
+    paths.add(evidence["readiness"])
     return sorted(execution_source_paths(paths))
 
 
@@ -785,34 +783,61 @@ def prerequisites(paths, case="dense", task=None):
 
 
 def dense_operand_prerequisites(paths, task=None):
-    """Qualify original Dense operands without depending on a later timing capture."""
-    prior = json.loads((ORIGINAL / "target_dense_operand_submission_1115fk.json").read_text())
-    qualification_receipt = json.loads((ORIGINAL / "target_dense_operand_qualification_submission_1115fo.json").read_text())
-    qualified = json.loads((ORIGINAL / "target_dense_operand_qualification_1115fo.json").read_text())
-    native_path = ORIGINAL / "target_dense_operand_business_1115fk.json"
+    """Qualify the registered Dense operands without depending on a later timing capture."""
+    case = get_case("dense")
+    files = operand_evidence(case, task)
+    prior = json.loads(files["native_submission"].read_text())
+    qualification_receipt = json.loads(files["qualification_submission"].read_text())
+    qualified = json.loads(files["qualification"].read_text())
+    native_path = files["native_business"]
     native = json.loads(native_path.read_text())
+    native_verified = json.loads(files["native_verified"].read_text())
     for receipt in (prior, qualification_receipt):
         ordinary_capture(receipt)
         require(receipt["freeze_released"] and receipt["owner_exit_code"] == 0
-                and receipt["terminal"]["phase"] == "Succeeded", "Native operands/qualification are not released")
+                and receipt["terminal"]["phase"] == "Succeeded" and receipt["image"] == IMAGE,
+                "Native operands/qualification are not released")
     ordinary_capture(qualified)
     ordinary_capture(native)
+    check_frozen_native_inputs(case, files, prior, native_verified, qualification_receipt)
+    require_qualification_release(case, files, qualification_receipt, qualified,
+                                  owner_report_path=files["qualification"],
+                                  native_business_digest=sha256(native_path))
     require(qualified["passed"] and qualified["execution_completed"]
             and qualified["total_rank_steps"] == 60 and qualified["pipeline_operands"] == 240
-            and qualified["native_business_sha256"] == sha256(native_path), "Native qualification is not complete/source-bound")
+            and qualified["native_business_sha256"] == sha256(native_path)
+            and qualified["native_directory"] == str(case.native_directory()),
+            "Native qualification is not complete/source-bound")
     require(native["execution_completed"] and native["qualified_native_operands"]
             and sorted(row["rank"] for row in native["ranks"]) == list(range(4))
             and all(len(row["steps"]) == 15 for row in native["ranks"]), "Native window is not four complete 15-step ranks")
-    readiness = json.loads((Path(task or TASK) / "target_qwen_timing_replay_cpu_20261119zzdi.json").read_text())
+    require(prior.get("case") == native.get("case") == case.name and prior.get("source_hashes_unchanged") is True,
+            "Dense native recording is foreign or its sources changed")
+    cpu = json.loads(files["cpu_qualification"].read_bytes())
+    arguments = training_arguments(case, native)
+    cpu_digest = sha256(files["cpu_qualification"])
+    require(cpu.get("passed") is True and cpu.get("execution_completed") is True and cpu.get("case") == case.name
+            and cpu.get("target_source") == str(TARGET) and cpu.get("arguments") == arguments
+            and prior.get("qualification_sha256") == qualification_receipt.get("cpu_qualification_sha256") == cpu_digest
+            and all(owner["source_sha256"].get(owner.get("cpu_qualification")) == cpu_digest
+                    for owner in (prior, qualification_receipt)), "Dense CPU argument qualification is stale or unbound")
+    require(sha256(files["qualification"]) == qualification_receipt["qualification_sha256"],
+            "Selected Dense qualification differs from the released output")
+    require_current_capture_sources(prior["source_sha256"])
+    submitted = paths if isinstance(paths, dict) else {str(path): sha256(path) for path in paths}
+    drift = {label: require_current_execution_source_closure(receipt["source_sha256"], submitted, label=label)[1]
+             for label, receipt in (("native_submission", prior), ("qualification", qualification_receipt),
+                                    ("cpu_qualification", cpu))}
+    readiness = json.loads(files["readiness"].read_text())
     require(readiness["passed"] and readiness["execution_completed"]
             and readiness["capture"]["passed"] and readiness["dense_replay"]["passed"]
             and readiness["simulation2"]["execution_completed"] and readiness["simulation8"]["execution_completed"]
             and "97 passed" in readiness["pytest"]["stdout"]
             and readiness["late_root"]["execution_completed"] and len(readiness["late_root"]["cases"]) == 4,
             "CPU readiness is incomplete")
-    readiness_drift = readiness_source_drift(readiness, paths)
-    return {"operands_qualified_and_released": True,
-            "harness_source_drift": {"readiness": readiness_drift}}
+    drift["readiness"] = readiness_source_drift(readiness, submitted)
+    return {"operands_qualified_and_released": True, "native_business_sha256": sha256(native_path),
+            "training_arguments": arguments, "harness_source_drift": drift}
 
 
 def replay_retry_prerequisites(case, paths):
@@ -1060,8 +1085,8 @@ def prepare_matrix(case="dense", marker=None, native_marker=None):
         "units": units, "policy": copy.deepcopy(policy), "rank_inputs": inputs,
         "protocol": replay_protocol(), "resources": replay_resources(policy, include_mounts=True),
         "source_sha256": hashes,
-        "source_aliases": {str((NATIVE if case.name == "dense" else case.native_directory()) / "business.json"): str(files["native_business"]),
-            str(QUALIFICATION if case.name == "dense" else case.qualification_directory() / "qualification.json"): str(files["qualification"])},
+        "source_aliases": {str(case.native_directory() / "business.json"): str(files["native_business"]),
+            str(case.qualification_directory() / "qualification.json"): str(files["qualification"])},
         "formal_simulator_inputs": [row["trace"] for row in commands if row["mode"] == "on"],
         "verification": {"unique_outputs": len(commands), "planned_rank_steps": len(commands)*15,
             "planned_strict_state_replays": case.world, "planned_strict_state_rank_steps": case.world*15,
@@ -1200,7 +1225,8 @@ def pipeline_tensor(case):
     if case.configuration is not None:
         args = training_arguments(case, None)
     elif case.family == 'dense':
-        args = json.loads(case.evidence(ORIGINAL)['native_business'].read_bytes())['command']
+        business = json.loads(operand_evidence(case)['native_business'].read_bytes())
+        args = training_arguments(case, business)
     else:
         # The legacy Qwen recorder takes its arguments from this qualified case table.
         configs = json.loads((ORIGINAL / 'target_qwen_configs_cpu_1115gk.json').read_bytes())

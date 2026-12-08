@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Separated fresh qualification, formal readiness and the proposed timing format from completed original evidence. |
 | 2026-12-08 | Replaced running Dense status with verified original qualification and pending formal ownership; reviewed overlap clock boundary. |
 | 2026-12-08 | Recorded actual overlap scheduling failure and Expert/TP producer-consumer evidence mismatches; formal Phase M remains open. |
 | 2026-12-08 | Reconciled the current Phase M frontier and prohibited further CC calls; separate reviewed Phase M publication from parked CP preparations. |
@@ -154,7 +155,7 @@
 
 ## Authoritative execution plan after the 2026-12-07 ticket review
 
-Dense original CPU qualification is complete (`2b62d68`); its host receipt lacks the report digest required for formal reuse. All 1,320 retained overlap buckets lack a CMD-relative CUDA launch observation. The trace-format proposal and actual rank1 refusals are in `test_report_2026-12-08_phase_m_real_inputs.md`. Formal Phase M cells: 0.
+Dense original CPU qualification is complete (`2b62d68`), but its host receipt lacks the report digest required for formal reuse. The separate historical readiness inventory has 22 changed source files. Current CPU behavior passed all 110 tests and seven probes, but has no formal readiness receipt. Preserve both historical records. Before a GPU launch, produce source-bound current readiness, separately bind a new qualification output, and satisfy the timing, rank preparation and allocation prerequisites. All 1,320 retained overlap buckets lack a CMD-relative CUDA launch observation. The trace-format proposal and actual rank1 refusals are in `test_report_2026-12-08_phase_m_real_inputs.md`. Register the prospective qualification and readiness selections on the final source before reconstructing; the qualifier pins the registry itself. Preserve the original native recorder paths. The committed plan summary is not a launcher input. Formal Phase M cells: 0.
 
 Latest actual-input checkpoint: real Dense-overlap formal6 repetition0 captures pass their original four-rank capture contract, but current ordinal5 scheduler replay FAILs with negative bucket launch offset -60788.83ms. Expert/TP rank1 diagnostic preparation is REFUSED by new owner fields absent from their historical producer records. Qualification reports contain provenance, while execution manifests belong to owners; this mismatch remains open. Previously published software tests do not close these newly observed real-input blockers. See test_report_2026-12-08_phase_m_real_inputs.md.
 

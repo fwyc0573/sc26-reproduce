@@ -19,7 +19,8 @@ from target_timing_cases import IMAGE, get_case, recorded_window, training_argum
 def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot_steps=None, memory_marker=None, recording_marker=None):
     base = get_case(case_name)
     case = base.operand_window(pilot_steps, memory_marker=memory_marker, recording_marker=recording_marker)
-    timing.require(case.configuration is not None, "Operand replay qualification requires frozen arguments")
+    timing.require(case.configuration is not None or case.name == "dense",
+                   "Operand replay qualification requires a supported native operand case")
     qualification_program = Path(__file__).with_name(f"qualify_target_{case.family}_operands.py")
     if case.family == "qwen":
         timing.require((case.world // (case.tp * case.pp) == 4) == (ring_schedule is not None),
@@ -32,6 +33,17 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
         for key in ('native_submission', 'native_business', 'native_verified'):
             timing.require(evidence[key].is_file(), f'{case.name}: missing native operand {key}: {evidence[key]}')
     native_owner = json.loads(evidence["native_submission"].read_text())
+    if case.name == "dense":
+        # A new qualification can consume copies, but its frozen native inputs must identify the recorder.
+        for key, field in (("native_submission", "receipt_path"), ("native_business", "local_report"),
+                           ("native_verified", "verified_path"), ("cpu_qualification", "cpu_qualification")):
+            original = Path(native_owner[field])
+            timing.require(original.name == evidence[key].name and
+                           timing.sha256(original) == timing.sha256(evidence[key]),
+                           f"Selected Dense {key} differs from the original native recording")
+            evidence[key] = original
+        timing.require(timing.sha256(evidence["cpu_qualification"]) == native_owner["qualification_sha256"],
+                       "Dense native CPU argument receipt changed")
     native = json.loads(evidence["native_business"].read_text())
     native_verified = json.loads(evidence["native_verified"].read_text())
     if case.pilot_steps is not None:
@@ -88,7 +100,8 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     timing.require(cpu["passed"] and cpu["execution_completed"] and cpu["case"] == case.name
         and cpu["target_source"] == str(timing.TARGET)
         and all(timing.verify_hashes(timing.execution_source_hashes(cpu["source_sha256"])).values())
-        and cpu["arguments"] == training_arguments(base, None) and training_arguments(case, native) == training_arguments(case, None),
+        and cpu["arguments"] == training_arguments(base, native if base.configuration is None else None)
+        and (case.configuration is None or training_arguments(case, native) == training_arguments(case, None)),
         "Native overlap CPU preparation is incomplete or differs from the frozen command")
     if case.dense_te:
         from probe_target_model_constructors import check_recorded_attention
@@ -127,8 +140,10 @@ def prepare_plan(case_name="dense_overlap", task=None, ring_schedule=None, pilot
     if ring_schedule is not None:
         paths.add(ring_schedule)
     paths.update(timing.TARGET.rglob("*.py"))
-    paths.update((case.configuration.resolve(), *[Path(name) for name in native_sources],
-                  *[Path(name) for name in cpu["source_sha256"]]))
+    if case.configuration is not None:
+        paths.add(case.configuration.resolve())
+    paths.update(Path(name) for name in native_sources)
+    paths.update(Path(name) for name in cpu["source_sha256"])
     paths.update((evidence["native_submission"], evidence["native_business"], evidence["native_verified"],
                   evidence["cpu_qualification"]))
     paths = sorted(timing.execution_source_paths(paths))

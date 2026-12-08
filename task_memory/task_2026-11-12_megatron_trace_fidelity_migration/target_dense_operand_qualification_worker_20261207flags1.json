@@ -1,0 +1,31 @@
+{
+  "case": "dense",
+  "execution_completed": true,
+  "source_hashes_unchanged": true,
+  "command": [
+    "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+    "-B",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+    "--target-source",
+    "/data/ycfeng/tmp/megatron-target-685fb8b",
+    "--native-directory",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_operands_20261207flags1",
+    "--case",
+    "dense",
+    "--chunk-elements",
+    "4194304",
+    "--output",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_qualification_20261207flags1/qualification.json",
+    "--local-report",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_qualification_20261207flags1.json"
+  ],
+  "native_business_sha256": "95452154bef2a63ca04cd16cee672bcc88c8bbfc76578ad9b8a93ac8e02b12e9",
+  "cpu_qualification_sha256": "993bfc990afbc78f35a15b3cee55d8d483c08803b0ec14ede1cd61adcf8e4c96",
+  "worker_node": "cpu-0113.host.platform.basemind.com",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "returncode": 0,
+  "passed": true,
+  "qualification_sha256": "b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f",
+  "input_only_reductions": 572,
+  "pipeline_operands": 240
+}

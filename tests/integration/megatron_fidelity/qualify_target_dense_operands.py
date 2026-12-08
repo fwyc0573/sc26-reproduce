@@ -143,7 +143,8 @@ def qualify_capture(case, native, business, chunk_elements, submitted, *, native
     business_bytes = (native / 'business.json').read_bytes()
     if case.dense_te and 'attention_setting' not in business and json.loads(business_bytes) != business:
         raise ValueError('Historical native business differs from the supplied rank summaries')
-    report = {**case.recording_identity, "scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
+    report = {**case.recording_identity, "case": case.name,
+        "scope": "CPU native initialization/pipeline and input-only reduction qualification; not fake or timing acceptance.",
         "execution_completed": False, "native_directory": str(native), "python": sys.version,
         "torch": torch.__version__, "chunk_elements": chunk_elements,
         "native_business_sha256": hashlib.sha256(business_bytes).hexdigest(),
@@ -386,15 +387,12 @@ def qualify_capture(case, native, business, chunk_elements, submitted, *, native
     if case.overlap_grad_reduce:
         report.update(case=case.name,
             state_comparison_policy="collective_inputs_and_reconstructed_outputs_authoritative_pre_dp_grads_observational",
-            bucket_layouts={str(rank): layouts[rank] for rank in sorted(layouts)},
-            source_sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
-                Path(__file__).resolve(), Path(__file__).with_name("dense_reduction_replay.py"),
-                Path(__file__).with_name("target_work_audit.py"), Path(__file__).with_name("target_timing_cases.py"),
-                Path(__file__).with_name("audit_old_dense_work.py"), Path(__file__).with_name("compare_dense_work_audits.py"))})
-    else:
-        report["source_sha256"] = {str(Path(__file__).resolve()): hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    if case.configuration is not None:
-        report["case"] = case.name
+            bucket_layouts={str(rank): layouts[rank] for rank in sorted(layouts)})
+    report["source_sha256"] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in (
+        Path(__file__).resolve(), Path(__file__).with_name("dense_reduction_replay.py"),
+        Path(__file__).with_name("target_work_audit.py"), Path(__file__).with_name("target_timing_cases.py"),
+        Path(__file__).with_name("audit_old_dense_work.py"), Path(__file__).with_name("compare_dense_work_audits.py"),
+        Path(__file__).with_name("target_dataloader_flags.py"))}
     return report
 
 

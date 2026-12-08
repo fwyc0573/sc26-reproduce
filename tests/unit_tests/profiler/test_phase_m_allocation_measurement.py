@@ -122,6 +122,10 @@ def inputs(env, name="expert_replicas"):
     env.timing.write_json(files["native_business"], docs["native_business"])
     digest = env.timing.sha256(files["native_business"])
     docs["qualification"]["native_business_sha256"] = digest
+    if name == "dense":
+        docs["cpu_qualification"] = dict(case=name, arguments=arguments, passed=True,
+                                         execution_completed=True, source_sha256=pins)
+        docs["native_verified"] = dict(passed=True)
     if "native_verified" in docs:
         docs["native_verified"]["business_sha256"] = digest
     for key, doc in docs.items():

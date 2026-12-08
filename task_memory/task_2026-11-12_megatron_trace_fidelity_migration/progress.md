@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded integration review fixes, local CPU behavior and a separate, unused qualification destination. |
 | 2026-12-08 | Archived completed AGY/lead reviews, original Dense qualification and actual overlap/fresh-rank refusals. |
 | 2026-12-08 | Resumed the Phase M contract checkpoint, recorded no further CC calls, and ran source/release regressions before selective publication. |
 | 2026-12-07 | Recorded verified mount fix, real TP strict owner, overlap pre-job refusal/reseal and successful Expert strict child with host release limitation. |
@@ -10808,3 +10809,9 @@ See `test_report_2026-12-05_criterion2_import_or_harness.md` and `check_progress
 - **Completed:** Dense original CPU qualifier `exp-1208-103851-948846` passed. Isolated evidence at `2b62d68`, including the original host, worker, report and log. Historical three-rank0 artifact recovery was published at `3fa46c3`; its AGY review finished with no blocker and one limitation confined to its error-reporting path. Neither changes a formal release verdict.
 - **In progress 09/10:** The lead and AGY reproduced Dense host-output binding refusal; Qwen-overlap rank1 fails on the same condition on its own original records. No receipt edits. Retained Dense-overlap has no parent sub-operation recording a matching bucket launch. Lead used the project parser on all 40 parents; AGY independently checked producers, simulator and audit.
 - **Pending:** A new, measured compute-relative bucket field needs a trace-format decision. Keep historical timing FAIL, stop old-sample replays and use assessed new inputs for any future capture. No new RJob or GPU was submitted by this continuation. See the actual-input report and route checkpoint.
+
+### 2026-12-08 — Dense delivery integration review
+
+- **Completed / 09:** brought the original 18 native/CPU records into the consumer branch without changing their bytes. Fixed the strict worker case identity, checked recorded argv and rank coverage, bound CPU argument/owner/capture evidence, and kept fresh reconstruction source pins distinct from target-source ownership. Four original printed plans still refuse reentry. Detailed commands, refusals, and review dispositions are in `test_report_2026-12-08_phase_m_real_inputs.md`.
+- **Completed / local behavior only:** 110 current tests and seven functional probes passed. The prospective CPU plan consumes the original native bytes in a separate output namespace; 1,901 hashes matched. Read-only cloud metadata confirmed the native report digest and an unused destination. No plan was published and no job was submitted.
+- **Pending / 09 and 10:** decide the new qualification and current-source readiness contract and the CMD-relative bucket timing format. Keep historical evidence, thresholds and gates intact. No numerical result, MG admission or formal CP result.

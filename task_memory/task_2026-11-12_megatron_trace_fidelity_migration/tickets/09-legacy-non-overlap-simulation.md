@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Recorded the current CPU checks and separate qualification path; no numerical admission. |
 | 2026-12-08 | Verified original Dense CPU operands; formal consumption still requires host-bound output bytes. |
 | 2026-12-08 | Recovered historical rank0 strict artifacts on0GPU; actual rank1 prepare remains refused by producer/consumer owner schema mismatch. |
 | 2026-12-08 | Reconciled stored strict child PASS with original host-release failures; verified fresh Dense CPU qualification inputs and retained formal criteria as open. |
@@ -66,3 +67,5 @@ recorded in review_2026-12-08_phase_m_contracts.md.
 Actual-input checkpoint (2026-12-08): independent Expert/TP rank1 strict preparation both refuse before allocation because new formal native-release fields are absent from the historical native producer records. The fresh reports contain four provenance pins; qualification execution inventories belong to the owners. This remains an open shared source/evidence-contract issue; fixtures passing does not close it. Historical rank0 Expert/TP artifacts have now been read and validated through one0GPU recovery: six original raw files hash-match and both full15-step strict semantic checks pass. All original records and freeze_released=false are preserved. The recovery is explicitly historical diagnostic and does not satisfy current-source all-rank or formal timing criteria.
 
 Dense `20261207flags1` CPU qualification is complete in `trace-fidelity-dense-inputs@2b62d68`: 4 initial states, 60 rank-steps, 240 pipeline operands, 572 reductions and 814/814 participant ordinals. The original worker hash matches the raw report; its host receipt has no `qualification_sha256`. AGY independently confirmed the distinction. Preserve both originals and do not repeat the old job. A new host-bound qualification would be a separate output; no current-source all-rank or timing cell passed.
+
+Reviewed integration: 110/110 current CPU tests and 7/7 functional probes pass locally. Reopening each of four historical printed plans still refuses the original owner. A separate 16 CPU, 0 GPU, 64 GB qualification plan uses the original native bytes and an unused output (1,901 pins); it was not submitted. Source-bound readiness, all-rank strict, fresh native timing, admissible measured allocation bounds and numerical acceptance remain open. See `../test_report_2026-12-08_phase_m_real_inputs.md`.

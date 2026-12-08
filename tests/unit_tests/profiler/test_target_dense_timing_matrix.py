@@ -22,8 +22,19 @@ INTEGRATION = ROOT / "tests/integration/megatron_fidelity"
 @pytest.fixture
 def modules(monkeypatch):
     monkeypatch.syspath_prepend(str(INTEGRATION))
+    timing = importlib.import_module("target_dense_timing_matrix")
+    registered_evidence = timing.operand_evidence
+
+    def evidence(case="dense", task=None):
+        files = registered_evidence(case, task)
+        if timing.get_case(case).name == "dense" and task is None:
+            # Retained native argv is a test fixture, not fresh input qualification.
+            files["native_business"] = timing.ORIGINAL / "target_dense_operand_business_1115fk.json"
+        return files
+
+    monkeypatch.setattr(timing, "operand_evidence", evidence)
     return SimpleNamespace(
-        timing=importlib.import_module("target_dense_timing_matrix"),
+        timing=timing,
         cases=importlib.import_module("target_timing_cases"),
         fake=importlib.import_module("target_dense_fake_work"),
         launcher=importlib.import_module("submit_target_dense_timing_matrix"),
@@ -940,6 +951,14 @@ def test_logical_rows_match_released_baseline_with_real_bucket_layouts(modules, 
     for rank in range(case.world):
         historical = baseline.rank_commands("/matrix", rank, case, business)
         for row in historical:
+            if case_name == "dense":
+                command = row["command"]
+                native = command.index("--native-directory") + 1
+                qualification = command.index("--qualification-report") + 1
+                assert command[native] == str(baseline.NATIVE)
+                assert command[qualification] == str(baseline.QUALIFICATION)
+                command[native] = str(case.native_directory())
+                command[qualification] = str(case.qualification_directory() / "qualification.json")
             expected = row["expected"]
             if row["mode"] in ("on", "on_nvtx"):
                 assert expected["coarse_per_measured_step"]["optimizer_step"] == 1

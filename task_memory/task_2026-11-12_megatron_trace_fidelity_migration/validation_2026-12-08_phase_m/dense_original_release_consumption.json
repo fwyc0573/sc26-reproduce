@@ -1,0 +1,130 @@
+{
+  "scope": "CPU integration checks; no RJob, GPU, native timing or numerical verdict",
+  "publication": "2b62d68845a783c236122c067477c6f5e89df28e",
+  "fresh_preparation_and_strict": [
+    {
+      "entry": "preparation",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner",
+      "same_original_report": true,
+      "report_sha256": "b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f",
+      "formal_eligible": false
+    },
+    {
+      "entry": "rank1-strict",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner",
+      "same_original_report": true,
+      "report_sha256": "b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f",
+      "formal_eligible": false
+    },
+    {
+      "entry": "preparation",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner",
+      "same_original_report": false,
+      "report_sha256": "b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f",
+      "formal_eligible": false
+    },
+    {
+      "entry": "rank1-strict",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner",
+      "same_original_report": false,
+      "report_sha256": "b31047db79aff50b1759b5b4a9ad5dbbca7f89e8466dc6fe6e6144378b2ef30f",
+      "formal_eligible": false
+    }
+  ],
+  "original_printed_plans_reopened": [
+    {
+      "rank": 0,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "rank": 1,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "rank": 2,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "rank": 3,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    }
+  ],
+  "original_readiness": {
+    "consumer": "prepare_target_dense_timing.preparation_sources / readiness_source_drift",
+    "readiness_sha256": "2bb786e02a7d3d8c6ac2ad289ae5fee0d71f58b82006a63eea544141f9c34ad1",
+    "original_pin_count": 943,
+    "absent_original_sources": [],
+    "changed_existing_original_sources": [
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron/profiler/core020_capture.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/analyze_nsys_launches.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/analyze_old_dense_native_controls.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/audit_old_dense_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/capture_target_native.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/measure_dense_allreduce.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_capture.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_qwen_parallel_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/dense_reduction_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qualify_target_dense_operands.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/simulate_trace_step.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_qwen_work_audit.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_work_audit.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_fake_work.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/probe_target_gradient_buckets.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_dense_replay.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/simu_engine.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/src/core/comm_sim/nccl_comm.py",
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/megatron-sim-engine/tests/unit/test_simu_engine_cc_semantics.py"
+    ],
+    "number_of_original_pins_not_in_current_plan": 214,
+    "observed": "CPU readiness source changed without a complete refreeze"
+  },
+  "after_reviewed_reconstruction_source_change": [
+    {
+      "entry": "prepare",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "entry": "diagnostic-rank1-strict",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-dense-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "Qualification did not observe the current reconstruction source: qualify_target_dense_operands.py"
+    },
+    {
+      "entry": "prepare",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "entry": "diagnostic-rank1-strict",
+      "root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-qualified-inputs/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+      "error": "Qualification did not observe the current reconstruction source: qualify_target_dense_operands.py"
+    },
+    {
+      "entry": "printed-plan",
+      "rank": 0,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "entry": "printed-plan",
+      "rank": 1,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "entry": "printed-plan",
+      "rank": 2,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    },
+    {
+      "entry": "printed-plan",
+      "rank": 3,
+      "error": "dense: historical qualification report is not bound to its release owner"
+    }
+  ]
+}

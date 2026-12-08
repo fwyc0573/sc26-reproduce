@@ -10,10 +10,35 @@ from target_timing_cases import CASES, get_case, training_arguments
 import target_dense_timing_matrix as timing
 
 
+TARGET_COMMIT = "685fb8bd970185e9ac3283fe32a5d6667bf4b268"
+DENSE_ARGUMENT_SOURCE = timing.ORIGINAL / "target_native_cpu_ready_1115bw.json"
+
+
+def native_arguments(case):
+    """Keep the unnamed Dense capture's released argv and explicit loss scale."""
+    case = get_case(case)
+    if case.name != "dense":
+        return training_arguments(case, None)
+    ready = json.loads(DENSE_ARGUMENT_SOURCE.read_text())
+    timing.require(case.configuration is None and ready["execution_completed"]
+        and ready["rank"] == 0 and Path(ready["target_source"]).resolve() == timing.TARGET
+        and ready["microbatches"] == case.microbatches,
+        "Original Dense CPU arguments are incomplete or belong to another target")
+    return [*ready["arguments"], "--initial-loss-scale", "128"]
+
+
 def prepared_rank_matches(case, rank, row, arguments):
     if not (row["execution_completed"] and row["rank"] == rank and row["arguments"] == arguments
             and row["microbatches"] == case.microbatches):
         return False
+    if case.name == "dense":
+        evaluation = case.global_batch * int(arguments[arguments.index("--eval-iters") + 1])
+        expected = [("train", case.global_batch * case.steps), ("valid", evaluation), ("test", evaluation)]
+        return (row.get("target_source") == str(timing.TARGET)
+            and row.get("timing_mode") == "off" and row.get("warmup_steps") == 5
+            and row.get("helper_calls_exact") == 2 and row.get("layer_norm") == "FusedLayerNorm"
+            and [(item["split"], item["samples_checked"]) for item in row["datasets"]] == expected
+            and all(item["available_samples"] >= item["samples_checked"] for item in row["datasets"]))
     if case.overlap_grad_reduce:
         return row["overlap_configuration"] == {
             "world_size": case.world, "tp": case.tp, "pp": case.pp, "ep": case.ep,
@@ -34,10 +59,11 @@ def main():
     parser.add_argument("--recording-marker", help="Bind full argument readback to this two-step measurement")
     options = parser.parse_args()
     case = get_case(options.case)
-    timing.require(case.configuration is not None, "CPU qualification requires frozen arguments")
+    timing.require(case.name == "dense" or case.configuration is not None, "CPU qualification requires frozen arguments")
     window = case.operand_window(2, recording_marker=options.recording_marker) if options.recording_marker is not None else case
-    configuration = json.loads(case.configuration.read_text())
-    arguments = training_arguments(case, None)
+    argument_source = DENSE_ARGUMENT_SOURCE if case.name == "dense" else case.configuration
+    configuration = json.loads(argument_source.read_text())
+    arguments = native_arguments(case)
     options.temporary_directory.mkdir(parents=True, exist_ok=False)
     prepared_ranks = []
     for rank in range(case.world):
@@ -45,11 +71,14 @@ def main():
         command = [timing.PYTHON, "-B", str(Path(__file__).with_name("capture_target_native.py")),
             "--target-source", str(options.target_source), "--output-directory", str(prepared_dir),
             "--warmup-steps", "5", "--timing-mode", "off", "--prepare-only",
-            "--device-capability", "9", "0", *(["--case", case.name,
-                "--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")] if case.dense_te else []), *arguments]
+            "--device-capability", "9", "0", *(["--case", case.name] if case.dense_te else []),
+            *(["--prepare-cache-directory", str(options.temporary_directory.resolve() / "cache")]
+              if case.dense_te or case.name == "dense" else []), *arguments]
         environment = dict(os.environ, RANK=str(rank), WORLD_SIZE=str(case.world), LOCAL_RANK="0")
         environment.update(case.worker_environment)
-        completed = subprocess.run(command, cwd=timing.ROOT, env=environment,
+        if case.name == "dense":
+            environment["CUDA_VISIBLE_DEVICES"] = ""
+        completed = subprocess.run(command, cwd=options.target_source if case.name == "dense" else timing.ROOT, env=environment,
                                    text=True, capture_output=True)
         if completed.returncode:
             raise RuntimeError(completed.stdout + completed.stderr)
@@ -60,7 +89,7 @@ def main():
                        "Native CPU admission sources changed")
         prepared_ranks.append(prepared)
     output = {**window.recording_identity, "case": case.name, "passed": True, "execution_completed": True,
-        "target_source": str(options.target_source.resolve()), "target_commit": configuration["target_commit"],
+        "target_source": str(options.target_source.resolve()), "target_commit": TARGET_COMMIT if case.name == "dense" else configuration["target_commit"],
         "python": prepared_ranks[0]["python"], "torch": prepared_ranks[0]["torch"],
         "world_size": case.world, "native_deterministic_backward": case.deterministic_backward,
         "bucket_size": case.bucket_size,
@@ -71,7 +100,7 @@ def main():
         "source_sha256": {str(Path(__file__).resolve()): timing.sha256(Path(__file__)),
             str(timing.ROOT / "tests/integration/megatron_fidelity/capture_target_native.py"): timing.sha256(
                 timing.ROOT / "tests/integration/megatron_fidelity/capture_target_native.py"),
-            str(case.configuration.resolve()): timing.sha256(case.configuration)}}
+            str(argument_source.resolve()): timing.sha256(argument_source)}}
     if case.overlap_grad_reduce:
         output.update(bucket_selection_evidence=configuration["bucket_selection_evidence"],
                       layout_status=configuration.get("layout_status", "native operand capture required"))

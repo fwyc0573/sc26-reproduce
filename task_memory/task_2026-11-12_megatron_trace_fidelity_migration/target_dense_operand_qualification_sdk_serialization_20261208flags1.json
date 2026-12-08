@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-08T02:37:14.277886+00:00",
+  "passed": true,
+  "job_created": false,
+  "basis": "Rechecked the original real SDK serialization output without rerunning serialization or admission.",
+  "serialization": {
+    "resources": {
+      "limits": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      },
+      "requests": {
+        "cpu": "16",
+        "nvidia.com/gpu": "0",
+        "memory": "64000Mi"
+      }
+    },
+    "annotations": {
+      "stepboard.stepfun.com/enabled": "false",
+      "stepboard.stepfun.com/steptron_commit": "b46cc71058e1bde5db104b1241a2ca9b4c00c7b4",
+      "stepboard.stepfun.com/project": "default_project",
+      "kubebrain.brainpp.cn/auto-port-num": "2",
+      "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    },
+    "replicas": 1,
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": null,
+    "volumeMounts": null,
+    "volumes": null
+  },
+  "log_path": "/data/ycfeng/tmp/ticket09-dense-cpu-qualification-20261208/sdk_serialization_only.log",
+  "log_sha256": "75ec2039d2c420fc0aff3279e23f2857577d62a3ed36ca8dcd0573995d020d21",
+  "inspection_error": {
+    "type": "AssertionError",
+    "cause": "Inspector expected input juicefs+s3 URI verbatim in SDK output; actual SDK annotation uses canonical s3 URI under mount.brainpp.cn/juicefs.",
+    "corrected_by": "Compared the original emitted annotation to its actual SDK serialization contract; no production edit or repeated platform call."
+  },
+  "standard_admission": "Still pending in existing session12363"
+}

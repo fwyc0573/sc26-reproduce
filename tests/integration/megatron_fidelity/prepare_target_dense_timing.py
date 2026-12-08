@@ -35,13 +35,14 @@ def preparation_sources(task):
     return sorted(timing.execution_source_paths(paths))
 
 
-def require_dataloader_flags():
+def require_dataloader_flags(task=None):
     from target_dataloader_flags import bits
 
-    qualification = json.loads(timing.operand_evidence("dense")["qualification"].read_text())
+    qualification = json.loads(timing.operand_evidence("dense", task)["qualification"].read_text())
     timing.require(bits(qualification.get("dataloader_flags_sent")),
                    "Dense native qualification lacks recorded dataloader flags; capture native operands again "
                    "and qualify them before GPU submission")
+    return qualification
 
 
 def prepare_plan(marker, rank, task=None):
@@ -49,9 +50,9 @@ def prepare_plan(marker, rank, task=None):
     timing.require(timing.re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker != timing.MARKER,
                    "Use a fresh Dense preparation marker")
     timing.require(rank in range(timing.get_case("dense").world), "Invalid Dense preparation rank")
+    require_dataloader_flags(task)
     paths = preparation_sources(task)
     evidence = timing.dense_operand_prerequisites(paths, task)
-    require_dataloader_flags()
     timing.verify_readable(paths)
     cloud = timing.CLOUD / f"target_dense_preparation_{marker}"
     stem = f"target_dense_preparation_{marker}_rank{rank}"
@@ -75,7 +76,13 @@ def prepare_plan(marker, rank, task=None):
 
 
 def check_plan(plan):
-    require_dataloader_flags()
+    task = Path(plan["plan_path"]).parent
+    qualified = require_dataloader_flags(task)
+    files = timing.operand_evidence("dense", task)
+    owner = json.loads(files["qualification_submission"].read_text())
+    timing.require_qualification_release(timing.get_case("dense"), files, owner, qualified,
+                                        owner_report_path=files["qualification"],
+                                        native_business_digest=timing.sha256(files["native_business"]))
     timing.require(plan["format"] == FORMAT and plan["case"] == "dense" and plan["protocol"] == protocol()
                    and plan["formal_accuracy_passed"] is False
                    and plan["commands"] == capture_commands(plan["cloud_directory"], plan["rank"]),

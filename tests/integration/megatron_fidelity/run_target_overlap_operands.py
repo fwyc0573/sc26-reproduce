@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
+from prepare_target_overlap_cpu import native_arguments
 from run_target_qwen_native_work import inspect_case as inspect_qwen_case
 import target_dense_timing_matrix as timing
 from target_timing_cases import get_case, recorded_window, check_operand_identity, training_arguments
@@ -29,14 +30,14 @@ def capture_command(case, target, directory, *, exchanges=False):
         extra.extend(('--memory-marker', case.memory_marker))
     if case.recording_marker is not None:
         extra.extend(('--recording-marker', case.recording_marker))
-    argv = training_arguments(case, None)
+    argv = native_arguments(case)
     steps = int(argv[argv.index("--train-iters") + 1])
     observation = (["--warmup-steps", str(steps - 1), "--timing-mode", "on"] if exchanges else
                    ["--warmup-steps", "5", "--timing-mode", "off", "--audit-work"])
     return [timing.PYTHON, "-B", "-m", "torch.distributed.run", "--standalone",
         "--nproc-per-node", str(case.world), str(entry), *extra,
         "--target-source", str(target), "--output-directory", str(Path(directory) / "samples"),
-        *observation, "--case", case.name, *argv]
+        *observation, *(["--case", case.name] if case.configuration is not None else []), *argv]
 
 
 def inspect_rank(case, directory, rank):
@@ -46,10 +47,15 @@ def inspect_rank(case, directory, rank):
     path = directory / "samples/audit" / f"rank{rank}.json"
     audit = json.loads(path.read_text())
     timing.require(audit["execution_completed"] and audit["optimizer_norms_finite"]
-        and audit["logical_rank"] == rank and audit["case"] == case.name
-        and audit["overlap_grad_reduce"] is case.overlap_grad_reduce and audit["ddp_bucket_size"] == case.bucket_size
+        and audit["logical_rank"] == rank
         and len(audit["steps"]) == case.steps and audit["parameter_shapes"] and audit["initial_rng_state"],
         "Incomplete native overlap rank work: " + str(path))
+    if case.name == "dense":
+        from target_dataloader_flags import native_record
+        native_record(rank, audit)
+    else:
+        timing.require(audit["case"] == case.name and audit["overlap_grad_reduce"] is case.overlap_grad_reduce
+            and audit["ddp_bucket_size"] == case.bucket_size, "Native rank belongs to another configuration")
     layout = audit.get("bucket_layout", [])
     if case.overlap_grad_reduce:
         timing.require(audit["bucket_layout_source"] == "native_grad_data_tensor_identity" and layout
@@ -77,7 +83,7 @@ def inspect_rank(case, directory, rank):
             "Incomplete native overlap step")
         timing.require(step["optimizer"]["update_successful"] and step["optimizer"]["grad_norm_finite"],
                        "Native overlap optimizer did not complete a finite update")
-        if case.family == "dense" and case.overlap_grad_reduce:
+        if case.family == "dense" and not case.dense_te:
             timing.require(step["optimizer"]["unscale_calls_total"] == ordinal + 1
                 and step["optimizer"]["scaler_updates"] == [False] * (ordinal + 1),
                 "Native Dense loss scaling differs from the original operand capture")
@@ -112,7 +118,8 @@ def inspect_rank(case, directory, rank):
                 pipeline_count += int(operand.is_file())
                 if (case.context_operands or case.recording_marker is not None) and operand.is_file():
                     pipeline_bytes += operand.stat().st_size
-        steps.append({"ordinal": ordinal, "reductions": len(reduction["records"]),
+        steps.append({"ordinal": ordinal, **({"step": ordinal} if case.name == "dense" else {}),
+            "reductions": len(reduction["records"]),
             "ddp_bucket_collectives": len(buckets), "pipeline_operands": pipeline_count})
         if case.recording_marker is not None:
             steps[-1]['reduction_operand_bytes'] = [r['bytes'] for r in reduction['records']]
@@ -168,6 +175,8 @@ def main():
         "python": sys.version, "torch": torch.__version__, "worker_h800": devices,
         "commands": [dict(plan["commands"][0])], "scope": plan["scope"]}
 
+    if case.name == "dense":
+        report["command"] = command
     if case.pilot_steps is not None:
         report["pilot_steps"] = case.pilot_steps
         if case.recording_marker is not None and not exchanges:
@@ -200,12 +209,17 @@ def main():
         with (cloud / "native.log").open("x") as log:
             result = subprocess.run(command, env=environment, cwd=plan["target_source"], stdout=log, stderr=subprocess.STDOUT)
         report["commands"][0]["returncode"] = result.returncode
+        if case.name == "dense":
+            report["returncode"] = result.returncode
         timing.require(result.returncode == 0, "Native operand capture failed; inspect native.log")
         if exchanges:
             from context_exchanges import inspect_capture
             ranks, report["exchanges"] = inspect_capture(case, cloud)
         else:
             ranks = [inspect_rank(case, cloud, rank) for rank in range(case.world)]
+        if case.name == "dense":
+            from target_dataloader_flags import qualify_dataloader_flags
+            qualify_dataloader_flags({row["rank"]: json.loads(Path(row["report"]).read_text()) for row in ranks})
         if case.family == "qwen":
             # Existing Qwen checks also qualify MoE snapshots, TP/EP operands and determinism.
             inspect_qwen_case(plan["commands"][0], case.deterministic_backward)

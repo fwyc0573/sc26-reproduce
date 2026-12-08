@@ -1,5 +1,7 @@
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Checked reviewed integration, current CPU probes and the distinct remaining release decisions. |
+| 2026-12-08 | 对照正式消费入口、原 CPU readiness 和真实旧计划，保留两个独立拒绝。 |
 | 2026-12-08 | Checked actual-input failures and completed historical strict recovery against the Phase M frontier. |
 
 ## 1. 规划完成情况
@@ -19,7 +21,7 @@
 | 06 CP1 control | BLOCKED | 等MG及case/readiness/budget前提。 |
 | 07 CP2 qualification | BLOCKED | 同上，独立于05b。 |
 | 08 CP2 prediction | BLOCKED | 等05b、06、07。 |
-| 09 non-overlap | TODO | rank0历史raw恢复完成；实际Expert/TP下一rankprepare被拒绝；Dense原CPU资格通过；正式host输出绑定仍缺失。 |
+| 09 non-overlap | TODO | rank0历史raw恢复完成；实际Expert/TP下一rankprepare被拒绝；Dense 原 CPU 资格通过；新旧计划均被正式 host 哈希要求拒绝，旧 readiness 还有 22 个变动源文件。 |
 | 10 overlap | TODO | 实际四rankcapture通过，1320项无同一CUDA时钟发起位置，ordinal5schedulingFAIL；all-rank/formal未完成。 |
 | 11 full-size offline smoke | PASS | 仅offlinefunctional范围，formal_timing_fidelity=false。 |
 | 12 MG | BLOCKED | 等09/10/11完整验收。 |
@@ -27,7 +29,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 已推送22e4731之后至 Dense 原 CPU 终态、AGY 时钟结论与真实 rank1 拒绝｜**当前前沿：** 09、10；05a/05c仅低优先级CPU草稿
+**检测窗口：** 从已发布的实际输入检查到 AGY 集成修复、7 项本地 probe 和新 CPU 计划核验｜**当前前沿：** 09、10；05a/05c仅低优先级CPU草稿
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -36,7 +38,7 @@
 | D3 支线问题修补 | CLEAR | producer/consumer及clock问题直接阻塞09/10。CP草稿仍暂存。 |
 | D4 可并行任务停滞 | CLEAR | Densequalification、真实scheduler、sharedsource契约和historicalrecovery并行。 |
 | D5 超范围镀金 | CLEAR | 未调整目标、协议、阈值或范围；恢复明确不升级formal/release。 |
-| D6 分析空转 | CLEAR | 交付真实FAIL/REFUSED、9/9raw哈希与3/3strict结果，已决定sharedsource归属修复，不重复通用review。 |
+| D6 分析空转 | CLEAR | 交付真实FAIL/REFUSED、9/9raw哈希与3/3strict结果，已决定sharedsource归属修复，旧 readiness 重试改为检查其输入契约。 |
 | D7 路线违背 | CLEAR | 未越过MG启动正式CP，未重复GPU成功child或改旧receipt。 |
 
 **文档检查：** S1实际依赖不变；S2两个新阻塞分别归09/10；S3未发现资源与标准矛盾；S4标准有界；S5旧checkpoint把03历史范围列SKIPPED且未包含新真实输入失败，已由本表及currentplan/summary/tickets纠正；S6无需改ticket切分。
@@ -54,7 +56,7 @@
 
 **接下去的路线：**
 1. 10：确认producer实际时间语义，修复新capture与scheduler需要的同一时间基准；复现回归与真实场景通过后才继续完整sample和新capture，旧trace不得补造字段。
-2. 并行09：qualificationreportprovenance与executionownerclosure共享核验；formalrelease保持严格；Dense原资格已发布，合并时保留正式拒绝并核对输入路径。
+2. 并行09：qualificationreportprovenance与executionownerclosure共享核验；formalrelease保持严格；Dense 原资格已发布；独立新输出的 1,901 个输入摘要已核对，未提交。新 qualification 和 readiness 的选择须在执行前定稿，避免改动已绑定的 registry。正式绑定和当前源码 readiness 分别准备，勿重复原作业或将旧 readiness 文件集宣布为当前版本。
 3. 09/10：发布已核验历史rawrecovery及新实际失败证据；继续全部rank、3repetition和predicted/actual/error验收后才进入12/MG。
 
 **暂缓事项：** failedqualificationowner的diagnostic消费适配及CP/H800draft → progress.md；避免再复制一套verifier。
@@ -63,4 +65,4 @@
 
 1. 真实输入已证明仍有source归属与时间基准阻塞，CPUfixturePASS不能替代它们。
 2. 3个历史rank0strict已通过真实raw核验，原release仍false，无需为host读取问题重复GPU。
-3. 正式PhaseMacceptedcells仍0，Dense原CPU资格已通过；旧host缺输出哈希；09/10优先，MG和正式CP继续blocked。
+3. 正式 Phase M 通过单元仍为 0；Dense 原 CPU 完成，旧 host 缺输出哈希；当前 13 个 readiness 文件收集出 110 个测试，110 项和 7 个功能 probe 实测通过，但没有正式 readiness receipt；09/10优先，MG和正式CP继续blocked。
