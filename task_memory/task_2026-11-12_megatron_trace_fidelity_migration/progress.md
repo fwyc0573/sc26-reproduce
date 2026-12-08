@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Four current Dense fits and their mounted ten-sample simulator admission passed. |
 | 2026-12-08 | Rank 3 passed on the original UID; one zero-GPU CPU simulator job was submitted. |
 | 2026-12-08 | Verified ranks 1 and 2; preserved the initial host digest rejection and subsequent native recheck. |
 | 2026-12-08 | Verified all four non-profiled inputs and their twelve original file hashes. |
@@ -10898,3 +10899,5 @@ For `20261208host1fitb`, all four `on` modes completed their 5 warmup and 10 mea
 Rank 1 and rank 2 released all seven original artifacts apiece. Rank 1 first refused the host release despite a successful worker, SDK owner exit 0 and zero restarts. A separate same-UID native `release_fit` then matched all seven original SHA-256 values and the unchanged plan, inputs and business report. The initial host launcher exit 1 and its byte-identical failed receipt are preserved. The original GPU coordinator and CPU waiter exited 1 without submitting any CPU job. No GPU work was repeated.
 
 The original rank 3 verifier exited 0: both modes, all seven files, 1,766 source entries and the same-UID native release passed. The single CPU continuation found no prior CPU owner and bound `exp-1208-182355-037540` (UID `1384d2a6-6dfc-49ad-a193-347e8c3fb7d1`). CPU admission, original simulation readback and the milestone review are pending at this checkpoint.
+
+The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5+10 capture modes, 28 original capture digests) and the mounted zero-GPU simulator admission `exp-1208-182355-037540`. Native `source_paths` and `prerequisites` reopened the published preparation. All ten actual-capture ordinals 5–14 were simulated once; no native step reference is present. Formal accuracy, Ticket 09 completion, the Qwen physical probe, MG and Phase C remain open. Verified records, device observations and measured resource use: `target_dense_fit_result_20261208host1fitb.json`.

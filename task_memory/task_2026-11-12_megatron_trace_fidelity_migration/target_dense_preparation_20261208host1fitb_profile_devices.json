@@ -1,0 +1,70 @@
+{
+  "marker": "20261208host1fitb",
+  "source": "Nsight kernel deviceId matched to TARGET_INFO_GPU.id; not nvidia-smi",
+  "rows": [
+    {
+      "rank": 0,
+      "job": "exp-1208-170848-593968",
+      "uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank0/repetition0_rank0_on_nvtx/capture.nsys-rep",
+        "sha256": "9a37ba69b4acb6ef57c89594a7677c00bd94943b325e0ecb0ff93e64ae4501fe",
+        "bytes": 25153633
+      },
+      "kernel_device_id": 0,
+      "name": "NVIDIA H800",
+      "pci_address": "0000:48:00.0",
+      "uuid": "9a626262-d727-1a96-da8c-9cfb9b08380c",
+      "memory_bytes": 85029158912,
+      "h800_observed": true
+    },
+    {
+      "rank": 1,
+      "job": "exp-1208-174801-352271",
+      "uid": "f100eaff-3126-40a1-82ba-6f4bb61fb2d0",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank1/repetition0_rank1_on_nvtx/capture.nsys-rep",
+        "sha256": "079677056f06c65d634b270e0890cbaeb928c6211c07a086b9c81efd396bac78",
+        "bytes": 25150916
+      },
+      "kernel_device_id": 0,
+      "name": "NVIDIA H800",
+      "pci_address": "0000:5d:00.0",
+      "uuid": "51b711da-ba99-1b8c-c567-862e9e30f782",
+      "memory_bytes": 85029158912,
+      "h800_observed": true
+    },
+    {
+      "rank": 2,
+      "job": "exp-1208-175014-617713",
+      "uid": "596d86ee-95b7-4a24-93bb-a208de72f15c",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank2/repetition0_rank2_on_nvtx/capture.nsys-rep",
+        "sha256": "7cd311e38b0f8f8fc0f06b87a91b0c570e1c316c49394985c0deb232d9cbf172",
+        "bytes": 26239294
+      },
+      "kernel_device_id": 0,
+      "name": "NVIDIA H800",
+      "pci_address": "0000:ba:00.0",
+      "uuid": "c4b74082-ae7f-af23-6d2b-f085e666c995",
+      "memory_bytes": 85029158912,
+      "h800_observed": true
+    },
+    {
+      "rank": 3,
+      "job": "exp-1208-175229-215494",
+      "uid": "24eb16ab-2066-4288-8cb8-fbc5a83cd891",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb/rank3/repetition0_rank3_on_nvtx/capture.nsys-rep",
+        "sha256": "8630040ade47c9639a87e3cb90e5145f6ce7cf5d30d8c379d6d1a398f71691bd",
+        "bytes": 26249335
+      },
+      "kernel_device_id": 0,
+      "name": "NVIDIA H800",
+      "pci_address": "0000:9a:00.0",
+      "uuid": "2aa452ad-2797-a52f-d7e7-ec2fd84fd3e5",
+      "memory_bytes": 85029158912,
+      "h800_observed": true
+    }
+  ]
+}

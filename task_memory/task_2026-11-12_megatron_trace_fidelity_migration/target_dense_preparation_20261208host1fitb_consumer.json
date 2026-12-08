@@ -1,0 +1,58 @@
+{
+  "marker": "20261208host1fitb",
+  "worker": "cpu-0008.host.platform.shaipower.com",
+  "python": "3.12.13 (main, May 10 2026, 19:30:01) [Clang 22.1.3 ]",
+  "zero_visible_gpu": true,
+  "input_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank0_plan.json": "6f038233e9081ece3e46bb2a8b05ef1093c72b97871a4d3ba22270cfb3c2c136",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank0_submission.json": "c71e3c62229f9c91063a3f0feaf23a08354a6dea45298b3c5c169bd93378595e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank0_business.json": "d3b163d4bd4f5c26b1870223570063e4533b23e7200c375109f6434c46c30339",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank1_plan.json": "155534b2914956b4f2d0f6c4ff40f4c9e71a13c264924057c3db51572f4f61a3",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank1_submission.json": "38299608feb4fd5da8e69729edb7588b6bb1603bfdcc2f848d22cd3ab286bb3f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank1_business.json": "6c6a246f7a436df1dbf0e09e1b757b214edbd6d69b8be6811fc4c6189a99c8e2",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_plan.json": "31a660d2be1b4c9031b5181f25a022e2bfbafc47ead2c8f2e5f04441246dedbe",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_submission.json": "b83dcd36b096629add4f73c04815c34f3cb9911b4d72c410380ad83493cfa54f",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank2_business.json": "50360fa4a3ccb40a9dc82994c5f6795e41bfbf74d1d76a914f4f96cf5e7c941b",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank3_plan.json": "9c5b0531bd9d42254017cc7152d2e7342c69444ecb37e6e82136b40cc4876659",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank3_submission.json": "5b4a575bf1ac275695d7bcdcaca02f1f70a07fd994a3f98f0cf915faca605a39",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank3_business.json": "845905c5e31130b55fa0a9fab904a66d72b373d8faf87182ef7b193fa132da8a",
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_admission.json": "784c077b97962ed43bb5ee6c81c44d643f9ac57d131fd477b38949536763623f"
+  },
+  "capture_artifacts": 28,
+  "source_count": 1766,
+  "record_sha256": "080df0a637b536f220cc5d3ff96769c9b182ba3d1933e6aaecc1ca35888d236c",
+  "admission_sha256": "784c077b97962ed43bb5ee6c81c44d643f9ac57d131fd477b38949536763623f",
+  "measured_ordinals": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "predictions_ms": [
+    391.2,
+    385.98,
+    392.13,
+    393.62,
+    391.48,
+    395.0,
+    396.29,
+    388.1,
+    395.71,
+    399.29
+  ],
+  "actual_ms": null,
+  "formal_accuracy_passed": false,
+  "consumer": {
+    "dense_preparation_marker": "20261208host1fitb",
+    "four_rank_admission_completed": true,
+    "admission_capture_is_current": true,
+    "get_batch_fit_all_ranks_released": true
+  },
+  "cloud_output": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261208host1fitb_simulation"
+}

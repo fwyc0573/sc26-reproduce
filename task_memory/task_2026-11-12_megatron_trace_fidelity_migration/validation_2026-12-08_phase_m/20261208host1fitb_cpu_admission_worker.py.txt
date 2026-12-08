@@ -1,0 +1,51 @@
+"""Run the frozen all-rank preparation consumer on the mounted CPU worker."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import sys
+from prepare_target_dense_timing import admit
+import target_dense_timing_matrix as timing
+
+marker, task_arg, output_arg, report_arg = sys.argv[1:]
+task = Path(task_arg); output = Path(output_arg); report_path = Path(report_arg)
+assert os.environ['CUDA_VISIBLE_DEVICES'] == '' and not os.environ.get('DENSE_CAPTURE_SSH_ROOT')
+assert Path('/mnt/codesign-exp').is_mount() and output.parent == timing.CLOUD and output.resolve() == output
+# Device evidence is auxiliary: neither a missing export nor a query failure changes admission.
+import atexit
+import sqlite3
+import subprocess
+@atexit.register
+def capture_devices():
+    rows = []
+    for rank in range(4):
+        row = {'rank': rank}; rows.append(row)
+        try:
+            prefix = 'target_dense_preparation_' + marker + '_rank' + str(rank)
+            business = json.loads((task/(prefix+'_business.json')).read_bytes())
+            receipt = json.loads((task/(prefix+'_submission.json')).read_bytes()); row.update(job=receipt['name'],uid=receipt['uid'])
+            profile, = [c['artifacts']['profile'] for c in business['commands'] if c['mode']=='on_nvtx' and c['verdict']=='PASS']
+            path=Path(profile['path']); assert path.is_relative_to(timing.CLOUD) and path.resolve(strict=True)==path and timing.sha256(path)==profile['sha256'];row.update(profile=profile)
+            database=Path(os.environ['TMPDIR'])/f'nsys-rank{rank}.sqlite'; assert not database.exists()
+            result=subprocess.run(['nsys','export','--type=sqlite','--output='+str(database),str(path)],capture_output=True,timeout=60)
+            if result.returncode:raise RuntimeError(f'nsys export exited {result.returncode}: {result.stderr[-512:].decode(errors="replace")}')
+            with sqlite3.connect(database.as_uri()+'?mode=ro&immutable=1',uri=True) as db:
+                used=db.execute('SELECT DISTINCT deviceId FROM CUPTI_ACTIVITY_KIND_KERNEL').fetchall(); assert len(used)==1,used
+                g,=db.execute('SELECT id,name,busLocation,uuid,totalMemory FROM TARGET_INFO_GPU WHERE id=?', used[0]).fetchall()
+            row.update(kernel_device_id=g[0],name=g[1],pci_address=g[2],uuid=g[3],memory_bytes=g[4],h800_observed='H800' in g[1])
+        except Exception as error:
+            row['error']=str(error) or type(error).__name__
+    devices=task/('target_dense_preparation_'+marker+'_profile_devices.json')
+    with devices.open('x') as stream:json.dump({'marker':marker,'source':'Nsight kernel deviceId matched to TARGET_INFO_GPU.id; not nvidia-smi','rows':rows},stream,indent=2);stream.write('\n')
+
+record = admit(marker, output, task)
+sources = timing.source_paths('dense', task)
+consumer = timing.prerequisites(sources, 'dense', task)
+result = json.loads(Path(record['admission']['path']).read_bytes()); samples = result['simulation_samples']
+assert result['simulation_admission_completed'] and not result['simulation_failures'] and [row['ordinal'] for row in samples] == list(range(5,15))
+assert all(row['actual_ms'] is None and row['repetition'] == 0 for row in samples)
+assert len(record['artifacts']) == 28 and len(record['input_sha256']) == 13 and record['formal_accuracy_passed'] is False
+assert consumer['get_batch_fit_all_ranks_released'] and consumer['four_rank_admission_completed'] and consumer['admission_capture_is_current'] and consumer['dense_preparation_marker'] == marker
+brief = dict(marker=marker, worker=os.environ.get('HOSTNAME'), python=sys.version, zero_visible_gpu=True, input_sha256=record['input_sha256'], capture_artifacts=28, source_count=len(record['source_sha256']), record_sha256=timing.sha256(task/'target_dense_preparation.json'), admission_sha256=record['admission']['sha256'], measured_ordinals=[row['ordinal'] for row in samples], predictions_ms=[row['predicted_ms'] for row in samples], actual_ms=None, formal_accuracy_passed=False, consumer={k:consumer[k] for k in ('dense_preparation_marker','four_rank_admission_completed','admission_capture_is_current','get_batch_fit_all_ranks_released')}, cloud_output=str(output))
+with report_path.open('x') as file: json.dump(brief,file,indent=2);file.write('\n')
+print('Mounted CPU consumer:', len(samples), 'actual-capture samples; no matched native time',flush=True)

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-08 | Verified all GPU originals, mounted CPU consumer and ten simulator output hashes. |
 | 2026-12-08 | Rank 3 passed on the original UID; one zero-GPU CPU simulator job was submitted. |
 | 2026-12-08 | Verified ranks 1 and 2; preserved the initial host digest rejection and subsequent native recheck. |
 | 2026-12-08 | Verified all four non-profiled inputs and their twelve original file hashes. |
@@ -69,3 +70,33 @@ For `20261208host1fitb`, all four `on` modes completed their 5 warmup and 10 mea
 Rank 1 and rank 2 released all seven original artifacts apiece. Rank 1 first refused the host release despite a successful worker, SDK owner exit 0 and zero restarts. A separate same-UID native `release_fit` then matched all seven original SHA-256 values and the unchanged plan, inputs and business report. The initial host launcher exit 1 and its byte-identical failed receipt are preserved. The original GPU coordinator and CPU waiter exited 1 without submitting any CPU job. No GPU work was repeated. `compare_fit_artifacts.py 1`, `recheck_host_release.py 1`, and `verify_rank.py 1` were run via `bash "$L"` on the local host. Original rejection: `Dense preparation capture artifacts changed or are missing`; the original read stored no per-file diff. Subsequent independent cloud readbacks matched all seven producer digests; no specific file or storage mechanism can be blamed from this evidence. The first receipt is `target_dense_fit_20261208host1fitb_rank1_unreleased_owner.json` (SHA-256 `f1ab84bb79e10e770003b261cd32ffccbf8475ae12d7bc45cd2324ccaf598e1a`), and `target_dense_fit_20261208host1fitb_rank1_host_recheck.json` links it to the successful native recheck. Rank 1 used 1,786 container seconds and 25,715,608 original artifact bytes. Rank 2 used 1,544 container seconds and 27,161,959 original artifact bytes; its first owner and observer both exited 0.
 
 Rank 3: `recheck_host_release.py 3` and `verify_rank.py 3` returned 0 on original UID `24eb16ab-2066-4288-8cb8-fbc5a83cd891`. Seven original digests matched, both modes passed, 1,737 s and 27,134,984 B. The initial host exit was 1; its receipt remains separate from the successful native recheck. `python3 -u "$B/resume_verified_cpu.py"` started once after verifying all four releases and no existing CPU owner. Its checkpoint bound the original four UIDs. Personal StepMind assigned `exp-1208-182355-037540` to `cpu-0008`; CPU output was still pending at this check.
+
+The `20261208host1fitb` Dense preparation completed four real rank fits (eight 5+10 capture modes, 28 original capture digests) and the mounted zero-GPU simulator admission `exp-1208-182355-037540`. Native `source_paths` and `prerequisites` reopened the published preparation. All ten actual-capture ordinals 5–14 were simulated once; no native step reference is present. Formal accuracy, Ticket 09 completion, the Qwen physical probe, MG and Phase C remain open.
+
+| Rank | Job | Container seconds | Original bytes | Digests |
+| --- | --- | ---: | ---: | ---: |
+| 0 | `exp-1208-170848-593968` | 1,955 | 25,992,722 | 7 |
+| 1 | `exp-1208-174801-352271` | 1,786 | 25,715,608 | 7 |
+| 2 | `exp-1208-175014-617713` | 1,544 | 27,161,959 | 7 |
+| 3 | `exp-1208-175229-215494` | 1,737 | 27,134,984 | 7 |
+
+All four ranks used the approved single H800/8CPU/128000Mi configuration, with both actual clocks below 105 minutes per rank and both command counts equal to each native plan. Sum of observed container times: 7,022 GPU-container seconds (not billed time). Final logical capture marker: 106,005,273 bytes vs 64 GiB cap. `on_nvtx` profiles were retained. Direct worker nvidia-smi was unavailable. Independently bound active kernel/device-table H800 observations: 4/4, ranks [0, 1, 2, 3]. Per-rank results or missing evidence: `target_dense_preparation_20261208host1fitb_profile_devices.json`. No hardware model is inferred from placement. CPU simulation output: 2,279,239 bytes, separate from the capture marker.
+
+Command: `bash "$L" "$B/cpu_admission.py" submit` invoked once on `kun-workspace-vgen2` after the four verified releases. The first coordinator and its CPU waiter exited nonzero when rank 1 failed its initial host digest check; that path submitted no CPU job. Ranks 1 and 3 both retained their original failed host receipts and got separate verification on the same UIDs. The successor invoked only the CPU owner, once, after native post-terminal verification of the original UID. Python RJobBackend (`i-fengyicheng`, `codesign`, local NFS) submitted one 4CPU, 0GPU, 64000Mi worker, 30-minute command cap; UID `1384d2a6-6dfc-49ad-a193-347e8c3fb7d1`, replica Succeeded, zero restarts, exit 0. Its exact worker source is archived at `validation_2026-12-08_phase_m/20261208host1fitb_cpu_admission_worker.py.txt`. Its command, worker checksum, platform receipt and measurements are in `target_dense_fit_result_20261208host1fitb.json`. `prepare_target_dense_timing.admit()` and both production consumers used the cloud mount, all input hashes, same marker and ten analytical subprocesses. Host independently reopened the ten original JSON outputs: four completed ranks and no pending work in each; latest finish minus earliest start equals each admitted prediction, and all ten digests match. Source pins: 1766.
+
+| Measured ordinal | Simulated distributed step (ms) | Matched native step | Absolute / relative error |
+| ---: | ---: | --- | --- |
+| 5 | 391.200000 | Not collected | Not defined |
+| 6 | 385.980000 | Not collected | Not defined |
+| 7 | 392.130000 | Not collected | Not defined |
+| 8 | 393.620000 | Not collected | Not defined |
+| 9 | 391.480000 | Not collected | Not defined |
+| 10 | 395.000000 | Not collected | Not defined |
+| 11 | 396.290000 | Not collected | Not defined |
+| 12 | 388.100000 | Not collected | Not defined |
+| 13 | 395.710000 | Not collected | Not defined |
+| 14 | 399.290000 | Not collected | Not defined |
+
+Initial host release failures were retained: rank 1 (`target_dense_fit_20261208host1fitb_rank1_host_recheck.json`), rank 3 (`target_dense_fit_20261208host1fitb_rank3_host_recheck.json`). Each original SDK owner exited 0. The initial host launcher exited 1 on its capture-digest check; its failed receipt and the same-UID native recheck are separate. No GPU capture was repeated. The initial comparison recorded neither which digest differed nor why.
+
+The initial host archive stopped after generating and verifying the evidence: `.gitignore:55` excludes the worker source copy (`*.txt`). The platform job, SDK owner, production consumers and cloud readback had already succeeded. Staged only that copy with `git add -f -- <exact worker path>` after confirming its bytes equal the original launched worker and digest `d27765bd9c278a96a357c135273a5581955e1a3154c29e480db4ac0eecca6b15`. No submission or simulation was repeated. Worker Python 3.12.13; host launcher Python 3.10. Container running time: 35 s (10:28:00Z–10:28:35Z); allocated 4 CPUs, 0 GPUs, 64000 MiB. Predictions: 385.980–399.290 ms; median 392.875 ms, no native reference.
