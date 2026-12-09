@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
 | 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
 | 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
@@ -75,16 +76,16 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 rank 4 original stop 到 TP rank 2 原生十步的计算和 NCCL 交集核对；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
+**检测窗口：** 从 rank 2 native 交集核对到 rank 1 两种配置 560 个命令的逐一核验；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 使用已有测量输出确认 TP 哪个 rank 在 rep0 有低重叠测量步。 |
+| D1 工具打磨 | CLEAR | 复用四个 profile，独立预测每一条收尾查询序列。 |
 | D2 细节反复重试 | CLEAR | 两个耗尽的 rank 4 都未补提。 |
 | D3 支线问题修补 | CLEAR | 停机依据和数据分层均直接对应 09。 |
 | D4 可并行任务停滞 | CLEAR | 跟踪原作业的同时核对独立 rank；10 的原硬件预算已耗。 |
 | D5 超范围镀金 | CLEAR | 全部 480 个测量步保留；未增加验收条件。 |
-| D6 分析空转 | CLEAR | 覆盖结果选定可检验两个低重叠步的 TP rank 2，并已核对原始输入。 |
+| D6 分析空转 | CLEAR | 560 个命令的结果支持检验同序前缀累加；不再泛查 hook 开销。 |
 | D7 路线违背 | CLEAR | 没有以小于 1 ms 证明 peer 无等待，也没有用所选步骤替代十步中位数。 |
 
 **文档检查：** 上一轮 S5 已在 89a03b8 中修正，S1–S6 本轮未发现新缺陷。**归因：** 无。
@@ -97,10 +98,11 @@
 
 **接下去的路线：**
 1. 09：TP rank 2 strict 的预算、SDK 和准入通过；rank 2 原始 strict 未通过；封存已耗 attempt，不能使用对应 rep0。用既有 native 和 rank 1 结果判断 D1 证据，不补提。
+并行：在独立源码树检验最后一轮 D1 修复的时间等价性、错误传播和调用数。
 2. 10：需要新的、独立合格的设备证据；原预算不可复用。两项 rank 4、Dense 已耗预算保持关闭。
 
 ## 4. 最值得关注的 3 点
 
 1. TP rank 1 三次重复的 30 步均没有总计算重叠小于 1 ms 的样本；rank 2 的 rep0 在第 8、9 步有这类样本，两步都不是一个正式中位数单元格。
-2. TP rank 2 第 8、9 步的本卡 NCCL 与计算交集分别为 0.038592 ms 和 0 ms，不能据此断言 peer 无等待。
+2. TP 每步 57,048 次额外查询中，53,200 次在重复读取已有时间段。查询分解不是修复后的加速比。
 3. 单个 rank 或物理机制的线索均不能放行计算 5%、模拟步时 10%、MG 或 Phase C。

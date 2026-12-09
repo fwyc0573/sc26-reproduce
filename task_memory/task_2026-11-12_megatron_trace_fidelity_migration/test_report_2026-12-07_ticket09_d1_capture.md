@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-07 | Reproduced the lead’s 21 integration failures, corrected only the failing count/call-contract/source-pin fixtures, and added four real capture-to-consumer grouping regressions; 479 tests passed. Corrected internal assignment attribution. |
 | 2026-12-07 | Completed the explicitly assigned downstream count/scalar integration: 80 focused tests and a 55-test capture rerun passed; preserved Parfit allocation edits, historical failures and the single D1 production repair round. |
 | 2026-12-07 | Completed one production identity repair round, 55 focused tests, 16 pinned-target CPU capture cases and before/after collective-hook measurements; recorded integration and GPU limits. |
@@ -245,3 +246,5 @@ No GPU/cloud job, external review, other-agent invocation, commit, push or share
 1. 每 measured step 的 3 条 optimizer compute 记录都被保留，实际 optimizer update 仍为 1；缺失 reset 继续拒绝。
 2. scalar attribution 已选择真实 update 并绑定相同 UID；共享 matrix 其他代码与 Parfit test suffix 保持原样。
 3. CPU 确认 reflection/binding 成本，但没有证明历史 +280 ms GPU-run inflation 的来源或改善；Ticket09 formal gate 仍开放，D1 repair 仍为 1。
+
+Ticket 09 D1: independent NVTX predictions matched all 560 rank-one CMD completion bursts. Repeated segment reads account for 53,200 of 57,048 extra queries per measured TP step and 6,872 of 8,344 for Expert. No corrected hardware timing. [Original comparisons and falsifiable second-round hypothesis](test_report_2026-12-09_rank1_capture_cost.md).

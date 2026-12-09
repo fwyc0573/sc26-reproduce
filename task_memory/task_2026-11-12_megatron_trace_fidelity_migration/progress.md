@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
 | 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
 | 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
@@ -11205,3 +11206,5 @@ Original TP rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-ab
 At native TP rank 2, rep0, ordinal 8 had 0.987035 ms of overlap among compute activities and 0.038592 ms with a same-process NCCL kernel on the same GPU. Ordinal 9 had 0.284385 ms and zero, respectively. The latter measure intersects the union of explicit compute intervals with the union of local kernel intervals whose Nsight short name starts with `nccl`. It does not measure remote readiness, blocked time outside compute or fake accuracy. All ten ordinals and their native identities are retained. [All ten measurements](phase_m_qwen_tensor_parallel_20261209_rank2_native_concurrency.json).
 
 tensor_parallel rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-abe9ff1d720b` stopped at the approved 20-minute Running cap on `gpu-h800-0271.host.platform.shaipower.com`. The original command log contains 10/15 completed iterations. Matched-prefix iteration medians (current vs historical): 110.120 s vs 38.806 s. The final original directory contained 2 files / 26,180,233 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-two timing admission. [Original stop, artifacts and iteration timings](phase_m_qwen_tensor_parallel_20261209_rank2_strict_stop.json).
+
+Ticket 09 D1: independent NVTX predictions matched all 560 rank-one CMD completion bursts. Repeated segment reads account for 53,200 of 57,048 extra queries per measured TP step and 6,872 of 8,344 for Expert. No corrected hardware timing. [Original comparisons and falsifiable second-round hypothesis](test_report_2026-12-09_rank1_capture_cost.md).
