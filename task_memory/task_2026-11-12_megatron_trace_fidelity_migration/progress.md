@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Verified expert_replicas rank 5 strict and archived the original evidence. |
 | 2026-12-10 | Verified separate strict worker placements and the Dense original stop. |
 | 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
@@ -11260,3 +11261,5 @@ Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 
 Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](phase_m_dense_overlap_20261210_clk2_stop.json).
 
 Ticket 09 — completed this rank's strict only. expert_replicas rank 5 strict, `exp-1210-031635-587095` / `14a9a077-3a52-4cb9-82bb-345a1ffdf567`: verified all 15 ordinals, owner and watcher exited 0, Succeeded with zero container restarts. Container 840 s; worker 839.893863923 s; final cloud inventory 4 files / 24,229,973 bytes. No timing or peer-wait verdict. [Evidence](phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_verified.json).
+
+Expert rank 5 rep0, `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d`, began on node 0157 after all 15 strict steps passed. The live owner excluded 0406 and 0566. A single four-mode repetition is capped at 40 minutes / 512 MiB; diagnostic only. Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. [phase_m_20261210_qwen_and_expert_overlap_starts.json](phase_m_20261210_qwen_and_expert_overlap_starts.json)

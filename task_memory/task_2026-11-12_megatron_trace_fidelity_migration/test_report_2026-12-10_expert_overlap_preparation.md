@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Verified CPU producer manifests, sample originals, reader compatibility and the single allocation. |
 
 The candidate `20261210qov3` is a timing-off collection of inputs for eight ranks. It cannot qualify an overlap schedule, its bucket order, or a simulated step. The original Dense attempt remains spent. Neither qov1 nor qov2 was registered. The former prepared argument and aggregate source lists that could not be consumed together; the latter omitted four reachable simulator backend modules. A stale local import still fails closed. Only `collective_sim_core` imported by the external-checkout backend resolves outside the harness.
@@ -17,3 +18,5 @@ The earlier read-only AGY review of the milestone used 1,800 s; it did not inspe
 `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B -m pytest -q --disable-warnings tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k 'readiness_preserves or execution_source_closure or source_collector or qualification_source'`: 34 passed, 263 deselected. A historical independent directory sample took 18.05 s for 44,202 files, so the actual watcher allows 55 s for a sample and fails closed on lost tracking. The 13 min / 273 GiB cap uses the historical 526 s container, slowest original iteration and per-rank concurrent writes; it is not an accuracy prediction.
 
 The planner/worker check `python -B -m pytest -q --disable-warnings tests/unit_tests/profiler/test_phase_m_allocation_measurement.py -k 'five_cases_use_explicit_reports_and_real_worker_validation or missing_or_invalid_cpu_evidence'` used the same core environment: 15 passed, 53 deselected in 52.03 s.
+
+Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. `bash $s/env.bash $s/register.py` followed by `bash $s/start.bash`. The worker GPUs, creator, personal NFS mount, single replica and exclusive node were checked against the production receipt. [phase_m_20261210_qwen_and_expert_overlap_starts.json](phase_m_20261210_qwen_and_expert_overlap_starts.json)

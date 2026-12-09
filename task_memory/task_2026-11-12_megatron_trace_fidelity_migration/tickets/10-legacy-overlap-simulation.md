@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Recorded the stopped four-GPU original and blocked its CPU follower. |
 | 2026-12-10 | Recorded the new Dense operand route and current-stage admission. |
 | 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
@@ -81,3 +82,5 @@ The old Dense qualification contains 60 rank-steps but the production reader rej
 The [original four-H800 worker](../phase_m_dense_overlap_20261210_native_start.json) is Running. A successful native release, all four cloud audit digests and the CPU qualifier are still required before strict planning. No device launch prefix or accuracy result yet.
 
 Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](../phase_m_dense_overlap_20261210_clk2_stop.json).
+
+Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. [CPU acceptance](../test_report_2026-12-10_expert_overlap_preparation.md) and [actual placement](../phase_m_20261210_qwen_and_expert_overlap_starts.json).
