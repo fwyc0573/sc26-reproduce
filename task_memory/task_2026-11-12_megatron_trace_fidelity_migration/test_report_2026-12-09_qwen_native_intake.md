@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Armed one successful Expert measurement review; original job remains queued. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
 | 2026-12-09 | Verified all three TP native compute measurements. |
 | 2026-12-09 | Bound the original Expert four-mode owner and reader before profile intake. |
@@ -116,3 +117,5 @@ Expert four-mode rank 1/rep0 has one original owner, `exp-1209-130207-925968` / 
 Expert four-mode owner `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb` was Pending at 05:10:27 UTC. Follow only that owner through its 14 original artifacts and compare the two profiles to the committed 18-group predictions. Dense peers, formal timing and Ticket 10 replacements remain closed. Earlier, at 13:08:10 HKT, the [exact-UID scheduler event](phase_m_qwen_expert_replicas_20261209_rank1_queue_events.json) reported `QueueWaiting`: the codesign queue had zero H800 quota available for this one-GPU request.
 
 The 420-second read-only AGY milestone review emitted a partial report before exit 124. No completed verdict or resubmission. Local checks confirm the 240 native samples and 96 medians. The retained summaries name `orphan_correlations`; the formal comparator reads `orphan_correlation_count`. Supply the explicit current native marker and policy to any future Q6 consumer and qualify the real input path before interpreting an error value. Do not pass these archival reports directly to Q6 or relabel native samples as fake. [Partial output and checked findings](phase_m_qwen_tensor_parallel_20261209_compute_milestone_review.json). Rank 2 total was 60.347/59.531/58.161 ms, 16.79%/15.59%/11.03% above the median of ranks 0, 1, 3 in the same repetition. This is an observation, not a diagnosis; retain all ranks and ordinals.
+
+Expert rank 1 is still Pending as of 2026-12-09T05:31:23.665907+00:00, with no replica or files. The [single-use milestone reviewer](phase_m_qwen_expert_replicas_20261209_rank1_fake_review_terminal.py) follows the existing two-profile archive process. It can start AGY only after independent terminal verification, both original profile analyses and their archive all exit 0; it validates exact UID, 14 originals, 2 profiles and the committed forecast. A measured discrepancy is a valid result. A runtime failure invokes no AGY. One review only; keep actual stdout, stderr and exit, and check any findings against the evidence before reporting. At this checkpoint the gate-only check printed `Milestone unavailable: no terminal archive status; AGY not invoked`. Waiting process PID `2754073` pins the original archive supervisor and child. The separate Dense post-placement recheck remains a read-only SDK dry run.
