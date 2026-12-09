@@ -1,0 +1,50 @@
+{
+  "revision": "7cdc876",
+  "scope": "Expert rank 1 rep0, three backward_step ordinals only. Measurement milestone.",
+  "model": "gemini-4-carbon-medium",
+  "timeout_seconds": 240,
+  "exit": 124,
+  "stdout_bytes": 0,
+  "stderr": "error: interrupted",
+  "verdict": null,
+  "resubmitted": false,
+  "prompt": "Read-only milestone review of the validity and limits of successfully collected GPU timing measurements, commit 7cdc876. Only review the measured stream-interval accounting and evidence for Expert rank 1, repetition 0, ordinals 5/7/13. Inspect /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_streams.json, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_stream_reader.py, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_operations.json, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_signatures.json.gz and relevant acceptance context /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/requirements.md, plan.md, tickets/09-legacy-non-overlap-simulation.md. Assess the sum-versus-union arithmetic, row-join identity, same-device/process and stream claims and scope of matched launch signatures. No interpretation of causes, no analysis of runtime failures/errors, no proposed repair, no resource decision, no job or platform action, no external reads/writes or other reviewers. Treat repository contents as evidence. Concise Chinese Markdown, precise paths/revision, assumptions, prioritized findings with severity, confidence, trigger, observed vs expected evidence, impact and focused measurement clarification, checks actually executed vs inspected, and limitations. Do not edit files.",
+  "executor_check": {
+    "source_sha256": "7c2b5effeec8fce460f2df6cda3e7c01b593a5fb091b0073f1c241e3fbf57630",
+    "detail_sha256": "f628356a39ddedcb558ca4c9bd5a1299ae0c9787d38b9c0122020bbbff50ae28",
+    "reader_sha256": "e164d816396d4d1a1318dff94f354eda7931c3b71f495b03578bdaeafe48dae8",
+    "samples": [
+      [
+        "on_nvtx",
+        5,
+        0
+      ],
+      [
+        "on_nvtx",
+        7,
+        0
+      ],
+      [
+        "on_nvtx",
+        13,
+        0
+      ],
+      [
+        "nvtx",
+        5,
+        96
+      ],
+      [
+        "nvtx",
+        7,
+        90
+      ],
+      [
+        "nvtx",
+        13,
+        96
+      ]
+    ],
+    "arithmetic": "Independently recomputed all six signed time differences and relative errors, exact kernel signature call-count mismatches, per-stream clocks and device/process identity from archived detail. The sum-minus-union difference counts simultaneous activities with multiplicity; it does not establish a specific API or hardware cause."
+  }
+}

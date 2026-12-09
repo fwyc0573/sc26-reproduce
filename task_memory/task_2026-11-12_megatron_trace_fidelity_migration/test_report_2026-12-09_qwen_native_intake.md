@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the unanswered Expert stream measurement review and six independent arithmetic checks. |
 | 2026-12-09 | Verified the single TP rank-one strict replay and reopened its three original files. |
 | 2026-12-09 | Measured the missing cross-stream overlap in the three Expert backward outliers. |
 | 2026-12-09 | Located the three observed Expert backward discrepancies in the explicit backward compute operation. |
@@ -180,3 +181,5 @@ CPU command: for `mode` in `native on_nvtx nvtx`, run `PYTHONPATH="$C/tests/inte
 TP rank 1 strict: original `exp-1209-203909-501467` / `10a1dbec-9f16-4fad-9749-d29c6e0ff324` Succeeded on `gpu-h800-0271.host.platform.shaipower.com`. Container 863 s, exit 0, no restart; host owner and watcher both exited 0. All 1,845 source digests remained unchanged. The independent verifier reread the original log, rank business and audit by size and SHA. Every ordinal 0–14 passed; 720 MoE layer/microbatch records, 13,215 parallel operations and 120 pipeline receives matched the released rank input. Final exclusive directory: 4 files, 43,098,865 bytes. This verifies state fidelity for rank 1 only. [Terminal and original evidence](phase_m_qwen_tensor_parallel_20261209_rank1_strict_terminal.json).
 
 `bash "$Q/expert-release/env.bash" "$T/verify.py"` returned 0 after both original processes terminated successfully. Independent clock/hash cross-check: `PYTHONPATH="$C/tests/integration/megatron_fidelity" "$PY" -B "$T/archive-terminal.py"`. Worker monotonic 862.311 s, first-Running watchdog interval 865.029 s. At the requested one GPU and 8 CPU, container duration corresponds to 14.383 GPU-min and 115.067 CPU-core-min, not billed usage. Historical rank-one wall 625 s/43,100,205 B serves only as a cost reference. Acceptance: exact rank contents, 3 authentic files, terminal and source release, <1,200 s observed, <67,108,864 bytes; PASS. No profile, predicted elapsed time or Q6 verdict from strict.
+
+Expert stream milestone `7cdc876`: the read-only AGY call reached 240 seconds (exit 124; empty stdout); no reviewer verdict or resubmission. The executor independently recomputed all six interval differences and signature-count comparisons from the archived three profiles’ detail via `python3 /data/ycfeng/tmp/phase-m-dense-live-cpu-JSArOzP4/terminal-analysis/record-stream-review.py`. No cause inferred and no formal gate passed. [Review record](phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_stream_review.json).
