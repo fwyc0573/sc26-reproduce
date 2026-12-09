@@ -1,0 +1,106 @@
+{
+  "operation": "Dense overlap native operand capture only",
+  "cpu_args": 4,
+  "capture_sha": {
+    "plan": "06b2a1347344e125f361184c54aa084bab851ffb1650788b85e0910f5e8be1d4",
+    "approval": "66c14107bd1f82b8c410c67f18907f75855d1c5d1f3cb752cc2aca09993b1b3d",
+    "approval_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_dense_overlap_operands_20261210clk2.json",
+    "pins": 1832,
+    "capture": {
+      "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+    },
+    "readiness_pins": 1728,
+    "argument_pins": 1661
+  },
+  "excluded_preview": "20261210clk1 (never registered or submitted)",
+  "qwen_reference": {
+    "expert_replicas": {
+      "passed": true,
+      "cmd": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_submission_20261209d1prefix1native.json",
+      "name": "exp-1209-235102-112100"
+    },
+    "tensor_parallel": {
+      "passed": true,
+      "cmd": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_submission_20261209d1prefix1native.json",
+      "name": "exp-1209-230225-064293"
+    }
+  },
+  "formal_matrix": {
+    "expert_replicas": {
+      "prepared": false,
+      "reason": "expert_replicas rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+      "declared_residual_policies": {
+        "native": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_residual_policy_20261120.json",
+        "fake": null
+      }
+    },
+    "tensor_parallel": {
+      "prepared": false,
+      "reason": "tensor_parallel rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+      "declared_residual_policies": {
+        "native": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_residual_policy_20261120.json",
+        "fake": null
+      }
+    },
+    "dense_overlap": {
+      "prepared": false,
+      "reason": "dense_overlap rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+      "declared_residual_policies": {
+        "native": null,
+        "fake": null
+      }
+    }
+  },
+  "historical_operand_cost": {
+    "caps": {
+      "storage_bytes": 603442905088,
+      "minutes_from_first_running": 120
+    },
+    "old_uid": "e7dc096c-9767-405b-befd-e8e4e5969949",
+    "container_seconds": 5623,
+    "logical_bytes": 520497668442,
+    "largest_file_bytes": 20641258927,
+    "files": 3048,
+    "cloud_free_when_checked": 66582384328704,
+    "cloud_destination_absent": true
+  },
+  "original_preparation": {
+    "submitted": false,
+    "admissible": false,
+    "error_type": "ValueError",
+    "error": "Qualification source pins are missing or stale: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_work_audit.py, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/target_timing_cases.py, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/tests/integration/megatron_fidelity/audit_old_dense_work.py"
+  },
+  "agy": {
+    "timeout_seconds": 1800,
+    "exit_code": 0,
+    "reviewed_revision": "49243a81ee",
+    "output_bytes": 23107
+  },
+  "qwen_stage1_rank5_strict": {
+    "expert_replicas": {
+      "submitted": false,
+      "admissible": false,
+      "error_type": "ValueError",
+      "error": "Dense CPU readiness: source inventory or digest differs from current checkout or target"
+    },
+    "tensor_parallel": {
+      "submitted": false,
+      "admissible": false,
+      "error_type": "ValueError",
+      "error": "Dense CPU readiness: source inventory or digest differs from current checkout or target"
+    }
+  },
+  "qwen_shared_readiness_project_digest_changes": {
+    "tests/integration/megatron_fidelity/target_timing_cases.py": {
+      "original": "06f77fb5ca4b2f83f7f3fc0347f32f5dd7cb41b730c191df0c0f5f3ed40e1617",
+      "current": "1d39ac8d2b9ce2ba24f4f0b7c1aa6b37a9ab42a0e914317f3104dcb7ec05ccef"
+    }
+  }
+}

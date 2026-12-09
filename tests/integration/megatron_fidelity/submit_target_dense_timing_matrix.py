@@ -61,7 +61,7 @@ def receipt_roots(task):
     return [root / relative for root in roots if (root / relative).is_dir()]
 
 
-def account_gpus(client, task, requested=1, reader=inspect_job):
+def account_gpus(client, task, requested=1, reader=inspect_job, *, limit=resource_admission.TASK_GPU_LIMIT):
     jobs, blockers, ignored = {}, [], []
     for path in sorted(path for root in receipt_roots(task) for path in root.glob("*.json")):
         text = path.read_text()
@@ -126,13 +126,13 @@ def account_gpus(client, task, requested=1, reader=inspect_job):
     active = sum(entry["gpu"] for entry in jobs.values() if entry.get("active"))
     excluded = sorted({node for entry in jobs.values() if entry.get("active")
                        for node in entry.get("nodes", [])})
-    if active + requested > 8:
-        blockers.append(f"Eight-GPU task ceiling exceeded: {active} active + {requested} requested > 8")
+    if limit is not None and active + requested > limit:
+        blockers.append(f"Task ceiling exceeded: {active} active + {requested} requested > {limit}")
     unknown = any("query_error" in entry for entry in jobs.values()) or any(
         error.startswith(("Malformed", "Invalid", "Conflicting", "Outstanding")) for error in blockers)
     return {"known_active_task_gpu": active, "requested_gpu": requested,
             "aggregate_task_gpu": None if unknown else active + requested,
-            "gpu_limit": 8, "resource_jobs": jobs, "excluded_nodes": excluded,
+            "gpu_limit": limit, "resource_jobs": jobs, "excluded_nodes": excluded,
             "absent_jobs": sorted(name for name, entry in jobs.items() if entry.get("absent")),
             "blockers": blockers, "ignored_malformed_nonreceipt_json": ignored}
 

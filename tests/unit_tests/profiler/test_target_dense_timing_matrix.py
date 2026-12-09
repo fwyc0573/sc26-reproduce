@@ -468,7 +468,7 @@ def test_worktree_gpu_inventory_counts_and_excludes_sibling(modules, monkeypatch
     assert audit['aggregate_task_gpu'] == 9 and audit['excluded_nodes'] == ['cp1-node']
     assert calls.count(('cp1', False)) == calls.count(('cp1', True)) == 1
     assert len(audit['resource_jobs']['cp1']['receipts']) == 2
-    with pytest.raises(ValueError, match=r'unbound.*Eight-GPU task ceiling exceeded: 5 active \+ 4 requested'):
+    with pytest.raises(ValueError, match=r'unbound.*Task ceiling exceeded: 5 active \+ 4 requested'):
         modules.launcher.require_admission(audit)
 
 

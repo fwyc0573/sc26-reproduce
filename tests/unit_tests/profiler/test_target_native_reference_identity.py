@@ -47,7 +47,7 @@ def test_fresh_dense_native_producer_keeps_actual_frozen_arguments(timing, monke
     monkeypatch.setattr(timing, "source_paths", lambda *args: [current])
     monkeypatch.setattr(timing, "prerequisites", lambda *args: {"operands_qualified_and_released": True})
     monkeypatch.setattr(timing, "task_module_sources", lambda *args, **kwargs: {current})
-    plan = module.prepare_plan(case, "fresh_dense_native", tmp_path)
+    plan = module.prepare_plan(case, "fresh_dense_native", tmp_path, prerequisite_records=timing.TASK)
     assert plan["gpu"] == 4 and len(plan["commands"]) == 6
     assert {(row["mode"], row["repetition"]) for row in plan["commands"]} == {
         (mode, repetition) for mode in ("off", "nvtx") for repetition in range(3)}
@@ -56,7 +56,7 @@ def test_fresh_dense_native_producer_keeps_actual_frozen_arguments(timing, monke
         assert command[-len(expected):] == expected
         assert "--audit-work" not in command
         assert Path(command[command.index("--target-source") - 1]).name == "capture_target_native_timing.py"
-    assert str(files["native_business"]).startswith(str(timing.ORIGINAL))
+    assert files["native_business"].parent == Path(plan["prerequisite_records"]) == timing.TASK
 
 
 @pytest.mark.parametrize("name", ["dense_overlap", "expert_replicas_overlap"])

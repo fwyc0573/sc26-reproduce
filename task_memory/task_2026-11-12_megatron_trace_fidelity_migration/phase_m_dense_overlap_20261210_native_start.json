@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-09T18:53:05.735828+00:00",
+  "case": "dense_overlap",
+  "marker": "20261210clk2",
+  "name": "exp-1210-024817-726270",
+  "uid": "8d9feaef-86fb-48a4-8ef5-d6a033fcbe44",
+  "phase": "Running",
+  "replica": "exp-1210-024817-726270-cfcd2084",
+  "replica_uid": "b82de995-b0a8-41a5-b1c3-5cf44bb2b09c",
+  "node": "gpu-h800-0202.host.platform.shaipower.com",
+  "restarts": 0,
+  "container_start": "2026-12-09T18:52:27Z",
+  "first_running_sample": "2026-12-09T18:52:40.592513+00:00",
+  "creator": "i-fengyicheng",
+  "group": "codesign",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-d7163adb-a649-bffd-adaa-1cfb03a494de)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-4a9185a4-4e51-cef5-e459-82bdb03ddade)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-45a677f5-0578-148e-54ce-7d36b6fdf45f)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-f7025752-3a0e-08cf-f053-cc4279cdab96)"
+  ],
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "resources": {
+    "limits": {
+      "cpu": "32",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "4"
+    },
+    "requests": {
+      "cpu": "32",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "4"
+    }
+  },
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_inputs_20261210clk2",
+  "cloud_volume": "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+  "observed_storage": {
+    "total": 5159,
+    "files": 2,
+    "absent": false
+  },
+  "storage_sampled_at": "2026-12-09T18:52:53.024609+00:00",
+  "locked_admission": {
+    "known_active_task_gpu": 0,
+    "aggregate_task_gpu": 4,
+    "requested_gpu": 4,
+    "gpu_limit": null,
+    "excluded_nodes": [],
+    "blockers": []
+  },
+  "stage_limits": {
+    "max_elapsed_minutes": 120,
+    "max_concurrent_gpu": 4,
+    "max_storage_bytes": 603442905088,
+    "max_gpu_minutes": 480,
+    "attempt": 0,
+    "max_submission_count": 1
+  },
+  "pins": 1832,
+  "plan_sha256": "06b2a1347344e125f361184c54aa084bab851ffb1650788b85e0910f5e8be1d4",
+  "approval_sha256": "66c14107bd1f82b8c410c67f18907f75855d1c5d1f3cb752cc2aca09993b1b3d",
+  "worker_arguments_verified": true,
+  "terminal_asserted": false,
+  "qualified": false,
+  "formal_timing": false
+}

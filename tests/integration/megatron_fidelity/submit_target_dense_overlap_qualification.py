@@ -9,6 +9,7 @@ import shlex
 import socket
 
 from release_target_dense_timing_matrix import verify_release
+from target_timing_admission import task_gpu_limit
 from submit_target_dense_timing_matrix import (
     account_gpus, container_evidence, inspect_job, require_admission, serialize_job,
 )
@@ -200,7 +201,7 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
                          (plan["cpu_qualification"], plan["cpu_qualification_sha256"])):
         timing.require(timing.sha256(path) == digest, "Qualification prerequisite changed: " + path)
     task = Path(plan["qualification_submission"]).parent
-    audit = account_gpus(client, task, requested=0, reader=reader)
+    audit = account_gpus(client, task, requested=0, reader=reader, limit=task_gpu_limit(plan["case"]))
     command = ["/bin/bash", "-c", plan["recipe"] + "exec " + shlex.join([
         timing.PYTHON, "-u", str(Path(__file__).with_name("run_target_dense_overlap_qualification.py")),
         "--plan", plan["plan_path"]])]

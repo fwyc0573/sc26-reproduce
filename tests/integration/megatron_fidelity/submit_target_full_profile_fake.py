@@ -187,7 +187,7 @@ def execute(report, dry_run, client, resource_type, job_type, task_type,
         replica=1, image=report["image"], positive_tags=["H800"], extra_requirements=[],
         custom_resources=[], mounts=report["mounts"], envs={}, command="{COMMAND}",
         pull_code=False, preemptible=False, task_specs={"default": {"is_critical": True}})
-    audit = account_gpus(client, TASK, requested=report["gpu"], reader=reader)
+    audit = account_gpus(client, TASK, requested=report["gpu"], reader=reader, limit=None)
     with excluded_node_templates(task_type, audit["excluded_nodes"]):
         serialized = serialize_job(job_type, config, report["command"])
     payload = serialized["spec"]["taskSpecs"]["default"]

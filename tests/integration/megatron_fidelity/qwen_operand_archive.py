@@ -20,7 +20,7 @@ PLAN_SHA256 = {
 }
 START = 'phase_m_qwen_archived_20261208_cpu_start.json'
 START_SHA256 = 'ba17a8565055cc0dd9261d24f16e9b2e996777529a61229219fc9a3f87bbd985'
-REPLAY_SHA256 = 'e2c5c6e3ea0b6a4e5c8f6c732d6ec2d4dd72292c9444ea835ff3ef7cae3ab4d7'
+REPLAY_SHA256 = 'a418a75744040fae5b1e1d854285233a579fcbf045072c3cd8513064b289a013'
 
 
 def registered(case):
@@ -225,6 +225,49 @@ def prerequisites(case, task, paths):
             'training_arguments': proof['plan_only']['arguments'], 'timing_deterministic_backward': case.deterministic_backward,
             'audit_deterministic_backward': proof['plan_only']['deterministic'], 'harness_source_drift': {'qualification': qualification_drift, 'readiness': readiness_drift},
             'routing_reference': 'qualified native per-step MoE snapshots and exact parallel replay checks'}
+
+
+def native_timing_capture_sources(case, owner, task):
+    """Compare the capture run by torchrun; keep the operand producer's own pins intact."""
+    frozen = owner['source_sha256']
+    if not registered(case):
+        return timing.require_current_capture_sources(frozen)
+    from submit_target_native_timing import native_command
+
+    require = timing.require
+    _, qualification = read_plan(case, task)
+    commands = owner['commands']
+    require([(row['mode'], row['repetition']) for row in commands]
+            == [(mode, i) for mode in ('off', 'nvtx') for i in range(3)], 'Expected six Qwen native timing windows')
+    roots = set()
+    for row in commands:
+        argv = row['command']
+        entry = Path(argv[argv.index('--nproc-per-node') + 2])
+        require(entry.is_absolute() and entry.resolve() == entry
+                and entry.parts[-4:] == ('tests', 'integration', 'megatron_fidelity', 'capture_target_native_timing.py'),
+                'Unexpected Qwen native timing entrypoint')
+        root = entry.parents[3]
+        expected = native_command(case, owner['configuration_matching']['training_arguments'], owner['cloud_directory'],
+                                  row['mode'], row['repetition'], entry=entry)
+        require(argv == expected['command'], 'Qwen native timing argv differs from its capture contract')
+        roots.add(root)
+    require(len(roots) == 1, 'Qwen native windows use different capture checkouts')
+    root, = roots
+    for name in ('capture_target_native_timing.py', 'capture_target_native.py'):
+        path = root / 'tests/integration/megatron_fidelity' / name
+        require(frozen.get(str(path)) == timing.sha256(path) == timing.sha256(Path(__file__).with_name(name)),
+                f'Qwen native timing entrypoint not pinned to current code: {name}')
+    profiler = root / 'megatron/profiler'
+    archived = {p: h for p, h in qualification['source_sha256'].items() if '/megatron/profiler/' in p}
+    require(archived.items() <= frozen.items() and all(timing.verify_hashes(archived).values()),
+            'Qwen operand qualification profiler pins differ from original')
+    executed = {p: h for p, h in frozen.items() if Path(p).is_relative_to(profiler)}
+    require(all(p in executed or p in archived for p in frozen if '/megatron/profiler/' in p),
+            'Unattributed Qwen native profiler source')
+    require(all(str(profiler / name) in executed for name in (
+        'cmd.py', 'core020_capture.py', 'cp_primitives.py', 'core020_process_groups.py')),
+        'Missing Qwen native rank capture source')
+    return timing.require_current_capture_sources(executed)
 
 
 def require_matched_timing(case, receipts, evidence):

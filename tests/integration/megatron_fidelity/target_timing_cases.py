@@ -285,27 +285,31 @@ CASES = {
         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261208archive1",
         "20261120qwenformal3", DENSE_PHASES,
         {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
-        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
+        operand_readiness="target_qwen_timing_replay_cpu_20261209d1prefix1.json"),
     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
         "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261208archive1",
         "20261120qwenformal3", DENSE_PHASES,
         {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
-        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
+        operand_readiness="target_qwen_timing_replay_cpu_20261209d1prefix1.json"),
 }
 
 # Each overlap case owns fresh initialization, reductions, TP/EP and PP operands.
 _OVERLAP = Path(__file__).with_name("overlap_cases")
 CASES.update({
     "dense_overlap": TimingCase("dense_overlap", "dense", 4, 1, 2, 1, 4, 8,
-        "target_dense_overlap_native_inputs", "20261121b3inputsb", "target_dense_overlap_operand", "20261121b3inputsb",
+        "target_dense_overlap_native_inputs", "20261210clk2", "target_dense_overlap_operand", "20261210clk2",
         "20261121b3formal4", DENSE_PHASES, {"native": None, "fake": None},
-        overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json"),
+        overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json",
+        operand_readiness="target_dense_overlap_timing_cpu_20261210clk2.json"),
     "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputsb",
         "target_qwen_expert_replicas_overlap_operand", "20261121b3inputsb", "20261121b3formal",
         DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
         _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine"),
 })
+
+PHASE_M_TIMING_CASES = tuple(CASES)
+
 
 def dense_te_case(name, world, cp, marker, *, pp=2):
     stem = f"target_{name}"
@@ -598,3 +602,13 @@ REPLAY_POLICIES = {
         **{name: SealedAllocationBounds(name, "op1128a", digest) for name, digest in _COLD2_REPORT_SHA256.items()},
     }),
 }
+
+# Keep older immutable matrices readable under their original admission policy.
+PHASE_M_POLICY = "allocation-v1-phase-m"
+REPLAY_POLICIES[PHASE_M_POLICY] = (
+    dict(ALLOCATION_POLICY, version=PHASE_M_POLICY, aggregate_gpu_limit=None),
+    REPLAY_POLICIES[ACTIVE_POLICY][1],
+)
+
+def allocation_policy(case):
+    return PHASE_M_POLICY if case.name in PHASE_M_TIMING_CASES else ACTIVE_POLICY

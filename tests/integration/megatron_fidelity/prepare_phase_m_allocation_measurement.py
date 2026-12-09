@@ -17,7 +17,7 @@ from target_timing_release import (
 
 
 FORMAT = "phase-m-allocation-measurement-v1"
-CASES = ("dense", "expert_replicas", "tensor_parallel", "dense_overlap", "expert_replicas_overlap")
+CASES = timing.registry.PHASE_M_TIMING_CASES
 UNITS = ("strict", "rep0", "rep1", "rep2")
 PERSONAL_CLOUD = Path("/mnt/codesign-exp/ycfeng")
 # ResourceConfig.__iter__ requires this tenant mount before yielding its task.
@@ -162,7 +162,7 @@ def prepare_plan(case_name, marker, rank, unit, *, qualification_report, prerequ
                                            Path(__file__).with_name(f"target_{case.family}_fake_work.py")]))
     paths = timing.execution_source_paths(paths)
     timing.verify_readable(paths)
-    runtime_policy, _ = timing.registered_policy(timing.registry.ACTIVE_POLICY)
+    runtime_policy, _ = timing.registered_policy(timing.registry.allocation_policy(case))
     temporary = f"/workspace/tmp/pm-{marker}-r{rank}-{unit}"
     timing.require(len(timing.registry.socket_path(temporary + "/00").encode()) <= 107,
                    "Diagnostic AF_UNIX socket path too long; use a shorter marker")

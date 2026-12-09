@@ -276,7 +276,8 @@ def test_native_mock_dry_run_resources_hashes_mounts_and_admission(modules, monk
         assert Path(argv[argv.index("--nproc-per-node") + 2]).name == "capture_target_native_timing.py"
         assert argv[argv.index("--nproc-per-node") + 1] == "8"
         assert argv[argv.index("--timing-mode") + 2:] == modules.cases.training_arguments(case, business)
-    assert bool(result["gpu_admission"]["blockers"]) is bool(committed)
+    assert result["gpu_admission"]["blockers"] == []
+    assert result["gpu_admission"]["aggregate_task_gpu"] == committed + 8
     if committed:
         for term in payload["template"]["spec"]["affinity"]["nodeAffinity"]["requiredDuringSchedulingIgnoredDuringExecution"]["nodeSelectorTerms"]:
             assert term["matchFields"] == [{"key": "metadata.name", "operator": "NotIn", "values": ["active-node"]}]

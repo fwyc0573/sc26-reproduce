@@ -36,6 +36,16 @@ def preparation_sources(task):
     return sorted(timing.execution_source_paths(paths))
 
 
+def preparation_record(task):
+    marker = timing.get_case("dense").operand_marker
+    return Path(task) / f"target_dense_preparation_{marker}.json"
+
+
+def require_operand_pins(sources, files):
+    timing.require(all(str(files[key]) in sources for key in ("qualification", "qualification_submission")),
+                   "Dense preparation did not freeze the selected operand qualification and owner")
+
+
 def require_dataloader_flags(task=None):
     from target_dataloader_flags import bits
 
@@ -84,6 +94,7 @@ def check_plan(plan):
     timing.require_qualification_release(timing.get_case("dense"), files, owner, qualified,
                                         owner_report_path=files["qualification"],
                                         native_business_digest=timing.sha256(files["native_business"]))
+    require_operand_pins(plan["source_sha256"], files)
     timing.require(plan["format"] == FORMAT and plan["case"] == "dense" and plan["protocol"] == protocol()
                    and plan["formal_accuracy_passed"] is False
                    and plan["commands"] == capture_commands(plan["cloud_directory"], plan["rank"]),
@@ -126,16 +137,44 @@ def verify_capture_artifacts(artifacts):
     timing.require(passed, "Dense preparation capture artifacts changed or are missing")
 
 
+def fit_replica(replicas):
+    replica, = replicas
+    return {"name": replica["name"], "uid": replica["uid"], "node": replica["status"]["nodeName"]}
+
+
+def check_fit_worker(report, receipt, evidence):
+    timing.require(evidence["uid"] == receipt["uid"], "Dense fit job UID changed")
+    replica = fit_replica(receipt["terminal"]["replicas"])
+    timing.require(replica == evidence["replica"], "Dense fit terminal replica differs from live release evidence")
+    worker = report.get("worker")
+    timing.require(isinstance(worker, dict) and (worker.get("job"), worker.get("replica"), worker.get("node")) ==
+                   (receipt["name"], replica["name"], replica["node"]),
+                   "Dense fit worker differs from terminal job, replica or node")
+    policy, _ = timing.registered_policy(timing.registry.ACTIVE_POLICY)
+    model = timing.re.escape(policy["runtime"]["model"])
+    uuid = r"GPU-[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+    timing.require(timing.re.fullmatch(rf"{model}, *{uuid}", worker.get("nvidia_smi", "")),
+                   "Dense fit worker did not report the expected GPU model and UUID")
+
+
 def release_fit(client, receipt, owner_exit_code, reader):
     receipt["freeze_released"] = False
     from release_target_dense_timing_matrix import verify_release
 
-    evidence = verify_release(client, receipt, owner_exit_code, reader)
+    def inspect_fit(client, name, *, replicas):
+        nonlocal live_replicas
+        job, live_replicas = reader(client, name, replicas=replicas)
+        return job, live_replicas
+
+    live_replicas = None
+    evidence = verify_release(client, receipt, owner_exit_code, inspect_fit)
     if owner_exit_code == 0:
         plan = json.loads(Path(receipt["plan_path"]).read_text())
         timing.require(receipt["matrix_sha256"] == timing.sha256(plan["plan_path"])
                        and receipt["source_sha256"] == plan["source_sha256"], "Dense fit owner differs from plan")
         report = json.loads(Path(receipt["local_report"]).read_text())
+        evidence["replica"] = fit_replica(live_replicas)
+        check_fit_worker(report, receipt, evidence)
         verify_capture_artifacts(capture_artifacts(plan, report))
         receipt["business_sha256"] = timing.sha256(receipt["local_report"])
     if owner_exit_code == 0:
@@ -163,6 +202,7 @@ def released_fit(task, marker, rank):
                    and receipt["source_release_evidence"]["owner_exit_code"] == 0,
                    "Dense preparation needs a successfully released fit owner")
     report = json.loads(Path(plan["local_report"]).read_text())
+    check_fit_worker(report, receipt, receipt["source_release_evidence"])
     artifacts = capture_artifacts(plan, report)
     verify_capture_artifacts(artifacts)
     inputs = {str(path): timing.sha256(path) for path in (plan_path, receipt_path, Path(plan["local_report"]))}
@@ -173,7 +213,7 @@ def admit(marker, output, task=None):
     from analyze_target_dense_q6 import Inputs, analyze_admission
 
     task, output = Path(task or timing.TASK).resolve(), Path(output).resolve()
-    record_path = task / "target_dense_preparation.json"
+    record_path = preparation_record(task)
     timing.require(not record_path.exists(), "Dense preparation record already exists; retain its frozen inputs")
     plans, artifacts, inputs = [], {}, {}
     for rank in range(timing.get_case("dense").world):
@@ -207,12 +247,13 @@ def admit(marker, output, task=None):
 
 
 def read_preparation(task):
-    record_path = Path(task) / "target_dense_preparation.json"
+    record_path = preparation_record(task)
     timing.require(record_path.is_file(), "Missing current Dense preparation record; run prepare_target_dense_timing.py")
     record = json.loads(record_path.read_text())
     timing.require(record["format"] == FORMAT and record["case"] == "dense" and record["protocol"] == protocol()
                    and record["passed"] is True and record["execution_completed"] is True
                    and record["formal_accuracy_passed"] is False, "Incomplete or foreign Dense preparation record")
+    require_operand_pins(record["source_sha256"], timing.operand_evidence("dense", task))
     timing.require_current_capture_sources(record["source_sha256"])
     timing.require(record["admission_capture_sha256"] == timing.sha256(timing.ROOT / "megatron/profiler/core020_capture.py"),
                    "Four-rank simulator admission capture is stale; rerun admission with the current capture")

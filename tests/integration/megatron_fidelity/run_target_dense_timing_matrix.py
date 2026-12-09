@@ -67,7 +67,7 @@ def partial_capture(row):
     return observed
 
 
-def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, binding=None):
+def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, binding=None, operand_task=None):
     for ordinal, row in enumerate(rows):
         opened = monotonic_ns()
         result = report["commands"][ordinal]
@@ -101,7 +101,8 @@ def run_commands(rows, report, save, runner=subprocess.run, observe=None, *, bin
                 result["strict_business"] = business
                 names.append("audit")
             else:
-                result.update(timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines(), binding=binding))
+                result.update(timing.validate_capture(business, row, Path(row["trace"]).read_text().splitlines(),
+                                                     binding=binding, operand_task=operand_task))
                 names.append("trace")
                 if row["profile"]:
                     timing.require(Path(row["profile"]).stat().st_size > 0, "Empty Nsight profile")

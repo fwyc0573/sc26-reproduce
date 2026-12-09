@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Moved the independent Dense overlap acquisition to the current Phase M frontier. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
@@ -255,7 +256,7 @@ shared source candidate milestone, not Ticket09 numerical completion. Tickets06/
 their own readiness, exact operands and staged budgets. CPU drafts of 05a/05c may precede MG;
 formal source-bound closure waits for MG. Formal GPU submission of06/07 requires its own05a
 case-readiness milestone and matching05c stage-plan admission; neither whole-ticket completion
-nor05b measurement is an artificial prerequisite. The aggregate GPU ceiling remains 8 H800.
+nor05b measurement is an artificial prerequisite. The eight-H800 aggregate ceiling applies to Phase C; new Phase M work has no task-wide GPU cap (2026-12-10).
 
 
 Publish the reviewed tickets first, commit and ordinarily push the development branch, then run
@@ -977,3 +978,5 @@ The three original TP profile SHA-256s match terminal inventory. All 240 measure
 Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows, 24 reports, 360 total / 240 measured rank-steps; distributed medians 691.681769, 683.301354, 704.088699 ms. Three NVTX windows and terminal reference still required. On TP ordinal 11, the rank 1/5 early receive intervals had zero intersection with explicit compute on either GPU, including over the full associated kernels. No current replay measurement or formal accuracy verdict. [Measurements and commands](test_report_2026-12-10_d1_native_peer_and_expert.md).
 
 Ticket 09, D1 stop and escalation: Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [test_report_2026-12-10_d1_native_peer_and_expert.md](test_report_2026-12-10_d1_native_peer_and_expert.md)
+
+Ticket 10 Dense overlap now proceeds independently with new four-rank CPU preparation, a new native operand capture, native release and CPU operand qualification, then current-source strict and timed measurements. Ticket 09 numerical completion is not its predecessor. D1 remains at its two-repair stop. Submit independent, source-qualified current-phase work without the old eight-GPU aggregate ceiling; each immutable budget, placement and the 5%/10% acceptance gates remain unchanged.

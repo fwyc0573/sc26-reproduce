@@ -159,7 +159,7 @@ def test_plan_and_mocked_serialization_use_cpu_case_and_shared_accounting(module
         worker_entry="run_target_overlap_operands.py", release=modules.submit.release_operands)
     assert not result["job_created"] and result["gpu_admission"]["requested_gpu"] == world
     assert result["gpu_admission"]["aggregate_task_gpu"] == world + 1
-    assert bool(result["gpu_admission"]["blockers"]) is (world == 8)
+    assert result["gpu_admission"]["blockers"] == [] and result["gpu_admission"]["gpu_limit"] is None
     payload = result["serialized_task"]
     assert payload["replicas"] == 1 and payload["positiveTags"] == ["H800"]
     assert payload["template"]["spec"]["containers"][0]["resources"]["requests"]["nvidia.com/gpu"] == world
@@ -355,12 +355,12 @@ def test_dense_overlap_qualification_plan_and_dry_run_are_cpu_only(modules, monk
     accounting = {"requested_gpu": 0, "aggregate_task_gpu": 0, "blockers": []}
     observed = []
     monkeypatch.setattr(modules.qualification_submit, "account_gpus",
-        lambda client, task, requested, reader: (observed.append((task, requested)) or accounting))
+        lambda client, task, requested, reader, limit: (observed.append((task, requested, limit)) or accounting))
     forbidden = lambda *args, **kwargs: pytest.fail("Dry-run must not submit or wait")
     result = modules.qualification_submit.execute(plan, True, Resources, Job, Task, Workers,
         forbidden, None, reader)
     resources = result["resources"]
-    assert observed == [(tmp_path, 0)]
+    assert observed == [(tmp_path, 0, None)]
     assert not result["job_created"]
     assert resources["requests"]["nvidia.com/gpu"] == 0
     assert resources["limits"]["nvidia.com/gpu"] == 0

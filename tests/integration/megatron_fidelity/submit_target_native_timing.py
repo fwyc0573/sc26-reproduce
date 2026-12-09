@@ -176,7 +176,8 @@ def execute(plan, dry_run, resource_type, job_type, task_type, workers_type, spa
     lock, directories = repository() if not dry_run else (None, [])
     context = admission_lock(lock) if not dry_run else nullcontext()
     with context:
-        audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader)
+        audit = account_gpus(client, Path(plan["receipt_path"]).parent, requested=plan["gpu"], reader=reader,
+                             limit=resource_admission.task_gpu_limit(plan["case"]))
         with excluded_node_templates(task_type, audit["excluded_nodes"]):
             for task_name, task_config in config:
                 timing.require(task_name == "default", "Native timing requires the default task")

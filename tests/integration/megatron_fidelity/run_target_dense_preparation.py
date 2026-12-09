@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import subprocess
 from pathlib import Path
 
 from prepare_target_dense_timing import check_plan
@@ -21,7 +23,12 @@ def run(plan, runner=None):
         timing.write_json(path, report)
 
     try:
-        code = run_commands(plan["commands"], report, save, **({"runner": runner} if runner is not None else {}))
+        report["worker"] = {"job": os.environ["KUBEBRAIN_RJOB_NAME"], "replica": os.environ["KUBEBRAIN_REPLICA_NAME"],
+                            "node": os.environ["KUBEBRAIN_NODE_NAME"], "nvidia_smi": subprocess.check_output(
+                                ["nvidia-smi", "--query-gpu=name,uuid", "--format=csv,noheader"], text=True).strip()}
+        save()
+        code = run_commands(plan["commands"], report, save, operand_task=Path(plan["plan_path"]).parent,
+                            **({"runner": runner} if runner is not None else {}))
     finally:
         report["source_hashes_unchanged"] = all(timing.verify_hashes(plan["source_sha256"]).values())
         report["passed"] = report["passed"] and report["source_hashes_unchanged"]

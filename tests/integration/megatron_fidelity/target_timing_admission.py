@@ -23,6 +23,10 @@ TASK_GPU_LIMIT = 8
 STOP_SCRIPT = Path("/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh")
 
 
+def task_gpu_limit(case):
+    return None if case in timing.registry.PHASE_M_TIMING_CASES else TASK_GPU_LIMIT
+
+
 def canonical_sha256(value):
     encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
                          allow_nan=False).encode("utf-8")
@@ -112,9 +116,10 @@ def _validate_budget_document(document, digest, plan, stage, allocation_id, atte
             "Prepared artifact path is outside the personal cloud subtree")
     require(document["cloud_directory"] == cloud, "Staged budget cloud path differs from prepared plan")
     resources = plan_resource_identity(plan, stage)
+    limit = task_gpu_limit(plan["case"])
     integer_fields = ("cpu", "gpu", "replicas", "memory_mi" if "memory_mi" in resources else "memory_gb")
     require(all(type(resources[field]) is int and resources[field] > 0 for field in integer_fields)
-            and resources["gpu"] <= TASK_GPU_LIMIT
+            and (limit is None or resources["gpu"] <= limit)
             and isinstance(resources["image"], str) and resources["image"]
             and isinstance(resources["positive_tags"], list) and resources["positive_tags"]
             and all(isinstance(tag, str) and tag for tag in resources["positive_tags"])
@@ -125,7 +130,7 @@ def _validate_budget_document(document, digest, plan, stage, allocation_id, atte
     limits = ("max_concurrent_gpu", "max_submission_count", "max_gpu_minutes", "max_cpu_minutes", "max_storage_bytes")
     require(all(type(document[key]) is int and document[key] > 0 for key in limits),
             "Staged budget limits must be positive integers")
-    require(document["max_concurrent_gpu"] <= TASK_GPU_LIMIT, "Staged budget exceeds the task GPU ceiling")
+    require(limit is None or document["max_concurrent_gpu"] <= limit, "Staged budget exceeds the task GPU ceiling")
     require(type(document["replacement_authorized"]) is bool, "Staged budget replacement decision must be explicit")
     allocations = document["allocations"]
     require(isinstance(allocations, dict) and allocations, "Staged budget has no permitted allocations")
@@ -553,7 +558,7 @@ def audit_jobs(client, directories, limit, reader):
         except Exception as error:
             unresolved += 1
             blockers.append(f"{name}: {error}")
-    if active + 1 > limit:
+    if limit is not None and active + 1 > limit:
         blockers.append(f"Task ceiling exceeded: {active} active + 1 requested > {limit}")
     return {"known_active_task_gpu": active, "aggregate_task_gpu": active + 1, "gpu_limit": limit,
             "excluded_nodes": sorted(excluded), "absent_jobs": sorted(absent), "terminal_jobs": sorted(terminal),

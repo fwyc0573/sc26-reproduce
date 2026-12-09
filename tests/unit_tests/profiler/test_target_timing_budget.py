@@ -403,3 +403,44 @@ def test_staged_budget_refusal_precedes_platform_loading(staged_budget, monkeypa
 
         with pytest.raises(ValueError, match="No unique registered staged budget"):
             module.main()
+
+
+@pytest.mark.parametrize("case,accepted", [("dense_overlap", True), ("dense_te_cp1", False)])
+def test_phase_concurrency_keeps_the_budget_limit(staged_budget, case, accepted):
+    state = staged_budget
+    state.plan["case"] = case
+    state.resources["gpu"] = state.plan["resources"]["gpu"] = 16
+    state.document(changed=lambda d: d.update(max_concurrent_gpu=16, max_gpu_minutes=16 * 33))
+    def approval():
+        return state.admission.require_staged_budget(state.plan, "replay_unit", "rank0/off", 0, state.task)
+    if not accepted:
+        with pytest.raises(ValueError, match="invalid staged resource"):
+            approval()
+        return
+    assert approval()["gpu"] == 16
+    state.document(changed=lambda d: d.update(max_concurrent_gpu=8, max_gpu_minutes=16 * 33))
+    with pytest.raises(ValueError, match="exceeds staged concurrency"):
+        approval()
+
+
+def test_phase_m_replay_and_native_admission_keep_excluded_nodes(staged_budget):
+    state = staged_budget
+    launcher = importlib.import_module("submit_target_dense_timing_matrix")
+    cases = state.timing.registry
+    expected = {"dense", "expert_replicas", "tensor_parallel", "dense_overlap", "expert_replicas_overlap"}
+    assert set(cases.PHASE_M_TIMING_CASES) == expected
+    for case in ("dense_overlap", "dense_te_cp1"):
+        version = cases.allocation_policy(cases.get_case(case))
+        policy, _ = state.timing.registered_policy(version)
+        limit = state.admission.task_gpu_limit(case)
+        assert policy["aggregate_gpu_limit"] == limit
+        name = "exp-1210-000000-000001"
+        (state.receipts / "job.json").write_text(json.dumps({"name": name, "uid": "uid", "gpu": 8}))
+        def reader(client, name, replicas=False):
+            task = {"replicas": 1, "template": {"spec": {"containers": [{"resources": {"limits": {"nvidia.com/gpu": "8"}}}]}}}
+            return {"metadata": {"uid": "uid"}, "status": {"phase": "Running"}, "spec": {"taskSpecs": {"default": task}}}, [{"status": {"nodeName": "busy"}}]
+        for result in (launcher.account_gpus(None, state.receipts, 16, reader, limit=limit),
+                       state.admission.audit_jobs(None, [state.receipts], limit, reader)):
+            assert result["aggregate_task_gpu"] > 8 and result["excluded_nodes"] == ["busy"]
+            assert bool(result["blockers"]) == (case not in expected)
+    assert state.timing.registered_policy("allocation-v1")[0]["aggregate_gpu_limit"] == 8

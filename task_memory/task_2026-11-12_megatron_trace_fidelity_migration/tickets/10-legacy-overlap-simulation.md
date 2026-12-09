@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded the new Dense operand route and current-stage admission. |
 | 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Verified the H800 recording capability and its limits. |
 | 2026-12-08 | Admitted one bounded physical CUDA sample. |
@@ -34,7 +35,7 @@
 - [ ] Every case, rank and repetition has complete, untrimmed 5-warmup/10-measured/3-repetition evidence. Judge compute total and forward/backward/optimizer at <=5% relative error and simulated step at <=10%; all cells must pass except the separately stated existing D1 gate allowance. Retain predicted/actual values, absolute/relative errors and failures; zero actual values have undefined relative error. A D1-admitted FAIL is never a numerical PASS.
 - [ ] Bind formal observations to Ticket09 shared source candidate and record any later source drift; preserve failed cells and apply only the already accepted D1 gate disposition. Own case-specific residual JSON; Ticket09 owns the shared file-policy interface.
 
-Initial edits must be disjoint from Tickets09 and11. Resource scheduling stays within the aggregate eight-H800 ceiling; a quota conflict does not create a ticket dependency.
+Initial edits must be disjoint from Tickets09 and11. Current Phase M has no aggregate GPU ceiling. Each job uses its own approved allocation; platform capacity does not create a ticket dependency.
 
 
 Current checkpoint: Qwen overlap native acquisition `exp-1207-152429-354250` and CPU qualification `exp-1207-153626-203347` both Succeeded/exit0/restart0 and released their original source pins. All120rank-steps,960pipeline operands,40,320parallel outputs and1,866group reductions expanding to2,536native rank calls are complete. Independent raw-artifact review accepts these prerequisites with no blocking P0/P1/P2. Two P3 metadata descriptions are deferred to avoid changing qualified bytes.
@@ -73,3 +74,7 @@ The `20261208events1` one-H800 decision covers a four-case CUDA sample. Verify t
 Ticket 10: the four physical CUDA controls in `20261208events1` passed. The same event object had recording IDs 1, 2 and 3; its actual waits targeted 1 and 3. The native Qwen measurement still requires its own trace-inclusive spending decision, actual distributed prefix/operand identity, consumer and DDP evidence.
 
 Attempt 0 of `20261208qwenwindow1` failed at the rank-zero BF16 model name lookup before the selected backward. CPU repair verified on the native wrapper. No matched device trace, complete eight-rank prefix, or replacement is available under this budget. See the [failure and regression report](../test_report_2026-12-08_qwen_profile_window.md).
+
+The old Dense qualification contains 60 rank-steps but the production reader rejects three stale source hashes. New collection uses marker `20261210clk2`, 4 ranks, PP2, 15 steps and the verified compute-clock implementation. The native operand acquisition itself uses timing off; only a later timed capture can establish a physical launch prefix. No new strict or formal timing result has been accepted. See [the CPU and admission report](../test_report_2026-12-10_dense_overlap_admission.md).
+
+The [original four-H800 worker](../phase_m_dense_overlap_20261210_native_start.json) is Running. A successful native release, all four cloud audit digests and the CPU qualifier are still required before strict planning. No device launch prefix or accuracy result yet.

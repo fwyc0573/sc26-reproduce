@@ -439,10 +439,10 @@ def source_paths(case="dense", task=None):
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
         return sorted(execution_source_paths(paths))
-    from prepare_target_dense_timing import read_preparation
+    from prepare_target_dense_timing import preparation_record, read_preparation
     preparation = read_preparation(task or TASK)
     return sorted(execution_source_paths(
-        set(dense_preparation_sources(task)) | {Path(task or TASK) / "target_dense_preparation.json"}
+        set(dense_preparation_sources(task)) | {preparation_record(task or TASK)}
         | set(map(Path, preparation["source_sha256"])) | set(map(Path, preparation["input_sha256"]))))
 
 
@@ -845,13 +845,13 @@ def prerequisites(paths, case="dense", task=None):
                 "harness_source_drift": {"native_submission": native_drift,
                     "qualification": qualified_drift, "readiness": ready_drift},
                 "routing_reference": "qualified native per-step MoE snapshots and exact parallel replay checks"}
-    from prepare_target_dense_timing import read_preparation
+    from prepare_target_dense_timing import preparation_record, read_preparation
     evidence = dense_operand_prerequisites(paths, task)
     preparation = read_preparation(task or TASK)
     evidence.update(get_batch_fit_all_ranks_released=True, four_rank_admission_completed=True,
         admission_capture_sha256=preparation["admission_capture_sha256"], admission_capture_is_current=True,
         dense_preparation_marker=preparation["marker"],
-        dense_preparation_record=str(Path(task or TASK) / "target_dense_preparation.json"))
+        dense_preparation_record=str(preparation_record(task or TASK)))
     return evidence
 
 
@@ -959,14 +959,14 @@ def released_native_reference(case, paths, native_marker=None):
             and verified["release_evidence"] == owner["source_release_evidence"]
             and verified["business_sha256"] == sha256(native["business"]),
             "Replay retry requires the released native timing reference")
-    capture_sources = require_current_capture_sources(owner["source_sha256"])
+    import qwen_operand_archive as archive
+    capture_sources = archive.native_timing_capture_sources(case, owner, TASK)
     paths.update(native.values())
     target, drift = require_current_execution_source_closure(
         owner["source_sha256"], {str(path): sha256(path) for path in paths},
         label="native timing reference")
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
-    import qwen_operand_archive as archive
     if archive.registered(case):
         archive.require_matched_timing(case, receipts, evidence)
     evidence["harness_source_drift"]["native_timing_submission"] = drift
@@ -1127,7 +1127,7 @@ def _matrix_prerequisites(case, paths, native_marker=None):
 
 def prepare_matrix(case="dense", marker=None, native_marker=None):
     case = get_case(case)
-    version = registry.ACTIVE_POLICY
+    version = registry.allocation_policy(case)
     policy, _ = registered_policy(version)
     units = unit_contract(case, version)
     require(marker and re.fullmatch(r"[A-Za-z0-9_-]+", marker) and marker not in
@@ -1178,6 +1178,8 @@ def validate_matrix(matrix):
             and matrix["cloud_directory"] == str(CLOUD / f"{case.prefix}_timing_{marker}"), "Unexpected matrix namespace")
     version = "schema-2" if matrix["schema_version"] == 2 else matrix["policy"].get("version")
     policy, _ = registered_policy(version)
+    require(version != registry.PHASE_M_POLICY or case.name in registry.PHASE_M_TIMING_CASES,
+            "Phase M admission is restricted to Phase M timing cases")
     require(matrix["schema_version"] == 2 or policy.get("version") == version, "Missing versioned allocation policy")
     require(matrix["units"] == unit_contract(case, version) and matrix["policy"] == policy, "Unit freeze differs from registry")
     expected_resources = replay_resources(policy, include_mounts=matrix["schema_version"] >= 4)
@@ -1222,7 +1224,7 @@ def validate_context_completion(verdict, binding):
     return witness
 
 
-def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=False):
+def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=False, operand_task=None):
     ordinary_capture(verdict, allow_fixture=allow_fixture)
     where = f"rank {row['rank']} {row['mode']} capture"
     case = get_case(row.get("case", "dense"))
@@ -1269,7 +1271,7 @@ def validate_capture(verdict, row, trace_lines, *, binding=None, allow_fixture=F
                         if item.get("ddp_bucket_metadata") is not None]
             require(sorted(json.dumps(item, sort_keys=True) for item in observed) == layout_ids,
                     "Fake replay reductions differ from the published DDP bucket layout")
-    actual = validate_sample_records(case, rank, mode, expected, samples, trace_lines, 5)
+    actual = validate_sample_records(case, rank, mode, expected, samples, trace_lines, 5, operand_task=operand_task)
     return {**context, "recorded_steps": len(samples), "measured_steps": sum(sample["measured"] for sample in samples),
             "coarse_records": sum(len(sample["commands"]) for sample in samples),
             "pp_records": sum(actual[name] for name in expected["pp_per_measured_step"]),
@@ -1296,11 +1298,11 @@ def trace_parser():
     return parse_line
 
 
-def pipeline_tensor(case):
+def pipeline_tensor(case, operand_task=None):
     if case.configuration is not None:
         args = training_arguments(case, None)
     elif case.family == 'dense':
-        business = json.loads(operand_evidence(case)['native_business'].read_bytes())
+        business = json.loads(operand_evidence(case, operand_task)['native_business'].read_bytes())
         args = training_arguments(case, business)
     else:
         # The legacy Qwen recorder takes its arguments from this qualified case table.
@@ -1347,7 +1349,7 @@ def match_business_commands(sample, coarse):
             'Trace commands do not match their exact business sample')
 
 
-def validate_sample_records(case, rank, mode, expected, samples, trace_lines, warmups):
+def validate_sample_records(case, rank, mode, expected, samples, trace_lines, warmups, *, operand_task=None):
     for ordinal, sample in enumerate(samples):
         require(sample["ordinal"] == ordinal and sample["measured"] is (ordinal >= warmups), "Measured sample membership changed")
         require((sample["forward_count"], sample["backward_count"], sample["optimizer_count"]) ==
@@ -1372,7 +1374,7 @@ def validate_sample_records(case, rank, mode, expected, samples, trace_lines, wa
             require(all(item["timing_domain"] == "metadata_only" and item["metadata_only"] is True
                         and item["status"] == "completed" for item in events),
                     "Fake DDP communication events must remain metadata-only")
-    tensor = pipeline_tensor(case) if expected['pp_per_measured_step'] else None
+    tensor = pipeline_tensor(case, operand_task) if expected['pp_per_measured_step'] else None
     per_step = expected['coarse_per_measured_step'] | expected['pp_per_measured_step']
     actual = Counter()
     first_batch = {}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified fresh CPU prerequisites for Dense overlap and scoped GPU authorization to Phase M. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
@@ -11242,3 +11243,9 @@ Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows
 Ticket 09 — completed the D1 second-repair measurement and CPU readback on both original cases. The old coordinator failure came from reading the wrong qualification artifact. The corrected CPU reader bound both sources, preserved every ordinal, and independently reproduced both reports in the integration worktree. Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [test_report_2026-12-10_d1_native_peer_and_expert.md](test_report_2026-12-10_d1_native_peer_and_expert.md)
 
 The [AGY milestone review](phase_m_qwen_20261210_d1prefix_rank1_milestone_review.json) timed out after 300 s (124; no stdout). The local measurements and stopping decision stand on the recorded checks.
+
+Ticket 10: the production CPU preparer rejected the original Dense overlap input; current CPU prepared ranks 0–3, capture and gradient fixtures, and both Dense pipeline stages. Fresh native recording is separate from CPU operand qualification and timed replay. See [the checks and admission](test_report_2026-12-10_dense_overlap_admission.md).
+
+Ticket 10: AGY identified different CMD hashes in the initial CPU preview and the released D1 hardware run. Reused the exact previously measured source (no third D1 repair), imported its Qwen reference reader and the existing Dense fit reader/device fixes, and repeated the full four-rank CPU preparation before hardware. The first proposal was never registered. Three real formal matrix preparations still refuse the missing per-unit elapsed bounds; the 30-minute timeout is for reviews only.
+
+Ticket 10 — original `exp-1210-024817-726270` is Running on four worker-confirmed H800s on `gpu-h800-0202`. A separate local sequencer waits for the native release and original audit hashes before submitting the CPU qualification. Ticket 09: current rank-5 strict preparation for both cases refuses stale shared CPU readiness. See [submission and validation evidence](test_report_2026-12-10_dense_overlap_admission.md).

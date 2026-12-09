@@ -103,7 +103,8 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
     for suffix in ("plan", "business", "verified", "submission"):
         files.add(task / f"{case.prefix}_native_timing_{suffix}_{native_marker}.json")
     native_receipt = read_json(task / f"{case.prefix}_native_timing_submission_{native_marker}.json")
-    capture_sources = timing.require_current_capture_sources(native_receipt["source_sha256"])
+    import qwen_operand_archive as archive
+    capture_sources = archive.native_timing_capture_sources(case, native_receipt, task)
     files.update(ROOT / "megatron/profiler" / relative for relative in capture_sources)
     target_sources = {filename: digest for filename, digest in native_receipt["source_sha256"].items()
                       if Path(filename).is_relative_to(timing.TARGET)}
