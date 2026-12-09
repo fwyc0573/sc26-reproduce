@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Recorded the original tensor_parallel rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
@@ -60,7 +61,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 expert_replicas rank 4 strict 在 20 分钟上限停止，仅完成 12/15 步，不能放行 rep0。 |
+| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 expert_replicas rank 4 strict 在 20 分钟上限停止，仅完成 12/15 步，不能放行 rep0。 tensor_parallel rank 4 strict 在 20 分钟上限停止，仅完成 10/15 步，不能放行 rep0。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |

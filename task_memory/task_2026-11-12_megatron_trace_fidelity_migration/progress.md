@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the original tensor_parallel rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
@@ -11185,3 +11186,5 @@ Expert rank 1 rep0, steps 5, 7 and 13: all 24 logical backward commands had iden
 Expert rank 1 rep0: in native steps 5, 7, 13, the union of intervals from a matched host kernel launch to that kernel starting on the GPU measured 139.72 / 335.56 / 241.33 ms. Local NCCL kernels were the only recorded kernels executing for 88.47% / 94.94% / 91.54% of these unions. Weighting by the number of pending matched launches gives 93.19% / 98.33% / 94.69%. Coverage applies to the same rank process and device; copy, memset, unrecorded work and remote peer readiness are not classified. These are observed intervals, not proof of a peer wait or a numerical exception. [Kernel interval accounting](phase_m_qwen_expert_replicas_20261209_rank1_launch_to_start.json).
 
 expert_replicas rank 4 strict `exp-1209-212131-651830` / `82ee17ab-1da8-4291-a08d-90f62ab4ed4d` stopped at the approved 20-minute Running cap on `gpu-h800-0271.host.platform.shaipower.com`. The original command log contains 12/15 completed iterations. Matched-prefix iteration medians (current vs historical): 94.685 s vs 41.757 s. The final original directory contained 2 files / 9,716,752 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-four timing admission. [Original stop, artifacts and iteration timings](phase_m_qwen_expert_replicas_20261209_rank4_strict_stop.json).
+
+tensor_parallel rank 4 strict `exp-1209-212612-329671` / `5a7e602c-f28c-49e3-97cc-8e4d97767989` stopped at the approved 20-minute Running cap on `gpu-h800-0157.host.platform.shaipower.com`. The original command log contains 10/15 completed iterations. Matched-prefix iteration medians (current vs historical): 97.591 s vs 35.276 s. The final original directory contained 2 files / 26,203,239 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-four timing admission. [Original stop, artifacts and iteration timings](phase_m_qwen_tensor_parallel_20261209_rank4_strict_stop.json).
