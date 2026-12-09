@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Delivered the isolated Dense reader patch and source-bound CPU plan. |
 | 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
@@ -135,3 +136,5 @@ Expert native: [all three profiles](../phase_m_qwen_expert_replicas_20261209_nat
 All three Expert NVTX repetitions passed native GPU compute attribution: 240/240 distinct measured rank-steps; 96/96 recalculated medians for total, forward, backward and optimizer agree. No matched fake timing or simulator error is available. [Per-rank medians](../phase_m_qwen_expert_replicas_20261209_compute_summary.json). The original TP job is submitted. Four prospective fake plans reconstructed; historical fake policy and native-as-fake both refused. All formal criteria remain open except the previously accepted code milestone.
 
 TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. See [Qwen intake](../test_report_2026-12-09_qwen_native_intake.md) and [Dense failure](../test_report_2026-12-09_dense_fit_publication.md).
+
+09 Dense: the [CPU verification](../phase_m_dense_20261209_fit_reader_verification.json) checks the original `on` data on `6a8d7c4`; the new plan is only proposed. Its two-mode, single-rank fit has no budget or GPU owner. The original seven-file release and peer admission remain closed.

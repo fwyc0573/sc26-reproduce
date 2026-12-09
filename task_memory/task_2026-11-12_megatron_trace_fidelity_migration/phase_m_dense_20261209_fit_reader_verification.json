@@ -1,0 +1,41 @@
+{
+  "original_uid": "80525f15-a54b-47a9-9a5c-4b5186f1c650",
+  "original_source": "aad483193077d0706de61da1e5ceabf6c6d820bd",
+  "fixed_source": "6a8d7c4fcd95ad2c424d14b0147bb8efed1a924c",
+  "changed_source_sha256": {
+    "tests/integration/megatron_fidelity/run_target_dense_preparation.py": "d1768899783532ee42603f0edcb0d1f38bda8d05a0d241820f895ed44c564152",
+    "tests/integration/megatron_fidelity/run_target_dense_timing_matrix.py": "4314ac6898a1b00009237448f9a1167c0898a8a62ce64dce5bf22b4acbc8c7c1",
+    "tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "ffb13308e1baca1a903a5375bd699b6c0067ed7b1c47f48e85a6c7d465403d58"
+  },
+  "patch_sha256": "88b765408a50f8922f6d7501867d03b893038d46ca6d3b54ebef3bca163c4c77",
+  "patch_check": "Git index loaded from original, applied exact patch, no tests/ diff against fixed source",
+  "original_rank_business_sha256": "e17735fa114113bbbe78786808739e4b587a588e3218194615360ca724d960a9",
+  "original_trace_sha256": "1f14634968ca75144cb1a24e2aef7f317e012625ebe94e8dd045dee337c16d60",
+  "offline_capture": {
+    "recorded_steps": 15,
+    "measured_steps": 10,
+    "coarse_records": 160,
+    "pp_records": 80,
+    "raw_records": 240,
+    "pipeline_receives": 60,
+    "strict_reductions": 15,
+    "trace_name_counts": {
+      "optimizer_step": 30,
+      "get_batch": 40,
+      "forward_step": 40,
+      "send_forward": 40,
+      "recv_backward": 40,
+      "backward_step": 40,
+      "dp_allreduce": 10
+    }
+  },
+  "regression": "6 passed, 26 deselected, 1 warning in 69.01s (0:01:09)",
+  "prepared_plan_file": "phase_m_dense_20261209_fit_reader_plan_proposed.json",
+  "prepared_plan_file_sha256": "6a0867346acfee25bee707e7dd3e86f111461ecdc1be71660f9796960b72cc1c",
+  "plan": "84215039eacdfc444d0543ea2ae18a3ab0f7c0b28087701d0149299856a65040",
+  "source_count": 1767,
+  "old_budget_refusal": "Staged budget stage, case or marker differs",
+  "registration": false,
+  "original_freeze_released": false,
+  "job_created": false
+}

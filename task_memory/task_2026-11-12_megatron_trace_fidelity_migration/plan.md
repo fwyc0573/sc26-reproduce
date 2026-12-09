@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Delivered the isolated Dense reader patch and source-bound CPU plan. |
 | 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
@@ -884,3 +885,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Current Expert native compute is verified for three repetitions. TP original is still awaiting placement; Dense rank 0 and Expert strict rank 1 remain behind its successful native release. Compare the frozen TP activity counts to its own three original profiles. Any later fake replay keeps its independent source policy and all measured ordinals.
 
 09 current frontier: TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. Finish source-specific TP compute attribution on CPU in parallel with a separately admitted Expert four-mode attempt. Fix the Dense operand reader on an isolated source, verify it on the surviving original and preserve the frozen producer.
+
+09 Dense: the [CPU verification](phase_m_dense_20261209_fit_reader_verification.json) checks the original `on` data on `6a8d7c4`; the new plan is only proposed. Its two-mode, single-rank fit has no budget or GPU owner. The original seven-file release and peer admission remain closed.
