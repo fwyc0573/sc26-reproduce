@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | expert_replicas rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
 | 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
 | 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
 | 2026-12-09 | TP rank 1 rep0 的独立预算已在锁内登记，尚须验证原作业。 |

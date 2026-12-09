@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the single expert_replicas rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Registered only TP rank 1 rep0, after verified strict state and fresh locked admission. |
 | 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Registered one reviewed Dense rank-zero fit after fresh locked admission. |
@@ -1211,3 +1212,9 @@ Apply the standing comparable-budget decision to TP plan `4e18a1add5faa6ba82fe7b
 > 继续，类似的预算都批准
 
 TP rank 1 rep0, marker `20261209qfake1`: plan `4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8`, budget `8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5`, attempt 0. Original strict `10a1dbec-9f16-4fad-9749-d29c6e0ff324` completed and released; qualification, empty output, matching 1,845 sources and SDK placement were checked. The registration lock saw 0 active + 1 requested GPU of 8, with no blockers. One H800/codesign, 8 CPU, 128000 MiB; 25 min from first observed Running, 25 GPU-min, 200 CPU-core-min and 512 MiB in the exclusive directory. No replacement or peer. Own-rank historical quartet: 665.739253 s and 322,994,650 retained bytes. The single strict milestone and comparable-budget AGY review timed out at 300 seconds (exit 124, empty stdout); it supplied no verdict and was not resubmitted. [Decision and locked admission](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_admission.json).
+
+## [Original Request] expert_replicas rank-four state replay — 2026-12-09
+
+> 继续，类似的预算都批准
+
+expert_replicas rank 4 strict only, canonical plan `d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599`, budget `217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc`. Historical original container 665 s and 24,247,221 retained bytes. Rechecked released original native UID `ef31152d-9814-42ba-8e96-316a32fcf87d`, rank business, audit and snapshot metadata. Locked admission: 1 active + 1 requested of 8, no blockers. One H800/codesign, 8 CPU, 128000 MiB, 20 running minutes (20 GPU-min, 160 CPU-core-min), 64 MiB exclusive directory, attempt 0 only and no replacement. Only the identified TP rank 1 rep0 or the other reviewed rank-four strict may run in parallel on distinct nodes. AGY was asked once to review the rank-four scheduling decision; 300 s timeout, exit 124 and no report. The executor applied the standing user decision after independently checking each separate input, historical cost, resource cap, SDK serialization and candidate placement. [Evidence](phase_m_qwen_expert_replicas_20261209_rank4_strict_admission.json).

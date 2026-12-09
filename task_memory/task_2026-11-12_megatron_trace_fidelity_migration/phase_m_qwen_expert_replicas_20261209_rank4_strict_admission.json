@@ -1,0 +1,206 @@
+{
+  "proposal": {
+    "case": "expert_replicas",
+    "rank": 4,
+    "unit": "strict",
+    "plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+    "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+    "budget_sha256": "217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc",
+    "cost": {
+      "rank": 4,
+      "case": "expert_replicas",
+      "source_plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+      "native_qualification": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "historical_job": "exp-1118-194322-741941",
+      "historical_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4",
+      "owner_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_strict_fake_submission_20261118p_rank4.json",
+      "owner_sha256": "f378409281fbfe10992d9444679234ccd0ceb469a67b7b01f5da437397aac53d",
+      "started_at": "2026-11-18T11:43:37Z",
+      "finished_at": "2026-11-18T11:54:42Z",
+      "seconds": 665.0,
+      "retained": {
+        "total": 24247221,
+        "files": 5,
+        "absent": false
+      },
+      "proposal": {
+        "h800": 1,
+        "cpu": 8,
+        "memory_mib": 128000,
+        "elapsed_minutes": 20,
+        "cpu_core_minutes": 160,
+        "gpu_minutes": 20,
+        "storage_bytes": 67108864,
+        "attempts": [
+          0
+        ],
+        "replacement": false
+      },
+      "scope": "Historical cost corroborates a per-case candidate cap; no new SDK admission, registered budget, or allocation."
+    },
+    "inputs": {
+      "rank": 4,
+      "exact_moe_steps": 15,
+      "moe_layer_microbatches": 720,
+      "parallel_boundaries": 5040,
+      "parallel_kind_counts": {
+        "all_gather": 720,
+        "all_to_all": 4320
+      },
+      "pipeline_receives": 120
+    },
+    "originals": {
+      "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/rank4/business.json",
+      "business_sha": "f7d6e26d9d25ef411e9bf4de6b96fc8270b62e806762e9597375efe5b1f35e15",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank4.json",
+      "audit_sha": "48e1da67bd08fe3f9f97bd8dfadb69c8d574dfb06c5158c48631ba00f6ce075c",
+      "snapshot": {
+        "rank": 4,
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank4.pt",
+        "bytes": 1398175139,
+        "mtime_ns": 1794926600307681751,
+        "sha256": "16f7db61a2b0248723aa1f70d45e0e3fc32c371f38a7c7993796505a89e63c4a",
+        "model_optimizer_rng_scheduler_exact": true
+      },
+      "outputs": [
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank4_rep0"
+      ]
+    },
+    "cloud_vacant": {
+      "absent": true,
+      "files": 0,
+      "total": 0
+    },
+    "second_attempt_refused": true,
+    "proposed": {
+      "h800": 1,
+      "cpu": 8,
+      "memory_mib": 128000,
+      "elapsed_minutes": 20,
+      "cpu_core_minutes": 160,
+      "gpu_minutes": 20,
+      "storage_bytes": 67108864,
+      "attempts": [
+        0
+      ],
+      "replacement": false
+    },
+    "scope": "Candidate only. Separate actual SDK placement, frozen inputs, current native release, confirmed prior timing worker identity, fresh task-wide admission, budget registration and watcher required."
+  },
+  "sdk": {
+    "at": "2026-12-09T13:07:48.273504+00:00",
+    "canonical_plan_sha256": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "excluded_nodes": [
+      "gpu-h800-0157.host.platform.shaipower.com"
+    ],
+    "active_jobs": {
+      "exp-1209-210537-907710": {
+        "gpu": 1,
+        "nodes": [
+          "gpu-h800-0157.host.platform.shaipower.com"
+        ],
+        "phase": "Running"
+      }
+    },
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "decision": {
+    "plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+    "budget_sha256": "217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc",
+    "proceed_if_admitted": true,
+    "review": {
+      "model": "gemini-4-carbon-medium",
+      "timeout_seconds": 300,
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "verdict": null,
+      "resubmitted": false,
+      "prompt_sha256": "2ac270ae6dd69dc347c82c483a31933d46918fb78cbab87658ca21f8c3d09fda"
+    },
+    "review_statement": "AGY was asked once to review the rank-four scheduling decision; 300 s timeout, exit 124 and no report. The executor applied the standing user decision after independently checking each separate input, historical cost, resource cap, SDK serialization and candidate placement.",
+    "conditions": "Each budget admits only its named case, rank 4 strict attempt zero. The only possible concurrent owners are the exact placed TP rank-one quartet and the other isolated rank-four strict, with at most 3/8 including the new unit. Recheck admission under the native lock and bind the watcher before actual creation. Do not issue replacements."
+  },
+  "registration": {
+    "time": "2026-12-09T13:14:12.995517+00:00",
+    "plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+    "approval": "217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc",
+    "registry": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+    "registry_line": "    '217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict.json",
+    "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+    "locked_admission": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": []
+    }
+  },
+  "native_check": "expert_replicas d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599 ef31152d-9814-42ba-8e96-316a32fcf87d 60 15",
+  "rechecked_inputs": {
+    "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "case": "expert_replicas",
+    "rank": 4,
+    "configuration_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+    "configuration_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+    "training_arguments_matched": true,
+    "qualifier_code_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "1a8e3439bd77dea9f2c88675d331b95d2912d0d7f8df6b20a3076131cf6ed7b9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+    },
+    "fresh_inputs": true,
+    "cloud": {
+      "native_sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+      "rank_audit_sha256": "48e1da67bd08fe3f9f97bd8dfadb69c8d574dfb06c5158c48631ba00f6ce075c",
+      "snapshot": {
+        "rank": 4,
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank4.pt",
+        "bytes": 1398175139,
+        "mtime_ns": 1794926600307681751,
+        "sha256": "16f7db61a2b0248723aa1f70d45e0e3fc32c371f38a7c7993796505a89e63c4a",
+        "model_optimizer_rng_scheduler_exact": true
+      },
+      "steps": 15
+    },
+    "gpu_execution": false
+  },
+  "sources": "phase_m_qwen_expert_replicas_20261209_rank4_strict_readers.tar.gz",
+  "sources_sha256": "b2356c1f8c773000dbc20f07ce19a7557d788bcd887a00b650dc8c6fb9ea2ba7",
+  "formal_accuracy": false
+}
