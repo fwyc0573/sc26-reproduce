@@ -1,0 +1,855 @@
+{
+  "scope": "Original three rank-one repetition-zero backward_step outliers. Single-device stream intervals: sum of activity durations minus their time union is duplicate time from simultaneous execution. This is not a full-step elapsed model or evidence of a specific host or driver cause.",
+  "reader_sha256": "e164d816396d4d1a1318dff94f354eda7931c3b71f495b03578bdaeafe48dae8",
+  "original_detail_file": "phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_signatures.json.gz",
+  "original_detail_sha256": "f628356a39ddedcb558ca4c9bd5a1299ae0c9787d38b9c0122020bbbff50ae28",
+  "prior_operation_file_sha256": "76dea9e3218cbb08d4bb848b1568bb2f4a454262e3494330997d22070faa1512",
+  "samples": [
+    {
+      "mode": "on_nvtx",
+      "ordinal": 5,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.865149,
+          "summed_ms": 20.865149
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 636
+          },
+          "active_ms": 3.89466,
+          "summed_ms": 3.89466
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 596
+          },
+          "active_ms": 3.973716,
+          "summed_ms": 3.973716
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 556
+          },
+          "active_ms": 3.682357,
+          "summed_ms": 3.682357
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 524
+          },
+          "active_ms": 3.563267,
+          "summed_ms": 3.563267
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.841897,
+          "summed_ms": 20.841897
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 636
+          },
+          "active_ms": 3.053002,
+          "summed_ms": 3.053002
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 596
+          },
+          "active_ms": 2.865479,
+          "summed_ms": 2.865479
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 556
+          },
+          "active_ms": 2.676715,
+          "summed_ms": 2.676715
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 524
+          },
+          "active_ms": 2.622516,
+          "summed_ms": 2.622516
+        }
+      ],
+      "native_sum_ms": 35.979149,
+      "replay_sum_ms": 32.059609,
+      "native_overlap_ms": 6.192664999999998,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 29.786484,
+      "replay_active_ms": 32.059609,
+      "absolute_error_ms": 2.2731250000000003,
+      "relative_error_percent": 7.631397515732304,
+      "native_signatures": 332,
+      "replay_signatures": 332,
+      "different_call_count_signatures": 0
+    },
+    {
+      "mode": "on_nvtx",
+      "ordinal": 7,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.866426,
+          "summed_ms": 20.866426
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 604
+          },
+          "active_ms": 3.527147,
+          "summed_ms": 3.527147
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 552
+          },
+          "active_ms": 3.484161,
+          "summed_ms": 3.484161
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 512
+          },
+          "active_ms": 3.218207,
+          "summed_ms": 3.218207
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 472
+          },
+          "active_ms": 3.055452,
+          "summed_ms": 3.055452
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.849765,
+          "summed_ms": 20.849765
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 604
+          },
+          "active_ms": 2.89745,
+          "summed_ms": 2.89745
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 552
+          },
+          "active_ms": 2.649031,
+          "summed_ms": 2.649031
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 512
+          },
+          "active_ms": 2.481486,
+          "summed_ms": 2.481486
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 472
+          },
+          "active_ms": 2.37039,
+          "summed_ms": 2.37039
+        }
+      ],
+      "native_sum_ms": 34.151393,
+      "replay_sum_ms": 31.248122,
+      "native_overlap_ms": 4.574762999999997,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 29.57663,
+      "replay_active_ms": 31.248122,
+      "absolute_error_ms": 1.671491999999997,
+      "relative_error_percent": 5.651394361020837,
+      "native_signatures": 312,
+      "replay_signatures": 312,
+      "different_call_count_signatures": 0
+    },
+    {
+      "mode": "on_nvtx",
+      "ordinal": 13,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.850689,
+          "summed_ms": 20.850689
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 572
+          },
+          "active_ms": 3.495294,
+          "summed_ms": 3.495294
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 548
+          },
+          "active_ms": 3.71522,
+          "summed_ms": 3.71522
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 500
+          },
+          "active_ms": 3.372942,
+          "summed_ms": 3.372942
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 448
+          },
+          "active_ms": 3.121032,
+          "summed_ms": 3.121032
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.847839,
+          "summed_ms": 20.847839
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 572
+          },
+          "active_ms": 2.769151,
+          "summed_ms": 2.769151
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 548
+          },
+          "active_ms": 2.6308,
+          "summed_ms": 2.6308
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 500
+          },
+          "active_ms": 2.466126,
+          "summed_ms": 2.466126
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281499689549824,
+          "counts": {
+            "kernel": 448
+          },
+          "active_ms": 2.27322,
+          "summed_ms": 2.27322
+        }
+      ],
+      "native_sum_ms": 34.555177,
+      "replay_sum_ms": 30.987136,
+      "native_overlap_ms": 5.6807739999999995,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 28.874403,
+      "replay_active_ms": 30.987136,
+      "absolute_error_ms": 2.1127329999999986,
+      "relative_error_percent": 7.316975523268822,
+      "native_signatures": 324,
+      "replay_signatures": 324,
+      "different_call_count_signatures": 0
+    },
+    {
+      "mode": "nvtx",
+      "ordinal": 5,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.865149,
+          "summed_ms": 20.865149
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 636
+          },
+          "active_ms": 3.89466,
+          "summed_ms": 3.89466
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 596
+          },
+          "active_ms": 3.973716,
+          "summed_ms": 3.973716
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 556
+          },
+          "active_ms": 3.682357,
+          "summed_ms": 3.682357
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 524
+          },
+          "active_ms": 3.563267,
+          "summed_ms": 3.563267
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.872259,
+          "summed_ms": 20.872259
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 636
+          },
+          "active_ms": 3.052683,
+          "summed_ms": 3.052683
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 596
+          },
+          "active_ms": 2.853993,
+          "summed_ms": 2.853993
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 556
+          },
+          "active_ms": 2.683274,
+          "summed_ms": 2.683274
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 524
+          },
+          "active_ms": 2.599113,
+          "summed_ms": 2.599113
+        }
+      ],
+      "native_sum_ms": 35.979149,
+      "replay_sum_ms": 32.061322,
+      "native_overlap_ms": 6.192664999999998,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 29.786484,
+      "replay_active_ms": 32.061322,
+      "absolute_error_ms": 2.2748379999999955,
+      "relative_error_percent": 7.637148446255004,
+      "native_signatures": 332,
+      "replay_signatures": 332,
+      "different_call_count_signatures": 96
+    },
+    {
+      "mode": "nvtx",
+      "ordinal": 7,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.866426,
+          "summed_ms": 20.866426
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 604
+          },
+          "active_ms": 3.527147,
+          "summed_ms": 3.527147
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 552
+          },
+          "active_ms": 3.484161,
+          "summed_ms": 3.484161
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 512
+          },
+          "active_ms": 3.218207,
+          "summed_ms": 3.218207
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 472
+          },
+          "active_ms": 3.055452,
+          "summed_ms": 3.055452
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.885425,
+          "summed_ms": 20.885425
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 604
+          },
+          "active_ms": 2.894165,
+          "summed_ms": 2.894165
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 552
+          },
+          "active_ms": 2.64705,
+          "summed_ms": 2.64705
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 512
+          },
+          "active_ms": 2.481647,
+          "summed_ms": 2.481647
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 472
+          },
+          "active_ms": 2.349899,
+          "summed_ms": 2.349899
+        }
+      ],
+      "native_sum_ms": 34.151393,
+      "replay_sum_ms": 31.258186,
+      "native_overlap_ms": 4.574762999999997,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 29.57663,
+      "replay_active_ms": 31.258186,
+      "absolute_error_ms": 1.681555999999997,
+      "relative_error_percent": 5.685421226150501,
+      "native_signatures": 312,
+      "replay_signatures": 312,
+      "different_call_count_signatures": 90
+    },
+    {
+      "mode": "nvtx",
+      "ordinal": 13,
+      "native_streams": [
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 7,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.850689,
+          "summed_ms": 20.850689
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 173,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 572
+          },
+          "active_ms": 3.495294,
+          "summed_ms": 3.495294
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 174,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 548
+          },
+          "active_ms": 3.71522,
+          "summed_ms": 3.71522
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 175,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 500
+          },
+          "active_ms": 3.372942,
+          "summed_ms": 3.372942
+        },
+        {
+          "device": 1,
+          "uuid": "edadc341-4fd7-8605-30a7-889eb4b846a2",
+          "context": 1,
+          "stream": 176,
+          "pid": 281623538958336,
+          "counts": {
+            "kernel": 448
+          },
+          "active_ms": 3.121032,
+          "summed_ms": 3.121032
+        }
+      ],
+      "replay_streams": [
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 7,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 7520,
+            "memset": 48
+          },
+          "active_ms": 20.871406,
+          "summed_ms": 20.871406
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 157,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 572
+          },
+          "active_ms": 2.763571,
+          "summed_ms": 2.763571
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 158,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 548
+          },
+          "active_ms": 2.623629,
+          "summed_ms": 2.623629
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 159,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 500
+          },
+          "active_ms": 2.453638,
+          "summed_ms": 2.453638
+        },
+        {
+          "device": 0,
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "context": 1,
+          "stream": 160,
+          "pid": 281490042650624,
+          "counts": {
+            "kernel": 448
+          },
+          "active_ms": 2.253197,
+          "summed_ms": 2.253197
+        }
+      ],
+      "native_sum_ms": 34.555177,
+      "replay_sum_ms": 30.965441,
+      "native_overlap_ms": 5.6807739999999995,
+      "replay_overlap_ms": 0.0,
+      "native_active_ms": 28.874403,
+      "replay_active_ms": 30.965441,
+      "absolute_error_ms": 2.0910379999999975,
+      "relative_error_percent": 7.24183977067854,
+      "native_signatures": 324,
+      "replay_signatures": 324,
+      "different_call_count_signatures": 96
+    }
+  ]
+}

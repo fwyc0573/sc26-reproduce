@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Measured the missing cross-stream overlap in the three Expert backward outliers. |
 | 2026-12-09 | Located the three observed Expert backward discrepancies in the explicit backward compute operation. |
 | 2026-12-09 | Bound the original TP rank-one strict UID and verified its separate unregistered rep0 CPU plan. |
 | 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
@@ -170,3 +171,7 @@ Expert rank 1 rep0: on original ordinals 5, 7 and 13 of both fake profiles, the 
 | nvtx | 13 | 29.85415 | 31.94639 | 7.008% | +2.09104 | +0.00121 |
 
 CPU on the existing exports, Python 3.12.13: for `mode` in `native on_nvtx nvtx`, run `PYTHONPATH="$C/tests/integration/megatron_fidelity" TMPDIR=/data/ycfeng/tmp CUDA_VISIBLE_DEVICES= systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$R/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_reader.py" "$Q" "$mode"`. All three completed with exit 0. Reused the native PID reader (`$Q/expert-release/nvtx/native-rank-steps.py`, rank 1 and repetition 0) and both verified fake SQLite exports; all 30 input backward totals exactly reproduced the prior report. Per operation, recorded predicted and actual union time, signed and absolute differences, relative differences, and activity counts. Checked that the two operation contributions, corrected for overlap of their GPU intervals, reconstruct every signed phase difference within 1e-8 ms.
+
+Expert rank 1 rep0, ordinals 5, 7 and 13: native and both fake modes each used five CUDA streams in one process, context and device per profile. Each stream individually had no overlapping activity. Native simultaneous execution saved 6.192665 / 4.574763 / 5.680774 ms of backward_step active time versus the sum of its activities; both fake modes had zero overlap. Despite smaller sums of activity durations, both fake time unions were longer. Native and `on_nvtx` have equal kernel launch counts for every exact demangled-name, grid and block signature on all three ordinals. The `nvtx` control does not match every signature. This identifies a measured concurrency difference without identifying the API or hardware setting that caused it. [Streams and time accounting](phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_streams.json).
+
+CPU command: for `mode` in `native on_nvtx nvtx`, run `PYTHONPATH="$C/tests/integration/megatron_fidelity" TMPDIR=/data/ycfeng/tmp CUDA_VISIBLE_DEVICES= systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$R/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_stream_reader.py" "$Q" "$mode"`. All returned 0. Joined original activity row IDs, correlation IDs, timestamps, stream, device UUID, process and context. All six prior active-time differences reproduced within 1e-9 ms as the difference of summed durations minus the difference of overlap. Counts here are indexed by full demangled kernel name and six launch dimensions, not just the number of launches. [All names, launch shapes and times](phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_signatures.json.gz).
