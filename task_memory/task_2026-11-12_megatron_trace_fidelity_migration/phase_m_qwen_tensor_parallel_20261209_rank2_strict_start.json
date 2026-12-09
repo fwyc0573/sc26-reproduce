@@ -1,0 +1,96 @@
+{
+  "job": "exp-1209-220331-294415",
+  "uid": "79df6563-e741-4108-9ecb-abe9ff1d720b",
+  "canonical_plan": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+  "approval": "31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e",
+  "reservation_attempt": 0,
+  "admission": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 1,
+    "blockers": []
+  },
+  "task_gpu_limit": 8,
+  "first_bound": {
+    "at": "2026-12-09T14:03:31.549103+00:00",
+    "name": "exp-1209-220331-294415",
+    "uid": "79df6563-e741-4108-9ecb-abe9ff1d720b",
+    "phase": "Pending",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "first_observed_running": {
+    "at": "2026-12-09T14:03:56.957441+00:00",
+    "name": "exp-1209-220331-294415",
+    "uid": "79df6563-e741-4108-9ecb-abe9ff1d720b",
+    "phase": "Running",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1209-220331-294415-cfcd2084",
+        "uid": "72e8da2d-19d8-4362-bcc3-1698765e083c",
+        "node": "gpu-h800-0271.host.platform.shaipower.com",
+        "phase": "Running",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-09T14:03:42Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://599ec1a2708f8c23d59036db93854eadb6f4436347247d592f2650e105d24665",
+            "started": true
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "total": 0,
+      "files": 1,
+      "absent": false
+    }
+  },
+  "plan_file_sha256": "ffc31e7378acee4e6fa47ea471be7507f0c42b3774c21ece8b4186f3111db381",
+  "note": "Original Running observation, not terminal evidence."
+}

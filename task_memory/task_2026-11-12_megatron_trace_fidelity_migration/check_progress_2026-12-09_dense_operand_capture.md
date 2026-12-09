@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
 | 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Selected TP rank 2 from all 480 native measured steps and checked the original inputs. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-four strict elapsed-cap stop. |
@@ -63,7 +64,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | 两项 rank 4 strict 因预算停止（Expert 12/15，TP 10/15）；对应 rep0 未登记。480 个 native 测量步已核对，TP rank 2 strict 独立输入和锁内 0+1/8 已核实，首次预算已登记。 |
+| 09 non-overlap | TODO | 两项 rank 4 strict 因预算停止（Expert 12/15，TP 10/15）；对应 rep0 未登记。480 个 native 测量步已核对，TP rank 2 strict 独立输入和锁内 0+1/8 已核实，原 UID 已 Running，等待终态；rep0 已核实历史成本和 18 组预测。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -72,7 +73,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 rank 4 original stop 到 TP rank 2 strict 单次登记；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
+**检测窗口：** 从 rank 4 original stop 到 TP rank 2 strict 首次 Running 和 rep0 CPU 核对；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -96,7 +97,7 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 09：TP rank 2 strict 的预算、SDK 和准入通过；跟踪原 UID，成功后验证 15 步及三份原件。后续计时须独立准入，比较所有十步。
+1. 09：TP rank 2 strict 的预算、SDK 和准入通过；跟踪已绑定的原 UID，成功后验证 15 步及三份原件。后续计时须独立准入，比较所有十步。
 2. 10：需要新的、独立合格的设备证据；原预算不可复用。两项 rank 4、Dense 已耗预算保持关闭。
 
 ## 4. 最值得关注的 3 点
