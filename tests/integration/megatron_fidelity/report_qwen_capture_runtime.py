@@ -28,8 +28,8 @@ def runtime_family(name):
     return 'other_runtime'
 
 
-def completion_queries(labels, calls, thread, hi):
-    """Predict from NVTX boundaries, then compare against each original runtime burst."""
+def observe_completions(labels, calls, thread, hi):
+    """Read the CUDA query burst following each command without assuming its length."""
     starts = [a for a, _, _ in calls]
     commands = [(a, z, text) for a, z, tid, text in labels if thread == tid
                 and text.startswith('cmd_trace|') and '|phase=' not in text]
@@ -44,9 +44,6 @@ def completion_queries(labels, calls, thread, hi):
         markers = [a for a, z, _, text in labels if begin <= a and z <= end
                    and text == label + '|phase=comm']
         prefix_lengths = [bisect_right(replay_ends, marker) for marker in markers]
-        whole = len(replay_ends) + 1
-        repeated = sum(prefix_lengths)
-        predicted = 2 * (whole + len(markers) + repeated)
         gap = calls[bisect_left(starts, end):bisect_left(starts, following)]
         assert gap and gap[-1][1] <= following
         sync = next(i for i, (_, _, name) in enumerate(gap) if name == 'cudaDeviceSynchronize')
@@ -55,13 +52,22 @@ def completion_queries(labels, calls, thread, hi):
         while j < len(gap) and gap[j][2] == 'cudaEventQuery':
             j += 1
         observed = j - first
-        assert predicted == observed, (label, predicted, observed)
         result.append(dict(command=label, replay_intervals=len(replay_ends),
-                           marker_prefix_lengths=prefix_lengths, predicted_queries=predicted,
-                           observed_query_burst=observed, repeat_segment_queries=2 * repeated,
+                           marker_prefix_lengths=prefix_lengths,
+                           observed_query_burst=observed,
                            query_api_ns=sum(z - a for a, z, _ in gap[first:j]),
-                           first_to_last_query_ns=gap[j - 1][1] - gap[first][0]))
+                           first_to_last_query_ns=(gap[j - 1][1] - gap[first][0]) if observed else 0))
     return result
+
+
+def completion_queries(labels, calls, thread, hi):
+    commands = observe_completions(labels, calls, thread, hi)
+    for cmd in commands:
+        prefixes = cmd['marker_prefix_lengths']
+        cmd['repeat_segment_queries'] = 2 * sum(prefixes)
+        cmd['predicted_queries'] = 2 * (cmd['replay_intervals'] + 1 + len(prefixes) + sum(prefixes))
+        assert cmd['predicted_queries'] == cmd['observed_query_burst'], cmd['command']
+    return commands
 
 
 def profile(directory, case, mode):
@@ -74,6 +80,11 @@ def profile(directory, case, mode):
     assert sha256(db) == export['sqlite_sha256'] and sha256(directory / (mode + '.nsys-rep')) == original['sha256'] == export['profile_sha256']
     cmd_pins = {v for k, v in plan['source_sha256'].items() if k.endswith('/megatron/profiler/cmd.py')}
     assert len(cmd_pins) == 1
+    return dict(profile=original, sqlite_sha256=export['sqlite_sha256'], cmd_sha256=cmd_pins.pop(),
+                uid=case['current_uid'], **measure_profile(db, mode, case['comparisons']['current']['modes'][mode], completion_queries))
+
+
+def measure_profile(db, mode, samples, completion_reader):
     conn = sqlite3.connect(db.as_uri() + '?mode=ro&immutable=1', uri=True)
     ranges = conn.execute("SELECT start,end,globalTid,text FROM NVTX_EVENTS WHERE text LIKE 'dense_native_sample|rank=1|sample=%' ORDER BY start").fetchall()
     assert [int(r[3].split('=')[-1]) for r in ranges] == list(range(15))
@@ -81,7 +92,7 @@ def profile(directory, case, mode):
     thread, = {r[2] for r in ranges}
     api_names = dict(conn.execute('SELECT id,value FROM StringIds'))
     metrics = []
-    for step, (lo, hi, _, label) in zip(case['comparisons']['current']['modes'][mode], ranges[5:], strict=True):
+    for step, (lo, hi, _, label) in zip(samples, ranges[5:], strict=True):
         assert int(label.split('=')[-1]) == step['ordinal']
         counts, times = Counter(), Counter()
         spans = []
@@ -100,14 +111,13 @@ def profile(directory, case, mode):
                    outside_recorded_runtime_ns=outside)
         if mode == 'on_nvtx':
             labels = conn.execute("SELECT start,end,globalTid,text FROM NVTX_EVENTS WHERE start>=? AND end<=? AND (text LIKE 'cmd_trace|%' OR text='scaling_replay_io|rank=1') ORDER BY start", (lo, hi)).fetchall()
-            commands = completion_queries(labels, spans, thread, hi)
+            commands = completion_reader(labels, spans, thread, hi)
             assert sum(len(c['marker_prefix_lengths']) for c in commands) == sum(step['sub_operations'].values())
             row['completion'] = commands
         metrics.append(row)
     has_driver = bool(conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='CUPTI_ACTIVITY_KIND_DRIVER'").fetchone())
     conn.close()
-    return dict(profile=original, sqlite_sha256=export['sqlite_sha256'], cmd_sha256=cmd_pins.pop(),
-                uid=case['current_uid'], main_tid=thread, has_driver_table=has_driver, steps=metrics)
+    return dict(main_tid=thread, has_driver_table=has_driver, steps=metrics)
 
 
 def compare(directory, case):

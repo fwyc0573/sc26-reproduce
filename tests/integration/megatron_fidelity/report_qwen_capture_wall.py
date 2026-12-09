@@ -30,6 +30,8 @@ for key, request in json.load(sys.stdin).items():
     b = json.loads(raw); assert b['passed'] and b['execution_completed'] and b['recorded_steps'] == 15
     assert (b['case'], b['rank'], b['timing_mode'], b['warmup_steps']) == (request['case'], 1, request['mode'], 5)
     assert [s['ordinal'] for s in b['samples']] == list(range(15))
+    if 'entry' in request:
+        assert b['source_sha256'][request['entry']] == request['entry_sha256']
     samples = []
     for s in b['samples']:
         assert s['measured'] == (s['ordinal'] >= 5) and s['iteration'] == s['ordinal']

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
 | 2026-12-09 | Checked the first repaired TP native profile across eight ranks; no replay accuracy verdict. |
@@ -11237,3 +11238,7 @@ TP rank 1, measured ordinal 11: a 0.823546 ms within-compute overlap coexists wi
 The three original TP profile SHA-256s match terminal inventory. All 240 measured native rank/step pairs matched the 18 activity groups; 96 total/phase medians were independently reproduced. Each repetition had exactly 3,480 kernels and 1,040 copies outside explicit commands. Rank 1 total-compute medians were 53.767885, 52.548204 and 51.7085575 ms. Expert started at 23:55:33 HKT on gpu-h800-0165, with original attempt 0. Worker-visible hardware confirmation follows from the first window. [Native profile checks](phase_m_qwen_tensor_parallel_20261209_d1prefix_native_compute_check.json); [Expert original start](phase_m_qwen_expert_replicas_20261209_d1prefix_native_start.json).
 
 Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows, 24 reports, 360 total / 240 measured rank-steps; distributed medians 691.681769, 683.301354, 704.088699 ms. Three NVTX windows and terminal reference still required. On TP ordinal 11, the rank 1/5 early receive intervals had zero intersection with explicit compute on either GPU, including over the full associated kernels. No current replay measurement or formal accuracy verdict. [Measurements and commands](test_report_2026-12-10_d1_native_peer_and_expert.md).
+
+Ticket 09 — completed the D1 second-repair measurement and CPU readback on both original cases. The old coordinator failure came from reading the wrong qualification artifact. The corrected CPU reader bound both sources, preserved every ordinal, and independently reproduced both reports in the integration worktree. Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [test_report_2026-12-10_d1_native_peer_and_expert.md](test_report_2026-12-10_d1_native_peer_and_expert.md)
+
+The [AGY milestone review](phase_m_qwen_20261210_d1prefix_rank1_milestone_review.json) timed out after 300 s (124; no stdout). The local measurements and stopping decision stand on the recorded checks.

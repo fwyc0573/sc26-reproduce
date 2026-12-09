@@ -1,0 +1,252 @@
+{
+  "evidence": "phase_m_qwen_20261210_d1prefix_rank1_evidence.tar.gz",
+  "archive_sha256": "48afc287958948616cf5fce53e70564a21b03ec4f75936b6b5f22a6607fe16b3",
+  "files": {
+    "d1prefix-tp-rank1-strict/registered.json": "7615066b736ce55688f36f5ae0826fecabf3927ea0713864588237382a49dfbe",
+    "d1prefix-tp-rank1-strict/owner-result.json": "0a72ef9de551eaefeeb6390ba8a7f7ff124d5a575268edb67b502ddee709f0ce",
+    "d1prefix-tp-rank1-strict/verification.log": "5ee8f93f91d7ec51cac5f7e3a970b7994fce3fec9ffc2bd01979eb497bffc2ff",
+    "d1prefix-tp-rank1-strict/rank1-observed.jsonl": "fa62efa91d67411ac02c6298ce47161c91d784584f82acc23998f60f374a35b5",
+    "d1prefix-tp-rank1-strict/register.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-strict/rank1-watch.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-strict/rank1-owner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-strict/start.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-strict/verification.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/registered.json": "c5f0b9fc09d1012a84f652e2cf22dd0f13ed781ab46e24e9bf688589cadf1327",
+    "d1prefix-tp-rank1-rep0/owner-result.json": "bdf47414b89232c2415fda298bbeaad14516f8f35544167eed086547ba06e95f",
+    "d1prefix-tp-rank1-rep0/verification.log": "d43b6b5da8fb1ec1fc0e11a00365d238cbc7e906e09dd83b1b58091a2d940b8d",
+    "d1prefix-tp-rank1-rep0/rank1-observed.jsonl": "e2d0768a85877ef0495897b481e1c8f73fc869bdc9c884a597d016d193da15c9",
+    "d1prefix-tp-rank1-rep0/register.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/rank1-watch.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/rank1-owner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/start.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/verification.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/nvtx.analysis.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/on_nvtx.analysis.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-tp-rank1-rep0/nvtx.export.json": "7cd1f303f56a58be7386425699c4adbe79dbc3a8530b5872e10e449174ed2b32",
+    "d1prefix-tp-rank1-rep0/on_nvtx.export.json": "b3e6df844c10709fc3d4840bfb9a1b77d9966d13acd9b317c4089427522caa71",
+    "d1prefix-expert-rank1-strict/registered.json": "b77dc0f2209cc0f10d9b47d84722ea245bdf869d7c9003d463589e7cae5942b6",
+    "d1prefix-expert-rank1-strict/owner-result.json": "bcd5bb2dcbeb0c75e47ddd186279e6edc4ed0be31846185201916e15d02123bc",
+    "d1prefix-expert-rank1-strict/verification.log": "47965d60b26c28ab902aa294a423cab191c7d3f2e9a8b4952c104c78579ae957",
+    "d1prefix-expert-rank1-strict/rank1-observed.jsonl": "811bdc67d0219ae319009369565b9d00383791506ad553f291a0e13f7c1b9602",
+    "d1prefix-expert-rank1-strict/register.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-strict/rank1-owner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-strict/rank1-watch.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-strict/start.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-strict/verification.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/registered.json": "42f0e804e241126d2a69a5754bfdb016e3475f97d8ff56fd98ba45603395e736",
+    "d1prefix-expert-rank1-rep0/owner-result.json": "0e7221ab5312eb048353540108c9356f71e9ed075c1e9695dc7fc3a29ba5d9a3",
+    "d1prefix-expert-rank1-rep0/verification.log": "ccd1f720fe49f3106d1036247dcbab0eabab25c6c6f5f05ddca7ada212ed9cf9",
+    "d1prefix-expert-rank1-rep0/rank1-observed.jsonl": "b40df2a342d6a19570ac628378618facfffb5a237352c2d0868a86873fc4d187",
+    "d1prefix-expert-rank1-rep0/register.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/rank1-watch.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/rank1-owner.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/start.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/verification.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/nvtx.analysis.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/on_nvtx.analysis.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "d1prefix-expert-rank1-rep0/nvtx.export.json": "cbe40e0fc481bf67d6fcc763155b7b02af574c7b56be3d8c42ec6f1fe2b16ec1",
+    "d1prefix-expert-rank1-rep0/on_nvtx.export.json": "96a7f9fe3deb600fdd3105d11019331fe94822cb98f5b97e6567a89a6222d42a",
+    "tp-fake-rank2/consume-released-d1.py": "33837b9fe27cf299dc6472c4e84080c25c0437629843ac6e108bce34c66c52c3",
+    "tp-fake-rank2/d1-rank1-compute.py": "916330cb0e2f2902b8381ee0e5f0b7933952389d6b7ca4433ee87cfb59cb6e95",
+    "tp-fake-rank2/d1-rank1-visible-timing.py": "43aa86f511a8a9f181a14b3c8463870bce8b8213b3adc163081ce206f0949cbe",
+    "tp-fake-rank2/d1-visible-results.py": "c500008f264fc31e10796846ee63c05adc715952e6fcafff02bdfd6b8e3541f2",
+    "tp-fake-rank2/d1-rank1-visible-sequence.log": "fade5b80abbeae63daa53bbf6f842fc1b1664e9fdab516ab4565f654441de7f6",
+    "tp-fake-rank2/d1-rank1-visible-sequence.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "tp-fake-rank2/d1-visible-results.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "tp-fake-rank2/d1-rank1-visible-timing.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "tp-fake-rank2/d1-expert-backward.py": "cd42d432dac885c634c77348a2678753e946321884d70ea08d072a178b94030f",
+    "tp-fake-rank2/d1-expert-backward-on_nvtx.json": "206f09444d3785c6cfd96b2c6a51fca37b6696158c2bf7ea806437911c8e4a72",
+    "tp-fake-rank2/d1-expert-backward-nvtx.json": "2c01af92b2b4687b048a130b64169c490c3a9b5280c394948a5d73028f059556",
+    "tp-fake-rank2/archive-d1-rank1.py": "1598333ee488ae01fa47fdd26302b4b84c8f7aaedbee47db49a2bc53473187de",
+    "tp-fake-rank2/d1-native-visible-sequence.log": "4d7a8dfa5dfb719ec00b3d798bc75d8e0d38d8401abd99dec92af66d04afe5aa",
+    "tp-fake-rank2/d1-expert-visible-cpu.log": "098f931ab2bf4690c8e1e82c83cf125cd3409ee6283e62867ff93c2568a5514d"
+  },
+  "units": [
+    {
+      "case": "tensor_parallel",
+      "unit": "strict",
+      "registered": {
+        "at": "2026-12-09T16:30:50.886729+00:00",
+        "plan": "983a0cd515cc691ca5d0f7bf3adb2c0f7725dc3fcec5f57eafa3a6117d0d58c6",
+        "approval": "193280f3f0fe0338a63f280e466dae2597007164391298e12c78c39f3f718fab",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict.json",
+        "registry_line": "    '193280f3f0fe0338a63f280e466dae2597007164391298e12c78c39f3f718fab': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict.json',\n",
+        "native_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+        "strict_uid": null,
+        "locked_admission": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "blockers": [],
+          "excluded_nodes": []
+        }
+      },
+      "job": "exp-1210-003347-274690",
+      "uid": "33431001-1251-4091-b542-9ac5a3e0a6ee",
+      "node": "gpu-h800-0157.host.platform.shaipower.com",
+      "device": "GPU-9a6e3171-6a09-634a-89d6-72727b5def68",
+      "phase": "Succeeded",
+      "original_freeze_released": true,
+      "attempt": 0,
+      "owner_exit": 0,
+      "restarts": 0,
+      "exits": {
+        "register.exit": 0,
+        "rank1-watch.exit": 0,
+        "rank1-owner.exit": 0,
+        "start.exit": 0,
+        "verification.exit": 0
+      },
+      "container_seconds": 342.0,
+      "final_storage": {
+        "total": 43098856,
+        "files": 4,
+        "absent": false
+      },
+      "verified": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict_verified.json",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict"
+    },
+    {
+      "case": "tensor_parallel",
+      "unit": "rep0",
+      "registered": {
+        "at": "2026-12-09T16:41:38.379432+00:00",
+        "plan": "0e4bcb09e8de96738283aa97d6542ac4c389414d815372a47d1025344f1ca472",
+        "approval": "f21581277c8cccf10ff2bbdf8947e175249db0c2978b72edca7cbe53946e11fd",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0.json",
+        "registry_line": "    'f21581277c8cccf10ff2bbdf8947e175249db0c2978b72edca7cbe53946e11fd': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0.json',\n",
+        "native_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+        "strict_uid": "33431001-1251-4091-b542-9ac5a3e0a6ee",
+        "locked_admission": {
+          "known_active_task_gpu": 1,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 2,
+          "blockers": [],
+          "excluded_nodes": [
+            "gpu-h800-0235.host.platform.shaipower.com"
+          ]
+        }
+      },
+      "job": "exp-1210-004445-938540",
+      "uid": "822c3a41-ef6b-4ad4-8375-2bea7985e828",
+      "node": "gpu-h800-0271.host.platform.shaipower.com",
+      "device": "GPU-dca8a71d-1ba4-d5dd-3b29-b8c70da24d9d",
+      "phase": "Succeeded",
+      "original_freeze_released": true,
+      "attempt": 0,
+      "owner_exit": 0,
+      "restarts": 0,
+      "exits": {
+        "register.exit": 0,
+        "rank1-watch.exit": 0,
+        "rank1-owner.exit": 0,
+        "start.exit": 0,
+        "verification.exit": 0,
+        "nvtx.analysis.exit": 0,
+        "on_nvtx.analysis.exit": 0
+      },
+      "container_seconds": 545.0,
+      "final_storage": {
+        "total": 305728013,
+        "files": 18,
+        "absent": false
+      },
+      "verified": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0_verified.json",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0"
+    },
+    {
+      "case": "expert_replicas",
+      "unit": "strict",
+      "registered": {
+        "at": "2026-12-09T16:35:33.913682+00:00",
+        "plan": "0a268fb9bd0fb4f0182a46ed5a78f527e9c7c80794b28e51e9fafdd454625ae4",
+        "approval": "5b2fa4b738c032a21a0e9451f77efbe3530204c9179583025124fbec2c541f5d",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict.json",
+        "registry_line": "    '5b2fa4b738c032a21a0e9451f77efbe3530204c9179583025124fbec2c541f5d': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict.json',\n",
+        "native_uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+        "strict_uid": null,
+        "locked_admission": {
+          "known_active_task_gpu": 1,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 2,
+          "blockers": [],
+          "excluded_nodes": [
+            "gpu-h800-0157.host.platform.shaipower.com"
+          ]
+        }
+      },
+      "job": "exp-1210-003830-004324",
+      "uid": "8ee81a81-333c-4af3-ae2c-363a13d5ec89",
+      "node": "gpu-h800-0235.host.platform.shaipower.com",
+      "device": "GPU-36101ada-402a-a5b7-797a-daa608bc5ac7",
+      "phase": "Succeeded",
+      "original_freeze_released": true,
+      "attempt": 0,
+      "owner_exit": 0,
+      "restarts": 0,
+      "exits": {
+        "register.exit": 0,
+        "rank1-owner.exit": 0,
+        "rank1-watch.exit": 0,
+        "start.exit": 0,
+        "verification.exit": 0
+      },
+      "container_seconds": 343.0,
+      "final_storage": {
+        "total": 24163470,
+        "files": 4,
+        "absent": false
+      },
+      "verified": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict_verified.json",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict"
+    },
+    {
+      "case": "expert_replicas",
+      "unit": "rep0",
+      "registered": {
+        "at": "2026-12-09T16:46:30.660514+00:00",
+        "plan": "444e1bd673f26dfe7f157233d4dfcdb5415ed98de1fd88ffc206be4b80a922eb",
+        "approval": "2ec3d0fae4f5c456db43f33c74fab1069d66d1a88838451bc3e004c5113e3626",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0.json",
+        "registry_line": "    '2ec3d0fae4f5c456db43f33c74fab1069d66d1a88838451bc3e004c5113e3626': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0.json',\n",
+        "native_uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+        "strict_uid": "8ee81a81-333c-4af3-ae2c-363a13d5ec89",
+        "locked_admission": {
+          "known_active_task_gpu": 1,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 2,
+          "blockers": [],
+          "excluded_nodes": [
+            "gpu-h800-0271.host.platform.shaipower.com"
+          ]
+        }
+      },
+      "job": "exp-1210-004930-242546",
+      "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+      "node": "gpu-h800-0157.host.platform.shaipower.com",
+      "device": "GPU-9a6e3171-6a09-634a-89d6-72727b5def68",
+      "phase": "Succeeded",
+      "original_freeze_released": true,
+      "attempt": 0,
+      "owner_exit": 0,
+      "restarts": 0,
+      "exits": {
+        "register.exit": 0,
+        "rank1-watch.exit": 0,
+        "rank1-owner.exit": 0,
+        "start.exit": 0,
+        "verification.exit": 0,
+        "nvtx.analysis.exit": 0,
+        "on_nvtx.analysis.exit": 0
+      },
+      "container_seconds": 437.0,
+      "final_storage": {
+        "total": 186283770,
+        "files": 18,
+        "absent": false
+      },
+      "verified": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0_verified.json",
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
 | 2026-12-09 | Recorded 24 original TP off reports and four conditional rank-one preparations. |
 | 2026-12-09 | Bound TP native attempt 0 to its running UID and verified the first 8-rank window against the D1 source. |
@@ -1241,3 +1242,5 @@ TP rank 2 strict, attempt 0: at 2026-12-09T14:00:40.765795+00:00 the lock record
 **[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续` / `只允许agy-review参与关键重要决策和milestone的分析`. Applied to the four [D1 rank-one proposals](phase_m_qwen_20261209_d1prefix_rank1_readiness.json): one H800/codesign, 8 CPU, 128000 MiB apiece, attempt 0 only. Each strict: 20 minutes / 64 MiB; each rep0: 25 minutes / 512 MiB. Both fresh native references and locked admission must precede rank-one strict. Rep0 additionally needs that same case’s verified 15-step strict release. Four SDK preparations refused 8+1/8; zero rank-one registrations or submissions at this checkpoint. If overlapping, only the identified opposite case may use a separate node. No numerical waiver, retry or replacement.
 
 **2026-12-09 — execution under the standing comparable-budget decision.** The source-bound TP reference passed terminal and canonical readback. One Expert native allocation, plan `cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7`, budget `ff5391570befdbb18537871dd7018e9f1ae92345d76527d9f8cc0ca5cd80b8de`, was registered under locked 0+8/8: codesign, 8 H800, 64 CPU, 256000 MiB, 55 minutes from first Running, 8 GiB for the exclusive directory, attempt 0. Actual owner `exp-1209-235102-112100` / `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`. No replacement or extra GPU authorization. The original 5%/10% criteria remain unchanged. [Evidence](phase_m_qwen_expert_replicas_20261209_d1prefix_native_admission.json).
+
+**[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续`. The four previously registered single-card attempts are accounted for individually in [the actual registrations, budgets and terminal UIDs](phase_m_qwen_20261210_d1prefix_rank1_admissions.json). Both native releases preceded strict; each rep0 followed its own released strict. No further production source repair or replacement under D1; escalate the second round against the unchanged criteria (D1 above).

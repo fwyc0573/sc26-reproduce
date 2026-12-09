@@ -1,0 +1,51 @@
+{
+  "case": "expert_replicas",
+  "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+  "job": "exp-1209-235102-112100",
+  "plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+  "reader": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-native-consumer/tests/integration/megatron_fidelity/native_timing_reference.py",
+  "reader_sha256": "e12a22162440855195c1f9b2712f0f678b2440db5cd12833e002fd2215d85bcc",
+  "receipt_sha256": {
+    "plan": "ff737c0692a1d94700c49f6b3cc790f510139c7e71ba3e23aa8bd1d22d915b7f",
+    "submission": "6b6aa622e3f93355370f5e61fd7b7809cfdef0b65cfe2aefa52dad4b10a3766d",
+    "business": "2fadc385bbdbd9413e4cb07073d19496c571fdcc1e6a7638cee9d24ad25be910",
+    "verified": "00481630cbc8dda4fac809640d9a6dd52a9a833f9c3910809a5be08297f42921"
+  },
+  "reference": {
+    "native_timing_reference": {
+      "marker": "20261209d1prefix1native",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_plan_20261209d1prefix1native.json",
+      "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_submission_20261209d1prefix1native.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_business_20261209d1prefix1native.json",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_verified_20261209d1prefix1native.json"
+    },
+    "native_capture_sha256": {
+      "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+      "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+    },
+    "qualification_job_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+    "harness_source_drift": {
+      "qualification": {
+        "refrozen": [],
+        "unobserved": []
+      },
+      "readiness": {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/qwen_operand_archive.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/target_dense_timing_matrix.py"
+        ],
+        "unobserved": []
+      },
+      "native_timing_submission": {
+        "refrozen": [],
+        "unobserved": []
+      }
+    }
+  },
+  "formal_accuracy_passed": false
+}
