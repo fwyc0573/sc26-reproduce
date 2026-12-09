@@ -959,14 +959,14 @@ def released_native_reference(case, paths, native_marker=None):
             and verified["release_evidence"] == owner["source_release_evidence"]
             and verified["business_sha256"] == sha256(native["business"]),
             "Replay retry requires the released native timing reference")
-    capture_sources = require_current_capture_sources(owner["source_sha256"])
+    import qwen_operand_archive as archive
+    capture_sources = archive.native_timing_capture_sources(case, owner, TASK)
     paths.update(native.values())
     target, drift = require_current_execution_source_closure(
         owner["source_sha256"], {str(path): sha256(path) for path in paths},
         label="native timing reference")
     paths = sorted(paths)
     evidence = prerequisites(paths, case)
-    import qwen_operand_archive as archive
     if archive.registered(case):
         archive.require_matched_timing(case, receipts, evidence)
     evidence["harness_source_drift"]["native_timing_submission"] = drift

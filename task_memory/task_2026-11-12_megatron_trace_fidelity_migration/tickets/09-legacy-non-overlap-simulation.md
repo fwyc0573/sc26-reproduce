@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound native identity to the executed checkout and retained independent historical qualification pins. |
 | 2026-12-09 | Verified the final D1 prefix repair on CPU and found that native plans retain two different capture checkouts. |
 | 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
@@ -233,3 +234,5 @@ tensor_parallel rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ec
 Ticket 09 D1: independent NVTX predictions matched all 560 rank-one CMD completion bursts. Repeated segment reads account for 53,200 of 57,048 extra queries per measured TP step and 6,872 of 8,344 for Expert. No corrected hardware timing. [Original comparisons and falsifiable second-round hypothesis](../test_report_2026-12-09_rank1_capture_cost.md).
 
 Ticket 09: the final D1 source repair preserves all 560 command texts on fixed event inputs. Strict and timed rank-one plans prepared for both cases; no corrected device evidence. The two historical native owners and both new native previews fail the current capture reader; retain both provenance and runtime pins. No spend, replacement or third repair. [CPU and native refusal evidence](../test_report_2026-12-09_d1_prefix_repair.md).
+
+Ticket 09: both new six-window native plans pass capture identity on CPU; both released old owners and all ten altered plans were rejected. All six prospective plans now separate the canonical budget directory from the executing checkout. See the [reader/pricing evidence](../test_report_2026-12-09_d1_prefix_repair.md); no hardware result follows.
