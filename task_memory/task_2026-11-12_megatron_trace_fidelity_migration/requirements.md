@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered one source-specific Expert rank 1 four-mode repetition. |
 | 2026-12-09 | Registered one Expert rank 1 diagnostic after verified TP native release. |
 | 2026-12-09 | Registered the single Dense rank-zero fit after the original TP native release. |
 | 2026-12-09 | Bound the TP native measurement to the released CPU inputs and available eight GPUs. |
@@ -1176,3 +1177,9 @@ Original TP native reference `00c142c3-2a05-495f-877d-a90fdebfde47` released. Ap
 > 继续，类似的预算都批准
 
 Apply the standing comparable-budget decision to exact plan `3a4a17a48f5692fdba18e1fdce9f01a0c73d33c3c3fc7e135d62662b793f361b`, budget `7551976d20987f1ca3cfe0300a488534635c506320dd4839723b68788d06658c`, only rank 1 strict, attempt 0. Both original eight-GPU owners have released. Limit 1 H800/codesign, 8 CPU, 128000 MiB, 20 minutes after first Running and 64 MiB including the whole exclusive directory. No replacement or other rank. Run only with fresh locked admission and input identity checks. No numerical release.
+
+## [Original Request] Expert rank 1 four-mode diagnostic — 2026-12-09
+
+> 继续，类似的预算都批准
+
+One `rank1/rep0` on plan `c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607`, budget `57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb`, attempt 0 only. Original strict rank 1 and both native owners released. Limit one H800/codesign, 8 CPU, 128000 MiB, first observed Running +25 min, 25 GPU-min, 200 CPU-core-min and 512 MiB across the exclusive directory. Stop on elapsed/storage cap, lost tracking or wrong placement. No replacement or peer. This diagnostic cannot pass a formal accuracy gate.

@@ -1,0 +1,93 @@
+{
+  "proposal": {
+    "plan": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+    "strict_uid": "cb4140f9-bc13-4d64-b021-0b5f5f877163",
+    "strict_verification_sha256": "6d51b52297db314531b95d07cbdcd2fb8749592341a3231b8f024dfd00e40ca2",
+    "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+    "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+    "source_count": 1846,
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "budget_sha256": "57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb",
+    "attempt": 0,
+    "gpu_minutes": 25,
+    "cpu_minutes": 200,
+    "max_bytes": 536870912,
+    "sdk": {
+      "at": "2026-12-09T04:53:24.168878+00:00",
+      "canonical_plan_sha256": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+      "accounting": {
+        "known_active_task_gpu": 0,
+        "requested_gpu": 1,
+        "aggregate_task_gpu": 1,
+        "blockers": []
+      },
+      "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+      "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "cloud_mount": true,
+      "group": "codesign",
+      "pull_code": false,
+      "preemptible": false,
+      "task_specs": [
+        "default"
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "positive_tags": [
+        "H800"
+      ],
+      "plan_in_worker_command": true,
+      "job_created": false
+    },
+    "matched_history": [
+      {
+        "repetition": 0,
+        "wall_seconds": 579.891353,
+        "logical_bytes": 188663808
+      },
+      {
+        "repetition": 1,
+        "wall_seconds": 568.101083,
+        "logical_bytes": 188770093
+      },
+      {
+        "repetition": 2,
+        "wall_seconds": 571.377675,
+        "logical_bytes": 188752016
+      }
+    ],
+    "history_sha256": "799b7d6626ede26d6d79cefa644499e36f6bc1e427f442dbf5becda5463f9f8e",
+    "reason": "The stop limits leave 920 s over the slowest historical quartet and room for both profiles during export. Retained bytes are not a peak or a prediction; neither cap guarantees completion."
+  },
+  "registration": {
+    "time": "2026-12-09T04:58:54.583438+00:00",
+    "plan": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+    "approval": "57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb",
+    "registry_line": "    '57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0.json",
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    }
+  },
+  "review_procedure": "One joint milestone/decision review, 300 s; exit 124, empty stdout, stderr error: interrupted. No verdict, no resubmit.",
+  "review_prompt_sha256": "690bb1040ef74cb215c0c70d38871d4d367eb32ef5ba03e86aaaf9fe591a47d7",
+  "native_history_readback": "Both live RJobs Succeeded with original UIDs. Shas of original receipts and terminal replica snapshots verified. The old Expert native replica endpoint returned HTTP 404; it was not claimed to be a new live replica observation. The strict diagnostic also passed the complete production release reader.",
+  "formal_accuracy": false
+}
