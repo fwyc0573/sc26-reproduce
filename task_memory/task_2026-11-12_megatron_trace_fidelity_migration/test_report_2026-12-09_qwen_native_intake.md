@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
@@ -278,3 +279,5 @@ Expert rank 1 rep0: in native steps 5, 7, 13, the union of intervals from a matc
 | 5 | 2066 | 139.717 | 123.604 | 88.47% | 93.19% |
 | 7 | 1886 | 335.564 | 318.592 | 94.94% | 98.33% |
 | 13 | 1796 | 241.329 | 220.911 | 91.54% | 94.69% |
+
+expert_replicas rank 4 strict `exp-1209-212131-651830` / `82ee17ab-1da8-4291-a08d-90f62ab4ed4d` stopped at the approved 20-minute Running cap on `gpu-h800-0271.host.platform.shaipower.com`. The original command log contains 12/15 completed iterations. Matched-prefix iteration medians (current vs historical): 94.685 s vs 41.757 s. The final original directory contained 2 files / 9,716,752 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-four timing admission. [Original stop, artifacts and iteration timings](phase_m_qwen_expert_replicas_20261209_rank4_strict_stop.json). Commands: `bash "$Q/expert-release/env.bash" "$Q/rank4-inputs/collect-strict-stop.py" expert_replicas` (personal StepMind Python 3.10.6); `python3 -B "$Q/rank4-inputs/strict-log-steps.py" expert_replicas` (read-only). The same UID, attempt, replica, creator and plan were checked independently. History is the historical origin from this rank, not a current business success or an upper bound. FAIL for complete state replay and 15-step verification. First watcher Running `2026-12-09T13:21:46.006515+00:00`; terminal sample `2026-12-09T13:42:04.270257+00:00`.

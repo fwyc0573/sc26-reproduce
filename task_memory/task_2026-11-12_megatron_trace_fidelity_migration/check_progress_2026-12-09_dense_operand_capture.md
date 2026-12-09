@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
@@ -59,7 +60,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 |
+| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 expert_replicas rank 4 strict 在 20 分钟上限停止，仅完成 12/15 步，不能放行 rep0。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -93,7 +94,7 @@
 
 **接下去的路线：**
 1. 09：余下 fake 输入按 case、rank、重复逐一核实；未执行的 strict 回放不算成功。正式比较需要所有 rank 和三次重复。
-2. 并行：TP rank 1 strict 已核验；rep0 的 14 份原件已独立核验；保留逐步误差与其他 rank 的缺口；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每份仍须等待本 case 的 strict 原件和独立预算。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
+2. 并行：TP rank 1 strict 已核验；rep0 的 14 份原件已独立核验；保留逐步误差与其他 rank 的缺口；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每项须有本 case 完整 strict 原件和独立预算；已耗原预算不能补提。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
 
 ## 4. 最值得关注的 3 点
 

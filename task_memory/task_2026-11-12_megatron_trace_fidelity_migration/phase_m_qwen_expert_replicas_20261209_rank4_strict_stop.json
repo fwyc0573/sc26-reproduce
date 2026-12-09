@@ -1,0 +1,245 @@
+{
+  "at": "2026-12-09T13:42:12.802377+00:00",
+  "case": "expert_replicas",
+  "rank": 4,
+  "unit": "strict",
+  "job": "exp-1209-212131-651830",
+  "uid": "82ee17ab-1da8-4291-a08d-90f62ab4ed4d",
+  "creator": "i-fengyicheng",
+  "phase": "Stopped",
+  "replica_uid": "e650d0c1-08f1-4324-9ffb-e8587991ab5a",
+  "replica_phase": "Stopped",
+  "node": "gpu-h800-0271.host.platform.shaipower.com",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "container": {
+    "running": {
+      "startedAt": "2026-12-09T13:21:34Z"
+    }
+  },
+  "restarts": 0,
+  "max_elapsed_minutes": 20,
+  "budget": "217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc",
+  "attempt": 0,
+  "plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+  "freeze_released": false,
+  "owner_exit": 0,
+  "host_exit": 1,
+  "first_observed_running": "2026-12-09T13:21:46.006515+00:00",
+  "terminal_sample": "2026-12-09T13:42:04.270257+00:00",
+  "watcher_signals": [
+    {
+      "at": "2026-12-09T13:41:46.952685+00:00",
+      "phase": "Running",
+      "signals": [
+        "approved elapsed cap since first observed Running"
+      ],
+      "stop_exit": 0,
+      "stop_withheld": null
+    },
+    {
+      "at": "2026-12-09T13:42:04.270257+00:00",
+      "phase": "Stopped",
+      "signals": [
+        "approved elapsed cap since first observed Running"
+      ],
+      "stop_exit": null,
+      "stop_withheld": null
+    }
+  ],
+  "original_budget_watchdog": {
+    "max_elapsed_minutes": 20,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "running_observed_at": "2026-12-09T13:21:41.876332+00:00",
+    "stop_requested": true,
+    "stop_exit_code": 0,
+    "stop_reason": "approved staged budget 217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc elapsed cap 20 minutes exceeded",
+    "observed_running_seconds_upper_bound": 1216.6554817883298,
+    "gpu_seconds_upper_bound": 1216.6554817883298,
+    "cpu_core_seconds_upper_bound": 9733.243854306638,
+    "owner_exit_code": 0
+  },
+  "watcher_digest": "6faef527bcc82c9c3ec7227d2ba348a0a666f5af36f1d1e1258222d75f8080ad",
+  "log_steps": {
+    "case": "expert_replicas",
+    "rank": 4,
+    "job": "exp-1209-212131-651830",
+    "uid": "82ee17ab-1da8-4291-a08d-90f62ab4ed4d",
+    "history_job": "exp-1118-194322-741941",
+    "history_container_s": 665.0,
+    "current": {
+      "iterations": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 116530.0
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 98452.3
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 94394.4
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 94885.2
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 117547.2
+        },
+        {
+          "iteration": 6,
+          "elapsed_ms": 110581.2
+        },
+        {
+          "iteration": 7,
+          "elapsed_ms": 97213.7
+        },
+        {
+          "iteration": 8,
+          "elapsed_ms": 79542.8
+        },
+        {
+          "iteration": 9,
+          "elapsed_ms": 94485.3
+        },
+        {
+          "iteration": 10,
+          "elapsed_ms": 80479.6
+        },
+        {
+          "iteration": 11,
+          "elapsed_ms": 84346.6
+        },
+        {
+          "iteration": 12,
+          "elapsed_ms": 93510.7
+        }
+      ],
+      "command_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict/capture/strict.log",
+      "command_log_sha256": "1e73fd8187a5f4e5ddbfb8855d3fe9db1d4f347e1bf9d28fe22f8ca5dc8d0840",
+      "command_log_bytes": 28902,
+      "files": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict/capture/strict.log": 28902,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict/capture/samples/parallel_ready.json": 9687850
+      },
+      "native_exceptions": [],
+      "business_present": false,
+      "audit_present": false
+    },
+    "historical": {
+      "iterations": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 53894.1
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 45259.4
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 41670.2
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 40896.8
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 41999.1
+        },
+        {
+          "iteration": 6,
+          "elapsed_ms": 40876.5
+        },
+        {
+          "iteration": 7,
+          "elapsed_ms": 40545.1
+        },
+        {
+          "iteration": 8,
+          "elapsed_ms": 40058.1
+        },
+        {
+          "iteration": 9,
+          "elapsed_ms": 41339.8
+        },
+        {
+          "iteration": 10,
+          "elapsed_ms": 42010.7
+        },
+        {
+          "iteration": 11,
+          "elapsed_ms": 46098.5
+        },
+        {
+          "iteration": 12,
+          "elapsed_ms": 41844.7
+        },
+        {
+          "iteration": 13,
+          "elapsed_ms": 41525.5
+        },
+        {
+          "iteration": 14,
+          "elapsed_ms": 42862.2
+        },
+        {
+          "iteration": 15,
+          "elapsed_ms": 41496.6
+        }
+      ],
+      "command_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/fake.log",
+      "command_log_sha256": "8bc721da8d0be2802ea6e2509518ee64bf6a2b7901d729b7a2c984f53fe6ae7c",
+      "command_log_bytes": 30023,
+      "files": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/business.json": 1420,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/fake.log": 30023,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/rank4/business.json": 1928509,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/rank4/parallel_ready.json": 9687850,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/rank4/audit/rank4.json": 12599419
+      },
+      "native_exceptions": [],
+      "business_present": false,
+      "audit_present": false
+    }
+  },
+  "max_observed_bytes": 9716752,
+  "final_observed_bytes": 9716752,
+  "final_files": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict/capture/strict.log": 28902,
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict/capture/samples/parallel_ready.json": 9687850
+  },
+  "raw_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict_submission.json",
+  "raw_sha256": "b03fae0512dd0a538df36c31e4c74d1cc3722d0a31f6dcdd1eabf0078be3e7c0",
+  "next_timing_receipt": false,
+  "next_timing_budget_registered": false,
+  "source_hashes_unchanged": true,
+  "release_error": {
+    "type": "ValueError",
+    "message": "Owner job did not succeed; source freeze remains unreleased"
+  },
+  "local_outputs": {
+    "plan_path": true,
+    "receipt_path": true,
+    "local_report": true,
+    "observation_path": true,
+    "validation_summary": false
+  },
+  "sdk_python": "3.10.6",
+  "strict_verified": false,
+  "formal_accuracy": false,
+  "watch": "phase_m_qwen_expert_replicas_20261209_rank4_strict_watch.jsonl",
+  "reader_bundle": "phase_m_qwen_expert_replicas_20261209_rank4_strict_stop_readers.json",
+  "reader_bundle_sha256": "8d129ece142aadb71f82e35282eb46e51558c828e76892a7cac7a99df8e5d27f",
+  "retained_local_files": {
+    "phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict_plan.json": "345d3c10eaa936b9142ca671e1a74a7c50c594c13c690c9562f6cde5d5adf7f0",
+    "phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict_submission.json": "b03fae0512dd0a538df36c31e4c74d1cc3722d0a31f6dcdd1eabf0078be3e7c0",
+    "phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict_business.json": "967deab6965ffd47801028593c181aeaee43bbf0e2666d1a7b4192c8072524a4",
+    "phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict_observations.jsonl": "60b3b728bd3b9817278d8e90e167b6e6ff7c1596e4665b466570007c3a853d26"
+  }
+}
