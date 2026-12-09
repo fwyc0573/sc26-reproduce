@@ -1,0 +1,153 @@
+{
+  "reader": "phase_m_qwen_nonoverlap_20261209_rank4_inputs_reader.py",
+  "reader_sha256": "f92f79aed50f54722f34f6c5466776c99e09e9e13621a01cbd5ccd1716d645e8",
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "rank": 4,
+      "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+      "historical_job": "exp-1118-194322-741941",
+      "strict_plan_sha256": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+      "rep0_plan_sha256": "76277f12819bd8265a6a2ed9c078a551e4fb6ae6561bf831c2a0fb4cbff900b3",
+      "forecast": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "source_count": 1846,
+      "coverage": {
+        "rank": 4,
+        "exact_moe_steps": 15,
+        "moe_layer_microbatches": 720,
+        "parallel_boundaries": 5040,
+        "parallel_kind_counts": {
+          "all_gather": 720,
+          "all_to_all": 4320
+        },
+        "pipeline_receives": 120
+      },
+      "historical_strict_window": {
+        "logical_rank": 4,
+        "execution_completed": true,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "checked_inputs": {
+        "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_strict_fake_20261118p_rank4/rank4/business.json",
+        "business_sha": "f7d6e26d9d25ef411e9bf4de6b96fc8270b62e806762e9597375efe5b1f35e15",
+        "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/rank4.json",
+        "audit_sha": "48e1da67bd08fe3f9f97bd8dfadb69c8d574dfb06c5158c48631ba00f6ce075c",
+        "snapshot": {
+          "rank": 4,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank4.pt",
+          "bytes": 1398175139,
+          "mtime_ns": 1794926600307681751,
+          "sha256": "16f7db61a2b0248723aa1f70d45e0e3fc32c371f38a7c7993796505a89e63c4a",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "outputs": [
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank4_strict",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank4_rep0"
+        ]
+      },
+      "source_record": "target_qwen_expert_strict_verified_20261118s.json",
+      "source_record_sha256": "170ad88c7789952dc4646f25494c54d4b6f3c849d82746669687c0ad382be45e",
+      "exclusive_directories_absent": true,
+      "staged_budgets_rejected": [
+        "rank4/strict",
+        "rank4/rep0"
+      ],
+      "current_strict_or_timing_executed": false
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 4,
+      "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "historical_job": "exp-1118-233018-756372",
+      "strict_plan_sha256": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+      "rep0_plan_sha256": "58f3303a074222f6c2979270fa8fd4125350793471d7fbfe4dc4f70f768378db",
+      "forecast": {
+        "kernel": 25,
+        "memcpy": 9
+      },
+      "source_count": 1845,
+      "coverage": {
+        "rank": 4,
+        "exact_moe_steps": 15,
+        "moe_layer_microbatches": 720,
+        "parallel_boundaries": 13695,
+        "parallel_kind_counts": {
+          "all_gather": 5280,
+          "reduce_scatter": 3720,
+          "all_to_all": 4320,
+          "all_reduce": 375
+        },
+        "pipeline_receives": 120
+      },
+      "historical_strict_window": {
+        "logical_rank": 4,
+        "execution_completed": true,
+        "steps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "checked_inputs": {
+        "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank4/rank4/business.json",
+        "business_sha": "57b7c09ade44cc689b1f57648ee234a996888831ebe5355048b7c7921eda48d4",
+        "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/rank4.json",
+        "audit_sha": "155dc7e043b9deb7c00cca4095d31ff5864c2a2d5781a483979c35cb11ad5888",
+        "snapshot": {
+          "rank": 4,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank4.pt",
+          "bytes": 699823523,
+          "mtime_ns": 1795003310057196549,
+          "sha256": "e60bd9ddf05785513ddbf309828730daa933b64da9b9f3a4019ab34232ca52ef",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "outputs": [
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank4_strict",
+          "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank4_rep0"
+        ]
+      },
+      "source_record": "target_qwen_tp_strict_verified_20261118ap.json",
+      "source_record_sha256": "95d25866dc0735695c5dcc1e26b9745bbba5441fb789dd5770801faebfd8a0de",
+      "exclusive_directories_absent": true,
+      "staged_budgets_rejected": [
+        "rank4/strict",
+        "rank4/rep0"
+      ],
+      "current_strict_or_timing_executed": false
+    }
+  ],
+  "scope": "Actual CPU checks of rank four of each non-overlap case. The current qualification and historical strict business agree; no current rank-four strict or timing result or registered budget."
+}
