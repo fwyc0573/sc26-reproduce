@@ -1,0 +1,152 @@
+{
+  "case": "tensor_parallel",
+  "rank": 2,
+  "unit": "strict",
+  "registration": {
+    "time": "2026-12-09T14:00:40.765795+00:00",
+    "plan": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+    "approval": "31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e",
+    "registry": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+    "registry_line": "    '31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict.json",
+    "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    }
+  },
+  "sdk": {
+    "at": "2026-12-09T13:58:11.275927+00:00",
+    "canonical_plan_sha256": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "excluded_nodes": [],
+    "active_jobs": {},
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "decision": {
+    "time": "2026-12-09T13:59:19.143929+00:00",
+    "plan": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+    "budget_sha256": "31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e",
+    "strict_only": true,
+    "rank": 2,
+    "attempt": 0,
+    "rep0_admitted": false,
+    "proceed_if_admitted": true,
+    "review_scope": "D1 sampling decision; no operational diagnosis",
+    "review_exit": 124,
+    "review_verdict": null,
+    "reason": "Only stage-zero rank with low-total-overlap ordinals in TP rep0. Compare all ten ordinals if later released. Use own history and matched current stage-zero rank-one measurements for the unchanged hard spending limit, not a timing guarantee. Fresh locked idle-only admission required."
+  },
+  "pricing": {
+    "case": "tensor_parallel",
+    "rank": 2,
+    "plan": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+    "budget_sha256": "31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "cloud_vacant": {
+      "absent": true,
+      "files": 0,
+      "total": 0
+    },
+    "historical_same_rank": {
+      "rank": 2,
+      "job": "exp-1118-233039-345424",
+      "uid": "33f8db0e-4e4d-4175-bf5a-0c7b58e90a3a",
+      "container_seconds": 602.0,
+      "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2",
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_strict_fake_submission_newcapture20261118aj_rank2.json",
+      "receipt_sha256": "28d36d06f4a91d7c928b6b85c950f35c3e57cd9d1cd0acccee5dd4a66779f37e",
+      "retained_bytes": 43106901,
+      "files": 5
+    },
+    "matching_stage_zero_current_rank1": {
+      "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+      "coverage": {
+        "rank": 1,
+        "exact_moe_steps": 15,
+        "moe_layer_microbatches": 720,
+        "parallel_boundaries": 13215,
+        "parallel_kind_counts": {
+          "reduce_scatter": 3720,
+          "all_gather": 5160,
+          "all_to_all": 4320,
+          "all_reduce": 15
+        },
+        "pipeline_receives": 120
+      },
+      "container_seconds": 863.0,
+      "original_clock_interval_seconds": 865.0292191328481
+    },
+    "stopped_stage_one": "Current rank 4 reached its cap. Neither population is an upper bound on rank 2. Full-case numerical pass is unavailable.",
+    "resources": {
+      "max_cloud_bytes": 67108864,
+      "max_running_minutes": 20
+    }
+  },
+  "replay_inputs": {
+    "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "case": "tensor_parallel",
+    "rank": 2,
+    "configuration_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+    "configuration_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+    "training_arguments_matched": true,
+    "qualifier_code_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "1a8e3439bd77dea9f2c88675d331b95d2912d0d7f8df6b20a3076131cf6ed7b9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+    },
+    "fresh_inputs": true,
+    "cloud": {
+      "native_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+      "rank_audit_sha256": "4463c3180ec6d3d83f1c0f4f31dbf76f68ac9c3334d43bb32951ad99c5391c73",
+      "snapshot": {
+        "rank": 2,
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank2.pt",
+        "bytes": 699816553,
+        "mtime_ns": 1795003310021375094,
+        "sha256": "df46a1eee1aaabf2623b4b0050b4b6121f78ae9aa84f951b043a924450cd6256",
+        "model_optimizer_rng_scheduler_exact": true
+      },
+      "steps": 15
+    },
+    "gpu_execution": false
+  },
+  "source_archive": "phase_m_qwen_tensor_parallel_20261209_rank2_strict_admission_sources.tar.gz",
+  "source_archive_sha256": "663603e12329da739d16666652069c1246771201e959c18ea4289f5f630cedbb",
+  "scope": "Admission only. The native UID in the registration is the native timing prerequisite, not this strict worker. The CPU qualification has its own UID."
+}

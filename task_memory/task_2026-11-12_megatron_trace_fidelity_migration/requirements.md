@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Registered the single tensor_parallel rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Registered the single expert_replicas rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Registered only TP rank 1 rep0, after verified strict state and fresh locked admission. |
@@ -1225,3 +1226,9 @@ expert_replicas rank 4 strict only, canonical plan `d9c8cb5621b200c5e8a2dec2d630
 > 继续，类似的预算都批准
 
 tensor_parallel rank 4 strict only, canonical plan `d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e`, budget `10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4`. Historical original container 565 s and 43,331,151 retained bytes. Rechecked released original native UID `00c142c3-2a05-495f-877d-a90fdebfde47`, rank business, audit and snapshot metadata. Locked admission: 1 active + 1 requested of 8, no blockers. One H800/codesign, 8 CPU, 128000 MiB, 20 running minutes (20 GPU-min, 160 CPU-core-min), 64 MiB exclusive directory, attempt 0 only and no replacement. Only the identified TP rank 1 rep0 or the other reviewed rank-four strict may run in parallel on distinct nodes. AGY was asked once to review the rank-four scheduling decision; 300 s timeout, exit 124 and no report. The executor applied the standing user decision after independently checking each separate input, historical cost, resource cap, SDK serialization and candidate placement. [Evidence](phase_m_qwen_tensor_parallel_20261209_rank4_strict_admission.json).
+
+## [Original Request] TP rank-two strict replay — 2026-12-09
+
+> 继续，类似的预算都批准
+
+TP rank 2 strict, attempt 0: at 2026-12-09T14:00:40.765795+00:00 the lock recorded 0 active + 1 requested of 8, no blockers. Plan `75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc`, budget `31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e`. One H800/codesign, 8 CPU, 128000 MiB, 20 minutes from first observed Running and 64 MiB. CPU qualification `3bdc35c2-1500-45de-8394-08069be74fce` and native timing owner `00c142c3-2a05-495f-877d-a90fdebfde47` are separate prerequisites. No peer, replacement or rep0 is admitted. [Admission evidence](phase_m_qwen_tensor_parallel_20261209_rank2_strict_admission.json).

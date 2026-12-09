@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Selected TP rank 2 from all 480 native measured steps and checked the original inputs. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
@@ -215,3 +216,5 @@ tensor_parallel rank 4 strict `exp-1209-212612-329671` / `5a7e602c-f28c-49e3-97c
 Ticket 09, D1 sample coverage: all 480 native ordinals were retained (two cases × eight ranks × three repetitions × ten steps). Native total-compute activity sum minus active union was strictly below 1 ms on 24/120 Expert and 9/120 TP stage-zero steps. Only TP rank 2 contains such steps in rep0: ordinals 8 (0.987035 ms) and 9 (0.284385 ms). No TP stage-zero rank/repetition has a median overlap below 1 ms. Expert rank 1 rep0 has one such step (8, 0.734434 ms); all four compute comparisons on that step are within 5% in both replay modes. These are per-ordinal diagnostics, not formal median cells or proof of no peer wait. [phase_m_qwen_nonoverlap_20261209_native_overlap_coverage.json](../phase_m_qwen_nonoverlap_20261209_native_overlap_coverage.json).
 
 Both original rank-four strict attempts are spent (Expert 12/15, TP 10/15); neither rank-four rep0 was priced, reviewed, registered or started by the stopped pair coordinator. CPU-only forecast and admission fixtures remain distinct. The next independent TP rank-two strict input matches its historical business and qualified native audit on 15 ordinals, 720 MoE records, 13,215 parallel operations and 120 receives. The historical same-rank container used 602 s; current-source stage-zero rank 1 used 863 s with identical counts. Stage-one elapsed-cap stops demonstrate why history is not an upper bound. No replacement or automatic rank-two rep0. [phase_m_qwen_tensor_parallel_20261209_rank2_strict_inputs.json](../phase_m_qwen_tensor_parallel_20261209_rank2_strict_inputs.json).
+
+09: track the one registered TP rank 2 strict attempt. Verify terminal identity, all 15 steps and three original files before considering a separate quartet budget. Preserve all ten ordinals in any subsequent timing comparison. [Admission evidence](../phase_m_qwen_tensor_parallel_20261209_rank2_strict_admission.json).
