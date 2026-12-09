@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
 | 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
 | 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Selected TP rank 2 from all 480 native measured steps and checked the original inputs. |
@@ -11199,3 +11200,5 @@ Both original rank-four strict attempts are spent (Expert 12/15, TP 10/15); neit
 TP rank 2 strict, attempt 0: at 2026-12-09T14:00:40.765795+00:00 the lock recorded 0 active + 1 requested of 8, no blockers. Plan `75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc`, budget `31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e`. One H800/codesign, 8 CPU, 128000 MiB, 20 minutes from first observed Running and 64 MiB. CPU qualification `3bdc35c2-1500-45de-8394-08069be74fce` and native timing owner `00c142c3-2a05-495f-877d-a90fdebfde47` are separate prerequisites. No peer, replacement or rep0 is admitted. [Admission evidence](phase_m_qwen_tensor_parallel_20261209_rank2_strict_admission.json).
 
 Original TP rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-abe9ff1d720b` was Running at 2026-12-09T14:03:56.957441+00:00 on `gpu-h800-0271.host.platform.shaipower.com`. The actual owner reservation matches attempt 0 and 0+1/8. Separately, the rank 2 rep0 forecast covers 18 groups on every ordinal 5–14: 62 kernels and 17 memory copies per profiled step outside explicit commands. Historical rep0 four-command span 638.686510 s, 322,649,073 retained bytes. No rep0 allocation or measurement. [Strict owner](phase_m_qwen_tensor_parallel_20261209_rank2_strict_start.json); [rep0 sources and cost](phase_m_qwen_tensor_parallel_20261209_rank2_rep0_cpu.json).
+
+At native TP rank 2, rep0, ordinal 8 had 0.987035 ms of overlap among compute activities and 0.038592 ms with a same-process NCCL kernel on the same GPU. Ordinal 9 had 0.284385 ms and zero, respectively. The latter measure intersects the union of explicit compute intervals with the union of local kernel intervals whose Nsight short name starts with `nccl`. It does not measure remote readiness, blocked time outside compute or fake accuracy. All ten ordinals and their native identities are retained. [All ten measurements](phase_m_qwen_tensor_parallel_20261209_rank2_native_concurrency.json).

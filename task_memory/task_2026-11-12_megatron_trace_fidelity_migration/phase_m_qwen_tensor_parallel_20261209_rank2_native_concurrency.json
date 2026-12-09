@@ -1,0 +1,96 @@
+{
+  "case": "tensor_parallel",
+  "rank": 2,
+  "repetition": 0,
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+  "native_compute_sha256": "232b564a66b80269ce522147209f5371e38e8ff21ae68585d6fe5e3fff0991c6",
+  "per_rank_reader_sha256": "6f3455d4ad4fcc605cd0febb0c1c361516801328cb02c45af7631bf3f2a890de",
+  "device_id": 2,
+  "uuid": "70f9c1ad-dccd-fd2e-714d-53db297f54ba",
+  "model": "NVIDIA H800",
+  "pid": 281616106651648,
+  "rows": [
+    {
+      "ordinal": 5,
+      "compute_sum_ns": 64058806,
+      "compute_union_ns": 60463769,
+      "within_compute_overlap_ns": 3595037,
+      "concurrent_named_nccl_ns": 326330,
+      "compute_without_named_nccl_ns": 60137439
+    },
+    {
+      "ordinal": 6,
+      "compute_sum_ns": 63166840,
+      "compute_union_ns": 60741193,
+      "within_compute_overlap_ns": 2425647,
+      "concurrent_named_nccl_ns": 211393,
+      "compute_without_named_nccl_ns": 60529800
+    },
+    {
+      "ordinal": 7,
+      "compute_sum_ns": 61910132,
+      "compute_union_ns": 60529610,
+      "within_compute_overlap_ns": 1380522,
+      "concurrent_named_nccl_ns": 140446,
+      "compute_without_named_nccl_ns": 60389164
+    },
+    {
+      "ordinal": 8,
+      "compute_sum_ns": 61216840,
+      "compute_union_ns": 60229805,
+      "within_compute_overlap_ns": 987035,
+      "concurrent_named_nccl_ns": 38592,
+      "compute_without_named_nccl_ns": 60191213
+    },
+    {
+      "ordinal": 9,
+      "compute_sum_ns": 61062365,
+      "compute_union_ns": 60777980,
+      "within_compute_overlap_ns": 284385,
+      "concurrent_named_nccl_ns": 0,
+      "compute_without_named_nccl_ns": 60777980
+    },
+    {
+      "ordinal": 10,
+      "compute_sum_ns": 62066599,
+      "compute_union_ns": 60694604,
+      "within_compute_overlap_ns": 1371995,
+      "concurrent_named_nccl_ns": 172860,
+      "compute_without_named_nccl_ns": 60521744
+    },
+    {
+      "ordinal": 11,
+      "compute_sum_ns": 61834236,
+      "compute_union_ns": 60034481,
+      "within_compute_overlap_ns": 1799755,
+      "concurrent_named_nccl_ns": 108029,
+      "compute_without_named_nccl_ns": 59926452
+    },
+    {
+      "ordinal": 12,
+      "compute_sum_ns": 61099321,
+      "compute_union_ns": 59680036,
+      "within_compute_overlap_ns": 1419285,
+      "concurrent_named_nccl_ns": 202715,
+      "compute_without_named_nccl_ns": 59477321
+    },
+    {
+      "ordinal": 13,
+      "compute_sum_ns": 62183690,
+      "compute_union_ns": 58968755,
+      "within_compute_overlap_ns": 3214935,
+      "concurrent_named_nccl_ns": 378206,
+      "compute_without_named_nccl_ns": 58590549
+    },
+    {
+      "ordinal": 14,
+      "compute_sum_ns": 65109116,
+      "compute_union_ns": 58175854,
+      "within_compute_overlap_ns": 6933262,
+      "concurrent_named_nccl_ns": 534937,
+      "compute_without_named_nccl_ns": 57640917
+    }
+  ],
+  "scope": "Union intersection on one physical GPU: explicit-command compute compared with every same-process kernel whose Nsight short name starts with nccl, regardless of its enclosing command. Elapsed kernel presence does not distinguish waiting from transfer or give a peer arrival timestamp."
+}

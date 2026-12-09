@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
 | 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
 | 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Selected TP rank 2 from all 480 native measured steps and checked the original inputs. |
@@ -73,7 +74,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 rank 4 original stop 到 TP rank 2 strict 首次 Running 和 rep0 CPU 核对；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
+**检测窗口：** 从 rank 4 original stop 到 TP rank 2 原生十步的计算和 NCCL 交集核对；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -85,14 +86,11 @@
 | D6 分析空转 | CLEAR | 覆盖结果选定可检验两个低重叠步的 TP rank 2，并已核对原始输入。 |
 | D7 路线违背 | CLEAR | 没有以小于 1 ms 证明 peer 无等待，也没有用所选步骤替代十步中位数。 |
 
-**文档检查：** S5：上一条路线仍要求跟踪或准备已停的 rank 4；两个原终态与配对流程退出要求更新其现状。S1–S4、S6 未见其他缺陷。**归因：** 无。
+**文档检查：** 上一轮 S5 已在 89a03b8 中修正，S1–S6 本轮未发现新缺陷。**归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：修正已过时的 rank 4 路线。
-
-**文档更新（先执行）：**
-1. 计划和 Ticket 09 记录两个已耗 attempt、未开始的两个 rep0，以及 TP rank 2 的独立输入和验收条件（可直接执行）。
+**分支：** A：当前规划和票据合理。
 
 **需停止的偏离行为：** 无。
 
@@ -103,5 +101,5 @@
 ## 4. 最值得关注的 3 点
 
 1. TP rank 1 三次重复的 30 步均没有总计算重叠小于 1 ms 的样本；rank 2 的 rep0 在第 8、9 步有这类样本，两步都不是一个正式中位数单元格。
-2. 两个 rank 4 的原 strict 均缺 business 和 audit，不能登记对应 rep0。
+2. TP rank 2 第 8、9 步的本卡 NCCL 与计算交集分别为 0.038592 ms 和 0 ms，不能据此断言 peer 无等待。
 3. 单个 rank 或物理机制的线索均不能放行计算 5%、模拟步时 10%、MG 或 Phase C。
