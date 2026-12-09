@@ -1,0 +1,203 @@
+{
+  "strict_verified": "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_verified.json",
+  "strict_original_sha256": {
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_plan.json": "01b5d26c4398250f0cb4c4becb1b8efc09f79ed266f4b864a701ee060b09efa3",
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_submission.json": "d1df6e9db703cf5df3d0a730c1610b8771783302612d3d818a4e540c4ee91707",
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_business.json": "b50f8e2ddfe7318004e27dbe86228056eecd9687bb4aed2fd6234fafa70ddd5b",
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_observations.jsonl": "77a928c25e338840cc9197b8616db3f0c7a79cdc07f0442b5d7cf7f3e661317b",
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_validation_summary.json": "c57a79910fd6183abd88788591853c1cf94b337a3e1388b676edf5f742dbca78",
+    "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_verified.json": "128840ff84072a95884dd8b8efabf379d019b9166d2685047b8d6c6731352b50"
+  },
+  "proposal": {
+    "plan": "c71ca036e4942c945fed700eb561be82ef5ae2a1fd26cd64c52b7c38f907764f",
+    "name": "resource_budget_phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0.json",
+    "approval": "97970c7c114053c5180518daf1f0859b89b2be6e9726b6a8a8bcc1e1c7384a6b",
+    "cost_reference": "822c3a41-ef6b-4ad4-8375-2bea7985e828",
+    "reference_container_seconds": 545.0,
+    "reference_bytes": 305728013,
+    "historical_quartets": [
+      {
+        "rep": 0,
+        "seconds": 671.770755,
+        "bytes": 327712599
+      },
+      {
+        "rep": 1,
+        "seconds": 678.191637,
+        "bytes": 327735103
+      },
+      {
+        "rep": 2,
+        "seconds": 685.128805,
+        "bytes": 327731335
+      }
+    ],
+    "strict_uid": "943bf2ed-b411-41d4-b3fa-6aecd8873a65",
+    "strict_verification_sha256": "128840ff84072a95884dd8b8efabf379d019b9166d2685047b8d6c6731352b50",
+    "basis": {
+      "strict_seconds": 1719.0,
+      "same_case_current_rep0_to_strict_ratio": 1.5935672514619883,
+      "strict_conversion_seconds": 2739.342105263158,
+      "neighbor_projection_seconds": 2941.438933593551,
+      "approved_strict_envelope_conversion_seconds": 4111.403508771929,
+      "largest_quartet_bytes": 327735103,
+      "largest_profile_pair_bytes": 178274427,
+      "storage_sum_bytes": 506009530,
+      "review_sha256": "39c7a3eef489bb0572d1e73de4297c4ba37e5d0a77232519deef56be611748b5"
+    },
+    "pricing": "Conservative time ceiling rounded up to five minutes using the larger of measured same-case rank-one rep0/strict ratios applied to the present rank strict wall or its approved strict ceiling, and historical peak quartet adjusted by the observed adjacent rank slow step. Retain 512 MiB after verifying that a complete additional pair of profiles fits beside the largest quartet. Spending caps only.",
+    "approved_resources_under_review": {
+      "max_running_minutes": 70,
+      "max_cloud_bytes": 536870912
+    },
+    "attempt_1_rejected": true
+  },
+  "registration": {
+    "at": "2026-12-09T19:52:55.513748+00:00",
+    "case": "tensor_parallel",
+    "rank": 6,
+    "plan": "c71ca036e4942c945fed700eb561be82ef5ae2a1fd26cd64c52b7c38f907764f",
+    "approval": "97970c7c114053c5180518daf1f0859b89b2be6e9726b6a8a8bcc1e1c7384a6b",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0.json",
+    "minutes": 70,
+    "storage": 536870912,
+    "attempts": [
+      0
+    ],
+    "native_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "gpu_admission": {
+      "known_active_task_gpu": 9,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 10,
+      "gpu_limit": null,
+      "excluded_nodes": [
+        "gpu-h800-0157.host.platform.shaipower.com",
+        "gpu-h800-0566.host.platform.shaipower.com"
+      ],
+      "blockers": []
+    }
+  },
+  "standalone_review_sha256": "39c7a3eef489bb0572d1e73de4297c4ba37e5d0a77232519deef56be611748b5",
+  "scope": "Registered and Running; independent release and measured comparisons pending.",
+  "owner": {
+    "name": "exp-1210-035619-702568",
+    "uid": "7471dcca-f626-4123-a71d-e2a80da79b9c",
+    "excluded_nodes": [
+      "gpu-h800-0157.host.platform.shaipower.com",
+      "gpu-h800-0566.host.platform.shaipower.com"
+    ],
+    "reservation": {
+      "approval_sha256": "97970c7c114053c5180518daf1f0859b89b2be6e9726b6a8a8bcc1e1c7384a6b",
+      "approval_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0.json",
+      "plan_sha256": "c71ca036e4942c945fed700eb561be82ef5ae2a1fd26cd64c52b7c38f907764f",
+      "stage": "operand_diagnostic",
+      "case": "tensor_parallel",
+      "marker": "d10s1t",
+      "allocation_id": "rank6/rep0",
+      "attempt": 0,
+      "gpu": 1,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "gpu_minutes": 70,
+      "cpu_minutes": 560,
+      "storage_bytes": 536870912,
+      "max_elapsed_minutes": 70,
+      "max_submission_count": 1,
+      "max_gpu_minutes": 70,
+      "max_cpu_minutes": 560,
+      "max_storage_bytes": 536870912,
+      "max_concurrent_gpu": 1,
+      "reserved_at": "2026-12-09T19:56:19.687730+00:00",
+      "job_uid": "7471dcca-f626-4123-a71d-e2a80da79b9c"
+    }
+  },
+  "observed": {
+    "at": "2026-12-09T19:57:11.029903+00:00",
+    "name": "exp-1210-035619-702568",
+    "uid": "7471dcca-f626-4123-a71d-e2a80da79b9c",
+    "phase": "Running",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1210-035619-702568-cfcd2084",
+        "uid": "7ac33fd6-bdee-4629-ac9e-9a414abd1422",
+        "node": "gpu-h800-0271.host.platform.shaipower.com",
+        "phase": "Running",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-09T19:56:39Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://7800f02800620c2ae7397691203994496caea93c2cd6f2d933f49b45a2751c6c",
+            "started": true
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "total": 26175051,
+      "files": 2,
+      "absent": false
+    }
+  },
+  "placement": {
+    "node": "gpu-h800-0271.host.platform.shaipower.com",
+    "uuid": "GPU-8f7562a4-82b4-26d0-d8e2-a34f384a513e",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  }
+}

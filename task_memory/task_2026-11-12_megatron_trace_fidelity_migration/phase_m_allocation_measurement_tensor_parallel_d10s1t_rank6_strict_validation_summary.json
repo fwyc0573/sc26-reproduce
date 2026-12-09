@@ -1,0 +1,96 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "01b5d26c4398250f0cb4c4becb1b8efc09f79ed266f4b864a701ee060b09efa3",
+  "case": "tensor_parallel",
+  "rank": 6,
+  "unit": "strict",
+  "marker": "d10s1t",
+  "owner": {
+    "name": "exp-1210-032136-335172",
+    "uid": "943bf2ed-b411-41d4-b3fa-6aecd8873a65",
+    "replica": "exp-1210-032136-335172-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-stage1-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/samples",
+        "--case",
+        "tensor_parallel",
+        "--rank",
+        "6",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/strict.log",
+          "sha256": "4fa89c1cc0f7ac957ff4101ea6b1c65c8c3e8dcb6f9cea7083166cbc7aa6b8c1",
+          "bytes": 7008
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/samples/business.json",
+          "sha256": "230fae0761e944d2b9a2a67342b504a05ea378203215f2052c5c4c0c83f94c42",
+          "bytes": 4535971
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/samples/audit/rank6.json",
+          "sha256": "18955d7a84702930b06b9ce5531c228d1f25ae5716aa62b42a8bd9c016217b0c",
+          "bytes": 12596698
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 6,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "230fae0761e944d2b9a2a67342b504a05ea378203215f2052c5c4c0c83f94c42"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_business.json",
+    "sha256": "b50f8e2ddfe7318004e27dbe86228056eecd9687bb4aed2fd6234fafa70ddd5b"
+  },
+  "report_sha256": "b50f8e2ddfe7318004e27dbe86228056eecd9687bb4aed2fd6234fafa70ddd5b",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_observations.jsonl",
+  "journal_prefix_sha256": "7a5f394a20f46f623c6c174a6509fa50c40694a12bce54eccce62e7c1297734f",
+  "summary_sha256": "782a56c2f4cbbf8f773360e4c9f363b4103f94aa90968d5dec7b08ca5888fe8f"
+}

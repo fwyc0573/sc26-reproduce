@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified TP rank 6 strict and its separate rep0 admission. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Applied standing budget to the two Stage 1 strict originals. |
 | 2026-12-10 | Recorded current Phase M concurrency authorization and review timeouts. |
@@ -1261,3 +1262,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `继续，类似的预算都批准` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`。Each selected rank is limited to attempt 0, one H800, 8 CPUs, 128000 MiB, 64 MiB output. Expert 5: 30 running minutes; TP 6: 43. Rep0 needs its own same-rank strict release, original-file readback and separate budget. Dense `20261210clk2` has no replacement.
 
 **[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续`. Applied the standing Phase M authorization to these two original allocations, each attempt 0 only; the refusal of attempt 1 was verified. Expert rank 5 rep0, `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d`, began on node 0157 after all 15 strict steps passed. The live owner excluded 0406 and 0566. A single four-mode repetition is capped at 40 minutes / 512 MiB; diagnostic only. Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. [phase_m_20261210_qwen_and_expert_overlap_starts.json](phase_m_20261210_qwen_and_expert_overlap_starts.json)
+
+**[Original Request]** `继续，类似的预算都批准`。Only after strict release, the same rank’s single four-mode rep0 was registered for one H800, 70 minutes / 512 MiB, attempt 0. The verified strict took 1,719 s, the same-case ratio was 545/342, the adjacent-rank projection was 2,941.44 s, and the 43-minute strict envelope times that ratio was 4,111.40 s. The largest historical quartet plus an entire additional profile pair was 506,009,530 bytes. Registration excluded nodes 0157 and 0566 (9 existing + 1 requested). Original submission `exp-1210-035619-702568` / `7471dcca-f626-4123-a71d-e2a80da79b9c`; observed Running on gpu-h800-0271.host.platform.shaipower.com, worker GPU-8f7562a4-82b4-26d0-d8e2-a34f384a513e. The original numerical and two-repair limits remain. [Registration](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_rep0_admission.json).

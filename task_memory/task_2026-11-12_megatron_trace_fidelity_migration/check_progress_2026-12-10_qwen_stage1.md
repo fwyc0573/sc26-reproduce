@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | 核对 TP rank 6 strict 的 15 步和独立 rep0 登记。 |
 | 2026-12-10 | 复核两台单卡的实际落位、rep0 费用与 Dense 停止。 |
 
 **汇总：** PASS 3｜BLOCKED/FAILED/SKIPPED 10｜TODO 2
@@ -19,7 +20,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert rank 5 strict 已通过、rep0 已启动；TP rank 6 strict 运行中。尚无新的计时结果。 |
+| 09 non-overlap | TODO | 两份 strict 的 15 步均通过。Expert rep0 已启动，TP rep0 已在 0271 单独启动；尚无本轮终验后的耗时对照。 |
 | 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡 CPU 原件及下游消费通过，已在 0566 启动。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -27,16 +28,16 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 0597159 至 985a27d 后的两项实际启动｜**当前前沿：** 09、10。
+**检测窗口：** 0f70037 至 TP rank 6 strict 终验与 rep0 登记｜**当前前沿：** 09、10。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 费用与落位检查对应原作业。 |
 | D2 细节反复重试 | CLEAR | Dense 有一次停止，没有补投。 |
 | D3 支线问题修补 | CLEAR | 两组工作均对应 09/10。 |
-| D4 可并行任务停滞 | CLEAR | 当前三个独立作业已分别在 0157、0406、0566 上推进。 |
+| D4 可并行任务停滞 | CLEAR | 09 的两案分别推进；10 的八卡采集已在独立的 0566 节点启动。 |
 | D5 超范围镀金 | CLEAR | 没有改 D1 生产代码。 |
-| D6 分析空转 | CLEAR | Expert strict 六份终态文件完成字节核对；CPU 准备同时推进。 |
+| D6 分析空转 | CLEAR | TP strict 六份终态文件已逐字节核对，同 rank 单次 rep0 已登记。 |
 | D7 路线违背 | CLEAR | 未将 CPU 预测当作 GPU 结果。 |
 
 **文档检查：** 已同步 09 的 strict 终态；S1–S6 未见新缺陷。**归因：** 无。
@@ -49,7 +50,7 @@
 
 **接下去的路线：**
 
-1. 09：等待同 rank TP strict 释放；Expert rep0 终验后比对双模式的全部十步。
+1. 09：沿用两个既有 launcher；按各自原件核对四个模式、全部十步和同 rank native 实测。
 2. 并行 10：全八卡原件通过才启动 CPU qualification，固定 ring 和桶布局必须与本轮原件一致。
 
 ## 4. 最值得关注的 3 点

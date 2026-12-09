@@ -1,0 +1,182 @@
+{
+  "at": "2026-12-09T19:51:09.800513+00:00",
+  "case": "tensor_parallel",
+  "rank": 6,
+  "unit": "strict",
+  "marker": "d10s1t",
+  "plan_sha256": "85d7c41b8a8915b396341dff316c821b366a5635e6c07b174519b92132b5a70f",
+  "approval_sha256": "2479f0ec707beee814e512830a1467a0ff3e875ba4e8e6e813e55d161a70aa19",
+  "source_count": 1841,
+  "job": "exp-1210-032136-335172",
+  "uid": "943bf2ed-b411-41d4-b3fa-6aecd8873a65",
+  "creator": "i-fengyicheng",
+  "resource": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "group": "codesign",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "placement": {
+    "node": "gpu-h800-0406.host.platform.shaipower.com",
+    "uuid": "GPU-705b7723-9446-ebcb-089d-3d6175e98d4d",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "phase": "Succeeded",
+  "replica_uid": "4e7d9c3d-e756-4f19-8ece-932d4cfe2b7f",
+  "container": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-09T19:22:00Z",
+    "finishedAt": "2026-12-09T19:50:39Z",
+    "containerID": "containerd://37f0c9204a17e319877cce7be528cfbde53ce7f0245d28599c8014015be34300"
+  },
+  "restarts": 0,
+  "owner_exit": 0,
+  "freeze_released": true,
+  "artifacts": {
+    "log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/strict.log",
+      "sha256": "4fa89c1cc0f7ac957ff4101ea6b1c65c8c3e8dcb6f9cea7083166cbc7aa6b8c1",
+      "bytes": 7008
+    },
+    "rank_business": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/samples/business.json",
+      "sha256": "230fae0761e944d2b9a2a67342b504a05ea378203215f2052c5c4c0c83f94c42",
+      "bytes": 4535971
+    },
+    "audit": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict/capture/samples/audit/rank6.json",
+      "sha256": "18955d7a84702930b06b9ce5531c228d1f25ae5716aa62b42a8bd9c016217b0c",
+      "bytes": 12596698
+    }
+  },
+  "strict_window": {
+    "logical_rank": 6,
+    "execution_completed": true,
+    "steps": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "qualified_input_coverage": {
+    "rank": 6,
+    "exact_moe_steps": 15,
+    "moe_layer_microbatches": 720,
+    "parallel_boundaries": 13695,
+    "parallel_kind_counts": {
+      "all_gather": 5280,
+      "reduce_scatter": 3720,
+      "all_to_all": 4320,
+      "all_reduce": 375
+    },
+    "pipeline_receives": 120
+  },
+  "summary_sha256": "782a56c2f4cbbf8f773360e4c9f363b4103f94aa90968d5dec7b08ca5888fe8f",
+  "journal_sha256": "77a928c25e338840cc9197b8616db3f0c7a79cdc07f0442b5d7cf7f3e661317b",
+  "container_seconds": 1719.0,
+  "worker_complete_seconds": 1718.158244108,
+  "container_minus_worker_seconds": 0.8417558920000374,
+  "worker_nonoverlapping_events": [
+    {
+      "kind": "worker_entry",
+      "seconds": 0.23687585
+    },
+    {
+      "kind": "plan_and_owner_check",
+      "seconds": 7.343906239
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.00224087
+    },
+    {
+      "kind": "worker_preflight",
+      "seconds": 0.417466503
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.003100409
+    },
+    {
+      "kind": "child",
+      "seconds": 1707.599313699
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.377739321
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.209202784
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.205684349
+    },
+    {
+      "kind": "source_recheck",
+      "seconds": 0.922034754
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.247307169
+    }
+  ],
+  "worker_unattributed_seconds": 0.5933721610001612,
+  "watchdog_running_seconds": 1718.7566226730123,
+  "container_gpu_minutes": 28.65,
+  "container_cpu_core_minutes": 229.2,
+  "maximum_sampled_bytes": 43314728,
+  "final_storage": {
+    "total": 43314728,
+    "files": 4,
+    "absent": false
+  },
+  "gpu_attempts": 1,
+  "formal_elapsed_bound": null,
+  "formal_accuracy_passed": false,
+  "matched_native_step": null,
+  "passed": true
+}
