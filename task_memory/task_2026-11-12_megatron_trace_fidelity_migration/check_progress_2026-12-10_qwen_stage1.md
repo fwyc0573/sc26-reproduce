@@ -25,7 +25,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | Dense 停在 10/15。Expert 八卡 operands 与零 GPU qualification 已验收，rank 0 strict 已终验（15/15），7/8 rank 完成（0,1,2,3,4,5,6）；首批已终验，其余三项按各自计划放行。318/321 两组真实输入及两套独立 CPU 窗口均可复算，设备边仍未测得。 |
+| 10 overlap | TODO | Dense 停在 10/15。Expert 八卡 operands 与零 GPU qualification 已验收，rank 0 strict 已终验（15/15），8/8 rank 完成（0,1,2,3,4,5,6,7）；首批已终验，其余三项按各自计划放行。318/321 两组真实输入及两套独立 CPU 窗口均可复算，设备边仍未测得。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 

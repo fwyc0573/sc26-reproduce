@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 7. |
 | 2026-12-10 | Checked the formal overlap timing readers and built the six-window native candidate on CPU. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 7. |
@@ -156,3 +157,5 @@ Verified actual Expert overlap strict admission and node isolation for 7. rank 7
 Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. rank 6 [evidence](../phase_m_expert_overlap_20261210_rank6_strict_cloud.json).
 
 Ticket 10: the active worktrees have no released native off/NVTX reference for Expert overlap. The production readers rejected the missing native reference, the unpriced per-unit contract and the diagnostic strict plan as a formal matrix. Current replay repetitions: 0/24. The CPU-built native timing candidate has the exact qualified training arguments, 5 warmup and 10 measured steps, with three off and three NVTX windows. It expects 48 rank reports, 480 measured rank-steps and 2,520 rank-local bucket records across all 15 steps and six windows; these are expectations, not measurements. The six-step dual-layer observation does not supply the formal reference. This candidate has no budget or worker. [Reader results and exact candidate](../phase_m_expert_overlap_20261210_formal_inputs.json).
+
+Verified actual Expert overlap strict terminal release, state and cloud outputs for 7. rank 7 [evidence](../phase_m_expert_overlap_20261210_rank7_strict_cloud.json).
