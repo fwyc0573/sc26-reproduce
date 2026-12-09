@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Registered one reviewed Dense rank-zero fit after fresh locked admission. |
 | 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
 | 2026-12-09 | Registered one source-specific Expert rank 1 four-mode repetition. |
@@ -1197,3 +1198,9 @@ The standing comparable-budget decision is conditional for the new Dense worker 
 > 继续，类似的预算都批准
 
 Original TP native reference `00c142c3-2a05-495f-877d-a90fdebfde47` released. Apply the standing comparable decision to `20261209densefitlive1` rank 0, `on` and `on_nvtx`, attempt zero. Plan `deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`, budget `5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022`, original Expert placement or terminal independently verified for `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb`: 1 H800/codesign, 8 CPU, 128000 MiB, 45 minutes from first observed Running, 45 GPU-min, 360 CPU-core-min, 64 MiB including shared output. No replacement. Peers need independent rank-zero terminal and seven original files. Formal repetitions remain closed.
+
+## [Original Request] TP rank-one strict replay — 2026-12-09
+
+> 继续，类似的预算都批准
+
+Apply the standing comparable-budget decision to TP plan `4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc`, budget `66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0`, rank 1 strict, attempt 0 only. One H800/codesign, 8 CPU, 128000 MiB, 20 minutes after first observed Running, 20 GPU-min, 160 CPU-core-min and 64 MiB across the exclusive output directory. Original input identity, released native owner, healthy watcher and fresh locked 0+1/8 admission are required. No replacement, peers or formal accuracy release.

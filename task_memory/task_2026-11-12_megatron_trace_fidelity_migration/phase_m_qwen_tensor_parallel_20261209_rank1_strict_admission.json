@@ -1,0 +1,80 @@
+{
+  "case": "tensor_parallel",
+  "rank": 1,
+  "unit": "strict",
+  "registration": {
+    "time": "2026-12-09T12:26:51.075290+00:00",
+    "plan": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+    "approval": "66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0",
+    "registry": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+    "registry_line": "    '66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict.json",
+    "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    }
+  },
+  "sdk": {
+    "at": "2026-12-09T12:23:46.472322+00:00",
+    "canonical_plan_sha256": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "decision": {
+    "plan": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+    "budget_sha256": "66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0",
+    "review": {
+      "scope": "Resource decision only",
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "verdict": null,
+      "timeout_seconds": 270,
+      "repeat": false
+    },
+    "executor_basis": "Standing user authorization for comparable budgets; original rank-one cost and native qualification, current serialized SDK shape and empty output checked independently. Only with fresh admission and owner watch.",
+    "proceed_if_admitted": true,
+    "attempts": [
+      0
+    ],
+    "replacement": false
+  },
+  "source_archive": "phase_m_qwen_tensor_parallel_20261209_rank1_strict_admission_sources.tar.gz",
+  "source_archive_sha256": "758f69344c37514f367be6aba1248f75fb18c6fcf2d9ba5d82f727b8b3f28c7f",
+  "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+  "scope": "Registration milestone. The SDK serialization did not create an RJob. The original owner must separately bind a platform UID; no successful strict result is asserted."
+}

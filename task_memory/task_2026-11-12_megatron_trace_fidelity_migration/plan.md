@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Checked the current TP rank-one strict inputs against the original rank business and native owner. |
 | 2026-12-09 | Retired both completed owner watches and kept the all-rank timing dependencies explicit. |
 | 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
@@ -910,3 +911,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 Continue with independently qualified inputs for missing fake ranks/stages; require their own current-source strict proof and applicable budget before any GPU unit. Do not poll or reopen these original owners. No result from one rank supplies the eight-rank, three-repetition matrix or the simulated step. Ticket 10 still needs its own matched backward device trace.
 
 09: Independently prepared TP rank 1 strict plan `4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc`, 1,845 sources, against released qualification `3bdc35c2-1500-45de-8394-08069be74fce`. The unchanged strict reader accepted historical steps 0–14; the current input inventory matches all 720 MoE layer/microbatches, 13,215 parallel operations and 120 pipeline receives. Pulled the original rank business and native audit by their two hashes, checked the original initial snapshot size and modification time, training arguments and all qualification code hashes. Historical rank 1 (`ff2746a1-15c6-4ba7-a575-6a2cb1e88ab2`) ran for 625 s, 43,100,205 retained bytes; all eight historical ranks ranged 562–625 s / 43,100,205–43,331,151 bytes. These are source-specific historical checks, not execution on the current source. Candidate only: one H800/codesign, 8 CPU, 128000 MiB, 20 running minutes, 64 MiB, attempt 0; staged-budget reader currently refuses this unregistered plan. The native exact RJob and independently retained replica/container records revalidated. [CPU inputs and proposal](phase_m_qwen_tensor_parallel_20261209_rank1_strict_cpu_inputs.json).
+
+09: For the single registered TP rank 1 strict owner, follow its original receipt and verify 15 steps and all three originals before any timing proposal may use it. Keep Dense peers and the consumed Ticket 10 budget closed. [Locked admission](phase_m_qwen_tensor_parallel_20261209_rank1_strict_admission.json).
