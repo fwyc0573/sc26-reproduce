@@ -122,3 +122,49 @@ def test_scaling_comm_subop_is_metadata_only():
     assert timestamp_ms is not None
     assert _DummyEvent.sync_calls == 0
     assert global_sync.call_count == 0
+
+
+def test_repeated_markers_share_compute_segments_after_sync():
+    """Exercise actual marker and bucket recording, including resolution out of recording order."""
+    reads = []
+    clock_ms = [0.0]
+
+    class Event:
+        def record(self, stream=None):
+            self.timestamp = clock_ms[0]
+
+        def elapsed_time(self, other):
+            assert sync.call_count == 1
+            reads.append((self.timestamp, other.timestamp))
+            return other.timestamp - self.timestamp
+
+    cmd = CMD(rank_id=0, mg_state='steady', name_cmd='forward_step', simu_start=True,
+              trace_start=1, current_iter=1, stage_operations_trace_dict={},
+              micro_batch_ids_dict={'forward_step': -1}, args=SimpleNamespace(do_trace=True, trace_cmd_sync_mode='global', is_scaling_mode=True))
+    cmd.compute_stream = object()
+    CMD.set_current_cmd(cmd)
+    first, last = ({'comm_uid': key} for key in ('first', 'last'))
+    with mock.patch.object(cmd_module.torch.cuda, 'Event', side_effect=lambda **kw: Event()), \
+         mock.patch.object(cmd_module.torch.cuda, 'synchronize') as sync, \
+         mock.patch.object(cmd_module.time, 'perf_counter', lambda: 1.0):
+        with cmd:
+            clock_ms[0] = 1.125
+            assert _decorated_comm_add_one(3) == 4
+            clock_ms[0] = 2.25
+            with CMD.replay_io_range(cmd.args):
+                clock_ms[0] = 205.25
+            clock_ms[0] += .375
+            cmd.record_bucket_launch(first)
+            assert _decorated_comm_add_one(3) == 4
+            clock_ms[0] += .875
+            with CMD.replay_io_range(cmd.args):
+                clock_ms[0] += 500
+            clock_ms[0] += .25
+            assert _decorated_comm_add_one(3) == 4
+            cmd.record_bucket_launch(last)
+            clock_ms[0] += 1.25
+    assert cmd.duration == 5.0 and cmd.time_stamp == 1000.0
+    assert [first['compute_launch_offset_ms'], last['compute_launch_offset_ms']] == [2.62, 3.75]
+    assert [float(op.split(',timestamp=')[1].split(',')[0]) for op in cmd.sub_operations] == [996.12, 997.62, 998.75]
+    assert len(reads) == 8  # Two shared segments and six distinct duration/marker endpoints.
+    assert reads.count((0.0, 2.25)) == reads.count((205.25, 206.5)) == 1

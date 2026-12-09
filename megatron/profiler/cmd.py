@@ -451,13 +451,14 @@ class CMD:
             if not self._is_timing_enabled():
                 return
             if self.use_cuda:
+                compute_prefixes = [(0.0, self.start_event)]
                 if self.stop_event is not None:
                     self._record_compute_event(self.stop_event)
                     self._sync_for_cmd_timing()
                     self.stop_time = time.perf_counter()
                     if self.start_event is not None:
                         self.duration = self._compute_elapsed_to(
-                            self.stop_event, len(self._replay_intervals)
+                            self.stop_event, len(self._replay_intervals), compute_prefixes
                         )
                     else:
                         self.duration = 0.0
@@ -472,7 +473,7 @@ class CMD:
                     self.duration = 0.0
             
             for fields, marker, replay_before in self._bucket_launches:
-                offset = self._compute_elapsed_to(marker, replay_before)
+                offset = self._compute_elapsed_to(marker, replay_before, compute_prefixes)
                 if not math.isfinite(self.duration) or not 0 <= offset <= self.duration:
                     raise ValueError(f"Invalid DDP compute prefix {offset} for {fields['comm_uid']} "
                                      f"in {self.cmd_uid} ({self.duration} ms)")
@@ -485,7 +486,7 @@ class CMD:
             self.time_stamp = round(self.stop_time * 1000, 2)
             for index, marker, replay_before in self._subop_timestamps:
                 if self.use_cuda:
-                    offset = self._compute_elapsed_to(marker, replay_before)
+                    offset = self._compute_elapsed_to(marker, replay_before, compute_prefixes)
                 else:
                     offset = (marker - self.start_time) * 1000 - replay_before
                 timestamp = round(self.time_stamp - self.duration + offset, 2)
@@ -514,14 +515,14 @@ class CMD:
         if self.launch_error is not None:
             raise ValueError(f"Rank {self.rank_id} {self.name_cmd}: invalid launch capture: {self.launch_error}") from self.launch_error
 
-    def _compute_elapsed_to(self, stop_event, replay_count):
-        """Measure a CMD prefix on its CUDA clock, excluding explicit replay intervals."""
-        start = self.start_event
-        duration = 0.0
-        for replay_start, replay_stop in self._replay_intervals[:replay_count]:
-            duration += start.elapsed_time(replay_start)
-            start = replay_stop
-        return duration + start.elapsed_time(stop_event)
+    def _compute_elapsed_to(self, stop_event, replay_count, prefixes):
+        """Reuse completed compute segments for all markers resolved at CMD exit."""
+        for i in range(len(prefixes) - 1, replay_count):
+            elapsed, start = prefixes[-1]
+            replay_start, replay_stop = self._replay_intervals[i]
+            prefixes.append((elapsed + start.elapsed_time(replay_start), replay_stop))
+        elapsed, start = prefixes[replay_count]
+        return elapsed + start.elapsed_time(stop_event)
 
     def __str__(self):
         """String representation of the CMD object"""
