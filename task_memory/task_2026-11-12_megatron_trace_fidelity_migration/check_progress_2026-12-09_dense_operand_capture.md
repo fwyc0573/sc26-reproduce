@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | TP rank 1 rep0 四种模式、14 份原件及两份 profile 已核验。 |
 | 2026-12-09 | expert_replicas rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
 | 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
 | 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
@@ -86,7 +87,7 @@
 
 **接下去的路线：**
 1. 09：余下 fake 输入按 case、rank、重复逐一核实；未执行的 strict 回放不算成功。正式比较需要所有 rank 和三次重复。
-2. 并行：TP rank 1 strict 已核验；rep0 单次预算已按独立预检和锁内准入登记；验证唯一原作业及其 14 份原件；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每份仍须等待本 case 的 strict 原件和独立预算。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
+2. 并行：TP rank 1 strict 已核验；rep0 的 14 份原件已独立核验；保留逐步误差与其他 rank 的缺口；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每份仍须等待本 case 的 strict 原件和独立预算。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
 
 ## 4. 最值得关注的 3 点
 

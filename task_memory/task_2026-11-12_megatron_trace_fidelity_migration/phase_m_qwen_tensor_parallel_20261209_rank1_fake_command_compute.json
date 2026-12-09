@@ -1,0 +1,1032 @@
+{
+  "reader_sha256": "e215ca1d70510cdb8bab27ac968cb07d42a5b8d3392cabf043f4b19781e279d7",
+  "modes": [
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "repetition": 0,
+      "mode": "on_nvtx",
+      "fake_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "native_profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "fake_profile_sha256": "8e35e883aa1d97965bf2e1bf7901e284e28a7935b0b9bb8b9dcbfb97be1a2928",
+      "counts_sha256": "164f0cbd3edd6272b2eb594cec3cec99e00c3054c0d70a2262f5081bbc0f0b58",
+      "native_compute_sha256": "232b564a66b80269ce522147209f5371e38e8ff21ae68585d6fe5e3fff0991c6",
+      "operand_qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "phases": {
+        "total": {
+          "median": {
+            "actual_ms": 51.670235000000005,
+            "predicted_ms": 54.44344,
+            "absolute_error_ms": 2.7732049999999973,
+            "relative_error": 0.05367122870643025,
+            "relative_error_percent": 5.3671228706430245,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 53.153332,
+              "predicted_ms": 55.37597,
+              "absolute_error_ms": 2.2226380000000034,
+              "relative_error": 0.04181559116557366,
+              "relative_error_percent": 4.181559116557366,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 52.341921,
+              "predicted_ms": 54.602731,
+              "absolute_error_ms": 2.2608099999999993,
+              "relative_error": 0.043193103287133834,
+              "relative_error_percent": 4.319310328713383,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 52.7924,
+              "predicted_ms": 54.986534,
+              "absolute_error_ms": 2.1941339999999983,
+              "relative_error": 0.04156155052621207,
+              "relative_error_percent": 4.156155052621207,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 51.417128,
+              "predicted_ms": 54.034834,
+              "absolute_error_ms": 2.6177059999999983,
+              "relative_error": 0.05091116718926811,
+              "relative_error_percent": 5.091116718926811,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 51.600291,
+              "predicted_ms": 54.222155,
+              "absolute_error_ms": 2.621864000000002,
+              "relative_error": 0.050811031278874035,
+              "relative_error_percent": 5.0811031278874035,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 51.852869,
+              "predicted_ms": 54.878591,
+              "absolute_error_ms": 3.025722000000002,
+              "relative_error": 0.05835206534087828,
+              "relative_error_percent": 5.835206534087828,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 51.701771,
+              "predicted_ms": 54.27652,
+              "absolute_error_ms": 2.574748999999997,
+              "relative_error": 0.04980001555459284,
+              "relative_error_percent": 4.980001555459284,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 51.638699,
+              "predicted_ms": 54.59667,
+              "absolute_error_ms": 2.9579710000000006,
+              "relative_error": 0.05728205894575308,
+              "relative_error_percent": 5.728205894575308,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 50.771342,
+              "predicted_ms": 53.537781,
+              "absolute_error_ms": 2.7664390000000054,
+              "relative_error": 0.05448819926800449,
+              "relative_error_percent": 5.448819926800449,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 51.325051,
+              "predicted_ms": 54.29021,
+              "absolute_error_ms": 2.965159,
+              "relative_error": 0.057772158862540626,
+              "relative_error_percent": 5.777215886254063,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        "forward": {
+          "median": {
+            "actual_ms": 24.0183295,
+            "predicted_ms": 24.6010645,
+            "absolute_error_ms": 0.5827349999999996,
+            "relative_error": 0.024262095330151896,
+            "relative_error_percent": 2.42620953301519,
+            "limit": 0.05,
+            "within_tolerance": true,
+            "verdict": "PASS"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 24.152263,
+              "predicted_ms": 24.950062,
+              "absolute_error_ms": 0.7977989999999977,
+              "relative_error": 0.03303205997715401,
+              "relative_error_percent": 3.303205997715401,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 24.181935,
+              "predicted_ms": 24.650255,
+              "absolute_error_ms": 0.46832000000000207,
+              "relative_error": 0.019366522985030027,
+              "relative_error_percent": 1.9366522985030028,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 24.286103,
+              "predicted_ms": 24.793931,
+              "absolute_error_ms": 0.507828,
+              "relative_error": 0.02091023001920069,
+              "relative_error_percent": 2.0910230019200693,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 23.893882,
+              "predicted_ms": 24.477813,
+              "absolute_error_ms": 0.5839309999999998,
+              "relative_error": 0.024438515265120992,
+              "relative_error_percent": 2.4438515265120992,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 23.996745,
+              "predicted_ms": 24.551874,
+              "absolute_error_ms": 0.5551290000000009,
+              "relative_error": 0.023133512482630493,
+              "relative_error_percent": 2.313351248263049,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 24.09094,
+              "predicted_ms": 24.769485,
+              "absolute_error_ms": 0.6785449999999997,
+              "relative_error": 0.02816598273043724,
+              "relative_error_percent": 2.816598273043724,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 23.881763,
+              "predicted_ms": 24.531513,
+              "absolute_error_ms": 0.6497500000000009,
+              "relative_error": 0.02720695285352262,
+              "relative_error_percent": 2.720695285352262,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 24.039914,
+              "predicted_ms": 24.664976,
+              "absolute_error_ms": 0.6250619999999998,
+              "relative_error": 0.026001008156684744,
+              "relative_error_percent": 2.6001008156684744,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 23.625279,
+              "predicted_ms": 24.293501,
+              "absolute_error_ms": 0.6682220000000001,
+              "relative_error": 0.028284195077653902,
+              "relative_error_percent": 2.8284195077653904,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 23.918343,
+              "predicted_ms": 24.544151,
+              "absolute_error_ms": 0.6258079999999993,
+              "relative_error": 0.026164354278220663,
+              "relative_error_percent": 2.6164354278220663,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            }
+          ]
+        },
+        "backward": {
+          "median": {
+            "actual_ms": 25.146617499999998,
+            "predicted_ms": 27.2961915,
+            "absolute_error_ms": 2.149574000000001,
+            "relative_error": 0.08548163585022922,
+            "relative_error_percent": 8.548163585022921,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 26.464513,
+              "predicted_ms": 27.892032,
+              "absolute_error_ms": 1.4275190000000002,
+              "relative_error": 0.053940875465949445,
+              "relative_error_percent": 5.394087546594944,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 25.628844,
+              "predicted_ms": 27.410028,
+              "absolute_error_ms": 1.7811839999999997,
+              "relative_error": 0.06949919395506093,
+              "relative_error_percent": 6.949919395506093,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 25.967112,
+              "predicted_ms": 27.653099,
+              "absolute_error_ms": 1.6859870000000008,
+              "relative_error": 0.06492778249656722,
+              "relative_error_percent": 6.492778249656722,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 24.993631,
+              "predicted_ms": 27.019459,
+              "absolute_error_ms": 2.0258280000000006,
+              "relative_error": 0.08105376925825626,
+              "relative_error_percent": 8.105376925825626,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 25.064178,
+              "predicted_ms": 27.134366,
+              "absolute_error_ms": 2.0701880000000017,
+              "relative_error": 0.08259548747220044,
+              "relative_error_percent": 8.259548747220045,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 25.229057,
+              "predicted_ms": 27.560868,
+              "absolute_error_ms": 2.3318109999999983,
+              "relative_error": 0.0924256106758171,
+              "relative_error_percent": 9.24256106758171,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 25.290487,
+              "predicted_ms": 27.200774,
+              "absolute_error_ms": 1.9102870000000003,
+              "relative_error": 0.07553381633180889,
+              "relative_error_percent": 7.553381633180889,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 25.060627,
+              "predicted_ms": 27.384931,
+              "absolute_error_ms": 2.3243040000000015,
+              "relative_error": 0.09274724052195507,
+              "relative_error_percent": 9.274724052195507,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 24.61012,
+              "predicted_ms": 26.713067,
+              "absolute_error_ms": 2.1029470000000003,
+              "relative_error": 0.08545049760017426,
+              "relative_error_percent": 8.545049760017426,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 24.873004,
+              "predicted_ms": 27.207452,
+              "absolute_error_ms": 2.3344479999999983,
+              "relative_error": 0.09385468679215418,
+              "relative_error_percent": 9.385468679215418,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        "optimizer": {
+          "median": {
+            "actual_ms": 2.5348235,
+            "predicted_ms": 2.5390555,
+            "absolute_error_ms": 0.0042320000000000135,
+            "relative_error": 0.0016695442503196036,
+            "relative_error_percent": 0.16695442503196037,
+            "limit": 0.05,
+            "within_tolerance": true,
+            "verdict": "PASS"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 2.536556,
+              "predicted_ms": 2.533876,
+              "absolute_error_ms": 0.0026800000000002377,
+              "relative_error": 0.0010565506931446568,
+              "relative_error_percent": 0.10565506931446568,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 2.531142,
+              "predicted_ms": 2.542448,
+              "absolute_error_ms": 0.011305999999999816,
+              "relative_error": 0.004466758482929767,
+              "relative_error_percent": 0.4466758482929767,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 2.539185,
+              "predicted_ms": 2.539504,
+              "absolute_error_ms": 0.00031900000000018025,
+              "relative_error": 0.0001256308618711044,
+              "relative_error_percent": 0.012563086187110441,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 2.529615,
+              "predicted_ms": 2.537562,
+              "absolute_error_ms": 0.007946999999999704,
+              "relative_error": 0.0031415847866176094,
+              "relative_error_percent": 0.31415847866176094,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 2.539368,
+              "predicted_ms": 2.535915,
+              "absolute_error_ms": 0.0034529999999999283,
+              "relative_error": 0.001359787159639693,
+              "relative_error_percent": 0.1359787159639693,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 2.532872,
+              "predicted_ms": 2.548238,
+              "absolute_error_ms": 0.015366000000000213,
+              "relative_error": 0.0060666310812390895,
+              "relative_error_percent": 0.606663108123909,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 2.529521,
+              "predicted_ms": 2.544233,
+              "absolute_error_ms": 0.01471200000000028,
+              "relative_error": 0.005816120917754896,
+              "relative_error_percent": 0.5816120917754896,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 2.538158,
+              "predicted_ms": 2.546763,
+              "absolute_error_ms": 0.008604999999999752,
+              "relative_error": 0.0033902538770241063,
+              "relative_error_percent": 0.33902538770241064,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 2.535943,
+              "predicted_ms": 2.531213,
+              "absolute_error_ms": 0.004729999999999901,
+              "relative_error": 0.0018651838783442297,
+              "relative_error_percent": 0.18651838783442296,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 2.533704,
+              "predicted_ms": 2.538607,
+              "absolute_error_ms": 0.004902999999999658,
+              "relative_error": 0.0019351115994605751,
+              "relative_error_percent": 0.19351115994605753,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            }
+          ]
+        }
+      },
+      "scope": "Explicit command active GPU time only; no residual policy registration, all-rank comparison, simulated step, or formal verdict.",
+      "formal_accuracy_passed": false
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "repetition": 0,
+      "mode": "nvtx",
+      "fake_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "native_profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "fake_profile_sha256": "fe03d96e6b1d97e74fbd685f448a1f6b2a1c1abc6c41c4a341fdcb7565d8451c",
+      "counts_sha256": "41acc23dc595ce53418bd6616d6e69e176cd21614a44b18e915409522a594032",
+      "native_compute_sha256": "232b564a66b80269ce522147209f5371e38e8ff21ae68585d6fe5e3fff0991c6",
+      "operand_qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "phases": {
+        "total": {
+          "median": {
+            "actual_ms": 51.670235000000005,
+            "predicted_ms": 54.4300025,
+            "absolute_error_ms": 2.7597674999999953,
+            "relative_error": 0.05341116602237236,
+            "relative_error_percent": 5.341116602237236,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 53.153332,
+              "predicted_ms": 55.387481,
+              "absolute_error_ms": 2.234149000000002,
+              "relative_error": 0.042032153318252975,
+              "relative_error_percent": 4.203215331825297,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 52.341921,
+              "predicted_ms": 54.635878,
+              "absolute_error_ms": 2.293956999999999,
+              "relative_error": 0.04382638153460204,
+              "relative_error_percent": 4.382638153460204,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 52.7924,
+              "predicted_ms": 54.992059,
+              "absolute_error_ms": 2.199658999999997,
+              "relative_error": 0.0416662057417355,
+              "relative_error_percent": 4.16662057417355,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 51.417128,
+              "predicted_ms": 54.035345,
+              "absolute_error_ms": 2.6182170000000013,
+              "relative_error": 0.05092110551176646,
+              "relative_error_percent": 5.092110551176646,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 51.600291,
+              "predicted_ms": 54.217559,
+              "absolute_error_ms": 2.617268000000003,
+              "relative_error": 0.05072196201374141,
+              "relative_error_percent": 5.072196201374141,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 51.852869,
+              "predicted_ms": 54.840138,
+              "absolute_error_ms": 2.987269000000005,
+              "relative_error": 0.05761048631658173,
+              "relative_error_percent": 5.761048631658173,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 51.701771,
+              "predicted_ms": 54.2788,
+              "absolute_error_ms": 2.577028999999996,
+              "relative_error": 0.04984411462423591,
+              "relative_error_percent": 4.984411462423591,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 51.638699,
+              "predicted_ms": 54.581205,
+              "absolute_error_ms": 2.9425059999999945,
+              "relative_error": 0.05698257425114437,
+              "relative_error_percent": 5.698257425114437,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 50.771342,
+              "predicted_ms": 53.516607,
+              "absolute_error_ms": 2.7452650000000034,
+              "relative_error": 0.05407115297444774,
+              "relative_error_percent": 5.407115297444774,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 51.325051,
+              "predicted_ms": 54.274424,
+              "absolute_error_ms": 2.9493730000000014,
+              "relative_error": 0.057464589757543566,
+              "relative_error_percent": 5.746458975754357,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        "forward": {
+          "median": {
+            "actual_ms": 24.0183295,
+            "predicted_ms": 24.601867,
+            "absolute_error_ms": 0.5835374999999985,
+            "relative_error": 0.02429550731244646,
+            "relative_error_percent": 2.429550731244646,
+            "limit": 0.05,
+            "within_tolerance": true,
+            "verdict": "PASS"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 24.152263,
+              "predicted_ms": 24.954691,
+              "absolute_error_ms": 0.802427999999999,
+              "relative_error": 0.03322371903618303,
+              "relative_error_percent": 3.322371903618303,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 24.181935,
+              "predicted_ms": 24.65943,
+              "absolute_error_ms": 0.4774950000000011,
+              "relative_error": 0.019745938445372594,
+              "relative_error_percent": 1.9745938445372595,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 24.286103,
+              "predicted_ms": 24.779374,
+              "absolute_error_ms": 0.493271,
+              "relative_error": 0.02031083373071423,
+              "relative_error_percent": 2.031083373071423,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 23.893882,
+              "predicted_ms": 24.471812,
+              "absolute_error_ms": 0.5779299999999985,
+              "relative_error": 0.02418736310826338,
+              "relative_error_percent": 2.418736310826338,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 23.996745,
+              "predicted_ms": 24.546999,
+              "absolute_error_ms": 0.5502539999999989,
+              "relative_error": 0.02293035993006547,
+              "relative_error_percent": 2.293035993006547,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 24.09094,
+              "predicted_ms": 24.766655,
+              "absolute_error_ms": 0.6757150000000003,
+              "relative_error": 0.028048511183042267,
+              "relative_error_percent": 2.8048511183042266,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 23.881763,
+              "predicted_ms": 24.537021,
+              "absolute_error_ms": 0.6552579999999999,
+              "relative_error": 0.02743758909256406,
+              "relative_error_percent": 2.743758909256406,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 24.039914,
+              "predicted_ms": 24.656735,
+              "absolute_error_ms": 0.6168210000000016,
+              "relative_error": 0.02565820326977882,
+              "relative_error_percent": 2.5658203269778816,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 23.625279,
+              "predicted_ms": 24.282529,
+              "absolute_error_ms": 0.6572500000000012,
+              "relative_error": 0.027819777281783687,
+              "relative_error_percent": 2.7819777281783686,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 23.918343,
+              "predicted_ms": 24.53733,
+              "absolute_error_ms": 0.6189870000000006,
+              "relative_error": 0.025879175660287194,
+              "relative_error_percent": 2.5879175660287195,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            }
+          ]
+        },
+        "backward": {
+          "median": {
+            "actual_ms": 25.146617499999998,
+            "predicted_ms": 27.290899500000002,
+            "absolute_error_ms": 2.144282000000004,
+            "relative_error": 0.08527119005170394,
+            "relative_error_percent": 8.527119005170395,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 26.464513,
+              "predicted_ms": 27.898273,
+              "absolute_error_ms": 1.4337599999999995,
+              "relative_error": 0.05417670070104821,
+              "relative_error_percent": 5.417670070104821,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 25.628844,
+              "predicted_ms": 27.44168,
+              "absolute_error_ms": 1.8128360000000008,
+              "relative_error": 0.07073420869080169,
+              "relative_error_percent": 7.073420869080168,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 25.967112,
+              "predicted_ms": 27.683829,
+              "absolute_error_ms": 1.7167169999999992,
+              "relative_error": 0.06611120250877338,
+              "relative_error_percent": 6.611120250877338,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 24.993631,
+              "predicted_ms": 27.028063,
+              "absolute_error_ms": 2.034431999999999,
+              "relative_error": 0.08139801695880038,
+              "relative_error_percent": 8.139801695880038,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 25.064178,
+              "predicted_ms": 27.133009,
+              "absolute_error_ms": 2.068831000000003,
+              "relative_error": 0.08254134645867912,
+              "relative_error_percent": 8.254134645867913,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 25.229057,
+              "predicted_ms": 27.535965,
+              "absolute_error_ms": 2.306908,
+              "relative_error": 0.09143853454372075,
+              "relative_error_percent": 9.143853454372074,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 25.290487,
+              "predicted_ms": 27.204899,
+              "absolute_error_ms": 1.9144120000000022,
+              "relative_error": 0.07569692113876661,
+              "relative_error_percent": 7.569692113876661,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 25.060627,
+              "predicted_ms": 27.3769,
+              "absolute_error_ms": 2.316272999999999,
+              "relative_error": 0.09242677767000797,
+              "relative_error_percent": 9.242677767000798,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 24.61012,
+              "predicted_ms": 26.702217,
+              "absolute_error_ms": 2.0920970000000025,
+              "relative_error": 0.08500962205791775,
+              "relative_error_percent": 8.500962205791774,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 24.873004,
+              "predicted_ms": 27.200687,
+              "absolute_error_ms": 2.327682999999997,
+              "relative_error": 0.09358270516902568,
+              "relative_error_percent": 9.358270516902568,
+              "limit": 0.05,
+              "within_tolerance": false,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        "optimizer": {
+          "median": {
+            "actual_ms": 2.5348235,
+            "predicted_ms": 2.5359385000000003,
+            "absolute_error_ms": 0.0011150000000004212,
+            "relative_error": 0.0004398728353277541,
+            "relative_error_percent": 0.04398728353277541,
+            "limit": 0.05,
+            "within_tolerance": true,
+            "verdict": "PASS"
+          },
+          "samples": [
+            {
+              "ordinal": 5,
+              "actual_ms": 2.536556,
+              "predicted_ms": 2.534517,
+              "absolute_error_ms": 0.002038999999999902,
+              "relative_error": 0.0008038458445230076,
+              "relative_error_percent": 0.08038458445230076,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 6,
+              "actual_ms": 2.531142,
+              "predicted_ms": 2.534768,
+              "absolute_error_ms": 0.003626000000000129,
+              "relative_error": 0.001432554949505057,
+              "relative_error_percent": 0.1432554949505057,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 7,
+              "actual_ms": 2.539185,
+              "predicted_ms": 2.528856,
+              "absolute_error_ms": 0.010328999999999589,
+              "relative_error": 0.004067840665410196,
+              "relative_error_percent": 0.4067840665410196,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 8,
+              "actual_ms": 2.529615,
+              "predicted_ms": 2.53547,
+              "absolute_error_ms": 0.005854999999999944,
+              "relative_error": 0.002314581467930868,
+              "relative_error_percent": 0.23145814679308682,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 9,
+              "actual_ms": 2.539368,
+              "predicted_ms": 2.537551,
+              "absolute_error_ms": 0.0018169999999999575,
+              "relative_error": 0.0007155323686838448,
+              "relative_error_percent": 0.07155323686838448,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 10,
+              "actual_ms": 2.532872,
+              "predicted_ms": 2.537518,
+              "absolute_error_ms": 0.00464600000000015,
+              "relative_error": 0.0018342814007182955,
+              "relative_error_percent": 0.18342814007182956,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 11,
+              "actual_ms": 2.529521,
+              "predicted_ms": 2.53688,
+              "absolute_error_ms": 0.0073590000000001154,
+              "relative_error": 0.002909246454170618,
+              "relative_error_percent": 0.2909246454170618,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 12,
+              "actual_ms": 2.538158,
+              "predicted_ms": 2.54757,
+              "absolute_error_ms": 0.009411999999999754,
+              "relative_error": 0.0037082009866997064,
+              "relative_error_percent": 0.3708200986699706,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 13,
+              "actual_ms": 2.535943,
+              "predicted_ms": 2.531861,
+              "absolute_error_ms": 0.004081999999999919,
+              "relative_error": 0.0016096576303173686,
+              "relative_error_percent": 0.16096576303173687,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            },
+            {
+              "ordinal": 14,
+              "actual_ms": 2.533704,
+              "predicted_ms": 2.536407,
+              "absolute_error_ms": 0.0027029999999999,
+              "relative_error": 0.0010668175919522958,
+              "relative_error_percent": 0.10668175919522958,
+              "limit": 0.05,
+              "within_tolerance": true,
+              "verdict": "PASS"
+            }
+          ]
+        }
+      },
+      "scope": "Explicit command active GPU time only; no residual policy registration, all-rank comparison, simulated step, or formal verdict.",
+      "formal_accuracy_passed": false
+    }
+  ],
+  "scope": "Single-rank repetition-zero, explicit-command GPU active time, medians of ten samples compared separately. Not a numerical qualification, cross-rank bound or simulated step."
+}
