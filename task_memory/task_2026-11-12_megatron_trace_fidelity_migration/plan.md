@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
 | 2026-12-09 | Verified all three TP native compute measurements. |
 | 2026-12-09 | Delivered the isolated Dense reader patch and source-bound CPU plan. |
@@ -893,3 +894,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: All three original TP profiles for `00c142c3-2a05-495f-877d-a90fdebfde47` passed the native compute reader. Its 240 distinct rank/step samples and all 96 total/forward/backward/optimizer medians agree with the independent reader. No corresponding fake dataset or simulated step accuracy is established. Expert four-mode owner `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb` was Pending at 05:10:27 UTC. Follow only that owner through its 14 original artifacts and compare the two profiles to the committed 18-group predictions. Dense peers, formal timing and Ticket 10 replacements remain closed.
 
 09: TP native compute verification is complete. The original files remain native-only; a formal Q6 input must bind the measured marker and current native policy and provide the fields required by `compare_compute`.
+
+09: The separate Dense rank-zero worker now publishes its own `nvidia-smi` line and job/replica/node in the business report. Its release checks the terminal identity, expected GPU model and UUID syntax before accepting the seven original digests. Eight CPU checks passed. The failed original remains closed. The prospective two-mode plan has no registered budget and no job: the actual SDK serialized the expected shape but refused the unbound Expert reservation. Require fresh locked node/admission checks before any registration. Keep Expert on its original UID and compare the two profiles only after original verification.

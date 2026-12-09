@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
 | 2026-12-09 | Verified all three TP native compute measurements. |
 | 2026-12-09 | Bound the original Expert four-mode owner and reader before profile intake. |
@@ -11102,3 +11103,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: All three original TP profiles for `00c142c3-2a05-495f-877d-a90fdebfde47` passed the native compute reader. Its 240 distinct rank/step samples and all 96 total/forward/backward/optimizer medians agree with the independent reader. No corresponding fake dataset or simulated step accuracy is established. [Per-rank evidence](phase_m_qwen_tensor_parallel_20261209_compute_summary.json). Expert four-mode owner `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb` was Pending at 05:10:27 UTC. Follow only that owner through its 14 original artifacts and compare the two profiles to the committed 18-group predictions. Dense peers, formal timing and Ticket 10 replacements remain closed.
 
 09: The 420-second read-only AGY milestone review emitted a partial report before exit 124. No completed verdict or resubmission. Local checks confirm the 240 native samples and 96 medians. The retained summaries name `orphan_correlations`; the formal comparator reads `orphan_correlation_count`. Supply the explicit current native marker and policy to any future Q6 consumer and qualify the real input path before interpreting an error value. Do not pass these archival reports directly to Q6 or relabel native samples as fake. [Review disposition](phase_m_qwen_tensor_parallel_20261209_compute_milestone_review.json).
+
+09: The separate Dense rank-zero worker now publishes its own `nvidia-smi` line and job/replica/node in the business report. Its release checks the terminal identity, expected GPU model and UUID syntax before accepting the seven original digests. Eight CPU checks passed. The failed original remains closed. The prospective two-mode plan has no registered budget and no job: the actual SDK serialized the expected shape but refused the unbound Expert reservation. [phase_m_dense_20261209_fit_device_verification.json](phase_m_dense_20261209_fit_device_verification.json)

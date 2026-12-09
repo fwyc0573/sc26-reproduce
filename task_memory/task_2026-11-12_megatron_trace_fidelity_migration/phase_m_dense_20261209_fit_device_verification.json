@@ -1,0 +1,149 @@
+{
+  "base": "6a8d7c4fcd95ad2c424d14b0147bb8efed1a924c",
+  "revision": "43276eb96e7ac681e3da4c4b7002d2572b9212eb",
+  "patch_sha256": "1b6db9b60187af658852d904ae418de7fce48492b8410c94ff37b78863015211",
+  "patch_reproduced_tests_tree": true,
+  "archive": "phase_m_dense_20261209_fit_device_cpu.tar.gz",
+  "archive_sha256": "0b728168f587b6aa29575bcc11b5a9d80f0ed45ebe6e39bab22aad6b4bf7889e",
+  "acceptance": {
+    "cpu_suite": "8 passed, 25 deselected, 1 warning in 89.70s (0:01:29)",
+    "original_on": {
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 160,
+      "pp_records": 80,
+      "raw_records": 240,
+      "pipeline_receives": 60,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "get_batch": 40,
+        "forward_step": 40,
+        "send_forward": 40,
+        "recv_backward": 40,
+        "backward_step": 40,
+        "dp_allreduce": 10
+      }
+    },
+    "worker_query": "nvidia-smi --query-gpu=name,uuid --format=csv,noheader",
+    "worker_revoked_by_fixture": [
+      "foreign replica",
+      "wrong GPU model"
+    ],
+    "cpu_fixture_not_physical_device": true
+  },
+  "proposed": {
+    "marker": "20261209densefitdevice1",
+    "canonical_plan_sha256": "77814f1d1031bd2c7a91e51f5dbf51f20f37f4b8af70b5963fcb6dc1127e546d",
+    "reference_plan_sha256": "84215039eacdfc444d0543ea2ae18a3ab0f7c0b28087701d0149299856a65040",
+    "original_plan_sha256": "c5b602bd64af6fdd17efab71b0e607f952a2d31c8c2bac6649eb0f3204dda4fa",
+    "source_count": 1767,
+    "matching_training_inputs": true,
+    "same_two_commands_by_mode_rank_repetition_counts": true,
+    "same_resource_shape": true,
+    "old_budget_refusal": "Staged budget stage, case or marker differs",
+    "original_uid": "80525f15-a54b-47a9-9a5c-4b5186f1c650",
+    "original_phase": "Failed",
+    "original_freeze_released": false,
+    "old_attempt": 0,
+    "registered": false,
+    "job_created": false
+  },
+  "price": {
+    "marker": "20261209densefitdevice1",
+    "rank": 0,
+    "mode": [
+      "on",
+      "on_nvtx"
+    ],
+    "canonical_plan": "77814f1d1031bd2c7a91e51f5dbf51f20f37f4b8af70b5963fcb6dc1127e546d",
+    "contract": "8c7e9bc37795d88726fe2db904955191a530fcc65b7f5ed08d9c5f663c2f1022",
+    "proposed_budget_sha256": "4c279d74cc519c040fe5787fc169208999b7e473b1068d5f571efbd1557bc93f",
+    "canonical_budget_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_dense_preparation_20261209densefitdevice1_rank0.json",
+    "resources": {
+      "cpu": 8,
+      "gpu": 1,
+      "memory_gb": 128,
+      "replicas": 1,
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "mounts": [
+        "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+        "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+      ],
+      "positive_tags": [
+        "H800"
+      ]
+    },
+    "max_gpu_minutes": 45,
+    "max_cpu_minutes": 360,
+    "max_bytes": 67108864,
+    "historical_rank0": {
+      "rank": 0,
+      "name": "exp-1208-170848-593968",
+      "uid": "5d109b82-4c0a-4f00-9392-74625cb6e6c7",
+      "native_operand_marker": "20261208host1",
+      "mode_count": 2,
+      "artifact_count": 7,
+      "owner": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_preparation_20261208host1fitb_rank0_submission.json",
+      "owner_sha256": "c71e3c62229f9c91063a3f0feaf23a08354a6dea45298b3c5c169bd93378595e",
+      "container_seconds": 1955.0,
+      "reservation_to_release_seconds": 1976.148781,
+      "sampled_peak_rank_bytes": 25992722,
+      "sampled_peak_total_bytes": 25992722,
+      "released_artifact_bytes": 25992722
+    },
+    "original_failed_owner": "80525f15-a54b-47a9-9a5c-4b5186f1c650",
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "refused_attempt1": "Requested stage, unit or attempt is not explicitly approved",
+    "registered": false,
+    "job_created": false,
+    "require_fresh_admission": true
+  },
+  "sdk": {
+    "at": "2026-12-09T05:19:05.235066+00:00",
+    "canonical_plan_sha256": "77814f1d1031bd2c7a91e51f5dbf51f20f37f4b8af70b5963fcb6dc1127e546d",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": [
+        "Non-terminal task GPU job is unbound: exp-1209-130207-925968 (Pending)"
+      ]
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "first_read_only_sdk_timeout_seconds": 75,
+  "original_seven_file_release": false,
+  "other_ranks_admitted": false,
+  "formal_accuracy": false
+}
