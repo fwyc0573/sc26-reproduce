@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Accepted the reviewed all-rank Expert overlap state milestone and recorded the device limits. |
 | 2026-12-10 | Verified the original joint device capture and independent layer verdicts. |
 | 2026-12-10 | Bound the dual-layer observation to its original eight-H800 node. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 7. |
@@ -11367,3 +11368,5 @@ Ticket 10 — Rank 7: `exp-1210-073405-632841` / `b5c82a49-6ff9-4074-a074-5abb29
 Ticket 10 — `exp-1210-073852-367871` / `1a44b41f-b377-4243-8486-2f282af5f48c` was observed Running on `gpu-h800-0140.host.platform.shaipower.com`. Fresh accounting: 1+8 GPUs; excluded ['gpu-h800-0235.host.platform.shaipower.com']. One attempt, 15 min / 2 GiB. [Admission](qwen_bucket_profile_20261210ep318321_admission.json).
 
 Ticket 10 — Original `exp-1210-073852-367871` / `1a44b41f-b377-4243-8486-2f282af5f48c` completed the historical prefix on 8 ranks (48 rank-steps); container 59 s, first-Running watchdog 57.3 s, 487,322 bytes. Layer results: 0.decoder.layers.5.mlp: unknown (cannot assign both FC2 slots to one device GEMM), 0.decoder.layers.4.mlp: unknown (cannot assign both FC2 slots to one device GEMM). Unique measured DDP event pairs: 0. [Verified](qwen_bucket_profile_20261210ep318321_verified.json); [checks](qwen_bucket_profile_20261210ep318321_terminal_checks.tar.gz). No last device producer, remote completion, downstream consumer or formal timing inferred.
+
+Expert overlap state PASS for eight independent rank replays: six initial fields per rank and 120 rank-steps × 16 fields = 1,920 successful comparisons. `pre_dp_grads` is observational. Rank 7 took 314 s and retained 24,245,676 B. All eight: 32 cloud originals, 193,839,912 B, 2,610 container GPU-seconds. No elapsed timeline or formal timing follows. [Aggregate](phase_m_expert_overlap_20261210_all_rank_strict.json); [independent AGY review and aggregation command](phase_m_expert_overlap_20261210_all_rank_review.tar.gz). The joint device original verified all eight six-step prefixes, but the original pinned reader could not assign the FC2 launches to a single kernel in either layer. Continue with the same SQLite on CPU; hold all new timing units until the native reference is separately priced and usable.
