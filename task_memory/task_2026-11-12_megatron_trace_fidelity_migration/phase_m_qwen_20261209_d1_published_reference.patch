@@ -1,0 +1,285 @@
+From cc79e07a61b4752f5187703a59940c214c2aeaed Mon Sep 17 00:00:00 2001
+From: fwyc0573 <935953068@qq.com>
+Date: Wed, 9 Dec 2026 23:05:10 +0800
+Subject: [PATCH] Read native publication records from the registered directory
+ against the frozen producer
+
+---
+ ...eport_2026-12-09_d1_published_reference.md |  15 +++
+ .../native_timing_reference.py                | 101 ++++++++++++++++++
+ .../target_dense_timing_matrix.py             |  79 +-------------
+ .../test_target_dense_timing_matrix.py        |  27 +++++
+ 4 files changed, 144 insertions(+), 78 deletions(-)
+ create mode 100644 task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-12-09_d1_published_reference.md
+ create mode 100644 tests/integration/megatron_fidelity/native_timing_reference.py
+
+diff --git a/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-12-09_d1_published_reference.md b/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-12-09_d1_published_reference.md
+new file mode 100644
+index 0000000..042d40b
+--- /dev/null
++++ b/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/test_report_2026-12-09_d1_published_reference.md
+@@ -0,0 +1,15 @@
++# D1 native reference consumption
++
++## Modification History
++
++| Date | Change |
++| --- | --- |
++| 2026-12-09 | Verified both canonical native plans with a separate reader and frozen producer. |
++
++The independent reader from `7812a9a` checks every source digest in the producer and traverses imports from its flat integration modules. The consumer uses the D1 capture check from `2c5547f`, locates the four native files in the specified publication directory, binds their absolute names, source manifest and command list to the released owner and uses the plan’s original operand qualification. Default callers still read the local task directory. Both frozen checkouts retain their original files. Run the independent reader with the frozen producer first on `PYTHONPATH`, as in the earlier native release.
++
++CPU (Python 3.12.13, `/data/ycfeng/envs/megatron-core020-cu130/bin/python`), integration directory `D=tests/integration/megatron_fidelity`, `F=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-fake-rank2`; `Y` is the `phase-m-d1-replay-prefix` worktree and `U` this checkout. `PYTHONPATH=$Y/$D:$U/$D $PY -B $F/d1-published-reference.py CASE fixture` with `CASE=tensor_parallel` and `expert_replicas`: both accepted the isolated quartet only against its own paths, all 1,841/1,842 source pins and authentic qualification; no missing or changed execution sources. Each rejected the historical real owner, unavailable canonical quartet, relocated slot, substituted historical CMD, and missing reachable submission dependency. Fixture UIDs do not identify a job, and neither fixture contains measured samples. `tensor_parallel running` separately refused the incomplete live publication. Historical documents were not modified.
++
++From this consumer: `TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G $PY -B -m pytest -q --noconftest --disable-warnings --basetemp=$F/d1-intake-tests tests/unit_tests/profiler/{test_target_dense_timing_matrix,test_target_native_reference_identity,test_fit_screen_route,test_fit_screen_inputs}.py -k "native_identity or native_reference or actual_entrypoint_closure or closure_refuses or execution_source_closure or native_manifest_keeps_shared or source_collector or pilot_in_formal"` returned **45 passed, 362 deselected**. The baseline producer rejects its shared pytest imports as flat harness modules. The unchanged historical reader validates 1,653 target entries but does not distinguish the two capture checkouts. Reused its regression test: same command with `--basetemp=$F/d1-real-closure-tests tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k native_manifest_keeps_shared` returned **1 passed, 278 deselected**. No live terminal result or numerical gate is asserted by this report.
++
++AGY milestone review, Gemini 4 Carbon Medium, plan mode, 180 s: exit 124, empty stdout, stderr `error: interrupted`. No independent verdict or resubmission. Verification evidence and the original job lifecycle belong to the canonical integration task directory.
+diff --git a/tests/integration/megatron_fidelity/native_timing_reference.py b/tests/integration/megatron_fidelity/native_timing_reference.py
+new file mode 100644
+index 0000000..e2062a5
+--- /dev/null
++++ b/tests/integration/megatron_fidelity/native_timing_reference.py
+@@ -0,0 +1,101 @@
++"""Consume native timing receipts against the sources in their producing checkout."""
++
++import json
++from pathlib import Path
++
++
++def require_current_execution_source_closure(frozen, submitted=(), *, immutable=(), label="execution"):
++    """Verify immutable producer pins and the complete current execution closure."""
++    import target_dense_timing_matrix as timing
++
++    frozen = {str(Path(path).resolve()): digest
++              for path, digest in timing.execution_source_hashes(frozen).items()}
++    timing.require(frozen, f"{label} source manifest is empty")
++    immutable = {str(path) for path in timing.execution_source_paths(immutable)}
++    timing.require(immutable <= frozen.keys(), f"{label} immutable source manifest is incomplete")
++    verdict = timing.verify_hashes(frozen)
++    timing.require(any(Path(path).is_relative_to(timing.TARGET) for path in frozen),
++            f"{label} target source manifest is empty or incomplete")
++    target_paths = {path for path in frozen if Path(path).is_relative_to(timing.TARGET) or path in immutable}
++    timing.require(all(verdict[path] for path in target_paths),
++            f"{label} target or immutable source changed or is incomplete")
++
++    # Only the flat harness owns these imports. Package and pytest sources stay
++    # in the full digest check; path-loaded execution dependencies are walked below.
++    integration = Path(timing.__file__).resolve().parent
++    entries = [path for key in frozen if (path := Path(key)).parent == integration and path.suffix == ".py"]
++    names = {path.name for path in entries}
++    reachable = timing.task_module_sources(entries,
++        include_memory=bool(names & {"memory_pilot.py", "memory_pilot_work.py", "fit_wire_preparation.py"}),
++        include_operand_pilot="operand_pilot_protocol.py" in names,
++        include_cp=bool(names & timing.CP_ONLY_MODULES))
++    missing = {str(path) for path in reachable} - frozen.keys()
++    moved = {path for path, current in verdict.items() if not current and path not in target_paths}
++    target, drift = timing.target_source_drift(frozen, submitted, immutable=immutable)
++    if moved or missing:
++        timing.require(isinstance(submitted, dict),
++                f"{label} source changed without a complete refreeze: {sorted(moved | missing)}")
++        manifest = {str(Path(path).resolve()): digest
++                    for path, digest in timing.execution_source_hashes(submitted).items()}
++        required = frozen.keys() | {str(path) for path in reachable}
++        timing.require(required <= manifest.keys(),
++                f"{label} source changed without a complete refreeze: {sorted(required - manifest.keys())}")
++        timing.require(all(timing.verify_hashes(manifest).values()), f"{label} refrozen source digest is not current")
++        drift = {"refrozen": sorted(moved | missing), "unobserved": []}
++    return target, drift
++
++
++def released_native_reference(case, paths, native_marker=None, *, task=None):
++    import target_dense_timing_matrix as timing
++    import qwen_operand_archive as archive
++
++    paths = set(paths)
++    native_marker = native_marker or case.native_timing_marker
++    task = timing.TASK if task is None else Path(task).resolve(strict=True)
++    native = {key: task / f"{case.prefix}_native_timing_{key}_{native_marker}.json"
++              for key in ("plan", "submission", "business", "verified")}
++    for key, path in native.items():
++        timing.require(path.is_file(), f"{case.name}: missing released native off/NVTX timing reference ({key}): {path}")
++    timing.require(case.pilot_steps is None, f"{case.name}: pilot cannot supply a formal native timing reference")
++    # A copied pilot must refuse in any slot, even if its owner and verifier
++    # agree on the copied bytes. Pilot windows retain the formal timing stem.
++    receipts = {key: json.loads(path.read_bytes()) for key, path in native.items()}
++    for receipt in receipts.values():
++        timing.ordinary_capture(receipt)
++    if case.dense_te:
++        timing.require(all(receipts[k].get('case') == case.name for k in ('plan', 'business', 'submission')),
++                'Foreign native timing case')
++    owner, verified = receipts["submission"], receipts["verified"]
++    timing.require(owner["case"] == case.name and owner["marker"] == native_marker
++            and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
++            and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == timing.IMAGE
++            and owner["matrix_sha256"] == timing.sha256(native["plan"]) and verified["passed"]
++            and verified["release_evidence"] == owner["source_release_evidence"]
++            and verified["business_sha256"] == timing.sha256(native["business"]),
++            "Replay retry requires the released native timing reference")
++    records = task
++    if archive.registered(case):
++        plan = receipts["plan"]
++        for key, field in (("plan", "plan_path"), ("submission", "receipt_path"),
++                           ("business", "local_report"), ("verified", "verified_path")):
++            timing.require(plan[field] == owner[field] == str(native[key]),
++                           f"Qwen native {key} was not published at its planned path")
++        timing.require(all(owner[key] == plan[key] for key in
++                           ("prerequisite_records", "source_sha256", "commands")),
++                       "Qwen native owner does not match its frozen plan")
++        records = Path(plan["prerequisite_records"]).resolve(strict=True)
++    capture_sources = archive.native_timing_capture_sources(case, owner, records)
++    paths.update(native.values())
++    target, drift = require_current_execution_source_closure(
++        owner["source_sha256"], {str(path): timing.sha256(path) for path in paths},
++        label="native timing reference")
++    paths = sorted(paths)
++    evidence = timing.prerequisites(paths, case, records)
++    if archive.registered(case):
++        archive.require_matched_timing(case, receipts, evidence)
++    evidence["harness_source_drift"]["native_timing_submission"] = drift
++    evidence["native_capture_sha256"] = capture_sources
++    evidence["native_timing_reference"] = {"marker": native_marker,
++                                           **{key: str(path) for key, path in native.items()}}
++    return paths, evidence
++
+diff --git a/tests/integration/megatron_fidelity/target_dense_timing_matrix.py b/tests/integration/megatron_fidelity/target_dense_timing_matrix.py
+index cb5b274..dac0ec4 100644
+--- a/tests/integration/megatron_fidelity/target_dense_timing_matrix.py
++++ b/tests/integration/megatron_fidelity/target_dense_timing_matrix.py
+@@ -19,6 +19,7 @@ import re
+ import stat
+ import sys
+ 
++from native_timing_reference import released_native_reference, require_current_execution_source_closure
+ import target_timing_cases as registry
+ from target_timing_cases import CASES, IMAGE, get_case, training_arguments
+ 
+@@ -480,43 +481,6 @@ def target_source_drift(frozen, submitted=(), *, immutable=()):
+     return under_target, drift
+ 
+ 
+-def require_current_execution_source_closure(frozen, submitted=(), *, immutable=(), label="execution"):
+-    """Verify immutable producer pins and the complete current execution closure."""
+-    frozen = {str(Path(path).resolve()): digest
+-              for path, digest in execution_source_hashes(frozen).items()}
+-    require(frozen, f"{label} source manifest is empty")
+-    immutable = {str(path) for path in execution_source_paths(immutable)}
+-    require(immutable <= frozen.keys(), f"{label} immutable source manifest is incomplete")
+-    verdict = verify_hashes(frozen)
+-    require(any(Path(path).is_relative_to(TARGET) for path in frozen),
+-            f"{label} target source manifest is empty or incomplete")
+-    target_paths = {path for path in frozen if Path(path).is_relative_to(TARGET) or path in immutable}
+-    require(all(verdict[path] for path in target_paths),
+-            f"{label} target or immutable source changed or is incomplete")
+-
+-    entries = [Path(path) for path in frozen
+-               if Path(path).is_relative_to(ROOT) and Path(path).suffix == ".py"]
+-    names = {path.name for path in entries}
+-    reachable = task_module_sources(entries,
+-        include_memory=bool(names & {"memory_pilot.py", "memory_pilot_work.py", "fit_wire_preparation.py"}),
+-        include_operand_pilot="operand_pilot_protocol.py" in names,
+-        include_cp=bool(names & CP_ONLY_MODULES))
+-    missing = {str(path) for path in reachable} - frozen.keys()
+-    moved = {path for path, current in verdict.items() if not current and path not in target_paths}
+-    target, drift = target_source_drift(frozen, submitted, immutable=immutable)
+-    if moved or missing:
+-        require(isinstance(submitted, dict),
+-                f"{label} source changed without a complete refreeze: {sorted(moved | missing)}")
+-        manifest = {str(Path(path).resolve()): digest
+-                    for path, digest in execution_source_hashes(submitted).items()}
+-        required = frozen.keys() | {str(path) for path in reachable}
+-        require(required <= manifest.keys(),
+-                f"{label} source changed without a complete refreeze: {sorted(required - manifest.keys())}")
+-        require(all(verify_hashes(manifest).values()), f"{label} refrozen source digest is not current")
+-        drift = {"refrozen": sorted(moved | missing), "unobserved": []}
+-    return target, drift
+-
+-
+ def require_current_capture_sources(frozen):
+     """Match the capture files actually pinned by a native owner to this checkout."""
+     current = {}
+@@ -935,47 +899,6 @@ def replay_retry_prerequisites(case, paths):
+     return paths, evidence
+ 
+ 
+-def released_native_reference(case, paths, native_marker=None):
+-    paths = set(paths)
+-    native_marker = native_marker or case.native_timing_marker
+-    native = {key: TASK / f"{case.prefix}_native_timing_{key}_{native_marker}.json"
+-              for key in ("plan", "submission", "business", "verified")}
+-    for key, path in native.items():
+-        require(path.is_file(), f"{case.name}: missing released native off/NVTX timing reference ({key}): {path}")
+-    require(case.pilot_steps is None, f"{case.name}: pilot cannot supply a formal native timing reference")
+-    # A copied pilot must refuse in any slot, even if its owner and verifier
+-    # agree on the copied bytes. Pilot windows retain the formal timing stem.
+-    receipts = {key: json.loads(path.read_bytes()) for key, path in native.items()}
+-    for receipt in receipts.values():
+-        ordinary_capture(receipt)
+-    if case.dense_te:
+-        require(all(receipts[k].get('case') == case.name for k in ('plan', 'business', 'submission')),
+-                'Foreign native timing case')
+-    owner, verified = receipts["submission"], receipts["verified"]
+-    require(owner["case"] == case.name and owner["marker"] == native_marker
+-            and owner["terminal"]["phase"] == "Succeeded" and owner["owner_exit_code"] == 0
+-            and owner["freeze_released"] and owner["source_hashes_unchanged"] and owner["image"] == IMAGE
+-            and owner["matrix_sha256"] == sha256(native["plan"]) and verified["passed"]
+-            and verified["release_evidence"] == owner["source_release_evidence"]
+-            and verified["business_sha256"] == sha256(native["business"]),
+-            "Replay retry requires the released native timing reference")
+-    import qwen_operand_archive as archive
+-    capture_sources = archive.native_timing_capture_sources(case, owner, TASK)
+-    paths.update(native.values())
+-    target, drift = require_current_execution_source_closure(
+-        owner["source_sha256"], {str(path): sha256(path) for path in paths},
+-        label="native timing reference")
+-    paths = sorted(paths)
+-    evidence = prerequisites(paths, case)
+-    if archive.registered(case):
+-        archive.require_matched_timing(case, receipts, evidence)
+-    evidence["harness_source_drift"]["native_timing_submission"] = drift
+-    evidence["native_capture_sha256"] = capture_sources
+-    evidence["native_timing_reference"] = {"marker": native_marker,
+-                                           **{key: str(path) for key, path in native.items()}}
+-    return paths, evidence
+-
+-
+ def elapsed_limit(policy):
+     if "version" not in policy:  # Only the exact historic schema-2 policy resolves below.
+         return policy["limit_minutes"]
+diff --git a/tests/unit_tests/profiler/test_target_dense_timing_matrix.py b/tests/unit_tests/profiler/test_target_dense_timing_matrix.py
+index 1b6bea9..fe7ae12 100644
+--- a/tests/unit_tests/profiler/test_target_dense_timing_matrix.py
++++ b/tests/unit_tests/profiler/test_target_dense_timing_matrix.py
+@@ -2112,3 +2112,30 @@ def test_overlap_allocation_does_not_qualify_missing_residual_evidence(modules,
+         result = explain_case({"unknown_activities": [], "activities": []}, 0, case, kind)
+         assert result["qualified"] is False and result["policy_applied"] is False
+         assert result["evidence"] == "No accepted case-specific residual policy."
++
++
++def test_native_manifest_keeps_shared_suite_pins_outside_flat_import_walk(modules, tmp_path, monkeypatch):
++    timing = modules.timing
++    integration = tmp_path / 'tests/integration/megatron_fidelity'
++    suite = tmp_path / 'tests/unit_tests/profiler'
++    target = tmp_path / 'upstream'
++    for directory in (integration, suite, target):
++        directory.mkdir(parents=True)
++    monkeypatch.setattr(timing, 'ROOT', tmp_path)
++    monkeypatch.setattr(timing, '__file__', str(integration / 'target_dense_timing_matrix.py'))
++    monkeypatch.setattr(timing, 'TARGET', target)
++    entry, dependency = integration / 'capture.py', integration / 'rank_steps.py'
++    suite_entry, sibling = suite / 'test_activity.py', suite / 'test_native_cmd_activity.py'
++    upstream = target / 'train.py'
++    entry.write_text('import rank_steps\n')
++    suite_entry.write_text('from test_native_cmd_activity import scalar_capture\n')
++    for path in (upstream, dependency, sibling):
++        path.write_text('scalar_capture = 1\n')
++    pins = {str(p): timing.sha256(p) for p in (entry, dependency, suite_entry, sibling, upstream)}
++    checked, drift = timing.require_current_execution_source_closure(pins)
++    assert checked == {str(upstream): True} and drift == {'refrozen': [], 'unobserved': []}
++    with pytest.raises(ValueError, match='complete refreeze.*rank_steps'):
++        timing.require_current_execution_source_closure({k: v for k, v in pins.items() if k != str(dependency)})
++    sibling.write_text('scalar_capture = 2\n')
++    with pytest.raises(ValueError, match='complete refreeze.*test_native_cmd_activity'):
++        timing.require_current_execution_source_closure(pins)
+-- 
+2.34.1
+

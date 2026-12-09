@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound TP native attempt 0 to its running UID and verified the first 8-rank window against the D1 source. |
 | 2026-12-09 | Bound native identity to the executed checkout and retained independent historical qualification pins. |
 | 2026-12-09 | Verified the final D1 prefix repair on CPU and found that native plans retain two different capture checkouts. |
 | 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
@@ -11214,3 +11215,5 @@ Ticket 09 D1: independent NVTX predictions matched all 560 rank-one CMD completi
 Ticket 09: the final D1 source repair preserves all 560 command texts on fixed event inputs. Strict and timed rank-one plans prepared for both cases; no corrected device evidence. The two historical native owners and both new native previews fail the current capture reader; retain both provenance and runtime pins. No spend, replacement or third repair. [CPU and native refusal evidence](test_report_2026-12-09_d1_prefix_repair.md).
 
 Ticket 09: both new six-window native plans pass capture identity on CPU; both released old owners and all ten altered plans were rejected. All six prospective plans now separate the canonical budget directory from the executing checkout. See the [reader/pricing evidence](test_report_2026-12-09_d1_prefix_repair.md); no hardware result follows.
+
+TP `exp-1209-230225-064293` / `ee883123-8c0e-4be8-89a5-9fec04a71443`: 0+8/8, `i-fengyicheng`, codesign/H800, `gpu-h800-0320`, container Running at 23:03:07 HKT. The first unprofiled window returned all eight original rank reports, 120 rank-steps / 80 measured, median of the ten distributed step maxima 839.610 ms. All eight report digests and current runtime capture pins match. This is window 1 of 6, not native release. Expert is conditional on successful TP original verification and source-bound reference consumption, then another locked 0+8/8. Both rank-one strict units and both rep0 units remain unregistered. D1 is at 2/2; no spent attempt may be replaced. [Admission](phase_m_qwen_tensor_parallel_20261209_d1prefix_native_admission.json); [first window](phase_m_qwen_tensor_parallel_20261209_d1prefix_first_native_window.json); [predictions](phase_m_qwen_20261209_d1prefix_rank1_predictions.json); [commands and limitations](test_report_2026-12-09_d1_prefix_repair.md).

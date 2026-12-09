@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound TP native attempt 0 to its running UID and verified the first 8-rank window against the D1 source. |
 | 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
 | 2026-12-09 | Registered the single tensor_parallel rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Registered the single expert_replicas rank-four strict replay with exclusive node admission. |
@@ -1232,3 +1233,5 @@ tensor_parallel rank 4 strict only, canonical plan `d2b1d4931bec79f7f6bdde6dd337
 > 继续，类似的预算都批准
 
 TP rank 2 strict, attempt 0: at 2026-12-09T14:00:40.765795+00:00 the lock recorded 0 active + 1 requested of 8, no blockers. Plan `75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc`, budget `31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e`. One H800/codesign, 8 CPU, 128000 MiB, 20 minutes from first observed Running and 64 MiB. CPU qualification `3bdc35c2-1500-45de-8394-08069be74fce` and native timing owner `00c142c3-2a05-495f-877d-a90fdebfde47` are separate prerequisites. No peer, replacement or rep0 is admitted. [Admission evidence](phase_m_qwen_tensor_parallel_20261209_rank2_strict_admission.json).
+
+**[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续`. Applied once to D1 TP plan `5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a` and budget `62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc` after fresh 0+8/8: 8 H800, 64 CPU, 256000 MiB; 55 minutes from first Running, 440 GPU-min, 3520 CPU-core-min and 8 GiB; attempt 0 only. Expert is separate: its 50-minute, 6-GiB proposal requires successful TP release then fresh locked admission. Rank-one rep0 still requires its own verified strict. No numerical exception.

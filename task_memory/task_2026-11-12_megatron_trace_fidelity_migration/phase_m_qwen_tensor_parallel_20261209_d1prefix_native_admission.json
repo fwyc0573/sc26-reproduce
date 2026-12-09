@@ -1,0 +1,194 @@
+{
+  "recorded_utc": "2026-12-09T15:06:12.409875+00:00",
+  "case": "tensor_parallel",
+  "original_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "job": "exp-1209-230225-064293",
+  "platform_start": {
+    "at": "2026-12-09T15:04:03.159739+00:00",
+    "case": "tensor_parallel",
+    "job": "exp-1209-230225-064293",
+    "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+    "replica_uid": "39fe68ef-cd6a-4ab8-bcf0-044fa6838070",
+    "node": "gpu-h800-0320.host.platform.shaipower.com",
+    "first_observed_running": "2026-12-09T15:03:16.303822+00:00",
+    "container_started_at": "2026-12-09T15:03:07Z",
+    "restarts": 0,
+    "creator": "i-fengyicheng",
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      },
+      "requests": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      }
+    },
+    "group": "codesign",
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "source_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261209d1prefix1native",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "raw_plan_sha256": "480ece59cab2f9549357c1e3d40c546136def3ca83302e12e71b2609caf2696f",
+    "approval_sha256": "62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc",
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "worker_device_readback": "Pending first native window business output",
+    "formal_accuracy_passed": false
+  },
+  "first_window": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_tensor_parallel_20261209_d1prefix_first_native_window.json",
+  "registered": {
+    "at": "2026-12-09T14:54:26.158816+00:00",
+    "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "approval": "62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_target_qwen_tensor_parallel_native_timing_20261209d1prefix1native.json",
+    "registry_line": "    '62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_target_qwen_tensor_parallel_native_timing_20261209d1prefix1native.json',\n",
+    "previous_registry_counts": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix": 33,
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation": 38
+    },
+    "receipt_roots": 42,
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    }
+  },
+  "decision": {
+    "at": "2026-12-09T14:53:10.263972+00:00",
+    "case": "tensor_parallel",
+    "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "approval": "62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc",
+    "proceed_if_admitted": true,
+    "cap": {
+      "gpu": 8,
+      "cpu": 64,
+      "memory_mib": 256000,
+      "minutes_from_first_running": 55,
+      "gpu_minutes": 440,
+      "cpu_core_minutes": 3520,
+      "directory_bytes": 8589934592
+    },
+    "one_attempt_only": true,
+    "prior_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+    "dependency": "source-qualified TP input, fresh full-task admission",
+    "review": {
+      "model": "gemini-4-carbon-medium",
+      "scope": "native spending order and caps only",
+      "exit": 124,
+      "timeout_s": 180,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "verdict": null,
+      "resubmitted": false
+    }
+  },
+  "sdk": {
+    "at": "2026-12-09T14:51:33.266177+00:00",
+    "canonical_plan_sha256": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "capacity_snapshot": {
+    "at": "2026-12-09T14:50:49.810458+00:00",
+    "group": "codesign",
+    "visible_group_nodes": 143,
+    "node_shapes_with_requested_resources_including_preemptible": 0,
+    "scope": "Group node details only. No prediction of remaining chargeable quota, placement, GPU model or guaranteed start. Real task ownership and allocation remain subject to admission and scheduling."
+  },
+  "live_preflight": {
+    "at": "2026-12-09T15:01:07.782765+00:00",
+    "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "approval": "62400590294d53e094be082d6936b4cdb349bf5842aac3260783d5f02e9811dc",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "inputs": {
+      "snapshot_stat_count": 8,
+      "rank_audit_sha_count": 8,
+      "qualification_and_worker_matched": true,
+      "full_snapshot_sha_previously_reopened": true
+    },
+    "attempt_1_refused": true
+  },
+  "expert_decision": {
+    "at": "2026-12-09T14:53:10.266495+00:00",
+    "case": "expert_replicas",
+    "plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+    "approval": "ff5391570befdbb18537871dd7018e9f1ae92345d76527d9f8cc0ca5cd80b8de",
+    "proceed_if_admitted": true,
+    "cap": {
+      "gpu": 8,
+      "cpu": 64,
+      "memory_mib": 256000,
+      "minutes_from_first_running": 50,
+      "gpu_minutes": 400,
+      "cpu_core_minutes": 3200,
+      "directory_bytes": 6442450944
+    },
+    "one_attempt_only": true,
+    "prior_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+    "dependency": "TP original verified, live successful release",
+    "review": {
+      "model": "gemini-4-carbon-medium",
+      "scope": "native spending order and caps only",
+      "exit": 124,
+      "timeout_s": 180,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "verdict": null,
+      "resubmitted": false
+    }
+  },
+  "expert_registered": false,
+  "expert_submitted": false,
+  "rank1_forecast_sha256": "a6066e7e2135715ce8bb44e748317efb14c61388da20dc7c0f5ceeb31c2eefc8",
+  "formal_accuracy_passed": false
+}

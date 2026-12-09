@@ -1,0 +1,2545 @@
+{
+  "created_at": "2026-12-09T15:02:41.424181+00:00",
+  "basis": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_nonoverlap_20261209_rank1_capture_cost.json.gz",
+  "basis_sha256": "c202a3ad99654852a75e7e5f54d08800f3eebdae76a256be20fa72229bb11af5",
+  "cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+  "rank": 1,
+  "repetition": 0,
+  "protocol": "All ordinals 5–14. Test completion queries after CMD synchronization, command by command in on_nvtx. Retain measured errors even if counts differ. Compare on_nvtx vs nvtx CUDA runtime and remaining main-thread time, and measured step wall times for all four modes, separately. No forecast of host time, wall speedup, or numerical accuracy.",
+  "cases": {
+    "expert_replicas": {
+      "rep0_plan": "444e1bd673f26dfe7f157233d4dfcdb5415ed98de1fd88ffc206be4b80a922eb",
+      "native_plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+      "historical_rep0_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "steps": [
+        {
+          "ordinal": 5,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=0|iter=5|cmd_uid=cmd-41b3e499b1a6",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=1|iter=5|cmd_uid=cmd-beb8cc34c0dd",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-07a68db572d5",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-f1073fcab3d1",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-0ca77cfe4bd4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-2ff60708e21b",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-379ef0b9e5d2",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-087ea633f0b6",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-039c96cac350",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-7b4202160cb1",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-d974e80692d2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-fd8b95300ebd",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-0e091dcdb9ba",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-2d3b478a8847",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-ae6d97f0920d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-7bc329716c31",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-8554a549c9df",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-03cfb1a9096f",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-dc4cbc0b2576",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-8a27f0bfd6a4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-e6a2bcbe3593",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-76d1cac4f3d7",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=7|iter=5|cmd_uid=cmd-ec7d0b291e98",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=7|iter=5|cmd_uid=cmd-b366a3b845f7",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-8798fc74f5ce",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=7|iter=5|cmd_uid=cmd-acf73acdc1f9",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-c4800d1d80fd",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=2|iter=5|cmd_uid=cmd-5dd6d11a86df",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 92032499,
+          "prior_wall_ms": {
+            "nvtx": 995.3241534531116,
+            "off": 604.8877295106649,
+            "on": 775.0987187027931,
+            "on_nvtx": 1100.713649764657
+          }
+        },
+        {
+          "ordinal": 6,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=3|iter=6|cmd_uid=cmd-7e4d8a9184a4",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=4|iter=6|cmd_uid=cmd-bde070bdb1e5",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=8|iter=6|cmd_uid=cmd-2949a8d82590",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=8|iter=6|cmd_uid=cmd-2c893a41f1d6",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-643cbdbae88e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-27aebfa0c6ed",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=8|iter=6|cmd_uid=cmd-d9ddd43ce310",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-bec7cd8a5d3b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-ebc63e524320",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-b95b1c4e57d9",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-64c71c019517",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-76a24a5c8568",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-0634485d204d",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-294867cc9453",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-7dbe8f44da55",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-ab007cd638a3",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-865b60f6ef21",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-7c9cf26743a1",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-59ef4c0b3623",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-89a6bc50b129",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-1d8de4f625ec",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-c9e6048be060",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=15|iter=6|cmd_uid=cmd-0f5cc05e8da0",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=15|iter=6|cmd_uid=cmd-356db372c8f0",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-8d99f7e9161c",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=15|iter=6|cmd_uid=cmd-48571e39bf52",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=1|iter=6|cmd_uid=cmd-0a0491cc8316",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=5|iter=6|cmd_uid=cmd-3f9602d09b70",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 119451414,
+          "prior_wall_ms": {
+            "nvtx": 969.4195874035358,
+            "off": 623.4471742063761,
+            "on": 764.9276349693537,
+            "on_nvtx": 1107.154980301857
+          }
+        },
+        {
+          "ordinal": 7,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=6|iter=7|cmd_uid=cmd-2b5d8d3b2851",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=7|iter=7|cmd_uid=cmd-8124154a03a5",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=16|iter=7|cmd_uid=cmd-179b280300e1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=16|iter=7|cmd_uid=cmd-2a5f42590971",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-8dce533fd3c1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-45337aaa09ae",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=16|iter=7|cmd_uid=cmd-816fc1ff26eb",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-5b240806e2b3",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-65b9c8444d41",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-616d1fd947e6",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-53e6c3b0dc2e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-65de8a2c7bad",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-441d2d7f6aed",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-6ca2b97590ea",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-ed9abe7fe9d7",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-f5eb493ec27a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-ba5949d53d10",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-8d387125cac8",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-493915de5008",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-bb5412d57381",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-ed0729fb9c47",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-ddce63dfacb5",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=23|iter=7|cmd_uid=cmd-66340672e78a",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=23|iter=7|cmd_uid=cmd-9c24055605af",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-29d12ac8e2b9",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=23|iter=7|cmd_uid=cmd-5eafde1e97dc",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=2|iter=7|cmd_uid=cmd-3d1279f95bf8",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=8|iter=7|cmd_uid=cmd-fc5fcd48e219",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 116164502,
+          "prior_wall_ms": {
+            "nvtx": 974.3346124887466,
+            "off": 605.8659162372351,
+            "on": 738.1944209337234,
+            "on_nvtx": 1109.1908439993858
+          }
+        },
+        {
+          "ordinal": 8,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=9|iter=8|cmd_uid=cmd-d3d6f0c2a08a",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=10|iter=8|cmd_uid=cmd-a4d675eb5a73",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=24|iter=8|cmd_uid=cmd-dcd54c076260",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=24|iter=8|cmd_uid=cmd-2cd52f1ca43d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-fe4d6c203895",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-37deeae240e6",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=24|iter=8|cmd_uid=cmd-3e0fd01a4ce9",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-950ddfe7c1e2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-c009caaaebf0",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-58f08ee4df14",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-536b30220623",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-9527cdd92081",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-c163e7fa05ec",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-50ed8d106c4c",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-c8b69afef5dd",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-4658bd1ce5c2",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-892afdcdddd8",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-6a098db5dc7f",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-08d766cf67e4",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-762450fb84a3",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-37fed6558ad5",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-146260942acf",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=31|iter=8|cmd_uid=cmd-bbae8c5fc6d2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=31|iter=8|cmd_uid=cmd-9df75af2733e",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-8b77c90c3149",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=31|iter=8|cmd_uid=cmd-2f41a572b774",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=3|iter=8|cmd_uid=cmd-1d049814c64f",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=11|iter=8|cmd_uid=cmd-f73d616351a8",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": -203489928,
+          "prior_wall_ms": {
+            "nvtx": 1312.219688668847,
+            "off": 612.7640847116709,
+            "on": 749.0933053195477,
+            "on_nvtx": 1116.0599514842033
+          }
+        },
+        {
+          "ordinal": 9,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=12|iter=9|cmd_uid=cmd-c876804828b2",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=13|iter=9|cmd_uid=cmd-ac4c34a58533",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=32|iter=9|cmd_uid=cmd-c87893a6dfb8",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=32|iter=9|cmd_uid=cmd-4ba4a67309d3",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-7d69b9ca80b4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-c01f9b389e2a",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=32|iter=9|cmd_uid=cmd-9e9c3a2f1cc5",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-04ebf738062e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-c8b79e58f76e",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-82dfe6d45bd5",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-949ae5abf6a4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-b09027af9e47",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-d914e897fb17",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-03b0c6917344",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-e4bf5cd30725",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-5587b6deb0a3",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-2e105e40a39b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-decfa631fc84",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-d193fd27ba7a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-ce85ea7b8c2b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-a1bd84a14db0",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-ad1b33cc48b7",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=39|iter=9|cmd_uid=cmd-e619ae4a8331",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=39|iter=9|cmd_uid=cmd-101313662cf9",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-e4bdb993c689",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=39|iter=9|cmd_uid=cmd-04fcc4601fea",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=4|iter=9|cmd_uid=cmd-19b577415c7f",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=14|iter=9|cmd_uid=cmd-28a010c811c1",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 130210979,
+          "prior_wall_ms": {
+            "nvtx": 976.0748855769634,
+            "off": 599.3743911385536,
+            "on": 755.3147822618484,
+            "on_nvtx": 1128.2397285103798
+          }
+        },
+        {
+          "ordinal": 10,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=15|iter=10|cmd_uid=cmd-0e1b44fffa28",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=16|iter=10|cmd_uid=cmd-98d0dffdef97",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=40|iter=10|cmd_uid=cmd-e59b3a8fc124",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=40|iter=10|cmd_uid=cmd-1c5a4b6a44fb",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-e8fbcdc5e3ae",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-61d2d03f0515",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=40|iter=10|cmd_uid=cmd-a9a2f31c0bcc",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-0268f2a42ef4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-205855cb3fe0",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-cd116ef76f81",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-10b37ef9eb86",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-390c3aff2c1c",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-4e6ee06cd890",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-601769bafffd",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-f1aa92e330c7",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-8e92044321cf",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-0972e305acb7",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-afc173e25209",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-4ff2a10e6bb0",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-98e99b2424a6",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-5996d1ab637e",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-62e75168da85",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=47|iter=10|cmd_uid=cmd-3e4694d5be23",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=47|iter=10|cmd_uid=cmd-d1d107912498",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-820ee3fc6c47",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=47|iter=10|cmd_uid=cmd-70ee3901b2bd",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=5|iter=10|cmd_uid=cmd-93dea66eccd2",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=17|iter=10|cmd_uid=cmd-dd01b1389011",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 88327885,
+          "prior_wall_ms": {
+            "nvtx": 985.0974716246128,
+            "off": 604.1910275816917,
+            "on": 752.5205817073584,
+            "on_nvtx": 1091.1325570195913
+          }
+        },
+        {
+          "ordinal": 11,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=18|iter=11|cmd_uid=cmd-804428ca1932",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=19|iter=11|cmd_uid=cmd-9547521d31ad",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=48|iter=11|cmd_uid=cmd-f1b12bdb6ca1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=48|iter=11|cmd_uid=cmd-a9b5b1164272",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-5ed8832f006e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-b20d59ed0c00",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=48|iter=11|cmd_uid=cmd-70b1958396a8",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-883894e88e9b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-e0a7115542e3",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-c6870baf424f",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-1722d1c7b625",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-ce916760fdd7",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-e993b9ce5e15",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-f8f995a4c48b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-afab3cad28cc",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-7ac4701bb910",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-743e4a3378b7",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-0678ecfedfc8",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-f2dd031d88c2",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-96c01ce63aec",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-5e5055d0f4bd",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-a96adfe186bd",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=55|iter=11|cmd_uid=cmd-befcd6f65c41",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=55|iter=11|cmd_uid=cmd-8acb0ab12348",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-8daabad6932a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=55|iter=11|cmd_uid=cmd-1658495d3f84",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=6|iter=11|cmd_uid=cmd-57e9aacfc85b",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=20|iter=11|cmd_uid=cmd-30a75a78a05c",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 73294096,
+          "prior_wall_ms": {
+            "nvtx": 1007.1859620511532,
+            "off": 608.0055180937052,
+            "on": 736.0068038105965,
+            "on_nvtx": 1092.9611269384623
+          }
+        },
+        {
+          "ordinal": 12,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=21|iter=12|cmd_uid=cmd-f7c7a73e95df",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=22|iter=12|cmd_uid=cmd-57f927feb0e0",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=56|iter=12|cmd_uid=cmd-09989c682063",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=56|iter=12|cmd_uid=cmd-1e0c9798a2e8",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-4c61eb32c066",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-2c0529d64893",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=56|iter=12|cmd_uid=cmd-6a458cf50144",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-244f712660b8",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-5aba4c4f70a2",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-3706965d2407",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-b61362a8a721",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-80e50c1e4c15",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-a86807d72cbe",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-f813df92cc3e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-7e3e54e5a339",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-7ce9239d4468",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-05e65894f746",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-ac87c823893d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-cfdb2cfe68ba",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-7813b7dc0b9e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-493124b4ae0e",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-d2196a6549f3",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=63|iter=12|cmd_uid=cmd-ed0945b57776",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=63|iter=12|cmd_uid=cmd-e5182944d6d6",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-0121f8f1a193",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=63|iter=12|cmd_uid=cmd-5c00e13a6c78",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=7|iter=12|cmd_uid=cmd-3a4083f94749",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=23|iter=12|cmd_uid=cmd-eecd9558e29b",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 95071399,
+          "prior_wall_ms": {
+            "nvtx": 970.4395867884159,
+            "off": 612.6910597085953,
+            "on": 755.31848333776,
+            "on_nvtx": 1080.8045454323292
+          }
+        },
+        {
+          "ordinal": 13,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=24|iter=13|cmd_uid=cmd-e122f5f07841",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=25|iter=13|cmd_uid=cmd-9c88ea5a16ff",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=64|iter=13|cmd_uid=cmd-1bf61f1b8806",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=64|iter=13|cmd_uid=cmd-828f807bbddd",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-6d6a022b4a70",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-80b50d813644",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=64|iter=13|cmd_uid=cmd-e05c97db2e16",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-a97b4d18e90f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-831f3072caca",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-a0209fe07220",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-6c0be895cb35",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-34b4c8e9371d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-1821085638cc",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-68bf3f5cf870",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-44cb5ad9b53d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-344f61ec4e39",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-d97d5e8f7429",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-f6809f90797f",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-1550bab21577",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-9c5ef4084e8b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-98ff3567653d",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-0f391b9c24e7",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=71|iter=13|cmd_uid=cmd-9fa12d9ef5b5",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=71|iter=13|cmd_uid=cmd-149ac57bf23b",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-72320c74597f",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=71|iter=13|cmd_uid=cmd-fd30d5e3f68a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=8|iter=13|cmd_uid=cmd-2e2695c41bca",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=26|iter=13|cmd_uid=cmd-c79f9289ca6d",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 64158638,
+          "prior_wall_ms": {
+            "nvtx": 969.334039837122,
+            "off": 603.838536888361,
+            "on": 757.4900966137648,
+            "on_nvtx": 1047.4943704903126
+          }
+        },
+        {
+          "ordinal": 14,
+          "expected_queries": 1472,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=27|iter=14|cmd_uid=cmd-187cb4efab8c",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=28|iter=14|cmd_uid=cmd-983ba44a8d38",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=72|iter=14|cmd_uid=cmd-26a7b7e1969f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=72|iter=14|cmd_uid=cmd-d1447357e9a8",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-f30a359fae38",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-f99a7c51591a",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=72|iter=14|cmd_uid=cmd-640a2cb9a2bd",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-bd6417c3f653",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-2fd7a6f4158b",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-064beafd5257",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-fe4f15f044d8",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-6074f3eea831",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-414a8ba7d3db",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-a6afc13b0e7e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-45de02972a17",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-108c63cf30a1",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-6b7e78e9041a",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-ab5ebcfad7ea",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-3b6f997b2d9a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-0f67ab42e1ed",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-4d4b0d9eb2e5",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-f248b384492c",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=79|iter=14|cmd_uid=cmd-c1006e445633",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=79|iter=14|cmd_uid=cmd-d796b7d4fb0b",
+              "query_count": 98
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-54e0eb4649e1",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=79|iter=14|cmd_uid=cmd-21cf82eeaa8a",
+              "query_count": 74
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=9|iter=14|cmd_uid=cmd-3edea2241e99",
+              "query_count": 14
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=29|iter=14|cmd_uid=cmd-08414743aa52",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 8344,
+          "prior_outside_recorded_runtime_delta_ns": 105365595,
+          "prior_wall_ms": {
+            "nvtx": 956.3828390091658,
+            "off": 600.8427795022726,
+            "on": 759.5514729619026,
+            "on_nvtx": 1080.8383896946907
+          }
+        }
+      ]
+    },
+    "tensor_parallel": {
+      "rep0_plan": "0e4bcb09e8de96738283aa97d6542ac4c389414d815372a47d1025344f1ca472",
+      "native_plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+      "historical_rep0_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "steps": [
+        {
+          "ordinal": 5,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=0|iter=5|cmd_uid=cmd-0bcd78e17d1a",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=1|iter=5|cmd_uid=cmd-b47b57173c16",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-84e0317c5761",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=0|iter=5|cmd_uid=cmd-e09a169d46b5",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-4224a5010785",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-91066e49f639",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=0|iter=5|cmd_uid=cmd-87c0fadb74f7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-1a8493b5c936",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-1cdad293d66a",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=1|iter=5|cmd_uid=cmd-5a44bed552fa",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-1dcb168903a2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-c12272d0ec90",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=2|iter=5|cmd_uid=cmd-6e5560b3b762",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-1214653f5fd0",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-df176ad440c7",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=3|iter=5|cmd_uid=cmd-9ce3b207317a",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-add3b7d26ae7",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-9f8737b6896d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=4|iter=5|cmd_uid=cmd-947b458c745a",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-e0463311ce95",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-f287366bb30d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=5|iter=5|cmd_uid=cmd-a523ae230712",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=7|iter=5|cmd_uid=cmd-9e49129684f6",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=7|iter=5|cmd_uid=cmd-d63131f100f9",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=6|iter=5|cmd_uid=cmd-4df8e28384a5",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=7|iter=5|cmd_uid=cmd-2a7d4502ff8b",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=0|iter=5|cmd_uid=cmd-f923e2ff5b30",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=2|iter=5|cmd_uid=cmd-cc48e0d46de4",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 224919647,
+          "prior_wall_ms": {
+            "nvtx": 1123.7321570515633,
+            "off": 675.6235836073756,
+            "on": 1045.9408946335316,
+            "on_nvtx": 1439.1748383641243
+          }
+        },
+        {
+          "ordinal": 6,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=3|iter=6|cmd_uid=cmd-4b52e19a1c8b",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=4|iter=6|cmd_uid=cmd-c3550c2d9f8c",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=8|iter=6|cmd_uid=cmd-5570531c1158",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=8|iter=6|cmd_uid=cmd-d73224cc7f5d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-d3744c75348b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-49d7ad0dcb0c",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=8|iter=6|cmd_uid=cmd-5362d9069767",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-447715f16ab2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-fe595ab6dc35",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=9|iter=6|cmd_uid=cmd-5ceb154af485",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-f7be2e90f53a",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-2cf5af7ea52a",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=10|iter=6|cmd_uid=cmd-7be3af5d3742",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-35479ce209cb",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-02493591e4bf",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=11|iter=6|cmd_uid=cmd-a4db52328271",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-d1bf7d5bd469",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-a8b6a8239417",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=12|iter=6|cmd_uid=cmd-110d8d7889bc",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-9283f998a333",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-f8fce566d42a",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=13|iter=6|cmd_uid=cmd-db39616b7db7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=15|iter=6|cmd_uid=cmd-984a7b68434e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=15|iter=6|cmd_uid=cmd-828f901c4823",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=14|iter=6|cmd_uid=cmd-9d6115df38e7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=15|iter=6|cmd_uid=cmd-6faefc2da5c3",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=1|iter=6|cmd_uid=cmd-5dafa923cc1e",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=5|iter=6|cmd_uid=cmd-f3e2f869ac9c",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 224528248,
+          "prior_wall_ms": {
+            "nvtx": 1101.443630643189,
+            "off": 665.3822716325521,
+            "on": 991.4129199460149,
+            "on_nvtx": 1420.315190218389
+          }
+        },
+        {
+          "ordinal": 7,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=6|iter=7|cmd_uid=cmd-c8863e5c2ab1",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=7|iter=7|cmd_uid=cmd-a25c9f2e742a",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=16|iter=7|cmd_uid=cmd-654ac8c2f64e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=16|iter=7|cmd_uid=cmd-4129fbb21e7a",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-cfd9a11319aa",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-a72b009da474",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=16|iter=7|cmd_uid=cmd-19a3da9241b0",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-4581b4f2d704",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-cabeb7a3b1e7",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=17|iter=7|cmd_uid=cmd-49942457fb46",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-6b2cffc8270c",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-461e23ee9d18",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=18|iter=7|cmd_uid=cmd-d09a0ec07d20",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-d7c6b080a0c3",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-027955e294a3",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=19|iter=7|cmd_uid=cmd-e5ee1b8ef3eb",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-b0ff6d5a93d4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-c60416836150",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=20|iter=7|cmd_uid=cmd-c6572d4cd8d3",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-38f1ce6dc68e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-394261b2b88d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=21|iter=7|cmd_uid=cmd-a0adabc3d569",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=23|iter=7|cmd_uid=cmd-5fbeade2c0a1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=23|iter=7|cmd_uid=cmd-b2d013b15e38",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=22|iter=7|cmd_uid=cmd-e931620e1f76",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=23|iter=7|cmd_uid=cmd-2fc9491f8fc4",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=2|iter=7|cmd_uid=cmd-88d6b25ee855",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=8|iter=7|cmd_uid=cmd-0b9e867dd0e3",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 224204420,
+          "prior_wall_ms": {
+            "nvtx": 1105.9422194957733,
+            "off": 667.5308048725128,
+            "on": 998.9403979852796,
+            "on_nvtx": 1421.873066574335
+          }
+        },
+        {
+          "ordinal": 8,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=9|iter=8|cmd_uid=cmd-9ee822f24f9b",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=10|iter=8|cmd_uid=cmd-b07809fc156f",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=24|iter=8|cmd_uid=cmd-8ce05162cc99",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=24|iter=8|cmd_uid=cmd-4d62df17ff16",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-b554dc26bb07",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-e50d6fe43b9f",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=24|iter=8|cmd_uid=cmd-f473a748029a",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-524d9f6c5a34",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-e969fe1d89e4",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=25|iter=8|cmd_uid=cmd-570d3416bd3d",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-7d5af82bac7e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-64fdd009c13e",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=26|iter=8|cmd_uid=cmd-732a65e50152",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-e4b47884b823",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-6ab284230702",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=27|iter=8|cmd_uid=cmd-11a0b73c288a",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-4b871136df2f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-ac05681a4848",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=28|iter=8|cmd_uid=cmd-10049365353f",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-d97568e81a92",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-76efe95a1a95",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=29|iter=8|cmd_uid=cmd-059b779c475f",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=31|iter=8|cmd_uid=cmd-9a5580bd2cef",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=31|iter=8|cmd_uid=cmd-32d29b6de714",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=30|iter=8|cmd_uid=cmd-ef3ead427373",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=31|iter=8|cmd_uid=cmd-da7a995b5a8f",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=3|iter=8|cmd_uid=cmd-bb28cd8fca46",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=11|iter=8|cmd_uid=cmd-c80647d4d426",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 257400786,
+          "prior_wall_ms": {
+            "nvtx": 1093.9951930195093,
+            "off": 665.1486773043871,
+            "on": 977.8582314029336,
+            "on_nvtx": 1449.183214455843
+          }
+        },
+        {
+          "ordinal": 9,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=12|iter=9|cmd_uid=cmd-34b940a462a7",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=13|iter=9|cmd_uid=cmd-8551aa1cfc3d",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=32|iter=9|cmd_uid=cmd-067e41126204",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=32|iter=9|cmd_uid=cmd-0cf098cb632b",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-14235a498083",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-903a7ac79dd4",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=32|iter=9|cmd_uid=cmd-75fb4bd0c0ea",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-9c986398a306",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-b7c13ff3e036",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=33|iter=9|cmd_uid=cmd-f753bd685945",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-6c9c0b61ff21",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-a5efca5cb728",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=34|iter=9|cmd_uid=cmd-73ab86dc1037",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-eee318a63ec9",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-33d0e71e00a4",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=35|iter=9|cmd_uid=cmd-3b996e54b6e7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-9f6dd19909c1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-719c118f01b8",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=36|iter=9|cmd_uid=cmd-c102c863bd64",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-7b2e4647ca0d",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-0e312ccfb9d5",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=37|iter=9|cmd_uid=cmd-ca8c1d73a17a",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=39|iter=9|cmd_uid=cmd-b94465b2be53",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=39|iter=9|cmd_uid=cmd-ac86e87dc32d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=38|iter=9|cmd_uid=cmd-cc3eeb77d9aa",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=39|iter=9|cmd_uid=cmd-2e766802fa52",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=4|iter=9|cmd_uid=cmd-9c63679d0392",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=14|iter=9|cmd_uid=cmd-0d53f4677dbf",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 217642886,
+          "prior_wall_ms": {
+            "nvtx": 1094.39607989043,
+            "off": 667.8067464381456,
+            "on": 988.9563694596291,
+            "on_nvtx": 1401.856587268412
+          }
+        },
+        {
+          "ordinal": 10,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=15|iter=10|cmd_uid=cmd-f02feb309868",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=16|iter=10|cmd_uid=cmd-1eeac3579fff",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=40|iter=10|cmd_uid=cmd-886cc3812a1f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=40|iter=10|cmd_uid=cmd-61919dd064bf",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-a2a1c2432d1b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-26376c9f8d71",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=40|iter=10|cmd_uid=cmd-1f8b8d9b1df6",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-02c09161eb58",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-eca2c0ed4909",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=41|iter=10|cmd_uid=cmd-6f2d512c7c41",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-498a1c40f8cd",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-0555a35fad14",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=42|iter=10|cmd_uid=cmd-13aeb2f0413b",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-12d3e367b42c",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-2eadb2c377d3",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=43|iter=10|cmd_uid=cmd-eb6db6593ce5",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-74e2dca92ace",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-3948a810b185",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=44|iter=10|cmd_uid=cmd-4ace3a25f60d",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-96c36cad01d6",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-c15680c2acc7",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=45|iter=10|cmd_uid=cmd-9cbcba0968b1",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=47|iter=10|cmd_uid=cmd-631c99f46ae5",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=47|iter=10|cmd_uid=cmd-f7f9742cff66",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=46|iter=10|cmd_uid=cmd-cb32b869cbd7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=47|iter=10|cmd_uid=cmd-49a2ff370ae6",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=5|iter=10|cmd_uid=cmd-7c41fa46a82f",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=17|iter=10|cmd_uid=cmd-4a5756ed3cb1",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 209261788,
+          "prior_wall_ms": {
+            "nvtx": 1103.141475468874,
+            "off": 673.1947232037783,
+            "on": 990.0806657969952,
+            "on_nvtx": 1403.1967967748642
+          }
+        },
+        {
+          "ordinal": 11,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=18|iter=11|cmd_uid=cmd-565813ad6e72",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=19|iter=11|cmd_uid=cmd-543081c6e2f3",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=48|iter=11|cmd_uid=cmd-8c3d7a66668c",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=48|iter=11|cmd_uid=cmd-0e67bec2c55f",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-78841d50f5e9",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-187a5524826c",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=48|iter=11|cmd_uid=cmd-530e975b7299",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-568d5b6d7121",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-f5e85fec11c2",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=49|iter=11|cmd_uid=cmd-2a688aaee786",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-7d7f539eafec",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-9379841f5881",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=50|iter=11|cmd_uid=cmd-479281505113",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-545e189c5a04",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-2daf07a543b2",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=51|iter=11|cmd_uid=cmd-7bd9b9e0cfa9",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-da4f1b35b51f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-293f6317a122",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=52|iter=11|cmd_uid=cmd-8813f75d72d9",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-f81082e528a6",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-823ae451603c",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=53|iter=11|cmd_uid=cmd-d692bbbfec5f",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=55|iter=11|cmd_uid=cmd-d3c5dc0cd741",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=55|iter=11|cmd_uid=cmd-309db4585417",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=54|iter=11|cmd_uid=cmd-3a45304a2804",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=55|iter=11|cmd_uid=cmd-832776bc385c",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=6|iter=11|cmd_uid=cmd-b3dfcaec20e6",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=20|iter=11|cmd_uid=cmd-f58a5344b84d",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 208275445,
+          "prior_wall_ms": {
+            "nvtx": 1084.0617204084992,
+            "off": 662.1593646705151,
+            "on": 965.6215850263834,
+            "on_nvtx": 1383.4361778572202
+          }
+        },
+        {
+          "ordinal": 12,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=21|iter=12|cmd_uid=cmd-69501696f149",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=22|iter=12|cmd_uid=cmd-d25185263f83",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=56|iter=12|cmd_uid=cmd-faf0962e3255",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=56|iter=12|cmd_uid=cmd-ecd742b62d6d",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-3678122d00d7",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-d2908ac3d043",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=56|iter=12|cmd_uid=cmd-b39dd8f501c8",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-c72b9ed81e4f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-5765c3a970bb",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=57|iter=12|cmd_uid=cmd-39e70bf24894",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-815bb9e5d777",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-05220ec5d2b8",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=58|iter=12|cmd_uid=cmd-c3ecdfcb6698",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-080d6c70e6a2",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-9e7bfdbdec47",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=59|iter=12|cmd_uid=cmd-53f76cece8b3",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-2291d0c4a5d8",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-02ce3266878c",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=60|iter=12|cmd_uid=cmd-29fcf6028577",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-b5749332a962",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-fbf8c2aa21b4",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=61|iter=12|cmd_uid=cmd-f054619dd512",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=63|iter=12|cmd_uid=cmd-cc97e1adcd20",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=63|iter=12|cmd_uid=cmd-1e0f64ca23c1",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=62|iter=12|cmd_uid=cmd-24e1cbbd96a3",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=63|iter=12|cmd_uid=cmd-3ad137872ffd",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=7|iter=12|cmd_uid=cmd-e1b6e5a55696",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=23|iter=12|cmd_uid=cmd-5ea1f94c6f02",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 228854489,
+          "prior_wall_ms": {
+            "nvtx": 1067.6003666594625,
+            "off": 665.1375908404589,
+            "on": 999.1142144426703,
+            "on_nvtx": 1387.3263150453568
+          }
+        },
+        {
+          "ordinal": 13,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=24|iter=13|cmd_uid=cmd-216574d75071",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=25|iter=13|cmd_uid=cmd-d4a6723b87ca",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=64|iter=13|cmd_uid=cmd-444459f44879",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=64|iter=13|cmd_uid=cmd-c559fefc9192",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-28aac2e2c65e",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-babaaf1e33c3",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=64|iter=13|cmd_uid=cmd-e8ba9431b4f2",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-5b15377a0392",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-192d7874b9be",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=65|iter=13|cmd_uid=cmd-65bf78d7716c",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-3bef24b39a7f",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-6ed9558eee27",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=66|iter=13|cmd_uid=cmd-c0a08edca1ef",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-44d213a6ab7a",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-0388243cce1e",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=67|iter=13|cmd_uid=cmd-31cac0ccc6f7",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-cb9667e7d84b",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-f924d0f16838",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=68|iter=13|cmd_uid=cmd-889ec87d9a99",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-6c5c18231c53",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-a44214bf5dba",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=69|iter=13|cmd_uid=cmd-8201ca46d2eb",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=71|iter=13|cmd_uid=cmd-9ebc59ce7cc4",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=71|iter=13|cmd_uid=cmd-f66d87506530",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=70|iter=13|cmd_uid=cmd-0588345f6283",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=71|iter=13|cmd_uid=cmd-9941a782ddaf",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=8|iter=13|cmd_uid=cmd-395a0b09d559",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=26|iter=13|cmd_uid=cmd-0b411f555bcf",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 254575609,
+          "prior_wall_ms": {
+            "nvtx": 1073.638147674501,
+            "off": 658.7641909718513,
+            "on": 978.6922400817275,
+            "on_nvtx": 1420.556128025055
+          }
+        },
+        {
+          "ordinal": 14,
+          "expected_queries": 3848,
+          "commands": [
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=27|iter=14|cmd_uid=cmd-af5679508476",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=None|stage=0|batch=28|iter=14|cmd_uid=cmd-c2efdf3a001e",
+              "query_count": 2
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=warmup|stage=0|batch=72|iter=14|cmd_uid=cmd-97546dcedae1",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=warmup|stage=0|batch=72|iter=14|cmd_uid=cmd-5a40fa3223f5",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-da2ecacbb540",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-0f72b2709284",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=72|iter=14|cmd_uid=cmd-515fcac20325",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-ebc731472dcb",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-5d21e553ada0",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=73|iter=14|cmd_uid=cmd-50bc5ec32bbf",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-dc3b8184ebcc",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-78ed8a373728",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=74|iter=14|cmd_uid=cmd-0c2baec1c815",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-18ef498c3842",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-17c683653570",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=75|iter=14|cmd_uid=cmd-64693faf1ea9",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-d09c889b0fd3",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-19c11ac77d9e",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=76|iter=14|cmd_uid=cmd-ae70fa87c9c0",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-14c44b3ad84a",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-6b6d4a45d31a",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=77|iter=14|cmd_uid=cmd-2c957edc72c0",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=get_batch|state=steady|stage=0|batch=79|iter=14|cmd_uid=cmd-6aef2899307d",
+              "query_count": 8
+            },
+            {
+              "command": "cmd_trace|rank=1|op=forward_step|state=steady|stage=0|batch=79|iter=14|cmd_uid=cmd-739006e6bc19",
+              "query_count": 246
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=steady|stage=0|batch=78|iter=14|cmd_uid=cmd-2b621b54ab6f",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=backward_step|state=cooldown|stage=0|batch=79|iter=14|cmd_uid=cmd-b3c61595cd8b",
+              "query_count": 222
+            },
+            {
+              "command": "cmd_trace|rank=1|op=dp_allreduce|state=finalize|stage=0|batch=9|iter=14|cmd_uid=cmd-a7f1c61740eb",
+              "query_count": 22
+            },
+            {
+              "command": "cmd_trace|rank=1|op=optimizer_step|state=finalize|stage=0|batch=29|iter=14|cmd_uid=cmd-abfa3821498f",
+              "query_count": 14
+            }
+          ],
+          "prior_queries": 57048,
+          "prior_outside_recorded_runtime_delta_ns": 223238779,
+          "prior_wall_ms": {
+            "nvtx": 1073.9595098420978,
+            "off": 665.0399090722203,
+            "on": 1019.8409296572208,
+            "on_nvtx": 1388.980047777295
+          }
+        }
+      ]
+    }
+  }
+}
