@@ -1,0 +1,130 @@
+{
+  "time": "2026-12-09T15:52:39.987974+00:00",
+  "prior_job": "exp-1209-230225-064293",
+  "prior_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "native_originals_sha256": "2d121b681b6900145e87cf9c39e3f97137a2081190325dbed452d321ec6701de",
+  "native_reference_sha256": "4734378c2067af00a0e6eda04318c108c1dfa5c0e77d529d50cd0746ea1a92af",
+  "q6_reference_sha256": "8b1bb7ab5fddfaa5ea01825e72da776ddf92ccee746e4e16b039e009e96bc12a",
+  "prior_terminal": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-09T15:03:07Z",
+    "finishedAt": "2026-12-09T15:43:36Z",
+    "containerID": "containerd://77f14a947f3e33b0bf3afcf9b7c05773defcab9ea1e5354c9a2eafa7ca029240"
+  },
+  "prior_gpu_minutes": 323.8666666666667,
+  "prior_cpu_core_minutes": 2590.9333333333334,
+  "prior_inventory_bytes": 5941617209,
+  "prior_terminal_visible_changes": [
+    {
+      "at": "2026-12-09T15:45:08.317267+00:00",
+      "bytes": 41327,
+      "inode": 25716910,
+      "mtime_ns": 1796831015202614654,
+      "sha256": "77004dbe58e3f88d9da05a9474fb9bb03edc81a46c91f949e207747f7a79651a",
+      "completed": true,
+      "sources": null,
+      "commands": 6
+    },
+    {
+      "at": "2026-12-09T15:46:02.642717+00:00",
+      "bytes": 41362,
+      "inode": 25716911,
+      "mtime_ns": 1796831016368223804,
+      "sha256": "0f7e5817bf31838976f0163e9d30dd5c9e750bd58eab805354507cbc06a0e4f7",
+      "completed": true,
+      "sources": true,
+      "commands": 6
+    }
+  ],
+  "initial_check_exit": 1,
+  "unchanged_verification_exit": 0,
+  "cap_time_minutes": 55,
+  "cap_bytes": 8589934592,
+  "registration": {
+    "at": "2026-12-09T15:48:24.989994+00:00",
+    "plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+    "approval": "ff5391570befdbb18537871dd7018e9f1ae92345d76527d9f8cc0ca5cd80b8de",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_target_qwen_expert_replicas_native_timing_20261209d1prefix1native.json",
+    "registry_line": "    'ff5391570befdbb18537871dd7018e9f1ae92345d76527d9f8cc0ca5cd80b8de': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_target_qwen_expert_replicas_native_timing_20261209d1prefix1native.json',\n",
+    "previous_registry_counts": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix": 34,
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation": 39
+    },
+    "receipt_roots": 43,
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    }
+  },
+  "job": "exp-1209-235102-112100",
+  "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+  "latest_observation": {
+    "at": "2026-12-09T15:52:31.434284+00:00",
+    "name": "exp-1209-235102-112100",
+    "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+    "phase": "Starting",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      },
+      "requests": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1209-235102-112100-cfcd2084",
+        "uid": "b8563084-df72-471c-8a7e-c841ce5c73c5",
+        "node": "gpu-h800-0165.host.platform.shaipower.com",
+        "phase": "Starting",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "waiting": {
+                "reason": "ContainerCreating"
+              }
+            },
+            "lastState": {},
+            "ready": false,
+            "restartCount": 0,
+            "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "imageID": "",
+            "started": false
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "archive": "phase_m_qwen_20261209_d1prefix_tp_release.tar.gz",
+  "archive_sha256": "d641d9700925c72f6ce9a67d2e8d9ed80c1b5ff6b931715d22533ba85241da29",
+  "archive_members": 35,
+  "expert_qualified": false,
+  "rank1_submitted": false,
+  "formal_accuracy": false,
+  "review": {
+    "reviewer": "AGY Gemini 4 Carbon Medium",
+    "focus": "complete native wall reference and claim limits",
+    "exit_code": 124,
+    "stderr": "error: interrupted",
+    "stdout": "",
+    "verdict": null,
+    "repeated": false
+  }
+}

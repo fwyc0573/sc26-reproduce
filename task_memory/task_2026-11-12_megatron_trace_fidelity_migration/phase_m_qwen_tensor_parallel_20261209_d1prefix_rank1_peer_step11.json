@@ -1,0 +1,1158 @@
+{
+  "case": "tensor_parallel",
+  "job": "exp-1209-230225-064293",
+  "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+  "profile_sha256": "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+  "ordinal": 11,
+  "rank1_within_compute_overlap_ms": 0.823546,
+  "rank_bounds": {
+    "1": {
+      "rank": 1,
+      "ordinal": 11,
+      "global_tid": 281616257655013,
+      "pid": 281616257646592,
+      "start": 52079044778,
+      "end": 53464427551,
+      "label": "dense_native_sample|rank=1|sample=11"
+    },
+    "5": {
+      "rank": 5,
+      "ordinal": 11,
+      "global_tid": 281616324763881,
+      "pid": 281616324755456,
+      "start": 52079012442,
+      "end": 53464855305,
+      "label": "dense_native_sample|rank=5|sample=11"
+    }
+  },
+  "peer_matching": "Same NVTX communicator, directed ranks, 262144 bytes and per-direction NCCL posting order. No transport message identifier; the order matching is an inference.",
+  "communicator_id": "14646580441179047996",
+  "groups": [
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52150442867,
+      "end": 52150564676,
+      "end_api_start": 52150535178,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4354713,
+          "start": 52150566108,
+          "end": 52150574428,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52235939210,
+      "end": 52236095145,
+      "end_api_start": 52236066002,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4377154,
+          "start": 52237133811,
+          "end": 52307637510,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52452634206,
+      "end": 52452809957,
+      "end_api_start": 52452780068,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4423223,
+          "start": 52452806852,
+          "end": 52452819300,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52620491028,
+      "end": 52620740177,
+      "end_api_start": 52620697186,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4469627,
+          "start": 52620734662,
+          "end": 52620747430,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52774583507,
+      "end": 52774780262,
+      "end_api_start": 52774735156,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4515632,
+          "start": 52774776143,
+          "end": 52774789263,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 52930392617,
+      "end": 52930585789,
+      "end_api_start": 52930545464,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4562009,
+          "start": 52930751302,
+          "end": 52930764485,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 53088752903,
+      "end": 53088945026,
+      "end_api_start": 53088914538,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4608247,
+          "start": 53088941606,
+          "end": 53088954502,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 53238225275,
+      "end": 53238434779,
+      "end_api_start": 53238403584,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ],
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4654204,
+          "start": 53238431483,
+          "end": 53238444443,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616257655013,
+      "rank": 1,
+      "start": 53316969759,
+      "end": 53317111133,
+      "end_api_start": 53317077479,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 1
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 1,
+          "stream": 51,
+          "correlation": 4678321,
+          "start": 53317107424,
+          "end": 53376036484,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52079729586,
+      "end": 52079856759,
+      "end_api_start": 52079826389,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4463362,
+          "start": 52079852835,
+          "end": 52150576889,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52307452529,
+      "end": 52307629111,
+      "end_api_start": 52307595052,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4510654,
+          "start": 52307624869,
+          "end": 52307637733,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52447485738,
+      "end": 52447658767,
+      "end_api_start": 52447626998,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4558235,
+          "start": 52447655454,
+          "end": 52452818547,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52601626737,
+      "end": 52601803698,
+      "end_api_start": 52601770733,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4605606,
+          "start": 52601799784,
+          "end": 52620745996,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52761369228,
+      "end": 52761548780,
+      "end_api_start": 52761515732,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4653401,
+          "start": 52761545380,
+          "end": 52774788279,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 52914398049,
+      "end": 52914563974,
+      "end_api_start": 52914531448,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4700238,
+          "start": 52914560344,
+          "end": 52930762835,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 53070897070,
+      "end": 53071069820,
+      "end_api_start": 53071033958,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4747975,
+          "start": 53071062447,
+          "end": 53088953628,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 53225493986,
+      "end": 53225670516,
+      "end_api_start": 53225636349,
+      "operations": [
+        [
+          "ncclRecv",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ],
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4794694,
+          "start": 53225666934,
+          "end": 53238443405,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    },
+    {
+      "tid": 281616324763881,
+      "rank": 5,
+      "start": 53375881799,
+      "end": 53376030523,
+      "end_api_start": 53375988767,
+      "operations": [
+        [
+          "ncclSend",
+          {
+            "NCCL communicator ID": 14646580441179047996,
+            "Message size [bytes]": 262144,
+            "Peer rank": 0
+          }
+        ]
+      ],
+      "kernels": [
+        {
+          "device": 5,
+          "stream": 31,
+          "correlation": 4842068,
+          "start": 53376025823,
+          "end": 53376034751,
+          "name": "ncclDevKernel_SendRecv"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 0,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -70710456,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52150504212,
+          "peer_start_ns": 52079793756,
+          "group": 0,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": true
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52079793756,
+          "peer_start_ns": 52150504212,
+          "group": 9,
+          "local_kernel_ns_before_peer_host_entry": 70651377,
+          "single_operation": true
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 1,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 71525164,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52236000089,
+          "peer_start_ns": 52307525253,
+          "group": 1,
+          "local_kernel_ns_before_peer_host_entry": 70391442,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52307525253,
+          "peer_start_ns": 52236000089,
+          "group": 10,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 2,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -5144411,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52452704355,
+          "peer_start_ns": 52447559944,
+          "group": 2,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52447559944,
+          "peer_start_ns": 52452704355,
+          "group": 11,
+          "local_kernel_ns_before_peer_host_entry": 5048901,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 3,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -18907781,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52620610142,
+          "peer_start_ns": 52601702361,
+          "group": 3,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52601702361,
+          "peer_start_ns": 52620610142,
+          "group": 12,
+          "local_kernel_ns_before_peer_host_entry": 18810358,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 4,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -13222378,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52774661332,
+          "peer_start_ns": 52761438954,
+          "group": 4,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52761438954,
+          "peer_start_ns": 52774661332,
+          "group": 13,
+          "local_kernel_ns_before_peer_host_entry": 13115952,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 5,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -16011375,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 52930478009,
+          "peer_start_ns": 52914466634,
+          "group": 5,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52914466634,
+          "peer_start_ns": 52930478009,
+          "group": 14,
+          "local_kernel_ns_before_peer_host_entry": 15917665,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 6,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -17879243,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 53088846327,
+          "peer_start_ns": 53070967084,
+          "group": 6,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 53070967084,
+          "peer_start_ns": 53088846327,
+          "group": 15,
+          "local_kernel_ns_before_peer_host_entry": 17783880,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 1,
+      "receiver": 5,
+      "directional_order": 7,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -12768985,
+      "observations": [
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclSend",
+          "local_start_ns": 53238334463,
+          "peer_start_ns": 53225565478,
+          "group": 7,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclRecv",
+          "local_start_ns": 53225565478,
+          "peer_start_ns": 53238334463,
+          "group": 16,
+          "local_kernel_ns_before_peer_host_entry": 12667529,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 0,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -71529045,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 52307572484,
+          "peer_start_ns": 52236043439,
+          "group": 10,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52236043439,
+          "peer_start_ns": 52307572484,
+          "group": 1,
+          "local_kernel_ns_before_peer_host_entry": 70438673,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 1,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 5141269,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 52447604786,
+          "peer_start_ns": 52452746055,
+          "group": 11,
+          "local_kernel_ns_before_peer_host_entry": 5090601,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52452746055,
+          "peer_start_ns": 52447604786,
+          "group": 2,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 2,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 18920466,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 52601747868,
+          "peer_start_ns": 52620668334,
+          "group": 12,
+          "local_kernel_ns_before_peer_host_entry": 18868550,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52620668334,
+          "peer_start_ns": 52601747868,
+          "group": 3,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 3,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 13219900,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 52761492906,
+          "peer_start_ns": 52774712806,
+          "group": 13,
+          "local_kernel_ns_before_peer_host_entry": 13167426,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52774712806,
+          "peer_start_ns": 52761492906,
+          "group": 4,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 4,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 16013728,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 52914508932,
+          "peer_start_ns": 52930522660,
+          "group": 14,
+          "local_kernel_ns_before_peer_host_entry": 15962316,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 52930522660,
+          "peer_start_ns": 52914508932,
+          "group": 5,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 5,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 17880650,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 53071010822,
+          "peer_start_ns": 53088891472,
+          "group": 15,
+          "local_kernel_ns_before_peer_host_entry": 17829025,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 53088891472,
+          "peer_start_ns": 53071010822,
+          "group": 6,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 6,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": 12768413,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 53225611723,
+          "peer_start_ns": 53238380136,
+          "group": 16,
+          "local_kernel_ns_before_peer_host_entry": 12713202,
+          "single_operation": false
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 53238380136,
+          "peer_start_ns": 53225611723,
+          "group": 7,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": false
+        }
+      ]
+    },
+    {
+      "sender": 5,
+      "receiver": 1,
+      "directional_order": 7,
+      "message_bytes": 262144,
+      "receiver_minus_sender_host_start_ns": -58907800,
+      "observations": [
+        {
+          "local_rank": 5,
+          "peer_rank": 1,
+          "local_call": "ncclSend",
+          "local_start_ns": 53375951968,
+          "peer_start_ns": 53317044168,
+          "group": 17,
+          "local_kernel_ns_before_peer_host_entry": 0,
+          "single_operation": true
+        },
+        {
+          "local_rank": 1,
+          "peer_rank": 5,
+          "local_call": "ncclRecv",
+          "local_start_ns": 53317044168,
+          "peer_start_ns": 53375951968,
+          "group": 8,
+          "local_kernel_ns_before_peer_host_entry": 58844544,
+          "single_operation": true
+        }
+      ]
+    }
+  ],
+  "single_operation_positive_kernel_leads_ns": [
+    [
+      5,
+      70651377
+    ],
+    [
+      1,
+      58844544
+    ]
+  ],
+  "limits": "Kernel presence before peer host entry bounds the overlap in time with an unposted peer call under the stated pairing. It is not a measurement of wire time, total GPU waiting, or the cause of a compute timing difference. Multi-operation kernels cannot allocate a time interval to an individual transfer. One ordinal only.",
+  "communicator_initializations": {
+    "1": {
+      "start": 24891518230,
+      "end": 25014745924,
+      "tid": 281616257655013,
+      "NCCL communicator ID": 14646580441179047996,
+      "No. of ranks": 2,
+      "Rank": 0,
+      "CUDA device": 1
+    },
+    "5": {
+      "start": 24891672620,
+      "end": 25014753685,
+      "tid": 281616324763881,
+      "NCCL communicator ID": 14646580441179047996,
+      "No. of ranks": 2,
+      "Rank": 1,
+      "CUDA device": 5
+    }
+  },
+  "complete_event_crosscheck": {
+    "full_vs_filtered_all_send_recv_event_keys": {
+      "1": 1168,
+      "5": 1168
+    },
+    "all_paired_transfers": 16,
+    "unique_kernels": 18,
+    "single_op_positive": [
+      [
+        5,
+        70651377,
+        "84cded78-b702-2c6c-2f82-c0a2e2b599f5",
+        "ncclDevKernel_SendRecv"
+      ],
+      [
+        1,
+        58844544,
+        "a48cb960-0402-a650-0a49-49208438c615",
+        "ncclDevKernel_SendRecv"
+      ]
+    ]
+  },
+  "all_runtime_to_kernel_correlations_checked": true,
+  "host_order_signed_median_ms": {
+    "1": -14.6168765,
+    "5": 12.9941565
+  },
+  "source_archive": "phase_m_qwen_tensor_parallel_20261209_d1prefix_rank1_peer_step11.tar.gz",
+  "source_archive_sha256": "da512c7916c4a2559c0c90a7f3657f8ca0561aa9fc1a650ba3bf1df12de9aecc",
+  "accuracy_gate_passed": false
+}

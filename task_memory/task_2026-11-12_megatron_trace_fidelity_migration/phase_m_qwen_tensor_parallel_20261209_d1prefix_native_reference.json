@@ -1,0 +1,51 @@
+{
+  "case": "tensor_parallel",
+  "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "job": "exp-1209-230225-064293",
+  "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+  "reader": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-native-consumer/tests/integration/megatron_fidelity/native_timing_reference.py",
+  "reader_sha256": "e12a22162440855195c1f9b2712f0f678b2440db5cd12833e002fd2215d85bcc",
+  "receipt_sha256": {
+    "plan": "480ece59cab2f9549357c1e3d40c546136def3ca83302e12e71b2609caf2696f",
+    "submission": "5c0ca886d9a8414500a74ac16699bf0c12bb9ca00765910cc4e491dfb1833479",
+    "business": "0f7e5817bf31838976f0163e9d30dd5c9e750bd58eab805354507cbc06a0e4f7",
+    "verified": "588c75d6c1d30fa0d7dea86483b92b75e717d44156a51f6a8ab064d4cdc99f55"
+  },
+  "reference": {
+    "native_timing_reference": {
+      "marker": "20261209d1prefix1native",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_plan_20261209d1prefix1native.json",
+      "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_submission_20261209d1prefix1native.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_business_20261209d1prefix1native.json",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_verified_20261209d1prefix1native.json"
+    },
+    "native_capture_sha256": {
+      "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+      "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+    },
+    "qualification_job_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "harness_source_drift": {
+      "qualification": {
+        "refrozen": [],
+        "unobserved": []
+      },
+      "readiness": {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/qwen_operand_archive.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/submit_target_dense_q6_analysis.py",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/tests/integration/megatron_fidelity/target_dense_timing_matrix.py"
+        ],
+        "unobserved": []
+      },
+      "native_timing_submission": {
+        "refrozen": [],
+        "unobserved": []
+      }
+    }
+  },
+  "formal_accuracy_passed": false
+}

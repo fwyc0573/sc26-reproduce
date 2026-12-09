@@ -1,0 +1,403 @@
+{
+  "case": "tensor_parallel",
+  "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "compute": "phase_m_qwen_tensor_parallel_20261209_d1prefix_native_compute.json.gz",
+  "compute_sha256": "fc76e9feaeb67c4248349e39db72a5a2aaba9c3528cf73fd3c8f71d949ca56c8",
+  "final_profile_sha256": [
+    "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+    "09090f9e8bacf1c5826550fcddcd2d3dcf0e265eb4775daa9d1d10ee1eedde47",
+    "7b264752f3f7c09c0710c0476911594d121b8855c32aa703fbd8b90bbc81f7ee"
+  ],
+  "observed_native_medians_ms": [
+    {
+      "backward": 25.2218085,
+      "forward": 24.2539385,
+      "optimizer": 2.536873,
+      "rank": 0,
+      "repetition": 0,
+      "total": 52.0271435
+    },
+    {
+      "backward": 26.759831499999997,
+      "forward": 24.425939,
+      "optimizer": 2.5333005,
+      "rank": 1,
+      "repetition": 0,
+      "total": 53.767885
+    },
+    {
+      "backward": 25.5848695,
+      "forward": 24.181948499999997,
+      "optimizer": 2.535857,
+      "rank": 2,
+      "repetition": 0,
+      "total": 52.407333
+    },
+    {
+      "backward": 24.932665999999998,
+      "forward": 23.895277,
+      "optimizer": 2.537658,
+      "rank": 3,
+      "repetition": 0,
+      "total": 51.4151905
+    },
+    {
+      "backward": 24.739127,
+      "forward": 24.374263499999998,
+      "optimizer": 2.546074,
+      "rank": 4,
+      "repetition": 0,
+      "total": 51.597334000000004
+    },
+    {
+      "backward": 24.6616805,
+      "forward": 24.206508499999998,
+      "optimizer": 2.5408774999999997,
+      "rank": 5,
+      "repetition": 0,
+      "total": 51.364128
+    },
+    {
+      "backward": 25.30398,
+      "forward": 24.594512,
+      "optimizer": 2.5409445,
+      "rank": 6,
+      "repetition": 0,
+      "total": 52.435354000000004
+    },
+    {
+      "backward": 24.603955,
+      "forward": 24.1869255,
+      "optimizer": 2.5362095,
+      "rank": 7,
+      "repetition": 0,
+      "total": 51.2945785
+    },
+    {
+      "backward": 25.7766655,
+      "forward": 24.506292000000002,
+      "optimizer": 2.540248,
+      "rank": 0,
+      "repetition": 1,
+      "total": 52.8037095
+    },
+    {
+      "backward": 25.806251500000002,
+      "forward": 24.21036,
+      "optimizer": 2.5383725,
+      "rank": 1,
+      "repetition": 1,
+      "total": 52.548204
+    },
+    {
+      "backward": 25.9632255,
+      "forward": 24.182404,
+      "optimizer": 2.5347739999999996,
+      "rank": 2,
+      "repetition": 1,
+      "total": 52.581426
+    },
+    {
+      "backward": 25.44938,
+      "forward": 23.816631,
+      "optimizer": 2.5372339999999998,
+      "rank": 3,
+      "repetition": 1,
+      "total": 51.961365
+    },
+    {
+      "backward": 24.285142,
+      "forward": 24.311607000000002,
+      "optimizer": 2.5480869999999998,
+      "rank": 4,
+      "repetition": 1,
+      "total": 51.1438795
+    },
+    {
+      "backward": 24.317535499999998,
+      "forward": 24.067854,
+      "optimizer": 2.5432734999999997,
+      "rank": 5,
+      "repetition": 1,
+      "total": 50.892294
+    },
+    {
+      "backward": 24.977563,
+      "forward": 24.6213315,
+      "optimizer": 2.5412895,
+      "rank": 6,
+      "repetition": 1,
+      "total": 52.1644115
+    },
+    {
+      "backward": 24.978252,
+      "forward": 24.1462405,
+      "optimizer": 2.5354085,
+      "rank": 7,
+      "repetition": 1,
+      "total": 51.734241499999996
+    },
+    {
+      "backward": 25.4528485,
+      "forward": 24.354578,
+      "optimizer": 2.538392,
+      "rank": 0,
+      "repetition": 2,
+      "total": 52.360053
+    },
+    {
+      "backward": 25.09359,
+      "forward": 24.0744665,
+      "optimizer": 2.5362910000000003,
+      "rank": 1,
+      "repetition": 2,
+      "total": 51.7085575
+    },
+    {
+      "backward": 26.49087,
+      "forward": 24.2309605,
+      "optimizer": 2.5381270000000002,
+      "rank": 2,
+      "repetition": 2,
+      "total": 53.342824
+    },
+    {
+      "backward": 24.9309465,
+      "forward": 23.5115175,
+      "optimizer": 2.5371855,
+      "rank": 3,
+      "repetition": 2,
+      "total": 51.007371
+    },
+    {
+      "backward": 24.073213000000003,
+      "forward": 24.312430499999998,
+      "optimizer": 2.5458965,
+      "rank": 4,
+      "repetition": 2,
+      "total": 50.9439535
+    },
+    {
+      "backward": 24.111829999999998,
+      "forward": 24.0877545,
+      "optimizer": 2.5429225,
+      "rank": 5,
+      "repetition": 2,
+      "total": 50.709369
+    },
+    {
+      "backward": 25.013879000000003,
+      "forward": 24.501038,
+      "optimizer": 2.5425395,
+      "rank": 6,
+      "repetition": 2,
+      "total": 51.9219695
+    },
+    {
+      "backward": 24.916356999999998,
+      "forward": 24.2358025,
+      "optimizer": 2.535571,
+      "rank": 7,
+      "repetition": 2,
+      "total": 51.6357035
+    }
+  ],
+  "measured_rank_samples": 240,
+  "reproduced_medians": 96,
+  "activity_counts_per_repetition": [
+    {
+      "kernel": 3480,
+      "memcpy": 1040
+    },
+    {
+      "kernel": 3480,
+      "memcpy": 1040
+    },
+    {
+      "kernel": 3480,
+      "memcpy": 1040
+    }
+  ],
+  "nonmatching_samples": [],
+  "within_compute_overlap": [
+    {
+      "repetition": 0,
+      "rank": 0,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 6.40289
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "below_one_ms_ordinals": [
+        11,
+        13,
+        14
+      ],
+      "all_ten_median_ms": 1.562043
+    },
+    {
+      "repetition": 0,
+      "rank": 2,
+      "below_one_ms_ordinals": [
+        5,
+        8
+      ],
+      "all_ten_median_ms": 4.428358
+    },
+    {
+      "repetition": 0,
+      "rank": 3,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 7.0135335
+    },
+    {
+      "repetition": 0,
+      "rank": 4,
+      "below_one_ms_ordinals": [
+        8
+      ],
+      "all_ten_median_ms": 2.3783495
+    },
+    {
+      "repetition": 0,
+      "rank": 5,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 2.8051805
+    },
+    {
+      "repetition": 0,
+      "rank": 6,
+      "below_one_ms_ordinals": [
+        5,
+        10,
+        11,
+        13,
+        14
+      ],
+      "all_ten_median_ms": 0.9038495
+    },
+    {
+      "repetition": 0,
+      "rank": 7,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 3.625107
+    },
+    {
+      "repetition": 1,
+      "rank": 0,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 5.307125
+    },
+    {
+      "repetition": 1,
+      "rank": 1,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 5.952767
+    },
+    {
+      "repetition": 1,
+      "rank": 2,
+      "below_one_ms_ordinals": [
+        13
+      ],
+      "all_ten_median_ms": 2.7138
+    },
+    {
+      "repetition": 1,
+      "rank": 3,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 5.116424
+    },
+    {
+      "repetition": 1,
+      "rank": 4,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 3.0947955
+    },
+    {
+      "repetition": 1,
+      "rank": 5,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 4.865807
+    },
+    {
+      "repetition": 1,
+      "rank": 6,
+      "below_one_ms_ordinals": [
+        7
+      ],
+      "all_ten_median_ms": 1.8860945
+    },
+    {
+      "repetition": 1,
+      "rank": 7,
+      "below_one_ms_ordinals": [
+        9
+      ],
+      "all_ten_median_ms": 3.1378285
+    },
+    {
+      "repetition": 2,
+      "rank": 0,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 6.2707805
+    },
+    {
+      "repetition": 2,
+      "rank": 1,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 7.629159
+    },
+    {
+      "repetition": 2,
+      "rank": 2,
+      "below_one_ms_ordinals": [
+        6,
+        9,
+        11,
+        14
+      ],
+      "all_ten_median_ms": 1.122354
+    },
+    {
+      "repetition": 2,
+      "rank": 3,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 8.2870695
+    },
+    {
+      "repetition": 2,
+      "rank": 4,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 3.601893
+    },
+    {
+      "repetition": 2,
+      "rank": 5,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 4.726924
+    },
+    {
+      "repetition": 2,
+      "rank": 6,
+      "below_one_ms_ordinals": [
+        11,
+        13,
+        14
+      ],
+      "all_ten_median_ms": 1.4813025
+    },
+    {
+      "repetition": 2,
+      "rank": 7,
+      "below_one_ms_ordinals": [],
+      "all_ten_median_ms": 3.2074225
+    }
+  ],
+  "definition": "Within-compute overlap is the sum of individual compute activity durations minus the duration of their union. A value under 1 ms is not evidence of a ready peer.",
+  "prior_repetition0_archive": "phase_m_qwen_20261209_d1prefix_profile_readers.tar.gz",
+  "evidence_archive": "phase_m_qwen_tensor_parallel_20261209_d1prefix_native_rank_evidence.tar.gz",
+  "evidence_archive_sha256": "8a360b059b2459eb3a57303e0138c1a363afb7731c015dc41d5b5579f3cb3419",
+  "formal_accuracy": false
+}

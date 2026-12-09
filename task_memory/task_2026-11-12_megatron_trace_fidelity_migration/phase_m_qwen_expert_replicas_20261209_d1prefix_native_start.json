@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-09T15:55:44.459256+00:00",
+  "case": "expert_replicas",
+  "job": "exp-1209-235102-112100",
+  "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+  "replica_uid": "b8563084-df72-471c-8a7e-c841ce5c73c5",
+  "node": "gpu-h800-0165.host.platform.shaipower.com",
+  "first_observed_running": "2026-12-09T15:55:38.881341+00:00",
+  "container_started_at": "2026-12-09T15:55:33Z",
+  "restarts": 0,
+  "creator": "i-fengyicheng",
+  "resources": {
+    "limits": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    },
+    "requests": {
+      "cpu": "64",
+      "memory": "250Gi",
+      "nvidia.com/gpu": "8"
+    }
+  },
+  "group": "codesign",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "source_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native",
+  "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+  "plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+  "raw_plan_sha256": "ff737c0692a1d94700c49f6b3cc790f510139c7e71ba3e23aa8bd1d22d915b7f",
+  "approval_sha256": "ff5391570befdbb18537871dd7018e9f1ae92345d76527d9f8cc0ca5cd80b8de",
+  "locked_admission": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 8,
+    "aggregate_task_gpu": 8,
+    "blockers": []
+  },
+  "worker_device_readback": "Pending first native window business output",
+  "formal_accuracy_passed": false
+}
