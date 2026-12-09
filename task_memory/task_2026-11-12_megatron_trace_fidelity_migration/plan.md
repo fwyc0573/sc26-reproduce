@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the single TP rank-one strict replay and reopened its three original files. |
 | 2026-12-09 | Bound the original TP rank-one strict UID and verified its separate unregistered rep0 CPU plan. |
 | 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Checked the current TP rank-one strict inputs against the original rank business and native owner. |
@@ -916,3 +917,5 @@ Continue with independently qualified inputs for missing fake ranks/stages; requ
 09: For the single registered TP rank 1 strict owner, follow its original receipt and verify 15 steps and all three originals before any timing proposal may use it. Keep Dense peers and the consumed Ticket 10 budget closed. [Locked admission](phase_m_qwen_tensor_parallel_20261209_rank1_strict_admission.json).
 
 The single TP rank 1 strict job `exp-1209-203909-501467` (`10a1dbec-9f16-4fad-9749-d29c6e0ff324`) bound to the original watcher. Platform phase at 2026-12-09T12:39:35.475101+00:00: Running. Production reservation and watcher agree on the exact plan, creator, 0+1/8 locked admission, H800/codesign, mounts and attempt 0. Binding a UID does not establish a strict result. [Original owner](phase_m_qwen_tensor_parallel_20261209_rank1_strict_start.json). The independent CPU reconstruction of the candidate TP rank 1 rep0 matches the previously published forecast and strict plan inputs/sources. Historical rep0 ran 665.739253 s, with 322,994,650 retained bytes, and the four modes match its recorded order. Reps 1/2 ran off before on; all three orders are retained. The forecast is 62 kernel and 17 memcpy activities outside explicit commands per measured ordinal for each of two profiles. No current rep0 budget, job or observation. [Rep0 CPU check](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_cpu.json).
+
+TP rank 1 strict: original `exp-1209-203909-501467` / `10a1dbec-9f16-4fad-9749-d29c6e0ff324` Succeeded on `gpu-h800-0271.host.platform.shaipower.com`. Container 863 s, exit 0, no restart; host owner and watcher both exited 0. All 1,845 source digests remained unchanged. The independent verifier reread the original log, rank business and audit by size and SHA. Every ordinal 0–14 passed; 720 MoE layer/microbatch records, 13,215 parallel operations and 120 pipeline receives matched the released rank input. Final exclusive directory: 4 files, 43,098,865 bytes. This verifies state fidelity for rank 1 only. [Terminal and original evidence](phase_m_qwen_tensor_parallel_20261209_rank1_strict_terminal.json).

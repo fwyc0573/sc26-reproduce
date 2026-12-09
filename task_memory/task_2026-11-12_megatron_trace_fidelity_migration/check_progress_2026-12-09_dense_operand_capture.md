@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | TP rank 1 本代 strict 所有 15 步及三份原件验证通过。 |
 | 2026-12-09 | 六组反向超差重建到同设备 CUDA 流的实际重叠；未推定开关或驱动原因。 |
 | 2026-12-09 | 原三份 profile 将反向超差定位在 backward_step；未从耗时推出设备原因。 |
 | 2026-12-09 | 核对平台原 UID、独占预算及下一项 rep0 的 CPU 计划。 |
@@ -46,7 +47,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert 单 rank 时间对照完成；Dense 本次 Stopped；TP rank 1 的输入、SDK 和锁内准入通过，已提交唯一原作业，原件待验证。 |
+| 09 non-overlap | TODO | Expert 单 rank 时间对照完成；Dense 本次 Stopped；TP rank 1 的输入、SDK 和锁内准入通过，原作业已成功，三份原件和全部 15 步验证通过。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -80,7 +81,7 @@
 
 **接下去的路线：**
 1. 09：余下 fake 输入按 case、rank、重复逐一核实；未执行的 strict 回放不算成功。正式比较需要所有 rank 和三次重复。
-2. 并行：TP rank 1 已绑定原 UID；核验其终态和三份原件，rep0 只有 CPU 计划；10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
+2. 并行：TP rank 1 strict 已核验；rep0 仍须独立预检、评审和单次预算；10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
 
 ## 4. 最值得关注的 3 点
 

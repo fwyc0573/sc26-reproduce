@@ -1,0 +1,96 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "37e5d87d65cbabdae97a138b6790dca7d4f53e41db49dbaa7e9e0f4becdf2d16",
+  "case": "tensor_parallel",
+  "rank": 1,
+  "unit": "strict",
+  "marker": "20261208archstrict",
+  "owner": {
+    "name": "exp-1209-203909-501467",
+    "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+    "replica": "exp-1209-203909-501467-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/samples",
+        "--case",
+        "tensor_parallel",
+        "--rank",
+        "1",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/strict.log",
+          "sha256": "e0ce71e01bbdcb6f8414a9290425b197891e030516a109b32fee68b34601463a",
+          "bytes": 7256
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/samples/business.json",
+          "sha256": "6aaf1369aa9fba3819f2b6ae1e638d71da1b8999d4e4089f98eed1ad02c9d822",
+          "bytes": 4393268
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/samples/audit/rank1.json",
+          "sha256": "a65d69f9f2796cbb9a2a757c72140eb8598075f5dd9af594328bc8c7427cd12a",
+          "bytes": 12523290
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 1,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "6aaf1369aa9fba3819f2b6ae1e638d71da1b8999d4e4089f98eed1ad02c9d822"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict_business.json",
+    "sha256": "c6aac259411c9e2dfcd4d64f9bfbfffd6405c56e583b4f72245e9677a07a51d0"
+  },
+  "report_sha256": "c6aac259411c9e2dfcd4d64f9bfbfffd6405c56e583b4f72245e9677a07a51d0",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict_observations.jsonl",
+  "journal_prefix_sha256": "8a05ea3ae7103a9f4cac4a2da8f7e8ab8813cba78f667871a938554b7183ba0b",
+  "summary_sha256": "1e3d5f627163dc3cc16adb2e16ea3cd9b39ea9aace405a742fb532a6ce1bf804"
+}

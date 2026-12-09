@@ -1,0 +1,69 @@
+{
+  "job": "exp-1209-203909-501467",
+  "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+  "state": "Succeeded",
+  "strict_verifier": "phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict_verified.json",
+  "verifier_sha256": "e8b2fac83c3c5f15bbad61272a10018367cc64cb4444264cafe50c34ee938623",
+  "business": {
+    "name": "exp-1209-203909-501467",
+    "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+    "replica": "exp-1209-203909-501467-cfcd2084"
+  },
+  "receipt_evidence": {
+    "plan_file_sha256": "37e5d87d65cbabdae97a138b6790dca7d4f53e41db49dbaa7e9e0f4becdf2d16",
+    "plan_canonical_sha256": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+    "business_file_sha256": "c6aac259411c9e2dfcd4d64f9bfbfffd6405c56e583b4f72245e9677a07a51d0",
+    "submission_file_sha256": "b0081bbb1a79e4599d90114c5654a9033a9e4de69f10bd4d3a31bacb90e9cb3c",
+    "summary_file_sha256": "19f96d237592fd30936502f9b7a344f6c31a0100fa075ba1f9ca89e159c16615",
+    "summary_canonical_sha256": "1e3d5f627163dc3cc16adb2e16ea3cd9b39ea9aace405a742fb532a6ce1bf804",
+    "pod_scheduled_at": "2026-12-09T12:39:11Z",
+    "scheduled_to_container_start_seconds": 4.0,
+    "scheduled_to_container_finish_seconds": 867.0,
+    "observed_running_seconds": 865.0292191328481,
+    "container_seconds": 863.0,
+    "container_minus_watchdog_seconds": -2.029219132848084,
+    "note": "Observed clock intervals only. None is a conservative allocation bound or an exact billing interval."
+  },
+  "source_count": 1845,
+  "coverage": {
+    "rank": 1,
+    "exact_moe_steps": 15,
+    "moe_layer_microbatches": 720,
+    "parallel_boundaries": 13215,
+    "parallel_kind_counts": {
+      "reduce_scatter": 3720,
+      "all_gather": 5160,
+      "all_to_all": 4320,
+      "all_reduce": 15
+    },
+    "pipeline_receives": 120
+  },
+  "first_observed_running": "2026-12-09T12:39:23.011276+00:00",
+  "terminal_observation": "2026-12-09T12:53:50.118125+00:00",
+  "observed_samples": 71,
+  "final_storage": {
+    "total": 43098865,
+    "files": 4,
+    "absent": false
+  },
+  "original_artifacts": {
+    "log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/strict.log",
+      "sha256": "e0ce71e01bbdcb6f8414a9290425b197891e030516a109b32fee68b34601463a",
+      "bytes": 7256
+    },
+    "rank_business": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/samples/business.json",
+      "sha256": "6aaf1369aa9fba3819f2b6ae1e638d71da1b8999d4e4089f98eed1ad02c9d822",
+      "bytes": 4393268
+    },
+    "audit": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank1_strict/capture/samples/audit/rank1.json",
+      "sha256": "a65d69f9f2796cbb9a2a757c72140eb8598075f5dd9af594328bc8c7427cd12a",
+      "bytes": 12523290
+    }
+  },
+  "original_clock_interval_seconds": 865.0292191328481,
+  "formal_time_bound": null,
+  "formal_accuracy_passed": false
+}
