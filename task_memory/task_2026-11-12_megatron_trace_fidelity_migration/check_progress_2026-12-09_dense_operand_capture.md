@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
 | 2026-12-09 | TP rank 1 rep0 的独立预算已在锁内登记，尚须验证原作业。 |
 | 2026-12-09 | 两种 Qwen rank 4 的原始输入通过 CPU 核验；均无本代 GPU 作业。 |
 | 2026-12-09 | TP rank 1 本代 strict 所有 15 步及三份原件验证通过。 |
@@ -87,6 +88,6 @@
 
 ## 4. 最值得关注的 3 点
 
-1. Expert 单 rank 的两份 profile 均有 10/10 个步匹配 18 组计数；三个反向超差步均观测到 native 五条 stream 有时间重叠，两种回放也用五条 stream，但没有重叠。
+1. Expert 单 rank 的两份 profile 均有 10/10 个步匹配 18 组计数；三个反向超差步均观测到 native 五条 stream 有时间重叠，两种回放也用五条 stream，但没有重叠。逐调用核对表明大多数回放跨流相邻 kernel 的后一个启动调用到达时，前一个已结束；少数调用提前返回后仍无重叠，不能据此确定原因。
 2. Dense `on` 三份原件与摘要一致；`on_nvtx` 只有日志。原监控器按规则发起停止，平台与 replica 均 Stopped。
 3. 没有正式的 5% 计算、10% 模拟步时、Ticket 09/10、MG 或 Phase C 通过结论。

@@ -1,0 +1,910 @@
+{
+  "scope": "Consecutive kernel starts, different streams, same backward_step compute command. Unrelated GPU work excluded. Tied pairs skipped; zero such ties observed. These are counts, not durations or formal accuracy results. API intervals are joined by process/thread, correlation ID and launch start. Sets across modes need not contain the same individual invocations.",
+  "reader": "phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_launch_reader.py",
+  "reader_sha256": "aa53f286a0593c9447e7b5d191dd40b1a93ee5fbce0e3a196dce669a869b7d1b",
+  "previous_stream_evidence": "phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_streams.json",
+  "previous_sha256": "7c2b5effeec8fce460f2df6cda3e7c01b593a5fb091b0073f1c241e3fbf57630",
+  "modes": [
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "repetition": 0,
+      "mode": "native",
+      "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+      "samples": {
+        "5": {
+          "kernels": 9832,
+          "matched_runtime_calls": 9832,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2388,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__returned_before_or_at_prior_end": 163,
+            "overlap__returned_before_or_at_prior_end": 1340,
+            "no_overlap__entered_after_or_at_prior_end": 788,
+            "no_overlap__call_spans_prior_end": 97
+          },
+          "per_command": {
+            "cmd-c1b848f40150": {
+              "no_overlap__returned_before_or_at_prior_end": 38,
+              "overlap__returned_before_or_at_prior_end": 288
+            },
+            "cmd-afda5377b385": {
+              "no_overlap__returned_before_or_at_prior_end": 22,
+              "overlap__returned_before_or_at_prior_end": 193,
+              "no_overlap__entered_after_or_at_prior_end": 70,
+              "no_overlap__call_spans_prior_end": 19
+            },
+            "cmd-7f6cffff4f7a": {
+              "no_overlap__returned_before_or_at_prior_end": 22,
+              "overlap__returned_before_or_at_prior_end": 187,
+              "no_overlap__entered_after_or_at_prior_end": 82,
+              "no_overlap__call_spans_prior_end": 15
+            },
+            "cmd-066cb60213be": {
+              "no_overlap__returned_before_or_at_prior_end": 1,
+              "overlap__returned_before_or_at_prior_end": 6,
+              "no_overlap__entered_after_or_at_prior_end": 265,
+              "no_overlap__call_spans_prior_end": 28
+            },
+            "cmd-c72c4590e26e": {
+              "no_overlap__returned_before_or_at_prior_end": 6,
+              "no_overlap__entered_after_or_at_prior_end": 161,
+              "no_overlap__call_spans_prior_end": 17,
+              "overlap__returned_before_or_at_prior_end": 54
+            },
+            "cmd-d6e6c7ff0b2b": {
+              "no_overlap__returned_before_or_at_prior_end": 34,
+              "overlap__returned_before_or_at_prior_end": 273,
+              "no_overlap__entered_after_or_at_prior_end": 1
+            },
+            "cmd-c466d3165c71": {
+              "no_overlap__entered_after_or_at_prior_end": 209,
+              "no_overlap__returned_before_or_at_prior_end": 6,
+              "overlap__returned_before_or_at_prior_end": 67,
+              "no_overlap__call_spans_prior_end": 18
+            },
+            "cmd-6aad6432dafb": {
+              "no_overlap__returned_before_or_at_prior_end": 34,
+              "overlap__returned_before_or_at_prior_end": 272
+            }
+          },
+          "examples": {
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-c1b848f40150",
+              "prior_kernel_id": 947325,
+              "next_kernel_id": 947326,
+              "prior_stream": 7,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 43547038611,
+              "next_gpu_start_ns": 43547042867,
+              "next_api_start_ns": 43539806936,
+              "next_api_end_ns": 43539820390,
+              "next_correlation_id": 1828388,
+              "next_launch_tid": 281623538967979
+            },
+            "overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-c1b848f40150",
+              "prior_kernel_id": 947326,
+              "next_kernel_id": 947327,
+              "prior_stream": 173,
+              "next_stream": 174,
+              "prior_gpu_end_ns": 43547048051,
+              "next_gpu_start_ns": 43547043219,
+              "next_api_start_ns": 43539836039,
+              "next_api_end_ns": 43539845814,
+              "next_correlation_id": 1828397,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-afda5377b385",
+              "prior_kernel_id": 967905,
+              "next_kernel_id": 967929,
+              "prior_stream": 7,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 43685047675,
+              "next_gpu_start_ns": 43685206491,
+              "next_api_start_ns": 43685193782,
+              "next_api_end_ns": 43685205889,
+              "next_correlation_id": 1867216,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-afda5377b385",
+              "prior_kernel_id": 967987,
+              "next_kernel_id": 967990,
+              "prior_stream": 174,
+              "next_stream": 175,
+              "prior_gpu_end_ns": 43685550652,
+              "next_gpu_start_ns": 43685556668,
+              "next_api_start_ns": 43685550615,
+              "next_api_end_ns": 43685554079,
+              "next_correlation_id": 1867414,
+              "next_launch_tid": 281623538967979
+            }
+          }
+        },
+        "7": {
+          "kernels": 9660,
+          "matched_runtime_calls": 9660,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2210,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__returned_before_or_at_prior_end": 128,
+            "overlap__returned_before_or_at_prior_end": 993,
+            "no_overlap__entered_after_or_at_prior_end": 999,
+            "no_overlap__call_spans_prior_end": 90
+          },
+          "per_command": {
+            "cmd-0c931830d2e9": {
+              "no_overlap__returned_before_or_at_prior_end": 29,
+              "overlap__returned_before_or_at_prior_end": 252,
+              "no_overlap__entered_after_or_at_prior_end": 6,
+              "no_overlap__call_spans_prior_end": 3
+            },
+            "cmd-66de5caf1949": {
+              "no_overlap__returned_before_or_at_prior_end": 36,
+              "overlap__returned_before_or_at_prior_end": 262
+            },
+            "cmd-30c76e4b3042": {
+              "no_overlap__entered_after_or_at_prior_end": 274,
+              "no_overlap__call_spans_prior_end": 18
+            },
+            "cmd-bbdc57244c9a": {
+              "no_overlap__entered_after_or_at_prior_end": 210,
+              "no_overlap__call_spans_prior_end": 21,
+              "no_overlap__returned_before_or_at_prior_end": 4,
+              "overlap__returned_before_or_at_prior_end": 39
+            },
+            "cmd-25466c86834d": {
+              "no_overlap__returned_before_or_at_prior_end": 3,
+              "overlap__returned_before_or_at_prior_end": 23,
+              "no_overlap__entered_after_or_at_prior_end": 213,
+              "no_overlap__call_spans_prior_end": 15
+            },
+            "cmd-b31e4bfd2055": {
+              "no_overlap__returned_before_or_at_prior_end": 30,
+              "overlap__returned_before_or_at_prior_end": 232
+            },
+            "cmd-62f3a8c20c1b": {
+              "no_overlap__entered_after_or_at_prior_end": 247,
+              "no_overlap__returned_before_or_at_prior_end": 1,
+              "overlap__returned_before_or_at_prior_end": 7,
+              "no_overlap__call_spans_prior_end": 25
+            },
+            "cmd-10fe0f30174a": {
+              "no_overlap__returned_before_or_at_prior_end": 25,
+              "overlap__returned_before_or_at_prior_end": 178,
+              "no_overlap__entered_after_or_at_prior_end": 49,
+              "no_overlap__call_spans_prior_end": 8
+            }
+          },
+          "examples": {
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-0c931830d2e9",
+              "prior_kernel_id": 1286409,
+              "next_kernel_id": 1286412,
+              "prior_stream": 7,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 46017648867,
+              "next_gpu_start_ns": 46017652995,
+              "next_api_start_ns": 46015077373,
+              "next_api_end_ns": 46015097191,
+              "next_correlation_id": 2454665,
+              "next_launch_tid": 281623538967979
+            },
+            "overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-0c931830d2e9",
+              "prior_kernel_id": 1286412,
+              "next_kernel_id": 1286413,
+              "prior_stream": 173,
+              "next_stream": 174,
+              "prior_gpu_end_ns": 46017658435,
+              "next_gpu_start_ns": 46017653507,
+              "next_api_start_ns": 46015117320,
+              "next_api_end_ns": 46015128373,
+              "next_correlation_id": 2454674,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-0c931830d2e9",
+              "prior_kernel_id": 1286457,
+              "next_kernel_id": 1286459,
+              "prior_stream": 173,
+              "next_stream": 174,
+              "prior_gpu_end_ns": 46017805315,
+              "next_gpu_start_ns": 46017814979,
+              "next_api_start_ns": 46017808341,
+              "next_api_end_ns": 46017812550,
+              "next_correlation_id": 2455101,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-0c931830d2e9",
+              "prior_kernel_id": 1286463,
+              "next_kernel_id": 1286466,
+              "prior_stream": 176,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 46017851555,
+              "next_gpu_start_ns": 46017858979,
+              "next_api_start_ns": 46017851123,
+              "next_api_end_ns": 46017856563,
+              "next_correlation_id": 2455128,
+              "next_launch_tid": 281623538967979
+            }
+          }
+        },
+        "13": {
+          "kernels": 9588,
+          "matched_runtime_calls": 9588,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2152,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 753,
+            "no_overlap__call_spans_prior_end": 41,
+            "no_overlap__returned_before_or_at_prior_end": 176,
+            "overlap__returned_before_or_at_prior_end": 1182
+          },
+          "per_command": {
+            "cmd-c81b955d3024": {
+              "no_overlap__entered_after_or_at_prior_end": 249,
+              "no_overlap__call_spans_prior_end": 17
+            },
+            "cmd-b7ce64d6da08": {
+              "no_overlap__entered_after_or_at_prior_end": 35,
+              "no_overlap__returned_before_or_at_prior_end": 29,
+              "overlap__returned_before_or_at_prior_end": 192
+            },
+            "cmd-ab4f724766ac": {
+              "no_overlap__entered_after_or_at_prior_end": 36,
+              "no_overlap__call_spans_prior_end": 6,
+              "no_overlap__returned_before_or_at_prior_end": 34,
+              "overlap__returned_before_or_at_prior_end": 216
+            },
+            "cmd-47de7de70e76": {
+              "no_overlap__entered_after_or_at_prior_end": 133,
+              "no_overlap__call_spans_prior_end": 5,
+              "no_overlap__returned_before_or_at_prior_end": 19,
+              "overlap__returned_before_or_at_prior_end": 131
+            },
+            "cmd-80c3ae79cd3c": {
+              "no_overlap__entered_after_or_at_prior_end": 45,
+              "no_overlap__returned_before_or_at_prior_end": 27,
+              "overlap__returned_before_or_at_prior_end": 167,
+              "no_overlap__call_spans_prior_end": 1
+            },
+            "cmd-ce1523c07642": {
+              "no_overlap__entered_after_or_at_prior_end": 100,
+              "no_overlap__returned_before_or_at_prior_end": 19,
+              "overlap__returned_before_or_at_prior_end": 167,
+              "no_overlap__call_spans_prior_end": 2
+            },
+            "cmd-c0b584889e54": {
+              "no_overlap__returned_before_or_at_prior_end": 18,
+              "overlap__returned_before_or_at_prior_end": 122,
+              "no_overlap__entered_after_or_at_prior_end": 124,
+              "no_overlap__call_spans_prior_end": 10
+            },
+            "cmd-5effdc898f8a": {
+              "no_overlap__entered_after_or_at_prior_end": 31,
+              "no_overlap__returned_before_or_at_prior_end": 30,
+              "overlap__returned_before_or_at_prior_end": 187
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-c81b955d3024",
+              "prior_kernel_id": 2297151,
+              "next_kernel_id": 2297181,
+              "prior_stream": 7,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 54715569826,
+              "next_gpu_start_ns": 54715843970,
+              "next_api_start_ns": 54715825349,
+              "next_api_end_ns": 54715843317,
+              "next_correlation_id": 4328613,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-c81b955d3024",
+              "prior_kernel_id": 2297287,
+              "next_kernel_id": 2297289,
+              "prior_stream": 174,
+              "next_stream": 175,
+              "prior_gpu_end_ns": 54716504387,
+              "next_gpu_start_ns": 54716510019,
+              "next_api_start_ns": 54716504246,
+              "next_api_end_ns": 54716507572,
+              "next_correlation_id": 4328783,
+              "next_launch_tid": 281623538967979
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-b7ce64d6da08",
+              "prior_kernel_id": 2319809,
+              "next_kernel_id": 2319811,
+              "prior_stream": 7,
+              "next_stream": 173,
+              "prior_gpu_end_ns": 54872665564,
+              "next_gpu_start_ns": 54872669436,
+              "next_api_start_ns": 54870047248,
+              "next_api_end_ns": 54870056327,
+              "next_correlation_id": 4369891,
+              "next_launch_tid": 281623538967979
+            },
+            "overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-b7ce64d6da08",
+              "prior_kernel_id": 2319811,
+              "next_kernel_id": 2319812,
+              "prior_stream": 173,
+              "next_stream": 174,
+              "prior_gpu_end_ns": 54872674588,
+              "next_gpu_start_ns": 54872669916,
+              "next_api_start_ns": 54870068561,
+              "next_api_end_ns": 54870074915,
+              "next_correlation_id": 4369900,
+              "next_launch_tid": 281623538967979
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "repetition": 0,
+      "mode": "on_nvtx",
+      "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "profile_sha256": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+      "samples": {
+        "5": {
+          "kernels": 9832,
+          "matched_runtime_calls": 9832,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2388,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 2146,
+            "no_overlap__call_spans_prior_end": 238,
+            "no_overlap__returned_before_or_at_prior_end": 4
+          },
+          "per_command": {
+            "cmd-379ef0b9e5d2": {
+              "no_overlap__entered_after_or_at_prior_end": 291,
+              "no_overlap__call_spans_prior_end": 33,
+              "no_overlap__returned_before_or_at_prior_end": 2
+            },
+            "cmd-7b4202160cb1": {
+              "no_overlap__entered_after_or_at_prior_end": 270,
+              "no_overlap__call_spans_prior_end": 34
+            },
+            "cmd-0e091dcdb9ba": {
+              "no_overlap__entered_after_or_at_prior_end": 284,
+              "no_overlap__call_spans_prior_end": 22
+            },
+            "cmd-7bc329716c31": {
+              "no_overlap__entered_after_or_at_prior_end": 264,
+              "no_overlap__call_spans_prior_end": 36
+            },
+            "cmd-dc4cbc0b2576": {
+              "no_overlap__entered_after_or_at_prior_end": 214,
+              "no_overlap__call_spans_prior_end": 24
+            },
+            "cmd-76d1cac4f3d7": {
+              "no_overlap__entered_after_or_at_prior_end": 274,
+              "no_overlap__call_spans_prior_end": 33,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-8798fc74f5ce": {
+              "no_overlap__entered_after_or_at_prior_end": 266,
+              "no_overlap__call_spans_prior_end": 33,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-acf73acdc1f9": {
+              "no_overlap__entered_after_or_at_prior_end": 283,
+              "no_overlap__call_spans_prior_end": 23
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-379ef0b9e5d2",
+              "prior_kernel_id": 117164,
+              "next_kernel_id": 117165,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 47765145484,
+              "next_gpu_start_ns": 47765321291,
+              "next_api_start_ns": 47765310200,
+              "next_api_end_ns": 47765320906,
+              "next_correlation_id": 1801186,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-379ef0b9e5d2",
+              "prior_kernel_id": 117216,
+              "next_kernel_id": 117217,
+              "prior_stream": 159,
+              "next_stream": 160,
+              "prior_gpu_end_ns": 47767273469,
+              "next_gpu_start_ns": 47767278685,
+              "next_api_start_ns": 47767273366,
+              "next_api_end_ns": 47767276274,
+              "next_correlation_id": 1801818,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-379ef0b9e5d2",
+              "prior_kernel_id": 118256,
+              "next_kernel_id": 118257,
+              "prior_stream": 157,
+              "next_stream": 158,
+              "prior_gpu_end_ns": 47814493899,
+              "next_gpu_start_ns": 47814495723,
+              "next_api_start_ns": 47814490288,
+              "next_api_end_ns": 47814493351,
+              "next_correlation_id": 1817999,
+              "next_launch_tid": 281499689551336
+            }
+          }
+        },
+        "7": {
+          "kernels": 9660,
+          "matched_runtime_calls": 9660,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2210,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 1981,
+            "no_overlap__call_spans_prior_end": 227,
+            "no_overlap__returned_before_or_at_prior_end": 2
+          },
+          "per_command": {
+            "cmd-816fc1ff26eb": {
+              "no_overlap__entered_after_or_at_prior_end": 271,
+              "no_overlap__call_spans_prior_end": 19
+            },
+            "cmd-616d1fd947e6": {
+              "no_overlap__entered_after_or_at_prior_end": 267,
+              "no_overlap__call_spans_prior_end": 31
+            },
+            "cmd-441d2d7f6aed": {
+              "no_overlap__entered_after_or_at_prior_end": 259,
+              "no_overlap__call_spans_prior_end": 32,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-f5eb493ec27a": {
+              "no_overlap__entered_after_or_at_prior_end": 243,
+              "no_overlap__call_spans_prior_end": 31
+            },
+            "cmd-493915de5008": {
+              "no_overlap__entered_after_or_at_prior_end": 227,
+              "no_overlap__call_spans_prior_end": 27
+            },
+            "cmd-ddce63dfacb5": {
+              "no_overlap__entered_after_or_at_prior_end": 242,
+              "no_overlap__call_spans_prior_end": 20
+            },
+            "cmd-29d12ac8e2b9": {
+              "no_overlap__entered_after_or_at_prior_end": 253,
+              "no_overlap__call_spans_prior_end": 27
+            },
+            "cmd-5eafde1e97dc": {
+              "no_overlap__entered_after_or_at_prior_end": 219,
+              "no_overlap__call_spans_prior_end": 40,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-816fc1ff26eb",
+              "prior_kernel_id": 159022,
+              "next_kernel_id": 159023,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 57678099441,
+              "next_gpu_start_ns": 57678357647,
+              "next_api_start_ns": 57678337202,
+              "next_api_end_ns": 57678358701,
+              "next_correlation_id": 2497367,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-816fc1ff26eb",
+              "prior_kernel_id": 159055,
+              "next_kernel_id": 159056,
+              "prior_stream": 159,
+              "next_stream": 160,
+              "prior_gpu_end_ns": 57680821053,
+              "next_gpu_start_ns": 57680825757,
+              "next_api_start_ns": 57680820567,
+              "next_api_end_ns": 57680823517,
+              "next_correlation_id": 2497821,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-441d2d7f6aed",
+              "prior_kernel_id": 164603,
+              "next_kernel_id": 164604,
+              "prior_stream": 160,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 57964025494,
+              "next_gpu_start_ns": 57964027894,
+              "next_api_start_ns": 57964022288,
+              "next_api_end_ns": 57964025232,
+              "next_correlation_id": 2588963,
+              "next_launch_tid": 281499689551336
+            }
+          }
+        },
+        "13": {
+          "kernels": 9588,
+          "matched_runtime_calls": 9588,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2152,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 1910,
+            "no_overlap__call_spans_prior_end": 240,
+            "no_overlap__returned_before_or_at_prior_end": 2
+          },
+          "per_command": {
+            "cmd-e05c97db2e16": {
+              "no_overlap__entered_after_or_at_prior_end": 244,
+              "no_overlap__call_spans_prior_end": 22
+            },
+            "cmd-a0209fe07220": {
+              "no_overlap__entered_after_or_at_prior_end": 233,
+              "no_overlap__call_spans_prior_end": 23
+            },
+            "cmd-1821085638cc": {
+              "no_overlap__entered_after_or_at_prior_end": 255,
+              "no_overlap__call_spans_prior_end": 37
+            },
+            "cmd-344f61ec4e39": {
+              "no_overlap__entered_after_or_at_prior_end": 255,
+              "no_overlap__call_spans_prior_end": 33
+            },
+            "cmd-1550bab21577": {
+              "no_overlap__entered_after_or_at_prior_end": 215,
+              "no_overlap__call_spans_prior_end": 25
+            },
+            "cmd-0f391b9c24e7": {
+              "no_overlap__entered_after_or_at_prior_end": 248,
+              "no_overlap__call_spans_prior_end": 40
+            },
+            "cmd-72320c74597f": {
+              "no_overlap__entered_after_or_at_prior_end": 240,
+              "no_overlap__call_spans_prior_end": 33,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-fd30d5e3f68a": {
+              "no_overlap__entered_after_or_at_prior_end": 220,
+              "no_overlap__call_spans_prior_end": 27,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-e05c97db2e16",
+              "prior_kernel_id": 283594,
+              "next_kernel_id": 283595,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 88227293477,
+              "next_gpu_start_ns": 88227460932,
+              "next_api_start_ns": 88227449587,
+              "next_api_end_ns": 88227460316,
+              "next_correlation_id": 4582180,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-e05c97db2e16",
+              "prior_kernel_id": 283632,
+              "next_kernel_id": 283633,
+              "prior_stream": 157,
+              "next_stream": 158,
+              "prior_gpu_end_ns": 88229697364,
+              "next_gpu_start_ns": 88229702676,
+              "next_api_start_ns": 88229697290,
+              "next_api_end_ns": 88229700361,
+              "next_correlation_id": 4582689,
+              "next_launch_tid": 281499689551336
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-72320c74597f",
+              "prior_kernel_id": 299291,
+              "next_kernel_id": 299292,
+              "prior_stream": 158,
+              "next_stream": 159,
+              "prior_gpu_end_ns": 88993115797,
+              "next_gpu_start_ns": 88993118069,
+              "next_api_start_ns": 88993112756,
+              "next_api_end_ns": 88993115621,
+              "next_correlation_id": 4842111,
+              "next_launch_tid": 281499689551336
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "repetition": 0,
+      "mode": "nvtx",
+      "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "profile_sha256": "37af83fd210c26cb89b479690baedab5ce9db7b713d1d60e435b2bb0c789eb07",
+      "samples": {
+        "5": {
+          "kernels": 9832,
+          "matched_runtime_calls": 9832,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2388,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 2146,
+            "no_overlap__call_spans_prior_end": 241,
+            "no_overlap__returned_before_or_at_prior_end": 1
+          },
+          "per_command": {
+            "cmd-6a585d18c92b": {
+              "no_overlap__entered_after_or_at_prior_end": 295,
+              "no_overlap__call_spans_prior_end": 31
+            },
+            "cmd-50ef3062344a": {
+              "no_overlap__entered_after_or_at_prior_end": 280,
+              "no_overlap__call_spans_prior_end": 24
+            },
+            "cmd-42a69ffd5d62": {
+              "no_overlap__entered_after_or_at_prior_end": 275,
+              "no_overlap__call_spans_prior_end": 31
+            },
+            "cmd-dab02508f659": {
+              "no_overlap__entered_after_or_at_prior_end": 268,
+              "no_overlap__call_spans_prior_end": 32
+            },
+            "cmd-c48af94fa8f8": {
+              "no_overlap__entered_after_or_at_prior_end": 215,
+              "no_overlap__call_spans_prior_end": 23
+            },
+            "cmd-bbb4cc440727": {
+              "no_overlap__entered_after_or_at_prior_end": 271,
+              "no_overlap__call_spans_prior_end": 37
+            },
+            "cmd-f010c10cf731": {
+              "no_overlap__entered_after_or_at_prior_end": 267,
+              "no_overlap__call_spans_prior_end": 32,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-2150b12f9ba4": {
+              "no_overlap__entered_after_or_at_prior_end": 275,
+              "no_overlap__call_spans_prior_end": 31
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-6a585d18c92b",
+              "prior_kernel_id": 117164,
+              "next_kernel_id": 117165,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 46134196395,
+              "next_gpu_start_ns": 46134386473,
+              "next_api_start_ns": 46134375489,
+              "next_api_end_ns": 46134386151,
+              "next_correlation_id": 1795222,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-6a585d18c92b",
+              "prior_kernel_id": 117214,
+              "next_kernel_id": 117215,
+              "prior_stream": 157,
+              "next_stream": 158,
+              "prior_gpu_end_ns": 46136426459,
+              "next_gpu_start_ns": 46136431803,
+              "next_api_start_ns": 46136426258,
+              "next_api_end_ns": 46136429465,
+              "next_correlation_id": 1795836,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-f010c10cf731",
+              "prior_kernel_id": 133504,
+              "next_kernel_id": 133505,
+              "prior_stream": 158,
+              "next_stream": 159,
+              "prior_gpu_end_ns": 46883281897,
+              "next_gpu_start_ns": 46883284169,
+              "next_api_start_ns": 46883278938,
+              "next_api_end_ns": 46883281781,
+              "next_correlation_id": 2033934,
+              "next_launch_tid": 281490042651561
+            }
+          }
+        },
+        "7": {
+          "kernels": 9660,
+          "matched_runtime_calls": 9660,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2210,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 2029,
+            "no_overlap__call_spans_prior_end": 179,
+            "no_overlap__returned_before_or_at_prior_end": 2
+          },
+          "per_command": {
+            "cmd-731c12637f52": {
+              "no_overlap__entered_after_or_at_prior_end": 270,
+              "no_overlap__call_spans_prior_end": 20
+            },
+            "cmd-5844a6cef38e": {
+              "no_overlap__entered_after_or_at_prior_end": 278,
+              "no_overlap__call_spans_prior_end": 20
+            },
+            "cmd-3243ac89eeb9": {
+              "no_overlap__entered_after_or_at_prior_end": 266,
+              "no_overlap__call_spans_prior_end": 26
+            },
+            "cmd-90ea428e2a9d": {
+              "no_overlap__entered_after_or_at_prior_end": 246,
+              "no_overlap__call_spans_prior_end": 27,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-f8fac7369fb9": {
+              "no_overlap__entered_after_or_at_prior_end": 234,
+              "no_overlap__call_spans_prior_end": 20
+            },
+            "cmd-738e09f25d5e": {
+              "no_overlap__entered_after_or_at_prior_end": 240,
+              "no_overlap__call_spans_prior_end": 22
+            },
+            "cmd-3920d30229ad": {
+              "no_overlap__entered_after_or_at_prior_end": 261,
+              "no_overlap__call_spans_prior_end": 19
+            },
+            "cmd-49cd3b497095": {
+              "no_overlap__entered_after_or_at_prior_end": 234,
+              "no_overlap__call_spans_prior_end": 25,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-731c12637f52",
+              "prior_kernel_id": 159022,
+              "next_kernel_id": 159023,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 55716233886,
+              "next_gpu_start_ns": 55716424060,
+              "next_api_start_ns": 55716411359,
+              "next_api_end_ns": 55716423590,
+              "next_correlation_id": 2414003,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-731c12637f52",
+              "prior_kernel_id": 159060,
+              "next_kernel_id": 159061,
+              "prior_stream": 160,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 55718372558,
+              "next_gpu_start_ns": 55718377358,
+              "next_api_start_ns": 55718371582,
+              "next_api_end_ns": 55718374557,
+              "next_correlation_id": 2414502,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-90ea428e2a9d",
+              "prior_kernel_id": 167554,
+              "next_kernel_id": 167555,
+              "prior_stream": 158,
+              "next_stream": 159,
+              "prior_gpu_end_ns": 56098606887,
+              "next_gpu_start_ns": 56098609415,
+              "next_api_start_ns": 56098604025,
+              "next_api_end_ns": 56098606813,
+              "next_correlation_id": 2539565,
+              "next_launch_tid": 281490042651561
+            }
+          }
+        },
+        "13": {
+          "kernels": 9588,
+          "matched_runtime_calls": 9588,
+          "backward_commands": 8,
+          "cross_stream_pairs": 2152,
+          "excluded_pair_with_tied_start": 0,
+          "counts": {
+            "no_overlap__entered_after_or_at_prior_end": 1966,
+            "no_overlap__call_spans_prior_end": 184,
+            "no_overlap__returned_before_or_at_prior_end": 2
+          },
+          "per_command": {
+            "cmd-ba2369296480": {
+              "no_overlap__entered_after_or_at_prior_end": 243,
+              "no_overlap__call_spans_prior_end": 23
+            },
+            "cmd-8f2061cd80b5": {
+              "no_overlap__entered_after_or_at_prior_end": 235,
+              "no_overlap__call_spans_prior_end": 21
+            },
+            "cmd-a4fe577399b2": {
+              "no_overlap__entered_after_or_at_prior_end": 263,
+              "no_overlap__call_spans_prior_end": 29
+            },
+            "cmd-4fc4da5051b4": {
+              "no_overlap__entered_after_or_at_prior_end": 265,
+              "no_overlap__call_spans_prior_end": 23
+            },
+            "cmd-f0a0e288e6f3": {
+              "no_overlap__entered_after_or_at_prior_end": 220,
+              "no_overlap__call_spans_prior_end": 20
+            },
+            "cmd-0a8677e1dd07": {
+              "no_overlap__entered_after_or_at_prior_end": 265,
+              "no_overlap__call_spans_prior_end": 23
+            },
+            "cmd-0486f1cea470": {
+              "no_overlap__entered_after_or_at_prior_end": 248,
+              "no_overlap__call_spans_prior_end": 25,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            },
+            "cmd-3e417fcae5c6": {
+              "no_overlap__entered_after_or_at_prior_end": 227,
+              "no_overlap__call_spans_prior_end": 20,
+              "no_overlap__returned_before_or_at_prior_end": 1
+            }
+          },
+          "examples": {
+            "no_overlap__entered_after_or_at_prior_end": {
+              "cmd_uid": "cmd-ba2369296480",
+              "prior_kernel_id": 283594,
+              "next_kernel_id": 283595,
+              "prior_stream": 7,
+              "next_stream": 157,
+              "prior_gpu_end_ns": 84919352002,
+              "next_gpu_start_ns": 84919517153,
+              "next_api_start_ns": 84919506375,
+              "next_api_end_ns": 84919516711,
+              "next_correlation_id": 4266616,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__call_spans_prior_end": {
+              "cmd_uid": "cmd-ba2369296480",
+              "prior_kernel_id": 283623,
+              "next_kernel_id": 283624,
+              "prior_stream": 158,
+              "next_stream": 159,
+              "prior_gpu_end_ns": 84921398483,
+              "next_gpu_start_ns": 84921403635,
+              "next_api_start_ns": 84921398241,
+              "next_api_end_ns": 84921401436,
+              "next_correlation_id": 4267020,
+              "next_launch_tid": 281490042651561
+            },
+            "no_overlap__returned_before_or_at_prior_end": {
+              "cmd_uid": "cmd-0486f1cea470",
+              "prior_kernel_id": 299291,
+              "next_kernel_id": 299292,
+              "prior_stream": 158,
+              "next_stream": 159,
+              "prior_gpu_end_ns": 85632458956,
+              "next_gpu_start_ns": 85632460940,
+              "next_api_start_ns": 85632455803,
+              "next_api_end_ns": 85632458711,
+              "next_correlation_id": 4497729,
+              "next_launch_tid": 281490042651561
+            }
+          }
+        }
+      }
+    }
+  ],
+  "formal_accuracy_passed": false
+}
