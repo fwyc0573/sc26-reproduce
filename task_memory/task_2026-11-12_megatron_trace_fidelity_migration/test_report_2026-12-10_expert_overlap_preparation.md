@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the eight-rank timing-off capture and measured its bucket layouts. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Verified CPU producer manifests, sample originals, reader compatibility and the single allocation. |
 
@@ -20,3 +21,5 @@ The earlier read-only AGY review of the milestone used 1,800 s; it did not inspe
 The planner/worker check `python -B -m pytest -q --disable-warnings tests/unit_tests/profiler/test_phase_m_allocation_measurement.py -k 'five_cases_use_explicit_reports_and_real_worker_validation or missing_or_invalid_cpu_evidence'` used the same core environment: 15 passed, 53 deselected in 52.03 s.
 
 Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. `bash $s/env.bash $s/register.py` followed by `bash $s/start.bash`. The worker GPUs, creator, personal NFS mount, single replica and exclusive node were checked against the production receipt. [phase_m_20261210_qwen_and_expert_overlap_starts.json](phase_m_20261210_qwen_and_expert_overlap_starts.json)
+
+Expert overlap original `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` released after 469 container seconds (8 H800, 0566). The 8 raw audit hashes, 8 snapshot paths and sizes, all 120 rank-steps and measured native gradient-buffer layouts passed the independent readback. Actual bucket counts in rank order: [5, 5, 5, 5, 2, 2, 2, 2]; final and maximum sampled storage 44,202 files / 281,124,773,270 bytes. Snapshot contents and ring semantics still require CPU qualification. Timing was disabled. Expected the single original to release within 780 s / 293,131,517,952 bytes and every rank to report 15 steps with `native_grad_data_tensor_identity`. PASS (`bash /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/env.bash /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/terminal.py`, StepMind Python 3.10.6). The independently generated CPU proposal requests 16 cores, 64 GB and zero GPUs; its ring file SHA-256 is `b4cdfdd2aad81d5cf937ce3306c2f1457fa9980e713692f40b434c75f96f5692`. [Native terminal evidence](phase_m_expert_overlap_20261210_native_terminal.json).

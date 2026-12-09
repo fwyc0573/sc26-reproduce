@@ -1,0 +1,138 @@
+{
+  "at": "2026-12-09T19:57:10.450568+00:00",
+  "name": "exp-1210-034752-795972",
+  "uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "owner_sha256": "d60dca57f787a3f27925b5e6426ab01bd0f13df5454b7279af2f123ba1307357",
+  "business_sha256": "c11d190c5844cdffe2d9c2fe2d4b5d8d0e1e35f0c5dbf93271921b0972c4a210",
+  "verified_sha256": "179b353659234bc17565627a8e7d5e56c134290af1ca5d0efc4055366acaed69",
+  "observed_release": {
+    "name": "exp-1210-034752-795972",
+    "uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1832,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "replica_uid": "ac9a6047-1876-4343-a742-4b907f030c82",
+  "node": "gpu-h800-0566.host.platform.shaipower.com",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-ef3efb79-1e0f-47e8-7028-332260b2ea34)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-12d2cb75-6a6f-d20c-e7e8-7f943fec7a42)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-bbce80ff-2c50-abd1-4a70-a5fd43f002fa)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-57e1f001-b3dd-6507-ea3a-6f44aa6328b5)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-4fd040ef-1544-0511-5a6d-20740d60e8cf)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-68bac969-9c44-80bd-5a37-3d1a7aa7e6e3)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-6bce2025-88bd-7240-0b32-09473a9f2bca)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-3e1bf6ce-2b06-53cc-5c13-bdd4f87ff8e9)"
+  ],
+  "terminated": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-09T19:48:11Z",
+    "finishedAt": "2026-12-09T19:56:00Z",
+    "containerID": "containerd://334807c6ed510d8c671101a3fc9399c5c010cf1abe1f0493e8b18228daf2704d"
+  },
+  "cloud_originals": {
+    "business_sha256": "c11d190c5844cdffe2d9c2fe2d4b5d8d0e1e35f0c5dbf93271921b0972c4a210",
+    "ranks": [
+      {
+        "rank": 0,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank0.json",
+        "report_sha256": "a27381cec8001cff8ff930b535a90d3d6338ea72f35b00a5685051be596ab0dc",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank0.pt",
+        "snapshot_bytes": 1398168169,
+        "mtime_ns": 1796845724316719715
+      },
+      {
+        "rank": 1,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank1.json",
+        "report_sha256": "d908835d76a3810265e8d63f840326e9f9af3b5404e45a70fcc46fe95362d746",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank1.pt",
+        "snapshot_bytes": 1398168169,
+        "mtime_ns": 1796845724259522643
+      },
+      {
+        "rank": 2,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank2.json",
+        "report_sha256": "599d144f2bba7f24c8391d0b241ddcb7eec3530f2548817f6a12a72d26736e19",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank2.pt",
+        "snapshot_bytes": 1398168169,
+        "mtime_ns": 1796845724258076950
+      },
+      {
+        "rank": 3,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank3.json",
+        "report_sha256": "1e9191ee0a4fc549ccc8731943740444beebc7352967860a8a61afa99f4b1a0d",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank3.pt",
+        "snapshot_bytes": 1398168169,
+        "mtime_ns": 1796845724290953616
+      },
+      {
+        "rank": 4,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank4.json",
+        "report_sha256": "1894da6e97d13dfdf331b0f5e4e65d0b72044103b78796780ceff2e65bf305eb",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank4.pt",
+        "snapshot_bytes": 1398175139,
+        "mtime_ns": 1796845724267712189
+      },
+      {
+        "rank": 5,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank5.json",
+        "report_sha256": "3c592f7b796769916f1e82428774edb017dc82bcff0264f86edac95f9b288759",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank5.pt",
+        "snapshot_bytes": 1398175139,
+        "mtime_ns": 1796845724309547747
+      },
+      {
+        "rank": 6,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank6.json",
+        "report_sha256": "119a8dd7bd35d924610194ab38ebc70f479e8d7ca3c38f85d6ce1cdeb87f56e7",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank6.pt",
+        "snapshot_bytes": 1398175139,
+        "mtime_ns": 1796845724253898684
+      },
+      {
+        "rank": 7,
+        "rank_report": "/mnt/ws-jfs/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank7.json",
+        "report_sha256": "8610d300f103887a077add0a1d7517c8996ea69cdd200fa19809b457236a1cf7",
+        "steps": 15,
+        "snapshot": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank7.pt",
+        "snapshot_bytes": 1398175139,
+        "mtime_ns": 1796845724405838074
+      }
+    ],
+    "initial_snapshot_contents_hashed": false
+  },
+  "rank_steps": 120,
+  "bucket_counts": [
+    5,
+    5,
+    5,
+    5,
+    2,
+    2,
+    2,
+    2
+  ],
+  "storage": {
+    "total": 281124773270,
+    "files": 44202,
+    "absent": false
+  },
+  "max_sampled_bytes": 281124773270,
+  "formal_timing": false
+}

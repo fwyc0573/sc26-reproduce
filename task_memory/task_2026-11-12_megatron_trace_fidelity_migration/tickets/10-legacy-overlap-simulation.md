@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the eight-rank timing-off capture and measured its bucket layouts. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Recorded the stopped four-GPU original and blocked its CPU follower. |
 | 2026-12-10 | Recorded the new Dense operand route and current-stage admission. |
@@ -84,3 +85,5 @@ The [original four-H800 worker](../phase_m_dense_overlap_20261210_native_start.j
 Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](../phase_m_dense_overlap_20261210_clk2_stop.json).
 
 Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. [CPU acceptance](../test_report_2026-12-10_expert_overlap_preparation.md) and [actual placement](../phase_m_20261210_qwen_and_expert_overlap_starts.json).
+
+Expert overlap original `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` released after 469 container seconds (8 H800, 0566). The 8 raw audit hashes, 8 snapshot paths and sizes, all 120 rank-steps and measured native gradient-buffer layouts passed the independent readback. Actual bucket counts in rank order: [5, 5, 5, 5, 2, 2, 2, 2]; final and maximum sampled storage 44,202 files / 281,124,773,270 bytes. Snapshot contents and ring semantics still require CPU qualification. Timing was disabled. [Terminal and original audit identities](../phase_m_expert_overlap_20261210_native_terminal.json).

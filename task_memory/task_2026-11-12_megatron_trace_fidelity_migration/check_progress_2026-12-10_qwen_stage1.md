@@ -21,14 +21,14 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | 两份 strict 的 15 步均通过。Expert rep0 已启动，TP rep0 已在 0271 单独启动；尚无本轮终验后的耗时对照。 |
-| 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡 CPU 原件及下游消费通过，已在 0566 启动。 |
+| 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡采集已释放，120 个 rank-step、8 份审计、各 rank 的桶数已由原件核实；待零 GPU qualification。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 0f70037 至 TP rank 6 strict 终验与 rep0 登记｜**当前前沿：** 09、10。
+**检测窗口：** b42332b 至 Expert overlap 八卡原件终验｜**当前前沿：** 09、10。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -51,7 +51,7 @@
 **接下去的路线：**
 
 1. 09：沿用两个既有 launcher；按各自原件核对四个模式、全部十步和同 rank native 实测。
-2. 并行 10：全八卡原件通过才启动 CPU qualification，固定 ring 和桶布局必须与本轮原件一致。
+2. 并行 10：原件已通过；跟踪既有 CPU qualification，核对固定 ring、快照内容及本轮原件的状态和通信输入输出。
 
 ## 4. 最值得关注的 3 点
 
