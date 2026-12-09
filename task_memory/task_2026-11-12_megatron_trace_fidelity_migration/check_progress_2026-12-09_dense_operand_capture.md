@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | 核对 D1 最后一轮 CPU 等价性及两份新 native 计划的来源拒绝。 |
 | 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
 | 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
@@ -67,7 +68,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert/TP rank 4 分别 12/15、10/15。TP rank 2 原 strict 在预算上限停止，完成 10/15；该 rank 的 rep0 未登记，不能放行。 |
+| 09 non-overlap | TODO | 560 条 CPU 文本一致；新 native 计划被正式来源读取器拒绝，修复后硬件测量待做。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -76,7 +77,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 rank 2 native 交集核对到 rank 1 两种配置 560 个命令的逐一核验；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
+**检测窗口：** 从原查询测量到最后一轮 CPU 等价性、四份回放计划及新旧 native 来源核对。当前前沿为 09、10。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -97,12 +98,11 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 09：TP rank 2 strict 的预算、SDK 和准入通过；rank 2 原始 strict 未通过；封存已耗 attempt，不能使用对应 rep0。用既有 native 和 rank 1 结果判断 D1 证据，不补提。
-并行：在独立源码树检验最后一轮 D1 修复的时间等价性、错误传播和调用数。
-2. 10：需要新的、独立合格的设备证据；原预算不可复用。两项 rank 4、Dense 已耗预算保持关闭。
+1. 09：区分同一 native 清单中实际执行的源码与历史资格源码；用原发布凭据、真实新计划和错误来源的拒绝验证读取器，再安排新的匹配 native 测量。
+2. 并行：依原件为两个 rank 1 定价，保留查询数预测；每个 rep0 仍依赖自己的 strict。10 的原设备预算已耗。
 
 ## 4. 最值得关注的 3 点
 
-1. TP rank 1 三次重复的 30 步均没有总计算重叠小于 1 ms 的样本；rank 2 的 rep0 在第 8、9 步有这类样本，两步都不是一个正式中位数单元格。
-2. TP 每步 57,048 次额外查询中，53,200 次在重复读取已有时间段。查询分解不是修复后的加速比。
-3. 单个 rank 或物理机制的线索均不能放行计算 5%、模拟步时 10%、MG 或 Phase C。
+1. 最后一轮生产修复在 560 条 CPU 命令上逐字一致；还没有新的设备测量。
+2. 两份新 native 计划的六条命令各自都指向候选源码；同一清单内历史资格源码仍不同，正式检查拒绝，不可支出。
+3. 5%/10%、09、10、MG、Phase C 仍未通过；不补提耗尽的 attempt。

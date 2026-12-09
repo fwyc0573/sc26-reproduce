@@ -1,0 +1,258 @@
+diff --git a/megatron/profiler/cmd.py b/megatron/profiler/cmd.py
+index 451ba9e7e3b0bd332aec358dceb43852b98ad8cb..23a9dfe82de6c25b27127c85c81aff348dbe2d32 100644
+--- a/megatron/profiler/cmd.py
++++ b/megatron/profiler/cmd.py
+@@ -451,13 +451,14 @@ class CMD:
+             if not self._is_timing_enabled():
+                 return
+             if self.use_cuda:
++                compute_prefixes = [(0.0, self.start_event)]
+                 if self.stop_event is not None:
+                     self._record_compute_event(self.stop_event)
+                     self._sync_for_cmd_timing()
+                     self.stop_time = time.perf_counter()
+                     if self.start_event is not None:
+                         self.duration = self._compute_elapsed_to(
+-                            self.stop_event, len(self._replay_intervals)
++                            self.stop_event, len(self._replay_intervals), compute_prefixes
+                         )
+                     else:
+                         self.duration = 0.0
+@@ -472,7 +473,7 @@ class CMD:
+                     self.duration = 0.0
+             
+             for fields, marker, replay_before in self._bucket_launches:
+-                offset = self._compute_elapsed_to(marker, replay_before)
++                offset = self._compute_elapsed_to(marker, replay_before, compute_prefixes)
+                 if not math.isfinite(self.duration) or not 0 <= offset <= self.duration:
+                     raise ValueError(f"Invalid DDP compute prefix {offset} for {fields['comm_uid']} "
+                                      f"in {self.cmd_uid} ({self.duration} ms)")
+@@ -485,7 +486,7 @@ class CMD:
+             self.time_stamp = round(self.stop_time * 1000, 2)
+             for index, marker, replay_before in self._subop_timestamps:
+                 if self.use_cuda:
+-                    offset = self._compute_elapsed_to(marker, replay_before)
++                    offset = self._compute_elapsed_to(marker, replay_before, compute_prefixes)
+                 else:
+                     offset = (marker - self.start_time) * 1000 - replay_before
+                 timestamp = round(self.time_stamp - self.duration + offset, 2)
+@@ -514,14 +515,14 @@ class CMD:
+         if self.launch_error is not None:
+             raise ValueError(f"Rank {self.rank_id} {self.name_cmd}: invalid launch capture: {self.launch_error}") from self.launch_error
+ 
+-    def _compute_elapsed_to(self, stop_event, replay_count):
+-        """Measure a CMD prefix on its CUDA clock, excluding explicit replay intervals."""
+-        start = self.start_event
+-        duration = 0.0
+-        for replay_start, replay_stop in self._replay_intervals[:replay_count]:
+-            duration += start.elapsed_time(replay_start)
+-            start = replay_stop
+-        return duration + start.elapsed_time(stop_event)
++    def _compute_elapsed_to(self, stop_event, replay_count, prefixes):
++        """Reuse completed compute segments for all markers resolved at CMD exit."""
++        for i in range(len(prefixes) - 1, replay_count):
++            elapsed, start = prefixes[-1]
++            replay_start, replay_stop = self._replay_intervals[i]
++            prefixes.append((elapsed + start.elapsed_time(replay_start), replay_stop))
++        elapsed, start = prefixes[replay_count]
++        return elapsed + start.elapsed_time(stop_event)
+ 
+     def __str__(self):
+         """String representation of the CMD object"""
+diff --git a/tests/integration/megatron_fidelity/probe_qwen_capture_prefixes.py b/tests/integration/megatron_fidelity/probe_qwen_capture_prefixes.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4074f929b308b42ea2560c50a82ac8a7cbb6c958
+--- /dev/null
++++ b/tests/integration/megatron_fidelity/probe_qwen_capture_prefixes.py
+@@ -0,0 +1,105 @@
++"""Replay measured marker positions on deterministic CPU clocks against both CMD implementations."""
++import argparse
++from collections import Counter
++import gzip
++import hashlib
++import importlib.util
++import json
++from pathlib import Path
++import struct
++from types import SimpleNamespace
++from unittest.mock import patch
++
++
++def load(path, name):
++    spec = importlib.util.spec_from_file_location(name, path)
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def resolve(module, op, invalid_bucket=False):
++    count = 0
++    synchronized = False
++
++    class Event:
++        def __init__(self, ns):
++            self.ns = ns
++
++        def elapsed_time(self, other):
++            nonlocal count
++            assert synchronized
++            count += 1
++            return struct.unpack('f', struct.pack('f', (other.ns - self.ns) / 1e6))[0]
++
++        def record(self):
++            pass
++
++    def synchronize():
++        nonlocal synchronized
++        assert not synchronized
++        synchronized = True
++
++    label = dict(field.split('=', 1) for field in op['command'].split('|')[1:])
++    cfg = SimpleNamespace(do_trace=True, is_scaling_mode=True, trace_cmd_sync_mode='global')
++    cmd = module.CMD(rank_id=1, mg_state=label['state'], name_cmd=label['op'], cmd_uid=label['cmd_uid'],
++                     stage_id=0, args=cfg, use_cuda=True, simu_start=True, trace_start=2, current_iter=int(label['iter']),
++                     stage_operations_trace_dict={}, micro_batch_ids_dict=None)
++    cmd.batch_id = int(label['batch'])
++    cmd.start_event = Event(0)
++    # Synthetic event values, not GPU timings. Float32 pair differences model CUDA elapsed_time.
++    ends = [0]
++    for i in range(op['replay_intervals']):
++        start = ends[-1] + 17003 + (2147 * i) % 31123
++        stop = start + 100000000 + 113 * i
++        cmd._replay_intervals.append((Event(start), Event(stop)))
++        ends.append(stop)
++    cmd.stop_event = Event(ends[-1] + 10007)
++    for i, before in enumerate(op['marker_prefix_lengths']):
++        cmd.sub_operations.append('collective,duration=0.0,timestamp=0.0,group=mp')
++        cmd._subop_timestamps.append((i, Event(ends[before] + 13 + i), before))
++    if invalid_bucket:
++        cmd._bucket_launches.append(({'comm_uid': 'bad'}, Event(cmd.stop_event.ns + 1234567), len(ends) - 1))
++    with patch.object(module.torch.cuda, 'synchronize', synchronize), patch.object(module.time, 'perf_counter', lambda: 1.0):
++        try:
++            cmd.__exit__(None, None, None)
++        except ValueError as exc:
++            assert invalid_bucket and 'Invalid DDP compute prefix' in str(exc)
++            return str(exc), count
++    assert not invalid_bucket
++    text, = cmd.stage_operations_trace_dict[1]
++    return text, count
++
++
++def main(original, candidate, evidence):
++    cases = json.loads(gzip.decompress(evidence.read_bytes()))['runtime']
++    old_sha = hashlib.sha256(original.read_bytes()).hexdigest()
++    old, new = load(original, 'cmd_frozen'), load(candidate, 'cmd_candidate')
++    rows = []
++    for case in cases:
++        profile = case['modes']['on_nvtx']
++        assert old_sha == profile['cmd_sha256']
++        for step in profile['steps']:
++            total = Counter()
++            trace = hashlib.sha256()
++            for op in step['completion']:
++                before, old_reads = resolve(old, op)
++                after, new_reads = resolve(new, op)
++                assert before == after and old_reads * 2 == op['observed_query_burst']
++                assert 2 * (old_reads - new_reads) == op['repeat_segment_queries']
++                trace.update((before + '\n').encode())
++                total.update(commands=1, markers=len(op['marker_prefix_lengths']), old_pair_reads=old_reads, new_pair_reads=new_reads)
++            rows.append(dict(case=case['case'], ordinal=step['ordinal'], identical_trace_sha256=trace.hexdigest(), **total))
++        final_cmd = profile['steps'][-1]['completion'][-1]
++        assert resolve(old, final_cmd, True)[0] == resolve(new, final_cmd, True)[0]
++    print(json.dumps(dict(baseline_sha256=old_sha, candidate_sha256=hashlib.sha256(candidate.read_bytes()).hexdigest(),
++                          evidence_sha256=hashlib.sha256(evidence.read_bytes()).hexdigest(), same_invalid_bucket_errors=2,
++                          scope='CPU event fixture; original profile marker counts, synthetic times; no device speed claim', steps=rows), indent=2))
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    for name in ('original', 'candidate', 'evidence'):
++        parser.add_argument(name, type=Path)
++    args = parser.parse_args()
++    main(args.original, args.candidate, args.evidence)
+diff --git a/tests/integration/megatron_fidelity/qwen_operand_archive.py b/tests/integration/megatron_fidelity/qwen_operand_archive.py
+index ab7aafb0fa0da5571959a0353ad4fc395a1f7ae6..56512487eb392d8aa53ccf9bd5e75a97268be384 100644
+--- a/tests/integration/megatron_fidelity/qwen_operand_archive.py
++++ b/tests/integration/megatron_fidelity/qwen_operand_archive.py
+@@ -20,7 +20,7 @@ PLAN_SHA256 = {
+ }
+ START = 'phase_m_qwen_archived_20261208_cpu_start.json'
+ START_SHA256 = 'ba17a8565055cc0dd9261d24f16e9b2e996777529a61229219fc9a3f87bbd985'
+-REPLAY_SHA256 = 'e2c5c6e3ea0b6a4e5c8f6c732d6ec2d4dd72292c9444ea835ff3ef7cae3ab4d7'
++REPLAY_SHA256 = 'a418a75744040fae5b1e1d854285233a579fcbf045072c3cd8513064b289a013'
+ 
+ 
+ def registered(case):
+diff --git a/tests/integration/megatron_fidelity/target_timing_cases.py b/tests/integration/megatron_fidelity/target_timing_cases.py
+index f64c1ccef74a4873f0c9038e96e5d0eb9421a1e0..5876dc9b974f65a7b5a52553448b31d893cbcd42 100644
+--- a/tests/integration/megatron_fidelity/target_timing_cases.py
++++ b/tests/integration/megatron_fidelity/target_timing_cases.py
+@@ -285,12 +285,12 @@ CASES = {
+         "target_qwen_native_work", "20261117x", "target_qwen_expert_operand", "20261208archive1",
+         "20261120qwenformal3", DENSE_PHASES,
+         {"native": TASK / "target_qwen_expert_replicas_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
+-        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
++        operand_readiness="target_qwen_timing_replay_cpu_20261209d1prefix1.json"),
+     "tensor_parallel": TimingCase("tensor_parallel", "qwen", 8, 2, 2, 2, 8, 16,
+         "target_qwen_tp_native_work", "20261118r", "target_qwen_tp_operand", "20261208archive1",
+         "20261120qwenformal3", DENSE_PHASES,
+         {"native": TASK / "target_qwen_tensor_parallel_native_residual_policy_20261120.json", "fake": None}, True, transformer_impl="transformer_engine",
+-        operand_readiness="target_qwen_timing_replay_cpu_20261208archive1.json"),
++        operand_readiness="target_qwen_timing_replay_cpu_20261209d1prefix1.json"),
+ }
+ 
+ # Each overlap case owns fresh initialization, reductions, TP/EP and PP operands.
+diff --git a/tests/unit_tests/profiler/test_cmd_subop_sync_mode.py b/tests/unit_tests/profiler/test_cmd_subop_sync_mode.py
+index 769c16d1dbbd9f79ab0b1292149e21d2df821706..e6bd79639524a4d90498f1a4d3226a603db32958 100644
+--- a/tests/unit_tests/profiler/test_cmd_subop_sync_mode.py
++++ b/tests/unit_tests/profiler/test_cmd_subop_sync_mode.py
+@@ -122,3 +122,49 @@ def test_scaling_comm_subop_is_metadata_only():
+     assert timestamp_ms is not None
+     assert _DummyEvent.sync_calls == 0
+     assert global_sync.call_count == 0
++
++
++def test_repeated_markers_share_compute_segments_after_sync():
++    """Exercise actual marker and bucket recording, including resolution out of recording order."""
++    reads = []
++    clock_ms = [0.0]
++
++    class Event:
++        def record(self, stream=None):
++            self.timestamp = clock_ms[0]
++
++        def elapsed_time(self, other):
++            assert sync.call_count == 1
++            reads.append((self.timestamp, other.timestamp))
++            return other.timestamp - self.timestamp
++
++    cmd = CMD(rank_id=0, mg_state='steady', name_cmd='forward_step', simu_start=True,
++              trace_start=1, current_iter=1, stage_operations_trace_dict={},
++              micro_batch_ids_dict={'forward_step': -1}, args=SimpleNamespace(do_trace=True, trace_cmd_sync_mode='global', is_scaling_mode=True))
++    cmd.compute_stream = object()
++    CMD.set_current_cmd(cmd)
++    first, last = ({'comm_uid': key} for key in ('first', 'last'))
++    with mock.patch.object(cmd_module.torch.cuda, 'Event', side_effect=lambda **kw: Event()), \
++         mock.patch.object(cmd_module.torch.cuda, 'synchronize') as sync, \
++         mock.patch.object(cmd_module.time, 'perf_counter', lambda: 1.0):
++        with cmd:
++            clock_ms[0] = 1.125
++            assert _decorated_comm_add_one(3) == 4
++            clock_ms[0] = 2.25
++            with CMD.replay_io_range(cmd.args):
++                clock_ms[0] = 205.25
++            clock_ms[0] += .375
++            cmd.record_bucket_launch(first)
++            assert _decorated_comm_add_one(3) == 4
++            clock_ms[0] += .875
++            with CMD.replay_io_range(cmd.args):
++                clock_ms[0] += 500
++            clock_ms[0] += .25
++            assert _decorated_comm_add_one(3) == 4
++            cmd.record_bucket_launch(last)
++            clock_ms[0] += 1.25
++    assert cmd.duration == 5.0 and cmd.time_stamp == 1000.0
++    assert [first['compute_launch_offset_ms'], last['compute_launch_offset_ms']] == [2.62, 3.75]
++    assert [float(op.split(',timestamp=')[1].split(',')[0]) for op in cmd.sub_operations] == [996.12, 997.62, 998.75]
++    assert len(reads) == 8  # Two shared segments and six distinct duration/marker endpoints.
++    assert reads.count((0.0, 2.25)) == reads.count((205.25, 206.5)) == 1

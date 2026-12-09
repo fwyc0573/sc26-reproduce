@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified the final D1 prefix repair on CPU and found that native plans retain two different capture checkouts. |
 | 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
 | 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
@@ -230,3 +231,5 @@ At native TP rank 2, rep0, ordinal 8 had 0.987035 ms of overlap among compute ac
 tensor_parallel rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-abe9ff1d720b` stopped at the approved 20-minute Running cap on `gpu-h800-0271.host.platform.shaipower.com`. The original command log contains 10/15 completed iterations. Matched-prefix iteration medians (current vs historical): 110.120 s vs 38.806 s. The final original directory contained 2 files / 26,180,233 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-two timing admission. [Original stop, artifacts and iteration timings](../phase_m_qwen_tensor_parallel_20261209_rank2_strict_stop.json).
 
 Ticket 09 D1: independent NVTX predictions matched all 560 rank-one CMD completion bursts. Repeated segment reads account for 53,200 of 57,048 extra queries per measured TP step and 6,872 of 8,344 for Expert. No corrected hardware timing. [Original comparisons and falsifiable second-round hypothesis](../test_report_2026-12-09_rank1_capture_cost.md).
+
+Ticket 09: the final D1 source repair preserves all 560 command texts on fixed event inputs. Strict and timed rank-one plans prepared for both cases; no corrected device evidence. The two historical native owners and both new native previews fail the current capture reader; retain both provenance and runtime pins. No spend, replacement or third repair. [CPU and native refusal evidence](../test_report_2026-12-09_d1_prefix_repair.md).
