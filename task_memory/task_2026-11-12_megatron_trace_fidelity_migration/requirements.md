@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered one reviewed Dense rank-zero fit after fresh locked admission. |
 | 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
 | 2026-12-09 | Registered one source-specific Expert rank 1 four-mode repetition. |
 | 2026-12-09 | Registered one Expert rank 1 diagnostic after verified TP native release. |
@@ -1190,3 +1191,9 @@ One `rank1/rep0` on plan `c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff4
 > continue
 
 The standing comparable-budget decision is conditional for the new Dense worker source: only `20261209densefitlive1` rank 0, attempt 0, plan `deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`, budget `5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022`. A fresh exact-UID placement or terminal check, successful SDK dry run, vacant dedicated output, locked eight-GPU task limit and distinct node are required before registration and submission. One H800/codesign, 8 CPU, 128000 MiB, 45 minutes from first observed Running and 64 MiB including shared files; no replacement, peer, or formal timing release. This does not reopen the old failed attempt.
+
+## [Original Request] Reviewed Dense worker and independent rank-zero fit — 2026-12-09
+
+> 继续，类似的预算都批准
+
+Original TP native reference `00c142c3-2a05-495f-877d-a90fdebfde47` released. Apply the standing comparable decision to `20261209densefitlive1` rank 0, `on` and `on_nvtx`, attempt zero. Plan `deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`, budget `5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022`, original Expert placement or terminal independently verified for `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb`: 1 H800/codesign, 8 CPU, 128000 MiB, 45 minutes from first observed Running, 45 GPU-min, 360 CPU-core-min, 64 MiB including shared output. No replacement. Peers need independent rank-zero terminal and seven original files. Formal repetitions remain closed.
