@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered only TP rank 1 rep0, after verified strict state and fresh locked admission. |
 | 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Registered one reviewed Dense rank-zero fit after fresh locked admission. |
 | 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
@@ -1204,3 +1205,9 @@ Original TP native reference `00c142c3-2a05-495f-877d-a90fdebfde47` released. Ap
 > 继续，类似的预算都批准
 
 Apply the standing comparable-budget decision to TP plan `4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc`, budget `66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0`, rank 1 strict, attempt 0 only. One H800/codesign, 8 CPU, 128000 MiB, 20 minutes after first observed Running, 20 GPU-min, 160 CPU-core-min and 64 MiB across the exclusive output directory. Original input identity, released native owner, healthy watcher and fresh locked 0+1/8 admission are required. No replacement, peers or formal accuracy release.
+
+## [Original Request] TP rank-one four-mode diagnostic — 2026-12-09
+
+> 继续，类似的预算都批准
+
+TP rank 1 rep0, marker `20261209qfake1`: plan `4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8`, budget `8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5`, attempt 0. Original strict `10a1dbec-9f16-4fad-9749-d29c6e0ff324` completed and released; qualification, empty output, matching 1,845 sources and SDK placement were checked. The registration lock saw 0 active + 1 requested GPU of 8, with no blockers. One H800/codesign, 8 CPU, 128000 MiB; 25 min from first observed Running, 25 GPU-min, 200 CPU-core-min and 512 MiB in the exclusive directory. No replacement or peer. Own-rank historical quartet: 665.739253 s and 322,994,650 retained bytes. The single strict milestone and comparable-budget AGY review timed out at 300 seconds (exit 124, empty stdout); it supplied no verdict and was not resubmitted. [Decision and locked admission](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_admission.json).

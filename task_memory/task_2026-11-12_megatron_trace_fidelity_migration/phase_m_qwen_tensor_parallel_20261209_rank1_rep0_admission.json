@@ -1,0 +1,144 @@
+{
+  "proposal": {
+    "plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+    "strict_uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+    "strict_verification_sha256": "e8b2fac83c3c5f15bbad61272a10018367cc64cb4444264cafe50c34ee938623",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "source_count": 1845,
+    "vacant": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "budget_sha256": "8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5",
+    "attempt": 0,
+    "gpu_minutes": 25,
+    "cpu_minutes": 200,
+    "max_bytes": 536870912,
+    "sdk": {
+      "at": "2026-12-09T12:55:23.745767+00:00",
+      "canonical_plan_sha256": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+      "accounting": {
+        "known_active_task_gpu": 0,
+        "requested_gpu": 1,
+        "aggregate_task_gpu": 1,
+        "blockers": []
+      },
+      "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+      "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+      "cloud_mount": true,
+      "group": "codesign",
+      "pull_code": false,
+      "preemptible": false,
+      "task_specs": [
+        "default"
+      ],
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "positive_tags": [
+        "H800"
+      ],
+      "plan_in_worker_command": true,
+      "job_created": false
+    },
+    "matched_history": [
+      {
+        "repetition": 0,
+        "wall_seconds": 665.739253,
+        "logical_bytes": 322994650
+      },
+      {
+        "repetition": 1,
+        "wall_seconds": 650.609834,
+        "logical_bytes": 322968111
+      },
+      {
+        "repetition": 2,
+        "wall_seconds": 647.350805,
+        "logical_bytes": 322936385
+      }
+    ],
+    "history_sha256": "799b7d6626ede26d6d79cefa644499e36f6bc1e427f442dbf5becda5463f9f8e",
+    "reason": "The 1,500 s cap exceeds the slowest observed historical quartet (665.739253 s); 512 MiB exceeds all three observed final sizes. Retained bytes are not a peak or a prediction; neither cap guarantees completion."
+  },
+  "decision": {
+    "plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+    "budget_sha256": "8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5",
+    "review": {
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "timeout_seconds": 300,
+      "verdict": null,
+      "resubmitted": false
+    },
+    "review_statement": "The single strict milestone and comparable-budget AGY review timed out at 300 seconds (exit 124, empty stdout); it supplied no verdict and was not resubmitted.",
+    "executor_basis": "Standing comparable-budget approval, original rank-specific historical four-command durations and bytes, exact successful native and strict owners, freshly serialized SDK resources, vacant directory and current source hashes. Require a new locked zero-active plus one requested under the eight-GPU ceiling; no replacement. Neither retained bytes nor historical elapsed times guarantee current peak or completion.",
+    "proceed_if_admitted": true,
+    "attempts": [
+      0
+    ],
+    "replacement": false
+  },
+  "registration": {
+    "time": "2026-12-09T13:02:32.756693+00:00",
+    "plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+    "approval": "8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5",
+    "registry_line": "    '8a9d13a6c22147eee4b76fa26e64e703a47081321742851843c48dec9595dbf5': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank1_rep0.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank1_rep0.json",
+    "locked_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    }
+  },
+  "reader_archive": "phase_m_qwen_tensor_parallel_20261209_rank1_rep0_readers.tar.gz",
+  "reader_archive_sha256": "81dc8bfdd650595a7446f7641a6346c9685410bea79726a95d337dedce6c396b",
+  "reader_sha256": {
+    "after-strict.py": "d046c71e463d42d6b97c9ec0558b3cf7e66bc429126a430892ca15e7df038205",
+    "decision.prompt": "359d8ee288db09ddd0b10902025ffda5974d811cb8453fbef3391e2bddf802e7",
+    "decision.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "decision.err": "c29031c66b0ecb71b7999cf5fa567c12f2abeb1c7f25157e0c105f1bc0cecfa3",
+    "decision.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "price.py": "b44bc59e06349074d7ca605254badac4fb5dc1db77a0f9d10310d1c39969b86c",
+    "register.py": "38bd6e5f76bd2ddae5b486f426643d0c985239c440fde667ffa487d20402e377",
+    "release-inputs.py": "44d77e4d6133cc546f22692be398cc09611c0c0b3f50b9facaa9043d43dc3504",
+    "fresh-sdk.py": "57f6876efdf89b94c22b8af3cdff38287408886d51c0506102045304590bf3cd",
+    "preflight.py": "44ed386ee2623c26ea86db89a1e95c324f7c42ac382323aa667242b170dbfe18",
+    "start.bash": "723b10f2821231d82dc589ee0b279cbfd52d7628a7b9c841fd5806919256fdc8",
+    "context.py": "1091102eee6eb45de57c501d7ff70a1852a40fb1b8fd3e6e6c5c53e6c7b5af43",
+    "common.py": "2e6118a9a5198f9ace3fcf3cd805d31e1ef15f4eff1101b58008aac412fb0406",
+    "watch.py": "85b0cb485166eb9fe587e16dc73cd2edeaae7c8f25beb10ad9e19dc8adc48504",
+    "verify.py": "6b4aaf38b05780ed2b950b23d5c416c0034cdc8458ac1e88ea78aba6ba4e5fb8",
+    "originals.py": "ce5c6c42dc0809b568cc21a1dff574a3470cde604d751f1f84e298de9ae44c23",
+    "storage.py": "4f49388fb1730f100a71d79c00db29bccbba9eeba86a24039c37f87810b080e7",
+    "profile-comparison.py": "d435d3dd7e55ee30b4e4fcee097823fae5f14f0ccb75b1391f81f8b88bf7089d",
+    "selector-plan.log": "e15a2e975bb3cd8265c4d7d5863adacc5ecac6a0879349ae62f79d9e32d163dc"
+  },
+  "forecast": {
+    "rank": 1,
+    "plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+    "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+    "groups": 18,
+    "per_measured_step": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "historical_policy_accepted": false
+  },
+  "job_created_by_dry_run": false,
+  "formal_accuracy": false
+}
