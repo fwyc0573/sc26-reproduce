@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
 | 2026-12-09 | Measured native NCCL concurrency separately from within-compute overlap on TP rank two. |
 | 2026-12-09 | Bound the original rank-two strict UID and verified the independent rep0 forecast and costs. |
 | 2026-12-09 | Registered the first TP rank-two strict attempt after the locked 0+1/8 check. |
@@ -224,3 +225,5 @@ Both original rank-four strict attempts are spent (Expert 12/15, TP 10/15); neit
 Original TP rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-abe9ff1d720b` was Running at 2026-12-09T14:03:56.957441+00:00 on `gpu-h800-0271.host.platform.shaipower.com`. The actual owner reservation matches attempt 0 and 0+1/8. Separately, the rank 2 rep0 forecast covers 18 groups on every ordinal 5–14: 62 kernels and 17 memory copies per profiled step outside explicit commands. Historical rep0 four-command span 638.686510 s, 322,649,073 retained bytes. No rep0 allocation or measurement. [Strict owner](../phase_m_qwen_tensor_parallel_20261209_rank2_strict_start.json); [rep0 sources and cost](../phase_m_qwen_tensor_parallel_20261209_rank2_rep0_cpu.json).
 
 At native TP rank 2, rep0, ordinal 8 had 0.987035 ms of overlap among compute activities and 0.038592 ms with a same-process NCCL kernel on the same GPU. Ordinal 9 had 0.284385 ms and zero, respectively. The latter measure intersects the union of explicit compute intervals with the union of local kernel intervals whose Nsight short name starts with `nccl`. It does not measure remote readiness, blocked time outside compute or fake accuracy. All ten ordinals and their native identities are retained. [All ten measurements](../phase_m_qwen_tensor_parallel_20261209_rank2_native_concurrency.json).
+
+tensor_parallel rank 2 strict `exp-1209-220331-294415` / `79df6563-e741-4108-9ecb-abe9ff1d720b` stopped at the approved 20-minute Running cap on `gpu-h800-0271.host.platform.shaipower.com`. The original command log contains 10/15 completed iterations. Matched-prefix iteration medians (current vs historical): 110.120 s vs 38.806 s. The final original directory contained 2 files / 26,180,233 bytes. Missing final state files: audit, business. The elapsed stop is established by the original budget watchdog or the bound watcher stop receipt. The cause of the slower iterations is unresolved. Original attempt 0 is spent; no replacement or rank-two timing admission. [Original stop, artifacts and iteration timings](../phase_m_qwen_tensor_parallel_20261209_rank2_strict_stop.json).

@@ -1,0 +1,237 @@
+{
+  "at": "2026-12-09T14:24:21.792965+00:00",
+  "case": "tensor_parallel",
+  "rank": 2,
+  "unit": "strict",
+  "job": "exp-1209-220331-294415",
+  "uid": "79df6563-e741-4108-9ecb-abe9ff1d720b",
+  "creator": "i-fengyicheng",
+  "phase": "Stopped",
+  "replica_uid": "72e8da2d-19d8-4362-bcc3-1698765e083c",
+  "replica_phase": "Stopped",
+  "node": "gpu-h800-0271.host.platform.shaipower.com",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "container": {
+    "running": {
+      "startedAt": "2026-12-09T14:03:42Z"
+    }
+  },
+  "restarts": 0,
+  "max_elapsed_minutes": 20,
+  "budget": "31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e",
+  "attempt": 0,
+  "plan": "75a81080dfd2c67bc21cef37ea4033861061f89927524c7d2bfd63758f8ce4dc",
+  "freeze_released": false,
+  "owner_exit": 0,
+  "host_exit": 1,
+  "first_observed_running": "2026-12-09T14:03:56.957441+00:00",
+  "terminal_sample": "2026-12-09T14:24:15.578961+00:00",
+  "watcher_signals": [
+    {
+      "at": "2026-12-09T14:23:58.468677+00:00",
+      "phase": "Running",
+      "signals": [
+        "approved elapsed cap since first observed Running"
+      ],
+      "stop_exit": 0,
+      "stop_withheld": null
+    },
+    {
+      "at": "2026-12-09T14:24:15.578961+00:00",
+      "phase": "Stopped",
+      "signals": [
+        "approved elapsed cap since first observed Running"
+      ],
+      "stop_exit": null,
+      "stop_withheld": null
+    }
+  ],
+  "original_budget_watchdog": {
+    "max_elapsed_minutes": 20,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "running_observed_at": "2026-12-09T14:03:56.573653+00:00",
+    "stop_requested": true,
+    "stop_exit_code": 0,
+    "stop_reason": "approved staged budget 31f67ba6e994e087c1a89edfabb708c21b15b5297c1a98b8f87bb8298171244e elapsed cap 20 minutes exceeded",
+    "observed_running_seconds_upper_bound": 1210.4901044061407,
+    "gpu_seconds_upper_bound": 1210.4901044061407,
+    "cpu_core_seconds_upper_bound": 9683.920835249126,
+    "owner_exit_code": 0
+  },
+  "watcher_digest": "e6f2a7a63c812eae80ed7a73a363d8cb5085639255835426fe531d5e486cc8f5",
+  "log_steps": {
+    "case": "tensor_parallel",
+    "rank": 2,
+    "job": "exp-1209-220331-294415",
+    "uid": "79df6563-e741-4108-9ecb-abe9ff1d720b",
+    "history_job": "exp-1118-233039-345424",
+    "history_container_s": 602.0,
+    "current": {
+      "iterations": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 105791.2
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 103878.1
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 110459.6
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 93470.2
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 93111.7
+        },
+        {
+          "iteration": 6,
+          "elapsed_ms": 121999.9
+        },
+        {
+          "iteration": 7,
+          "elapsed_ms": 109780.8
+        },
+        {
+          "iteration": 8,
+          "elapsed_ms": 120082.5
+        },
+        {
+          "iteration": 9,
+          "elapsed_ms": 152510.4
+        },
+        {
+          "iteration": 10,
+          "elapsed_ms": 118989.5
+        }
+      ],
+      "command_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict/capture/strict.log",
+      "command_log_sha256": "86712948b72500f6b4504a7abcf1e89e5de4c1ca4d215b980007e7abf729647f",
+      "command_log_bytes": 5182,
+      "files": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict/capture/strict.log": 5182,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict/capture/samples/parallel_ready.json": 26175051
+      },
+      "native_exceptions": [],
+      "business_present": false,
+      "audit_present": false
+    },
+    "historical": {
+      "iterations": [
+        {
+          "iteration": 1,
+          "elapsed_ms": 45310.8
+        },
+        {
+          "iteration": 2,
+          "elapsed_ms": 38900.9
+        },
+        {
+          "iteration": 3,
+          "elapsed_ms": 36573.4
+        },
+        {
+          "iteration": 4,
+          "elapsed_ms": 36625.9
+        },
+        {
+          "iteration": 5,
+          "elapsed_ms": 38118.3
+        },
+        {
+          "iteration": 6,
+          "elapsed_ms": 39557.5
+        },
+        {
+          "iteration": 7,
+          "elapsed_ms": 38133.5
+        },
+        {
+          "iteration": 8,
+          "elapsed_ms": 39984.6
+        },
+        {
+          "iteration": 9,
+          "elapsed_ms": 38710.2
+        },
+        {
+          "iteration": 10,
+          "elapsed_ms": 41005.3
+        },
+        {
+          "iteration": 11,
+          "elapsed_ms": 40884.1
+        },
+        {
+          "iteration": 12,
+          "elapsed_ms": 37929.5
+        },
+        {
+          "iteration": 13,
+          "elapsed_ms": 36160.3
+        },
+        {
+          "iteration": 14,
+          "elapsed_ms": 39615.3
+        },
+        {
+          "iteration": 15,
+          "elapsed_ms": 37400.2
+        }
+      ],
+      "command_log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/fake.log",
+      "command_log_sha256": "eea7c9e9e9f64320af0370b804aa6d04752f79c1127b4cccd33124588c03fbf4",
+      "command_log_bytes": 6894,
+      "files": {
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/business.json": 1433,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/fake.log": 6894,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/rank2/business.json": 4393175,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/rank2/parallel_ready.json": 26175051,
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank2/rank2/audit/rank2.json": 12530348
+      },
+      "native_exceptions": [],
+      "business_present": false,
+      "audit_present": false
+    }
+  },
+  "max_observed_bytes": 26180233,
+  "final_observed_bytes": 26180233,
+  "final_files": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict/capture/strict.log": 5182,
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict/capture/samples/parallel_ready.json": 26175051
+  },
+  "raw_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict_submission.json",
+  "raw_sha256": "cb605b0e6382b433d07b300c7926f672813eed783a090ea042a90aa682230617",
+  "next_timing_receipt": false,
+  "next_timing_budget_registered": false,
+  "source_hashes_unchanged": true,
+  "release_error": {
+    "type": "ValueError",
+    "message": "Owner job did not succeed; source freeze remains unreleased"
+  },
+  "local_outputs": {
+    "plan_path": true,
+    "receipt_path": true,
+    "local_report": true,
+    "observation_path": true,
+    "validation_summary": false
+  },
+  "sdk_python": "3.10.6",
+  "strict_verified": false,
+  "formal_accuracy": false,
+  "watch": "phase_m_qwen_tensor_parallel_20261209_rank2_strict_watch.jsonl",
+  "reader_bundle": "phase_m_qwen_tensor_parallel_20261209_rank2_strict_stop_readers.json",
+  "reader_bundle_sha256": "2683e43e00566ab3d193a3da1f095b254b5b4660a447234ab5bc35db9d09e721",
+  "retained_local_files": {
+    "phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict_plan.json": "ffc31e7378acee4e6fa47ea471be7507f0c42b3774c21ece8b4186f3111db381",
+    "phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict_submission.json": "cb605b0e6382b433d07b300c7926f672813eed783a090ea042a90aa682230617",
+    "phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict_business.json": "9eebefdcec90e2bd9404bf3eade6ea46a40413388c83c1c674d4c1f7c660464a",
+    "phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank2_strict_observations.jsonl": "c33ba018ee118305d12c6163720b152ace20d48231ce0069f642e9311df48494"
+  }
+}
