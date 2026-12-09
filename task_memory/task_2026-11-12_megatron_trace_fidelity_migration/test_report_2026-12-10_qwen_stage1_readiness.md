@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Compared the released expert_replicas rank 5 with matched native host and GPU ordinals. |
 | 2026-12-10 | Verified TP rank 6 strict and its separate rep0 admission. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Verified expert_replicas rank 5 strict and archived the original evidence. |
@@ -56,3 +57,31 @@ Expected strict to release and replay ordinals 0–14 without replacement. PASS.
 Expert rank 5 rep0, `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d`, began on node 0157 after all 15 strict steps passed. The live owner excluded 0406 and 0566. A single four-mode repetition is capped at 40 minutes / 512 MiB; diagnostic only. The original milestone review used 1800 s and inspected the strict/forecast and historical CPU records. Current strict 840 s × the observed same-case ratio (437/343) = 1,070.20 s; the neighboring slow-step projection is 1,733.80 s and the previously priced strict envelope × the same ratio is 2,293.29 s. Rounding the largest up to five minutes gives 40 minutes. Historical maximum quartet plus a whole extra profile pair: 191,593,814 + 135,360,321 = 326,954,135 bytes; the 512 MiB ceiling fits. This prices spending only. Actual registration, UID, exclusions, SDK, worker placement and budget: [phase_m_20261210_qwen_and_expert_overlap_starts.json](phase_m_20261210_qwen_and_expert_overlap_starts.json). [Read-only milestone review, exact operator scripts and readers](phase_m_20261210_qwen_and_expert_overlap_operators.tar.gz).
 
 TP rank 6 strict `exp-1210-032136-335172` / `943bf2ed-b411-41d4-b3fa-6aecd8873a65` passed all 15 ordered steps. Owner, watcher and independent terminal check exited 0, with no container restart. Container 1719 s, worker 1718.158244108 s, 4 files / 43,314,728 bytes. Expected 15 steps, matching UID, independent release, and six byte-identical archived plan/submission/business/journal/summary/verification records: PASS. Actual Python 3.10.6 SDK command: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/sdk-env.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/tp-r6/verify.py`; original archive command: `python3 /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/archive-verified.py tp-r6`. Only after strict release, the same rank’s single four-mode rep0 was registered for one H800, 70 minutes / 512 MiB, attempt 0. The verified strict took 1,719 s, the same-case ratio was 545/342, the adjacent-rank projection was 2,941.44 s, and the 43-minute strict envelope times that ratio was 4,111.40 s. The largest historical quartet plus an entire additional profile pair was 506,009,530 bytes. Registration excluded nodes 0157 and 0566 (9 existing + 1 requested). Original submission `exp-1210-035619-702568` / `7471dcca-f626-4123-a71d-e2a80da79b9c`; observed Running on gpu-h800-0271.host.platform.shaipower.com, worker GPU-8f7562a4-82b4-26d0-d8e2-a34f384a513e. No timed result is claimed by either check. [Verification](phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_verified.json); [pricing and registration](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_rep0_admission.json).
+
+expert_replicas rank 5 rep0 `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d` released, 443 container seconds, 18 files / 188,546,813 bytes. Both modes matched 20/20 predicted activity counts across 18 groups; 0 steps had unassigned activities. 8/8 same-rank native/replay GPU medians were within 5%; largest difference 3.233% (on_nvtx, backward); 4/80 individual GPU interval comparisons exceeded 5%. Host off medians: native 691.589 ms, replay 603.134 ms (12.790% difference).
+
+Both profiles and SQLite exports match the receipt, with all 10 corresponding ordinals 5–14 and worker UUID. Each profiled ordinal was tested against 25 kernels and 9 memory copies outside explicit commands. GPU numbers below count active time in explicit commands; the host numbers are separately measured per-rank wall time. No simulated-step result or new policy.
+
+| Replay mode | GPU interval | Native median ms | Replay median ms | Absolute difference ms | Relative difference | Ordinals above 5% / 10 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| nvtx | total | 59.341891 | 60.351971 | 1.010079 | 1.702% | 0 |
+| nvtx | forward | 25.061566 | 25.319698 | 0.258132 | 1.030% | 0 |
+| nvtx | backward | 29.478035 | 30.338600 | 0.860565 | 2.919% | 2 |
+| nvtx | optimizer | 4.686051 | 4.694754 | 0.008703 | 0.186% | 0 |
+| on_nvtx | total | 59.341891 | 60.527024 | 1.185133 | 1.997% | 0 |
+| on_nvtx | forward | 25.061566 | 25.398321 | 0.336755 | 1.344% | 0 |
+| on_nvtx | backward | 29.478035 | 30.431109 | 0.953074 | 3.233% | 2 |
+| on_nvtx | optimizer | 4.686051 | 4.693773 | 0.007722 | 0.165% | 0 |
+
+| Mode | Native mode | Native median ms | Replay median ms | Absolute difference ms | Relative difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| on | off | 691.589088 | 729.781736 | 38.192648 | 5.522% |
+| off | off | 691.589088 | 603.133831 | 88.455257 | 12.790% |
+| nvtx | nvtx | 1156.834272 | 967.687394 | 189.146878 | 16.350% |
+| on_nvtx | nvtx | 1156.834272 | 1096.579832 | 60.254439 | 5.209% |
+
+Median of corresponding replay on−off differences: 124.993572 ms; on_nvtx−nvtx: 128.892438 ms. The executions are independent.
+
+CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/profiles.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/expert-r5-rep0 5` and `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/host-after-release.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/expert-r5-rep0 5` (Python 3.12.13, one systemd scope per reader, 30 GiB / 60 s). Host reader also reproduced every one of the 40 prior Expert rank-one replay wall times, both paired differences and all four mode medians exactly. The native reference receipt checks and both independently rehashed original host/profile sources refer to the indicated UIDs.
+
+[host samples](phase_m_qwen_expert_replicas_20261210_stage1_rank5_host_times.json.gz), [GPU samples and frozen-count comparison](phase_m_qwen_expert_replicas_20261210_stage1_rank5_profile_comparisons.json.gz), [terminal proof](phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_verified.json)

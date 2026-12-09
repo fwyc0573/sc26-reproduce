@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Compared the released expert_replicas rank 5 with matched native host and GPU ordinals. |
 | 2026-12-10 | Verified TP rank 6 strict and its separate rep0 admission. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Verified expert_replicas rank 5 strict and archived the original evidence. |
@@ -271,3 +272,5 @@ expert_replicas rank 5 strict, `exp-1210-031635-587095` / `14a9a077-3a52-4cb9-82
 Expert rank 5 rep0, `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d`, began on node 0157 after all 15 strict steps passed. The live owner excluded 0406 and 0566. A single four-mode repetition is capped at 40 minutes / 512 MiB; diagnostic only. [Admission and actual placement](../phase_m_20261210_qwen_and_expert_overlap_starts.json).
 
 TP rank 6 strict `exp-1210-032136-335172` / `943bf2ed-b411-41d4-b3fa-6aecd8873a65` passed all 15 ordered steps. Owner, watcher and independent terminal check exited 0, with no container restart. Container 1719 s, worker 1718.158244108 s, 4 files / 43,314,728 bytes. Only after strict release, the same rank’s single four-mode rep0 was registered for one H800, 70 minutes / 512 MiB, attempt 0. The verified strict took 1,719 s, the same-case ratio was 545/342, the adjacent-rank projection was 2,941.44 s, and the 43-minute strict envelope times that ratio was 4,111.40 s. The largest historical quartet plus an entire additional profile pair was 506,009,530 bytes. Registration excluded nodes 0157 and 0566 (9 existing + 1 requested). Original submission `exp-1210-035619-702568` / `7471dcca-f626-4123-a71d-e2a80da79b9c`; observed Running on gpu-h800-0271.host.platform.shaipower.com, worker GPU-8f7562a4-82b4-26d0-d8e2-a34f384a513e. [Strict and admission evidence](../phase_m_qwen_tensor_parallel_20261210_stage1_rank6_rep0_admission.json). Neither rank has established simulated step accuracy.
+
+expert_replicas rank 5 rep0 `exp-1210-034921-783342` / `d911d2fb-4e65-429d-87bc-6ffbaa988e8d` released, 443 container seconds, 18 files / 188,546,813 bytes. Both modes matched 20/20 predicted activity counts across 18 groups; 0 steps had unassigned activities. 8/8 same-rank native/replay GPU medians were within 5%; largest difference 3.233% (on_nvtx, backward); 4/80 individual GPU interval comparisons exceeded 5%. Host off medians: native 691.589 ms, replay 603.134 ms (12.790% difference). [Original GPU diagnostics](../phase_m_qwen_expert_replicas_20261210_stage1_rank5_profile_comparisons.json.gz) and [matched host times](../phase_m_qwen_expert_replicas_20261210_stage1_rank5_host_times.json.gz). No new calibration or promotion.
