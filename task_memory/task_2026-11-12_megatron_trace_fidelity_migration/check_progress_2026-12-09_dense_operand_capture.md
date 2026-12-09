@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | tensor_parallel rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
 | 2026-12-09 | Resolved the TP rank-one backward time differences into per-operation activity sums and unions. |
 | 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
 | 2026-12-09 | TP rank 1 rep0 四种模式、14 份原件及两份 profile 已核验。 |

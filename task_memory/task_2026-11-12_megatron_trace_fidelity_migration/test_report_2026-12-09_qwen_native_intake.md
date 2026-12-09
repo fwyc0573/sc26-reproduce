@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Registered the single tensor_parallel rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Recorded both rank-one measurement review outcomes and recomputed the comparisons. |
 | 2026-12-09 | Resolved the TP rank-one backward time differences into per-operation activity sums and unions. |
 | 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
@@ -245,3 +246,5 @@ Commands: `PYTHONPATH="$C/tests/integration/megatron_fidelity" TMPDIR=/data/ycfe
 | nvtx | 3.812463–7.271275 | 0.000000 | 1.437789–2.329537 | 0.004801 | 10/10 |
 
 The Expert host-launch measurement review (240 s) and the TP profile-count and median-time review (300 s) each timed out once: exit 124, no stdout, no verdict. Neither was resubmitted. Independent checks reproduced the Expert adjacent-pair counts and all eight TP median relative errors against the original native rank-one samples. A formal 5% compute or 10% simulation result is still unavailable. [Scope and independent results](phase_m_qwen_nonoverlap_20261209_rank1_measurement_reviews.json).
+
+tensor_parallel rank 4 strict only, canonical plan `d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e`, budget `10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4`. Historical original container 565 s and 43,331,151 retained bytes. Rechecked released original native UID `00c142c3-2a05-495f-877d-a90fdebfde47`, rank business, audit and snapshot metadata. Locked admission: 1 active + 1 requested of 8, no blockers. One H800/codesign, 8 CPU, 128000 MiB, 20 running minutes (20 GPU-min, 160 CPU-core-min), 64 MiB exclusive directory, attempt 0 only and no replacement. Only the identified TP rank 1 rep0 or the other reviewed rank-four strict may run in parallel on distinct nodes. AGY was asked once to review the rank-four scheduling decision; 300 s timeout, exit 124 and no report. The executor applied the standing user decision after independently checking each separate input, historical cost, resource cap, SDK serialization and candidate placement. [Evidence](phase_m_qwen_tensor_parallel_20261209_rank4_strict_admission.json). Commands: `bash "$Q/expert-release/env.bash" "$Q/tensor_parallel-strict-rank4/sdk.py"` intercepted the true StepMind serializer before RJob creation; `bash "$Q/expert-release/env.bash" "$Q/tensor_parallel-strict-rank4/register.py"` used a fresh lock. SDK Python 3.10.6. The budget reader rejected attempt 1; the controller must still bind a live UID and the independently read original artifacts before any state result.

@@ -1,0 +1,208 @@
+{
+  "proposal": {
+    "case": "tensor_parallel",
+    "rank": 4,
+    "unit": "strict",
+    "plan": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+    "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+    "budget_sha256": "10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4",
+    "cost": {
+      "rank": 4,
+      "case": "tensor_parallel",
+      "source_plan": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+      "native_qualification": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "historical_job": "exp-1118-233018-756372",
+      "historical_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank4",
+      "owner_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tp_strict_fake_submission_newcapture20261118aj_rank4.json",
+      "owner_sha256": "985e76d1255ac0c00e1824645ae56691526d3aec39aff0c5526ea0193b2f5932",
+      "started_at": "2026-11-18T15:30:24Z",
+      "finished_at": "2026-11-18T15:39:49Z",
+      "seconds": 565.0,
+      "retained": {
+        "total": 43331151,
+        "files": 5,
+        "absent": false
+      },
+      "proposal": {
+        "h800": 1,
+        "cpu": 8,
+        "memory_mib": 128000,
+        "elapsed_minutes": 20,
+        "cpu_core_minutes": 160,
+        "gpu_minutes": 20,
+        "storage_bytes": 67108864,
+        "attempts": [
+          0
+        ],
+        "replacement": false
+      },
+      "scope": "Historical cost corroborates a per-case candidate cap; no new SDK admission, registered budget, or allocation."
+    },
+    "inputs": {
+      "rank": 4,
+      "exact_moe_steps": 15,
+      "moe_layer_microbatches": 720,
+      "parallel_boundaries": 13695,
+      "parallel_kind_counts": {
+        "all_gather": 5280,
+        "reduce_scatter": 3720,
+        "all_to_all": 4320,
+        "all_reduce": 375
+      },
+      "pipeline_receives": 120
+    },
+    "originals": {
+      "business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_strict_fake_newcapture20261118aj_rank4/rank4/business.json",
+      "business_sha": "57b7c09ade44cc689b1f57648ee234a996888831ebe5355048b7c7921eda48d4",
+      "audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/rank4.json",
+      "audit_sha": "155dc7e043b9deb7c00cca4095d31ff5864c2a2d5781a483979c35cb11ad5888",
+      "snapshot": {
+        "rank": 4,
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank4.pt",
+        "bytes": 699823523,
+        "mtime_ns": 1795003310057196549,
+        "sha256": "e60bd9ddf05785513ddbf309828730daa933b64da9b9f3a4019ab34232ca52ef",
+        "model_optimizer_rng_scheduler_exact": true
+      },
+      "outputs": [
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank4_strict",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209qfake1_rank4_rep0"
+      ]
+    },
+    "cloud_vacant": {
+      "absent": true,
+      "files": 0,
+      "total": 0
+    },
+    "second_attempt_refused": true,
+    "proposed": {
+      "h800": 1,
+      "cpu": 8,
+      "memory_mib": 128000,
+      "elapsed_minutes": 20,
+      "cpu_core_minutes": 160,
+      "gpu_minutes": 20,
+      "storage_bytes": 67108864,
+      "attempts": [
+        0
+      ],
+      "replacement": false
+    },
+    "scope": "Candidate only. Separate actual SDK placement, frozen inputs, current native release, confirmed prior timing worker identity, fresh task-wide admission, budget registration and watcher required."
+  },
+  "sdk": {
+    "at": "2026-12-09T13:07:49.361672+00:00",
+    "canonical_plan_sha256": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "excluded_nodes": [
+      "gpu-h800-0157.host.platform.shaipower.com"
+    ],
+    "active_jobs": {
+      "exp-1209-210537-907710": {
+        "gpu": 1,
+        "nodes": [
+          "gpu-h800-0157.host.platform.shaipower.com"
+        ],
+        "phase": "Running"
+      }
+    },
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "decision": {
+    "plan": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+    "budget_sha256": "10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4",
+    "proceed_if_admitted": true,
+    "review": {
+      "model": "gemini-4-carbon-medium",
+      "timeout_seconds": 300,
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "verdict": null,
+      "resubmitted": false,
+      "prompt_sha256": "2ac270ae6dd69dc347c82c483a31933d46918fb78cbab87658ca21f8c3d09fda"
+    },
+    "review_statement": "AGY was asked once to review the rank-four scheduling decision; 300 s timeout, exit 124 and no report. The executor applied the standing user decision after independently checking each separate input, historical cost, resource cap, SDK serialization and candidate placement.",
+    "conditions": "Each budget admits only its named case, rank 4 strict attempt zero. The only possible concurrent owners are the exact placed TP rank-one quartet and the other isolated rank-four strict, with at most 3/8 including the new unit. Recheck admission under the native lock and bind the watcher before actual creation. Do not issue replacements."
+  },
+  "registration": {
+    "time": "2026-12-09T13:23:12.570033+00:00",
+    "plan": "d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e",
+    "approval": "10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4",
+    "registry": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+    "registry_line": "    '10cbfc8125edb855cb3a395d238b7471f78ac63dd305227c95e3476558d880e4': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank4_strict.json',\n",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_tensor_parallel_20261208archstrict_rank4_strict.json",
+    "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+    "locked_admission": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": []
+    }
+  },
+  "native_check": "tensor_parallel d2b1d4931bec79f7f6bdde6dd337d9ab01c1c3c77dcfc8e8c51f65c0e8349c3e 00c142c3-2a05-495f-877d-a90fdebfde47 60 15",
+  "rechecked_inputs": {
+    "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+    "case": "tensor_parallel",
+    "rank": 4,
+    "configuration_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+    "configuration_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+    "training_arguments_matched": true,
+    "qualifier_code_sha256": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "1a8e3439bd77dea9f2c88675d331b95d2912d0d7f8df6b20a3076131cf6ed7b9",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+    },
+    "fresh_inputs": true,
+    "cloud": {
+      "native_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+      "rank_audit_sha256": "155dc7e043b9deb7c00cca4095d31ff5864c2a2d5781a483979c35cb11ad5888",
+      "snapshot": {
+        "rank": 4,
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank4.pt",
+        "bytes": 699823523,
+        "mtime_ns": 1795003310057196549,
+        "sha256": "e60bd9ddf05785513ddbf309828730daa933b64da9b9f3a4019ab34232ca52ef",
+        "model_optimizer_rng_scheduler_exact": true
+      },
+      "steps": 15
+    },
+    "gpu_execution": false
+  },
+  "sources": "phase_m_qwen_tensor_parallel_20261209_rank4_strict_readers.tar.gz",
+  "sources_sha256": "3b97c77b8e01a91d9e74e1c4c43b368680da2010b9df4584cb32b8db4ff63ea8",
+  "formal_accuracy": false
+}
