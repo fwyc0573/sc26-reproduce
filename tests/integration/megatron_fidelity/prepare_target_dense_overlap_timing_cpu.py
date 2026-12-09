@@ -53,6 +53,9 @@ def source_manifest(paths, children):
         for path, observed in timing.execution_source_hashes(child["source_sha256"]).items():
             timing.require(hashes.setdefault(path, observed) == observed,
                            f"CPU readiness probes observed different digests for {path}")
+    for path in timing.local_execution_sources(hashes):
+        if str(path) not in hashes:
+            hashes[str(path)] = timing.sha256(path)
     timing.verify_readable(hashes)
     timing.require(all(timing.verify_hashes(hashes).values()),
                    "CPU readiness source freeze changed during preparation")

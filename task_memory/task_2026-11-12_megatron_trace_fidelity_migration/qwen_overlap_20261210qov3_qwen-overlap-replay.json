@@ -1,0 +1,4216 @@
+{
+  "passed": true,
+  "execution_completed": true,
+  "case": "expert_replicas_overlap",
+  "cases": [
+    {
+      "mode": "operand",
+      "rank": 0,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 0,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 1,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 1,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 2,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 2,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 3,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 3,
+      "step": 0,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 4,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 4,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 5,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 5,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 6,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 6,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 7,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 7,
+      "step": 0,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 0,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 0,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 1,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 1,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 2,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 2,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            0,
+            2
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 3,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 3,
+      "step": 1,
+      "passed": true,
+      "collectives": 6,
+      "buckets": 3,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight0"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 1,
+            "bucket_offset": 33,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage0.dense.weight1"
+            ],
+            "group_ranks": [
+              0,
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            1,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage0.expert.weight0"
+            ],
+            "group_ranks": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 5,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 4,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 4,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 5,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 5,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 6,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 6,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            4,
+            6
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "operand",
+      "rank": 7,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    },
+    {
+      "mode": "timed",
+      "rank": 7,
+      "step": 1,
+      "passed": true,
+      "collectives": 5,
+      "buckets": 2,
+      "checks": [
+        {
+          "ordinal": 0,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "dense",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 33,
+            "bucket_numel_unpadded": 33,
+            "param_count": 1,
+            "parameters": [
+              "stage1.dense.weight0"
+            ],
+            "group_ranks": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 1,
+          "op": "SUM",
+          "members": [
+            5,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true,
+          "ddp_bucket_metadata": {
+            "buffer_kind": "expert",
+            "buffer_index": 0,
+            "chunk_index": 0,
+            "param_dtype": "torch.bfloat16",
+            "grad_dtype": "torch.float32",
+            "bucket_id": 0,
+            "bucket_offset": 0,
+            "bucket_numel": 5,
+            "bucket_numel_unpadded": 5,
+            "param_count": 1,
+            "parameters": [
+              "stage1.expert.weight0"
+            ],
+            "group_ranks": [
+              5,
+              7
+            ]
+          }
+        },
+        {
+          "ordinal": 2,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 3,
+          "op": "SUM",
+          "members": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        },
+        {
+          "ordinal": 4,
+          "op": "SUM",
+          "members": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "local_input_exact": true,
+          "output_exact": true
+        }
+      ]
+    }
+  ],
+  "scalar_groups": [
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shape": [
+        1
+      ],
+      "steps": [
+        0,
+        1
+      ],
+      "tree": "(((0+1)+2)+3)"
+    },
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shape": [
+        2
+      ],
+      "steps": [
+        0,
+        1
+      ],
+      "tree": "(((0+1)+2)+3)"
+    },
+    {
+      "members": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "shape": [
+        1
+      ],
+      "steps": [
+        0,
+        1
+      ],
+      "tree": "(((((((0+7)+6)+5)+4)+3)+2)+1)"
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "shape": [
+        1
+      ],
+      "steps": [
+        0,
+        1
+      ],
+      "tree": "(((0+1)+2)+3)"
+    },
+    {
+      "members": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "shape": [
+        2
+      ],
+      "steps": [
+        0,
+        1
+      ],
+      "tree": "(((0+1)+2)+3)"
+    }
+  ],
+  "qualified_reductions": 24,
+  "bucket_counts": {
+    "0": 3,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 2,
+    "5": 2,
+    "6": 2,
+    "7": 2
+  }
+}

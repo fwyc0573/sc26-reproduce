@@ -302,10 +302,11 @@ CASES.update({
         overlap_grad_reduce=True, bucket_size=10_000_000, configuration=_OVERLAP / "dense_overlap.json",
         operand_readiness="target_dense_overlap_timing_cpu_20261210clk2.json"),
     "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
-        "target_qwen_expert_replicas_overlap_native_inputs", "20261121b3inputsb",
-        "target_qwen_expert_replicas_overlap_operand", "20261121b3inputsb", "20261121b3formal",
+        "target_qwen_expert_replicas_overlap_native_inputs", "20261210qov3",
+        "target_qwen_expert_replicas_overlap_operand", "20261210qov3", "20261121b3formal",
         DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
-        _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine"),
+        _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine",
+        operand_readiness="target_qwen_expert_replicas_overlap_timing_cpu_20261210qov3.json"),
 })
 
 PHASE_M_TIMING_CASES = tuple(CASES)

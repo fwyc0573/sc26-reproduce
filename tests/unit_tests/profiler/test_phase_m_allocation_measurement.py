@@ -126,9 +126,12 @@ def inputs(env, name="expert_replicas"):
     elif case.overlap_grad_reduce:
         names += ["dense_reduction_replay.py", "target_work_audit.py", "target_timing_cases.py",
                   "audit_old_dense_work.py", "compare_dense_work_audits.py"]
-    qualification_sources = ([INTEGRATION / n for n in names]
-        if case.family == "dense" and case.configuration is None
-        else [env.source, *env.timing.task_module_sources([INTEGRATION / n for n in names])])
+    qualification_sources = [INTEGRATION / name for name in names]
+    if case.family != "dense" or case.configuration is not None:
+        execution_sources = {env.source, *map(Path, docs["qualification_submission"]["source_sha256"]),
+                             *env.timing.task_module_sources(qualification_sources)}
+        docs["qualification_submission"]["source_sha256"] = {
+            str(path): env.timing.sha256(path) for path in execution_sources}
     docs["qualification"].update(initial_states=initial_states, native_directory=str(native_directory),
         source_sha256={str(path): env.timing.sha256(path) for path in qualification_sources})
     env.timing.write_json(files["native_business"], docs["native_business"])
@@ -626,7 +629,7 @@ def test_original_native_target_identity_refuses_current_rehash(env, name, fault
     if name == "dense":
         refusal = "Frozen native target source changed"
     elif fault == "source":
-        refusal = "Qualification source pins are missing or stale"
+        refusal = "qualification owner target or immutable source changed or is incomplete"
     else:
         refusal = "native operand target or immutable source changed or is incomplete"
     with pytest.raises(ValueError, match=refusal):
