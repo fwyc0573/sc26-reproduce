@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
 | 2026-12-09 | Checked the first repaired TP native profile across eight ranks; no replay accuracy verdict. |
 | 2026-12-09 | Recorded 24 original TP off reports and four conditional rank-one preparations. |
@@ -11234,3 +11235,5 @@ After that release, locked 0 + 8 / 8 admission registered Expert attempt 0. Actu
 TP rank 1, measured ordinal 11: a 0.823546 ms within-compute overlap coexists with an observed GPU kernel running before the order-matched peer NCCL host call. Two positive single-operation observations: rank 1 58.844544 ms, rank 5 70.651377 ms. Both communicator members and all 18 kernels over 16 directed transfers were checked. Host posting order is used to match repeated, equal-sized messages; this is evidence about when the peer posted, not a direct measure of how long the GPU waited. [Times, identities and limits](phase_m_qwen_tensor_parallel_20261209_d1prefix_rank1_peer_step11.json).
 
 The three original TP profile SHA-256s match terminal inventory. All 240 measured native rank/step pairs matched the 18 activity groups; 96 total/phase medians were independently reproduced. Each repetition had exactly 3,480 kernels and 1,040 copies outside explicit commands. Rank 1 total-compute medians were 53.767885, 52.548204 and 51.7085575 ms. Expert started at 23:55:33 HKT on gpu-h800-0165, with original attempt 0. Worker-visible hardware confirmation follows from the first window. [Native profile checks](phase_m_qwen_tensor_parallel_20261209_d1prefix_native_compute_check.json); [Expert original start](phase_m_qwen_expert_replicas_20261209_d1prefix_native_start.json).
+
+Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows, 24 reports, 360 total / 240 measured rank-steps; distributed medians 691.681769, 683.301354, 704.088699 ms. Three NVTX windows and terminal reference still required. On TP ordinal 11, the rank 1/5 early receive intervals had zero intersection with explicit compute on either GPU, including over the full associated kernels. No current replay measurement or formal accuracy verdict. [Measurements and commands](test_report_2026-12-10_d1_native_peer_and_expert.md).

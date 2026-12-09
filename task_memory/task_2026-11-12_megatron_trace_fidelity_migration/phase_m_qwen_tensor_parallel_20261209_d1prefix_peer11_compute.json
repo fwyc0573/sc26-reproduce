@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-09T16:01:14.065472+00:00",
+  "case": "tensor_parallel",
+  "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "profile_sha256": "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+  "paired_calls_sha256": "a852be397579761aaec12dfd52efba8c7da28a37bd936bcbbf96ee0e64248184",
+  "ordinal": 11,
+  "ranks": [
+    {
+      "rank": 1,
+      "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+      "profile_sha256": "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+      "ordinal": 11,
+      "compute_sum_ns": 54665617,
+      "compute_union_ns": 53842071,
+      "within_compute_overlap_ns": 823546,
+      "explicit_compute_intervals": 22055,
+      "merged_intervals": 21783,
+      "observations": [
+        {
+          "group": 8,
+          "slot_in_direction": 7,
+          "device": 1,
+          "stream": 51,
+          "local_operation": "ncclRecv",
+          "kernel_start_ns": 53317107424,
+          "kernel_end_ns": 53376036484,
+          "peer_host_entry_ns": 53375951968,
+          "kernel_before_peer_ns": 58844544,
+          "compute_inside_kernel_before_peer_ns": 0,
+          "compute_inside_full_kernel_ns": 0,
+          "pre_peer_ns_without_explicit_compute": 58844544
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+      "profile_sha256": "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+      "ordinal": 11,
+      "compute_sum_ns": 53509929,
+      "compute_union_ns": 51444702,
+      "within_compute_overlap_ns": 2065227,
+      "explicit_compute_intervals": 21679,
+      "merged_intervals": 20990,
+      "observations": [
+        {
+          "group": 9,
+          "slot_in_direction": 0,
+          "device": 5,
+          "stream": 31,
+          "local_operation": "ncclRecv",
+          "kernel_start_ns": 52079852835,
+          "kernel_end_ns": 52150576889,
+          "peer_host_entry_ns": 52150504212,
+          "kernel_before_peer_ns": 70651377,
+          "compute_inside_kernel_before_peer_ns": 0,
+          "compute_inside_full_kernel_ns": 0,
+          "pre_peer_ns_without_explicit_compute": 70651377
+        }
+      ]
+    }
+  ],
+  "source_archive": "phase_m_qwen_tensor_parallel_20261209_d1prefix_peer11_compute_sources.tar.gz",
+  "source_archive_sha256": "eee682e4566df47ee24f388626ed93ea195961f09b5491bbacdd07fa4df32078",
+  "interpretation": "For the identified two single-operation receives, neither early kernel interval nor its full duration overlaps any explicit-command compute activity on its local device. These intervals cannot directly overlap that compute. No conclusion about other operations, causal timing shifts or GPU stall duration.",
+  "formal_accuracy": false
+}

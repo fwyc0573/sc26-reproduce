@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-09T15:57:45.597692+00:00",
+  "case": "expert_replicas",
+  "job": "exp-1209-235102-112100",
+  "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+  "replica_uid": "b8563084-df72-471c-8a7e-c841ce5c73c5",
+  "node": "gpu-h800-0165.host.platform.shaipower.com",
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-97feb183-4137-66cb-51a4-60871e45e0d8)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-8a85f041-6060-24c5-9ec0-f6f797b2645d)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-86316979-b53a-9a81-3d24-33414814a6ff)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-70d3da1b-16d9-4ae6-f1dc-c69bd31f92a4)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-ee95623d-e5f4-f1fe-2f2d-f8526ebcc134)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-88741475-1e47-1b42-6e14-a4e868d6fb8b)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-4a2c42b6-f47c-8532-68b9-35cb756df7e6)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-d62297f3-73f5-1d21-a056-4aa8f12f3abb)"
+  ],
+  "plan": "cab3e7e02473f5b331ea69396449d1d60cb6ae63e0d4a2652283d371a45973d7",
+  "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+  "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+  "window": "repetition0_off",
+  "started_at": "2026-12-09T15:55:36.530585+00:00",
+  "finished_at": "2026-12-09T15:57:41.533536+00:00",
+  "original_ranks": [
+    {
+      "rank": 0,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank0.json",
+      "bytes": 10046,
+      "sha256": "0285d2e59d1402ff8b9e06327fc52e547333bc415d6c314b24d2eba7cc1fa108"
+    },
+    {
+      "rank": 1,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank1.json",
+      "bytes": 10049,
+      "sha256": "ca1347656e0a0d712aac5e27f928c98e388eb0b524985d79903cfbf39cb0b861"
+    },
+    {
+      "rank": 2,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank2.json",
+      "bytes": 10049,
+      "sha256": "4b640255684299faeb741e76c6f7a90a4528695fe2be3add44eb604c05facf8d"
+    },
+    {
+      "rank": 3,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank3.json",
+      "bytes": 10048,
+      "sha256": "89d9503ee51ef385df31c1e09090ef7ea7f749126c1344691fdd17cb9a44cb4f"
+    },
+    {
+      "rank": 4,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank4.json",
+      "bytes": 10049,
+      "sha256": "998b14e666062890aa74df768bdc36b2af6b732cc50fd557bb5c382c57190f99"
+    },
+    {
+      "rank": 5,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank5.json",
+      "bytes": 10049,
+      "sha256": "3271cd5bcb1ba144385c9b3ef203cee54421efbaf0aced7365a06d14a0ecd449"
+    },
+    {
+      "rank": 6,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank6.json",
+      "bytes": 10048,
+      "sha256": "b5c1ee5fea52913ed06d01fe024d25a43047c518bcfd495a3103cdb2f4b297d4"
+    },
+    {
+      "rank": 7,
+      "source": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition0_off_samples/rank7.json",
+      "bytes": 10045,
+      "sha256": "0b5081373f6bd59b32c56240fd51957e78f9c0a7be37916ef3d074abbb82a2aa"
+    }
+  ],
+  "rank_steps": 120,
+  "measured_rank_steps": 80,
+  "corresponding_ordinal_maxima_ms": [
+    706.9747736677527,
+    702.6130743324757,
+    683.2656469196081,
+    677.5110168382525,
+    681.5189337357879,
+    698.7543134018779,
+    681.4487390220165,
+    758.6647439748049,
+    752.886863425374,
+    684.6092250198126
+  ],
+  "median_ms": 691.6817692108452,
+  "full_plan_terminal_verified": false,
+  "numerical_accuracy": null
+}
