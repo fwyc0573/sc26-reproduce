@@ -1,0 +1,50 @@
+{
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "sha256": {
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank0.json": "592b4f06d46f3b2debd25f72e324eb1e305f7233ae61b1c6979f73779452efaa",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank1.json": "f46f6fd6435f2337baefc27cded8af8ca39e8201e0d170914eb01380736f431b",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank2.json": "b61e7ead1a7ca11d423dd0c46390d19a6e4c96bcfa226241073238bb00ae16df",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank3.json": "331e7652ed3257f2dc7916fde5a1420cf972ed65e79142237271541314779bf2",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank4.json": "c113a70c543a35897cb7c4dd288be2cd5502a6a7ca0ce4ce0f92b6b55b483359",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank5.json": "d4e2e079b1cf994da61a9081b4e1c08d03423f02ca5b5f919167732480ddce6f",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank6.json": "3922ffcd1eedd8fa44175a929539fba4c0725f7a4db399e014e6577f74d66cd0",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_off_samples/rank7.json": "cb04d4a46bdb3befd5d597798958c52bea85c672b82fac22efd5de3f3f1fcff0",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank0.json": "f8f4514c5dc2a6b03dc228f768b752a99db99a8c124cdccba2a565eef213cd76",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank1.json": "223769482f597163dc433d3b58bceff5d111c01803cdfc7cc4553af3857569d0",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank2.json": "a2002577dc03024aa503cc856e2dc3a6c0c09813f341f4459ba9b49d5a2d511d",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank3.json": "f92833692293359e3cde9ed868bb040a9a829a2e4211d22c0711600b3c5d5631",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank4.json": "024bff6077f744cac38605559f1e0927fafba5552a66dfba4fba3fac752a150f",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank5.json": "7095d8bab0068240ca639de09efe113e7284e1afe6c5a8718cb31ca0aa87d061",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank6.json": "2212fd47cdeb30ca9c86ec334b7709b899cad3148b57c5cb932d5f685fcb5772",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_off_samples/rank7.json": "4e9789700fa4eacf71505fccc9bd77bb8fef8212e11d0ecb5d7a0311444d1d1c",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank0.json": "225eb551f2f5414b3d6447181057ada929621eff84afba8b7daaa31bdc0d2b4a",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank1.json": "5200576d1a3e86cd885cfefaa42232a643033e2fb4993d9ffde13e97a868f31a",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank2.json": "0f222fea901e9406783ed778567fa3af3537b6c30e2de7aa8d0f52e2cea571f4",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank3.json": "cb646e7d85beae8fd24b61bce34e85502e77ad61ba325de184fcf9b793ab06dd",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank4.json": "97943d9c44971a2057b6ddc9ea49485bcdcded0de54227314f6df53684c9e5db",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank5.json": "0d6a67111550c48c3055010f18b9ddd1f98188ae835b1234a629fa0b29f46cf3",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank6.json": "337925900ec318e584c327608132da2c928d9e8e33c2bcd555660ee00511b50d",
+    "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_off_samples/rank7.json": "a4c8d25672389b938b5e9a767d5fb55c5afa530e7eb8b9d976d4cf802abce00d"
+  },
+  "business_sha256": "e30198b98e450e4c7fc0dbe08660c402f98d8764ec1d5b14a448d0d3d2f897d4",
+  "verified_sha256": "51e08b0e8223bec4f2ee87df4070fb45b9a5cc0adf56fb11b1333253a642decc",
+  "native_steps": {
+    "mode": "off",
+    "distributed_step": "maximum corresponding rank completion",
+    "repetition_medians_ms": [
+      866.9086690060794,
+      942.413401324302,
+      883.3346269093454
+    ],
+    "descriptive": {
+      "median_ms": 883.3346269093454,
+      "min_ms": 866.9086690060794,
+      "max_ms": 942.413401324302,
+      "range_ms": 75.50473231822252,
+      "count": 3
+    }
+  },
+  "corresponding_step_maxima": 30,
+  "formal_accuracy": false,
+  "time": "2026-12-08T19:02:07.473311+00:00"
+}

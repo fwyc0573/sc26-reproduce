@@ -1,0 +1,84 @@
+{
+  "uid": "80525f15-a54b-47a9-9a5c-4b5186f1c650",
+  "job": "exp-1209-030549-489201",
+  "replica_uid": "9a06dc4c-4d1c-4e6d-88ec-0a91be89169b",
+  "node": "gpu-h800-0271.host.platform.shaipower.com",
+  "container": {
+    "exitCode": 1,
+    "reason": "Error",
+    "message": "user command: exit status 1",
+    "startedAt": "2026-12-08T19:10:25Z",
+    "finishedAt": "2026-12-08T19:24:18Z",
+    "containerID": "containerd://38dd201de5462fc1f70ac8b6476b545c8e1fea43424ea5d4610c64876185618a"
+  },
+  "container_seconds": 833.0,
+  "restarts": 0,
+  "source_freeze_released": false,
+  "storage_observed_at_terminal": {
+    "marker": "target_dense_preparation_20261209densefit1",
+    "file_bytes": {
+      "rank0": 140563,
+      "rank1": 0,
+      "rank2": 0,
+      "rank3": 0,
+      "shared": 0
+    },
+    "total": 140563,
+    "charged": {
+      "rank0": 140563,
+      "rank1": 0,
+      "rank2": 0,
+      "rank3": 0
+    }
+  },
+  "owner_exit": 1,
+  "watcher_exit": 0,
+  "board_exit": 1,
+  "board_error": "Independent Pod get forbidden (403); no board model/UUID observed through this route.",
+  "worker_error": "[Errno 2] No such file or directory: '/data/ycfeng/sc26-reproduce/.worktrees/phase-m-dense-fit-publication/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_dense_operand_business_20261208densecurrent1.json'",
+  "command_0_returncode": 0,
+  "command_0_verdict": "FAIL",
+  "command_1_verdict": "NOT_RUN",
+  "rank_business_sha256": "e17735fa114113bbbe78786808739e4b587a588e3218194615360ca724d960a9",
+  "trace_sha256": "1f14634968ca75144cb1a24e2aef7f317e012625ebe94e8dd045dee337c16d60",
+  "capture_counts": {
+    "recorded_steps": 15,
+    "measured_steps": 10,
+    "coarse_records": 160,
+    "pp_records": 80,
+    "raw_records": 240,
+    "pipeline_receives": 60,
+    "strict_reductions": 15,
+    "trace_name_counts": {
+      "optimizer_step": 30,
+      "get_batch": 40,
+      "forward_step": 40,
+      "send_forward": 40,
+      "recv_backward": 40,
+      "backward_step": 40,
+      "dp_allreduce": 10
+    }
+  },
+  "rjob_stop_spec": {
+    "stopTimestamp": "2026-12-08T19:24:19Z"
+  },
+  "rjob_stop_annotations": {
+    "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+  },
+  "manual_stop_reason": null,
+  "manual_stop_actor": null,
+  "manual_stop_request_time": null,
+  "collector": {
+    "existing-deepscan": true,
+    "incident-logs": true,
+    "index": null,
+    "replica-audit": false,
+    "replica-historical-events": true,
+    "replica-live-events": true,
+    "rjob-audit": false,
+    "rjob-historical-events": true,
+    "rjob-live-events": true
+  },
+  "formal_pass": false,
+  "peers_released": false
+}

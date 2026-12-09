@@ -1,0 +1,53 @@
+{
+  "time": "2026-12-08T19:02:07.290653+00:00",
+  "case": "tensor_parallel",
+  "job": "exp-1209-015010-736382",
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "native_reference": {
+    "marker": "20261208archive1native",
+    "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_plan_20261208archive1native.json",
+    "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_submission_20261208archive1native.json",
+    "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_business_20261208archive1native.json",
+    "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_verified_20261208archive1native.json"
+  },
+  "reference_reader": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-native-reference-reader/tests/integration/megatron_fidelity/native_timing_reference.py",
+    "sha256": "164752be904b41d7fd5e908712f6bd4c0ee03711ee8f2643be7e982d0be40edd"
+  },
+  "source_drift": {
+    "refrozen": [],
+    "unobserved": []
+  },
+  "native_receipt_sha256": {
+    "plan": "073a804754c02e27c2dbc700062d0f32c184a97f64066f69a63ccd4d1b70aa1f",
+    "submission": "c1852643d13d4a7a49bc5ad2d7d6c3ea2000e6eacc549e60ed290adc641f7faf",
+    "business": "e30198b98e450e4c7fc0dbe08660c402f98d8764ec1d5b14a448d0d3d2f897d4",
+    "verified": "51e08b0e8223bec4f2ee87df4070fb45b9a5cc0adf56fb11b1333253a642decc"
+  },
+  "qualified_operand_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+  "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+  "registered_budget_sha256": "52a0becf8fc79445229ef2006160990c1be30d7da66c4bcc4217fad77a8446d5",
+  "plan": "5abb19084bd24aefe6cd1ddf00223f811bad3a8fc334f81d2f3685ee1fc49a9a",
+  "current_capture_sha256": {
+    "cmd.py": "faac77e41697224df8d5c4d9947b8dfbc0ab7aa317ee1e5f997446ceece4e5ec",
+    "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b",
+    "utils.py": "876cdfaef9409453b8f820a92d8fc06df566b517c9e2a30b7c0d53790e8f5b2b"
+  },
+  "active_node": "gpu-h800-0180.host.platform.shaipower.com",
+  "measured_distributed_steps": 60,
+  "rank_steps": 720,
+  "measured_rank_steps": 480,
+  "nsight_profiles": 3,
+  "original_verification": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_tensor_parallel_20261209_native_originals.json",
+  "actual_assignment_usage": {
+    "container_seconds": 2371.0,
+    "gpu_minutes": 316.1333333333333,
+    "cpu_core_minutes": 2529.0666666666666,
+    "watchdog_seconds_from_observed_running": 2365.4613406546414,
+    "final_directory_bytes": 5947343168,
+    "max_observed_bytes_including_final": 5947343168
+  },
+  "numerical_accuracy_verified": false
+}

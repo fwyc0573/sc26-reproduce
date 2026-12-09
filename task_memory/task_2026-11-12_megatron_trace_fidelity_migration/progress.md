@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Recorded the compute milestone review outcome and exact-UID TP placement recheck. |
 | 2026-12-09 | Verified the original four-mode replay costs and refused the strict-only budget for rep0. |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
@@ -11087,3 +11088,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: The four historical owners supplied 48 verified original rank reports for 12 four-mode repetitions. Their costs cannot be paid by the separate 64 MiB strict-only budget. The actual Expert rank 1 rep0 SDK preflight also refused 8+1/8, with the original TP reservation still unbound. No registration or submission.
 
 09: The Expert compute milestone AGY timed out at 300 s (exit 124, no verdict, no rerun). At 02:12:53 HKT the original TP job and replica remained Starting with no node assigned. Its live reservation excludes all further GPU spending under 8/8. The existing launcher/watchdog and two downstream executors remain in place.
+
+09: TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. See the December 9 Qwen intake and Dense fit reports.

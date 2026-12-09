@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
 | 2026-12-09 | Verified all Expert native profiles and preserved original per-activity identities. |
 | 2026-12-09 | Verified all six original Expert native windows and both downstream reference readers. |
@@ -881,3 +882,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Three Expert native profile source and residual counts passed. Apply the explicit per-capture candidate to CPU attribution and verify actual command and phase coverage. Follow the current TP owner through worker device evidence, all six original windows and independent terminal release.
 
 09: Current Expert native compute is verified for three repetitions. TP original is still awaiting placement; Dense rank 0 and Expert strict rank 1 remain behind its successful native release. Compare the frozen TP activity counts to its own three original profiles. Any later fake replay keeps its independent source policy and all measured ordinals.
+
+09 current frontier: TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. Finish source-specific TP compute attribution on CPU in parallel with a separately admitted Expert four-mode attempt. Fix the Dense operand reader on an isolated source, verify it on the surviving original and preserve the frozen producer.
