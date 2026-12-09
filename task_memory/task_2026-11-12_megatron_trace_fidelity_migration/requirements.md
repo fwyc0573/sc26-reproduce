@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
 | 2026-12-09 | Registered one source-specific Expert rank 1 four-mode repetition. |
 | 2026-12-09 | Registered one Expert rank 1 diagnostic after verified TP native release. |
 | 2026-12-09 | Registered the single Dense rank-zero fit after the original TP native release. |
@@ -1183,3 +1184,9 @@ Apply the standing comparable-budget decision to exact plan `3a4a17a48f5692fdba1
 > 继续，类似的预算都批准
 
 One `rank1/rep0` on plan `c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607`, budget `57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb`, attempt 0 only. Original strict rank 1 and both native owners released. Limit one H800/codesign, 8 CPU, 128000 MiB, first observed Running +25 min, 25 GPU-min, 200 CPU-core-min and 512 MiB across the exclusive directory. Stop on elapsed/storage cap, lost tracking or wrong placement. No replacement or peer. This diagnostic cannot pass a formal accuracy gate.
+
+## [Original Request] Continue after the original Expert is placed — 2026-12-09
+
+> continue
+
+The standing comparable-budget decision is conditional for the new Dense worker source: only `20261209densefitlive1` rank 0, attempt 0, plan `deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`, budget `5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022`. A fresh exact-UID placement or terminal check, successful SDK dry run, vacant dedicated output, locked eight-GPU task limit and distinct node are required before registration and submission. One H800/codesign, 8 CPU, 128000 MiB, 45 minutes from first observed Running and 64 MiB including shared files; no replacement, peer, or formal timing release. This does not reopen the old failed attempt.

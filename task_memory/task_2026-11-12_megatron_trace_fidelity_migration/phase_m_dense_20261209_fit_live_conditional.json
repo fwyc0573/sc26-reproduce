@@ -1,0 +1,144 @@
+{
+  "at": "2026-12-09T05:53:07.717891+00:00",
+  "plan": "deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209",
+  "budget": "5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022",
+  "preview": {
+    "at": "2026-12-09T05:47:22.296639+00:00",
+    "budget_sha": "5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022",
+    "plan_sha": "deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209",
+    "source_count": 1767,
+    "tp_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 2,
+      "blockers": [
+        "Non-terminal task GPU job is unbound: exp-1209-130207-925968 (Pending)"
+      ],
+      "excluded_nodes": []
+    },
+    "placement": {
+      "admission_refused": "Non-terminal task GPU job is unbound: exp-1209-130207-925968 (Pending)"
+    },
+    "cloud": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    },
+    "registered": false,
+    "job_created": false
+  },
+  "stepmind_event": {
+    "at": "2026-12-09T05:47:38.817024+00:00",
+    "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+    "job": "exp-1209-130207-925968",
+    "phase": "Pending",
+    "replicas": [],
+    "events": [
+      {
+        "last_timestamp": "2026-12-09 05:42:41+00:00",
+        "event_time": "",
+        "reason": "QueueWaiting",
+        "message": "Waiting in queue \"codesign-default\". Insufficient GPU quota. Request: task \"default\" 1 GPU/replica x 1 replicas = 1 GPU (H800). Queue remaining: H800=0.",
+        "count": "40",
+        "object_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb"
+      }
+    ]
+  },
+  "worker_resource_representation": {
+    "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+    "phase": "Pending",
+    "creator": "i-fengyicheng",
+    "group": "codesign",
+    "template_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "job_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "expected_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "positive_tags": [
+      "H800"
+    ]
+  },
+  "review": {
+    "plan": "deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209",
+    "budget": "5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022",
+    "review_exit": 124,
+    "timeout_s": 360,
+    "stdout_bytes": 0,
+    "stderr": "error: interrupted",
+    "review_verdict": null,
+    "resubmitted": false,
+    "reviewer": "agy/gemini-4-carbon-medium; --mode plan --print",
+    "summary": "AGY decision review timed out after 360 s (exit 124, zero stdout bytes, stderr `error: interrupted`); there was no verdict and no repeat request. The lead independently verified the locked refusal, exact source/budget identities, fresh node exclusion, single submission and original exit paths. A complete post-placement SDK JSON with a nonzero producer exit is rejected. The standing comparable-budget decision permits only the named attempt after every real gate passes.",
+    "enable_exact_attempt": true,
+    "own_checks": [
+      "Fresh lock: source, historical TP evidence and exclusive cloud destination checked; active original Expert unbound; no budget or job.",
+      "Original SDK process exit and exact plan/template required before checking fresh locked inventory; live Expert UID and exclusion rechecked.",
+      "Five CPU control-flow scenarios included original SDK failed, unbound, refused registry, failed owner and success; no retries or peer.",
+      "An isolated two-repository Git check confirmed the registry adds only the approved row.",
+      "An absent Dense terminal verification refused publication and did not dispatch AGY."
+    ],
+    "route_files": {
+      "paths.py": "87e91e5eab03496244e3fac562bf2924fe9697b41c930e8a8a9d04cd16df7d10",
+      "register.py": "d2fc00d0e2a704349f3cdd0efdca6bbc9590a75bd41b28cbac655136cfd2f869",
+      "archive-registration.py": "0b84918d4974301c9d0f43ae7538280090209991b6676e5fcb67206b59ffdaab",
+      "after-placement.py": "678898e2e7bed1630e46b2a224e97d846a5de2d0b0a737ad417fa8daeb320324",
+      "run.py": "0f6b8cedfcb038682c8902107bc3182f9f32555a43a379303b894710eb855698",
+      "watch.py": "5972977da44d28b124c2d8f0d410d3dbbd855ee06e2ff23676a64fe096b57c80",
+      "archive-terminal.py": "e73c928e8c97f7cf5e2ef577558bd6c093dfd6db5cf6f8212633839337564b3c",
+      "arm.py": "ad8644b62364e730687d812f68c4549ebdbef14f65ac07d6e0d3121d4c33e244"
+    }
+  },
+  "waiter": {
+    "at": "2026-12-09T05:52:51.528257+00:00",
+    "pid": 2799211,
+    "source": "/data/ycfeng/tmp/phase-m-dense-live-cpu-JSArOzP4/launch-rank0/arm.py",
+    "prior_sdk_pid": 2748165,
+    "prior_sdk_supervisor": 2748161,
+    "plan": "deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209",
+    "budget": "5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022"
+  },
+  "expert_snapshot": {
+    "at": "2026-12-09T05:53:06.196682+00:00",
+    "name": "exp-1209-130207-925968",
+    "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+    "phase": "Pending",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "archive": "phase_m_dense_20261209_fit_live_conditional.tar.gz",
+  "archive_sha256": "e0093dba4bdd8d19969f7907a17188ffa8f8afc69ee5831f31c15d817314dfbb",
+  "canonical_budget_present_at_snapshot": false,
+  "dense_receipt_present_at_snapshot": false,
+  "formal_accuracy_verified": false
+}

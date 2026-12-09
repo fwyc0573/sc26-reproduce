@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
 | 2026-12-09 | Rechecked live and retained Dense worker identity and the four-rank CPU consumer. |
 | 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
@@ -899,3 +900,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: The separate Dense rank-zero worker now publishes its own `nvidia-smi` line and job/replica/node in the business report. Its release checks the terminal identity, expected GPU model and UUID syntax before accepting the seven original digests. Eight CPU checks passed. The failed original remains closed. The prospective two-mode plan has no registered budget and no job: the actual SDK serialized the expected shape but refused the unbound Expert reservation. Require fresh locked node/admission checks before any registration. Keep Expert on its original UID and compare the two profiles only after original verification.
 
 09: Use only the reviewed draft 20261209densefitlive1 (`deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`); both earlier budgets are refused. Observe the same Expert UID through scheduling; require fresh locked admission, distinct nodes, and the existing stop/storage caps before registering a new unit. Do not reuse the old Pod lookup.
+
+09: The existing post-placement SDK is now followed by one exact owner, with locked inventory, Expert node exclusion and a new source-bound registration. Only Dense rank 0, attempt 0, `on` and `on_nvtx` are eligible. The original watcher and native clock enforce 45 running minutes, 45 GPU-min, 360 CPU-core-min and 64 MiB on the exclusive directory; wrong placement or lost tracking triggers the existing stop path. The terminal verifier requires both original process exits, independent job/replica and worker identity, time/storage bounds and all seven original files. A successful capture publishes its verification and can trigger one read-only milestone review; no peer or replacement is started. [phase_m_dense_20261209_fit_live_conditional.json](phase_m_dense_20261209_fit_live_conditional.json).
