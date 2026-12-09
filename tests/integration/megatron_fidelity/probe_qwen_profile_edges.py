@@ -6,10 +6,10 @@ import json
 from pathlib import Path
 import sqlite3
 
-from read_qwen_bucket_profile import Missing, inspect
+from read_qwen_bucket_profile import Missing, inspect, inspect_window
 
 
-def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None):
+def fixture(evidence, operands, prefix, manifest_bytes):
     from observe_qwen_ep_exchange import exchange_record
 
     manifest = json.loads(manifest_bytes)
@@ -58,6 +58,17 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
     for rec,wait,src,dst,eid,inst in [(2,3,8,4,10,100),(5,6,4,9,11,101)]:
         db.execute('insert into CUPTI_ACTIVITY_KIND_CUDA_EVENT values(1,0,?,?,?,?,?)',(src,eid,pid,rec,inst))
         db.execute('insert into CUPTI_ACTIVITY_KIND_SYNCHRONIZATION values(1,0,?,?,?,?,?,3)',(dst,eid,pid,wait,inst))
+    native['exchanges'] = {str(selected): native.pop('exchange')}
+    native['backward']['fc2_wgrads'] = {ex['layer']: native['backward'].pop('fc2_wgrad')}
+    return db, native
+
+
+def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None):
+    db, native = fixture(evidence, operands, prefix, manifest_bytes)
+    selected, = evidence['example']['exact_matching_EP_group_ordinals']
+    control_label = f"ep:{evidence['rank']}:{evidence['step']}:{selected+1}"
+    tid = db.execute('select globalTid from NVTX_EVENTS limit 1').fetchone()[0]
+    pid = tid & ~0xffffff
     def read(n=native):
         try:
             return inspect(db,n,evidence,operands,prefix,manifest_bytes)
@@ -104,11 +115,11 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
     db.execute('update CUPTI_ACTIVITY_KIND_KERNEL set streamId=4 where correlationId=1')
     same=read();assert same['edges']['ep->wgrad']['kind']=='same_stream_order'
     for key, replacement in [('members',[0,2]), ('group_calls', 1)]:
-        other=deepcopy(native);other['exchange'][key]=replacement
+        other=deepcopy(native);other['exchanges'][str(selected)][key]=replacement
         rejected=read(other);assert rejected['status']=='unknown'
         refused['ep_'+key]=rejected['reason']
     for field, value in [('backend','gloo'),('returns_work',True),('thread',17),('device',1)]:
-        other=deepcopy(native);other['exchange']['backend_calls'][str(selected)][field]=value
+        other=deepcopy(native);other['exchanges'][str(selected)]['backend_calls'][str(selected)][field]=value
         rejected=read(other);assert rejected['status']=='unknown'
         refused['backend_'+field]=rejected['reason']
     db.close()

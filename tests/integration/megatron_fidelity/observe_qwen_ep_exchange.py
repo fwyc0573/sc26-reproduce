@@ -9,61 +9,75 @@ from unittest.mock import patch
 class ExpertExchange:
     """Mark only the native API call; validate retained operands after the step."""
 
-    def __init__(self, record, mark, neighbor=None, dispatch=None):
-        self.dispatch = dispatch
+    def __init__(self, targets, mark, dispatch=None):
+        self.targets = {}
+        self.records = {}
+        self.operands = {}
         self.backend_calls = {}
-        self.record = record
-        self.neighbor = neighbor
-        self.neighbor_seen = False
-        self.mark = mark
+        self.controls = set()
         self.calls = 0
-        self.operands = None
+        self.mark = mark
+        self.dispatch = dispatch
+        for selected, neighbor in targets:
+            ordinal = selected['group_ordinal']
+            self.targets[ordinal] = selected
+            for ref in (selected, neighbor):
+                if ref is None:
+                    continue
+                index = ref['group_ordinal']
+                if index in self.records or ref['members'] != targets[0][0]['members']:
+                    raise ValueError('Exchange targets must be distinct calls on the same expert group')
+                self.records[index] = ref
+        self.members = targets[0][0]['members']
 
     def collective(self, kind, input_, output, members, original, *, input_splits=None,
                    output_splits=None, async_op=False, **details):
-        ref = self.record
-        if list(members) != ref['members']:
+        if list(members) != self.members:
             return original()
-        selected = self.calls == ref['group_ordinal']
-        adjacent = self.neighbor is not None and self.calls == self.neighbor['group_ordinal']
-        if selected or adjacent:
-            ref = ref if selected else self.neighbor
-            if (kind, list(input_splits) if input_splits is not None else [],
-                    list(output_splits) if output_splits is not None else [], async_op) != (
-                    ref['kind'], ref['input_splits'], ref['output_splits'], ref['async_op']):
-                raise ValueError('Selected expert exchange differs from the original native call')
-            label = f"qwen:ep:{ref['rank']}:{ref['step']}:{ref['group_ordinal']}"
-            scope = self.dispatch.exchange(label, input_, output, ref) if self.dispatch else nullcontext()
-            with self.mark(label), scope as calls:
-                result = original()
-            if calls is not None:
-                self.backend_calls[str(ref['group_ordinal'])], = calls
-            if selected:
-                self.operands = input_.detach(), output.detach()
-            else:
-                self.neighbor_seen = True
-        else:
-            result = original()
+        index = self.calls
         self.calls += 1
+        ref = self.records.get(index)
+        if ref is None:
+            return original()
+        if (kind, list(input_splits) if input_splits is not None else [],
+                list(output_splits) if output_splits is not None else [], async_op) != (
+                ref['kind'], ref['input_splits'], ref['output_splits'], ref['async_op']):
+            raise ValueError('Selected expert exchange differs from the original native call')
+        label = f"qwen:ep:{ref['rank']}:{ref['step']}:{index}"
+        scope = self.dispatch.exchange(label, input_, output, ref) if self.dispatch else nullcontext()
+        with self.mark(label), scope as calls:
+            result = original()
+        if calls is not None:
+            self.backend_calls[str(index)], = calls
+        if index in self.targets:
+            self.operands[index] = input_.detach(), output.detach()
+        else:
+            self.controls.add(index)
         return result
 
     def finish(self):
         from audit_old_dense_work import tensor_identity
 
-        if self.neighbor is not None and not self.neighbor_seen:
+        if self.controls != self.records.keys() - self.targets.keys():
             raise ValueError('Missing the next EP control call')
-        if self.operands is None:
-            raise ValueError('Native step never reached the selected expert exchange')
-        actual = {field: tensor_identity(tensor) for field, tensor in
-                  zip(('input_identity', 'output_identity'), self.operands, strict=True)}
-        self.operands = None
-        for field, identity in actual.items():
-            for k in ('dtype', 'shape', 'raw_sha256'):
-                if identity[k] != self.record[field][k]:
-                    raise ValueError(f'Post-step {field} {k} differs from the historical operand')
-        return dict(actual, group_calls=self.calls, rank=self.record['rank'], step=self.record['step'],
-                    members=self.record['members'], group_ordinal=self.record['group_ordinal'],
-                    scope='CPU API range and post-step operand readback only; no device completion verdict.')
+        if self.operands.keys() != self.targets.keys():
+            raise ValueError('Native step never reached all selected expert exchanges')
+        observations = {}
+        for ordinal, ref in self.targets.items():
+            actual = {field: tensor_identity(tensor) for field, tensor in
+                      zip(('input_identity', 'output_identity'), self.operands.pop(ordinal), strict=True)}
+            for field, identity in actual.items():
+                for key in ('dtype', 'shape', 'raw_sha256'):
+                    if identity[key] != ref[field][key]:
+                        raise ValueError(f'Post-step {field} {key} differs from the historical operand')
+            row = dict(actual, group_calls=self.calls, rank=ref['rank'], step=ref['step'],
+                       members=self.members, group_ordinal=ordinal)
+            if ordinal + 1 in self.controls:
+                row['control_group_ordinal'] = ordinal + 1
+            if self.dispatch is not None:
+                row['backend_calls'] = {str(n): self.backend_calls[str(n)] for n in (ordinal, ordinal+1)}
+            observations[str(ordinal)] = row
+        return observations
 
 
 def exchange_record(evidence, manifest):
@@ -85,11 +99,14 @@ def observe_native_exchange(training, distributed, evidence, manifest, mark, *, 
     from capture_target_qwen_parallel_inputs import patch_target_tp_collective_aliases, target_parallel_groups
     from parallel_collective_replay import capture_parallel_collectives
 
-    ref = exchange_record(evidence, manifest)
-    neighbor = None
-    if mark_neighbor:
-        neighbor, = (r for r in manifest['records'] if r['members'] == ref['members'] and
-                     r['group_ordinal'] == ref['group_ordinal'] + 1)
+    targets = []
+    for layer in evidence:
+        ref = exchange_record(layer, manifest)
+        neighbor = None
+        if mark_neighbor:
+            neighbor, = (r for r in manifest['records'] if r['members'] == ref['members'] and
+                         r['group_ordinal'] == ref['group_ordinal'] + 1)
+        targets.append((ref, neighbor))
     step = training.train_step
     argspec = signature(step)
     result = {}
@@ -100,17 +117,13 @@ def observe_native_exchange(training, distributed, evidence, manifest, mark, *, 
             return step(*args, **kwargs)
         if result:
             raise ValueError('Selected exchange iteration repeated')
-        capture = ExpertExchange(ref, mark, neighbor, dispatch)
+        capture = ExpertExchange(targets, mark, dispatch)
         with capture_parallel_collectives(distributed, lambda: capture, target_parallel_groups), \
                 patch_target_tp_collective_aliases(distributed):
             value = step(*args, **kwargs)
         result.update(capture.finish())
-        if dispatch is not None:
-            result['backend_calls'] = capture.backend_calls
-        if neighbor is not None:
-            result['control_group_ordinal'] = neighbor['group_ordinal']
         expected = sum(r['members'] == ref['members'] for r in manifest['records'])
-        if result['group_calls'] != expected:
+        if capture.calls != expected:
             raise ValueError('Native group call count differs from the original step')
         return value
 

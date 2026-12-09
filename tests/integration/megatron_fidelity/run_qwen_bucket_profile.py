@@ -15,8 +15,9 @@ import tempfile
 def rank_command(plan, profile_prefix):
     capture = Path(__file__).with_name('capture_qwen_bucket_profile.py')
     native = [sys.executable, '-B', str(capture)]
-    for option, path in plan['inputs'].items():
-        native.extend(['--' + option, path])
+    for option, value in plan['inputs'].items():
+        for path in (value if isinstance(value, list) else [value]):
+            native.extend(['--' + option, path])
     native.extend(['--output-directory', str(Path(plan['cloud_directory']) / 'ranks')])
     collector = [plan['nsight'], 'profile', *plan['protocol']['profile_flags'], '--output=' + str(profile_prefix)]
     rank = plan['protocol']['profile_rank']

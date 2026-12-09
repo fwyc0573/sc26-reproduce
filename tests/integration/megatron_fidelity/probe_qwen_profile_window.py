@@ -13,7 +13,8 @@ from observe_qwen_ep_exchange import ExpertExchange, exchange_record
 from probe_qwen_autograd_bucket import probe
 
 
-def exercise(plan, evidence, prefix, manifest):
+def exercise(plan, layers, prefix, manifest):
+    evidence = layers[0]
     import torch
 
     argv = arguments(plan, evidence, prefix)
@@ -80,46 +81,54 @@ def exercise(plan, evidence, prefix, manifest):
             bucket, = (r for r in evidence['bucket_evidence'] if r['buffer'] == 'expert' and r['bucket'] == 0)
             weights = [name for name in bucket['parameters'] if name.rpartition('.')[0] == layer]
             assert weights and all(model.get_parameter(name) is fc2.get_parameter(name.rpartition('.')[2]) for name in weights)
+            self.layer = evidence['example']['layer']
             self.result = {}
         @contextmanager
         def step(self):
             yield self
             assert not active
-            events.append('post-step FC2 readback')
+            events.append('post-step readback ' + self.layer)
         @contextmanager
         def selected_backward(self):
             assert active
             yield
     def observe(*args):
-        return observe_native_backward(*args, mark=mark, profile_window=window)
+        return observe_native_backward(*args, mark=mark, fc2_targets=[(layer, None) for layer in layers], profile_window=window)
     with patch('observe_qwen_fc2_wgrad.FC2WeightGradient', FC2):
         observed = probe(evidence, observe=observe)
     assert events == ['start', 'qwen:bucket:0:5:expert:0', 'qwen:bucket:0:5:expert:0:all_reduce',
-                      'stop', 'post-step FC2 readback']
+                      'stop', *['post-step readback ' + e['example']['layer'] for e in reversed(layers)]]
     assert observed['all_reduce'][0]['elements'] == observed['registrations_at_backward_return'] == 55
-    ref = exchange_record(evidence, manifest)
-    control, = (r for r in manifest['records'] if r['group_ordinal'] == ref['group_ordinal']+1 and r['members'] == ref['members'])
-    ex = ExpertExchange(ref, mark, control)
-    ex.calls = ref['group_ordinal']
+    targets = []
+    for layer in layers:
+        ref = exchange_record(layer, manifest)
+        control, = (r for r in manifest['records'] if r['group_ordinal'] == ref['group_ordinal'] + 1 and r['members'] == ref['members'])
+        targets.append((ref, control))
+    ex = ExpertExchange(targets, mark)
     tensor = torch.ones(2)
+    before = len(events)
     with window():
-        for r in (ref, control):
-            assert ex.collective(r['kind'], tensor, tensor, r['members'], lambda: 42, input_splits=r['input_splits'],
-                                  output_splits=r['output_splits'], async_op=r['async_op']) == 42
-    expected_ranges = [f"qwen:ep:{r['rank']}:{r['step']}:{r['group_ordinal']}" for r in (ref, control)]
-    assert ex.neighbor_seen and events[-4:] == ['start', *expected_ranges, 'stop']
-    return dict(native_argument_delta=argv[-2:], completed_fixture_iterations=completed, profiled_ddp_events=events[:-4],
-                control_ranges=events[-3:-1], refused_exits=['early', 'nonzero', 'no_interval'],
+        for row in manifest['records']:
+            assert ex.collective(row['kind'], tensor, tensor, row['members'], lambda: 42,
+                                 input_splits=row.get('input_splits'), output_splits=row.get('output_splits'),
+                                 async_op=row['async_op']) == 42
+    expected_ranges = [f"qwen:ep:{r['rank']}:{r['step']}:{r['group_ordinal']}" for r in
+                       sorted((r for pair in targets for r in pair), key=lambda r: r['group_ordinal'])]
+    assert events[before:] == ['start', *expected_ranges, 'stop']
+    return dict(native_argument_delta=argv[-2:], completed_fixture_iterations=completed, profiled_ddp_events=events[:before],
+                control_ranges=expected_ranges, refused_exits=['early', 'nonzero', 'no_interval'],
                 native_ddp_registrations=observed['registrations_at_backward_return'], native_ddp_transport=observed['all_reduce'],
                 scope='CPU control flow and native DDP call; FC2 readback boundary, profiler, transport and prefix state reads are fixtures.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('native-plan', 'bucket-evidence', 'prefix', 'manifest', 'output'):
+    parser.add_argument('--bucket-evidence', required=True, type=Path, action='append')
+    for name in ('native-plan', 'prefix', 'manifest', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
     opts = parser.parse_args()
-    result = exercise(*(json.loads(p.read_bytes()) for p in (opts.native_plan, opts.bucket_evidence, opts.prefix, opts.manifest)))
+    read = lambda path: json.loads(path.read_bytes())
+    result = exercise(read(opts.native_plan), list(map(read, opts.bucket_evidence)), read(opts.prefix), read(opts.manifest))
     with opts.output.open('x') as f:
         json.dump(result, f, indent=2)
         f.write('\n')

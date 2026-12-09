@@ -103,14 +103,14 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
          and prefix['target_commit'] == evidence['target_commit'] and ref['report_sha256'] == evidence['source_digests']['audit']
          and all(native[k] == ref[k] for k in ('initial','prefix')) and prefix['business_sha256'] == evidence['source_digests']['business'],
          'native state is not the historical initialization and prefix')
-    exchange, backward = native['exchange'], native['backward']
+    exchange, backward = native['exchanges'][str(selected)], native['backward']
     ex = evidence['example']
     need((exchange['rank'],exchange['step'],exchange['group_ordinal'],exchange['control_group_ordinal']) ==
          (rank,step,selected,selected+1) and exchange['members'] == original['members']
          and exchange['group_calls'] == sum(r['members'] == original['members'] for r in manifest['records'])
          and all(exchange[k+'_identity'][field] == original[k+'_identity'][field]
                  for k in ('input','output') for field in ('raw_sha256','dtype','shape')), 'native EP group or operands differ')
-    fc2 = backward['fc2_wgrad']; events = backward['host_events']; arrivals = events['registrations']
+    fc2 = backward['fc2_wgrads'][ex['layer']]; events = backward['host_events']; arrivals = events['registrations']
     ready = one(events['start_grad_sync'], 'missing or ambiguous native bucket launch')
     need((backward['rank'], backward['iteration'], backward['microbatch'], backward['bucket'], backward['group']) ==
          (rank,step,ex['microbatch'],bucket['bucket'],bucket['group']) and ready['counts_match'] and not ready['first_batch']
@@ -183,14 +183,42 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
                 ready_parameter=ready['registering_parameter'], kernels=nodes, edges=edges, bucket_input_handoff=handoff)
 
 
+def inspect_window(conn, native, evidence, operands, prefix, manifest_bytes):
+    from capture_qwen_bucket_profile import bucket_targets
+
+    targets = bucket_targets(evidence, operands)
+    layers = {}
+    recordings = {}
+    for row, weights in targets:
+        layer = row['example']['layer']
+        try:
+            result = inspect(conn, native, row, weights, prefix, manifest_bytes)
+        except (Missing, sqlite3.Error, KeyError, ValueError, IndexError) as exc:
+            result = dict(status='unknown', reason=str(exc))
+        layers[layer] = result
+        handoff = result.get('bucket_input_handoff', {})
+        if handoff.get('kind') == 'record_wait':
+            key = handoff['record_corr'], handoff['wait_corr']
+            recordings.setdefault(key, []).append(layer)
+    return dict(status='observed' if all(v['status'] == 'observed' for v in layers.values()) else 'unknown',
+                layers=layers, bucket_handoffs=[dict(record_corr=r, wait_corr=w, layers=v)
+                                                for (r, w), v in recordings.items()],
+                scope='One PID, prefix and bucket invocation. A shared record/wait pair counts once. '
+                      'No remote completion, unique last device producer or downstream consumer is inferred.')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('profile','native','bucket-evidence','fc2-operands','prefix','manifest','output'):
+    for name in ('bucket-evidence','fc2-operands'):
+        parser.add_argument('--'+name, type=Path, required=True, action='append')
+    for name in ('profile','native','prefix','manifest','output'):
         parser.add_argument('--'+name, type=Path, required=True)
     opt = parser.parse_args()
     with closing(sqlite3.connect(opt.profile.resolve(strict=True).as_uri()+'?mode=ro',uri=True)) as conn:
         try:
-            report = inspect(conn, *(json.loads(p.read_bytes()) for p in (opt.native,opt.bucket_evidence,opt.fc2_operands,opt.prefix)), opt.manifest.read_bytes())
+            read = lambda p: json.loads(p.read_bytes())
+            report = inspect_window(conn, read(opt.native), list(map(read, opt.bucket_evidence)),
+                                    list(map(read, opt.fc2_operands)), read(opt.prefix), opt.manifest.read_bytes())
         except (Missing, sqlite3.Error, KeyError, ValueError, IndexError) as exc:
             report = dict(status='unknown', reason=str(exc))
     with opt.output.open('x') as out:

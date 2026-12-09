@@ -36,6 +36,26 @@ def arguments(plan, evidence, prefix):
     return [*argv, '--exit-interval', str(step + 1)]
 
 
+def bucket_targets(evidence, operands):
+    targets = list(zip(evidence, operands, strict=True))
+    def identity(row):
+        bucket, = (b for b in row['bucket_evidence'] if b['buffer'] == 'expert' and b['bucket'] == 0)
+        return (row['native_uid'], row['target_commit'], row['case'], row['rank'], row['step'],
+                row['example']['microbatch'], row['source_digests'], bucket['group'], bucket['parameters'])
+    first = identity(evidence[0])
+    layers = set()
+    for row, weights in targets:
+        ordinal, = row['example']['exact_matching_EP_group_ordinals']
+        layer = row['example']['layer']
+        if (identity(row) != first or layer in layers or weights['group_ordinal'] != ordinal
+                or weights['source_sha256'] != row['source_digests'] or not weights['parameters']
+                or any(name.rpartition('.')[0] != layer.split('.', 1)[1] + '.experts.linear_fc2'
+                       for name in weights['parameters'])):
+            raise ValueError('FC2 targets must be distinct layers of the same native backward and bucket')
+        layers.add(layer)
+    return targets
+
+
 def check_state(inputs, fields, expected, actual):
     from megatron.core import parallel_state as ps
     from megatron.core.utils import unwrap_model
@@ -118,11 +138,16 @@ def run_prefix(run, report, iteration):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('native-plan', 'bucket-evidence', 'fc2-operands', 'prefix', 'manifest', 'output-directory'):
+    for name in ('bucket-evidence', 'fc2-operands'):
+        parser.add_argument('--' + name, type=Path, required=True, action='append')
+    for name in ('native-plan', 'prefix', 'manifest', 'output-directory'):
         parser.add_argument('--' + name, type=Path, required=True)
     args = parser.parse_args()
     read = lambda path: json.loads(path.read_bytes())
-    plan, evidence, operands, prefix = map(read, (args.native_plan, args.bucket_evidence, args.fc2_operands, args.prefix))
+    plan, prefix = read(args.native_plan), read(args.prefix)
+    layers = [read(path) for path in args.bucket_evidence]
+    targets = bucket_targets(layers, [read(path) for path in args.fc2_operands])
+    evidence = layers[0]
     raw = args.manifest.read_bytes()
     if hashlib.sha256(raw).hexdigest() != evidence['source_digests']['ep_manifest']:
         raise ValueError('Native EP manifest digest differs')
@@ -173,9 +198,9 @@ def main():
                         yield
                 dispatch = ProcessGroupCalls(torch.distributed, torch.cuda.nvtx.range, torch.cuda.current_stream)
                 report['backward'] = stack.enter_context(observe_native_backward(training, schedules, torch.distributed,
-                    evidence, mark=torch.cuda.nvtx.range, fc2_operands=operands, profile_window=window, dispatch=dispatch))
-                report['exchange'] = stack.enter_context(observe_native_exchange(training, torch.distributed,
-                    evidence, manifest, torch.cuda.nvtx.range, mark_neighbor=True, dispatch=dispatch))
+                    evidence, mark=torch.cuda.nvtx.range, fc2_targets=targets, profile_window=window, dispatch=dispatch))
+                report['exchanges'] = stack.enter_context(observe_native_exchange(training, torch.distributed,
+                    layers, manifest, torch.cuda.nvtx.range, mark_neighbor=True, dispatch=dispatch))
                 ref = prefix['ranks'][str(native.rank)]
                 stack.enter_context(deterministic_prefix(training, step, ref, report))
                 run_prefix(lambda: entry.pretrain(config, entry.train_valid_test_datasets_provider,

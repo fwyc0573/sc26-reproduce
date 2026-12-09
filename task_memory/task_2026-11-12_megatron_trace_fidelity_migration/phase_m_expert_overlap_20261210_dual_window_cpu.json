@@ -1,0 +1,70 @@
+{
+  "scope": "Two-layer collection and reading, CPU only.",
+  "source": {
+    "observe_qwen_ep_exchange": "9744523c2e07aa78af7988daeb9951a81f6de7df6c1b56c32a2a8d93f897a64f",
+    "capture_qwen_bucket_profile": "6ee5aa5dd1644a1f5bac563e625f55dfc49bca69f2643a8934bb7bf7bb25e2dc",
+    "observe_qwen_bucket_backward": "b997d45cd41e00b14cf192d9b8ec033d86c97c988b5851aa62ce359a468715e2",
+    "read_qwen_bucket_profile": "f90e94b0ae410840763f6461775595ec04d0424f1ce2f89fbaf5505193b3b250",
+    "run_qwen_bucket_profile": "7cf52d520e2ee69454828f072eaa809c16e7e561fd0c190e970e9c3f96ec39e7",
+    "probe_qwen_ep_exchange": "25fb766f88271fc340dc73f267883b3191b2f1658759d5d9e4f3f85455ba322d",
+    "probe_qwen_profile_edges": "7b95667558af3e2fe05fa9c89207e2469b620f5ed39b0b2443780c83caf265e3",
+    "probe_qwen_profile_window": "2d9c228267f6983b2ff9f2fbc4968d983f91be2af123f3f8535dc80d6d41b496",
+    "probe_qwen_fc2_wgrad": "8f5955011b8da63db7f65f81dc747ae27cca965c19c7b83430865fa28da1c1c0"
+  },
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "ep": {
+    "318": {
+      "group_calls": 336,
+      "input_sha256": "d3d46c0916718b8a31adccc507ed9f187a502ea2bcec272d9dbe50d0cbd1543c",
+      "output_sha256": "cffddda21177830c417791e778617d3d3c7563b24713d26aac6b4120e9579cc1"
+    },
+    "321": {
+      "group_calls": 336,
+      "input_sha256": "abf9cd64398fafa6e577bf8b4d1030a07b8c17c0b18be055560f5ab6619db6fe",
+      "output_sha256": "b88d612360efd098e0408a08f25b05c676b0e88cdc0092f1fe9dc71a6d96a37d"
+    }
+  },
+  "host": {
+    "registrations": 55,
+    "transports": 1,
+    "labels": [
+      "qwen:ep:0:5:318",
+      "qwen:ep:0:5:319",
+      "qwen:ep:0:5:321",
+      "qwen:ep:0:5:322"
+    ],
+    "te_dispatch_cases": 4,
+    "verified_operand_slots": {
+      "layer5": 16,
+      "layer4": 2
+    },
+    "fixture_gradients_per_layer": 16
+  },
+  "reader": {
+    "scope": "One controlled SQLite connection, not a hardware observation.",
+    "layers": [
+      "0.decoder.layers.5.mlp",
+      "0.decoder.layers.4.mlp"
+    ],
+    "shared_event": [
+      {
+        "record_corr": 5,
+        "wait_corr": 6,
+        "layers": [
+          "0.decoder.layers.5.mlp",
+          "0.decoder.layers.4.mlp"
+        ]
+      }
+    ],
+    "removed_first_wait": {
+      "0.decoder.layers.5.mlp": "unknown",
+      "0.decoder.layers.4.mlp": "observed"
+    },
+    "individual_negative_controls": [
+      16,
+      16
+    ]
+  },
+  "archive": "phase_m_expert_overlap_20261210_dual_window_cpu.tar.gz",
+  "sha256": "ce69b2ae0a8b606ee626fe61f0bd21b008b3bc531116cc34eb4f1ff5246f1264"
+}

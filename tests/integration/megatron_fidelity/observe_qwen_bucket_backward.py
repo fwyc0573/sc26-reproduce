@@ -41,7 +41,7 @@ def observe_ready_hooks(group, parameter_names, sync_range=nullcontext):
 
 
 @contextmanager
-def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_operands=None, profile_window=None, dispatch=None):
+def observe_native_backward(training, schedules, distributed, evidence, *, mark=None, fc2_targets=(), profile_window=None, dispatch=None):
     """Collect host events from the selected backward through the end of its step."""
     if evidence['case'] != 'expert_replicas_overlap':
         raise ValueError('Expected the Qwen expert overlap operand evidence')
@@ -79,12 +79,14 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
         result.update(rank=rank, iteration=step, microbatch=example['microbatch'],
                       buffer=bucket['buffer'], bucket=bucket['bucket'], group=bucket['group'])
         with ExitStack() as observations:
-            fc2 = None
+            gradients = []
             sync_range = nullcontext
             if mark is not None:
                 from observe_qwen_fc2_wgrad import FC2WeightGradient
-                fc2 = observations.enter_context(FC2WeightGradient(model, evidence, fc2_operands, mark).step())
-                result['fc2_wgrad'] = fc2.result
+                gradients = [observations.enter_context(FC2WeightGradient(model, layer, operands, mark).step())
+                             for layer, operands in fc2_targets]
+                result['fc2_wgrads'] = {layer['example']['layer']: gradient.result
+                                       for (layer, _), gradient in zip(fc2_targets, gradients, strict=True)}
 
                 @contextmanager
                 def sync_range():
@@ -122,7 +124,9 @@ def observe_native_backward(training, schedules, distributed, evidence, *, mark=
                     observations.enter_context(profile_window())
                 events = observations.enter_context(observe_ready_hooks(group, dict(zip(members, bucket['parameters'], strict=True)), sync_range))
                 result['host_events'] = events
-                with fc2.selected_backward() if fc2 is not None else nullcontext():
+                with ExitStack() as selected:
+                    for gradient in gradients:
+                        selected.enter_context(gradient.selected_backward())
                     value = backward(*args, **kwargs)
                 result['registrations_at_backward_return'] = len(events['registrations'])
                 result['sync_entries_at_backward_return'] = len(events['start_grad_sync'])
