@@ -1,0 +1,69 @@
+{
+  "job": "exp-1210-073852-367871",
+  "uid": "1a44b41f-b377-4243-8486-2f282af5f48c",
+  "devices": [
+    "NVIDIA H800, GPU-29763cd5-f2a8-69dd-9d91-92da2bcac3c7",
+    "NVIDIA H800, GPU-961e893c-956e-b99f-6f89-ff690a982393",
+    "NVIDIA H800, GPU-a9de4533-0ccf-9bbb-75b2-2115b09e0748",
+    "NVIDIA H800, GPU-844ab425-e303-2a9a-da88-24cde05960ba",
+    "NVIDIA H800, GPU-75909aec-2f3b-a4eb-b703-e49698edfaae",
+    "NVIDIA H800, GPU-8f2ecc64-eb4e-f718-3b1d-63d88e715214",
+    "NVIDIA H800, GPU-715357c6-6867-64e5-98c8-3f3ef690ea11",
+    "NVIDIA H800, GPU-211e3386-c69c-1fdb-de90-c170995bb467"
+  ],
+  "originals": {
+    "ranks/rank0.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank0.json",
+      "bytes": 22450,
+      "sha256": "13443acc95deb5f2789f82f81af7b634bbe70b6bdb44ce61fcd3016d689569e3"
+    },
+    "ranks/rank1.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank1.json",
+      "bytes": 3047,
+      "sha256": "f25b6c19ccb635eeb6b34550b4d5c8c991fab52282b8a09d99224edfa2f9455e"
+    },
+    "ranks/rank2.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank2.json",
+      "bytes": 3047,
+      "sha256": "5ea573070193981f313acc108ceb1a6345e3e13d33cc5587129778d4dd57e8b1"
+    },
+    "ranks/rank3.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank3.json",
+      "bytes": 3047,
+      "sha256": "7075f941619d79399f7841f08a58a04efc2ffd9c103fdbf919ec1d859691e002"
+    },
+    "ranks/rank4.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank4.json",
+      "bytes": 3047,
+      "sha256": "13cb7b2f665e20c8a4a2ae5a040799fd93c33d5c97a4ae112cebc57fe2ced6f3"
+    },
+    "ranks/rank5.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank5.json",
+      "bytes": 3047,
+      "sha256": "0e3e2068c4b3718fc61db351b7416ced22627e7995724918ec54de0783bcba9d"
+    },
+    "ranks/rank6.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank6.json",
+      "bytes": 3047,
+      "sha256": "f1bb7f32614bcff54fefdfa7bafb90ab7ebdc10a1464c0e9a8d42167cd745553"
+    },
+    "ranks/rank7.json": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/ranks/rank7.json",
+      "bytes": 3047,
+      "sha256": "1e60b7ebb88fb2cd1a6f4a2b09c5872920fd5a7cce975d308fc371b28d8f76de"
+    },
+    "capture.log": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/capture.log",
+      "bytes": 118874,
+      "sha256": "c76cef8c9719f15853599f3f1d2fb025b4e22c5bc743dfe6c5d9cc3e71e65a4c"
+    },
+    "bucket.nsys-rep": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/qwen_bucket_profile_20261210ep318321/bucket.nsys-rep",
+      "bytes": 324669,
+      "sha256": "0cbe1cbae4365d8133206a90a5b21020d9c4dd5db27558743bc93f4d54533c4b"
+    }
+  },
+  "execution_completed": true,
+  "profile_present": true,
+  "formal_eligible": false
+}

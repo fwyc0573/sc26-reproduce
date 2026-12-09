@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the original joint device capture and independent layer verdicts. |
 | 2026-12-10 | Bound the dual-layer observation to its original eight-H800 node. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 7. |
 | 2026-12-10 | Checked the formal overlap timing readers and built the six-window native candidate on CPU. |
@@ -197,3 +198,5 @@ Rank 7: `exp-1210-073405-632841` / `b5c82a49-6ff9-4074-a074-5abb29b27c0a`, `gpu-
 Owner, watcher and independent verifier each exited 0; zero container restarts, all 1,881 pins unchanged. `pre_dp_grads` excluded throughout. Three original files matched the production summary; the fourth file (`parallel_ready.json`) was independently hashed and matched the exact qualification serialization. Device UUIDs and four-file accounting are in the linked JSONs. Checked by `bash "$Z/env.bash" "$Z/rankN-strict/verify.py"`, then `python3 -B "$Z/record-unit.py" N terminal`. This is state fidelity, not formal timing.
 
 Ticket 10 — `exp-1210-073852-367871` / `1a44b41f-b377-4243-8486-2f282af5f48c` was observed Running on `gpu-h800-0140.host.platform.shaipower.com`. Fresh accounting: 1+8 GPUs; excluded ['gpu-h800-0235.host.platform.shaipower.com']. One attempt, 15 min / 2 GiB. [Admission](qwen_bucket_profile_20261210ep318321_admission.json).
+
+Ticket 10 — Original `exp-1210-073852-367871` / `1a44b41f-b377-4243-8486-2f282af5f48c` completed the historical prefix on 8 ranks (48 rank-steps); container 59 s, first-Running watchdog 57.3 s, 487,322 bytes. Layer results: 0.decoder.layers.5.mlp: unknown (cannot assign both FC2 slots to one device GEMM), 0.decoder.layers.4.mlp: unknown (cannot assign both FC2 slots to one device GEMM). Unique measured DDP event pairs: 0. [Verified](qwen_bucket_profile_20261210ep318321_verified.json); [checks](qwen_bucket_profile_20261210ep318321_terminal_checks.tar.gz). No last device producer, remote completion, downstream consumer or formal timing inferred.
