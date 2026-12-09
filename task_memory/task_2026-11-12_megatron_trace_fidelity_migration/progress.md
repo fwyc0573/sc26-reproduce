@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
@@ -11321,3 +11322,9 @@ Ticket 10 — Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb3
 Ticket 10 — Rank 2: `exp-1210-050335-672667` / `7e24daaf-1212-4b27-a835-16d561f6c319`, `gpu-h800-0271`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0235. [Admission](phase_m_expert_overlap_20261210_rank2_strict_admission.json).
 
 Rank 3: `exp-1210-050923-571261` / `82d6c728-3cd5-4292-8232-2bdd4d0d9bcd`, `gpu-h800-0157`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0271. [Admission](phase_m_expert_overlap_20261210_rank3_strict_admission.json).
+
+Ticket 10 — Rank 1: `exp-1210-045733-407942` / `7e6889d4-05d0-40b7-838a-29c2d727a3cf`, `gpu-h800-0235`, 327 s, 4 files / 24,180,173 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank1_strict_cloud.json).
+
+Rank 2: `exp-1210-050335-672667` / `7e24daaf-1212-4b27-a835-16d561f6c319`, `gpu-h800-0271`, 318 s, 4 files / 24,173,982 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank2_strict_cloud.json).
+
+Rank 3: `exp-1210-050923-571261` / `82d6c728-3cd5-4292-8232-2bdd4d0d9bcd`, `gpu-h800-0157`, 318 s, 4 files / 24,179,973 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank3_strict_cloud.json).

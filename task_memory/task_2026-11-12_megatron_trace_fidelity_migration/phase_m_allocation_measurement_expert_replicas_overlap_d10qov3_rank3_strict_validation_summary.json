@@ -1,0 +1,96 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "3473375df3371b98a32d7862f0125b3a12604f41ea922f006f42d4b7e56fcb55",
+  "case": "expert_replicas_overlap",
+  "rank": 3,
+  "unit": "strict",
+  "marker": "d10qov3",
+  "owner": {
+    "name": "exp-1210-050923-571261",
+    "uid": "82d6c728-3cd5-4292-8232-2bdd4d0d9bcd",
+    "replica": "exp-1210-050923-571261-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operands_20261210qov3.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict/capture/samples",
+        "--case",
+        "expert_replicas_overlap",
+        "--rank",
+        "3",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict/capture/strict.log",
+          "sha256": "3a22e813f2070c42082f4c2a46c3738614b8722dfc969c1ff8885676a83d17f5",
+          "bytes": 6900
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict/capture/samples/business.json",
+          "sha256": "33791540441ccebe56c32bc2efea61a9d06c87f38549dd557a39365d4b1f8c6c",
+          "bytes": 1928322
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict/capture/samples/audit/rank3.json",
+          "sha256": "06735e968d914caf96555905b06faa9e5d6ededd24c77f74ccb49863c80149da",
+          "bytes": 12556859
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 3,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "33791540441ccebe56c32bc2efea61a9d06c87f38549dd557a39365d4b1f8c6c"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict_business.json",
+    "sha256": "02dba8997cfbdad4c1b11e42bc76ddc1f6ef12c36687c92abc5afc10eceffc16"
+  },
+  "report_sha256": "02dba8997cfbdad4c1b11e42bc76ddc1f6ef12c36687c92abc5afc10eceffc16",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict_observations.jsonl",
+  "journal_prefix_sha256": "eae1027aaddc3f49d0513d56adac1a3e71898801da484573802b0f05e9cd700c",
+  "summary_sha256": "eeef4274c3016e4a21d7568a0a773d9f461db72db7d95a5ad773c9e4c2fbb8dc"
+}

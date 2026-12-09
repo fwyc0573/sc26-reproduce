@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
@@ -126,3 +127,5 @@ Verified actual Expert overlap strict admission and node isolation for 1. rank 1
 Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. rank 5 [evidence](../phase_m_expert_overlap_20261210_rank5_strict_cloud.json).
 
 Verified actual Expert overlap strict admission and node isolation for 2, 3. rank 2 [evidence](../phase_m_expert_overlap_20261210_rank2_strict_admission.json); rank 3 [evidence](../phase_m_expert_overlap_20261210_rank3_strict_admission.json).
+
+Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. rank 1 [evidence](../phase_m_expert_overlap_20261210_rank1_strict_cloud.json); rank 2 [evidence](../phase_m_expert_overlap_20261210_rank2_strict_cloud.json); rank 3 [evidence](../phase_m_expert_overlap_20261210_rank3_strict_cloud.json).
