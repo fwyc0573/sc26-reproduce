@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 6. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 4. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 4. |
 | 2026-12-10 | Verified two FC2 branches inside one CPU backward and one shared trace fixture. |
@@ -11343,3 +11344,5 @@ CPU checks passed for a shared backward: 318/319 and 321/322, two real Gloo exch
 Ticket 10 — Rank 4: `exp-1210-072138-555926` / `6e1fe349-c550-4daa-8ca3-a68788acafd5`, `gpu-h800-0235`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank4_strict_admission.json).
 
 Ticket 10 — Rank 4: `exp-1210-072138-555926` / `6e1fe349-c550-4daa-8ca3-a68788acafd5`, `gpu-h800-0235`, 323 s, 4 files / 24,261,369 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank4_strict_cloud.json).
+
+Ticket 10 — Rank 6: `exp-1210-072806-591163` / `21ef31f3-d45e-43f3-a45f-4df2556b8c70`, `gpu-h800-0271`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0235. [Admission](phase_m_expert_overlap_20261210_rank6_strict_admission.json).

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 6. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 4. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 4. |
 | 2026-12-10 | Verified two FC2 branches inside one CPU backward and one shared trace fixture. |
@@ -141,3 +142,5 @@ CPU checks passed for a shared backward: 318/319 and 321/322, two real Gloo exch
 Verified actual Expert overlap strict admission and node isolation for 4. rank 4 [evidence](../phase_m_expert_overlap_20261210_rank4_strict_admission.json).
 
 Verified actual Expert overlap strict terminal release, state and cloud outputs for 4. rank 4 [evidence](../phase_m_expert_overlap_20261210_rank4_strict_cloud.json).
+
+Verified actual Expert overlap strict admission and node isolation for 6. rank 6 [evidence](../phase_m_expert_overlap_20261210_rank6_strict_admission.json).
