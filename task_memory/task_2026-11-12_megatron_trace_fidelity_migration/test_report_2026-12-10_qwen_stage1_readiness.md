@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Closed the two Stage 1 rep0 diagnostics; retained the Expert rank 1 failure and verified the formal input gaps. |
 | 2026-12-10 | Compared the released tensor_parallel rank 6 with matched native host and GPU ordinals. |
 | 2026-12-10 | Compared the released expert_replicas rank 5 with matched native host and GPU ordinals. |
 | 2026-12-10 | Verified TP rank 6 strict and its separate rep0 admission. |
@@ -114,3 +115,45 @@ Median of corresponding replay on−off differences: 238.849034 ms; on_nvtx−nv
 CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/profiles.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/tp-r6-rep0 6` and `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/host-after-release.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/tp-r6-rep0 6` (Python 3.12.13, one systemd scope per reader, 30 GiB / 60 s). Host reader also reproduced every one of the 40 prior Expert rank-one replay wall times, both paired differences and all four mode medians exactly. The native reference receipt checks and both independently rehashed original host/profile sources refer to the indicated UIDs.
 
 [host samples](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_host_times.json.gz), [GPU samples and frozen-count comparison](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_profile_comparisons.json.gz), [terminal proof](phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0_verified.json)
+
+## Stage 1 numerical milestone and formal simulation inputs
+
+Ticket 09 Stage 1: 16/16 GPU phase/total medians met 5% across both measured ranks and modes. Expert rank 5 exceeded 5% on backward ordinals 6 and 9 in both modes (4/80 comparisons); TP rank 6 had no exceedance (0/80). Expert rank 1 backward still failed at 6.561% / 6.184% (`nvtx` / `on_nvtx`, all-ten error of medians). D1 stops at 2/2. No third repair, replacement, or extra four-mode diagnostic. The two native references each have 30 measured distributed step maxima. The formal reader refused both diagnostic plans; no simulated step is available.
+
+Every cell below is **error of the two medians / median of the paired per-ordinal percentage errors**, in percent. The denominator in each comparison is the same-rank native measurement. The low group uses native total GPU activity sum minus union below 1 ms; the remaining group retains all other ordinals. The partition does not measure peer waiting.
+
+| Case | Rank | Mode | Backward: all 10 | Low ordinals | Low group | Remaining | Ordinals >5% |
+| --- | ---: | --- | ---: | --- | ---: | ---: | --- |
+| expert_replicas | 5 | nvtx | 2.919 / 2.993 | 12 | 0.036 / 0.036 | 3.036 / 3.515 | 6,9 |
+| expert_replicas | 5 | on_nvtx | 3.233 / 3.374 | 12 | 0.227 / 0.227 | 3.394 / 3.969 | 6,9 |
+| expert_replicas | 1 | nvtx | 6.561 / 6.064 | 11 | 0.634 / 0.634 | 7.521 / 7.041 | 6,7,8,9,13,14 |
+| expert_replicas | 1 | on_nvtx | 6.184 / 5.920 | 11 | 0.293 / 0.293 | 7.145 / 7.082 | 6,8,9,13,14 |
+| tensor_parallel | 6 | nvtx | 0.539 / 0.303 | 5,10,11,13,14 | 0.064 / 0.182 | 0.693 / 0.797 | none |
+| tensor_parallel | 6 | on_nvtx | 0.376 / 0.360 | 5,10,11,13,14 | 0.123 / 0.197 | 0.438 / 0.556 | none |
+| tensor_parallel | 1 | nvtx | 1.824 / 1.698 | 11,13,14 | 0.614 / 0.614 | 2.716 / 1.768 | 5,7,8 |
+| tensor_parallel | 1 | on_nvtx | 1.841 / 1.671 | 11,13,14 | 0.641 / 0.641 | 2.768 / 1.820 | 5,7,8 |
+
+| Case and rank | Replay / native host mode | All 10 | Low group | Remaining |
+| --- | --- | ---: | ---: | ---: |
+| expert_replicas 5 | on / off | 5.522 / 5.894 | 4.177 / 4.177 | 6.969 / 5.949 |
+| expert_replicas 5 | off / off | 12.790 / 12.900 | 20.427 / 20.427 | 11.944 / 12.192 |
+| expert_replicas 5 | nvtx / nvtx | 16.350 / 16.341 | 33.668 / 33.668 | 14.941 / 14.330 |
+| expert_replicas 5 | on_nvtx / nvtx | 5.209 / 4.070 | 22.945 / 22.945 | 3.879 / 3.292 |
+| tensor_parallel 6 | on / off | 11.989 / 10.579 | 14.023 / 10.047 | 10.768 / 11.112 |
+| tensor_parallel 6 | off / off | 17.221 / 16.518 | 16.467 / 16.610 | 17.466 / 15.898 |
+| tensor_parallel 6 | nvtx / nvtx | 16.132 / 18.236 | 16.845 / 16.815 | 26.745 / 26.570 |
+| tensor_parallel 6 | on_nvtx / nvtx | 1.211 / 2.737 | 2.066 / 2.712 | 14.637 / 14.880 |
+
+[GPU intervals, groups and sources](phase_m_qwen_20261210_stage1_overlap_comparison.json.gz); [formal input inventory](phase_m_qwen_20261210_stage1_formal_inputs.json); [AGY prompt, final response, status, host groups and local readers](phase_m_qwen_20261210_stage1_review.tar.gz). AGY (Gemini 4 Carbon Medium, 1,800 s allowed, exit 0) reviewed the original UIDs, bound files, both statistics and the two-round escalation. We independently checked all eight source digests and the diagnostic and formal readers. Accepted: complete the diagnostic reports, stop further Ticket 09 single-rank quartets, inspect the original Expert rep0 pipeline timing on CPU. Corrections: include ordinal 7 (failed in `nvtx` only); the observed host differences do not identify their cause. A stopped diagnostic cannot be reused or replaced, but is not itself a failed formal matrix slot. Paired error statistics supplement the existing acceptance rules; the review cannot change them.
+
+Production `unit_contract` requires a registered elapsed bound for each rank/unit; first refusal in both cases: `rank0/strict`. `MatrixRelease` independently refuses the diagnostic plan schema. Among verified standalone measurements in this consolidation record matching the checked executable/capture sources, qualification and arguments, only Expert ranks 1,5 and TP ranks 1,6 have strict/rep0; neither case has rep1/rep2. This inventory does not make a claim about every historical trace. A released complete matrix is required for the existing `predict` and sealed `formal` comparison with the 30 native maxima; no prediction was synthesized.
+
+Commands: `bash "$F/overlap-after-profiles.bash" "$F/expert-r5-rep0"` and likewise for `tp-r6-rep0`; `python3 "$F/milestone-stage1.py"`; `PYTHONPATH="$Q/tests/integration/megatron_fidelity" /data/ycfeng/envs/megatron-core020-cu130/bin/python -B "$F/formal-inputs.py"`. F is `/data/ycfeng/tmp/d10clk2-readiness/qwen-stage1`, Q is the `phase-m-qwen-stage1-current` worktree. Per-rank union and activity sum were checked against every published paired phase sample. Result: diagnostic comparison PASS with the listed threshold failures; formal readiness BLOCKED.
+
+## Same-run pipeline boundary check requested by the milestone reviewer
+
+On the current Expert native rep0, all six failing rank-one backward ordinals across the two modes (6, 7, 8, 9, 13, 14) and the low-overlap control (11) were examined at ranks 1 and 5. All 126 matched pipeline kernels had zero intersection with local explicit-command compute, including backward. The 14 single-operation receives that began before the paired sender entered NCCL led that host call by 53.104313–71.828093 ms. None overlapped local explicit compute, even over the full receive kernel. This rules out direct temporal overlap with this pipeline communicator in these samples. It does not establish no waiting, rule out other communicators or indirect scheduling, or explain away the rank-one failure. [Original UID, selected ranges, directions, host/device timestamps, individual intervals, checks and commands](phase_m_qwen_expert_replicas_20261210_pipeline_boundaries.tar.gz).
+
+The host pairing used the same two-rank communicator, the recorded member and peer IDs, byte count and per-direction posting order. Member IDs 0/1 and the two GPU UUIDs came from the native initialization and original worker inventory. All 112 direction/ordinal pairs had matching sizes; the filtered annotations agreed with the full SQLite file for every send and receive on those threads/windows. All 126 launch groups (28 single-operation, 98 multiple-operation) matched exactly one GPU kernel through the process and CUDA correlation ID. Explicit compute sums and unions, total and backward, matched the earlier native reader to the nanosecond for both ranks and seven ordinals. No time is assigned to an individual transfer in a mixed group. The check establishes a temporal exclusion, not a measured device stall or a new numerical pass.
+
+From `$F/expert-peer`: `systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s python3 -B export.py`; `bash run-compute.bash 1` and `bash run-compute.bash 5`; `systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s python3 -B pipeline.py`; `python3 -B intersections.py > intersections.json`. The archive retains the exact Nsight time filters and source profile digest. CLI/export Python 3.10.6; the native compute reader used the matched Python 3.12.13 environment. No GPU or network capture.

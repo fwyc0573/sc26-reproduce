@@ -1,0 +1,252 @@
+{
+  "expert_replicas": {
+    "native_uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+    "reference": {
+      "marker": "20261209d1prefix1native",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_plan_20261209d1prefix1native.json",
+      "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_submission_20261209d1prefix1native.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_business_20261209d1prefix1native.json",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_timing_verified_20261209d1prefix1native.json"
+    },
+    "available_native_step_maxima": 30,
+    "scope": "Standalone verified plans in this consolidation record with matching replay executable, CMD and capture observer, release identity, qualification and training arguments. Corresponding traces are diagnostic only, and not selected by the formal matrix.",
+    "runtime_sha256": {
+      "tests/integration/megatron_fidelity/target_qwen_fake_work.py": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+      "megatron/profiler/cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb"
+    },
+    "units": {
+      "strict": {
+        "present": [
+          1,
+          5
+        ],
+        "absent": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      "rep0": {
+        "present": [
+          1,
+          5
+        ],
+        "absent": [
+          0,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      "rep1": {
+        "present": [],
+        "absent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "rep2": {
+        "present": [],
+        "absent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "originals": [
+      {
+        "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+        "plan": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0_plan.json",
+        "plan_sha256": "ea309bcc3a0ef77294cd8eeecffd84b9d942e3c24874e629a0ccd93b06b1a12d",
+        "verified": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0_verified.json",
+        "verified_sha256": "065cc50d8113a89b0d420370fad1f8721f966adfca638f7af5655e7e866694c5",
+        "rank": 1,
+        "unit": "rep0",
+        "event_on_trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+          "sha256": "19d128afb21f32ca0ab0658e2e9470a11031b5958758bf0ebf9aa00fe6934e14",
+          "bytes": 1115161
+        }
+      },
+      {
+        "uid": "8ee81a81-333c-4af3-ae2c-363a13d5ec89",
+        "plan": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict_plan.json",
+        "plan_sha256": "344d6230f8f370eea61d98b2203e1f05fbdd82d0d8a4da8ed386788d692d2ec7",
+        "verified": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_strict_verified.json",
+        "verified_sha256": "27d1443e7709aa6e45a260b88c019b72d9021006d58217ea819ea9401d816c73",
+        "rank": 1,
+        "unit": "strict"
+      },
+      {
+        "uid": "d911d2fb-4e65-429d-87bc-6ffbaa988e8d",
+        "plan": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_plan.json",
+        "plan_sha256": "578b1223ec504f41f9e8f7e62cab8e4289f71d0a7c34d279db7e873eae18ee02",
+        "verified": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_verified.json",
+        "verified_sha256": "92e06258b92a725580f0a78942d9199ea8616d6eb246917d4ca29e44de7aa9ab",
+        "rank": 5,
+        "unit": "rep0",
+        "event_on_trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0/capture/repetition0_rank5_on/samples/rank5.txt",
+          "sha256": "daf0d948ed45f9093bdb932d6d1ac2bdd31e5773e69a64614d7229020486df76",
+          "bytes": 1198952
+        }
+      },
+      {
+        "uid": "14a9a077-3a52-4cb9-82bb-345a1ffdf567",
+        "plan": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_plan.json",
+        "plan_sha256": "66c4583383cdce6f51fed06ced260c85e825ba185f69a92d379679412719077e",
+        "verified": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_verified.json",
+        "verified_sha256": "981618dbdc29a4ba6238c76994e42a37ce21bcab3eead5277b95363c69acafe1",
+        "rank": 5,
+        "unit": "strict"
+      }
+    ],
+    "formal_bound_refusal": "expert_replicas rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+    "formal_measurement_refusal": "Replay requires a released-unit matrix",
+    "analysis": "predict with the complete released matrix; then formal comparison on the sealed predictions",
+    "simulated_step_ms": null
+  },
+  "tensor_parallel": {
+    "native_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+    "reference": {
+      "marker": "20261209d1prefix1native",
+      "plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_plan_20261209d1prefix1native.json",
+      "submission": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_submission_20261209d1prefix1native.json",
+      "business": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_business_20261209d1prefix1native.json",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_native_timing_verified_20261209d1prefix1native.json"
+    },
+    "available_native_step_maxima": 30,
+    "scope": "Standalone verified plans in this consolidation record with matching replay executable, CMD and capture observer, release identity, qualification and training arguments. Corresponding traces are diagnostic only, and not selected by the formal matrix.",
+    "runtime_sha256": {
+      "tests/integration/megatron_fidelity/target_qwen_fake_work.py": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+      "megatron/profiler/cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb"
+    },
+    "units": {
+      "strict": {
+        "present": [
+          1,
+          6
+        ],
+        "absent": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "rep0": {
+        "present": [
+          1,
+          6
+        ],
+        "absent": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "rep1": {
+        "present": [],
+        "absent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "rep2": {
+        "present": [],
+        "absent": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "originals": [
+      {
+        "uid": "822c3a41-ef6b-4ad4-8375-2bea7985e828",
+        "plan": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0_plan.json",
+        "plan_sha256": "a7b9430ae22a7a47675b039fc90fdc56d1a57df85e1061cecd851f0bbde840f9",
+        "verified": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0_verified.json",
+        "verified_sha256": "62233de4220efe0996a88f2e6dcb2532052c6c278df36853bec235bc520705f3",
+        "rank": 1,
+        "unit": "rep0",
+        "event_on_trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+          "sha256": "3c1741a6d80add8f26887c86c305f70f2ced8cea73f3f54ac0adb7c9efa2166c",
+          "bytes": 2609971
+        }
+      },
+      {
+        "uid": "33431001-1251-4091-b542-9ac5a3e0a6ee",
+        "plan": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict_plan.json",
+        "plan_sha256": "d029c989884374aa5c819910c38c9f2c0502fa583365447d5ee47c6616bbd6f8",
+        "verified": "phase_m_allocation_measurement_tensor_parallel_20261209d1prefix1_rank1_strict_verified.json",
+        "verified_sha256": "d4de26e848dfe633fef7084948b14fcd3e256e3af93766a597fbf13d2754625b",
+        "rank": 1,
+        "unit": "strict"
+      },
+      {
+        "uid": "7471dcca-f626-4123-a71d-e2a80da79b9c",
+        "plan": "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0_plan.json",
+        "plan_sha256": "355a7b82c57354c2d3af1f64620bc692e57aa24d2fc98a60d4757083c967a872",
+        "verified": "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0_verified.json",
+        "verified_sha256": "4e53127d16b881d603dba0c99e4504779f8c1ff58243b519fd1e500ba5dccc23",
+        "rank": 6,
+        "unit": "rep0",
+        "event_on_trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0/capture/repetition0_rank6_on/samples/rank6.txt",
+          "sha256": "5655d9ed706c2221111f381d97948361909a92deee3ec24dc648c6707460fdbc",
+          "bytes": 2716592
+        }
+      },
+      {
+        "uid": "943bf2ed-b411-41d4-b3fa-6aecd8873a65",
+        "plan": "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_plan.json",
+        "plan_sha256": "01b5d26c4398250f0cb4c4becb1b8efc09f79ed266f4b864a701ee060b09efa3",
+        "verified": "phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_strict_verified.json",
+        "verified_sha256": "128840ff84072a95884dd8b8efabf379d019b9166d2685047b8d6c6731352b50",
+        "rank": 6,
+        "unit": "strict"
+      }
+    ],
+    "formal_bound_refusal": "tensor_parallel rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+    "formal_measurement_refusal": "Replay requires a released-unit matrix",
+    "analysis": "predict with the complete released matrix; then formal comparison on the sealed predictions",
+    "simulated_step_ms": null
+  }
+}
