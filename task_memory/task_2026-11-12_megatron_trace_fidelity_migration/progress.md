@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Deferred the EP318 single-target GPU proposal after scope review. |
 | 2026-12-10 | Released the three remaining two-bucket strict proposals against the verified rank-five cost. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 2, 3. |
@@ -11331,3 +11332,5 @@ Rank 2: `exp-1210-050335-672667` / `7e24daaf-1212-4b27-a835-16d561f6c319`, `gpu-
 Rank 3: `exp-1210-050923-571261` / `82d6c728-3cd5-4292-8232-2bdd4d0d9bcd`, `gpu-h800-0157`, 318 s, 4 files / 24,179,973 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank3_strict_cloud.json).
 
 Ticket 10 — Rank 5 used 345.859 s from first observed Running (349 s container), with 24,245,458 B both sampled and retained. The limits were 1,800 s and 67,108,864 B. Under the standing comparable-budget decision, select the original rank 4, 6 and 7 plans at those same individual caps, one H800 and one attempt each (90 GPU-min total). All first-batch owners and verifiers exited zero. Serialize the next actual admissions until each node is bound. The reference is a spending comparison, not a bound on completion time. [Exact selection](phase_m_expert_overlap_20261210_two_bucket_release.json).
+
+Ticket 10 — Kept the single-target eight-H800 EP318 proposal unregistered. Two real FC2 inputs, EP318 and EP321, belong to the same native bucket and backward. A single shared-window capture can distinguish their local device ordering without paying for two prefixes. Offline tests must distinguish shared events from separate recordings. No new device result or allocation. [Reviewed decision](qwen_bucket_profile_20261210ep318_decision.json).

@@ -1,0 +1,76 @@
+{
+  "decision": "defer_single_target_no_registration",
+  "canonical_plan_sha256": "a6e727c30d5515430407900eec74e6b66401eac241d7168279b0e4e817960476",
+  "matrix_sha256": "1036c13ca142d949f657dd2710905ff36d35ff725b4fb9c4a5b6857f233192cb",
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "reviewer": "AGY Gemini 4 Carbon Medium",
+  "review_timeout_seconds": 1800,
+  "review_exit": 0,
+  "archive": "qwen_bucket_profile_20261210ep318_review.tar.gz",
+  "archive_sha256": "66cb1c3521612c0fd04293a5bb1fa5be14ae0d403b09b4efc254596ea8465961",
+  "review_sha256": "e4e53bf3a6dc1e37f101bd23a79b6851bab60bfc82e599d8108eb2f6b6ed7a71",
+  "rank5_uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+  "reason": "Even after rank-five release the single-target collector cannot distinguish both known FC2 inputs to the same 55-parameter bucket in the same run. Prioritize the dual-layer observer on CPU before proposing one new eight-rank acquisition.",
+  "inputs": {
+    "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+    "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+    "case": "expert_replicas_overlap",
+    "rank": 0,
+    "step": 5,
+    "microbatch": 7,
+    "layer": "0.decoder.layers.5.mlp",
+    "selected_group_ordinal": 318,
+    "control_group_ordinal": 319,
+    "inputs": {
+      "native-plan": {
+        "path": "target_qwen_expert_replicas_overlap_native_inputs_20261210qov3_plan.json",
+        "bytes": 321816,
+        "sha256": "50adbb1e7d817265f4d8f7123a2cfad56faec5be93972f5f74fd48f55d979fb9"
+      },
+      "prefix": {
+        "path": "phase_m_expert_overlap_20261210_window_inputs/prefix.json",
+        "bytes": 7283,
+        "sha256": "7e17d2122e767f4cfa88acda49c0d97db9fd601aec60e6315570ee1d80fd1b1e"
+      },
+      "manifest": {
+        "path": "phase_m_expert_overlap_20261210_window_inputs/manifest.json",
+        "bytes": 390604,
+        "sha256": "7497090deb13c81b86d9cd36faa43777161832ba67ca107bbc9ea85ce64d2270"
+      },
+      "bucket-evidence": {
+        "path": "phase_m_expert_overlap_20261210_window_inputs/layer5-bucket-evidence.json",
+        "sha256": "1e75e0a007cf5b11661df48820fc7656789c87a26af7cab49f058f332567d68f",
+        "bytes": 4809
+      },
+      "fc2-operands": {
+        "path": "phase_m_expert_overlap_20261210_window_inputs/layer5-fc2-operands.json",
+        "sha256": "d75ef691833d0a56316208c85606662d0ccfeec8729a9681af2ccc9fd94b3aa1",
+        "bytes": 6882
+      }
+    },
+    "formal_eligible": false
+  },
+  "proposed_only": {
+    "max_running_minutes": 15,
+    "max_gpu_minutes": 120,
+    "max_cpu_core_minutes": 960,
+    "max_storage_bytes": 2147483648,
+    "replacement": false
+  },
+  "registered": false,
+  "job_created": false,
+  "executor_checks": {
+    "unchanged_strict_pins": 1881,
+    "observer_paths_not_in_strict_manifest": [
+      "observe_qwen_bucket_backward.py",
+      "observe_qwen_ep_exchange.py",
+      "observe_qwen_fc2_wgrad.py",
+      "capture_qwen_bucket_profile.py",
+      "read_qwen_bucket_profile.py",
+      "run_qwen_bucket_profile.py"
+    ],
+    "cli_scope": "Historical text in native-cli.json and proposal overstates this invocation: native-cli.py called parse_args, not validate_args.",
+    "source_scope": "NCCL synchronous EP return and async coalesced DDP event are backend expectations, subject to actual trace. Neither exchange sequence nor host registration identifies the last device producer or downstream consumer."
+  },
+  "acceptance": "Bind both gradient sets to their distinct exchanges, one shared native PID, backward and bucket dispatch, validate controls on CPU, then separately price the genuinely new measurement. Old EP321 attempt remains spent."
+}

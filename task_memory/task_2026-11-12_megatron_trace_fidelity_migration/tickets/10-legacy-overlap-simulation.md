@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Deferred the EP318 single-target GPU proposal after scope review. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 2, 3. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
@@ -129,3 +130,5 @@ Verified actual Expert overlap strict terminal release, state and cloud outputs 
 Verified actual Expert overlap strict admission and node isolation for 2, 3. rank 2 [evidence](../phase_m_expert_overlap_20261210_rank2_strict_admission.json); rank 3 [evidence](../phase_m_expert_overlap_20261210_rank3_strict_admission.json).
 
 Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. rank 1 [evidence](../phase_m_expert_overlap_20261210_rank1_strict_cloud.json); rank 2 [evidence](../phase_m_expert_overlap_20261210_rank2_strict_cloud.json); rank 3 [evidence](../phase_m_expert_overlap_20261210_rank3_strict_cloud.json).
+
+Kept the single-target eight-H800 EP318 proposal unregistered. Two real FC2 inputs, EP318 and EP321, belong to the same native bucket and backward. A single shared-window capture can distinguish their local device ordering without paying for two prefixes. Offline tests must distinguish shared events from separate recordings. No new device result or allocation. [Reviewed decision](../qwen_bucket_profile_20261210ep318_decision.json).
