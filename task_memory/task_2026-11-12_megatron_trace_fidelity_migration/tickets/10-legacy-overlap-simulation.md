@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 4. |
 | 2026-12-10 | Verified two FC2 branches inside one CPU backward and one shared trace fixture. |
 | 2026-12-10 | Deferred the EP318 single-target GPU proposal after scope review. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 1, 2, 3. |
@@ -135,3 +136,5 @@ Verified actual Expert overlap strict terminal release, state and cloud outputs 
 Kept the single-target eight-H800 EP318 proposal unregistered. Two real FC2 inputs, EP318 and EP321, belong to the same native bucket and backward. A single shared-window capture can distinguish their local device ordering without paying for two prefixes. Offline tests must distinguish shared events from separate recordings. No new device result or allocation. [Reviewed decision](../qwen_bucket_profile_20261210ep318_decision.json).
 
 CPU checks passed for a shared backward: 318/319 and 321/322, two real Gloo exchanges using the retained native operands, 55 DDP registrations and one reduction. Both TE gradient stores were active together; four immediate/deferred and grouped/split combinations produced 16 correct fixture gradients per layer. Native operand comparisons cover 16 layer-five slots and the two selected layer-four slots. One PID and SQLite window with a common DDP recording counted it once. Removing only the earlier layer’s wait left that layer unknown, while the other stayed observed. Neither result is H800 timing. [Evidence](../phase_m_expert_overlap_20261210_dual_window_cpu.json).
+
+Verified actual Expert overlap strict admission and node isolation for 4. rank 4 [evidence](../phase_m_expert_overlap_20261210_rank4_strict_admission.json).

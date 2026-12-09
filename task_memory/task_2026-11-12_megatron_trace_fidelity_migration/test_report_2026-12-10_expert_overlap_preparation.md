@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 4. |
 | 2026-12-10 | Verified two FC2 branches inside one CPU backward and one shared trace fixture. |
 | 2026-12-10 | Deferred the EP318 single-target GPU proposal after scope review. |
 | 2026-12-10 | Released the three remaining two-bucket strict proposals against the verified rank-five cost. |
@@ -146,3 +147,9 @@ Rank 5 used 345.859 s from first observed Running (349 s container), with 24,245
 Kept the single-target eight-H800 EP318 proposal unregistered. Two real FC2 inputs, EP318 and EP321, belong to the same native bucket and backward. A single shared-window capture can distinguish their local device ordering without paying for two prefixes. Offline tests must distinguish shared events from separate recordings. No new device result or allocation. Checked AGY (1,800 s, exit 0), the collector, CPU decoder and the current strict source manifest. Six observer paths are absent from the 1,881 strict pins. The older report’s native `validate_args` claim is not evidence from this run; `native-cli.py` checked only `parse_args` and the CLI. The two proposed spending ceilings are not fused or transferable. [Reviewed decision](qwen_bucket_profile_20261210ep318_decision.json).
 
 CPU checks passed for a shared backward: 318/319 and 321/322, two real Gloo exchanges using the retained native operands, 55 DDP registrations and one reduction. Both TE gradient stores were active together; four immediate/deferred and grouped/split combinations produced 16 correct fixture gradients per layer. Native operand comparisons cover 16 layer-five slots and the two selected layer-four slots. One PID and SQLite window with a common DDP recording counted it once. Removing only the earlier layer’s wait left that layer unknown, while the other stayed observed. Neither result is H800 timing. Commands: `bash "$Z/dual-window/host.bash" ep` (two Gloo processes) and `ddp`; `bash "$Z/dual-window/probe.bash" "$Z/dual-window/two-layers.py"`; `probe_qwen_fc2_wgrad.py --bucket-evidence <layer5> --bucket-evidence <layer4> --fc2-operands <layer5> --fc2-operands <layer4> --collective "$Z/layer5-window/collective318.pt" --collective "$Z/current-fc2/qwen-collective321.pt" --output <new-path>`. Python 3.12.13, Torch 2.11.0+cu130, TE 2.20.2, `CUDA_VISIBLE_DEVICES` empty. The first Gloo probe stopped before transport because the imported `layers` module shadowed the fixture input; the corrected import passed on both processes. No GPU submission in this check. [Evidence](phase_m_expert_overlap_20261210_dual_window_cpu.json).
+
+## Verified actual Expert overlap strict admission and node isolation for 4
+
+Rank 4: `exp-1210-072138-555926` / `6e1fe349-c550-4daa-8ca3-a68788acafd5`, `gpu-h800-0235`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank4_strict_admission.json).
+
+The actual personal SDK owner and independent watcher agree on the UID, H800/codesign, CPU and byte-equivalent memory, both mounts and exclusions. Running is an admission result only.
