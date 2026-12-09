@@ -1,0 +1,1493 @@
+{
+  "reader": "phase_m_qwen_tensor_parallel_20261209_rank1_fake_backward_reader.py",
+  "reader_sha256": "9dead177b5dfb4ea6a4645c97b4f5f05ea21b0f8fcae910e51a8efc87eda7dfe",
+  "comparison_sha256": "7a014c2ea1e66168e3e1497cda636c6dea543ff4f05c4f1f595b681f4fd98416",
+  "definition": "Overlapping activity is the sum of individual GPU activity durations minus the duration of their union. Difference in union = difference in sums + native overlap - replay overlap. Counts by activity type are not kernel signature equality. Scope: explicit backward compute of rank 1, repetition 0 only.",
+  "modes": [
+    {
+      "mode": "on_nvtx",
+      "summary": {
+        "native_overlap_min_ms": 3.812463000000001,
+        "native_overlap_max_ms": 7.271275000000003,
+        "replay_overlap_max_ms": 0.0,
+        "positive_backward_step_range_ms": [
+          1.4302990000000015,
+          2.3364270000000005
+        ],
+        "maximum_abs_dp_compute_delta_ms": 0.003777999999999948,
+        "negative_summed_activity_steps": 10,
+        "count_equal_steps": 10,
+        "outside_5pct_steps": 10
+      },
+      "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "replay_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "native_profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "replay_profile_sha256": "8e35e883aa1d97965bf2e1bf7901e284e28a7935b0b9bb8b9dcbfb97be1a2928",
+      "samples": [
+        {
+          "ordinal": 5,
+          "delta_backward_step_ms": 1.4302990000000015,
+          "delta_sum_ms": -2.3821639999999995,
+          "native_sum_minus_union_ms": 3.812463000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": -0.0027800000000000047,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 26.464513,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 29.720312,
+                "active_ms": 25.907849,
+                "activities": {
+                  "kernel": 10256,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.556664,
+                "active_ms": 0.556664,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.892032,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 27.338148,
+                "active_ms": 27.338148,
+                "activities": {
+                  "kernel": 10256,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553884,
+                "active_ms": 0.553884,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 5,
+            "actual_ms": 26.464513,
+            "predicted_ms": 27.892032,
+            "absolute_error_ms": 1.4275190000000002,
+            "relative_error": 0.053940875465949445,
+            "relative_error_percent": 5.394087546594944,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 6,
+          "delta_backward_step_ms": 1.7798049999999996,
+          "delta_sum_ms": -3.823474000000001,
+          "native_sum_minus_union_ms": 5.603279000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.001379000000000019,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.628844,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.678912,
+                "active_ms": 25.075633,
+                "activities": {
+                  "kernel": 10136,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553211,
+                "active_ms": 0.553211,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.410028,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.855438,
+                "active_ms": 26.855438,
+                "activities": {
+                  "kernel": 10136,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.55459,
+                "active_ms": 0.55459,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 6,
+            "actual_ms": 25.628844,
+            "predicted_ms": 27.410028,
+            "absolute_error_ms": 1.7811839999999997,
+            "relative_error": 0.06949919395506093,
+            "relative_error_percent": 6.949919395506093,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 7,
+          "delta_backward_step_ms": 1.6832670000000007,
+          "delta_sum_ms": -3.360043000000001,
+          "native_sum_minus_union_ms": 5.043310000000002,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0027199999999999447,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.967112,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.459163,
+                "active_ms": 25.415853,
+                "activities": {
+                  "kernel": 10192,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.551259,
+                "active_ms": 0.551259,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.653099,
+            "group_ms_sum_minus_union": -3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 27.09912,
+                "active_ms": 27.09912,
+                "activities": {
+                  "kernel": 10192,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553979,
+                "active_ms": 0.553979,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 7,
+            "actual_ms": 25.967112,
+            "predicted_ms": 27.653099,
+            "absolute_error_ms": 1.6859870000000008,
+            "relative_error": 0.06492778249656722,
+            "relative_error_percent": 6.492778249656722,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 8,
+          "delta_backward_step_ms": 2.025126,
+          "delta_sum_ms": -4.338905999999998,
+          "native_sum_minus_union_ms": 6.364031999999998,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0007019999999999804,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.993631,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.805953,
+                "active_ms": 24.441921,
+                "activities": {
+                  "kernel": 10028,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.55171,
+                "active_ms": 0.55171,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.019459,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.467047,
+                "active_ms": 26.467047,
+                "activities": {
+                  "kernel": 10028,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552412,
+                "active_ms": 0.552412,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 8,
+            "actual_ms": 24.993631,
+            "predicted_ms": 27.019459,
+            "absolute_error_ms": 2.0258280000000006,
+            "relative_error": 0.08105376925825626,
+            "relative_error_percent": 8.105376925825626,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 9,
+          "delta_backward_step_ms": 2.066410000000001,
+          "delta_sum_ms": -4.276342,
+          "native_sum_minus_union_ms": 6.342752000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.003777999999999948,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.064178,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.856537,
+                "active_ms": 24.513785,
+                "activities": {
+                  "kernel": 10072,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.550393,
+                "active_ms": 0.550393,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.134366,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.580195,
+                "active_ms": 26.580195,
+                "activities": {
+                  "kernel": 10072,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.554171,
+                "active_ms": 0.554171,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 9,
+            "actual_ms": 25.064178,
+            "predicted_ms": 27.134366,
+            "absolute_error_ms": 2.0701880000000017,
+            "relative_error": 0.08259548747220044,
+            "relative_error_percent": 8.259548747220045,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 10,
+          "delta_backward_step_ms": 2.3313960000000016,
+          "delta_sum_ms": -4.832660000000001,
+          "native_sum_minus_union_ms": 7.164056000000002,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0004149999999999432,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.229057,
+            "group_ms_sum_minus_union": -3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.838014,
+                "active_ms": 24.673958,
+                "activities": {
+                  "kernel": 10180,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.555099,
+                "active_ms": 0.555099,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.560868,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 27.005354,
+                "active_ms": 27.005354,
+                "activities": {
+                  "kernel": 10180,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.555514,
+                "active_ms": 0.555514,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 10,
+            "actual_ms": 25.229057,
+            "predicted_ms": 27.560868,
+            "absolute_error_ms": 2.3318109999999983,
+            "relative_error": 0.0924256106758171,
+            "relative_error_percent": 9.24256106758171,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 11,
+          "delta_backward_step_ms": 1.9082350000000012,
+          "delta_sum_ms": -3.948207,
+          "native_sum_minus_union_ms": 5.856442000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0020520000000000538,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.290487,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.59487,
+                "active_ms": 24.738428,
+                "activities": {
+                  "kernel": 10068,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552059,
+                "active_ms": 0.552059,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.200774,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.646663,
+                "active_ms": 26.646663,
+                "activities": {
+                  "kernel": 10068,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.554111,
+                "active_ms": 0.554111,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 11,
+            "actual_ms": 25.290487,
+            "predicted_ms": 27.200774,
+            "absolute_error_ms": 1.9102870000000003,
+            "relative_error": 0.07553381633180889,
+            "relative_error_percent": 7.553381633180889,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 12,
+          "delta_backward_step_ms": 2.3211340000000007,
+          "delta_sum_ms": -4.670491999999999,
+          "native_sum_minus_union_ms": 6.991626,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.003170000000000006,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.060627,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.499426,
+                "active_ms": 24.5078,
+                "activities": {
+                  "kernel": 10104,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552827,
+                "active_ms": 0.552827,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.384931,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.828934,
+                "active_ms": 26.828934,
+                "activities": {
+                  "kernel": 10104,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.555997,
+                "active_ms": 0.555997,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 12,
+            "actual_ms": 25.060627,
+            "predicted_ms": 27.384931,
+            "absolute_error_ms": 2.3243040000000015,
+            "relative_error": 0.09274724052195507,
+            "relative_error_percent": 9.274724052195507,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 13,
+          "delta_backward_step_ms": 2.0992040000000003,
+          "delta_sum_ms": -4.560775999999997,
+          "native_sum_minus_union_ms": 6.659979999999997,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.003743000000000052,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.61012,
+            "group_ms_sum_minus_union": 3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.719478,
+                "active_ms": 24.059498,
+                "activities": {
+                  "kernel": 9940,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.550622,
+                "active_ms": 0.550622,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 26.713067,
+            "group_ms_sum_minus_union": 3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.158702,
+                "active_ms": 26.158702,
+                "activities": {
+                  "kernel": 9940,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.554365,
+                "active_ms": 0.554365,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 13,
+            "actual_ms": 24.61012,
+            "predicted_ms": 26.713067,
+            "absolute_error_ms": 2.1029470000000003,
+            "relative_error": 0.08545049760017426,
+            "relative_error_percent": 8.545049760017426,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 14,
+          "delta_backward_step_ms": 2.3364270000000005,
+          "delta_sum_ms": -4.934848000000002,
+          "native_sum_minus_union_ms": 7.271275000000003,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": -0.001979000000000064,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.873004,
+            "group_ms_sum_minus_union": -3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.589469,
+                "active_ms": 24.318194,
+                "activities": {
+                  "kernel": 10060,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.55481,
+                "active_ms": 0.55481,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.207452,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.654621,
+                "active_ms": 26.654621,
+                "activities": {
+                  "kernel": 10060,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552831,
+                "active_ms": 0.552831,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 14,
+            "actual_ms": 24.873004,
+            "predicted_ms": 27.207452,
+            "absolute_error_ms": 2.3344479999999983,
+            "relative_error": 0.09385468679215418,
+            "relative_error_percent": 9.385468679215418,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        }
+      ]
+    },
+    {
+      "mode": "nvtx",
+      "summary": {
+        "native_overlap_min_ms": 3.812463000000001,
+        "native_overlap_max_ms": 7.271275000000003,
+        "replay_overlap_max_ms": 0.0,
+        "positive_backward_step_range_ms": [
+          1.4377890000000022,
+          2.329537000000002
+        ],
+        "maximum_abs_dp_compute_delta_ms": 0.004800999999999944,
+        "negative_summed_activity_steps": 10,
+        "count_equal_steps": 10,
+        "outside_5pct_steps": 10
+      },
+      "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "replay_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "native_profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "replay_profile_sha256": "fe03d96e6b1d97e74fbd685f448a1f6b2a1c1abc6c41c4a341fdcb7565d8451c",
+      "samples": [
+        {
+          "ordinal": 5,
+          "delta_backward_step_ms": 1.4377890000000022,
+          "delta_sum_ms": -2.374673999999999,
+          "native_sum_minus_union_ms": 3.812463000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": -0.00402900000000006,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 26.464513,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 29.720312,
+                "active_ms": 25.907849,
+                "activities": {
+                  "kernel": 10256,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.556664,
+                "active_ms": 0.556664,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.898273,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 27.345638,
+                "active_ms": 27.345638,
+                "activities": {
+                  "kernel": 10256,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552635,
+                "active_ms": 0.552635,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 5,
+            "actual_ms": 26.464513,
+            "predicted_ms": 27.898273,
+            "absolute_error_ms": 1.4337599999999995,
+            "relative_error": 0.05417670070104821,
+            "relative_error_percent": 5.417670070104821,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 6,
+          "delta_backward_step_ms": 1.8128010000000003,
+          "delta_sum_ms": -3.7904780000000002,
+          "native_sum_minus_union_ms": 5.603279000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 3.500000000000725e-05,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.628844,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.678912,
+                "active_ms": 25.075633,
+                "activities": {
+                  "kernel": 10136,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553211,
+                "active_ms": 0.553211,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.44168,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.888434,
+                "active_ms": 26.888434,
+                "activities": {
+                  "kernel": 10136,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553246,
+                "active_ms": 0.553246,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 6,
+            "actual_ms": 25.628844,
+            "predicted_ms": 27.44168,
+            "absolute_error_ms": 1.8128360000000008,
+            "relative_error": 0.07073420869080169,
+            "relative_error_percent": 7.073420869080168,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 7,
+          "delta_backward_step_ms": 1.7135800000000003,
+          "delta_sum_ms": -3.3297300000000014,
+          "native_sum_minus_union_ms": 5.043310000000002,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0031369999999999454,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.967112,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.459163,
+                "active_ms": 25.415853,
+                "activities": {
+                  "kernel": 10192,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.551259,
+                "active_ms": 0.551259,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.683829,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 27.129433,
+                "active_ms": 27.129433,
+                "activities": {
+                  "kernel": 10192,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.554396,
+                "active_ms": 0.554396,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 7,
+            "actual_ms": 25.967112,
+            "predicted_ms": 27.683829,
+            "absolute_error_ms": 1.7167169999999992,
+            "relative_error": 0.06611120250877338,
+            "relative_error_percent": 6.611120250877338,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 8,
+          "delta_backward_step_ms": 2.033023,
+          "delta_sum_ms": -4.331008999999998,
+          "native_sum_minus_union_ms": 6.364031999999998,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0014089999999999936,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.993631,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.805953,
+                "active_ms": 24.441921,
+                "activities": {
+                  "kernel": 10028,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.55171,
+                "active_ms": 0.55171,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.028063,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.474944,
+                "active_ms": 26.474944,
+                "activities": {
+                  "kernel": 10028,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553119,
+                "active_ms": 0.553119,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 8,
+            "actual_ms": 24.993631,
+            "predicted_ms": 27.028063,
+            "absolute_error_ms": 2.034431999999999,
+            "relative_error": 0.08139801695880038,
+            "relative_error_percent": 8.139801695880038,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 9,
+          "delta_backward_step_ms": 2.0640300000000025,
+          "delta_sum_ms": -4.278721999999998,
+          "native_sum_minus_union_ms": 6.342752000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.004800999999999944,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.064178,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.856537,
+                "active_ms": 24.513785,
+                "activities": {
+                  "kernel": 10072,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.550393,
+                "active_ms": 0.550393,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.133009,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.577815,
+                "active_ms": 26.577815,
+                "activities": {
+                  "kernel": 10072,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.555194,
+                "active_ms": 0.555194,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 9,
+            "actual_ms": 25.064178,
+            "predicted_ms": 27.133009,
+            "absolute_error_ms": 2.068831000000003,
+            "relative_error": 0.08254134645867912,
+            "relative_error_percent": 8.254134645867913,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 10,
+          "delta_backward_step_ms": 2.307130000000001,
+          "delta_sum_ms": -4.856926000000001,
+          "native_sum_minus_union_ms": 7.164056000000002,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": -0.00022200000000005549,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.229057,
+            "group_ms_sum_minus_union": -3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.838014,
+                "active_ms": 24.673958,
+                "activities": {
+                  "kernel": 10180,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.555099,
+                "active_ms": 0.555099,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.535965,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.981088,
+                "active_ms": 26.981088,
+                "activities": {
+                  "kernel": 10180,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.554877,
+                "active_ms": 0.554877,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 10,
+            "actual_ms": 25.229057,
+            "predicted_ms": 27.535965,
+            "absolute_error_ms": 2.306908,
+            "relative_error": 0.09143853454372075,
+            "relative_error_percent": 9.143853454372074,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 11,
+          "delta_backward_step_ms": 1.9141520000000014,
+          "delta_sum_ms": -3.94229,
+          "native_sum_minus_union_ms": 5.856442000000001,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.000260000000000038,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.290487,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.59487,
+                "active_ms": 24.738428,
+                "activities": {
+                  "kernel": 10068,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552059,
+                "active_ms": 0.552059,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.204899,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.65258,
+                "active_ms": 26.65258,
+                "activities": {
+                  "kernel": 10068,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552319,
+                "active_ms": 0.552319,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 11,
+            "actual_ms": 25.290487,
+            "predicted_ms": 27.204899,
+            "absolute_error_ms": 1.9144120000000022,
+            "relative_error": 0.07569692113876661,
+            "relative_error_percent": 7.569692113876661,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 12,
+          "delta_backward_step_ms": 2.316047000000001,
+          "delta_sum_ms": -4.675578999999999,
+          "native_sum_minus_union_ms": 6.991626,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0002260000000000595,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 25.060627,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.499426,
+                "active_ms": 24.5078,
+                "activities": {
+                  "kernel": 10104,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552827,
+                "active_ms": 0.552827,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.3769,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.823847,
+                "active_ms": 26.823847,
+                "activities": {
+                  "kernel": 10104,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553053,
+                "active_ms": 0.553053,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 12,
+            "actual_ms": 25.060627,
+            "predicted_ms": 27.3769,
+            "absolute_error_ms": 2.316272999999999,
+            "relative_error": 0.09242677767000797,
+            "relative_error_percent": 9.242677767000798,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 13,
+          "delta_backward_step_ms": 2.089504999999999,
+          "delta_sum_ms": -4.570474999999998,
+          "native_sum_minus_union_ms": 6.659979999999997,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": 0.0025920000000000387,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.61012,
+            "group_ms_sum_minus_union": 3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 30.719478,
+                "active_ms": 24.059498,
+                "activities": {
+                  "kernel": 9940,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.550622,
+                "active_ms": 0.550622,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 26.702217,
+            "group_ms_sum_minus_union": 0.0,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.149003,
+                "active_ms": 26.149003,
+                "activities": {
+                  "kernel": 9940,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.553214,
+                "active_ms": 0.553214,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 13,
+            "actual_ms": 24.61012,
+            "predicted_ms": 26.702217,
+            "absolute_error_ms": 2.0920970000000025,
+            "relative_error": 0.08500962205791775,
+            "relative_error_percent": 8.500962205791774,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        },
+        {
+          "ordinal": 14,
+          "delta_backward_step_ms": 2.329537000000002,
+          "delta_sum_ms": -4.941738000000001,
+          "native_sum_minus_union_ms": 7.271275000000003,
+          "replay_sum_minus_union_ms": 0.0,
+          "delta_dp_allreduce_compute_ms": -0.0018540000000000223,
+          "activity_counts_equal": true,
+          "native": {
+            "active_ms": 24.873004,
+            "group_ms_sum_minus_union": -3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 31.589469,
+                "active_ms": 24.318194,
+                "activities": {
+                  "kernel": 10060,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.55481,
+                "active_ms": 0.55481,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "replay": {
+            "active_ms": 27.200687,
+            "group_ms_sum_minus_union": 3.552713678800501e-15,
+            "operators": {
+              "backward_step": {
+                "summed_activity_ms": 26.647731,
+                "active_ms": 26.647731,
+                "activities": {
+                  "kernel": 10060,
+                  "memcpy": 8,
+                  "memset": 48
+                },
+                "commands": 8
+              },
+              "dp_allreduce": {
+                "summed_activity_ms": 0.552956,
+                "active_ms": 0.552956,
+                "activities": {
+                  "kernel": 15,
+                  "memcpy": 34,
+                  "memset": 2
+                },
+                "commands": 1
+              }
+            }
+          },
+          "backward_error": {
+            "ordinal": 14,
+            "actual_ms": 24.873004,
+            "predicted_ms": 27.200687,
+            "absolute_error_ms": 2.327682999999997,
+            "relative_error": 0.09358270516902568,
+            "relative_error_percent": 9.358270516902568,
+            "limit": 0.05,
+            "within_tolerance": false,
+            "verdict": "FAIL"
+          }
+        }
+      ]
+    }
+  ],
+  "formal_accuracy_passed": false
+}

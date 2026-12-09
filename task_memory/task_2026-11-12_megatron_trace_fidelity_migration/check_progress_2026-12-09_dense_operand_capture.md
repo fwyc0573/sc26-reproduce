@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Resolved the TP rank-one backward time differences into per-operation activity sums and unions. |
 | 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
 | 2026-12-09 | TP rank 1 rep0 四种模式、14 份原件及两份 profile 已核验。 |
 | 2026-12-09 | expert_replicas rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
@@ -54,7 +55,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert 单 rank 时间对照完成；Dense 本次 Stopped；TP rank 1 的输入、SDK 和锁内准入通过，原作业已成功，三份原件和全部 15 步验证通过。 |
+| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
