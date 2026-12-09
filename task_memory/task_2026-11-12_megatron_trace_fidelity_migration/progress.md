@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound the dual-layer observation to its original eight-H800 node. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 7. |
 | 2026-12-10 | Checked the formal overlap timing readers and built the six-window native candidate on CPU. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. |
@@ -11361,3 +11362,5 @@ Ticket 10 — Rank 6: `exp-1210-072806-591163` / `21ef31f3-d45e-43f3-a45f-4df255
 Ticket 10: the active worktrees have no released native off/NVTX reference for Expert overlap. The production readers rejected the missing native reference, the unpriced per-unit contract and the diagnostic strict plan as a formal matrix. Current replay repetitions: 0/24. The CPU-built native timing candidate has the exact qualified training arguments, 5 warmup and 10 measured steps, with three off and three NVTX windows. It expects 48 rank reports, 480 measured rank-steps and 2,520 rank-local bucket records across all 15 steps and six windows; these are expectations, not measurements. The six-step dual-layer observation does not supply the formal reference. This candidate has no budget or worker. [Reader results and exact candidate](phase_m_expert_overlap_20261210_formal_inputs.json).
 
 Ticket 10 — Rank 7: `exp-1210-073405-632841` / `b5c82a49-6ff9-4074-a074-5abb29b27c0a`, `gpu-h800-0235`, 314 s, 4 files / 24,245,676 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank7_strict_cloud.json).
+
+Ticket 10 — `exp-1210-073852-367871` / `1a44b41f-b377-4243-8486-2f282af5f48c` was observed Running on `gpu-h800-0140.host.platform.shaipower.com`. Fresh accounting: 1+8 GPUs; excluded ['gpu-h800-0235.host.platform.shaipower.com']. One attempt, 15 min / 2 GiB. [Admission](qwen_bucket_profile_20261210ep318321_admission.json).
