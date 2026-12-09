@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Checked the formal overlap timing readers and built the six-window native candidate on CPU. |
 | 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 7. |
 | 2026-12-10 | Reviewed and fixed the source and release bindings for one joint EP318/321 observation. |
@@ -184,3 +185,5 @@ The actual personal SDK owner and independent watcher agree on the UID, H800/cod
 Rank 6: `exp-1210-072806-591163` / `21ef31f3-d45e-43f3-a45f-4df2556b8c70`, `gpu-h800-0271`, 329 s, 4 files / 24,238,243 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank6_strict_cloud.json).
 
 Owner, watcher and independent verifier each exited 0; zero container restarts, all 1,881 pins unchanged. `pre_dp_grads` excluded throughout. Three original files matched the production summary; the fourth file (`parallel_ready.json`) was independently hashed and matched the exact qualification serialization. Device UUIDs and four-file accounting are in the linked JSONs. Checked by `bash "$Z/env.bash" "$Z/rankN-strict/verify.py"`, then `python3 -B "$Z/record-unit.py" N terminal`. This is state fidelity, not formal timing.
+
+Ticket 10: the active worktrees have no released native off/NVTX reference for Expert overlap. The production readers rejected the missing native reference, the unpriced per-unit contract and the diagnostic strict plan as a formal matrix. Current replay repetitions: 0/24. The CPU-built native timing candidate has the exact qualified training arguments, 5 warmup and 10 measured steps, with three off and three NVTX windows. It expects 48 rank reports, 480 measured rank-steps and 2,520 rank-local bucket records across all 15 steps and six windows; these are expectations, not measurements. The six-step dual-layer observation does not supply the formal reference. This candidate has no budget or worker. [Reader results and exact candidate](phase_m_expert_overlap_20261210_formal_inputs.json). Commands: `bash "$Z/env.bash" "$Z/formal-frontier.py"` and `bash "$Z/env.bash" "$Z/native-reference-candidate.py"` with the existing StepMind host environment (Python 3.10). Both exit 0. The Native reader refused both the registered marker and the current operand marker; strict MatrixRelease refused the diagnostic format. The candidate rebuilt with 1,881 pinned sources. No formal bound, residual policy or timing result was introduced.

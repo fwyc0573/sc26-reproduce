@@ -1,0 +1,101 @@
+{
+  "scope": "Read-only production reader calls. State, physical observation and formal numerical acceptance have separate inputs. No submission or registration.",
+  "case": "expert_replicas_overlap",
+  "strict_marker": "d10qov3",
+  "operand_marker": "20261210qov3",
+  "dual_device_marker": "20261210ep318321",
+  "native_references_located": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration": [],
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration": []
+  },
+  "native_case_registered_marker": "20261121b3formal",
+  "four_production_reader_refusals": {
+    "bounds": "expert_replicas_overlap rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)",
+    "registered_native": "expert_replicas_overlap: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_plan_20261121b3formal.json",
+    "operand_marker_native": "expert_replicas_overlap: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_plan_20261210qov3.json",
+    "diagnostic_as_matrix": "Replay requires a released-unit matrix"
+  },
+  "current_diagnostic_timing_slots": {
+    "rep0": [],
+    "rep1": [],
+    "rep2": []
+  },
+  "formal_required_timed_rank_units": 24,
+  "expected_native_protocol": [
+    {
+      "mode": "off",
+      "repetition": 0,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    },
+    {
+      "mode": "off",
+      "repetition": 1,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    },
+    {
+      "mode": "off",
+      "repetition": 2,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    },
+    {
+      "mode": "nvtx",
+      "repetition": 0,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    },
+    {
+      "mode": "nvtx",
+      "repetition": 1,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    },
+    {
+      "mode": "nvtx",
+      "repetition": 2,
+      "ranks": 8,
+      "record_overlap_events": true,
+      "deterministic_backward": true
+    }
+  ],
+  "formal_windows": {
+    "warmup": 5,
+    "measured": 10,
+    "repetitions": 3
+  },
+  "missing_residual_policies": [
+    "native",
+    "fake"
+  ],
+  "simulated_step_ms": null,
+  "candidate": {
+    "marker": "20261210qovref1",
+    "matrix_file_sha256": "bba29678bd9ce26d78abf52391707399155b59a4910e1b55fa4ccf0c3c9252eb",
+    "canonical_plan_sha256": "e075a8bcff0c00499e1861ea5dee3f921604f7dd1b1a4fdef07960a4379059a4",
+    "workload_source_count": 1881,
+    "registered": false,
+    "submitted": false,
+    "expected_windows": 6,
+    "expected_rank_reports": 48,
+    "expected_rank_steps": 720,
+    "expected_measured_rank_steps": 480,
+    "expected_rank_local_bucket_events_per_window": 420,
+    "expected_rank_local_bucket_events_total": 2520,
+    "scope": "Expected per-rank event records, not distinct global collectives or measured times."
+  },
+  "comparison_only": {
+    "case": "expert_replicas",
+    "original": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+    "container_seconds": 2009.0,
+    "cloud_bytes": 4538011285,
+    "scope": "The other six-window case lacks the overlap event hook and does not bound the new runtime or storage."
+  },
+  "test_archive": "phase_m_expert_overlap_20261210_formal_inputs.tar.gz"
+}
