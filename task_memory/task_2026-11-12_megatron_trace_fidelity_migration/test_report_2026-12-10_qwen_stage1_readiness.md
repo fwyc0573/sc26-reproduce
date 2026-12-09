@@ -1,0 +1,44 @@
+# Ticket 09: Stage 1 Qwen CPU readiness and diagnostic selection
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-10 | Reproduced the source refusal, verified the new evidence and selected separate diagnostic candidates using the matched native repetitions. |
+
+The native references and the measured D1 profiler are unchanged. On the Dense execution checkout both Qwen rank 5 strict preparations refused the stale CPU evidence: `Dense CPU readiness: source inventory or digest differs from current checkout or target`. The observed shared registry digest differed. In a separate checkout at `902754b`, both standard Qwen cases now name the new CPU receipt; the archive reader checks its actual SHA-256. No capture, replay arithmetic, native source or gate changed.
+
+| Check and passing condition | Observation |
+| --- | --- |
+| Shared CPU: every node and probe passes on the source used for preparation | PASS: 110/110 tests, 7/7 probes, 1,726 pins; no refrozen or unobserved shared sources. |
+| Gloo and parallel metadata: all expected boundaries match and patch restoration succeeds | PASS: 40 native/replay boundaries including 8 mapping and 12 linear boundaries; 16 metadata cases, 88 native calls, 80 captured. |
+| Published readiness and plan reconstruction | PASS: 1,710 inventory entries, SHA `0c4defb51fa70bb0d0971bae6ea00df2b9411deec57cb9be218111dc0123b1a3`. Both rank 5 plans rebuilt exactly. A local assertion initially assumed the digest consumer was absent from the inventory. In both receipts it is a static dependency outside the three measured source sets. Only that consumer was refrozen, with zero unobserved files. |
+| Native operands: original business and rank audit digests, 15 ordinals and initial snapshot metadata match the released qualification | PASS for Expert rank 5 and TP ranks 5 and 6. Historical full-content verification was reused. This check reread the small original files and statted the snapshots; it did not hash the snapshots again. |
+
+[Rank 5 plans, inputs, qualification UIDs and current native ordinals](phase_m_qwen_20261210_stage1_preparation.json). [Selected strict plans, original container costs, output vacancy and rank 4 stops](phase_m_qwen_20261210_stage1_selection.json). `strict` here means a single-GPU state replay. The planner never designates these units as formal measurements.
+
+| Selected case/rank | Rep 0, native compute sum minus union | Same-rank historical strict container / retained bytes |
+| --- | --- | --- |
+| Expert 5 | Median 3.791825 ms; only ordinal 12 below 1 ms. Select for comparison with pipeline partner rank 1, not for low overlap. | 647 s / 24,231,310 B |
+| TP 6 | Median 0.9038495 ms; ordinals 5, 10, 11, 13 and 14 below 1 ms. TP rank 5 had zero such steps across all three repetitions. | 612 s / 43,316,073 B |
+
+AGY decision review: Gemini 4 Carbon Medium, read-only plan mode, 1,800 s timeout, exit 0. Inputs and full result are `$F/decision.{prompt,log,exit}`. Independently verified the selected ordinals from both native compute inventories, both case UIDs, the insufficient rank-5 comparator on TP, and the old rank-4 stop records. Adopt the two distinct selections and parallel preparation of the independent Ticket 10 Expert overlap case. The original paired TP observation is a kernel running before the partner host call, not a measured wait duration. Numerical acceptance cannot be attributed to a peer from this evidence. The old 20-minute cap was exhausted on both neighboring rank-4 strict attempts; historical elapsed values are not new upper bounds. No attempt replacement, new strict registration or rep0 submission at this checkpoint. Rep0 requires its own successful strict release, frozen prediction and separate cost/admission.
+
+**Commands and environment.** Local CPU, Python 3.12.13 (`$PY`), PyTorch 2.11.0+cu130, CUDA hidden for fixtures. `$Q=/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-stage1-current`, `$C=${Q%/*}/trace-fidelity-cp2-consolidation`, `$D=tests/integration/megatron_fidelity`, `$R=task_memory/task_2026-11-12_megatron_trace_fidelity_migration`, `$F=/data/ycfeng/tmp/d10clk2-readiness/qwen-stage1`, `$T=/data/ycfeng/tmp/megatron-target-685fb8b`, `$PY=/data/ycfeng/envs/megatron-core020-cu130/bin/python`. The two refused CLI commands are in [the preceding report](test_report_2026-12-10_dense_overlap_admission.md). The following are the invoked probe/verification entrypoints (fresh directories required for reproduction). The actual shared test/probe argument vectors and hashes are embedded in the published readiness. `publish.py` and `verify_plans.py` publish exclusively.
+
+```bash
+cd "$Q"
+export CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$Q/$D:$T:$Q" TMPDIR=/data/ycfeng/tmp
+"$PY" -B "$D/dense_cpu_readiness.py" --case dense --output-directory "$F/shared"
+"$PY" -B "$D/probe_target_qwen_parallel_replay.py" --target-source "$T" --output-directory "$F/gloo" --report "$F/gloo.json"
+"$PY" -B "$D/probe_target_parallel_metadata.py" --target-source "$T" --output-directory "$F/meta" --report "$F/meta.json"
+"$PY" -B "$F/publish.py"
+A=${Q%/*}/phase-m-qwen-operand-provenance/$R
+"$PY" -B "$D/prepare_phase_m_allocation_measurement.py" --case expert_replicas --marker d10s1e --rank 5 --unit strict --qualification-report "$A/target_qwen_expert_operands_20261208archive1.json" --prerequisite-records "$C/$R" --task "$C/$R"
+for rank in 5 6; do "$PY" -B "$D/prepare_phase_m_allocation_measurement.py" --case tensor_parallel --marker d10s1t --rank "$rank" --unit strict --qualification-report "$A/target_qwen_tp_operands_20261208archive1.json" --prerequisite-records "$C/$R" --task "$C/$R"; done
+for unit in expert-r5 tp-r5 tp-r6; do "$PY" -B "$F/$unit/replay-inputs.py"; done
+"$PY" -B "$F/verify_plans.py"
+"$PY" -B "$F/selection.py"
+```
+
+D1 remains at the two-repair stop. Expert rank 1 backward remains above 5% (6.184% and 6.561%). No simulated step, formal elapsed bounds, fake residual policy, or new hardware accuracy result was produced.

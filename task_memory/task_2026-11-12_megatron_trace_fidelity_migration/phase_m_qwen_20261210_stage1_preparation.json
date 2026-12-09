@@ -1,0 +1,215 @@
+{
+  "at": "2026-12-09T18:59:24.929407+00:00",
+  "readiness": "target_qwen_timing_replay_cpu_20261210s1.json",
+  "sha256": "0c4defb51fa70bb0d0971bae6ea00df2b9411deec57cb9be218111dc0123b1a3",
+  "shared_tests": 110,
+  "shared_probes": 7,
+  "shared_sources": 1726,
+  "inventory": 1710,
+  "actual_gloo_boundaries": 40,
+  "metadata_native": 88,
+  "metadata_captured": 80,
+  "cases": {
+    "expert_replicas": {
+      "rank": 5,
+      "unit": "strict",
+      "plan_sha256": "0b581272c7db454fb60d289a30a1a87be9fd705bb12c14ad748db7bcc73192fd",
+      "source_count": 1842,
+      "cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+      "native_reference_uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa",
+      "native_compute_sha256": "3c2b606e19f34735640badfdd934a7dba98dd67eb27014b8ea44510d32bedfef",
+      "stage1_ordinals_below_one_ms_by_rank_and_rep": {
+        "4": [
+          [
+            6,
+            9,
+            13,
+            14
+          ],
+          [],
+          [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        ],
+        "5": [
+          [
+            12
+          ],
+          [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          []
+        ],
+        "6": [
+          [
+            8,
+            9,
+            13
+          ],
+          [],
+          []
+        ],
+        "7": [
+          [
+            11,
+            14
+          ],
+          [
+            5,
+            6,
+            14
+          ],
+          [
+            5,
+            6,
+            11
+          ]
+        ]
+      },
+      "inputs": {
+        "uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+        "case": "expert_replicas",
+        "rank": 5,
+        "configuration_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+        "configuration_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+        "training_arguments_matched": true,
+        "qualifier_code_sha256": {
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "1a8e3439bd77dea9f2c88675d331b95d2912d0d7f8df6b20a3076131cf6ed7b9",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+        },
+        "fresh_inputs": true,
+        "cloud": {
+          "native_sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+          "rank_audit_sha256": "f86db6dbdfbeb606750953ade38fe570acc2d54d286022671ec69aa06c5d771c",
+          "snapshot": {
+            "rank": 5,
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank5.pt",
+            "bytes": 1398175139,
+            "mtime_ns": 1794926600308708420,
+            "sha256": "b08816115155c53ec87be4cacc4a01985b1888cf47d61c0581d87c88e49a232f",
+            "model_optimizer_rng_scheduler_exact": true
+          },
+          "steps": 15
+        },
+        "gpu_execution": false
+      },
+      "readiness_drift": {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-stage1-current/tests/integration/megatron_fidelity/qwen_operand_archive.py"
+        ],
+        "unobserved": []
+      },
+      "old_registry_sha256": "06f77fb5ca4b2f83f7f3fc0347f32f5dd7cb41b730c191df0c0f5f3ed40e1617",
+      "current_registry_sha256": "9cd3c5b216dcdc3428781a85695d11fe6bea9cae77c92a8bab4d925bdec02a6d",
+      "registered": false,
+      "submitted": false,
+      "formal_accuracy": false
+    },
+    "tensor_parallel": {
+      "rank": 5,
+      "unit": "strict",
+      "plan_sha256": "1074e51ee14f1942c0a667432ed5d918f89d44f903780483177618812ce78620",
+      "source_count": 1841,
+      "cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "native_reference_uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+      "native_compute_sha256": "fc76e9feaeb67c4248349e39db72a5a2aaba9c3528cf73fd3c8f71d949ca56c8",
+      "stage1_ordinals_below_one_ms_by_rank_and_rep": {
+        "4": [
+          [
+            8
+          ],
+          [],
+          []
+        ],
+        "5": [
+          [],
+          [],
+          []
+        ],
+        "6": [
+          [
+            5,
+            10,
+            11,
+            13,
+            14
+          ],
+          [
+            7
+          ],
+          [
+            11,
+            13,
+            14
+          ]
+        ],
+        "7": [
+          [],
+          [
+            9
+          ],
+          []
+        ]
+      },
+      "inputs": {
+        "uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+        "case": "tensor_parallel",
+        "rank": 5,
+        "configuration_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-native-mp-analysis/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_configs_cpu_1115gk.json",
+        "configuration_sha256": "b59560ef5fca1c840aae78e3b6a309a5b4ecaec83a46b2333cbc251cda20163d",
+        "training_arguments_matched": true,
+        "qualifier_code_sha256": {
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_qwen_operands.py": "1a8e3439bd77dea9f2c88675d331b95d2912d0d7f8df6b20a3076131cf6ed7b9",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/qualify_target_dense_operands.py": "e9c2984215d473ea0913cd7acac79ef41a8ca68b0bde902e890b1b49ef727b8e",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/dense_reduction_replay.py": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/tests/integration/megatron_fidelity/parallel_collective_replay.py": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39"
+        },
+        "fresh_inputs": true,
+        "cloud": {
+          "native_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+          "rank_audit_sha256": "0fac04e548f651dea0a9c868acffbfc47f4d8485e4657c3401d90207af5c1478",
+          "snapshot": {
+            "rank": 5,
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank5.pt",
+            "bytes": 699823523,
+            "mtime_ns": 1795003309997083864,
+            "sha256": "359cb2e6087e037bd0e688222108f3fdbebf6c864a8396bdd6ffddc49b06bb06",
+            "model_optimizer_rng_scheduler_exact": true
+          },
+          "steps": 15
+        },
+        "gpu_execution": false
+      },
+      "readiness_drift": {
+        "refrozen": [
+          "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-stage1-current/tests/integration/megatron_fidelity/qwen_operand_archive.py"
+        ],
+        "unobserved": []
+      },
+      "old_registry_sha256": "06f77fb5ca4b2f83f7f3fc0347f32f5dd7cb41b730c191df0c0f5f3ed40e1617",
+      "current_registry_sha256": "9cd3c5b216dcdc3428781a85695d11fe6bea9cae77c92a8bab4d925bdec02a6d",
+      "registered": false,
+      "submitted": false,
+      "formal_accuracy": false
+    }
+  }
+}

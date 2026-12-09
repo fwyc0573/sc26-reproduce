@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
@@ -256,3 +257,5 @@ The three original TP profile SHA-256s match terminal inventory. All 240 measure
 Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows, 24 reports, 360 total / 240 measured rank-steps; distributed medians 691.681769, 683.301354, 704.088699 ms. Three NVTX windows and terminal reference still required. On TP ordinal 11, the rank 1/5 early receive intervals had zero intersection with explicit compute on either GPU, including over the full associated kernels. No current replay measurement or formal accuracy verdict. [Measurements and commands](../test_report_2026-12-10_d1_native_peer_and_expert.md).
 
 Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [Measured medians, ordinals, and remaining limits](../test_report_2026-12-10_d1_native_peer_and_expert.md).
+
+Ticket 09: current-source shared CPU evidence passed 110 tests and seven probes. Both rank-5 strict plans and the selected TP rank-6 strict plan rebuilt with the released 15-step inputs. For Stage 1 diagnostics use Expert rank 5 for its rank-1 partner and TP rank 6 for its five low-overlap rep0 ordinals. No strict budget, hardware outcome or numerical promotion at this checkpoint. D1 stays stopped at 2/2. [Evidence](../test_report_2026-12-10_qwen_stage1_readiness.md).

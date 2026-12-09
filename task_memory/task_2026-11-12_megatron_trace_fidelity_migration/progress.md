@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
 | 2026-12-10 | Verified fresh CPU prerequisites for Dense overlap and scoped GPU authorization to Phase M. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
@@ -11249,3 +11250,5 @@ Ticket 10: the production CPU preparer rejected the original Dense overlap input
 Ticket 10: AGY identified different CMD hashes in the initial CPU preview and the released D1 hardware run. Reused the exact previously measured source (no third D1 repair), imported its Qwen reference reader and the existing Dense fit reader/device fixes, and repeated the full four-rank CPU preparation before hardware. The first proposal was never registered. Three real formal matrix preparations still refuse the missing per-unit elapsed bounds; the 30-minute timeout is for reviews only.
 
 Ticket 10 — original `exp-1210-024817-726270` is Running on four worker-confirmed H800s on `gpu-h800-0202`. A separate local sequencer waits for the native release and original audit hashes before submitting the CPU qualification. Ticket 09: current rank-5 strict preparation for both cases refuses stale shared CPU readiness. See [submission and validation evidence](test_report_2026-12-10_dense_overlap_admission.md).
+
+Ticket 09: current-source shared CPU evidence passed 110 tests and seven probes. Both rank-5 strict plans and the selected TP rank-6 strict plan rebuilt with the released 15-step inputs. For Stage 1 diagnostics use Expert rank 5 for its rank-1 partner and TP rank 6 for its five low-overlap rep0 ordinals. No strict budget, hardware outcome or numerical promotion at this checkpoint. D1 stays stopped at 2/2. [Evidence](test_report_2026-12-10_qwen_stage1_readiness.md).
