@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Rechecked live and retained Dense worker identity and the four-rank CPU consumer. |
 | 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
 | 2026-12-09 | Verified all three TP native compute measurements. |
@@ -896,3 +897,5 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: TP native compute verification is complete. The original files remain native-only; a formal Q6 input must bind the measured marker and current native policy and provide the fields required by `compare_compute`.
 
 09: The separate Dense rank-zero worker now publishes its own `nvidia-smi` line and job/replica/node in the business report. Its release checks the terminal identity, expected GPU model and UUID syntax before accepting the seven original digests. Eight CPU checks passed. The failed original remains closed. The prospective two-mode plan has no registered budget and no job: the actual SDK serialized the expected shape but refused the unbound Expert reservation. Require fresh locked node/admission checks before any registration. Keep Expert on its original UID and compare the two profiles only after original verification.
+
+09: Use only the reviewed draft 20261209densefitlive1 (`deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`); both earlier budgets are refused. Observe the same Expert UID through scheduling; require fresh locked admission, distinct nodes, and the existing stop/storage caps before registering a new unit. Do not reuse the old Pod lookup.

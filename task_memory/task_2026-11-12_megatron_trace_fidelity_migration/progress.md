@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Rechecked live and retained Dense worker identity and the four-rank CPU consumer. |
 | 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
 | 2026-12-09 | Checked the partial TP compute milestone review against the source and original reports. |
 | 2026-12-09 | Verified all three TP native compute measurements. |
@@ -11105,3 +11106,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: The 420-second read-only AGY milestone review emitted a partial report before exit 124. No completed verdict or resubmission. Local checks confirm the 240 native samples and 96 medians. The retained summaries name `orphan_correlations`; the formal comparator reads `orphan_correlation_count`. Supply the explicit current native marker and policy to any future Q6 consumer and qualify the real input path before interpreting an error value. Do not pass these archival reports directly to Q6 or relabel native samples as fake. [Review disposition](phase_m_qwen_tensor_parallel_20261209_compute_milestone_review.json).
 
 09: The separate Dense rank-zero worker now publishes its own `nvidia-smi` line and job/replica/node in the business report. Its release checks the terminal identity, expected GPU model and UUID syntax before accepting the seven original digests. Eight CPU checks passed. The failed original remains closed. The prospective two-mode plan has no registered budget and no job: the actual SDK serialized the expected shape but refused the unbound Expert reservation. [phase_m_dense_20261209_fit_device_verification.json](phase_m_dense_20261209_fit_device_verification.json)
+
+09: A successful CPU fixture now binds the worker report to the original name, live RJob UID, replica name and UID, and node, using one platform read. Downstream `released_fit()` rechecks the same identity before reopening the original seven files. Both first release and downstream intake reject a substituted job or replica UID; the fixture also rejects a foreign worker, a wrong model with valid UUID, and the expected model with an invalid UUID. The all-rank synthetic admission and mutated/missing capture tests passed. This does not release the failed original or verify a physical GPU. [verification](phase_m_dense_20261209_fit_live_verification.json). Use only the reviewed draft 20261209densefitlive1 (`deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`); both earlier budgets are refused. Observe the same Expert UID through scheduling; require fresh locked admission, distinct nodes, and the existing stop/storage caps before registering a new unit. Do not reuse the old Pod lookup.
