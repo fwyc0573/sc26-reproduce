@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
 | 2026-12-10 | Verified the original rank-zero strict state replay and independent cloud originals. |
@@ -11307,3 +11308,5 @@ Ticket 10 — Original Expert overlap rank 0 strict `exp-1210-043043-566542` / `
 Ticket 10 — Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one plan, one single-H800 attempt, 8 CPU, 128000 MiB, 30 minutes from first observed Running and 64 MiB. The four spending ceilings sum to 120 GPU-min, 960 CPU-core-min and 256 MiB. Defer ranks 4, 6 and 7 until the first two-bucket overlap replay (rank 5) is independently verified and its time and storage are compared to those ceilings. All seven SDK checks and individual CPU proposals passed. [phase_m_expert_overlap_20261210_remaining_strict_decision](phase_m_expert_overlap_20261210_remaining_strict_decision.json).
 
 Ticket 10 — For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct the recorded grouped gradient supplied by EP 318. Slot 3 uses 198 peer rows and zero local rows; slot 4 uses 115 local rows and zero peer rows; slot 8 uses 5 local and 193 peer rows. The two-layer probes separately select 318/319 and 321/322. No native device order or elapsed time was measured. [Five inputs for the layer-five observation](phase_m_expert_overlap_20261210_window_inputs/layer5.json); [CPU reproduction evidence](phase_m_expert_overlap_20261210_layer5_window_checks.tar.gz).
+
+Ticket 10 — Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank5_strict_admission.json).

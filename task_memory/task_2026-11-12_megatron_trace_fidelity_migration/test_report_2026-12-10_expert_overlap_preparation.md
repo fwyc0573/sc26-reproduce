@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
 | 2026-12-10 | Verified the original rank-zero strict state replay and independent cloud originals. |
@@ -96,3 +97,9 @@ Execution uses `python3 -B "$Z/remaining-owners.py"`; only a fresh locked actual
 For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct the recorded grouped gradient supplied by EP 318. Slot 3 uses 198 peer rows and zero local rows; slot 4 uses 115 local rows and zero peer rows; slot 8 uses 5 local and 193 peer rows. The two-layer probes separately select 318/319 and 321/322. No native device order or elapsed time was measured. [Five inputs for the layer-five observation](phase_m_expert_overlap_20261210_window_inputs/layer5.json); [CPU reproduction evidence](phase_m_expert_overlap_20261210_layer5_window_checks.tar.gz). The rank-zero EP318 tensor file (3,858,725 bytes) matched the original two-sender inventory. Each of four TE dispatch combinations checked every native slot and 16 fixture gradients; all 55 registrations and six fixture steps on all eight ranks passed. Both SQLite fixtures passed the positive event-instance check and all 16 negative controls. Expected label pairs were checked independently against their original manifest. The CPU probes now use each original exchange ordinal rather than assuming 321; collector and reader production logic were unchanged. These are two separately selected fixture windows, not a two-layer hardware capture.
 
 Commands on the CPU host: `python -B "$Z/layer5-window.py"`, then `probe_qwen_fc2_wgrad.py --bucket-evidence "$Z/layer5-window/bucket-evidence.json" --fc2-operands "$Z/layer5-window/fc2-operands.json" --collective "$Z/layer5-window/collective318.pt" --output "$Z/layer5-window/te.json"`; `bash "$Z/layer-windows.bash"` ran both distinct windows and reader controls. Absolute interpreter `/data/ycfeng/envs/megatron-core020-cu130/bin/python` (3.12.13), Torch 2.11.0+cu130, TE 2.20.2, no visible GPU. PASS for fixture selection, all slot identities and scoped control rejections only.
+
+## Verified actual Expert overlap strict admission and node isolation for 5
+
+Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank5_strict_admission.json).
+
+The actual personal SDK owner and independent watcher agree on the UID, H800/codesign, CPU and byte-equivalent memory, both mounts and exclusions. Running is an admission result only.
