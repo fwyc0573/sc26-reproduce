@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Located the three observed Expert backward discrepancies in the explicit backward compute operation. |
 | 2026-12-09 | Bound the original TP rank-one strict UID and verified its separate unregistered rep0 CPU plan. |
 | 2026-12-09 | Registered the single TP rank-one strict unit after source, SDK and locked capacity checks. |
 | 2026-12-09 | Checked the current TP rank-one strict inputs against the original rank business and native owner. |
@@ -156,3 +157,16 @@ TP rank 1 (`20261208archstrict`, strict, attempt 0): the SDK round trip serializ
 Verification from the paths above: `timeout 420s bash "$Q/expert-release/env.bash" "$A/tp_strict_sdk_observed.py"` completed with `job_created=false` (the first 180-second observation expired during receipt inventory); `bash "$Q/expert-release/env.bash" "$T/register.py"` exited 0. The budget reader refused attempt 1. The actual submission checks the same 0+1/8 condition inside the native reservation lock; `bash "$T/start.bash"` starts the exclusive watcher before the owner. The acceptance check is `bash "$Q/expert-release/env.bash" "$T/verify.py"` after successful owner and watcher exits.
 
 The single TP rank 1 strict job `exp-1209-203909-501467` (`10a1dbec-9f16-4fad-9749-d29c6e0ff324`) bound to the original watcher. Platform phase at 2026-12-09T12:39:35.475101+00:00: Running. Production reservation and watcher agree on the exact plan, creator, 0+1/8 locked admission, H800/codesign, mounts and attempt 0. Binding a UID does not establish a strict result. [Original owner](phase_m_qwen_tensor_parallel_20261209_rank1_strict_start.json). The independent CPU reconstruction of the candidate TP rank 1 rep0 matches the previously published forecast and strict plan inputs/sources. Historical rep0 ran 665.739253 s, with 322,994,650 retained bytes, and the four modes match its recorded order. Reps 1/2 ran off before on; all three orders are retained. The forecast is 62 kernel and 17 memcpy activities outside explicit commands per measured ordinal for each of two profiles. No current rep0 budget, job or observation. [Rep0 CPU check](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_cpu.json). Run from `/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-fake-rank1` with `PYTHONPATH="$C/tests/integration/megatron_fidelity" systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B prepare.py`; first check incorrectly assumed constant mode order across historical repetitions. Actual order read from the original business and cost record fixed this comparison. The exact rep0 order, command results, ordinals, original owner and business SHA, empty destination and the production budget refusal all passed. [Executed source](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_cpu.py).
+
+Expert rank 1 rep0: on original ordinals 5, 7 and 13 of both fake profiles, the `backward_step` excess is +1.67149 to +2.27484 ms. The compute activity under `dp_allreduce` differs by at most 0.01089 ms. The per-operation activity counts match in these six comparisons. These are explicit command active times, with no causal or formal all-rank attribution. [All 20 matched rank-step pairs](phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_operations.json).
+
+| Mode | Ordinal | Native backward ms | Fake backward ms | Relative error | `backward_step` signed Δ ms | `dp_allreduce` signed Δ ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| on_nvtx | 5 | 30.77273 | 33.04069 | 7.370% | +2.27313 | -0.00516 |
+| on_nvtx | 7 | 30.56735 | 32.22796 | 5.433% | +1.67149 | -0.01089 |
+| on_nvtx | 13 | 29.85415 | 31.96649 | 7.076% | +2.11273 | -0.00039 |
+| nvtx | 5 | 30.77273 | 33.04522 | 7.385% | +2.27484 | -0.00234 |
+| nvtx | 7 | 30.56735 | 32.23837 | 5.467% | +1.68156 | -0.01054 |
+| nvtx | 13 | 29.85415 | 31.94639 | 7.008% | +2.09104 | +0.00121 |
+
+CPU on the existing exports, Python 3.12.13: for `mode` in `native on_nvtx nvtx`, run `PYTHONPATH="$C/tests/integration/megatron_fidelity" TMPDIR=/data/ycfeng/tmp CUDA_VISIBLE_DEVICES= systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$R/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_reader.py" "$Q" "$mode"`. All three completed with exit 0. Reused the native PID reader (`$Q/expert-release/nvtx/native-rank-steps.py`, rank 1 and repetition 0) and both verified fake SQLite exports; all 30 input backward totals exactly reproduced the prior report. Per operation, recorded predicted and actual union time, signed and absolute differences, relative differences, and activity counts. Checked that the two operation contributions, corrected for overlap of their GPU intervals, reconstruct every signed phase difference within 1e-8 ms.

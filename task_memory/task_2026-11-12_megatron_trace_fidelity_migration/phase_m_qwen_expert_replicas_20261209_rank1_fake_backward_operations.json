@@ -1,0 +1,1063 @@
+{
+  "comparison_file": "phase_m_qwen_expert_replicas_20261209_rank1_fake_command_compute.json",
+  "comparison_sha256": "b4e65605dff531d013b2c6f1292e41efab0c033ca677c1a87ffcc38d064367df",
+  "scope": "Original rank one, repetition zero; device-active intervals inside the explicit backward commands. Operation decomposition is descriptive; it does not isolate a device or model cause.",
+  "modes": {
+    "on_nvtx": {
+      "fake_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "native_profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+      "fake_profile_sha256": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+      "samples": [
+        {
+          "ordinal": 5,
+          "actual_ms": 30.772725,
+          "predicted_ms": 33.04069,
+          "absolute_error_ms": 2.2679649999999967,
+          "relative_error": 0.07370049288777632,
+          "relative_error_percent": 7.370049288777632,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 2.2679649999999967,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 29.786484,
+              "predicted_ms": 32.059609,
+              "absolute_error_ms": 2.2731250000000003,
+              "relative_error_percent": 7.631397515732304,
+              "signed_delta_ms": 2.2731250000000003,
+              "native_counts": {
+                "kernel": 9832,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9832,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.986241,
+              "predicted_ms": 0.981081,
+              "absolute_error_ms": 0.005160000000000053,
+              "relative_error_percent": 0.5231986907865374,
+              "signed_delta_ms": -0.005160000000000053,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 7.105427357601002e-15
+        },
+        {
+          "ordinal": 6,
+          "actual_ms": 32.298533,
+          "predicted_ms": 32.643302,
+          "absolute_error_ms": 0.34476899999999944,
+          "relative_error": 0.010674447659898344,
+          "relative_error_percent": 1.0674447659898345,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.34476899999999944,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 31.314982,
+              "predicted_ms": 31.661003,
+              "absolute_error_ms": 0.34602100000000036,
+              "relative_error_percent": 1.1049694999026356,
+              "signed_delta_ms": 0.34602100000000036,
+              "native_counts": {
+                "kernel": 9736,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9736,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.983551,
+              "predicted_ms": 0.982299,
+              "absolute_error_ms": 0.0012519999999999198,
+              "relative_error_percent": 0.12729385664799486,
+              "signed_delta_ms": -0.0012519999999999198,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 7,
+          "actual_ms": 30.56735,
+          "predicted_ms": 32.227957,
+          "absolute_error_ms": 1.6606070000000024,
+          "relative_error": 0.05432616828086184,
+          "relative_error_percent": 5.432616828086184,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 1.6606070000000024,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 29.57663,
+              "predicted_ms": 31.248122,
+              "absolute_error_ms": 1.671491999999997,
+              "relative_error_percent": 5.651394361020837,
+              "signed_delta_ms": 1.671491999999997,
+              "native_counts": {
+                "kernel": 9660,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9660,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.99072,
+              "predicted_ms": 0.979835,
+              "absolute_error_ms": 0.010885000000000034,
+              "relative_error_percent": 1.0986958979328199,
+              "signed_delta_ms": -0.010885000000000034,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": -7.105427357601002e-15
+        },
+        {
+          "ordinal": 8,
+          "actual_ms": 32.186234,
+          "predicted_ms": 32.471485,
+          "absolute_error_ms": 0.28525100000000236,
+          "relative_error": 0.008862515571097953,
+          "relative_error_percent": 0.8862515571097953,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.28525100000000236,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 31.199641,
+              "predicted_ms": 31.491716,
+              "absolute_error_ms": 0.29207500000000053,
+              "relative_error_percent": 0.9361485922225852,
+              "signed_delta_ms": 0.29207500000000053,
+              "native_counts": {
+                "kernel": 9712,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9712,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.986593,
+              "predicted_ms": 0.979769,
+              "absolute_error_ms": 0.006824000000000052,
+              "relative_error_percent": 0.6916732634429853,
+              "signed_delta_ms": -0.006824000000000052,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 9,
+          "actual_ms": 31.772805,
+          "predicted_ms": 32.418533,
+          "absolute_error_ms": 0.6457279999999948,
+          "relative_error": 0.020323292199099032,
+          "relative_error_percent": 2.032329219909903,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.6457279999999948,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.793924,
+              "predicted_ms": 31.433804,
+              "absolute_error_ms": 0.639879999999998,
+              "relative_error_percent": 2.077942388894634,
+              "signed_delta_ms": 0.639879999999998,
+              "native_counts": {
+                "kernel": 9684,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9684,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978881,
+              "predicted_ms": 0.984729,
+              "absolute_error_ms": 0.005847999999999964,
+              "relative_error_percent": 0.5974168463786675,
+              "signed_delta_ms": 0.005847999999999964,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 10,
+          "actual_ms": 31.242344,
+          "predicted_ms": 32.090381,
+          "absolute_error_ms": 0.8480370000000015,
+          "relative_error": 0.02714383402218481,
+          "relative_error_percent": 2.714383402218481,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.8480370000000015,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.263879,
+              "predicted_ms": 31.107444,
+              "absolute_error_ms": 0.8435650000000017,
+              "relative_error_percent": 2.7873657570465493,
+              "signed_delta_ms": 0.8435650000000017,
+              "native_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978465,
+              "predicted_ms": 0.982937,
+              "absolute_error_ms": 0.0044719999999999205,
+              "relative_error_percent": 0.45704240826191234,
+              "signed_delta_ms": 0.0044719999999999205,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 11,
+          "actual_ms": 31.431809,
+          "predicted_ms": 32.063835,
+          "absolute_error_ms": 0.6320259999999962,
+          "relative_error": 0.020107846799399812,
+          "relative_error_percent": 2.0107846799399813,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.6320259999999962,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.440769,
+              "predicted_ms": 31.080259,
+              "absolute_error_ms": 0.6394900000000021,
+              "relative_error_percent": 2.100768216466549,
+              "signed_delta_ms": 0.6394900000000021,
+              "native_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.99104,
+              "predicted_ms": 0.983576,
+              "absolute_error_ms": 0.007464000000000026,
+              "relative_error_percent": 0.7531482079431735,
+              "signed_delta_ms": -0.007464000000000026,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 7.105427357601002e-15
+        },
+        {
+          "ordinal": 12,
+          "actual_ms": 31.62519,
+          "predicted_ms": 32.54643,
+          "absolute_error_ms": 0.921240000000001,
+          "relative_error": 0.02912994356713749,
+          "relative_error_percent": 2.912994356713749,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.921240000000001,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.631143,
+              "predicted_ms": 31.5649,
+              "absolute_error_ms": 0.933757,
+              "relative_error_percent": 3.048390979076425,
+              "signed_delta_ms": 0.933757,
+              "native_counts": {
+                "kernel": 9716,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9716,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.994047,
+              "predicted_ms": 0.98153,
+              "absolute_error_ms": 0.012517,
+              "relative_error_percent": 1.2591959937507986,
+              "signed_delta_ms": -0.012517,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 13,
+          "actual_ms": 29.854148,
+          "predicted_ms": 31.966489,
+          "absolute_error_ms": 2.1123410000000007,
+          "relative_error": 0.07075536036064405,
+          "relative_error_percent": 7.075536036064404,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 2.1123410000000007,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 28.874403,
+              "predicted_ms": 30.987136,
+              "absolute_error_ms": 2.1127329999999986,
+              "relative_error_percent": 7.316975523268822,
+              "signed_delta_ms": 2.1127329999999986,
+              "native_counts": {
+                "kernel": 9588,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9588,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.979745,
+              "predicted_ms": 0.979353,
+              "absolute_error_ms": 0.00039199999999994795,
+              "relative_error_percent": 0.04001041087221144,
+              "signed_delta_ms": -0.00039199999999994795,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 3.552713678800501e-15,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 14,
+          "actual_ms": 31.285727,
+          "predicted_ms": 32.810747,
+          "absolute_error_ms": 1.5250199999999978,
+          "relative_error": 0.048744911697273255,
+          "relative_error_percent": 4.874491169727325,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 1.5250199999999978,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.30736,
+              "predicted_ms": 31.830145,
+              "absolute_error_ms": 1.5227850000000025,
+              "relative_error_percent": 5.024472603354441,
+              "signed_delta_ms": 1.5227850000000025,
+              "native_counts": {
+                "kernel": 9760,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9760,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978367,
+              "predicted_ms": 0.980602,
+              "absolute_error_ms": 0.002234999999999987,
+              "relative_error_percent": 0.2284418832605747,
+              "signed_delta_ms": 0.002234999999999987,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": -3.552713678800501e-15,
+          "fake_overlap_ms": 0.0
+        }
+      ]
+    },
+    "nvtx": {
+      "fake_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "native_profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+      "fake_profile_sha256": "37af83fd210c26cb89b479690baedab5ce9db7b713d1d60e435b2bb0c789eb07",
+      "samples": [
+        {
+          "ordinal": 5,
+          "actual_ms": 30.772725,
+          "predicted_ms": 33.04522,
+          "absolute_error_ms": 2.2724949999999993,
+          "relative_error": 0.0738477011704358,
+          "relative_error_percent": 7.384770117043581,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 2.2724949999999993,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 29.786484,
+              "predicted_ms": 32.061322,
+              "absolute_error_ms": 2.2748379999999955,
+              "relative_error_percent": 7.637148446255004,
+              "signed_delta_ms": 2.2748379999999955,
+              "native_counts": {
+                "kernel": 9832,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9832,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.986241,
+              "predicted_ms": 0.983898,
+              "absolute_error_ms": 0.002342999999999984,
+              "relative_error_percent": 0.23756870785132475,
+              "signed_delta_ms": -0.002342999999999984,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 6,
+          "actual_ms": 32.298533,
+          "predicted_ms": 32.698869,
+          "absolute_error_ms": 0.4003360000000029,
+          "relative_error": 0.012394866355075721,
+          "relative_error_percent": 1.2394866355075722,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.4003360000000029,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 31.314982,
+              "predicted_ms": 31.715547,
+              "absolute_error_ms": 0.4005650000000003,
+              "relative_error_percent": 1.2791481087231673,
+              "signed_delta_ms": 0.4005650000000003,
+              "native_counts": {
+                "kernel": 9736,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9736,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.983551,
+              "predicted_ms": 0.983322,
+              "absolute_error_ms": 0.0002289999999999237,
+              "relative_error_percent": 0.023282981767079054,
+              "signed_delta_ms": -0.0002289999999999237,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 7,
+          "actual_ms": 30.56735,
+          "predicted_ms": 32.238371,
+          "absolute_error_ms": 1.6710209999999996,
+          "relative_error": 0.05466685859258325,
+          "relative_error_percent": 5.466685859258325,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 1.6710209999999996,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 29.57663,
+              "predicted_ms": 31.258186,
+              "absolute_error_ms": 1.681555999999997,
+              "relative_error_percent": 5.685421226150501,
+              "signed_delta_ms": 1.681555999999997,
+              "native_counts": {
+                "kernel": 9660,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9660,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.99072,
+              "predicted_ms": 0.980185,
+              "absolute_error_ms": 0.010535000000000072,
+              "relative_error_percent": 1.0633680555555627,
+              "signed_delta_ms": -0.010535000000000072,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 8,
+          "actual_ms": 32.186234,
+          "predicted_ms": 32.514536,
+          "absolute_error_ms": 0.32830200000000076,
+          "relative_error": 0.010200074976152872,
+          "relative_error_percent": 1.0200074976152873,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.32830200000000076,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 31.199641,
+              "predicted_ms": 31.532108,
+              "absolute_error_ms": 0.3324670000000012,
+              "relative_error_percent": 1.0656116203388404,
+              "signed_delta_ms": 0.3324670000000012,
+              "native_counts": {
+                "kernel": 9712,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9712,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.986593,
+              "predicted_ms": 0.982428,
+              "absolute_error_ms": 0.004165000000000085,
+              "relative_error_percent": 0.4221598977491311,
+              "signed_delta_ms": -0.004165000000000085,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 9,
+          "actual_ms": 31.772805,
+          "predicted_ms": 32.423724,
+          "absolute_error_ms": 0.6509189999999982,
+          "relative_error": 0.02048667091243591,
+          "relative_error_percent": 2.048667091243591,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.6509189999999982,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.793924,
+              "predicted_ms": 31.440593,
+              "absolute_error_ms": 0.6466689999999993,
+              "relative_error_percent": 2.0999889458712677,
+              "signed_delta_ms": 0.6466689999999993,
+              "native_counts": {
+                "kernel": 9684,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9684,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978881,
+              "predicted_ms": 0.983131,
+              "absolute_error_ms": 0.004249999999999976,
+              "relative_error_percent": 0.43416921975193884,
+              "signed_delta_ms": 0.004249999999999976,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 10,
+          "actual_ms": 31.242344,
+          "predicted_ms": 32.132175,
+          "absolute_error_ms": 0.8898309999999974,
+          "relative_error": 0.02848156975673776,
+          "relative_error_percent": 2.848156975673776,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.8898309999999974,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.263879,
+              "predicted_ms": 31.150005,
+              "absolute_error_ms": 0.8861260000000009,
+              "relative_error_percent": 2.927998753894043,
+              "signed_delta_ms": 0.8861260000000009,
+              "native_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978465,
+              "predicted_ms": 0.98217,
+              "absolute_error_ms": 0.0037049999999999583,
+              "relative_error_percent": 0.3786543207983891,
+              "signed_delta_ms": 0.0037049999999999583,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 7.105427357601002e-15
+        },
+        {
+          "ordinal": 11,
+          "actual_ms": 31.431809,
+          "predicted_ms": 32.086647,
+          "absolute_error_ms": 0.654837999999998,
+          "relative_error": 0.020833608399694652,
+          "relative_error_percent": 2.0833608399694654,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.654837999999998,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.440769,
+              "predicted_ms": 31.103389,
+              "absolute_error_ms": 0.6626200000000004,
+              "relative_error_percent": 2.176751842241569,
+              "signed_delta_ms": 0.6626200000000004,
+              "native_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9624,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.99104,
+              "predicted_ms": 0.983258,
+              "absolute_error_ms": 0.007782000000000067,
+              "relative_error_percent": 0.7852357119793416,
+              "signed_delta_ms": -0.007782000000000067,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 12,
+          "actual_ms": 31.62519,
+          "predicted_ms": 32.557347,
+          "absolute_error_ms": 0.9321570000000001,
+          "relative_error": 0.029475143074239242,
+          "relative_error_percent": 2.947514307423924,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 0.9321570000000001,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.631143,
+              "predicted_ms": 31.574473,
+              "absolute_error_ms": 0.9433299999999996,
+              "relative_error_percent": 3.07964348571648,
+              "signed_delta_ms": 0.9433299999999996,
+              "native_counts": {
+                "kernel": 9716,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9716,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.994047,
+              "predicted_ms": 0.982874,
+              "absolute_error_ms": 0.011172999999999988,
+              "relative_error_percent": 1.1239911191321927,
+              "signed_delta_ms": -0.011172999999999988,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 0.0,
+          "fake_overlap_ms": 0.0
+        },
+        {
+          "ordinal": 13,
+          "actual_ms": 29.854148,
+          "predicted_ms": 31.946394,
+          "absolute_error_ms": 2.092246000000003,
+          "relative_error": 0.07008225456643422,
+          "relative_error_percent": 7.008225456643421,
+          "limit": 0.05,
+          "within_tolerance": false,
+          "verdict": "FAIL",
+          "signed_delta_ms": 2.092246000000003,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 28.874403,
+              "predicted_ms": 30.965441,
+              "absolute_error_ms": 2.0910379999999975,
+              "relative_error_percent": 7.24183977067854,
+              "signed_delta_ms": 2.0910379999999975,
+              "native_counts": {
+                "kernel": 9588,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9588,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.979745,
+              "predicted_ms": 0.980953,
+              "absolute_error_ms": 0.0012079999999999869,
+              "relative_error_percent": 0.12329738860621764,
+              "signed_delta_ms": 0.0012079999999999869,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": 3.552713678800501e-15,
+          "fake_overlap_ms": -3.552713678800501e-15
+        },
+        {
+          "ordinal": 14,
+          "actual_ms": 31.285727,
+          "predicted_ms": 32.844422,
+          "absolute_error_ms": 1.5586950000000002,
+          "relative_error": 0.04982128112285836,
+          "relative_error_percent": 4.982128112285836,
+          "limit": 0.05,
+          "within_tolerance": true,
+          "verdict": "PASS",
+          "signed_delta_ms": 1.5586950000000002,
+          "operations": {
+            "backward_step": {
+              "actual_ms": 30.30736,
+              "predicted_ms": 31.864877,
+              "absolute_error_ms": 1.5575170000000007,
+              "relative_error_percent": 5.1390718294170155,
+              "signed_delta_ms": 1.5575170000000007,
+              "native_counts": {
+                "kernel": 9760,
+                "memset": 48
+              },
+              "replay_counts": {
+                "kernel": 9760,
+                "memset": 48
+              },
+              "native_commands": 8,
+              "replay_commands": 8
+            },
+            "dp_allreduce": {
+              "actual_ms": 0.978367,
+              "predicted_ms": 0.979545,
+              "absolute_error_ms": 0.0011780000000000124,
+              "relative_error_percent": 0.12040471520400958,
+              "signed_delta_ms": 0.0011780000000000124,
+              "native_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "replay_counts": {
+                "kernel": 14,
+                "memcpy": 4,
+                "memset": 2
+              },
+              "native_commands": 1,
+              "replay_commands": 1
+            }
+          },
+          "native_overlap_ms": -3.552713678800501e-15,
+          "fake_overlap_ms": 0.0
+        }
+      ]
+    }
+  }
+}
