@@ -1,0 +1,50 @@
+{
+  "moe_steps": 120,
+  "parallel_checks": 40320,
+  "at": "2026-12-09T20:22:24.498505+00:00",
+  "name": "exp-1210-035952-948275",
+  "uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "native_sha256": "c11d190c5844cdffe2d9c2fe2d4b5d8d0e1e35f0c5dbf93271921b0972c4a210",
+  "sha256": "bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45",
+  "rank_steps": 120,
+  "initial_ranks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pipeline_operands": 960,
+  "input_only_reductions": 1866,
+  "reduction_participants": 2536,
+  "bucket_counts": [
+    5,
+    5,
+    5,
+    5,
+    2,
+    2,
+    2,
+    2
+  ],
+  "terminal": {
+    "name": "exp-1210-035952-948275",
+    "uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1842,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ]
+  },
+  "formal_timing": false
+}
