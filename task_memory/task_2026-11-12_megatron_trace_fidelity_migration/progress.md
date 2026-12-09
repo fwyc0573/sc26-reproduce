@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound the registered rank-zero state replay to its original running worker. |
 | 2026-12-10 | Verified the original zero-GPU qualification against the independent cloud publication. |
 | 2026-12-10 | Closed the two Stage 1 rep0 diagnostics; retained the Expert rank 1 failure and verified the formal input gaps. |
 | 2026-12-10 | Verified both original senders for the selected expert gradient. |
@@ -11289,3 +11290,5 @@ Ticket 09 Stage 1: 16/16 GPU phase/total medians met 5% across both measured ran
 Ticket 09 — On the current Expert native rep0, all six failing rank-one backward ordinals across the two modes (6, 7, 8, 9, 13, 14) and the low-overlap control (11) were examined at ranks 1 and 5. All 126 matched pipeline kernels had zero intersection with local explicit-command compute, including backward. The 14 single-operation receives that began before the paired sender entered NCCL led that host call by 53.104313–71.828093 ms. None overlapped local explicit compute, even over the full receive kernel. This rules out direct temporal overlap with this pipeline communicator in these samples. It does not establish no waiting, rule out other communicators or indirect scheduling, or explain away the rank-one failure. [Checks](test_report_2026-12-10_qwen_stage1_readiness.md).
 
 Ticket 10 — The original zero-GPU Expert overlap qualifier (`exp-1210-035952-948275`, `2e91edfc-9574-4878-af14-9b6cf5c9578f`) succeeded on node 0039, 04:04:12–04:22:18 HKT, exit 0, zero restarts; all 1,842 pinned sources unchanged. The eight initial model/optimizer/RNG/scheduler states, 120 rank-steps, 960 pipeline operands, 1,866 reductions (2,536 participant records), 120 MoE rank-steps and 40,320 parallel checks passed. The independently read cloud report was 12,850,279 bytes, SHA-256 `bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45`, identical to the local production report. The native source, both UIDs, fixed ring and bucket counts [5,5,5,5,2,2,2,2] were verified. This qualifies operands only. [Proof](phase_m_expert_overlap_20261210_cpu_publication.json).
+
+Ticket 10 — Expert overlap rank 0 strict, attempt 0 only: `exp-1210-043043-566542` / `a131f0e7-006d-4aac-a3f0-710a93bce45d` observed Running on `gpu-h800-0271`. Both the registration and the actual submission counted 0 active + 1 requested GPU, no excluded nodes or blockers. The personal creator, H800/codesign, local NFS source, cloud mount, one GPU / 8 CPUs / 128000 MiB and the 30-minute / 64-MiB ceiling matched. Only the 15-step state replay is admitted; `pre_dp_grads` is observational. No timing or rep0 decision follows. [Admission](phase_m_expert_overlap_20261210_rank0_strict_admission.json).

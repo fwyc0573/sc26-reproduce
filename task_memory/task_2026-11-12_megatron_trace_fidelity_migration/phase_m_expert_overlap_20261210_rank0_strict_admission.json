@@ -1,0 +1,138 @@
+{
+  "registered": {
+    "at": "2026-12-09T20:27:00.611076+00:00",
+    "case": "expert_replicas_overlap",
+    "rank": 0,
+    "plan": "844eda795e21df46fcd17710da5c61d11add475d6bb1bd431d4141c52798974d",
+    "approval": "b32f5c756630828d69ae74f4acf539895d0acff03f8487a4a50a786b51e64041",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict.json",
+    "minutes": 30,
+    "storage": 67108864,
+    "attempts": [
+      0
+    ],
+    "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+    "qualification_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+    "gpu_admission": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "gpu_limit": null,
+      "excluded_nodes": [],
+      "blockers": []
+    }
+  },
+  "fresh_sdk": {
+    "at": "2026-12-09T20:24:56.515956+00:00",
+    "canonical_plan_sha256": "844eda795e21df46fcd17710da5c61d11add475d6bb1bd431d4141c52798974d",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 1,
+      "aggregate_task_gpu": 1,
+      "blockers": []
+    },
+    "excluded_nodes": [],
+    "gpu_limit": null,
+    "active_jobs": {},
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      },
+      "requests": {
+        "cpu": "8",
+        "nvidia.com/gpu": "1",
+        "memory": "128000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "actual": {
+    "name": "exp-1210-043043-566542",
+    "uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d",
+    "first_observed_running": "2026-12-09T20:31:10.369893+00:00",
+    "node": "gpu-h800-0271.host.platform.shaipower.com",
+    "replica": "exp-1210-043043-566542-cfcd2084",
+    "replica_uid": "43a082c2-5330-43a4-b5af-704efbb2cbe1",
+    "platform_creator": "i-fengyicheng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "group": "codesign",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+    "actual_node_exclusions": [],
+    "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict_submission.json",
+    "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict_plan.json",
+    "plan_file_sha256": "7692f742e64cd86674ceda2f3e269d05dafa1e6bef920d3ce60ab78bbba999f5",
+    "source_pin_count": 1881,
+    "staged_budget_reservation": {
+      "approval_sha256": "b32f5c756630828d69ae74f4acf539895d0acff03f8487a4a50a786b51e64041",
+      "approval_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict.json",
+      "plan_sha256": "844eda795e21df46fcd17710da5c61d11add475d6bb1bd431d4141c52798974d",
+      "stage": "operand_diagnostic",
+      "case": "expert_replicas_overlap",
+      "marker": "d10qov3",
+      "allocation_id": "rank0/strict",
+      "attempt": 0,
+      "gpu": 1,
+      "resources": {
+        "cpu": 8,
+        "gpu": 1,
+        "memory_gb": 128,
+        "replicas": 1,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ],
+        "positive_tags": [
+          "H800"
+        ]
+      },
+      "gpu_minutes": 30,
+      "cpu_minutes": 240,
+      "storage_bytes": 67108864,
+      "max_elapsed_minutes": 30,
+      "max_submission_count": 1,
+      "max_gpu_minutes": 30,
+      "max_cpu_minutes": 240,
+      "max_storage_bytes": 67108864,
+      "max_concurrent_gpu": 1,
+      "reserved_at": "2026-12-09T20:30:43.465661+00:00",
+      "job_uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d"
+    }
+  },
+  "excluded_state_fields": [
+    "pre_dp_grads"
+  ],
+  "missing_residual_policies": [
+    "native",
+    "fake"
+  ],
+  "scope": "Started a single-rank state comparison. No terminal, timed replay, or device-order evidence in this admission."
+}

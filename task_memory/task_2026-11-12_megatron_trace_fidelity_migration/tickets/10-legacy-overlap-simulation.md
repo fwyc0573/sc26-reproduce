@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound the registered rank-zero state replay to its original running worker. |
 | 2026-12-10 | Verified the original zero-GPU qualification against the independent cloud publication. |
 | 2026-12-10 | Verified both original senders for the selected expert gradient. |
 | 2026-12-10 | Priced the conditional rank-zero diagnostic against current and historical operands. |
@@ -96,3 +97,5 @@ Single rank 0 strict remains conditional on the current 0-GPU qualification. His
 Rank 0, step 5, microbatch 7, layer 4: in this native capture the BF16 input and output for the grouped FC2 gradient each identified exactly one of 288 EP exchanges (group [0,1], ordinal 321). Both ranks’ complete receive buffers matched the ordered slices from their two recorded senders byte for byte. Expert 10 had 19 local rows and 217 peer rows (222,175 nonzero peer elements); expert 15 had 21 local rows and zero peer rows. Both parameters belong to expert bucket 0 on [0,2]. This establishes an operand dependency in the captured sample; bucket launch order, last-ready parameter and device wait duration remain unmeasured. [Checks and evidence](../test_report_2026-12-10_expert_overlap_preparation.md).
 
 The original zero-GPU Expert overlap qualifier (`exp-1210-035952-948275`, `2e91edfc-9574-4878-af14-9b6cf5c9578f`) succeeded on node 0039, 04:04:12–04:22:18 HKT, exit 0, zero restarts; all 1,842 pinned sources unchanged. The eight initial model/optimizer/RNG/scheduler states, 120 rank-steps, 960 pipeline operands, 1,866 reductions (2,536 participant records), 120 MoE rank-steps and 40,320 parallel checks passed. The independently read cloud report was 12,850,279 bytes, SHA-256 `bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45`, identical to the local production report. The native source, both UIDs, fixed ring and bucket counts [5,5,5,5,2,2,2,2] were verified. This qualifies operands only. [Independent verification](../test_report_2026-12-10_expert_overlap_preparation.md).
+
+Expert overlap rank 0 strict, attempt 0 only: `exp-1210-043043-566542` / `a131f0e7-006d-4aac-a3f0-710a93bce45d` observed Running on `gpu-h800-0271`. Both the registration and the actual submission counted 0 active + 1 requested GPU, no excluded nodes or blockers. The personal creator, H800/codesign, local NFS source, cloud mount, one GPU / 8 CPUs / 128000 MiB and the 30-minute / 64-MiB ceiling matched. Only the 15-step state replay is admitted; `pre_dp_grads` is observational. No timing or rep0 decision follows. [Admission](../phase_m_expert_overlap_20261210_rank0_strict_admission.json).
