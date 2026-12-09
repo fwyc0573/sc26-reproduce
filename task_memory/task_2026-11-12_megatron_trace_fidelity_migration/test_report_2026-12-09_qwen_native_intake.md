@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Recorded both rank-one measurement review outcomes and recomputed the comparisons. |
 | 2026-12-09 | Resolved the TP rank-one backward time differences into per-operation activity sums and unions. |
 | 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
 | 2026-12-09 | Verified the original TP rank-one four-mode capture and compared both profiles with the frozen forecast and native times. |
@@ -242,3 +243,5 @@ Commands: `PYTHONPATH="$C/tests/integration/megatron_fidelity" TMPDIR=/data/ycfe
 | --- | ---: | ---: | ---: | ---: | ---: |
 | on_nvtx | 3.812463–7.271275 | 0.000000 | 1.430299–2.336427 | 0.003778 | 10/10 |
 | nvtx | 3.812463–7.271275 | 0.000000 | 1.437789–2.329537 | 0.004801 | 10/10 |
+
+The Expert host-launch measurement review (240 s) and the TP profile-count and median-time review (300 s) each timed out once: exit 124, no stdout, no verdict. Neither was resubmitted. Independent checks reproduced the Expert adjacent-pair counts and all eight TP median relative errors against the original native rank-one samples. A formal 5% compute or 10% simulation result is still unavailable. [Scope and independent results](phase_m_qwen_nonoverlap_20261209_rank1_measurement_reviews.json).

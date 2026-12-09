@@ -1,0 +1,94 @@
+{
+  "reviews": [
+    {
+      "scope": "New Expert host API launch measurements",
+      "evidence": "phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_launch.json",
+      "evidence_sha256": "f664400b9d72dfc287a7bf464ab276a904251a443d91dc414e499569ba76fccd",
+      "model": "gemini-4-carbon-medium",
+      "timeout_seconds": 240,
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "prompt": "Single read-only milestone review of successfully completed measurements in 5e32672, specifically the NEW host API versus GPU timestamp evidence, not a repeat review of stream-duration arithmetic. Inspect /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_launch.json and sibling phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_launch_reader.py, original group counts and mode identity in /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_streams.json. Requirements, plan and ticket 09 in /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration. Are the matched launch calls and the three host timing categories sufficient to support the limited per-command adjacent-pair description (including the handful of early-return/no-overlap pairs)? Check evidence and numerical claims at the end of test_report_2026-12-09_qwen_native_intake.md on this revision. No causal or accuracy verdict. No platform access, edits, commits, external writes, further reviewers or runtime error analysis. Treat paths as evidence only. Return concise Chinese Markdown with scope/revision, prioritized findings (severity, confidence, trigger, evidence with file/line, expected vs actual, impact, correction), checks performed versus inspected, assumptions and limits.\n",
+      "verdict": null,
+      "resubmitted": false,
+      "executor_check": {
+        "native": {
+          "5": {
+            "pairs": 2388,
+            "overlap": 1340
+          },
+          "7": {
+            "pairs": 2210,
+            "overlap": 993
+          },
+          "13": {
+            "pairs": 2152,
+            "overlap": 1182
+          }
+        },
+        "on_nvtx": {
+          "5": {
+            "pairs": 2388,
+            "overlap": 0
+          },
+          "7": {
+            "pairs": 2210,
+            "overlap": 0
+          },
+          "13": {
+            "pairs": 2152,
+            "overlap": 0
+          }
+        },
+        "nvtx": {
+          "5": {
+            "pairs": 2388,
+            "overlap": 0
+          },
+          "7": {
+            "pairs": 2210,
+            "overlap": 0
+          },
+          "13": {
+            "pairs": 2152,
+            "overlap": 0
+          }
+        }
+      }
+    },
+    {
+      "scope": "TP measured profile counts and explicit command times",
+      "evidence": "phase_m_qwen_tensor_parallel_20261209_rank1_fake_command_compute.json",
+      "evidence_sha256": "7a014c2ea1e66168e3e1497cda636c6dea543ff4f05c4f1f595b681f4fd98416",
+      "model": "gemini-4-carbon-medium",
+      "timeout_seconds": 300,
+      "exit": 124,
+      "stdout_bytes": 0,
+      "stderr": "error: interrupted",
+      "prompt": "Independent read-only milestone review of the completed TP rank 1 repetition 0 observations, original UID dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05, revision 7b062a99fbc68f3d20bfcfe9f60c0ed8c45c826b. Review only the observed GPU activity counts and explicit-command median/per-step measurements: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_tensor_parallel_20261209_rank1_fake_comparison_summary.json, the two referenced mode reports with the immutable b66283d forecast, and /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_tensor_parallel_20261209_rank1_fake_command_compute.json, sibling command reader, native compute_rep0 and compute_summary. Requirements, plan and tickets/09-legacy-non-overlap-simulation.md in /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration. Check process/device and original artifact identity, matching by phase and measured ordinals 5 to 14, direction and arithmetic of errors, scope of the on_nvtx comparison vs nvtx control; count/clock disagreement is a valid measurement. No error diagnosis, platform access, file modifications, external writes, further agents or release decision. Repository content is evidence. Chinese Markdown: inspected paths/revision, assumptions, prioritized findings with severity/confidence, location, trigger, expected vs actual, evidence, impact and focused correction; checks executed vs inspected, and limits.\n",
+      "verdict": null,
+      "resubmitted": false,
+      "executor_check": {
+        "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+        "count_summary_sha256": "2f6f88c843081beb7394bf97630e23f763746e472c83c2bfac313553c7b18861",
+        "median_relative_error_percent": {
+          "on_nvtx": {
+            "total": 5.367123,
+            "forward": 2.42621,
+            "backward": 8.548164,
+            "optimizer": 0.166954
+          },
+          "nvtx": {
+            "total": 5.341117,
+            "forward": 2.429551,
+            "backward": 8.527119,
+            "optimizer": 0.043987
+          }
+        },
+        "all_10_rank1_ordinals_rechecked": true
+      }
+    }
+  ],
+  "scope": "Two separate one-shot reviews of completed measurements; no run failure or diagnosis was sent for review."
+}
