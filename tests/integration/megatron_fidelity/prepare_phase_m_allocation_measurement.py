@@ -94,6 +94,10 @@ def operand_sources(case, root, files):
     if case.family == "dense" and case.configuration is None:
         for key in ("native_submission", "qualification_submission"):
             timing.require_dense_release_owner(docs[key])
+    if case.configuration is not None:
+        # Configured cases validate the full producer inventories before constructing a replay plan.
+        for key in ("native_submission", "qualification_submission", "cpu_qualification", "readiness"):
+            paths.update(map(Path, timing.execution_source_hashes(docs[key]["source_sha256"])))
     # The released native owner already inventories the pinned target checkout.
     paths.update(Path(path) for path in docs["native_submission"]["source_sha256"]
                  if Path(path).is_relative_to(timing.TARGET))

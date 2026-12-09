@@ -1,0 +1,164 @@
+{
+  "scope": "CPU producer and admission evidence. Not an original GPU terminal or a numerical result.",
+  "original_plan": "64848de01ef6242a5a3240d432d72038b8c3ec688dd82a7c3f86f0e155a40e6c",
+  "registration": {
+    "at": "2026-12-09T19:44:49.644424+00:00",
+    "plan": "64848de01ef6242a5a3240d432d72038b8c3ec688dd82a7c3f86f0e155a40e6c",
+    "approval": "c3f049e84afaad4d447a9b22cf4336c8218d4574f2fc98b17f62bd5964700343",
+    "case": "expert_replicas_overlap",
+    "marker": "20261210qov3",
+    "job_created": false,
+    "attempt_1_refused": true,
+    "gpu_admission": {
+      "known_active_task_gpu": 1,
+      "aggregate_task_gpu": 9,
+      "requested_gpu": 8,
+      "gpu_limit": null,
+      "excluded_nodes": [
+        "gpu-h800-0406.host.platform.shaipower.com"
+      ],
+      "blockers": []
+    }
+  },
+  "mount": {
+    "excluded_nodes": [
+      "gpu-h800-0406.host.platform.shaipower.com"
+    ],
+    "at": "2026-12-09T19:42:01.670367+00:00",
+    "canonical_plan_sha256": "64848de01ef6242a5a3240d432d72038b8c3ec688dd82a7c3f86f0e155a40e6c",
+    "accounting": {
+      "known_active_task_gpu": 1,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 9,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "consumer": {
+    "producer_sources": {
+      "native": {
+        "target": 1653,
+        "refrozen_count": 0,
+        "unobserved": []
+      },
+      "arguments": {
+        "target": 1653,
+        "refrozen_count": 43,
+        "unobserved": []
+      },
+      "readiness": {
+        "target": 1653,
+        "refrozen_count": 0,
+        "unobserved": []
+      }
+    },
+    "ready_sha256": "71a1805c767f69cb9d6ebb5f0c7c6140d4a166132c8aeefb7906a1aee304f3eb",
+    "argument_sha256": "703d42426312a4ed55007c7fcd8f3212cbf07033a22f5fcf5dffe75043447534",
+    "probe_reports": {
+      "capture_fixture": {
+        "file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_overlap_20261210qov3_capture-seams.json",
+        "sha256": "c978f1ef206262a72fb1bab39b9aa67e0e1dddf964cc37f000b32f18b33a0d6a"
+      },
+      "bucket_fixture": {
+        "file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_overlap_20261210qov3_gradient-buckets.json",
+        "sha256": "fb5092e2774f3cf74cd94fe296f3ac39a940a01021d94cb6aac69fe10e3aee2c"
+      },
+      "parallel_replay": {
+        "file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_overlap_20261210qov3_qwen-parallel-replay.json",
+        "sha256": "e9a50ed2823f5c9add09ef4e545ebc2aeba0ec734d1cfa3d3be3c9a38b42f5c9"
+      },
+      "dense_replay": {
+        "file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/qwen_overlap_20261210qov3_qwen-overlap-replay.json",
+        "sha256": "9b808c8b3a20a393d184d2ea8a57302120c51bffdaf6cc0f7f1989fd207b1d78"
+      }
+    },
+    "ring": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-target-reductions/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_ring_20261118d.json",
+    "ring_sha256": "b4cdfdd2aad81d5cf937ce3306c2f1457fa9980e713692f40b434c75f96f5692",
+    "case_table_sha256": "b68f0862fb038bada018db73d328a29525678e29928c9e0d83dc3a65238cab66",
+    "capture_programs": {
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/megatron/profiler/cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/capture_target_native.py": "84606f4882e50ce28eba5d85a41205966b52af4c72476a3ef8a6833d7b4bd8a1",
+      "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/run_target_overlap_operands.py": "90a32326f657b2ab037743b58d4184313a655249d2ac69c1e7893a30730cabd0"
+    }
+  },
+  "historical_storage_sample": {
+    "seconds": 18.05048425681889,
+    "historical": {
+      "total": 281124989861,
+      "files": 44202,
+      "absent": false
+    },
+    "watcher_deadline_seconds": 55,
+    "storage_reader_sha256": "ce555f5fb961bf71ef3499d1f6a67844a6f1b89f5c360af2d881bb2661a9f570"
+  },
+  "historical_original_audits": {
+    "business_sha256": "320eb629e462bbe4eff87488dbb471e8cbbc073a72f20bf12404e2316d3c7f82",
+    "ranks": 8
+  },
+  "price": {
+    "job": "exp-1207-152429-354250",
+    "container_seconds": 526,
+    "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261121b3inputsb",
+    "regular_files": 44202,
+    "logical_bytes": 281124989861,
+    "largest_file_bytes": 1398175139,
+    "directories": 272,
+    "old_uid": "74b5a064-0ba2-413d-ba83-1245c3cd7f5e",
+    "historical_seconds_by_ordinal": [
+      40.640800000000006,
+      23.266,
+      25.7889,
+      25.001099999999997,
+      24.5686,
+      23.150299999999998,
+      26.6745,
+      24.1967,
+      23.2077,
+      24.362299999999998,
+      32.8703,
+      23.7524,
+      23.9836,
+      24.6097,
+      24.6316
+    ],
+    "non_iteration_seconds": 135.29550000000006,
+    "cloud_free_when_checked": 65910625206272,
+    "caps": {
+      "minutes_from_first_running": 13,
+      "storage_bytes": 293131517952
+    },
+    "basis": "Original container outside iteration times plus 15 times the slowest original step. Original bytes plus one maximum-size file per simultaneously writing rank. Both rounded up; spending limits only."
+  },
+  "preflight": {
+    "source_count": 1832,
+    "case": "expert_replicas_overlap",
+    "marker": "20261210qov3"
+  }
+}

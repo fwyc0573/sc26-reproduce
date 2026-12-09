@@ -242,8 +242,9 @@ def _checked_local_source(path: Path) -> Path:
     return resolved
 
 
-_EXTERNAL_IMPORTS = {'brainpp', 'megatron', 'numpy', 'pretrain_gpt', 'pretrain_llama', 'pytest',
-                     'src', 'steptron', 'torch', 'transformer_engine', 'triton'}
+_EXTERNAL_IMPORTS = {'brainpp', 'matplotlib', 'megatron', 'numpy', 'pandas', 'pretrain_gpt',
+                     'pretrain_llama', 'pytest', 'src', 'steptron', 'torch', 'transformer_engine',
+                     'triton', 'xgboost'}
 _HARNESS_PACKAGES = ('tests.integration.megatron_fidelity', 'megatron_fidelity')
 
 
@@ -268,6 +269,10 @@ def _task_imports(node, path, integration):
                     yield integration, name[len(package) + 1:], True
                     break
             else:
+                # This backend imports its predictor from the configured external checkout.
+                if (name == "collective_sim_core" and path ==
+                        ROOT / "megatron-sim-engine/src/core/cc_backend/collective_sim_backend.py"):
+                    continue
                 yield integration, name, False
 
 
@@ -416,6 +421,8 @@ def source_paths(case="dense", task=None):
         paths.add(Path(business["configuration_report"]))
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
+        qualification_owner = json.loads(evidence["qualification_submission"].read_text())
+        paths.update(Path(path) for path in qualification_owner["source_sha256"])
         readiness = json.loads(evidence["readiness"].read_text())
         paths.update(Path(path) for path in readiness["source_sha256"])
         return sorted(execution_source_paths(paths))
@@ -438,6 +445,8 @@ def source_paths(case="dense", task=None):
         paths.add(Path(business["configuration_report"]))
         qualified = json.loads(evidence["qualification"].read_text())
         paths.update(Path(path) for path in qualified["source_sha256"])
+        qualification_owner = json.loads(evidence["qualification_submission"].read_text())
+        paths.update(Path(path) for path in qualification_owner["source_sha256"])
         return sorted(execution_source_paths(paths))
     from prepare_target_dense_timing import preparation_record, read_preparation
     preparation = read_preparation(task or TASK)
@@ -480,6 +489,17 @@ def target_source_drift(frozen, submitted=(), *, immutable=()):
     return under_target, drift
 
 
+def local_execution_sources(frozen):
+    """Walk local imports from the producer manifest using its enabled protocols."""
+    entries = [Path(path) for path in frozen
+               if Path(path).is_relative_to(ROOT) and Path(path).suffix == ".py"]
+    names = {path.name for path in entries}
+    return task_module_sources(entries,
+        include_memory=bool(names & {"memory_pilot.py", "memory_pilot_work.py", "fit_wire_preparation.py"}),
+        include_operand_pilot="operand_pilot_protocol.py" in names,
+        include_cp=bool(names & CP_ONLY_MODULES))
+
+
 def require_current_execution_source_closure(frozen, submitted=(), *, immutable=(), label="execution"):
     """Verify immutable producer pins and the complete current execution closure."""
     frozen = {str(Path(path).resolve()): digest
@@ -494,13 +514,7 @@ def require_current_execution_source_closure(frozen, submitted=(), *, immutable=
     require(all(verdict[path] for path in target_paths),
             f"{label} target or immutable source changed or is incomplete")
 
-    entries = [Path(path) for path in frozen
-               if Path(path).is_relative_to(ROOT) and Path(path).suffix == ".py"]
-    names = {path.name for path in entries}
-    reachable = task_module_sources(entries,
-        include_memory=bool(names & {"memory_pilot.py", "memory_pilot_work.py", "fit_wire_preparation.py"}),
-        include_operand_pilot="operand_pilot_protocol.py" in names,
-        include_cp=bool(names & CP_ONLY_MODULES))
+    reachable = local_execution_sources(frozen)
     missing = {str(path) for path in reachable} - frozen.keys()
     moved = {path for path, current in verdict.items() if not current and path not in target_paths}
     target, drift = target_source_drift(frozen, submitted, immutable=immutable)
@@ -675,6 +689,31 @@ def require_qualification_release(case, files, owner, report, *, owner_report_pa
 
 
 
+def require_qualification_sources(owner, report, report_path, submitted=()):
+    """Bind report provenance to the qualification owner's execution inventory."""
+    require(isinstance(owner, dict) and isinstance(report, dict),
+            "Invalid qualification source records")
+    report_path = Path(report_path)
+    released_path = Path(owner.get("qualification_report", ""))
+    require(released_path.is_file() and report_path.is_file()
+            and owner.get("case") == report.get("case")
+            and owner.get("qualification_sha256") == sha256(released_path) == sha256(report_path)
+            and json.loads(report_path.read_text()) == report,
+            "Qualification source owner does not bind the selected report bytes")
+    provenance = report.get("source_sha256")
+    require(isinstance(provenance, dict) and provenance
+            and all(verify_hashes(provenance).values()),
+            "Qualification report provenance is missing or stale")
+    inventory = owner.get("source_sha256")
+    require(isinstance(inventory, dict) and inventory,
+            "Qualification owner execution source manifest is empty")
+    inventory = execution_source_hashes(inventory)
+    require(provenance.items() <= inventory.items(),
+            "Qualification report provenance is not frozen by its source owner")
+    return require_current_execution_source_closure(
+        inventory, submitted, label="qualification owner")
+
+
 def prerequisites(paths, case="dense", task=None):
     paths = paths if isinstance(paths, dict) else {str(path): sha256(path) for path in paths}
     case = get_case(case)
@@ -689,7 +728,7 @@ def prerequisites(paths, case="dense", task=None):
         qualified = json.loads(files["qualification"].read_text())
         readiness = json.loads(files["readiness"].read_text())
         if case.context_operands:
-            from context_operands import admit, require_release
+            from context_operands import admit, require_owner_release, require_release
             require(case.pilot_steps is None and readiness.get('pilot_steps') is None and
                     readiness.get('context_operand_gates') == case.context_operands,
                     f'CP rank all exchange readiness: formal CPU gates required for {case.name} '
@@ -697,7 +736,7 @@ def prerequisites(paths, case="dense", task=None):
             if case.pilot_steps is None and native.get('pilot_steps') is not None:
                 raise ValueError('CP rank all exchange manifest binding: wrong case or pilot native receipt at formal timing matrix')
             _, context_drift = admit(case, native, qualified, sha256(files['native_business']), 'all', paths)
-            require_release(case, qualification_owner, sha256(files['qualification']), 'all')
+            require_owner_release(case, qualification_owner, 'all')
         require(native_owner.get("freeze_released") is True and type(native_owner.get("owner_exit_code")) is int
                 and native_owner["owner_exit_code"] == 0
                 and isinstance(native_owner.get("terminal"), dict)
@@ -732,8 +771,8 @@ def prerequisites(paths, case="dense", task=None):
             check_frozen_native_inputs(case, files, native_owner, native_verified, qualification_owner)
             from probe_target_model_constructors import check_qualified_attention
             check_qualified_attention(case, native, qualified, native_owner=native_owner, native_verified=native_verified)
-        qualified_target, qualified_drift = require_current_execution_source_closure(
-            qualified["source_sha256"], paths, label="Dense overlap qualification")
+        qualified_target, qualified_drift = require_qualification_sources(
+            qualification_owner, qualified, files["qualification"], paths)
         cpu = json.loads(files["cpu_qualification"].read_text())
         cpu_target, cpu_drift = require_current_execution_source_closure(
             cpu["source_sha256"], paths, label="Dense overlap CPU qualification")
@@ -823,8 +862,8 @@ def prerequisites(paths, case="dense", task=None):
                 and qualified["ranks"] == case.world and qualified["steps"] == 15
                 and qualified["native_business_sha256"] == sha256(files["native_business"])
                 and qualified["native_directory"] == str(case.native_directory()), "Qwen operands are not source-bound/complete")
-        qualified_target, qualified_drift = require_current_execution_source_closure(
-            qualified["source_sha256"], paths, label="qualification")
+        qualified_target, qualified_drift = require_qualification_sources(
+            qualification, qualified, files["qualification"], paths)
         native_target, native_drift = require_current_execution_source_closure(
             native["source_sha256"], paths, label="native operand")
         require(sha256(business["configuration_report"]) == business["configuration_report_sha256"], "Qwen configuration source changed")

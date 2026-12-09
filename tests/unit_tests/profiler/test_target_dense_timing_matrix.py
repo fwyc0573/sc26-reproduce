@@ -728,11 +728,13 @@ def qwen_overlap_prerequisites(modules, monkeypatch, task, case=None):
         "qualification_submission": {"case": case.name, "freeze_released": True, "owner_exit_code": 0,
             "source_hashes_unchanged": True,
             "source_release_evidence": {"fixture": "qwen-overlap"},
-            "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE},
+            "terminal": {"phase": "Succeeded"}, "image": modules.cases.IMAGE,
+            "source_sha256": source_hashes["qualification"]},
         "qualification": {"passed": True, "execution_completed": True, "case": case.name,
             "ranks": case.world, "steps": 15, "total_rank_steps": case.world * 15,
             "native_directory": str(case.native_directory()),
-            "source_sha256": source_hashes["qualification"], "reductions": reductions},
+            "source_sha256": {path: digest for path, digest in source_hashes["qualification"].items()
+                              if not Path(path).is_relative_to(target)}, "reductions": reductions},
         "native_verified": {"passed": True},
         "cpu_qualification": {"passed": True, "execution_completed": True, "case": case.name,
             "target_source": str(target), "arguments": arguments, "source_sha256": source_hashes["cpu"]},
@@ -798,7 +800,7 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         docs["cpu_qualification"]["arguments"] = []
     elif failure.endswith("_hash"):
         key = {"native_target_hash": "native_submission", "cpu_hash": "cpu_qualification",
-               "readiness_hash": "readiness", "qualification_hash": "qualification"}[failure]
+               "readiness_hash": "readiness", "qualification_hash": "qualification_submission"}[failure]
         Path(next(path for path in docs[key]["source_sha256"]
                   if Path(path).is_relative_to(modules.timing.TARGET))).write_text("# changed\n")
     elif failure == "training_arguments":
@@ -839,6 +841,100 @@ def test_qwen_overlap_prerequisites_refuse_incomplete_evidence(modules, monkeypa
         modules.timing.prerequisites([], case)
 
 
+
+def test_qualification_sources_bind_lightweight_report_to_owner_execution_inventory(
+        modules, monkeypatch, tmp_path):
+    case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    owner, report = docs["qualification_submission"], docs["qualification"]
+    assert not any(Path(path).is_relative_to(modules.timing.TARGET) for path in report["source_sha256"])
+    selected = tmp_path / "selected-qualification.json"
+    selected.write_bytes(files["qualification"].read_bytes())
+    target, drift = modules.timing.require_qualification_sources(owner, report, selected)
+    assert target and all(target.values())
+    assert drift == {"refrozen": [], "unobserved": []}
+    modules.timing.require_qualification_release(case, {**files, "qualification": selected}, owner, report,
+        owner_report_path=files["qualification"], native_business_digest=report["native_business_sha256"])
+
+
+@pytest.mark.parametrize("fault, message", [
+    ("owner_report", "does not bind"), ("owner_digest", "does not bind"),
+    ("selected_bytes", "does not bind"), ("report_object", "does not bind"),
+    ("owner_case", "does not bind"), ("empty_provenance", "provenance is missing"),
+    ("stale_provenance", "provenance is missing or stale"),
+    ("unobserved_provenance", "not frozen"), ("different_provenance", "not frozen"),
+    ("empty_inventory", "execution source manifest is empty"),
+    ("missing_target", "target source manifest is empty"),
+    ("changed_target", "target or immutable source changed"),
+])
+def test_qualification_source_contract_refuses_unbound_or_incomplete_evidence(
+        modules, monkeypatch, tmp_path, fault, message):
+    _, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    owner, report = copy.deepcopy(docs["qualification_submission"]), copy.deepcopy(docs["qualification"])
+    provenance = next(iter(report["source_sha256"]))
+    if fault == "owner_report":
+        owner.pop("qualification_report")
+    elif fault == "owner_digest":
+        owner.pop("qualification_sha256")
+    elif fault == "owner_case":
+        owner["case"] = "tensor_parallel"
+    elif fault == "selected_bytes":
+        # JSON equality cannot replace the producer's exact-byte binding.
+        files["qualification"].write_text(files["qualification"].read_text() + "\n")
+    elif fault == "report_object":
+        report["steps"] = 2
+    elif fault == "empty_provenance":
+        report["source_sha256"] = {}
+    elif fault == "stale_provenance":
+        Path(provenance).write_text("# changed qualifier provenance\n")
+    elif fault == "unobserved_provenance":
+        owner["source_sha256"].pop(provenance)
+    elif fault == "different_provenance":
+        owner["source_sha256"][provenance] = "0" * 64
+    elif fault == "empty_inventory":
+        owner.pop("source_sha256")
+    elif fault == "missing_target":
+        owner["source_sha256"] = dict(report["source_sha256"])
+    elif fault == "changed_target":
+        target = next(path for path in owner["source_sha256"]
+                      if Path(path).is_relative_to(modules.timing.TARGET))
+        Path(target).write_text("# changed immutable target\n")
+    if fault == "empty_provenance":
+        files["qualification"].write_text(json.dumps(report))
+        owner["qualification_sha256"] = modules.timing.sha256(files["qualification"])
+    submitted = {path: modules.timing.sha256(path) for path in docs["qualification_submission"]["source_sha256"]}
+    with pytest.raises(ValueError, match=message):
+        modules.timing.require_qualification_sources(owner, report, files["qualification"], submitted)
+
+
+def test_qualification_owner_execution_drift_requires_complete_refreeze(
+        modules, monkeypatch, tmp_path):
+    _, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    owner, report = docs["qualification_submission"], docs["qualification"]
+    dependency = tmp_path / "worker_dependency.py"
+    dependency.write_text("# qualification execution dependency\n")
+    owner["source_sha256"][str(dependency)] = modules.timing.sha256(dependency)
+    dependency.write_text("# changed execution dependency\n")
+    with pytest.raises(ValueError, match="complete refreeze"):
+        modules.timing.require_qualification_sources(owner, report, files["qualification"])
+    submitted = {path: modules.timing.sha256(path) for path in owner["source_sha256"]}
+    _, drift = modules.timing.require_qualification_sources(owner, report, files["qualification"], submitted)
+    assert drift == {"refrozen": [str(dependency)], "unobserved": []}
+    assert str(dependency) not in report["source_sha256"]
+
+
+@pytest.mark.parametrize("field, value", [
+    ("freeze_released", False), ("owner_exit_code", 1),
+    ("terminal", {"phase": "Failed"}), ("source_hashes_unchanged", False),
+    ("source_release_evidence", None),
+])
+def test_qualification_source_contract_keeps_formal_release_requirements(
+        modules, monkeypatch, tmp_path, field, value):
+    case, _, docs, save = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
+    docs["qualification_submission"][field] = value
+    save()
+    with pytest.raises(ValueError, match="qualification release is incomplete"):
+        modules.timing.prerequisites([], case)
+
 def test_overlap_prerequisites_require_a_complete_refreeze_for_moved_harness_source(
         modules, monkeypatch, tmp_path):
     case, files, docs, _ = qwen_overlap_prerequisites(modules, monkeypatch, tmp_path)
@@ -858,6 +954,7 @@ def test_overlap_matrix_sources_include_readiness_freeze(modules, monkeypatch, t
     assert set(map(Path, docs["readiness"]["source_sha256"])) <= set(paths)
     assert files["native_verified"] in paths and files["cpu_qualification"] in paths
     assert INTEGRATION / "submit_target_dense_overlap_qualification.py" in paths
+    assert set(map(Path, docs["qualification_submission"]["source_sha256"])) <= set(paths)
 
 
 def test_overlap_qualification_plan_selects_family_and_freezes_ring(modules, monkeypatch, tmp_path):
