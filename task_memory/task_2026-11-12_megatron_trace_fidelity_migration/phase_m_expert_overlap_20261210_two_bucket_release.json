@@ -1,0 +1,34 @@
+{
+  "pilot_uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d",
+  "max_running_minutes": 30,
+  "max_bytes": 67108864,
+  "review_sha256": "9ee9497b1353d0d860cccd74d2208bcc4c83595e9b056f1c2fc8743aa7541796",
+  "ranks": [
+    4,
+    6,
+    7
+  ],
+  "plans": {
+    "4": "e3addf0cbdf2ee4db24a29682ecaff6a1776c896c8ed1929c82cc3cdb6d0ee9e",
+    "6": "be058b9c59d9c86e8e3b57b6b05559c4fa0d50692d7408f9694b96998164b58f",
+    "7": "3e45a9457e46cc42914a857435dcf521278314ef51b071ce1049b4ceb30356d9"
+  },
+  "selected_budgets": {
+    "4": "1ffb10159e9daf2bc707618adb0962be38d9d5d38e01a1a97834ca64b4b87610",
+    "6": "e0fe033c5a275d7ff8436fdcf2e83686a10ec5565b90094093bd4466f3099d49",
+    "7": "b2fbb06b0e0ed878d4d0735c203a0ee576f1b3ecf18a37aaad1bafea1ea336eb"
+  },
+  "rank5_terminal": {
+    "path": "phase_m_expert_overlap_20261210_rank5_strict_cloud.json",
+    "sha256": "e00350439a3367c72532901a4214913acf845351e86e80044543314ac65d1af2",
+    "uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+    "strict_steps": 15,
+    "container_seconds": 349.0,
+    "watchdog_running_seconds": 345.8594333380461,
+    "retained": 24245458,
+    "max_sampled": 24245458
+  },
+  "basis": "Same source and 2 buckets / 786 reduction inputs. The measured rank-five watchdog used 19.2% of its elapsed ceiling; sampled and retained bytes used 36.1% of storage. This supports the same spending limits for the three remaining separate attempts, not a runtime prediction. The initial four owners finished. Bind each original node before admitting the next.",
+  "aggregate_max_gpu_minutes": 90,
+  "aggregate_max_bytes": 201326592
+}
