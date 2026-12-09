@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | 新计划与两份旧 owner、十项来源反例对照通过；等待实际八卡执行。 |
 | 2026-12-09 | 核对 D1 最后一轮 CPU 等价性及两份新 native 计划的来源拒绝。 |
 | 2026-12-09 | Located repeated event checks in every measured rank-one command completion. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-two strict elapsed-cap stop. |
@@ -68,7 +69,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | 560 条 CPU 文本一致；新 native 计划被正式来源读取器拒绝，修复后硬件测量待做。 |
+| 09 non-overlap | TODO | 560 条 CPU 文本一致；新 native 计划通过来源核验，十个篡改反例被拒，硬件仍待测。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -98,11 +99,11 @@
 **需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 09：区分同一 native 清单中实际执行的源码与历史资格源码；用原发布凭据、真实新计划和错误来源的拒绝验证读取器，再安排新的匹配 native 测量。
+1. 09：原件、预算、监控与 SDK 核对后串行采集匹配 native；依次验证原 UID 和六个窗口。
 2. 并行：依原件为两个 rank 1 定价，保留查询数预测；每个 rep0 仍依赖自己的 strict。10 的原设备预算已耗。
 
 ## 4. 最值得关注的 3 点
 
 1. 最后一轮生产修复在 560 条 CPU 命令上逐字一致；还没有新的设备测量。
-2. 两份新 native 计划的六条命令各自都指向候选源码；同一清单内历史资格源码仍不同，正式检查拒绝，不可支出。
+2. 新 native 的真实入口和旧资格来源已独立核验；下一步是实际 SDK、完整输入和锁内八卡准入。
 3. 5%/10%、09、10、MG、Phase C 仍未通过；不补提耗尽的 attempt。
