@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified both original senders for the selected expert gradient. |
 | 2026-12-10 | Priced the conditional rank-zero diagnostic against current and historical operands. |
 | 2026-12-10 | Verified the eight-rank timing-off capture and measured its bucket layouts. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
@@ -90,3 +91,5 @@ Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267`
 Expert overlap original `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` released after 469 container seconds (8 H800, 0566). The 8 raw audit hashes, 8 snapshot paths and sizes, all 120 rank-steps and measured native gradient-buffer layouts passed the independent readback. Actual bucket counts in rank order: [5, 5, 5, 5, 2, 2, 2, 2]; final and maximum sampled storage 44,202 files / 281,124,773,270 bytes. Snapshot contents and ring semantics still require CPU qualification. Timing was disabled. [Terminal and original audit identities](../phase_m_expert_overlap_20261210_native_terminal.json).
 
 Single rank 0 strict remains conditional on the current 0-GPU qualification. Historical/current read footprints agree exactly. The independently checked proposal is 30 min / 64 MiB, with separate admission and executor checks. [Original decision](../phase_m_expert_overlap_20261210_rank0_strict_decision.tar.gz).
+
+Rank 0, step 5, microbatch 7, layer 4: in this native capture the BF16 input and output for the grouped FC2 gradient each identified exactly one of 288 EP exchanges (group [0,1], ordinal 321). Both ranks’ complete receive buffers matched the ordered slices from their two recorded senders byte for byte. Expert 10 had 19 local rows and 217 peer rows (222,175 nonzero peer elements); expert 15 had 21 local rows and zero peer rows. Both parameters belong to expert bucket 0 on [0,2]. This establishes an operand dependency in the captured sample; bucket launch order, last-ready parameter and device wait duration remain unmeasured. [Checks and evidence](../test_report_2026-12-10_expert_overlap_preparation.md).
