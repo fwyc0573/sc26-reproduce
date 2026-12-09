@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Reviewed and fixed the source and release bindings for one joint EP318/321 observation. |
 | 2026-12-10 | Released the three remaining two-bucket strict proposals against the verified rank-five cost. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
 | 2026-12-10 | Bound the registered rank-zero state replay to its original running worker. |
@@ -1273,3 +1274,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `类型决策都采纳无需提问，继续` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`。 Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one plan, one single-H800 attempt, 8 CPU, 128000 MiB, 30 minutes from first observed Running and 64 MiB. The four spending ceilings sum to 120 GPU-min, 960 CPU-core-min and 256 MiB. Defer ranks 4, 6 and 7 until the first two-bucket overlap replay (rank 5) is independently verified and its time and storage are compared to those ceilings. Each actual submission must have a fresh exclusive directory, live accounting and confirmed placement excluding active nodes. No replacement, timed repetition, or device trace. [phase_m_expert_overlap_20261210_remaining_strict_decision](phase_m_expert_overlap_20261210_remaining_strict_decision.json).
 
 **[Original Request]** `继续，类似的预算都批准`。 Rank 5 used 345.859 s from first observed Running (349 s container), with 24,245,458 B both sampled and retained. The limits were 1,800 s and 67,108,864 B. Under the standing comparable-budget decision, select the original rank 4, 6 and 7 plans at those same individual caps, one H800 and one attempt each (90 GPU-min total). All first-batch owners and verifiers exited zero. Serialize the next actual admissions until each node is bound. The reference is a spending comparison, not a bound on completion time. [Exact selection](phase_m_expert_overlap_20261210_two_bucket_release.json).
+
+**[Original Request]** `继续，类似的预算都批准` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`. Under the standing authorization select the distinct EP318/321 attempt 0 only for one 8-H800 node, 64 CPUs, 256000 MiB, 15 minutes, 120 GPU-min and 2 GiB, after the three strict admissions and live isolated accounting. No replacement. [Decision](qwen_bucket_profile_20261210ep318321_decision.json).
