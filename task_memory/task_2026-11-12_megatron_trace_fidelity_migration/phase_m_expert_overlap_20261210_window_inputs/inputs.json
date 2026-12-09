@@ -1,0 +1,36 @@
+{
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "inputs": {
+    "native-plan": {
+      "path": "target_qwen_expert_replicas_overlap_native_inputs_20261210qov3_plan.json",
+      "bytes": 321816,
+      "sha256": "50adbb1e7d817265f4d8f7123a2cfad56faec5be93972f5f74fd48f55d979fb9"
+    },
+    "bucket-evidence": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/bucket-evidence.json",
+      "bytes": 26871,
+      "sha256": "570c0854ed392edc93e29f9101a504d907e61a920c922b528ff6416c3774b875"
+    },
+    "fc2-operands": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/fc2-operands.json",
+      "bytes": 2467,
+      "sha256": "69df7df60f4c3590f184b39c323c8895ff93972836c595fe391d6aee68047940"
+    },
+    "prefix": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/prefix.json",
+      "bytes": 7283,
+      "sha256": "7e17d2122e767f4cfa88acda49c0d97db9fd601aec60e6315570ee1d80fd1b1e"
+    },
+    "manifest": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/manifest.json",
+      "bytes": 390604,
+      "sha256": "7497090deb13c81b86d9cd36faa43777161832ba67ca107bbc9ea85ce64d2270"
+    }
+  },
+  "case": "expert_replicas_overlap",
+  "rank": 0,
+  "step": 5,
+  "microbatch": 7,
+  "formal_eligible": false
+}
