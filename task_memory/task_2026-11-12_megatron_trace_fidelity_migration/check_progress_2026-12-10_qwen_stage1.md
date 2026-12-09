@@ -20,7 +20,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert rank 5 的四模式及全部十步已归档，8 个 GPU 中位数达标；TP rank 6 rep0 已启动。 |
+| 09 non-overlap | TODO | 两份 rep0 均已按 rank 对照；TP rank 6 的 8 项 GPU 中位数中有 8 项在 5% 内。正式整步未验收。 |
 | 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡采集已释放，120 个 rank-step、8 份审计、各 rank 的桶数已由原件核实；零 GPU qualification 已提交，rank 0 单卡仍待其终验及锁内登记。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -28,7 +28,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 最近一次终验至 expert_replicas rank 5 实测对照｜**当前前沿：** 09、10。
+**检测窗口：** 最近一次终验至 tensor_parallel rank 6 实测对照｜**当前前沿：** 09、10。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |

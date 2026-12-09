@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Compared the released tensor_parallel rank 6 with matched native host and GPU ordinals. |
 | 2026-12-10 | Compared the released expert_replicas rank 5 with matched native host and GPU ordinals. |
 | 2026-12-10 | Verified TP rank 6 strict and its separate rep0 admission. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
@@ -85,3 +86,31 @@ Median of corresponding replay on−off differences: 124.993572 ms; on_nvtx−nv
 CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/profiles.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/expert-r5-rep0 5` and `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/host-after-release.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/expert-r5-rep0 5` (Python 3.12.13, one systemd scope per reader, 30 GiB / 60 s). Host reader also reproduced every one of the 40 prior Expert rank-one replay wall times, both paired differences and all four mode medians exactly. The native reference receipt checks and both independently rehashed original host/profile sources refer to the indicated UIDs.
 
 [host samples](phase_m_qwen_expert_replicas_20261210_stage1_rank5_host_times.json.gz), [GPU samples and frozen-count comparison](phase_m_qwen_expert_replicas_20261210_stage1_rank5_profile_comparisons.json.gz), [terminal proof](phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_verified.json)
+
+tensor_parallel rank 6 rep0 `exp-1210-035619-702568` / `7471dcca-f626-4123-a71d-e2a80da79b9c` released, 550 container seconds, 18 files / 309,019,076 bytes. Both modes matched 20/20 predicted activity counts across 18 groups; 0 steps had unassigned activities. 8/8 same-rank native/replay GPU medians were within 5%; largest difference 0.539% (nvtx, backward); 0/80 individual GPU interval comparisons exceeded 5%. Host off medians: native 839.610 ms, replay 695.017 ms (17.221% difference).
+
+Both profiles and SQLite exports match the receipt, with all 10 corresponding ordinals 5–14 and worker UUID. Each profiled ordinal was tested against 25 kernels and 9 memory copies outside explicit commands. GPU numbers below count active time in explicit commands; the host numbers are separately measured per-rank wall time. No simulated-step result or new policy.
+
+| Replay mode | GPU interval | Native median ms | Replay median ms | Absolute difference ms | Relative difference | Ordinals above 5% / 10 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| nvtx | total | 52.435354 | 52.581024 | 0.145669 | 0.278% | 0 |
+| nvtx | forward | 24.594512 | 24.594857 | 0.000345 | 0.001% | 0 |
+| nvtx | backward | 25.303980 | 25.440485 | 0.136505 | 0.539% | 0 |
+| nvtx | optimizer | 2.540945 | 2.547792 | 0.006848 | 0.270% | 0 |
+| on_nvtx | total | 52.435354 | 52.576822 | 0.141468 | 0.270% | 0 |
+| on_nvtx | forward | 24.594512 | 24.630395 | 0.035883 | 0.146% | 0 |
+| on_nvtx | backward | 25.303980 | 25.399210 | 0.095230 | 0.376% | 0 |
+| on_nvtx | optimizer | 2.540945 | 2.543885 | 0.002941 | 0.116% | 0 |
+
+| Mode | Native mode | Native median ms | Replay median ms | Absolute difference ms | Relative difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| on | off | 839.609727 | 940.273304 | 100.663577 | 11.989% |
+| off | off | 839.609727 | 695.016936 | 144.592791 | 17.221% |
+| nvtx | nvtx | 1380.516637 | 1157.815183 | 222.701454 | 16.132% |
+| on_nvtx | nvtx | 1380.516637 | 1363.794523 | 16.722114 | 1.211% |
+
+Median of corresponding replay on−off differences: 238.849034 ms; on_nvtx−nvtx: 199.018931 ms. The executions are independent.
+
+CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/profiles.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/tp-r6-rep0 6` and `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/host-after-release.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/tp-r6-rep0 6` (Python 3.12.13, one systemd scope per reader, 30 GiB / 60 s). Host reader also reproduced every one of the 40 prior Expert rank-one replay wall times, both paired differences and all four mode medians exactly. The native reference receipt checks and both independently rehashed original host/profile sources refer to the indicated UIDs.
+
+[host samples](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_host_times.json.gz), [GPU samples and frozen-count comparison](phase_m_qwen_tensor_parallel_20261210_stage1_rank6_profile_comparisons.json.gz), [terminal proof](phase_m_allocation_measurement_tensor_parallel_d10s1t_rank6_rep0_verified.json)
