@@ -1,0 +1,100 @@
+{
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "case": "expert_replicas_overlap",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "rank": 0,
+  "step": 5,
+  "source_digests": {
+    "business": "c11d190c5844cdffe2d9c2fe2d4b5d8d0e1e35f0c5dbf93271921b0972c4a210",
+    "audit": "a27381cec8001cff8ff930b535a90d3d6338ea72f35b00a5685051be596ab0dc",
+    "samples/rank0.json": "16f2f05dc366baee602f61f8dd57d4171dd9efa0723d921430ed5b221b92a459",
+    "ep_manifest": "7497090deb13c81b86d9cd36faa43777161832ba67ca107bbc9ea85ce64d2270",
+    "reduction_manifest": "fee96c83e508370d882a6c3281d5089358ff87785ed6dfc6884ec301753a9b00",
+    "moe_data.pkl_only": "8d959a1574b5dfc1a25ada7a551e6cee3909522ce7a82c3c7cf80dc3e4ca4846"
+  },
+  "bucket_evidence": [
+    {
+      "buffer": "expert",
+      "bucket": 0,
+      "group": [
+        0,
+        2
+      ],
+      "parameters": [
+        "decoder.layers.5.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.5.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight9",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight8",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight7",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight6",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight5",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight4",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight3",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight2",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight1",
+        "decoder.layers.5.mlp.experts.linear_fc1.weight0",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight15",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight14",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight13",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight12",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight11",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight10",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight9",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight8",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight7",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight6",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight5",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight4",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight3",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight2",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight1",
+        "decoder.layers.4.mlp.experts.linear_fc2.weight0",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight15",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight14",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight13",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight12",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight11",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight10",
+        "decoder.layers.4.mlp.experts.linear_fc1.weight9"
+      ],
+      "param_count": 55
+    }
+  ],
+  "example": {
+    "layer": "0.decoder.layers.5.mlp",
+    "microbatch": 7,
+    "exact_matching_EP_group_ordinals": [
+      318
+    ],
+    "exact_matching_EP_output_group_ordinals": [
+      318
+    ],
+    "reconstructed_inverse_combine_input_raw_sha256": "d3d46c0916718b8a31adccc507ed9f187a502ea2bcec272d9dbe50d0cbd1543c",
+    "reconstructed_inverse_combine_output_raw_sha256": "cffddda21177830c417791e778617d3d3c7563b24713d26aac6b4120e9579cc1",
+    "retained_storages": {
+      "expert_output_gradient": {
+        "sha256": "8738fda7a13304a8822fb418d46d54bb90ec674fcdfd4381e058509ba0b884df"
+      }
+    }
+  }
+}

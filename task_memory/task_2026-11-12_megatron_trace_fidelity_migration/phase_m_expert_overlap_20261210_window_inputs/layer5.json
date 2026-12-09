@@ -1,0 +1,39 @@
+{
+  "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+  "target_commit": "685fb8bd970185e9ac3283fe32a5d6667bf4b268",
+  "case": "expert_replicas_overlap",
+  "rank": 0,
+  "step": 5,
+  "microbatch": 7,
+  "layer": "0.decoder.layers.5.mlp",
+  "selected_group_ordinal": 318,
+  "control_group_ordinal": 319,
+  "inputs": {
+    "native-plan": {
+      "path": "target_qwen_expert_replicas_overlap_native_inputs_20261210qov3_plan.json",
+      "bytes": 321816,
+      "sha256": "50adbb1e7d817265f4d8f7123a2cfad56faec5be93972f5f74fd48f55d979fb9"
+    },
+    "prefix": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/prefix.json",
+      "bytes": 7283,
+      "sha256": "7e17d2122e767f4cfa88acda49c0d97db9fd601aec60e6315570ee1d80fd1b1e"
+    },
+    "manifest": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/manifest.json",
+      "bytes": 390604,
+      "sha256": "7497090deb13c81b86d9cd36faa43777161832ba67ca107bbc9ea85ce64d2270"
+    },
+    "bucket-evidence": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/layer5-bucket-evidence.json",
+      "sha256": "1e75e0a007cf5b11661df48820fc7656789c87a26af7cab49f058f332567d68f",
+      "bytes": 4809
+    },
+    "fc2-operands": {
+      "path": "phase_m_expert_overlap_20261210_window_inputs/layer5-fc2-operands.json",
+      "sha256": "d75ef691833d0a56316208c85606662d0ccfeec8729a9681af2ccc9fd94b3aa1",
+      "bytes": 6882
+    }
+  },
+  "formal_eligible": false
+}

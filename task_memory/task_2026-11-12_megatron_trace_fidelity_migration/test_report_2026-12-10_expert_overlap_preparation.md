@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
 | 2026-12-10 | Verified the original rank-zero strict state replay and independent cloud originals. |
 | 2026-12-10 | Verified the second FC2 exchange for the same bucket and the remaining ranks’ strict inputs. |
@@ -89,3 +90,9 @@ Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one plan, one sing
 Commands: `bash "$Z/env.bash" "$Z/remaining-stage.py"`; individual `bash "$Z/env.bash" "$Z/rankN-strict/price.py"`, invoked through `remaining-prices.bash` (host StepMind Python 3.10.6). All seven: same 1,881 pins, different plan and directory, SDK interception before job creation, complete per-rank qualification and attempt 1 refused (PASS). Initial CPU checks for ranks 1 and 2 failed with `KeyError: uid`: the qualification owner stores its UID inside `source_release_evidence`; the current native owner has a top-level UID. The corrected checks read the actual schemas and compare the original live release; no GPU or qualification was repeated. The original xargs driver retained exit 123 from those first two failures; the two corrected subprocesses each exited 0 and all seven individual success receipts and proposals were checked.
 
 Execution uses `python3 -B "$Z/remaining-owners.py"`; only a fresh locked actual admission plus production receipt establishes an attempt. No prices for the other three were registered by this decision. A verified rank-five result is required before deciding them.
+
+## Layer-five operands for a separate single-target physical question
+
+For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct the recorded grouped gradient supplied by EP 318. Slot 3 uses 198 peer rows and zero local rows; slot 4 uses 115 local rows and zero peer rows; slot 8 uses 5 local and 193 peer rows. The two-layer probes separately select 318/319 and 321/322. No native device order or elapsed time was measured. [Five inputs for the layer-five observation](phase_m_expert_overlap_20261210_window_inputs/layer5.json); [CPU reproduction evidence](phase_m_expert_overlap_20261210_layer5_window_checks.tar.gz). The rank-zero EP318 tensor file (3,858,725 bytes) matched the original two-sender inventory. Each of four TE dispatch combinations checked every native slot and 16 fixture gradients; all 55 registrations and six fixture steps on all eight ranks passed. Both SQLite fixtures passed the positive event-instance check and all 16 negative controls. Expected label pairs were checked independently against their original manifest. The CPU probes now use each original exchange ordinal rather than assuming 321; collector and reader production logic were unchanged. These are two separately selected fixture windows, not a two-layer hardware capture.
+
+Commands on the CPU host: `python -B "$Z/layer5-window.py"`, then `probe_qwen_fc2_wgrad.py --bucket-evidence "$Z/layer5-window/bucket-evidence.json" --fc2-operands "$Z/layer5-window/fc2-operands.json" --collective "$Z/layer5-window/collective318.pt" --output "$Z/layer5-window/te.json"`; `bash "$Z/layer-windows.bash"` ran both distinct windows and reader controls. Absolute interpreter `/data/ycfeng/envs/megatron-core020-cu130/bin/python` (3.12.13), Torch 2.11.0+cu130, TE 2.20.2, no visible GPU. PASS for fixture selection, all slot identities and scoped control rejections only.

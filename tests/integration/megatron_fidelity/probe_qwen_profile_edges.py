@@ -14,6 +14,10 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
 
     manifest = json.loads(manifest_bytes)
     original = exchange_record(evidence, manifest)
+    selected = original['group_ordinal']
+    control = selected + 1
+    ep_label = f"ep:{original['rank']}:{original['step']}:{selected}"
+    control_label = f"ep:{original['rank']}:{original['step']}:{control}"
     pid = 23 << 24
     tid = pid + 31
     names = ['cudaLaunchKernel_v7000', 'cudaEventRecordWithFlags_v11010', 'cudaStreamWaitEvent_v3020',
@@ -32,7 +36,7 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
     ex = evidence['example']; params = bucket['parameters']; layer = ex['layer'].split('.',1)[1]+'.experts.linear_fc2'
     native = dict(rank=0,native_pid=23,profile_id='fixture:23',native_exit_after_prefix=True,formal_eligible=False,
         completed_iterations=list(range(6)),initial=prefix['ranks']['0']['initial'],prefix=prefix['ranks']['0']['prefix'],
-        exchange=dict(rank=0,step=5,group_ordinal=321,control_group_ordinal=322,
+        exchange=dict(rank=0,step=5,group_ordinal=selected,control_group_ordinal=control,
             members=original['members'], group_calls=sum(r['members']==original['members'] for r in manifest['records']),
             **{k+'_identity':original[k+'_identity'] for k in ('input','output')}),
         backward=dict(rank=0,iteration=5,microbatch=7,buffer='expert',bucket=0,group=[0,2],all_reduce=[{}],
@@ -41,11 +45,11 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
             fc2_wgrad=dict(layer=layer,gemm_calls=[{}],grad_output=operands['parameters'])))
     ep_call = dict(method='alltoall_base', async_op=False, returns_work=False, members=original['members'],
                    backend='nccl', thread=tid-pid, device=0, stream_handle=10)
-    native['exchange']['backend_calls'] = {'321':ep_call.copy(), '322':ep_call.copy()}
+    native['exchange']['backend_calls'] = {str(selected):ep_call.copy(), str(control):ep_call.copy()}
     native['backward']['backend_call'] = dict(ep_call, method='allreduce_coalesced', async_op=True, returns_work=True, members=bucket['group'])
-    for start,end,label in [(3,21,'ep:0:5:321:alltoall_base'),(71,79,'ep:0:5:322:alltoall_base'),
-             (51,63,'bucket:0:5:expert:0:allreduce_coalesced'),(1,200,'window:fixture:23'),(2,22,'ep:0:5:321'),(36,47,'wgrad:0:5:7:'+layer),
-             (48,65,'bucket:0:5:expert:0'),(49,51,'bucket:0:5:expert:0:all_reduce'),(70,80,'ep:0:5:322')]:
+    for start,end,label in [(3,21,ep_label+':alltoall_base'),(71,79,control_label+':alltoall_base'),
+             (51,63,'bucket:0:5:expert:0:allreduce_coalesced'),(1,200,'window:fixture:23'),(2,22,ep_label),(36,47,'wgrad:0:5:7:'+layer),
+             (48,65,'bucket:0:5:expert:0'),(49,51,'bucket:0:5:expert:0:all_reduce'),(70,80,control_label)]:
         db.execute('insert into NVTX_EVENTS values(?,?,?,?)',(start,end,tid,'qwen:'+label))
     for i,t,k in [(1,5,1),(2,10,2),(3,15,3),(4,40,1),(5,52,2),(6,54,3),(7,56,1),(8,72,1)]:
         db.execute('insert into CUPTI_ACTIVITY_KIND_RUNTIME values(?,?,?,?,?,0)',(t,t+1,tid,i,k))
@@ -80,7 +84,7 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
     failures = {'missing_wait':'delete from CUPTI_ACTIVITY_KIND_SYNCHRONIZATION where correlationId=3',
         'reused_event':'update CUPTI_ACTIVITY_KIND_SYNCHRONIZATION set cudaEventSyncId=102 where correlationId=3',
         'missing_instance':'update CUPTI_ACTIVITY_KIND_CUDA_EVENT set cudaEventSyncId=null where correlationId=2',
-        'wrong_control':'delete from NVTX_EVENTS where text="qwen:ep:0:5:322"',
+        'wrong_control':f'delete from NVTX_EVENTS where text="qwen:{control_label}"',
         'ambiguous_launch':'insert into CUPTI_ACTIVITY_KIND_RUNTIME select * from CUPTI_ACTIVITY_KIND_RUNTIME where correlationId=4',
         'ambiguous_gemm':'insert into CUPTI_ACTIVITY_KIND_KERNEL select * from CUPTI_ACTIVITY_KIND_KERNEL where correlationId=4',
         'wrong_context':'update CUPTI_ACTIVITY_KIND_KERNEL set contextId=10 where correlationId=1',
@@ -104,7 +108,7 @@ def exercise(evidence, operands, prefix, manifest_bytes, historical_profile=None
         rejected=read(other);assert rejected['status']=='unknown'
         refused['ep_'+key]=rejected['reason']
     for field, value in [('backend','gloo'),('returns_work',True),('thread',17),('device',1)]:
-        other=deepcopy(native);other['exchange']['backend_calls']['321'][field]=value
+        other=deepcopy(native);other['exchange']['backend_calls'][str(selected)][field]=value
         rejected=read(other);assert rejected['status']=='unknown'
         refused['backend_'+field]=rejected['reason']
     db.close()

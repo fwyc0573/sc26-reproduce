@@ -106,7 +106,8 @@ def exercise(plan, evidence, prefix, manifest):
         for r in (ref, control):
             assert ex.collective(r['kind'], tensor, tensor, r['members'], lambda: 42, input_splits=r['input_splits'],
                                   output_splits=r['output_splits'], async_op=r['async_op']) == 42
-    assert ex.neighbor_seen and events[-4:] == ['start','qwen:ep:0:5:321','qwen:ep:0:5:322','stop']
+    expected_ranges = [f"qwen:ep:{r['rank']}:{r['step']}:{r['group_ordinal']}" for r in (ref, control)]
+    assert ex.neighbor_seen and events[-4:] == ['start', *expected_ranges, 'stop']
     return dict(native_argument_delta=argv[-2:], completed_fixture_iterations=completed, profiled_ddp_events=events[:-4],
                 control_ranges=events[-3:-1], refused_exits=['early', 'nonzero', 'no_interval'],
                 native_ddp_registrations=observed['registrations_at_backward_return'], native_ddp_transport=observed['all_reduce'],
