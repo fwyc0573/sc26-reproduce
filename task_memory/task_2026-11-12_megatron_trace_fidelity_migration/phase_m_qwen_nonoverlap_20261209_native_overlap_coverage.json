@@ -1,0 +1,5177 @@
+{
+  "definition": "Per measured ordinal: native total compute gpu_activity_ms minus active_ms, in ns. Strictly below 1 ms is a coverage label, not proof of no peer wait. No samples removed and no formal gate assessed.",
+  "cases": [
+    {
+      "case": "expert_replicas",
+      "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "native_summary_sha256": "b7941777c93f44e9758bd0407e403fb162c31ac6b1c7a78d7e7c068dbf021690",
+      "comparison_sha256": "b4e65605dff531d013b2c6f1292e41efab0c033ca677c1a87ffcc38d064367df",
+      "profiles": [
+        "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+        "9ce74a2b5bb03d292d375fd07f5828e256173b7883f006625371c070184b1501",
+        "947f7a30ebfe5c2ca2b05b48d28e62ec0aec7a1adce3869ece5bb7dda5c356b2"
+      ],
+      "replay_profiles": {
+        "on_nvtx": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+        "nvtx": "37af83fd210c26cb89b479690baedab5ce9db7b713d1d60e435b2bb0c789eb07"
+      },
+      "rows": [
+        {
+          "repetition": 0,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 62380003,
+              "active_ns": 62088100,
+              "overlap_ns": 291903,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 66442569,
+              "active_ns": 60142478,
+              "overlap_ns": 6300091,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61696447,
+              "active_ns": 61615805,
+              "overlap_ns": 80642,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 64582685,
+              "active_ns": 60313199,
+              "overlap_ns": 4269486,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 65341765,
+              "active_ns": 59471614,
+              "overlap_ns": 5870151,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 64908255,
+              "active_ns": 59560364,
+              "overlap_ns": 5347891,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 65031407,
+              "active_ns": 59467709,
+              "overlap_ns": 5563698,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61770404,
+              "active_ns": 60298444,
+              "overlap_ns": 1471960,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63168359,
+              "active_ns": 59730933,
+              "overlap_ns": 3437426,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65541024,
+              "active_ns": 59052240,
+              "overlap_ns": 6488784,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            7
+          ],
+          "median_overlap_ns": 4808688.5
+        },
+        {
+          "repetition": 0,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 66588360,
+              "active_ns": 59422060,
+              "overlap_ns": 7166300,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 59.42206,
+                    "predicted_ms": 62.100855,
+                    "absolute_error_ms": 2.678795000000001,
+                    "relative_error": 0.04508081678757015,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.957108,
+                    "predicted_ms": 24.363142,
+                    "absolute_error_ms": 0.40603399999999823,
+                    "relative_error": 0.016948372900435153,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 30.772725,
+                    "predicted_ms": 33.04069,
+                    "absolute_error_ms": 2.2679649999999967,
+                    "relative_error": 0.07370049288777632,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.692227,
+                    "predicted_ms": 4.697023,
+                    "absolute_error_ms": 0.0047959999999998,
+                    "relative_error": 0.001022115937698624,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 59.42206,
+                    "predicted_ms": 62.035329,
+                    "absolute_error_ms": 2.6132689999999954,
+                    "relative_error": 0.043978095003774614,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.957108,
+                    "predicted_ms": 24.299233,
+                    "absolute_error_ms": 0.34212499999999935,
+                    "relative_error": 0.014280730378641667,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 30.772725,
+                    "predicted_ms": 33.04522,
+                    "absolute_error_ms": 2.2724949999999993,
+                    "relative_error": 0.0738477011704358,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.692227,
+                    "predicted_ms": 4.690876,
+                    "absolute_error_ms": 0.001350999999999658,
+                    "relative_error": 0.0002879229841181294,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62438792,
+              "active_ns": 60925439,
+              "overlap_ns": 1513353,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 60.925439,
+                    "predicted_ms": 61.508078,
+                    "absolute_error_ms": 0.5826390000000004,
+                    "relative_error": 0.009563148162133068,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.940759,
+                    "predicted_ms": 24.169514,
+                    "absolute_error_ms": 0.2287549999999996,
+                    "relative_error": 0.00955504376448548,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 32.298533,
+                    "predicted_ms": 32.643302,
+                    "absolute_error_ms": 0.34476899999999944,
+                    "relative_error": 0.010674447659898344,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.686147,
+                    "predicted_ms": 4.695262,
+                    "absolute_error_ms": 0.00911499999999954,
+                    "relative_error": 0.0019450947654863452,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 60.925439,
+                    "predicted_ms": 61.517929,
+                    "absolute_error_ms": 0.5924900000000051,
+                    "relative_error": 0.009724837600267518,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.940759,
+                    "predicted_ms": 24.115734,
+                    "absolute_error_ms": 0.17497499999999988,
+                    "relative_error": 0.007308665527270873,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 32.298533,
+                    "predicted_ms": 32.698869,
+                    "absolute_error_ms": 0.4003360000000029,
+                    "relative_error": 0.012394866355075721,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.686147,
+                    "predicted_ms": 4.703326,
+                    "absolute_error_ms": 0.01717899999999961,
+                    "relative_error": 0.0036659114620176472,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64462404,
+              "active_ns": 58853381,
+              "overlap_ns": 5609023,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 58.853381,
+                    "predicted_ms": 60.964042,
+                    "absolute_error_ms": 2.1106610000000003,
+                    "relative_error": 0.03586303733340316,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.603663,
+                    "predicted_ms": 24.032019,
+                    "absolute_error_ms": 0.4283559999999973,
+                    "relative_error": 0.018147861202729307,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 30.56735,
+                    "predicted_ms": 32.227957,
+                    "absolute_error_ms": 1.6606070000000024,
+                    "relative_error": 0.05432616828086184,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.682368,
+                    "predicted_ms": 4.704066,
+                    "absolute_error_ms": 0.021697999999999773,
+                    "relative_error": 0.004633980071621831,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 58.853381,
+                    "predicted_ms": 60.917933,
+                    "absolute_error_ms": 2.064551999999999,
+                    "relative_error": 0.035079581919006474,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.603663,
+                    "predicted_ms": 23.980843,
+                    "absolute_error_ms": 0.3771799999999992,
+                    "relative_error": 0.01597972314720809,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 30.56735,
+                    "predicted_ms": 32.238371,
+                    "absolute_error_ms": 1.6710209999999996,
+                    "relative_error": 0.05466685859258325,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.682368,
+                    "predicted_ms": 4.698719,
+                    "absolute_error_ms": 0.01635099999999934,
+                    "relative_error": 0.003492036508023149,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61699716,
+              "active_ns": 60965282,
+              "overlap_ns": 734434,
+              "below_one_ms": true,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 60.965282,
+                    "predicted_ms": 61.274993,
+                    "absolute_error_ms": 0.30971100000000007,
+                    "relative_error": 0.005080120846484399,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.087487,
+                    "predicted_ms": 24.093463,
+                    "absolute_error_ms": 0.005976000000000425,
+                    "relative_error": 0.0002480956191071499,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 32.186234,
+                    "predicted_ms": 32.471485,
+                    "absolute_error_ms": 0.28525100000000236,
+                    "relative_error": 0.008862515571097953,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.691561,
+                    "predicted_ms": 4.710045,
+                    "absolute_error_ms": 0.018483999999999945,
+                    "relative_error": 0.003939840066024921,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 60.965282,
+                    "predicted_ms": 61.285067,
+                    "absolute_error_ms": 0.319784999999996,
+                    "relative_error": 0.005245362434311318,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.087487,
+                    "predicted_ms": 24.062888,
+                    "absolute_error_ms": 0.024598999999998483,
+                    "relative_error": 0.0010212356315957112,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 32.186234,
+                    "predicted_ms": 32.514536,
+                    "absolute_error_ms": 0.32830200000000076,
+                    "relative_error": 0.010200074976152872,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.691561,
+                    "predicted_ms": 4.707643,
+                    "absolute_error_ms": 0.01608199999999993,
+                    "relative_error": 0.0034278569542205524,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 62539961,
+              "active_ns": 60277947,
+              "overlap_ns": 2262014,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 60.277947,
+                    "predicted_ms": 61.173036,
+                    "absolute_error_ms": 0.8950890000000058,
+                    "relative_error": 0.014849361077277662,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.822288,
+                    "predicted_ms": 24.061126,
+                    "absolute_error_ms": 0.23883800000000122,
+                    "relative_error": 0.010025821197359432,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.772805,
+                    "predicted_ms": 32.418533,
+                    "absolute_error_ms": 0.6457279999999948,
+                    "relative_error": 0.020323292199099032,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.682854,
+                    "predicted_ms": 4.693377,
+                    "absolute_error_ms": 0.01052300000000006,
+                    "relative_error": 0.0022471339059471126,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 60.277947,
+                    "predicted_ms": 61.171531,
+                    "absolute_error_ms": 0.8935840000000042,
+                    "relative_error": 0.014824393405435727,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.822288,
+                    "predicted_ms": 24.047683,
+                    "absolute_error_ms": 0.2253949999999989,
+                    "relative_error": 0.0094615177181973,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.772805,
+                    "predicted_ms": 32.423724,
+                    "absolute_error_ms": 0.6509189999999982,
+                    "relative_error": 0.02048667091243591,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.682854,
+                    "predicted_ms": 4.700124,
+                    "absolute_error_ms": 0.017269999999999897,
+                    "relative_error": 0.0036879219382026213,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62344225,
+              "active_ns": 59757441,
+              "overlap_ns": 2586784,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 59.757441,
+                    "predicted_ms": 60.736881,
+                    "absolute_error_ms": 0.9794399999999968,
+                    "relative_error": 0.016390260084932298,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.825718,
+                    "predicted_ms": 23.944963,
+                    "absolute_error_ms": 0.11924500000000293,
+                    "relative_error": 0.00500488589682808,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.242344,
+                    "predicted_ms": 32.090381,
+                    "absolute_error_ms": 0.8480370000000015,
+                    "relative_error": 0.02714383402218481,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.689379,
+                    "predicted_ms": 4.701537,
+                    "absolute_error_ms": 0.012158000000000335,
+                    "relative_error": 0.0025926673873023134,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 59.757441,
+                    "predicted_ms": 60.759039,
+                    "absolute_error_ms": 1.0015980000000013,
+                    "relative_error": 0.016761059095552658,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.825718,
+                    "predicted_ms": 23.930004,
+                    "absolute_error_ms": 0.10428600000000188,
+                    "relative_error": 0.0043770349334278985,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.242344,
+                    "predicted_ms": 32.132175,
+                    "absolute_error_ms": 0.8898309999999974,
+                    "relative_error": 0.02848156975673776,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.689379,
+                    "predicted_ms": 4.69686,
+                    "absolute_error_ms": 0.007481000000000293,
+                    "relative_error": 0.0015953071824649475,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61799519,
+              "active_ns": 59926853,
+              "overlap_ns": 1872666,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 59.926853,
+                    "predicted_ms": 60.646602,
+                    "absolute_error_ms": 0.7197490000000002,
+                    "relative_error": 0.012010458817185014,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.820636,
+                    "predicted_ms": 23.891249,
+                    "absolute_error_ms": 0.07061299999999804,
+                    "relative_error": 0.0029643624964504744,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.431809,
+                    "predicted_ms": 32.063835,
+                    "absolute_error_ms": 0.6320259999999962,
+                    "relative_error": 0.020107846799399812,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.674408,
+                    "predicted_ms": 4.691518,
+                    "absolute_error_ms": 0.017110000000000625,
+                    "relative_error": 0.003660356562799102,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 59.926853,
+                    "predicted_ms": 60.636772,
+                    "absolute_error_ms": 0.7099189999999993,
+                    "relative_error": 0.011846425508110684,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.820636,
+                    "predicted_ms": 23.853583,
+                    "absolute_error_ms": 0.03294700000000006,
+                    "relative_error": 0.0013831284773420853,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.431809,
+                    "predicted_ms": 32.086647,
+                    "absolute_error_ms": 0.654837999999998,
+                    "relative_error": 0.020833608399694652,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.674408,
+                    "predicted_ms": 4.696542,
+                    "absolute_error_ms": 0.02213400000000032,
+                    "relative_error": 0.004735145070776946,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 63283357,
+              "active_ns": 60262448,
+              "overlap_ns": 3020909,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 60.262448,
+                    "predicted_ms": 61.352514,
+                    "absolute_error_ms": 1.0900660000000002,
+                    "relative_error": 0.018088644523700733,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.955397,
+                    "predicted_ms": 24.121572,
+                    "absolute_error_ms": 0.16617499999999907,
+                    "relative_error": 0.006936850180358066,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.62519,
+                    "predicted_ms": 32.54643,
+                    "absolute_error_ms": 0.921240000000001,
+                    "relative_error": 0.02912994356713749,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.681861,
+                    "predicted_ms": 4.684512,
+                    "absolute_error_ms": 0.002651000000000181,
+                    "relative_error": 0.000566227831197932,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 60.262448,
+                    "predicted_ms": 61.357857,
+                    "absolute_error_ms": 1.0954090000000036,
+                    "relative_error": 0.018177306703504703,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.955397,
+                    "predicted_ms": 24.100323,
+                    "absolute_error_ms": 0.1449259999999981,
+                    "relative_error": 0.006049826684149635,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.62519,
+                    "predicted_ms": 32.557347,
+                    "absolute_error_ms": 0.9321570000000001,
+                    "relative_error": 0.029475143074239242,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.681861,
+                    "predicted_ms": 4.700187,
+                    "absolute_error_ms": 0.018326000000000064,
+                    "relative_error": 0.003914255463799559,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64267727,
+              "active_ns": 58317768,
+              "overlap_ns": 5949959,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 58.317768,
+                    "predicted_ms": 60.514202,
+                    "absolute_error_ms": 2.1964339999999964,
+                    "relative_error": 0.03766320411988326,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.768806,
+                    "predicted_ms": 23.853186,
+                    "absolute_error_ms": 0.08437999999999946,
+                    "relative_error": 0.003550031078548895,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 29.854148,
+                    "predicted_ms": 31.966489,
+                    "absolute_error_ms": 2.1123410000000007,
+                    "relative_error": 0.07075536036064405,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.694814,
+                    "predicted_ms": 4.694527,
+                    "absolute_error_ms": 0.00028700000000014825,
+                    "relative_error": 6.113128230429326e-05,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 58.317768,
+                    "predicted_ms": 60.467175,
+                    "absolute_error_ms": 2.1494069999999965,
+                    "relative_error": 0.036856811803908485,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.768806,
+                    "predicted_ms": 23.81774,
+                    "absolute_error_ms": 0.048933999999999145,
+                    "relative_error": 0.0020587487650830733,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 29.854148,
+                    "predicted_ms": 31.946394,
+                    "absolute_error_ms": 2.092246000000003,
+                    "relative_error": 0.07008225456643422,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.694814,
+                    "predicted_ms": 4.703041,
+                    "absolute_error_ms": 0.008226999999999762,
+                    "relative_error": 0.001752359092394238,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 64195398,
+              "active_ns": 60139972,
+              "overlap_ns": 4055426,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 60.139972,
+                    "predicted_ms": 61.70202,
+                    "absolute_error_ms": 1.5620479999999972,
+                    "relative_error": 0.025973540526423877,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.159942,
+                    "predicted_ms": 24.200268,
+                    "absolute_error_ms": 0.040326000000000306,
+                    "relative_error": 0.0016691265235653423,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.285727,
+                    "predicted_ms": 32.810747,
+                    "absolute_error_ms": 1.5250199999999978,
+                    "relative_error": 0.048744911697273255,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.694303,
+                    "predicted_ms": 4.691005,
+                    "absolute_error_ms": 0.003298000000000023,
+                    "relative_error": 0.0007025537124467729,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 60.139972,
+                    "predicted_ms": 61.712243,
+                    "absolute_error_ms": 1.5722710000000006,
+                    "relative_error": 0.026143527303271786,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.159942,
+                    "predicted_ms": 24.173455,
+                    "absolute_error_ms": 0.013512999999999664,
+                    "relative_error": 0.0005593142566318936,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 31.285727,
+                    "predicted_ms": 32.844422,
+                    "absolute_error_ms": 1.5586950000000002,
+                    "relative_error": 0.04982128112285836,
+                    "within_5pct": true
+                  },
+                  "optimizer": {
+                    "actual_ms": 4.694303,
+                    "predicted_ms": 4.694366,
+                    "absolute_error_ms": 6.299999999992423e-05,
+                    "relative_error": 1.3420522705910597e-05,
+                    "within_5pct": true
+                  }
+                }
+              }
+            }
+          ],
+          "below_one_ms_ordinals": [
+            8
+          ],
+          "median_overlap_ns": 2803846.5
+        },
+        {
+          "repetition": 0,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 67609643,
+              "active_ns": 59143342,
+              "overlap_ns": 8466301,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 67446806,
+              "active_ns": 60609059,
+              "overlap_ns": 6837747,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 63700469,
+              "active_ns": 61078060,
+              "overlap_ns": 2622409,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63485193,
+              "active_ns": 61067787,
+              "overlap_ns": 2417406,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 63341297,
+              "active_ns": 60590857,
+              "overlap_ns": 2750440,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62871454,
+              "active_ns": 59808593,
+              "overlap_ns": 3062861,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 66597118,
+              "active_ns": 59322635,
+              "overlap_ns": 7274483,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 64257214,
+              "active_ns": 59093827,
+              "overlap_ns": 5163387,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63643991,
+              "active_ns": 60164717,
+              "overlap_ns": 3479274,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 64233282,
+              "active_ns": 60245678,
+              "overlap_ns": 3987604,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 3733439.0
+        },
+        {
+          "repetition": 0,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 61585548,
+              "active_ns": 60876178,
+              "overlap_ns": 709370,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 64300316,
+              "active_ns": 60949873,
+              "overlap_ns": 3350443,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64642736,
+              "active_ns": 59464606,
+              "overlap_ns": 5178130,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 66159023,
+              "active_ns": 58200197,
+              "overlap_ns": 7958826,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 64678562,
+              "active_ns": 58847648,
+              "overlap_ns": 5830914,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62670348,
+              "active_ns": 58569139,
+              "overlap_ns": 4101209,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62667501,
+              "active_ns": 60683770,
+              "overlap_ns": 1983731,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61890190,
+              "active_ns": 59778013,
+              "overlap_ns": 2112177,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63916318,
+              "active_ns": 58646943,
+              "overlap_ns": 5269375,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 63750320,
+              "active_ns": 59238567,
+              "overlap_ns": 4511753,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5
+          ],
+          "median_overlap_ns": 4306481.0
+        },
+        {
+          "repetition": 0,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 61626425,
+              "active_ns": 60872954,
+              "overlap_ns": 753471,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 63349341,
+              "active_ns": 61327313,
+              "overlap_ns": 2022028,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61541697,
+              "active_ns": 60627206,
+              "overlap_ns": 914491,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61774204,
+              "active_ns": 60642015,
+              "overlap_ns": 1132189,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 62276172,
+              "active_ns": 60370005,
+              "overlap_ns": 1906167,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62586709,
+              "active_ns": 58944329,
+              "overlap_ns": 3642380,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61351163,
+              "active_ns": 60418815,
+              "overlap_ns": 932348,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61305515,
+              "active_ns": 60633863,
+              "overlap_ns": 671652,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63131733,
+              "active_ns": 59534054,
+              "overlap_ns": 3597679,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 63216822,
+              "active_ns": 59807357,
+              "overlap_ns": 3409465,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            7,
+            11,
+            12
+          ],
+          "median_overlap_ns": 1519178.0
+        },
+        {
+          "repetition": 0,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 64004327,
+              "active_ns": 59328520,
+              "overlap_ns": 4675807,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62674392,
+              "active_ns": 60600197,
+              "overlap_ns": 2074195,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61797925,
+              "active_ns": 57915589,
+              "overlap_ns": 3882336,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61499645,
+              "active_ns": 60027563,
+              "overlap_ns": 1472082,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61417780,
+              "active_ns": 59861918,
+              "overlap_ns": 1555862,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 60733146,
+              "active_ns": 59673921,
+              "overlap_ns": 1059225,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61692091,
+              "active_ns": 58961760,
+              "overlap_ns": 2730331,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 60744410,
+              "active_ns": 59909985,
+              "overlap_ns": 834425,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 60217824,
+              "active_ns": 60039329,
+              "overlap_ns": 178495,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 62184678,
+              "active_ns": 60215286,
+              "overlap_ns": 1969392,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            12,
+            13
+          ],
+          "median_overlap_ns": 1762627.0
+        },
+        {
+          "repetition": 0,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 65102856,
+              "active_ns": 58166391,
+              "overlap_ns": 6936465,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 66913963,
+              "active_ns": 59963761,
+              "overlap_ns": 6950202,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64253527,
+              "active_ns": 59616164,
+              "overlap_ns": 4637363,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 64644187,
+              "active_ns": 59164770,
+              "overlap_ns": 5479417,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 65190186,
+              "active_ns": 58264050,
+              "overlap_ns": 6926136,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 64547486,
+              "active_ns": 59155093,
+              "overlap_ns": 5392393,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 66538996,
+              "active_ns": 59144659,
+              "overlap_ns": 7394337,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 64515069,
+              "active_ns": 58687589,
+              "overlap_ns": 5827480,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64541540,
+              "active_ns": 59057209,
+              "overlap_ns": 5484331,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65403928,
+              "active_ns": 59205881,
+              "overlap_ns": 6198047,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 6012763.5
+        },
+        {
+          "repetition": 0,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 59706259,
+              "active_ns": 59706259,
+              "overlap_ns": 0,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 61536775,
+              "active_ns": 61514566,
+              "overlap_ns": 22209,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61739387,
+              "active_ns": 60241909,
+              "overlap_ns": 1497478,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 62208730,
+              "active_ns": 60624642,
+              "overlap_ns": 1584088,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61114072,
+              "active_ns": 61057659,
+              "overlap_ns": 56413,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61097274,
+              "active_ns": 59508000,
+              "overlap_ns": 1589274,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62710798,
+              "active_ns": 62035030,
+              "overlap_ns": 675768,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61022931,
+              "active_ns": 60211611,
+              "overlap_ns": 811320,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 60950110,
+              "active_ns": 60067547,
+              "overlap_ns": 882563,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 60499296,
+              "active_ns": 60320706,
+              "overlap_ns": 178590,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "median_overlap_ns": 743544.0
+        },
+        {
+          "repetition": 1,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 62248690,
+              "active_ns": 62080532,
+              "overlap_ns": 168158,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 63673410,
+              "active_ns": 61681515,
+              "overlap_ns": 1991895,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 62386711,
+              "active_ns": 61169728,
+              "overlap_ns": 1216983,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63155185,
+              "active_ns": 61140218,
+              "overlap_ns": 2014967,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61711771,
+              "active_ns": 61609787,
+              "overlap_ns": 101984,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61785063,
+              "active_ns": 61289866,
+              "overlap_ns": 495197,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62378455,
+              "active_ns": 60892409,
+              "overlap_ns": 1486046,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 62062650,
+              "active_ns": 59996804,
+              "overlap_ns": 2065846,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 61091409,
+              "active_ns": 61034736,
+              "overlap_ns": 56673,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 63152658,
+              "active_ns": 60613720,
+              "overlap_ns": 2538938,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            9,
+            10,
+            13
+          ],
+          "median_overlap_ns": 1351514.5
+        },
+        {
+          "repetition": 1,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 67547767,
+              "active_ns": 58800442,
+              "overlap_ns": 8747325,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 66216342,
+              "active_ns": 58861676,
+              "overlap_ns": 7354666,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 66944776,
+              "active_ns": 57411134,
+              "overlap_ns": 9533642,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 65908057,
+              "active_ns": 58479320,
+              "overlap_ns": 7428737,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 67374796,
+              "active_ns": 57655234,
+              "overlap_ns": 9719562,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 65920933,
+              "active_ns": 57751645,
+              "overlap_ns": 8169288,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 65581699,
+              "active_ns": 57724424,
+              "overlap_ns": 7857275,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 65941740,
+              "active_ns": 58658639,
+              "overlap_ns": 7283101,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 66841513,
+              "active_ns": 56882980,
+              "overlap_ns": 9958533,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 67111830,
+              "active_ns": 58434519,
+              "overlap_ns": 8677311,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 8423299.5
+        },
+        {
+          "repetition": 1,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 67127697,
+              "active_ns": 59470273,
+              "overlap_ns": 7657424,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 68945045,
+              "active_ns": 59739722,
+              "overlap_ns": 9205323,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 67382316,
+              "active_ns": 59178198,
+              "overlap_ns": 8204118,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 65299743,
+              "active_ns": 59940478,
+              "overlap_ns": 5359265,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 66503178,
+              "active_ns": 58952288,
+              "overlap_ns": 7550890,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 66559629,
+              "active_ns": 58095793,
+              "overlap_ns": 8463836,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 66800592,
+              "active_ns": 59286623,
+              "overlap_ns": 7513969,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 65572695,
+              "active_ns": 58436894,
+              "overlap_ns": 7135801,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64365473,
+              "active_ns": 59944823,
+              "overlap_ns": 4420650,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 66471549,
+              "active_ns": 59034677,
+              "overlap_ns": 7436872,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 7532429.5
+        },
+        {
+          "repetition": 1,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 61475781,
+              "active_ns": 60992930,
+              "overlap_ns": 482851,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62615244,
+              "active_ns": 62103948,
+              "overlap_ns": 511296,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61576397,
+              "active_ns": 61262865,
+              "overlap_ns": 313532,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63460398,
+              "active_ns": 59833664,
+              "overlap_ns": 3626734,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61303810,
+              "active_ns": 60900287,
+              "overlap_ns": 403523,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 60580002,
+              "active_ns": 59657762,
+              "overlap_ns": 922240,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61867797,
+              "active_ns": 61169013,
+              "overlap_ns": 698784,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 62089130,
+              "active_ns": 59712602,
+              "overlap_ns": 2376528,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63727535,
+              "active_ns": 58921347,
+              "overlap_ns": 4806188,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 62558214,
+              "active_ns": 60167345,
+              "overlap_ns": 2390869,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "median_overlap_ns": 810512.0
+        },
+        {
+          "repetition": 1,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 61221966,
+              "active_ns": 61115148,
+              "overlap_ns": 106818,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62049749,
+              "active_ns": 61969494,
+              "overlap_ns": 80255,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 60941334,
+              "active_ns": 60921847,
+              "overlap_ns": 19487,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61929044,
+              "active_ns": 60490943,
+              "overlap_ns": 1438101,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61452980,
+              "active_ns": 60847027,
+              "overlap_ns": 605953,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 60761347,
+              "active_ns": 59746793,
+              "overlap_ns": 1014554,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 60899598,
+              "active_ns": 60620175,
+              "overlap_ns": 279423,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 60895547,
+              "active_ns": 60876443,
+              "overlap_ns": 19104,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 61020852,
+              "active_ns": 60584085,
+              "overlap_ns": 436767,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 61478589,
+              "active_ns": 60833853,
+              "overlap_ns": 644736,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            7,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "median_overlap_ns": 358095.0
+        },
+        {
+          "repetition": 1,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 65790129,
+              "active_ns": 58601189,
+              "overlap_ns": 7188940,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 66170824,
+              "active_ns": 58882939,
+              "overlap_ns": 7287885,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 63979911,
+              "active_ns": 57070366,
+              "overlap_ns": 6909545,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63864812,
+              "active_ns": 59020376,
+              "overlap_ns": 4844436,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 64824453,
+              "active_ns": 58479315,
+              "overlap_ns": 6345138,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62999383,
+              "active_ns": 58813582,
+              "overlap_ns": 4185801,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 63713730,
+              "active_ns": 58284422,
+              "overlap_ns": 5429308,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 65778745,
+              "active_ns": 57762710,
+              "overlap_ns": 8016035,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64457022,
+              "active_ns": 58210154,
+              "overlap_ns": 6246868,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65100146,
+              "active_ns": 58977139,
+              "overlap_ns": 6123007,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 6296003.0
+        },
+        {
+          "repetition": 1,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 64029273,
+              "active_ns": 58791240,
+              "overlap_ns": 5238033,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 67708869,
+              "active_ns": 59332977,
+              "overlap_ns": 8375892,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 65278257,
+              "active_ns": 59081283,
+              "overlap_ns": 6196974,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63862288,
+              "active_ns": 59600009,
+              "overlap_ns": 4262279,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 63418695,
+              "active_ns": 59084275,
+              "overlap_ns": 4334420,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 66066583,
+              "active_ns": 58429810,
+              "overlap_ns": 7636773,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 65310905,
+              "active_ns": 59724408,
+              "overlap_ns": 5586497,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 65666535,
+              "active_ns": 58024237,
+              "overlap_ns": 7642298,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 66018111,
+              "active_ns": 58462449,
+              "overlap_ns": 7555662,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 66655680,
+              "active_ns": 58581713,
+              "overlap_ns": 8073967,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 6876318.0
+        },
+        {
+          "repetition": 1,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 59772988,
+              "active_ns": 59604671,
+              "overlap_ns": 168317,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 61540985,
+              "active_ns": 61540985,
+              "overlap_ns": 0,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 60904011,
+              "active_ns": 60610696,
+              "overlap_ns": 293315,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 62140016,
+              "active_ns": 60493112,
+              "overlap_ns": 1646904,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 62207199,
+              "active_ns": 60449511,
+              "overlap_ns": 1757688,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 60040491,
+              "active_ns": 59995659,
+              "overlap_ns": 44832,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62949293,
+              "active_ns": 61858423,
+              "overlap_ns": 1090870,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 60484815,
+              "active_ns": 60484815,
+              "overlap_ns": 0,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 60574524,
+              "active_ns": 60242689,
+              "overlap_ns": 331835,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 60485398,
+              "active_ns": 60429942,
+              "overlap_ns": 55456,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            7,
+            10,
+            12,
+            13,
+            14
+          ],
+          "median_overlap_ns": 230816.0
+        },
+        {
+          "repetition": 2,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 62698333,
+              "active_ns": 61739550,
+              "overlap_ns": 958783,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 65149053,
+              "active_ns": 60831153,
+              "overlap_ns": 4317900,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 63662711,
+              "active_ns": 60397542,
+              "overlap_ns": 3265169,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 63488435,
+              "active_ns": 60907192,
+              "overlap_ns": 2581243,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 63296245,
+              "active_ns": 60577288,
+              "overlap_ns": 2718957,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 65359668,
+              "active_ns": 59197424,
+              "overlap_ns": 6162244,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 63368836,
+              "active_ns": 60448618,
+              "overlap_ns": 2920218,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 63254375,
+              "active_ns": 59390967,
+              "overlap_ns": 3863408,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 62647052,
+              "active_ns": 60050191,
+              "overlap_ns": 2596861,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 62007260,
+              "active_ns": 61170616,
+              "overlap_ns": 836644,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            14
+          ],
+          "median_overlap_ns": 2819587.5
+        },
+        {
+          "repetition": 2,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 67126098,
+              "active_ns": 59166324,
+              "overlap_ns": 7959774,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 64360390,
+              "active_ns": 60065763,
+              "overlap_ns": 4294627,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64011550,
+              "active_ns": 59256058,
+              "overlap_ns": 4755492,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 64362612,
+              "active_ns": 59437581,
+              "overlap_ns": 4925031,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 64732344,
+              "active_ns": 59199284,
+              "overlap_ns": 5533060,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61068982,
+              "active_ns": 60599795,
+              "overlap_ns": 469187,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62333242,
+              "active_ns": 59620309,
+              "overlap_ns": 2712933,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 62208169,
+              "active_ns": 60863661,
+              "overlap_ns": 1344508,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64215005,
+              "active_ns": 58365715,
+              "overlap_ns": 5849290,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 67427641,
+              "active_ns": 58234543,
+              "overlap_ns": 9193098,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            10
+          ],
+          "median_overlap_ns": 4840261.5
+        },
+        {
+          "repetition": 2,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 62704144,
+              "active_ns": 61560857,
+              "overlap_ns": 1143287,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62923218,
+              "active_ns": 62923218,
+              "overlap_ns": 0,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 63510102,
+              "active_ns": 60966124,
+              "overlap_ns": 2543978,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61795370,
+              "active_ns": 61780042,
+              "overlap_ns": 15328,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61609826,
+              "active_ns": 61384802,
+              "overlap_ns": 225024,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62072440,
+              "active_ns": 60122927,
+              "overlap_ns": 1949513,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61809003,
+              "active_ns": 61747947,
+              "overlap_ns": 61056,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 60693566,
+              "active_ns": 60693566,
+              "overlap_ns": 0,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 61251780,
+              "active_ns": 61210853,
+              "overlap_ns": 40927,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 61843825,
+              "active_ns": 61282679,
+              "overlap_ns": 561146,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            14
+          ],
+          "median_overlap_ns": 143040.0
+        },
+        {
+          "repetition": 2,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 66518948,
+              "active_ns": 58182288,
+              "overlap_ns": 8336660,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 68669102,
+              "active_ns": 58688818,
+              "overlap_ns": 9980284,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 65979871,
+              "active_ns": 58711369,
+              "overlap_ns": 7268502,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 66955209,
+              "active_ns": 57895789,
+              "overlap_ns": 9059420,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 66606147,
+              "active_ns": 57851166,
+              "overlap_ns": 8754981,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 64540626,
+              "active_ns": 57612241,
+              "overlap_ns": 6928385,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 67189888,
+              "active_ns": 58140613,
+              "overlap_ns": 9049275,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 64684385,
+              "active_ns": 58291261,
+              "overlap_ns": 6393124,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 66654640,
+              "active_ns": 57199050,
+              "overlap_ns": 9455590,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 66844971,
+              "active_ns": 57694907,
+              "overlap_ns": 9150064,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 8902128.0
+        },
+        {
+          "repetition": 2,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 62165350,
+              "active_ns": 60807679,
+              "overlap_ns": 1357671,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62576561,
+              "active_ns": 61810645,
+              "overlap_ns": 765916,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 63029512,
+              "active_ns": 59884594,
+              "overlap_ns": 3144918,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61257820,
+              "active_ns": 61052059,
+              "overlap_ns": 205761,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61336891,
+              "active_ns": 60955550,
+              "overlap_ns": 381341,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61094591,
+              "active_ns": 59837725,
+              "overlap_ns": 1256866,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61212119,
+              "active_ns": 60675447,
+              "overlap_ns": 536672,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61665736,
+              "active_ns": 60588584,
+              "overlap_ns": 1077152,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 62002473,
+              "active_ns": 60261488,
+              "overlap_ns": 1740985,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 61503955,
+              "active_ns": 60885587,
+              "overlap_ns": 618368,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            6,
+            8,
+            9,
+            11,
+            14
+          ],
+          "median_overlap_ns": 921534.0
+        },
+        {
+          "repetition": 2,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 64036616,
+              "active_ns": 59711526,
+              "overlap_ns": 4325090,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 65144588,
+              "active_ns": 59739696,
+              "overlap_ns": 5404892,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61168376,
+              "active_ns": 58620873,
+              "overlap_ns": 2547503,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 62918930,
+              "active_ns": 59678915,
+              "overlap_ns": 3240015,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 64420875,
+              "active_ns": 58782231,
+              "overlap_ns": 5638644,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61755596,
+              "active_ns": 59538757,
+              "overlap_ns": 2216839,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 62532938,
+              "active_ns": 58936674,
+              "overlap_ns": 3596264,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61828961,
+              "active_ns": 59834639,
+              "overlap_ns": 1994322,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63054210,
+              "active_ns": 59029396,
+              "overlap_ns": 4024814,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65161836,
+              "active_ns": 59210320,
+              "overlap_ns": 5951516,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 3810539.0
+        },
+        {
+          "repetition": 2,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 60664747,
+              "active_ns": 59863531,
+              "overlap_ns": 801216,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 62341985,
+              "active_ns": 61917282,
+              "overlap_ns": 424703,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61615830,
+              "active_ns": 60669265,
+              "overlap_ns": 946565,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 60898018,
+              "active_ns": 60868322,
+              "overlap_ns": 29696,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 60555138,
+              "active_ns": 60310046,
+              "overlap_ns": 245092,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61390961,
+              "active_ns": 60437518,
+              "overlap_ns": 953443,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61718119,
+              "active_ns": 61442320,
+              "overlap_ns": 275799,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 60840506,
+              "active_ns": 60194574,
+              "overlap_ns": 645932,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 61908161,
+              "active_ns": 60179800,
+              "overlap_ns": 1728361,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 61399620,
+              "active_ns": 60845475,
+              "overlap_ns": 554145,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14
+          ],
+          "median_overlap_ns": 600038.5
+        },
+        {
+          "repetition": 2,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 63194292,
+              "active_ns": 57642550,
+              "overlap_ns": 5551742,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 66013152,
+              "active_ns": 59102221,
+              "overlap_ns": 6910931,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64882680,
+              "active_ns": 58611965,
+              "overlap_ns": 6270715,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 66424364,
+              "active_ns": 58381473,
+              "overlap_ns": 8042891,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 65509996,
+              "active_ns": 58661332,
+              "overlap_ns": 6848664,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 64282965,
+              "active_ns": 57756583,
+              "overlap_ns": 6526382,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 66580267,
+              "active_ns": 59672157,
+              "overlap_ns": 6908110,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 64689375,
+              "active_ns": 58265809,
+              "overlap_ns": 6423566,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 63310345,
+              "active_ns": 58645479,
+              "overlap_ns": 4664866,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 64880312,
+              "active_ns": 58158361,
+              "overlap_ns": 6721951,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 6624166.5
+        }
+      ]
+    },
+    {
+      "case": "tensor_parallel",
+      "native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "native_summary_sha256": "b9001ecbfd828e9abcb8e657df8da34d930b136c5af968d0f1359b09345509ec",
+      "comparison_sha256": "7a014c2ea1e66168e3e1497cda636c6dea543ff4f05c4f1f595b681f4fd98416",
+      "profiles": [
+        "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+        "edaa3d634191a1058d3d95f7064fd94ef8d83d212cebd8b5dd5474cdf55a598b",
+        "2ff44d31b79265762bc93ec56753c46ad15db6eccf862dc4d6331077d0aacdf4"
+      ],
+      "replay_profiles": {
+        "on_nvtx": "8e35e883aa1d97965bf2e1bf7901e284e28a7935b0b9bb8b9dcbfb97be1a2928",
+        "nvtx": "fe03d96e6b1d97e74fbd685f448a1f6b2a1c1abc6c41c4a341fdcb7565d8451c"
+      },
+      "rows": [
+        {
+          "repetition": 0,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 59636072,
+              "active_ns": 53032165,
+              "overlap_ns": 6603907,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 58360234,
+              "active_ns": 52611222,
+              "overlap_ns": 5749012,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 57859061,
+              "active_ns": 53221240,
+              "overlap_ns": 4637821,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 57008590,
+              "active_ns": 52260461,
+              "overlap_ns": 4748129,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 55951354,
+              "active_ns": 52982308,
+              "overlap_ns": 2969046,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 57661290,
+              "active_ns": 53096626,
+              "overlap_ns": 4564664,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 57532389,
+              "active_ns": 52536011,
+              "overlap_ns": 4996378,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 58453743,
+              "active_ns": 52647897,
+              "overlap_ns": 5805846,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54090729,
+              "active_ns": 53074922,
+              "overlap_ns": 1015807,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 54814143,
+              "active_ns": 53759935,
+              "overlap_ns": 1054208,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 4692975.0
+        },
+        {
+          "repetition": 0,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 58030557,
+              "active_ns": 53153332,
+              "overlap_ns": 4877225,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 53.153332,
+                    "predicted_ms": 55.37597,
+                    "absolute_error_ms": 2.2226380000000034,
+                    "relative_error": 0.04181559116557366,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.152263,
+                    "predicted_ms": 24.950062,
+                    "absolute_error_ms": 0.7977989999999977,
+                    "relative_error": 0.03303205997715401,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 26.464513,
+                    "predicted_ms": 27.892032,
+                    "absolute_error_ms": 1.4275190000000002,
+                    "relative_error": 0.053940875465949445,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.536556,
+                    "predicted_ms": 2.533876,
+                    "absolute_error_ms": 0.0026800000000002377,
+                    "relative_error": 0.0010565506931446568,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 53.153332,
+                    "predicted_ms": 55.387481,
+                    "absolute_error_ms": 2.234149000000002,
+                    "relative_error": 0.042032153318252975,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.152263,
+                    "predicted_ms": 24.954691,
+                    "absolute_error_ms": 0.802427999999999,
+                    "relative_error": 0.03322371903618303,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 26.464513,
+                    "predicted_ms": 27.898273,
+                    "absolute_error_ms": 1.4337599999999995,
+                    "relative_error": 0.05417670070104821,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.536556,
+                    "predicted_ms": 2.534517,
+                    "absolute_error_ms": 0.002038999999999902,
+                    "relative_error": 0.0008038458445230076,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 58468586,
+              "active_ns": 52341921,
+              "overlap_ns": 6126665,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 52.341921,
+                    "predicted_ms": 54.602731,
+                    "absolute_error_ms": 2.2608099999999993,
+                    "relative_error": 0.043193103287133834,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.181935,
+                    "predicted_ms": 24.650255,
+                    "absolute_error_ms": 0.46832000000000207,
+                    "relative_error": 0.019366522985030027,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.628844,
+                    "predicted_ms": 27.410028,
+                    "absolute_error_ms": 1.7811839999999997,
+                    "relative_error": 0.06949919395506093,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.531142,
+                    "predicted_ms": 2.542448,
+                    "absolute_error_ms": 0.011305999999999816,
+                    "relative_error": 0.004466758482929767,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 52.341921,
+                    "predicted_ms": 54.635878,
+                    "absolute_error_ms": 2.293956999999999,
+                    "relative_error": 0.04382638153460204,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.181935,
+                    "predicted_ms": 24.65943,
+                    "absolute_error_ms": 0.4774950000000011,
+                    "relative_error": 0.019745938445372594,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.628844,
+                    "predicted_ms": 27.44168,
+                    "absolute_error_ms": 1.8128360000000008,
+                    "relative_error": 0.07073420869080169,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.531142,
+                    "predicted_ms": 2.534768,
+                    "absolute_error_ms": 0.003626000000000129,
+                    "relative_error": 0.001432554949505057,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 58302652,
+              "active_ns": 52792400,
+              "overlap_ns": 5510252,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 52.7924,
+                    "predicted_ms": 54.986534,
+                    "absolute_error_ms": 2.1941339999999983,
+                    "relative_error": 0.04156155052621207,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.286103,
+                    "predicted_ms": 24.793931,
+                    "absolute_error_ms": 0.507828,
+                    "relative_error": 0.02091023001920069,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.967112,
+                    "predicted_ms": 27.653099,
+                    "absolute_error_ms": 1.6859870000000008,
+                    "relative_error": 0.06492778249656722,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.539185,
+                    "predicted_ms": 2.539504,
+                    "absolute_error_ms": 0.00031900000000018025,
+                    "relative_error": 0.0001256308618711044,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 52.7924,
+                    "predicted_ms": 54.992059,
+                    "absolute_error_ms": 2.199658999999997,
+                    "relative_error": 0.0416662057417355,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 24.286103,
+                    "predicted_ms": 24.779374,
+                    "absolute_error_ms": 0.493271,
+                    "relative_error": 0.02031083373071423,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.967112,
+                    "predicted_ms": 27.683829,
+                    "absolute_error_ms": 1.7167169999999992,
+                    "relative_error": 0.06611120250877338,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.539185,
+                    "predicted_ms": 2.528856,
+                    "absolute_error_ms": 0.010328999999999589,
+                    "relative_error": 0.004067840665410196,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 58375374,
+              "active_ns": 51417128,
+              "overlap_ns": 6958246,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.417128,
+                    "predicted_ms": 54.034834,
+                    "absolute_error_ms": 2.6177059999999983,
+                    "relative_error": 0.05091116718926811,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.893882,
+                    "predicted_ms": 24.477813,
+                    "absolute_error_ms": 0.5839309999999998,
+                    "relative_error": 0.024438515265120992,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.993631,
+                    "predicted_ms": 27.019459,
+                    "absolute_error_ms": 2.0258280000000006,
+                    "relative_error": 0.08105376925825626,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.529615,
+                    "predicted_ms": 2.537562,
+                    "absolute_error_ms": 0.007946999999999704,
+                    "relative_error": 0.0031415847866176094,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.417128,
+                    "predicted_ms": 54.035345,
+                    "absolute_error_ms": 2.6182170000000013,
+                    "relative_error": 0.05092110551176646,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.893882,
+                    "predicted_ms": 24.471812,
+                    "absolute_error_ms": 0.5779299999999985,
+                    "relative_error": 0.02418736310826338,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.993631,
+                    "predicted_ms": 27.028063,
+                    "absolute_error_ms": 2.034431999999999,
+                    "relative_error": 0.08139801695880038,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.529615,
+                    "predicted_ms": 2.53547,
+                    "absolute_error_ms": 0.005854999999999944,
+                    "relative_error": 0.002314581467930868,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 58475039,
+              "active_ns": 51600291,
+              "overlap_ns": 6874748,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.600291,
+                    "predicted_ms": 54.222155,
+                    "absolute_error_ms": 2.621864000000002,
+                    "relative_error": 0.050811031278874035,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.996745,
+                    "predicted_ms": 24.551874,
+                    "absolute_error_ms": 0.5551290000000009,
+                    "relative_error": 0.023133512482630493,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.064178,
+                    "predicted_ms": 27.134366,
+                    "absolute_error_ms": 2.0701880000000017,
+                    "relative_error": 0.08259548747220044,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.539368,
+                    "predicted_ms": 2.535915,
+                    "absolute_error_ms": 0.0034529999999999283,
+                    "relative_error": 0.001359787159639693,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.600291,
+                    "predicted_ms": 54.217559,
+                    "absolute_error_ms": 2.617268000000003,
+                    "relative_error": 0.05072196201374141,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.996745,
+                    "predicted_ms": 24.546999,
+                    "absolute_error_ms": 0.5502539999999989,
+                    "relative_error": 0.02293035993006547,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.064178,
+                    "predicted_ms": 27.133009,
+                    "absolute_error_ms": 2.068831000000003,
+                    "relative_error": 0.08254134645867912,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.539368,
+                    "predicted_ms": 2.537551,
+                    "absolute_error_ms": 0.0018169999999999575,
+                    "relative_error": 0.0007155323686838448,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 59814904,
+              "active_ns": 51852869,
+              "overlap_ns": 7962035,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.852869,
+                    "predicted_ms": 54.878591,
+                    "absolute_error_ms": 3.025722000000002,
+                    "relative_error": 0.05835206534087828,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 24.09094,
+                    "predicted_ms": 24.769485,
+                    "absolute_error_ms": 0.6785449999999997,
+                    "relative_error": 0.02816598273043724,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.229057,
+                    "predicted_ms": 27.560868,
+                    "absolute_error_ms": 2.3318109999999983,
+                    "relative_error": 0.0924256106758171,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.532872,
+                    "predicted_ms": 2.548238,
+                    "absolute_error_ms": 0.015366000000000213,
+                    "relative_error": 0.0060666310812390895,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.852869,
+                    "predicted_ms": 54.840138,
+                    "absolute_error_ms": 2.987269000000005,
+                    "relative_error": 0.05761048631658173,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 24.09094,
+                    "predicted_ms": 24.766655,
+                    "absolute_error_ms": 0.6757150000000003,
+                    "relative_error": 0.028048511183042267,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.229057,
+                    "predicted_ms": 27.535965,
+                    "absolute_error_ms": 2.306908,
+                    "relative_error": 0.09143853454372075,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.532872,
+                    "predicted_ms": 2.537518,
+                    "absolute_error_ms": 0.00464600000000015,
+                    "relative_error": 0.0018342814007182955,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 58424479,
+              "active_ns": 51701771,
+              "overlap_ns": 6722708,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.701771,
+                    "predicted_ms": 54.27652,
+                    "absolute_error_ms": 2.574748999999997,
+                    "relative_error": 0.04980001555459284,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.881763,
+                    "predicted_ms": 24.531513,
+                    "absolute_error_ms": 0.6497500000000009,
+                    "relative_error": 0.02720695285352262,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.290487,
+                    "predicted_ms": 27.200774,
+                    "absolute_error_ms": 1.9102870000000003,
+                    "relative_error": 0.07553381633180889,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.529521,
+                    "predicted_ms": 2.544233,
+                    "absolute_error_ms": 0.01471200000000028,
+                    "relative_error": 0.005816120917754896,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.701771,
+                    "predicted_ms": 54.2788,
+                    "absolute_error_ms": 2.577028999999996,
+                    "relative_error": 0.04984411462423591,
+                    "within_5pct": true
+                  },
+                  "forward": {
+                    "actual_ms": 23.881763,
+                    "predicted_ms": 24.537021,
+                    "absolute_error_ms": 0.6552579999999999,
+                    "relative_error": 0.02743758909256406,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.290487,
+                    "predicted_ms": 27.204899,
+                    "absolute_error_ms": 1.9144120000000022,
+                    "relative_error": 0.07569692113876661,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.529521,
+                    "predicted_ms": 2.53688,
+                    "absolute_error_ms": 0.0073590000000001154,
+                    "relative_error": 0.002909246454170618,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 59321737,
+              "active_ns": 51638699,
+              "overlap_ns": 7683038,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.638699,
+                    "predicted_ms": 54.59667,
+                    "absolute_error_ms": 2.9579710000000006,
+                    "relative_error": 0.05728205894575308,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 24.039914,
+                    "predicted_ms": 24.664976,
+                    "absolute_error_ms": 0.6250619999999998,
+                    "relative_error": 0.026001008156684744,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.060627,
+                    "predicted_ms": 27.384931,
+                    "absolute_error_ms": 2.3243040000000015,
+                    "relative_error": 0.09274724052195507,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.538158,
+                    "predicted_ms": 2.546763,
+                    "absolute_error_ms": 0.008604999999999752,
+                    "relative_error": 0.0033902538770241063,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.638699,
+                    "predicted_ms": 54.581205,
+                    "absolute_error_ms": 2.9425059999999945,
+                    "relative_error": 0.05698257425114437,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 24.039914,
+                    "predicted_ms": 24.656735,
+                    "absolute_error_ms": 0.6168210000000016,
+                    "relative_error": 0.02565820326977882,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 25.060627,
+                    "predicted_ms": 27.3769,
+                    "absolute_error_ms": 2.316272999999999,
+                    "relative_error": 0.09242677767000797,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.538158,
+                    "predicted_ms": 2.54757,
+                    "absolute_error_ms": 0.009411999999999754,
+                    "relative_error": 0.0037082009866997064,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 58244183,
+              "active_ns": 50771342,
+              "overlap_ns": 7472841,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 50.771342,
+                    "predicted_ms": 53.537781,
+                    "absolute_error_ms": 2.7664390000000054,
+                    "relative_error": 0.05448819926800449,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.625279,
+                    "predicted_ms": 24.293501,
+                    "absolute_error_ms": 0.6682220000000001,
+                    "relative_error": 0.028284195077653902,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.61012,
+                    "predicted_ms": 26.713067,
+                    "absolute_error_ms": 2.1029470000000003,
+                    "relative_error": 0.08545049760017426,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.535943,
+                    "predicted_ms": 2.531213,
+                    "absolute_error_ms": 0.004729999999999901,
+                    "relative_error": 0.0018651838783442297,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 50.771342,
+                    "predicted_ms": 53.516607,
+                    "absolute_error_ms": 2.7452650000000034,
+                    "relative_error": 0.05407115297444774,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.625279,
+                    "predicted_ms": 24.282529,
+                    "absolute_error_ms": 0.6572500000000012,
+                    "relative_error": 0.027819777281783687,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.61012,
+                    "predicted_ms": 26.702217,
+                    "absolute_error_ms": 2.0920970000000025,
+                    "relative_error": 0.08500962205791775,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.535943,
+                    "predicted_ms": 2.531861,
+                    "absolute_error_ms": 0.004081999999999919,
+                    "relative_error": 0.0016096576303173686,
+                    "within_5pct": true
+                  }
+                }
+              }
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 59421382,
+              "active_ns": 51325051,
+              "overlap_ns": 8096331,
+              "below_one_ms": false,
+              "paired_replay": {
+                "on_nvtx": {
+                  "total": {
+                    "actual_ms": 51.325051,
+                    "predicted_ms": 54.29021,
+                    "absolute_error_ms": 2.965159,
+                    "relative_error": 0.057772158862540626,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.918343,
+                    "predicted_ms": 24.544151,
+                    "absolute_error_ms": 0.6258079999999993,
+                    "relative_error": 0.026164354278220663,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.873004,
+                    "predicted_ms": 27.207452,
+                    "absolute_error_ms": 2.3344479999999983,
+                    "relative_error": 0.09385468679215418,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.533704,
+                    "predicted_ms": 2.538607,
+                    "absolute_error_ms": 0.004902999999999658,
+                    "relative_error": 0.0019351115994605751,
+                    "within_5pct": true
+                  }
+                },
+                "nvtx": {
+                  "total": {
+                    "actual_ms": 51.325051,
+                    "predicted_ms": 54.274424,
+                    "absolute_error_ms": 2.9493730000000014,
+                    "relative_error": 0.057464589757543566,
+                    "within_5pct": false
+                  },
+                  "forward": {
+                    "actual_ms": 23.918343,
+                    "predicted_ms": 24.53733,
+                    "absolute_error_ms": 0.6189870000000006,
+                    "relative_error": 0.025879175660287194,
+                    "within_5pct": true
+                  },
+                  "backward": {
+                    "actual_ms": 24.873004,
+                    "predicted_ms": 27.200687,
+                    "absolute_error_ms": 2.327682999999997,
+                    "relative_error": 0.09358270516902568,
+                    "within_5pct": false
+                  },
+                  "optimizer": {
+                    "actual_ms": 2.533704,
+                    "predicted_ms": 2.536407,
+                    "absolute_error_ms": 0.0027029999999999,
+                    "relative_error": 0.0010668175919522958,
+                    "within_5pct": true
+                  }
+                }
+              }
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 6916497.0
+        },
+        {
+          "repetition": 0,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 64058806,
+              "active_ns": 60463769,
+              "overlap_ns": 3595037,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 63166840,
+              "active_ns": 60741193,
+              "overlap_ns": 2425647,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 61910132,
+              "active_ns": 60529610,
+              "overlap_ns": 1380522,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61216840,
+              "active_ns": 60229805,
+              "overlap_ns": 987035,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 61062365,
+              "active_ns": 60777980,
+              "overlap_ns": 284385,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 62066599,
+              "active_ns": 60694604,
+              "overlap_ns": 1371995,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61834236,
+              "active_ns": 60034481,
+              "overlap_ns": 1799755,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 61099321,
+              "active_ns": 59680036,
+              "overlap_ns": 1419285,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 62183690,
+              "active_ns": 58968755,
+              "overlap_ns": 3214935,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65109116,
+              "active_ns": 58175854,
+              "overlap_ns": 6933262,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            8,
+            9
+          ],
+          "median_overlap_ns": 1609520.0
+        },
+        {
+          "repetition": 0,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 58232468,
+              "active_ns": 52322232,
+              "overlap_ns": 5910236,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 59327741,
+              "active_ns": 51552195,
+              "overlap_ns": 7775546,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 58438195,
+              "active_ns": 51139707,
+              "overlap_ns": 7298488,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 57877122,
+              "active_ns": 51063670,
+              "overlap_ns": 6813452,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 58379100,
+              "active_ns": 51279857,
+              "overlap_ns": 7099243,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 58183241,
+              "active_ns": 51707014,
+              "overlap_ns": 6476227,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 59025370,
+              "active_ns": 50594113,
+              "overlap_ns": 8431257,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 57203647,
+              "active_ns": 50968276,
+              "overlap_ns": 6235371,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 57998462,
+              "active_ns": 50227045,
+              "overlap_ns": 7771417,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 58122428,
+              "active_ns": 50772498,
+              "overlap_ns": 7349930,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 7198865.5
+        },
+        {
+          "repetition": 0,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56511208,
+              "active_ns": 52381258,
+              "overlap_ns": 4129950,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 54550571,
+              "active_ns": 52967344,
+              "overlap_ns": 1583227,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 54612567,
+              "active_ns": 50779474,
+              "overlap_ns": 3833093,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 52532956,
+              "active_ns": 50891739,
+              "overlap_ns": 1641217,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 53480726,
+              "active_ns": 51849338,
+              "overlap_ns": 1631388,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 55010457,
+              "active_ns": 51519821,
+              "overlap_ns": 3490636,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 55181449,
+              "active_ns": 50903740,
+              "overlap_ns": 4277709,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 55228293,
+              "active_ns": 50765332,
+              "overlap_ns": 4462961,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 51870441,
+              "active_ns": 51561157,
+              "overlap_ns": 309284,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 52991979,
+              "active_ns": 52403754,
+              "overlap_ns": 588225,
+              "below_one_ms": true
+            }
+          ],
+          "below_one_ms_ordinals": [
+            13,
+            14
+          ],
+          "median_overlap_ns": 2565926.5
+        },
+        {
+          "repetition": 0,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56950225,
+              "active_ns": 51805747,
+              "overlap_ns": 5144478,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 56732994,
+              "active_ns": 51917609,
+              "overlap_ns": 4815385,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 54630123,
+              "active_ns": 50441815,
+              "overlap_ns": 4188308,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 54419117,
+              "active_ns": 50039069,
+              "overlap_ns": 4380048,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 54462115,
+              "active_ns": 50937743,
+              "overlap_ns": 3524372,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 55619050,
+              "active_ns": 50972195,
+              "overlap_ns": 4646855,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 53291584,
+              "active_ns": 51050538,
+              "overlap_ns": 2241046,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 54125099,
+              "active_ns": 50530074,
+              "overlap_ns": 3595025,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54749659,
+              "active_ns": 49799287,
+              "overlap_ns": 4950372,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57419507,
+              "active_ns": 49964976,
+              "overlap_ns": 7454531,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 4513451.5
+        },
+        {
+          "repetition": 0,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56042712,
+              "active_ns": 52041951,
+              "overlap_ns": 4000761,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 53227858,
+              "active_ns": 51993179,
+              "overlap_ns": 1234679,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 53951376,
+              "active_ns": 52237264,
+              "overlap_ns": 1714112,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53490177,
+              "active_ns": 52036293,
+              "overlap_ns": 1453884,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 53996430,
+              "active_ns": 52554960,
+              "overlap_ns": 1441470,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54907684,
+              "active_ns": 52100582,
+              "overlap_ns": 2807102,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 53816358,
+              "active_ns": 51899214,
+              "overlap_ns": 1917144,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 52709645,
+              "active_ns": 50956165,
+              "overlap_ns": 1753480,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54091806,
+              "active_ns": 50915239,
+              "overlap_ns": 3176567,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57227134,
+              "active_ns": 51787725,
+              "overlap_ns": 5439409,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 1835312.0
+        },
+        {
+          "repetition": 0,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 54623805,
+              "active_ns": 52584862,
+              "overlap_ns": 2038943,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 55268479,
+              "active_ns": 51495043,
+              "overlap_ns": 3773436,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 55775647,
+              "active_ns": 51714274,
+              "overlap_ns": 4061373,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 56097771,
+              "active_ns": 51335571,
+              "overlap_ns": 4762200,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 56290362,
+              "active_ns": 51918195,
+              "overlap_ns": 4372167,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54320201,
+              "active_ns": 52291982,
+              "overlap_ns": 2028219,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 55100963,
+              "active_ns": 51647350,
+              "overlap_ns": 3453613,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 53774800,
+              "active_ns": 50680956,
+              "overlap_ns": 3093844,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 55555304,
+              "active_ns": 50768310,
+              "overlap_ns": 4786994,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 56729447,
+              "active_ns": 52196816,
+              "overlap_ns": 4532631,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 3917404.5
+        },
+        {
+          "repetition": 1,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 55546376,
+              "active_ns": 54885582,
+              "overlap_ns": 660794,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 54708493,
+              "active_ns": 54136308,
+              "overlap_ns": 572185,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 56158629,
+              "active_ns": 54016037,
+              "overlap_ns": 2142592,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 58473152,
+              "active_ns": 51798296,
+              "overlap_ns": 6674856,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 57963357,
+              "active_ns": 52234369,
+              "overlap_ns": 5728988,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 59481315,
+              "active_ns": 52413830,
+              "overlap_ns": 7067485,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 59483957,
+              "active_ns": 51643363,
+              "overlap_ns": 7840594,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 56734616,
+              "active_ns": 53279944,
+              "overlap_ns": 3454672,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54100932,
+              "active_ns": 52959753,
+              "overlap_ns": 1141179,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 56350822,
+              "active_ns": 53145192,
+              "overlap_ns": 3205630,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6
+          ],
+          "median_overlap_ns": 3330151.0
+        },
+        {
+          "repetition": 1,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 61207963,
+              "active_ns": 51891170,
+              "overlap_ns": 9316793,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 59787496,
+              "active_ns": 51623217,
+              "overlap_ns": 8164279,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 59206577,
+              "active_ns": 52311317,
+              "overlap_ns": 6895260,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 59246563,
+              "active_ns": 51222953,
+              "overlap_ns": 8023610,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 59651878,
+              "active_ns": 51072876,
+              "overlap_ns": 8579002,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 60467023,
+              "active_ns": 51515531,
+              "overlap_ns": 8951492,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 59601171,
+              "active_ns": 51183874,
+              "overlap_ns": 8417297,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 59890619,
+              "active_ns": 51487411,
+              "overlap_ns": 8403208,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 58552595,
+              "active_ns": 50698390,
+              "overlap_ns": 7854205,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 58747078,
+              "active_ns": 51615268,
+              "overlap_ns": 7131810,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 8283743.5
+        },
+        {
+          "repetition": 1,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 66052611,
+              "active_ns": 59649163,
+              "overlap_ns": 6403448,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 65387835,
+              "active_ns": 59412121,
+              "overlap_ns": 5975714,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 64422839,
+              "active_ns": 59167411,
+              "overlap_ns": 5255428,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 61028456,
+              "active_ns": 60227954,
+              "overlap_ns": 800502,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 62322759,
+              "active_ns": 60039733,
+              "overlap_ns": 2283026,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 61533581,
+              "active_ns": 60865211,
+              "overlap_ns": 668370,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 61432407,
+              "active_ns": 60380008,
+              "overlap_ns": 1052399,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 62374555,
+              "active_ns": 59162520,
+              "overlap_ns": 3212035,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64316099,
+              "active_ns": 58049219,
+              "overlap_ns": 6266880,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 62897756,
+              "active_ns": 59276695,
+              "overlap_ns": 3621061,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            8,
+            10
+          ],
+          "median_overlap_ns": 3416548.0
+        },
+        {
+          "repetition": 1,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 58734886,
+              "active_ns": 52045775,
+              "overlap_ns": 6689111,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 59234981,
+              "active_ns": 51611516,
+              "overlap_ns": 7623465,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 58336067,
+              "active_ns": 51283205,
+              "overlap_ns": 7052862,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 58078125,
+              "active_ns": 50987212,
+              "overlap_ns": 7090913,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 58536108,
+              "active_ns": 51148372,
+              "overlap_ns": 7387736,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 58825213,
+              "active_ns": 51440494,
+              "overlap_ns": 7384719,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 58395856,
+              "active_ns": 51011029,
+              "overlap_ns": 7384827,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 57026404,
+              "active_ns": 50999309,
+              "overlap_ns": 6027095,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 56819701,
+              "active_ns": 50770086,
+              "overlap_ns": 6049615,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57547918,
+              "active_ns": 51215187,
+              "overlap_ns": 6332731,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 7071887.5
+        },
+        {
+          "repetition": 1,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 53797147,
+              "active_ns": 53690173,
+              "overlap_ns": 106974,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 54211534,
+              "active_ns": 53385232,
+              "overlap_ns": 826302,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 52457657,
+              "active_ns": 51713628,
+              "overlap_ns": 744029,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53105985,
+              "active_ns": 50870010,
+              "overlap_ns": 2235975,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 55302955,
+              "active_ns": 51030998,
+              "overlap_ns": 4271957,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 55206402,
+              "active_ns": 51596968,
+              "overlap_ns": 3609434,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 55581031,
+              "active_ns": 50590034,
+              "overlap_ns": 4990997,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 55211528,
+              "active_ns": 50605551,
+              "overlap_ns": 4605977,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 52569694,
+              "active_ns": 50925820,
+              "overlap_ns": 1643874,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 54016670,
+              "active_ns": 51783265,
+              "overlap_ns": 2233405,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            5,
+            6,
+            7
+          ],
+          "median_overlap_ns": 2234690.0
+        },
+        {
+          "repetition": 1,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 57889687,
+              "active_ns": 51387048,
+              "overlap_ns": 6502639,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 56123614,
+              "active_ns": 51851335,
+              "overlap_ns": 4272279,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 55625886,
+              "active_ns": 50120005,
+              "overlap_ns": 5505881,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 55345415,
+              "active_ns": 49482948,
+              "overlap_ns": 5862467,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 55450012,
+              "active_ns": 50516705,
+              "overlap_ns": 4933307,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 55246561,
+              "active_ns": 51157547,
+              "overlap_ns": 4089014,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 55751928,
+              "active_ns": 50117069,
+              "overlap_ns": 5634859,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 54977546,
+              "active_ns": 50171802,
+              "overlap_ns": 4805744,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54364544,
+              "active_ns": 50040885,
+              "overlap_ns": 4323659,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 55097783,
+              "active_ns": 51135077,
+              "overlap_ns": 3962706,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 4869525.5
+        },
+        {
+          "repetition": 1,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56709724,
+              "active_ns": 51690063,
+              "overlap_ns": 5019661,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 56249465,
+              "active_ns": 50882824,
+              "overlap_ns": 5366641,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 54840426,
+              "active_ns": 51901356,
+              "overlap_ns": 2939070,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53825188,
+              "active_ns": 51798568,
+              "overlap_ns": 2026620,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 54388462,
+              "active_ns": 52368785,
+              "overlap_ns": 2019677,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54018338,
+              "active_ns": 52190998,
+              "overlap_ns": 1827340,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 52720593,
+              "active_ns": 52411088,
+              "overlap_ns": 309505,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 52293047,
+              "active_ns": 51366368,
+              "overlap_ns": 926679,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54732990,
+              "active_ns": 50899954,
+              "overlap_ns": 3833036,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57770183,
+              "active_ns": 51676630,
+              "overlap_ns": 6093553,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            11,
+            12
+          ],
+          "median_overlap_ns": 2482845.0
+        },
+        {
+          "repetition": 1,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 55503251,
+              "active_ns": 51838513,
+              "overlap_ns": 3664738,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 54429730,
+              "active_ns": 51315786,
+              "overlap_ns": 3113944,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 55581858,
+              "active_ns": 51316521,
+              "overlap_ns": 4265337,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 56432136,
+              "active_ns": 50920119,
+              "overlap_ns": 5512017,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 56849108,
+              "active_ns": 51443084,
+              "overlap_ns": 5406024,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 57164541,
+              "active_ns": 51127306,
+              "overlap_ns": 6037235,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 56554524,
+              "active_ns": 50976279,
+              "overlap_ns": 5578245,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 55293515,
+              "active_ns": 50129262,
+              "overlap_ns": 5164253,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54693882,
+              "active_ns": 50747181,
+              "overlap_ns": 3946701,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 56519901,
+              "active_ns": 51947995,
+              "overlap_ns": 4571906,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 4868079.5
+        },
+        {
+          "repetition": 2,
+          "rank": 0,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 57388739,
+              "active_ns": 54169399,
+              "overlap_ns": 3219340,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 58496478,
+              "active_ns": 52675475,
+              "overlap_ns": 5821003,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 59866001,
+              "active_ns": 52352410,
+              "overlap_ns": 7513591,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 58746384,
+              "active_ns": 51737882,
+              "overlap_ns": 7008502,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 58955135,
+              "active_ns": 51791572,
+              "overlap_ns": 7163563,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 59933711,
+              "active_ns": 52106899,
+              "overlap_ns": 7826812,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 59495111,
+              "active_ns": 51569336,
+              "overlap_ns": 7925775,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 59396368,
+              "active_ns": 52009794,
+              "overlap_ns": 7386574,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 55462430,
+              "active_ns": 52663430,
+              "overlap_ns": 2799000,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 55952722,
+              "active_ns": 53410880,
+              "overlap_ns": 2541842,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 7086032.5
+        },
+        {
+          "repetition": 2,
+          "rank": 1,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56028813,
+              "active_ns": 54599033,
+              "overlap_ns": 1429780,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 58308584,
+              "active_ns": 52439782,
+              "overlap_ns": 5868802,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 59861771,
+              "active_ns": 52091424,
+              "overlap_ns": 7770347,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 58483105,
+              "active_ns": 51624832,
+              "overlap_ns": 6858273,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 58584776,
+              "active_ns": 51720734,
+              "overlap_ns": 6864042,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 58433016,
+              "active_ns": 52702203,
+              "overlap_ns": 5730813,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 57253970,
+              "active_ns": 52269213,
+              "overlap_ns": 4984757,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 56048127,
+              "active_ns": 53192893,
+              "overlap_ns": 2855234,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 54954471,
+              "active_ns": 52383759,
+              "overlap_ns": 2570712,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57237835,
+              "active_ns": 52380887,
+              "overlap_ns": 4856948,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 5357785.0
+        },
+        {
+          "repetition": 2,
+          "rank": 2,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 66719402,
+              "active_ns": 59200481,
+              "overlap_ns": 7518921,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 67653374,
+              "active_ns": 58421065,
+              "overlap_ns": 9232309,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 66879972,
+              "active_ns": 58028516,
+              "overlap_ns": 8851456,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 65765953,
+              "active_ns": 58240943,
+              "overlap_ns": 7525010,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 66361318,
+              "active_ns": 58253830,
+              "overlap_ns": 8107488,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 66477959,
+              "active_ns": 58700301,
+              "overlap_ns": 7777658,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 66816917,
+              "active_ns": 57680044,
+              "overlap_ns": 9136873,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 64996361,
+              "active_ns": 57835999,
+              "overlap_ns": 7160362,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 64396129,
+              "active_ns": 57804691,
+              "overlap_ns": 6591438,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 65663678,
+              "active_ns": 58080876,
+              "overlap_ns": 7582802,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 7680230.0
+        },
+        {
+          "repetition": 2,
+          "rank": 3,
+          "stage": 0,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 58297083,
+              "active_ns": 52201248,
+              "overlap_ns": 6095835,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 56093535,
+              "active_ns": 53038006,
+              "overlap_ns": 3055529,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 54026338,
+              "active_ns": 53201187,
+              "overlap_ns": 825151,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53667040,
+              "active_ns": 53006702,
+              "overlap_ns": 660338,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 53771697,
+              "active_ns": 53230324,
+              "overlap_ns": 541373,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54832876,
+              "active_ns": 53118064,
+              "overlap_ns": 1714812,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 54871874,
+              "active_ns": 52641779,
+              "overlap_ns": 2230095,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 58003349,
+              "active_ns": 50645519,
+              "overlap_ns": 7357830,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 57514547,
+              "active_ns": 50366138,
+              "overlap_ns": 7148409,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 56534256,
+              "active_ns": 51540457,
+              "overlap_ns": 4993799,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            7,
+            8,
+            9
+          ],
+          "median_overlap_ns": 2642812.0
+        },
+        {
+          "repetition": 2,
+          "rank": 4,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 55303862,
+              "active_ns": 52927760,
+              "overlap_ns": 2376102,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 55800361,
+              "active_ns": 52670991,
+              "overlap_ns": 3129370,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 54670818,
+              "active_ns": 50898182,
+              "overlap_ns": 3772636,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53215427,
+              "active_ns": 50794376,
+              "overlap_ns": 2421051,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 53953557,
+              "active_ns": 51597533,
+              "overlap_ns": 2356024,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54741996,
+              "active_ns": 51864784,
+              "overlap_ns": 2877212,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 54643058,
+              "active_ns": 51304519,
+              "overlap_ns": 3338539,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 55373621,
+              "active_ns": 50751984,
+              "overlap_ns": 4621637,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 52448110,
+              "active_ns": 51092630,
+              "overlap_ns": 1355480,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 54608268,
+              "active_ns": 51659062,
+              "overlap_ns": 2949206,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 2913209.0
+        },
+        {
+          "repetition": 2,
+          "rank": 5,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56161990,
+              "active_ns": 52049100,
+              "overlap_ns": 4112890,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 55907240,
+              "active_ns": 51879965,
+              "overlap_ns": 4027275,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 55125176,
+              "active_ns": 50241150,
+              "overlap_ns": 4884026,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53837939,
+              "active_ns": 50089237,
+              "overlap_ns": 3748702,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 53623891,
+              "active_ns": 51193430,
+              "overlap_ns": 2430461,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54164159,
+              "active_ns": 51673511,
+              "overlap_ns": 2490648,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 53084056,
+              "active_ns": 51005254,
+              "overlap_ns": 2078802,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 52128608,
+              "active_ns": 51202178,
+              "overlap_ns": 926430,
+              "below_one_ms": true
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 52184151,
+              "active_ns": 50501827,
+              "overlap_ns": 1682324,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 54431207,
+              "active_ns": 51336718,
+              "overlap_ns": 3094489,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [
+            12
+          ],
+          "median_overlap_ns": 2792568.5
+        },
+        {
+          "repetition": 2,
+          "rank": 6,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 56450275,
+              "active_ns": 51746590,
+              "overlap_ns": 4703685,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 56093767,
+              "active_ns": 50860777,
+              "overlap_ns": 5232990,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 55726603,
+              "active_ns": 51457233,
+              "overlap_ns": 4269370,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 53193106,
+              "active_ns": 52108592,
+              "overlap_ns": 1084514,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 54436574,
+              "active_ns": 52508449,
+              "overlap_ns": 1928125,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 55724541,
+              "active_ns": 51672586,
+              "overlap_ns": 4051955,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 55769103,
+              "active_ns": 51395236,
+              "overlap_ns": 4373867,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 54719694,
+              "active_ns": 50537618,
+              "overlap_ns": 4182076,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 55574419,
+              "active_ns": 50702037,
+              "overlap_ns": 4872382,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 57870274,
+              "active_ns": 51795587,
+              "overlap_ns": 6074687,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 4321618.5
+        },
+        {
+          "repetition": 2,
+          "rank": 7,
+          "stage": 1,
+          "samples": [
+            {
+              "ordinal": 5,
+              "activity_ns": 54613550,
+              "active_ns": 52503865,
+              "overlap_ns": 2109685,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 6,
+              "activity_ns": 53798828,
+              "active_ns": 51766000,
+              "overlap_ns": 2032828,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 7,
+              "activity_ns": 53513919,
+              "active_ns": 52312264,
+              "overlap_ns": 1201655,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 8,
+              "activity_ns": 55008362,
+              "active_ns": 51625600,
+              "overlap_ns": 3382762,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 9,
+              "activity_ns": 54007659,
+              "active_ns": 52541583,
+              "overlap_ns": 1466076,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 10,
+              "activity_ns": 54091716,
+              "active_ns": 52285227,
+              "overlap_ns": 1806489,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 11,
+              "activity_ns": 54823174,
+              "active_ns": 51633752,
+              "overlap_ns": 3189422,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 12,
+              "activity_ns": 54588774,
+              "active_ns": 50558321,
+              "overlap_ns": 4030453,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 13,
+              "activity_ns": 55034094,
+              "active_ns": 50844008,
+              "overlap_ns": 4190086,
+              "below_one_ms": false
+            },
+            {
+              "ordinal": 14,
+              "activity_ns": 55356283,
+              "active_ns": 52762538,
+              "overlap_ns": 2593745,
+              "below_one_ms": false
+            }
+          ],
+          "below_one_ms_ordinals": [],
+          "median_overlap_ns": 2351715.0
+        }
+      ]
+    }
+  ]
+}

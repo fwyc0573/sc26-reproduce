@@ -1,0 +1,152 @@
+{
+  "cases": {
+    "expert_replicas": {
+      "original": "exp-1118-194322-741941",
+      "node": "gpu-h800-0282.host.platform.shaipower.com",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "rows": {
+        "target_qwen_fake_work.py": {
+          "current": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+          "historical": "918ddba897ec7f5c1e564bbcbfc5b22ccb3935817c456f967b59970de7a22a03",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "faff58ace736e23b323b6a1fe9f6def0a9f190d4",
+            "blob": "d5953feae4e8d9da9578289bed1bc920a52329be"
+          }
+        },
+        "target_qwen_parallel_replay.py": {
+          "current": "9c6699289b4cd65b4b13c342f001b969ae0c1e9f0cbb3abb0ced209b8c1c57bd",
+          "historical": "4eea829760dd22851d7b12ccc4cc072ee7a9a451c26df72def95d5574f84e5aa",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "d02c66aed3dc64ed4e3c00aaf4a46b6e26e4595a",
+            "blob": "a07aa7d0fff58629bf7d90d49f2c0db9756847d0"
+          }
+        },
+        "dense_reduction_replay.py": {
+          "current": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+          "historical": "75bffbdd1e11af50bf14844cc59e0c0ce2cbb132e50b1dd3d631b62fccc1f6b7",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "d02c66aed3dc64ed4e3c00aaf4a46b6e26e4595a",
+            "blob": "42af9be1e54b3178cba37a9fb80f1f0171d54da4"
+          }
+        },
+        "target_moe_work_audit.py": {
+          "current": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+          "historical": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+          "identical": true,
+          "historical_git": null
+        },
+        "target_qwen_work_audit.py": {
+          "current": "a5c357e4d465ff6d23caccd2f0712a9d405bd21a3b6fe3a8c89368ccb79a4651",
+          "historical": "c39a7ed347945102cc96ab45baff037a8fcb6b6e0abc3cce9cbeb45a9c81c236",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "2b2939cd90f4d043f0be031c71e069e777354332",
+            "blob": "8133c2a672f5861e87e5d4f0e50e260d3e0feac8"
+          }
+        },
+        "parallel_collective_replay.py": {
+          "current": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+          "historical": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+          "identical": true,
+          "historical_git": null
+        },
+        "target_dense_replay.py": {
+          "current": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+          "historical": "19ceb02b2f4cbc589a78790e03d1ac80288ecc7a97c376e0a0dcd36a0e7819d9",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "6d9cc1654ee81b2cdbbfc22b591d3f1d670a961a",
+            "blob": "d854c83c0b7e634802a6c19cd9d7d45fbe320c10"
+          }
+        },
+        "audit_old_dense_work.py": {
+          "current": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+          "historical": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "77002d43569ecaae52bdc7ea1e20204c70b22e4f",
+            "blob": "7d4ac6fd806351526decb556430977b96d0c2fe7"
+          }
+        }
+      }
+    },
+    "tensor_parallel": {
+      "original": "exp-1118-233018-756372",
+      "node": "gpu-h800-0346.host.platform.shaipower.com",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "rows": {
+        "target_qwen_fake_work.py": {
+          "current": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+          "historical": "918ddba897ec7f5c1e564bbcbfc5b22ccb3935817c456f967b59970de7a22a03",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "faff58ace736e23b323b6a1fe9f6def0a9f190d4",
+            "blob": "d5953feae4e8d9da9578289bed1bc920a52329be"
+          }
+        },
+        "target_qwen_parallel_replay.py": {
+          "current": "9c6699289b4cd65b4b13c342f001b969ae0c1e9f0cbb3abb0ced209b8c1c57bd",
+          "historical": "7357a3aaa1e1317db9ebc2c089c4bcf56d95ebf2479909aa7da17dd67d41cab6",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "bfebfda2fb63ac8778bdb393494a72ba665a2482",
+            "blob": "3b3ed9ebabaa365c384d48e4aa4e2847ba64f212"
+          }
+        },
+        "dense_reduction_replay.py": {
+          "current": "3fbf3aacbd8950ffbb96d95cdce0ce7000b9e7e583b4f52ec8769adb53992a13",
+          "historical": "75bffbdd1e11af50bf14844cc59e0c0ce2cbb132e50b1dd3d631b62fccc1f6b7",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "d02c66aed3dc64ed4e3c00aaf4a46b6e26e4595a",
+            "blob": "42af9be1e54b3178cba37a9fb80f1f0171d54da4"
+          }
+        },
+        "target_moe_work_audit.py": {
+          "current": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+          "historical": "92371fbe212aa606357e996fa1c2e71494d20f2974800770a8615ce82aa5ecea",
+          "identical": true,
+          "historical_git": null
+        },
+        "target_qwen_work_audit.py": {
+          "current": "a5c357e4d465ff6d23caccd2f0712a9d405bd21a3b6fe3a8c89368ccb79a4651",
+          "historical": "c39a7ed347945102cc96ab45baff037a8fcb6b6e0abc3cce9cbeb45a9c81c236",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "2b2939cd90f4d043f0be031c71e069e777354332",
+            "blob": "8133c2a672f5861e87e5d4f0e50e260d3e0feac8"
+          }
+        },
+        "parallel_collective_replay.py": {
+          "current": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+          "historical": "945871b0b33f8698dee11e422223c77f148c8fd210a1964b27db043dfee46d39",
+          "identical": true,
+          "historical_git": null
+        },
+        "target_dense_replay.py": {
+          "current": "50b4641d830a6df8c973beedbaa275ec5086f87cc1aee906150584c63dd0a71d",
+          "historical": "19ceb02b2f4cbc589a78790e03d1ac80288ecc7a97c376e0a0dcd36a0e7819d9",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "6d9cc1654ee81b2cdbbfc22b591d3f1d670a961a",
+            "blob": "d854c83c0b7e634802a6c19cd9d7d45fbe320c10"
+          }
+        },
+        "audit_old_dense_work.py": {
+          "current": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+          "historical": "e3347e68ac50618460538ebaf0c5137c8c8297b3f5c95e5c9a475c7c52b2d4f9",
+          "identical": false,
+          "historical_git": {
+            "commit_with_matching_content": "77002d43569ecaae52bdc7ea1e20204c70b22e4f",
+            "blob": "7d4ac6fd806351526decb556430977b96d0c2fe7"
+          }
+        }
+      }
+    }
+  },
+  "reader": "\"\"\"Identify archived strict replay source revisions without assuming the old checkout still exists.\"\"\"\nfrom pathlib import Path\nimport hashlib,json,subprocess\nq=Path(__file__).resolve().parent.parent;read=lambda f:json.loads(Path(f).read_bytes());p=read(q/'tensor_parallel-strict-rank4/plan.json');c=Path(p['plan_path']).parents[2];selected=('target_qwen_fake_work.py','target_qwen_parallel_replay.py','dense_reduction_replay.py','target_moe_work_audit.py','target_qwen_work_audit.py','parallel_collective_replay.py','target_dense_replay.py','audit_old_dense_work.py');git=lambda *args:subprocess.check_output(['git','-C',str(c),*args]);cache={};out={}\nfor case in ('expert_replicas','tensor_parallel'):\n d=q/(case+'-strict-rank4');plan=read(d/'plan.json');historical=read(d/'proposal.json')['cost'];path=Path(historical['owner_path']);assert hashlib.sha256(path.read_bytes()).hexdigest()==historical['owner_sha256']; receipt=read(path);assert receipt['terminal']['phase']=='Succeeded' and receipt['image']==plan['image'];rows={}\n for name in selected:\n    rel='tests/integration/megatron_fidelity/'+name;f=c/rel;now=plan['source_sha256'][str(f)];assert hashlib.sha256(f.read_bytes()).hexdigest()==now;oldset={v for k,v in receipt['source_sha256'].items() if Path(k).name==name};assert len(oldset)<=1\n    if not oldset:rows[name]={'current':now,'historical':None};continue\n    old=next(iter(oldset)); match=None\n    if old!=now:\n        if rel not in cache:\n            cache[rel]={};seen=set();ids=git('log','--all','--format=%H','--',rel).decode().splitlines()\n            for rev in ids:\n                blob=subprocess.run(['git','-C',str(c),'rev-parse','--verify',rev+':'+rel],stdout=subprocess.PIPE,stderr=subprocess.DEVNULL);\n                if blob.returncode:continue\n                oid=blob.stdout.decode().strip();\n                if oid in seen:continue\n                seen.add(oid);cache[rel][hashlib.sha256(git('cat-file','blob',oid)).hexdigest()]={'commit_with_matching_content':rev,'blob':oid}\n        match=cache[rel].get(old)\n    rows[name]=dict(current=now,historical=old,identical=old==now,historical_git=match)\n out[case]=dict(original=receipt['name'],node=receipt['terminal']['replicas'][0]['status']['nodeName'],image=receipt['image'],rows=rows)\nprint(json.dumps(out,indent=2))\n",
+  "scope": "Original same-rank November and current strict source identity only; not controlled timings or a causal explanation."
+}

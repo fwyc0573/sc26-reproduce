@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Selected TP rank 2 from all 480 native measured steps and checked the original inputs. |
 | 2026-12-09 | Recorded the original tensor_parallel rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Recorded the original expert_replicas rank-four strict elapsed-cap stop. |
 | 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
@@ -61,7 +62,7 @@
 | 06 长 CP1 | BLOCKED | 等 MG 和正式输入。 |
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
-| 09 non-overlap | TODO | Expert、TP 的 rank 1 rep0 已核验；TP 总计算和反向中位数分别超出 5%（5.367%、8.548%），两种回放均缺少 native 反向 GPU 活动重叠。两个 rank 4 还缺本代计时；Dense 原作业停止。 expert_replicas rank 4 strict 在 20 分钟上限停止，仅完成 12/15 步，不能放行 rep0。 tensor_parallel rank 4 strict 在 20 分钟上限停止，仅完成 10/15 步，不能放行 rep0。 |
+| 09 non-overlap | TODO | 两项 rank 4 strict 因预算停止（Expert 12/15，TP 10/15）；对应 rep0 未登记。480 个 native 测量步已核对，TP rank 2 strict 的独立输入可用。 |
 | 10 overlap | TODO | 八卡 attempt 0 已失败，67 秒退出，只有五步。实际 BF16 包装在 CPU 复现同一异常，修复后 55 个成员和 FC2 查找通过；仍无设备证据。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
@@ -70,35 +71,35 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 `66b9931` 单次预算登记，到两项终态归档、Expert 计时到 TP rank 1 strict 验证、两个 rank 4 的输入核验和 rep0 历史成本、预测读取器核验。**当前前沿：** 09 的其余 rank/重复缺本代 fake 数据；10 缺匹配的设备观测。
+**检测窗口：** 从 rank 4 original stop 到本次 480 步分层核对；当前前沿为 09 的独立 rank 和 10 的匹配设备证据。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 直接用现有分析器重读原 SQLite，未建立新的队列或监控设施。 |
-| D2 细节反复重试 | CLEAR | Expert rank 4 的第一次预检在真实提交前拒绝；已核实旧进程退出、预算零预留、云目录为空，并重新检查 0+1/8。原记录保留，未创建替换作业。 |
-| D3 支线问题修补 | CLEAR | 只核实了阻止 Dense 放行的首个监控信号、停机时间和缺失文件。 |
-| D4 可并行任务停滞 | CLEAR | 同时核对 Expert 计时和 Dense 原作业；10 的旧预算不允许补提。 |
-| D5 超范围镀金 | CLEAR | 计时结果仅保留已有 rank 和重复，未扩展验收标准。 |
-| D6 分析空转 | CLEAR | 发布 20 个测量步的原始计数和两组同 rank 时间比较；Dense 作业状态已明确。 |
-| D7 路线违背 | CLEAR | 没有将计数吻合、单 rank 中位数或 Dense 子命令通过当作正式放行。 |
+| D1 工具打磨 | CLEAR | 使用已有测量输出确认 TP 哪个 rank 在 rep0 有低重叠测量步。 |
+| D2 细节反复重试 | CLEAR | 两个耗尽的 rank 4 都未补提。 |
+| D3 支线问题修补 | CLEAR | 停机依据和数据分层均直接对应 09。 |
+| D4 可并行任务停滞 | CLEAR | 跟踪原作业的同时核对独立 rank；10 的原硬件预算已耗。 |
+| D5 超范围镀金 | CLEAR | 全部 480 个测量步保留；未增加验收条件。 |
+| D6 分析空转 | CLEAR | 覆盖结果选定可检验两个低重叠步的 TP rank 2，并已核对原始输入。 |
+| D7 路线违背 | CLEAR | 没有以小于 1 ms 证明 peer 无等待，也没有用所选步骤替代十步中位数。 |
 
-**文档检查：** S5：原进度、计划和 Ticket 09 的最后状态还在等待原作业。已补上两个终态，先前时间点仍作为历史保留。S1–S4、S6 未见新问题。**归因：** 无。
+**文档检查：** S5：上一条路线仍要求跟踪或准备已停的 rank 4；两个原终态与配对流程退出要求更新其现状。S1–S4、S6 未见其他缺陷。**归因：** 无。
 
 ## 3. 纠正建议
 
-**分支：** B：更新已过时的作业状态。
+**分支：** B：修正已过时的 rank 4 路线。
 
 **文档更新（先执行）：**
-1. `plan.md`、`progress.md`、Ticket 09 和两份 12 月 9 日测试报告：补上 CPU 实测、缺失原件和不补提的约束（可直接执行）。
+1. 计划和 Ticket 09 记录两个已耗 attempt、未开始的两个 rep0，以及 TP rank 2 的独立输入和验收条件（可直接执行）。
 
-需停止的偏离行为：无。
+**需停止的偏离行为：** 无。
 
 **接下去的路线：**
-1. 09：余下 fake 输入按 case、rank、重复逐一核实；未执行的 strict 回放不算成功。正式比较需要所有 rank 和三次重复。
-2. 并行：TP rank 1 strict 已核验；rep0 的 14 份原件已独立核验；保留逐步误差与其他 rank 的缺口；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每项须有本 case 完整 strict 原件和独立预算；已耗原预算不能补提。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
+1. 09：先核实 TP rank 2 strict 的预算、当前来源、SDK 和锁内准入；成功后验证 15 步及三份原件。后续计时须独立准入，比较所有十步。
+2. 10：需要新的、独立合格的设备证据；原预算不可复用。两项 rank 4、Dense 已耗预算保持关闭。
 
 ## 4. 最值得关注的 3 点
 
-1. Expert 单 rank 的两份 profile 均有 10/10 个步匹配 18 组计数；三个反向超差步均观测到 native 五条 stream 有时间重叠，两种回放也用五条 stream，但没有重叠。逐调用核对表明大多数回放跨流相邻 kernel 的后一个启动调用到达时，前一个已结束；少数调用提前返回后仍无重叠，不能据此确定原因。三个步中，5,748 对可以按逻辑命令和签名顺序配对的跨流 kernel 都在 `_GroupedLinearBackward`。native 有 3,257 对重叠，回放为零；三个步均未发现回放平均提交间隔更长。native 同 rank、同设备的 NCCL kernel 覆盖三个步的提交到执行区间并集 88.47%–94.94%；不以这种重合推断 peer wait 或获得数值豁免。
-2. Dense `on` 三份原件与摘要一致；`on_nvtx` 只有日志。原监控器按规则发起停止，平台与 replica 均 Stopped。
-3. 没有正式的 5% 计算、10% 模拟步时、Ticket 09/10、MG 或 Phase C 通过结论。
+1. TP rank 1 三次重复的 30 步均没有总计算重叠小于 1 ms 的样本；rank 2 的 rep0 在第 8、9 步有这类样本，两步都不是一个正式中位数单元格。
+2. 两个 rank 4 的原 strict 均缺 business 和 audit，不能登记对应 rep0。
+3. 单个 rank 或物理机制的线索均不能放行计算 5%、模拟步时 10%、MG 或 Phase C。
