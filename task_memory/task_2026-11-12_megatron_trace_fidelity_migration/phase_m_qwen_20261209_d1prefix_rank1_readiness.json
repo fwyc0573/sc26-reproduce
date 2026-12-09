@@ -1,0 +1,444 @@
+{
+  "at": "2026-12-09T15:26:59.860233+00:00",
+  "scope": "Original pre-admission observations; no replay launch or native release inferred.",
+  "native_at_capture": {
+    "at": "2026-12-09T15:26:46.993908+00:00",
+    "name": "exp-1209-230225-064293",
+    "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+    "phase": "Running",
+    "storage": {
+      "total": 2117382008,
+      "files": 126,
+      "absent": false
+    }
+  },
+  "closed_windows": [
+    {
+      "tag": "repetition0_off",
+      "finished_at": "2026-12-09T15:05:09.428151+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition1_off",
+      "finished_at": "2026-12-09T15:07:07.139760+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition2_off",
+      "finished_at": "2026-12-09T15:09:01.479524+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition0_nvtx",
+      "finished_at": "2026-12-09T15:20:30.679350+00:00",
+      "profile_bytes": 1884156731
+    }
+  ],
+  "units": [
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "unit": "strict",
+      "plan": "983a0cd515cc691ca5d0f7bf3adb2c0f7725dc3fcec5f57eafa3a6117d0d58c6",
+      "budget_sha256": "193280f3f0fe0338a63f280e466dae2597007164391298e12c78c39f3f718fab",
+      "execution_cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture_plan_entries": 1841,
+      "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "max_bytes": 67108864,
+      "max_minutes": 20,
+      "commands": [
+        "strict"
+      ],
+      "attempt_1_refused": true,
+      "admission_observation": "Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8",
+      "registered": false,
+      "submitted": false,
+      "input_cloud": {
+        "native_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+        "rank_audit_sha256": "70f5dfada0a8a388c04ea65f6d08560d5804f71600236b1cd21995079d23a626",
+        "snapshot": {
+          "rank": 1,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank1.pt",
+          "bytes": 699816553,
+          "mtime_ns": 1795003310083997958,
+          "sha256": "f4589b232b3a3f447dd4f9f65f99bf9aa2c05731cb79ae116c446fe186169284",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "steps": 15
+      },
+      "source_profile_history": {
+        "prior_sha256": "e8b2fac83c3c5f15bbad61272a10018367cc64cb4444264cafe50c34ee938623",
+        "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+        "container_seconds": 863.0,
+        "bytes": 43098865,
+        "original_minutes": 20,
+        "original_bytes_cap": 67108864,
+        "new_plan": "983a0cd515cc691ca5d0f7bf3adb2c0f7725dc3fcec5f57eafa3a6117d0d58c6",
+        "registered": false
+      },
+      "observation_at": "2026-12-09T15:11:40.303306+00:00",
+      "required_native_releases": [
+        "tensor_parallel",
+        "expert_replicas"
+      ],
+      "strict_required": false
+    },
+    {
+      "case": "tensor_parallel",
+      "rank": 1,
+      "unit": "rep0",
+      "plan": "0e4bcb09e8de96738283aa97d6542ac4c389414d815372a47d1025344f1ca472",
+      "budget_sha256": "f21581277c8cccf10ff2bbdf8947e175249db0c2978b72edca7cbe53946e11fd",
+      "execution_cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture_plan_entries": 1841,
+      "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+      "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+      "max_bytes": 536870912,
+      "max_minutes": 25,
+      "commands": [
+        "repetition0_rank1_on",
+        "repetition0_rank1_off",
+        "repetition0_rank1_nvtx",
+        "repetition0_rank1_on_nvtx"
+      ],
+      "attempt_1_refused": true,
+      "admission_observation": "Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8",
+      "registered": false,
+      "submitted": false,
+      "input_cloud": {
+        "native_sha256": "04ac0aeb4dbc30130a5b188320159fe2a02b5a8adcf57ea8afbc94f92f14a23c",
+        "rank_audit_sha256": "70f5dfada0a8a388c04ea65f6d08560d5804f71600236b1cd21995079d23a626",
+        "snapshot": {
+          "rank": 1,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tp_native_work_20261118r/tensor_parallel/samples/audit/initial/rank1.pt",
+          "bytes": 699816553,
+          "mtime_ns": 1795003310083997958,
+          "sha256": "f4589b232b3a3f447dd4f9f65f99bf9aa2c05731cb79ae116c446fe186169284",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "steps": 15
+      },
+      "source_profile_history": {
+        "prior_sha256": "528f2d7849aae473fd569c5d424c39c58da63fcbbb24af654b8417d6fe672658",
+        "uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+        "container_seconds": 547.0,
+        "bytes": 322518928,
+        "original_minutes": 25,
+        "original_bytes_cap": 536870912,
+        "new_plan": "0e4bcb09e8de96738283aa97d6542ac4c389414d815372a47d1025344f1ca472",
+        "registered": false
+      },
+      "observation_at": "2026-12-09T15:11:40.030832+00:00",
+      "required_native_releases": [
+        "tensor_parallel",
+        "expert_replicas"
+      ],
+      "strict_required": true
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "unit": "strict",
+      "plan": "0a268fb9bd0fb4f0182a46ed5a78f527e9c7c80794b28e51e9fafdd454625ae4",
+      "budget_sha256": "5b2fa4b738c032a21a0e9451f77efbe3530204c9179583025124fbec2c541f5d",
+      "execution_cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture_plan_entries": 1842,
+      "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+      "max_bytes": 67108864,
+      "max_minutes": 20,
+      "commands": [
+        "strict"
+      ],
+      "attempt_1_refused": true,
+      "admission_observation": "Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8",
+      "registered": false,
+      "submitted": false,
+      "input_cloud": {
+        "native_sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+        "rank_audit_sha256": "33cab2bdc5d296df61455947ecaf1692a9d3b7c82a637a975725c0906f2c3450",
+        "snapshot": {
+          "rank": 1,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank1.pt",
+          "bytes": 1398168169,
+          "mtime_ns": 1794926600218423774,
+          "sha256": "6587183a345f7d2ccba504eaa0348a6fec1beec2da49ca2df728ad2481a70096",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "steps": 15
+      },
+      "source_profile_history": {
+        "prior_sha256": "6d51b52297db314531b95d07cbdcd2fb8749592341a3231b8f024dfd00e40ca2",
+        "uid": "cb4140f9-bc13-4d64-b021-0b5f5f877163",
+        "container_seconds": 322.0,
+        "bytes": 24163479,
+        "original_minutes": 20,
+        "original_bytes_cap": 67108864,
+        "new_plan": "0a268fb9bd0fb4f0182a46ed5a78f527e9c7c80794b28e51e9fafdd454625ae4",
+        "registered": false
+      },
+      "observation_at": "2026-12-09T15:11:37.903532+00:00",
+      "required_native_releases": [
+        "tensor_parallel",
+        "expert_replicas"
+      ],
+      "strict_required": false
+    },
+    {
+      "case": "expert_replicas",
+      "rank": 1,
+      "unit": "rep0",
+      "plan": "444e1bd673f26dfe7f157233d4dfcdb5415ed98de1fd88ffc206be4b80a922eb",
+      "budget_sha256": "2ec3d0fae4f5c456db43f33c74fab1069d66d1a88838451bc3e004c5113e3626",
+      "execution_cmd_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "capture_plan_entries": 1842,
+      "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+      "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+      "max_bytes": 536870912,
+      "max_minutes": 25,
+      "commands": [
+        "repetition0_rank1_on",
+        "repetition0_rank1_off",
+        "repetition0_rank1_nvtx",
+        "repetition0_rank1_on_nvtx"
+      ],
+      "attempt_1_refused": true,
+      "admission_observation": "Eight-GPU task ceiling exceeded: 8 active + 1 requested > 8",
+      "registered": false,
+      "submitted": false,
+      "input_cloud": {
+        "native_sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384",
+        "rank_audit_sha256": "33cab2bdc5d296df61455947ecaf1692a9d3b7c82a637a975725c0906f2c3450",
+        "snapshot": {
+          "rank": 1,
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank1.pt",
+          "bytes": 1398168169,
+          "mtime_ns": 1794926600218423774,
+          "sha256": "6587183a345f7d2ccba504eaa0348a6fec1beec2da49ca2df728ad2481a70096",
+          "model_optimizer_rng_scheduler_exact": true
+        },
+        "steps": 15
+      },
+      "source_profile_history": {
+        "prior_sha256": "bd0d813e62cde1d37618de9b10d45e4d37afe4dac41587b4d20da9b32b9bfe60",
+        "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+        "container_seconds": 446.0,
+        "bytes": 188625106,
+        "original_minutes": 25,
+        "original_bytes_cap": 536870912,
+        "new_plan": "444e1bd673f26dfe7f157233d4dfcdb5415ed98de1fd88ffc206be4b80a922eb",
+        "registered": false
+      },
+      "observation_at": "2026-12-09T15:11:37.455033+00:00",
+      "required_native_releases": [
+        "tensor_parallel",
+        "expert_replicas"
+      ],
+      "strict_required": true
+    }
+  ],
+  "coordinators": {
+    "d1-native-sequence": {
+      "pid": 3470404,
+      "last_message": "2026-12-09T15:03:45.058184+00:00 tracking existing TP UID; no second start"
+    },
+    "d1-rank1-sequence": {
+      "pid": 3496385,
+      "last_message": "2026-12-09T15:21:03.354306+00:00 Waiting for native sequence 3470404; no unit registered"
+    }
+  },
+  "review": {
+    "scope": "Conditional four-unit budget and placement only",
+    "timeout_seconds": 180,
+    "exit": 124,
+    "stderr": "error: interrupted",
+    "report": null
+  },
+  "historical_reader": [
+    {
+      "case": "tensor_parallel",
+      "historical_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "old_report_exact_match": true,
+      "distinct_runtime_uids_compared_by_semantics": true,
+      "rank_steps": 10,
+      "commands": 280,
+      "profiles": [
+        "tp-fake-rank1/nvtx.sqlite",
+        "tp-fake-rank1/on_nvtx.sqlite"
+      ],
+      "historical_measurements_vs_future_forecast": [
+        {
+          "ordinal": 5,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 224919647,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 6,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 224528248,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 7,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 224204420,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 8,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 257400786,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 9,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 217642886,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 10,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 209261788,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 11,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 208275445,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 12,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 228854489,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 13,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 254575609,
+          "observed_minus_predicted_queries": 53200
+        },
+        {
+          "ordinal": 14,
+          "observed_completion_queries": 57048,
+          "predicted_queries": 3848,
+          "outside_recorded_runtime_delta_ns": 223238779,
+          "observed_minus_predicted_queries": 53200
+        }
+      ],
+      "refusals": {
+        "real_prior_plan": "rejected before profile access",
+        "reordered_commands": "rejected"
+      },
+      "corrected_hardware": false
+    },
+    {
+      "case": "expert_replicas",
+      "historical_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "old_report_exact_match": true,
+      "distinct_runtime_uids_compared_by_semantics": true,
+      "rank_steps": 10,
+      "commands": 280,
+      "profiles": [
+        "expert-fake-rank1/nvtx.sqlite",
+        "expert-fake-rank1/on_nvtx.sqlite"
+      ],
+      "historical_measurements_vs_future_forecast": [
+        {
+          "ordinal": 5,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 92032499,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 6,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 119451414,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 7,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 116164502,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 8,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": -203489928,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 9,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 130210979,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 10,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 88327885,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 11,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 73294096,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 12,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 95071399,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 13,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 64158638,
+          "observed_minus_predicted_queries": 6872
+        },
+        {
+          "ordinal": 14,
+          "observed_completion_queries": 8344,
+          "predicted_queries": 1472,
+          "outside_recorded_runtime_delta_ns": 105365595,
+          "observed_minus_predicted_queries": 6872
+        }
+      ],
+      "refusals": {
+        "real_prior_plan": "rejected before profile access",
+        "reordered_commands": "rejected"
+      },
+      "corrected_hardware": false
+    }
+  ],
+  "patch_sha256": "04147c27025ebec8708a0d9bde06ae107157bcbb2af2280f2d23250654052c0e",
+  "consumer_revision": "5a11f3924d00fca389a3df4932fbea2e969cb77b",
+  "archive": "phase_m_qwen_20261209_d1prefix_rank1_readiness.tar.gz",
+  "archive_sha256": "f81bd9e71e34040a03689665b492027c7baeebf08ce204bcc0c94af677b6a333",
+  "archive_members": 109,
+  "formal_accuracy": false
+}
