@@ -1,0 +1,418 @@
+{
+  "case": "expert_replicas",
+  "rank": 1,
+  "rep": 0,
+  "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+  "signature_manifest_sha256": "f628356a39ddedcb558ca4c9bd5a1299ae0c9787d38b9c0122020bbbff50ae28",
+  "hypothesis": "Expert rank 1 native, repetition 0, measured ordinals 5, 7 and 13. Test whether intervals containing exclusively CUDA kernels whose exact demangled name starts with nvjet_ account for more than half the sum-minus-union time of backward_step compute on each ordinal. Classify disjoint intervals using all active activities including non-kernel records, and weight by (active_count - 1). Reject if any ordinal fails the majority test. The classification diagnoses where to inspect; it does not identify an API, library, hardware behavior or causal slowdown. No running-error analysis or GPU work.",
+  "samples": {
+    "5": {
+      "activities": 9880,
+      "union_ns": 29786484,
+      "sum_ns": 35979149,
+      "overlap_ns": 6192665,
+      "extra_concurrent_ns": {
+        "nvjet_only": 5369211,
+        "nvjet_and_other": 823454
+      },
+      "wall_ns_with_overlap": {
+        "nvjet_only": 3650719,
+        "nvjet_and_other": 510750
+      },
+      "overlap_by_command_ns": {
+        "one_command": 6192665
+      },
+      "majority_nvjet_only": true,
+      "share_nvjet_only": 0.8670275236913348,
+      "top_exact_name_combinations": [
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT"
+          ],
+          "extra_concurrent_ns": 689856
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 628547
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 356220
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)"
+          ],
+          "extra_concurrent_ns": 272702
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT"
+          ],
+          "extra_concurrent_ns": 249408
+        }
+      ],
+      "example": {
+        "nvjet_only": {
+          "start_ns": 43547043219,
+          "end_ns": 43547043507,
+          "activities": [
+            [
+              [
+                "kernel",
+                947326
+              ],
+              "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_NNT",
+              173,
+              "cmd-c1b848f40150"
+            ],
+            [
+              [
+                "kernel",
+                947327
+              ],
+              "nvjet_sm90_tst_64x24_64x16_2x4_h_bz_NNT",
+              174,
+              "cmd-c1b848f40150"
+            ]
+          ]
+        },
+        "nvjet_and_other": {
+          "start_ns": 43547108083,
+          "end_ns": 43547108915,
+          "activities": [
+            [
+              [
+                "kernel",
+                947346
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              175,
+              "cmd-c1b848f40150"
+            ],
+            [
+              [
+                "kernel",
+                947347
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              176,
+              "cmd-c1b848f40150"
+            ],
+            [
+              [
+                "kernel",
+                947348
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              173,
+              "cmd-c1b848f40150"
+            ]
+          ]
+        }
+      }
+    },
+    "7": {
+      "activities": 9708,
+      "union_ns": 29576630,
+      "sum_ns": 34151393,
+      "overlap_ns": 4574763,
+      "extra_concurrent_ns": {
+        "nvjet_only": 4035243,
+        "nvjet_and_other": 537120,
+        "other_only": 2400
+      },
+      "wall_ns_with_overlap": {
+        "nvjet_only": 2786759,
+        "nvjet_and_other": 337312,
+        "other_only": 2400
+      },
+      "overlap_by_command_ns": {
+        "one_command": 4574763
+      },
+      "majority_nvjet_only": true,
+      "share_nvjet_only": 0.8820660217808004,
+      "top_exact_name_combinations": [
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 510088
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT"
+          ],
+          "extra_concurrent_ns": 493023
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 296054
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT"
+          ],
+          "extra_concurrent_ns": 180994
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)"
+          ],
+          "extra_concurrent_ns": 156544
+        }
+      ],
+      "example": {
+        "nvjet_only": {
+          "start_ns": 46017653507,
+          "end_ns": 46017653731,
+          "activities": [
+            [
+              [
+                "kernel",
+                1286412
+              ],
+              "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_NNT",
+              173,
+              "cmd-0c931830d2e9"
+            ],
+            [
+              [
+                "kernel",
+                1286413
+              ],
+              "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_NNT",
+              174,
+              "cmd-0c931830d2e9"
+            ]
+          ]
+        },
+        "nvjet_and_other": {
+          "start_ns": 46058605825,
+          "end_ns": 46058606593,
+          "activities": [
+            [
+              [
+                "kernel",
+                1292897
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              176,
+              "cmd-0c931830d2e9"
+            ],
+            [
+              [
+                "kernel",
+                1292898
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              173,
+              "cmd-0c931830d2e9"
+            ],
+            [
+              [
+                "kernel",
+                1292900
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              174,
+              "cmd-0c931830d2e9"
+            ]
+          ]
+        },
+        "other_only": {
+          "start_ns": 46681250554,
+          "end_ns": 46681252954,
+          "activities": [
+            [
+              [
+                "kernel",
+                1320086
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              175,
+              "cmd-66de5caf1949"
+            ],
+            [
+              [
+                "kernel",
+                1320087
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              176,
+              "cmd-66de5caf1949"
+            ]
+          ]
+        }
+      }
+    },
+    "13": {
+      "activities": 9636,
+      "union_ns": 28874403,
+      "sum_ns": 34555177,
+      "overlap_ns": 5680774,
+      "extra_concurrent_ns": {
+        "nvjet_only": 4698202,
+        "nvjet_and_other": 969708,
+        "other_only": 12864
+      },
+      "wall_ns_with_overlap": {
+        "nvjet_only": 3171773,
+        "nvjet_and_other": 611427,
+        "other_only": 12864
+      },
+      "overlap_by_command_ns": {
+        "one_command": 5680774
+      },
+      "majority_nvjet_only": true,
+      "share_nvjet_only": 0.827035541283635,
+      "top_exact_name_combinations": [
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 697603
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT"
+          ],
+          "extra_concurrent_ns": 547266
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT"
+          ],
+          "extra_concurrent_ns": 397116
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "nvjet_sm90_tss_128x64_64x8_1x2_h_badd_NTT",
+            "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)"
+          ],
+          "extra_concurrent_ns": 296324
+        },
+        {
+          "names": [
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+            "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)"
+          ],
+          "extra_concurrent_ns": 229636
+        }
+      ],
+      "example": {
+        "nvjet_only": {
+          "start_ns": 54872669916,
+          "end_ns": 54872670396,
+          "activities": [
+            [
+              [
+                "kernel",
+                2319811
+              ],
+              "nvjet_sm90_tst_64x8_64x16_4x1_v_bz_NNT",
+              173,
+              "cmd-b7ce64d6da08"
+            ],
+            [
+              [
+                "kernel",
+                2319812
+              ],
+              "nvjet_sm90_tst_64x8_64x16_2x4_h_bz_NNT",
+              174,
+              "cmd-b7ce64d6da08"
+            ]
+          ]
+        },
+        "nvjet_and_other": {
+          "start_ns": 54872716124,
+          "end_ns": 54872716924,
+          "activities": [
+            [
+              [
+                "kernel",
+                2319837
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              175,
+              "cmd-b7ce64d6da08"
+            ],
+            [
+              [
+                "kernel",
+                2319839
+              ],
+              "nvjet_sm90_tss_64x64_64x13_2x1_v_badd_NTT",
+              176,
+              "cmd-b7ce64d6da08"
+            ],
+            [
+              [
+                "kernel",
+                2319840
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              173,
+              "cmd-b7ce64d6da08"
+            ]
+          ]
+        },
+        "other_only": {
+          "start_ns": 55387157995,
+          "end_ns": 55387160651,
+          "activities": [
+            [
+              [
+                "kernel",
+                2386782
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              176,
+              "cmd-80c3ae79cd3c"
+            ],
+            [
+              [
+                "kernel",
+                2386783
+              ],
+              "void cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_bf16_64x64_nt_align1>(T1::Params)",
+              173,
+              "cmd-80c3ae79cd3c"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "reader_sha256": "5ac5fdba96aff4029ba8155b60c17c0e6c85cfdf471a1227f2710597cca5bb4d"
+}
