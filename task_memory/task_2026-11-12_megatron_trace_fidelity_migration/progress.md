@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
@@ -11313,3 +11314,5 @@ Ticket 10 — For layer 5, all 16 original BF16 FC2 gradient slices independentl
 Ticket 10 — Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank5_strict_admission.json).
 
 Ticket 10 — Rank 1: `exp-1210-045733-407942` / `7e6889d4-05d0-40b7-838a-29c2d727a3cf`, `gpu-h800-0235`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0157. [Admission](phase_m_expert_overlap_20261210_rank1_strict_admission.json).
+
+Ticket 10 — Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, 349 s, 4 files / 24,245,458 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank5_strict_cloud.json).

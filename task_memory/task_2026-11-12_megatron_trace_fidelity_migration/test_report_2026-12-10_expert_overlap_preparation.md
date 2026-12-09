@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
@@ -110,3 +111,9 @@ The actual personal SDK owner and independent watcher agree on the UID, H800/cod
 Rank 1: `exp-1210-045733-407942` / `7e6889d4-05d0-40b7-838a-29c2d727a3cf`, `gpu-h800-0235`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0157. [Admission](phase_m_expert_overlap_20261210_rank1_strict_admission.json).
 
 The actual personal SDK owner and independent watcher agree on the UID, H800/codesign, CPU and byte-equivalent memory, both mounts and exclusions. Running is an admission result only.
+
+## Verified actual Expert overlap strict terminal release, state and cloud outputs for 5
+
+Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, 349 s, 4 files / 24,245,458 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank5_strict_cloud.json).
+
+Owner, watcher and independent verifier each exited 0; zero container restarts, all 1,881 pins unchanged. `pre_dp_grads` excluded throughout. Three original files matched the production summary; the fourth file (`parallel_ready.json`) was independently hashed and matched the exact qualification serialization. Device UUIDs and four-file accounting are in the linked JSONs. Checked by `bash "$Z/env.bash" "$Z/rankN-strict/verify.py"`, then `python3 -B "$Z/record-unit.py" N terminal`. This is state fidelity, not formal timing.

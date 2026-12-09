@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
@@ -120,3 +121,5 @@ For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct 
 Verified actual Expert overlap strict admission and node isolation for 5. rank 5 [evidence](../phase_m_expert_overlap_20261210_rank5_strict_admission.json).
 
 Verified actual Expert overlap strict admission and node isolation for 1. rank 1 [evidence](../phase_m_expert_overlap_20261210_rank1_strict_admission.json).
+
+Verified actual Expert overlap strict terminal release, state and cloud outputs for 5. rank 5 [evidence](../phase_m_expert_overlap_20261210_rank5_strict_cloud.json).
