@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Bound the original Expert four-mode owner and reader before profile intake. |
 | 2026-12-09 | Delivered the isolated Dense reader patch and source-bound CPU plan. |
 | 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Recorded the compute milestone review outcome and exact-UID TP placement recheck. |
@@ -11093,3 +11094,5 @@ Ticket 09: The fit publisher and its downstream readers now select the same immu
 09: TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. See the December 9 Qwen intake and Dense fit reports.
 
 09 Dense: the [CPU verification](phase_m_dense_20261209_fit_reader_verification.json) checks the original `on` data on `6a8d7c4`; the new plan is only proposed. Its two-mode, single-rank fit has no budget or GPU owner. The original seven-file release and peer admission remain closed.
+
+09: Expert four-mode rank 1/rep0 has one original owner, `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb`. At 05:06:18 UTC the watcher saw Pending, no replica and zero output bytes. The [pre-output check](phase_m_qwen_expert_replicas_20261209_rank1_fake_start.json) binds the previous commit `b66283d` (18 groups, 62 kernels and 17 copies per measured ordinal) and the CPU reader before intake. Only its verified `nvtx` and `on_nvtx` originals may be tested, retaining every discrepancy.

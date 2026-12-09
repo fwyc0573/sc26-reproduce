@@ -1,0 +1,59 @@
+{
+  "case": "expert_replicas",
+  "rank": 1,
+  "unit": "rep0",
+  "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+  "job": "exp-1209-130207-925968",
+  "plan_sha256": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+  "budget_sha256": "57ad2f478d27303632ba8fc2270bc956aa696996046eb178bebc268bb48f8cbb",
+  "observation": {
+    "at": "2026-12-09T05:06:18.192107+00:00",
+    "name": "exp-1209-130207-925968",
+    "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+    "phase": "Pending",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "prediction": {
+    "rank": 1,
+    "plan": "c7e52827b0f1d9846522c30d5dea3ba4944384ca8fc73aec8b1ff47a08318607",
+    "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+    "groups": 18,
+    "per_measured_step": {
+      "kernel": 62,
+      "memcpy": 17
+    },
+    "historical_policy_accepted": false
+  },
+  "reader_sha256": {
+    "profile-comparison.py": "997bc7857355b09cbdd3e16d34cb769c459a1e07fede8abb609488d1caf228e7",
+    "after-verification.py": "9f52f23f826d71eb14e5e57d838463b7c898579092564251f65598f8c51e1170",
+    "verify.py": "6b4aaf38b05780ed2b950b23d5c416c0034cdc8458ac1e88ea78aba6ba4e5fb8",
+    "originals.py": "ce5c6c42dc0809b568cc21a1dff574a3470cde604d751f1f84e298de9ae44c23",
+    "storage.py": "4f49388fb1730f100a71d79c00db29bccbba9eeba86a24039c37f87810b080e7"
+  },
+  "reader_archive": "phase_m_qwen_expert_replicas_20261209_rank1_fake_start_readers.tar.gz",
+  "source_forecast_commit": "b66283d",
+  "verified_originals_at_snapshot": false,
+  "formal_accuracy": false
+}
