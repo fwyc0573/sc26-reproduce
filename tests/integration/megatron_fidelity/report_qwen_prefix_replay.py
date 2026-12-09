@@ -114,7 +114,6 @@ def compare(directory, predictions, native_reference):
         for k, v in native["receipt_sha256"].items()
     )
     assert read(Path(nref["submission"]))["uid"] == native["uid"]
-    qualification = read(Path(plan["qualification_report"]))
     identity = plan["configuration_matching"]
     assert (
         identity["qualification_sha256"]
@@ -132,6 +131,14 @@ def compare(directory, predictions, native_reference):
         and sha256(entry) == plan["source_sha256"][str(entry)]
     )
     cmd = entry.parents[3] / "megatron/profiler/cmd.py"
+    # The operand report lists its reconstruction scripts. The released owner
+    # records the full source inventory used by the qualification job.
+    original = identity["original_qualification_owner"]
+    path = Path(original["path"])
+    assert sha256(path) == original["sha256"] == plan["source_sha256"][str(path)]
+    qualification = read(path)
+    assert qualification["source_release_evidence"]["uid"] == identity["qualification_job_uid"]
+    assert qualification["qualification_sha256"] == identity["qualification_sha256"]
     hist = {
         k: v
         for k, v in qualification["source_sha256"].items()
