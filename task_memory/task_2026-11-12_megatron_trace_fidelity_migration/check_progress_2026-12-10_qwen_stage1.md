@@ -21,7 +21,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Expert rank 5 的四模式及全部十步已归档，8 个 GPU 中位数达标；TP rank 6 rep0 已启动。 |
-| 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡采集已释放，120 个 rank-step、8 份审计、各 rank 的桶数已由原件核实；待零 GPU qualification。 |
+| 10 overlap | TODO | Dense 原作业只完成 10/15；已停止且不可替代。Expert 八卡采集已释放，120 个 rank-step、8 份审计、各 rank 的桶数已由原件核实；零 GPU qualification 已提交，rank 0 单卡仍待其终验及锁内登记。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 

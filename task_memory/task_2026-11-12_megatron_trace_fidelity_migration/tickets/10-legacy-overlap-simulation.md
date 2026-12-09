@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Priced the conditional rank-zero diagnostic against current and historical operands. |
 | 2026-12-10 | Verified the eight-rank timing-off capture and measured its bucket layouts. |
 | 2026-12-10 | Recorded the relevant Stage 1 / overlap original allocation and verified placement. |
 | 2026-12-10 | Recorded the stopped four-GPU original and blocked its CPU follower. |
@@ -87,3 +88,5 @@ Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the 
 Expert overlap `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` began on node 0566, 8 H800, 13 minutes / 273 GiB. All eight worker H800 identities were present. Its timing-off native operands require independent terminal and CPU checks. Dense remains stopped with no replacement. [CPU acceptance](../test_report_2026-12-10_expert_overlap_preparation.md) and [actual placement](../phase_m_20261210_qwen_and_expert_overlap_starts.json).
 
 Expert overlap original `exp-1210-034752-795972` / `5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267` released after 469 container seconds (8 H800, 0566). The 8 raw audit hashes, 8 snapshot paths and sizes, all 120 rank-steps and measured native gradient-buffer layouts passed the independent readback. Actual bucket counts in rank order: [5, 5, 5, 5, 2, 2, 2, 2]; final and maximum sampled storage 44,202 files / 281,124,773,270 bytes. Snapshot contents and ring semantics still require CPU qualification. Timing was disabled. [Terminal and original audit identities](../phase_m_expert_overlap_20261210_native_terminal.json).
+
+Single rank 0 strict remains conditional on the current 0-GPU qualification. Historical/current read footprints agree exactly. The independently checked proposal is 30 min / 64 MiB, with separate admission and executor checks. [Original decision](../phase_m_expert_overlap_20261210_rank0_strict_decision.tar.gz).
