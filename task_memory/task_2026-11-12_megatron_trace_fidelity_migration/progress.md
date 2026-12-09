@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified separate strict worker placements and the Dense original stop. |
 | 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
 | 2026-12-10 | Verified fresh CPU prerequisites for Dense overlap and scoped GPU authorization to Phase M. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
@@ -11252,3 +11253,7 @@ Ticket 10: AGY identified different CMD hashes in the initial CPU preview and th
 Ticket 10 — original `exp-1210-024817-726270` is Running on four worker-confirmed H800s on `gpu-h800-0202`. A separate local sequencer waits for the native release and original audit hashes before submitting the CPU qualification. Ticket 09: current rank-5 strict preparation for both cases refuses stale shared CPU readiness. See [submission and validation evidence](test_report_2026-12-10_dense_overlap_admission.md).
 
 Ticket 09: current-source shared CPU evidence passed 110 tests and seven probes. Both rank-5 strict plans and the selected TP rank-6 strict plan rebuilt with the released 15-step inputs. For Stage 1 diagnostics use Expert rank 5 for its rank-1 partner and TP rank 6 for its five low-overlap rep0 ordinals. No strict budget, hardware outcome or numerical promotion at this checkpoint. D1 stays stopped at 2/2. [Evidence](test_report_2026-12-10_qwen_stage1_readiness.md).
+
+Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 (`943bf2ed-b411-41d4-b3fa-6aecd8873a65`, node 0406) each started on one H800. The worker GPU UUID, platform replica, personal creator and staged reservation agree in [the original placement and individual forecasts](phase_m_qwen_20261210_stage1_strict_starts.json). The rep0 CPU check for each rank reconstructed three historical four-command repetitions from 12 rehashed rank reports. First quartet: Expert 613.883327 s / 191,488,378 bytes; TP 671.770755 s / 327,712,599 bytes. The prospective 18-group comparison covers ordinals 5–14 in both profiled modes (25 kernels and 9 copies per ordinal). No new measured profile, peer-wait verdict or formal accuracy follows.
+
+Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](phase_m_dense_overlap_20261210_clk2_stop.json).

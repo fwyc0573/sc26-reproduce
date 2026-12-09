@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded the stopped four-GPU original and blocked its CPU follower. |
 | 2026-12-10 | Recorded the new Dense operand route and current-stage admission. |
 | 2026-12-08 | Recorded the failed single-use Qwen run and the wrapped-model CPU regression. |
 | 2026-12-08 | Verified the H800 recording capability and its limits. |
@@ -78,3 +79,5 @@ Attempt 0 of `20261208qwenwindow1` failed at the rank-zero BF16 model name looku
 The old Dense qualification contains 60 rank-steps but the production reader rejects three stale source hashes. New collection uses marker `20261210clk2`, 4 ranks, PP2, 15 steps and the verified compute-clock implementation. The native operand acquisition itself uses timing off; only a later timed capture can establish a physical launch prefix. No new strict or formal timing result has been accepted. See [the CPU and admission report](../test_report_2026-12-10_dense_overlap_admission.md).
 
 The [original four-H800 worker](../phase_m_dense_overlap_20261210_native_start.json) is Running. A successful native release, all four cloud audit digests and the CPU qualifier are still required before strict planning. No device launch prefix or accuracy result yet.
+
+Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](../phase_m_dense_overlap_20261210_clk2_stop.json).

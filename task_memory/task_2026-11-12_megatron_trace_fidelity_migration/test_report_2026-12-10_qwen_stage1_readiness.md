@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified two worker placements and historical quartet costs. |
 | 2026-12-10 | Reproduced the source refusal, verified the new evidence and selected separate diagnostic candidates using the matched native repetitions. |
 
 The native references and the measured D1 profiler are unchanged. On the Dense execution checkout both Qwen rank 5 strict preparations refused the stale CPU evidence: `Dense CPU readiness: source inventory or digest differs from current checkout or target`. The observed shared registry digest differed. In a separate checkout at `902754b`, both standard Qwen cases now name the new CPU receipt; the archive reader checks its actual SHA-256. No capture, replay arithmetic, native source or gate changed.
@@ -42,3 +43,7 @@ for unit in expert-r5 tp-r5 tp-r6; do "$PY" -B "$F/$unit/replay-inputs.py"; done
 ```
 
 D1 remains at the two-repair stop. Expert rank 1 backward remains above 5% (6.184% and 6.561%). No simulated step, formal elapsed bounds, fake residual policy, or new hardware accuracy result was produced.
+
+Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 (`943bf2ed-b411-41d4-b3fa-6aecd8873a65`, node 0406) each started on one H800. The worker GPU UUID, platform replica, personal creator and staged reservation agree in [the original placement and individual forecasts](phase_m_qwen_20261210_stage1_strict_starts.json). The rep0 CPU check for each rank reconstructed three historical four-command repetitions from 12 rehashed rank reports. First quartet: Expert 613.883327 s / 191,488,378 bytes; TP 671.770755 s / 327,712,599 bytes. The prospective 18-group comparison covers ordinals 5–14 in both profiled modes (25 kernels and 9 copies per ordinal). No new measured profile, peer-wait verdict or formal accuracy follows.
+
+Reproduction: `$F/sdk-env.bash $F/archive-starts.py` (run with bash); `bash $F/rep0-cpu.bash $F/expert-r5` and `bash $F/rep0-cpu.bash $F/tp-r6` produced the exclusive original forecasts under `/data/ycfeng/tmp/d10clk2-readiness/qwen-stage1`. SDK Python 3.10; worker Python 3.12.13. Placement, ownership, plan and budget hashes, and expected forecast structure: PASS. Strict terminal and timed accuracy not evaluated by this check.

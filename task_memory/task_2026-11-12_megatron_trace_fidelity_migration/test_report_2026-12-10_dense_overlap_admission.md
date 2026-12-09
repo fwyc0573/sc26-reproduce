@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified original platform stop, partial native output and terminal storage. |
 | 2026-12-10 | Executed both CPU preparations, incorporated the reviewed shared sources and verified all four H800s at startup, and armed the CPU successor. |
 
 The first integrated preparation of `dense_overlap` rank 0 strict refused the released 60-rank-step qualification: the old `target_work_audit.py`, `target_timing_cases.py` and `audit_old_dense_work.py` hashes differ. Neither the historical native nor CPU owner was edited. The old host-only capture of 65/65/1/1 buckets per measured ordinal cannot establish a compute-relative launch offset.
@@ -44,3 +45,7 @@ a=${W%/*}/phase-m-qwen-operand-provenance/$R
 "$PY" -B "$D/prepare_phase_m_allocation_measurement.py" --case expert_replicas --marker d10s1e --rank 5 --unit strict --qualification-report "$a/target_qwen_expert_operands_20261208archive1.json" --prerequisite-records "$C/$R" --task "$C/$R"
 "$PY" -B "$D/prepare_phase_m_allocation_measurement.py" --case tensor_parallel --marker d10s1t --rank 5 --unit strict --qualification-report "$a/target_qwen_tp_operands_20261208archive1.json" --prerequisite-records "$C/$R" --task "$C/$R"
 ```
+
+Dense `exp-1210-024817-726270` stopped at 03:17:29 HKT on December 10 after the storage watcher’s 18 s SSH scan timed out; `rjob_stop.sh` returned 0. Native log: 10/15 iterations. Terminal inventory: 403,663,914,485 bytes, 2,208 files, below the 562 GiB limit. Both RJob and replica were Stopped; container exit code unavailable. Launcher/watcher/follower exits were 1/0/1. No successful native release, CPU qualification or replacement. [Original stop and cloud readback](phase_m_dense_overlap_20261210_clk2_stop.json).
+
+Reproduction evidence: `/data/ycfeng/tmp/d10clk2-readiness/{rca-exact-dense,dense-partial.json,archive-dense-stop.py}`. The exact-job collector completed eight query groups. Native 15-step acceptance: FAIL. The last successful running storage sample was 396,750,347,896 bytes. The absence of terminal container exit evidence is preserved.

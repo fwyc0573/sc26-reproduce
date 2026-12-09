@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the two single-GPU starts and precomputed their rep0 counts. |
 | 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
@@ -259,3 +260,5 @@ Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows
 Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [Measured medians, ordinals, and remaining limits](../test_report_2026-12-10_d1_native_peer_and_expert.md).
 
 Ticket 09: current-source shared CPU evidence passed 110 tests and seven probes. Both rank-5 strict plans and the selected TP rank-6 strict plan rebuilt with the released 15-step inputs. For Stage 1 diagnostics use Expert rank 5 for its rank-1 partner and TP rank 6 for its five low-overlap rep0 ordinals. No strict budget, hardware outcome or numerical promotion at this checkpoint. D1 stays stopped at 2/2. [Evidence](../test_report_2026-12-10_qwen_stage1_readiness.md).
+
+Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 (`943bf2ed-b411-41d4-b3fa-6aecd8873a65`, node 0406) each started on one H800. The worker GPU UUID, platform replica, personal creator and staged reservation agree in [the original placement and individual forecasts](../phase_m_qwen_20261210_stage1_strict_starts.json). The rep0 CPU check for each rank reconstructed three historical four-command repetitions from 12 rehashed rank reports. First quartet: Expert 613.883327 s / 191,488,378 bytes; TP 671.770755 s / 327,712,599 bytes. The prospective 18-group comparison covers ordinals 5–14 in both profiled modes (25 kernels and 9 copies per ordinal). No new measured profile, peer-wait verdict or formal accuracy follows.

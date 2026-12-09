@@ -1,0 +1,141 @@
+{
+  "case": "dense_overlap",
+  "job": "exp-1210-024817-726270",
+  "uid": "8d9feaef-86fb-48a4-8ef5-d6a033fcbe44",
+  "plan_sha256": "f25bc4ecd5a2ece3f6566e37ae646bc480b28c430803b949587a9d2defad8bf3",
+  "approval_sha256": "66c14107bd1f82b8c410c67f18907f75855d1c5d1f3cb752cc2aca09993b1b3d",
+  "creator": "i-fengyicheng",
+  "phase": "Stopped",
+  "replica_uid": "b82de995-b0a8-41a5-b1c3-5cf44bb2b09c",
+  "replica_phase": "Stopped",
+  "stop_timestamp": "2026-12-09T19:17:29Z",
+  "finish_timestamp": "2026-12-09T19:17:33Z",
+  "platform_stopped_by": "i-fengyicheng",
+  "initiator_script": "rjob_stop.sh",
+  "trigger": "storage tracking: TimeoutExpired(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=8', 'shai-ycfeng', 'python3 - /mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_inputs_20261210clk2'], 18)",
+  "stop_command_exit": 0,
+  "storage_sample_before": {
+    "total": 396750347896,
+    "files": 2156,
+    "absent": false
+  },
+  "terminal_storage_sample": {
+    "total": 403663914485,
+    "files": 2208,
+    "absent": false
+  },
+  "last_observed_at": "2026-12-09T19:17:41.819362+00:00",
+  "container_exit_code": null,
+  "launcher_and_watch_exits": {
+    "rank0-owner.exit": 1,
+    "rank0-watch.exit": 0,
+    "follow.exit": 1
+  },
+  "native": {
+    "business_sha256": "fc87811c5a4730f6fed32ac87cd9c722b528f1c07472ff838c9adaa41c9cb39f",
+    "business_size": 5159,
+    "execution_completed": false,
+    "qualified_native_operands": false,
+    "ranks": [],
+    "native_log_sha256": "2373cda44d83bce65462f1dccda4a75b63868e3cbeb9293546733faf8c2518b7",
+    "native_log_size": 120864,
+    "logged_iterations": [
+      [
+        "1",
+        "196807.7"
+      ],
+      [
+        "2",
+        "130961.8"
+      ],
+      [
+        "3",
+        "133416.1"
+      ],
+      [
+        "4",
+        "131871.7"
+      ],
+      [
+        "5",
+        "133010.5"
+      ],
+      [
+        "6",
+        "131873.8"
+      ],
+      [
+        "7",
+        "133248.9"
+      ],
+      [
+        "8",
+        "132615.0"
+      ],
+      [
+        "9",
+        "131894.8"
+      ],
+      [
+        "10",
+        "132661.5"
+      ]
+    ],
+    "worker": "gpu-h800-0202.host.platform.shaipower.com",
+    "h800": [
+      "GPU 0: NVIDIA H800 (UUID: GPU-d7163adb-a649-bffd-adaa-1cfb03a494de)",
+      "GPU 1: NVIDIA H800 (UUID: GPU-4a9185a4-4e51-cef5-e459-82bdb03ddade)",
+      "GPU 2: NVIDIA H800 (UUID: GPU-45a677f5-0578-148e-54ce-7d36b6fdf45f)",
+      "GPU 3: NVIDIA H800 (UUID: GPU-f7025752-3a0e-08cf-f053-cc4279cdab96)"
+    ]
+  },
+  "source_freeze_released": false,
+  "release_error": {
+    "type": "ValueError",
+    "message": "Owner job did not succeed; source freeze remains unreleased"
+  },
+  "qualification_started": false,
+  "attempts_remaining": 0,
+  "resource_deadline_minutes": 120,
+  "resource_storage_bytes": 603442905088,
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_overlap_native_inputs_20261210clk2",
+  "source_count": 1832,
+  "collector_sources": [
+    {
+      "query": "rjob-historical-events",
+      "ok": true
+    },
+    {
+      "query": "replica-historical-events",
+      "ok": true
+    },
+    {
+      "query": "rjob-live-events",
+      "ok": true
+    },
+    {
+      "query": "replica-live-events",
+      "ok": true
+    },
+    {
+      "query": "incident-logs",
+      "ok": true
+    },
+    {
+      "query": "rjob-audit",
+      "ok": true
+    },
+    {
+      "query": "replica-audit",
+      "ok": true
+    },
+    {
+      "query": "existing-deepscan",
+      "ok": true
+    }
+  ],
+  "collector_path": "/data/ycfeng/tmp/d10clk2-readiness/rca-exact-dense",
+  "collector_exit": 0,
+  "container_exit_limit": "Not reported in the collector object: the stopped replica retained a running container substate. The SDK wait return does not supply a terminal container code.",
+  "formal_accuracy_passed": false
+}

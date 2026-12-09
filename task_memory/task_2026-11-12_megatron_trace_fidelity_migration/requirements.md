@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Applied standing budget to the two Stage 1 strict originals. |
 | 2026-12-10 | Recorded current Phase M concurrency authorization and review timeouts. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-09 | Verified the TP native release and peer timing on ordinal 11; registered the single Expert native attempt. |
@@ -1255,3 +1256,5 @@ TP rank 2 strict, attempt 0: at 2026-12-09T14:00:40.765795+00:00 the lock record
 Current Phase M has no task-wide GPU count ceiling. This supersedes the former eight-H800 aggregate decision for new Phase M allocations; physical scheduling, node isolation, exact input and source qualification, and each registered budget and attempt remain binding. Earlier receipts and Phase C commitments retain their original terms. Use 1,800 seconds for AGY decision/milestone reviews; do not send it runtime errors. CC remains disabled by the earlier instruction; if explicitly re-enabled, set both `--max-seconds 1800` and `--idle-seconds 1800`.
 
 **Application to Dense overlap.** For current-source run `20261210clk2`, attempt 0 only, authorize the prepared four-H800/codesign operand capture, 32 CPUs and 256000 MiB. Stop at 120 minutes from first observed Running or 562 GiB for the exclusive output directory. This bounds one capture; no replacement and no replay or accuracy approval. The prior same-configuration original occupied 5,623 container seconds and 520,497,668,442 logical bytes.
+
+**[Original Request]** `继续，类似的预算都批准` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`。Each selected rank is limited to attempt 0, one H800, 8 CPUs, 128000 MiB, 64 MiB output. Expert 5: 30 running minutes; TP 6: 43. Rep0 needs its own same-rank strict release, original-file readback and separate budget. Dense `20261210clk2` has no replacement.
