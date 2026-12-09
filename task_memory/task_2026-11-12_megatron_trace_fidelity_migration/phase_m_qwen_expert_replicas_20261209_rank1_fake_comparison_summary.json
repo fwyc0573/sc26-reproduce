@@ -1,0 +1,81 @@
+{
+  "job": "exp-1209-130207-925968",
+  "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+  "rank": 1,
+  "repetition": 0,
+  "terminal": "Succeeded",
+  "verified_originals": 14,
+  "separate_profiles": 2,
+  "profiles": {
+    "nvtx": {
+      "sha256": "f0ad20d8bdb75f8c3e2a8c617dfb96162985006c4a1bdc4c6f5aecae43890000",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/capture.nsys-rep",
+        "sha256": "37af83fd210c26cb89b479690baedab5ce9db7b713d1d60e435b2bb0c789eb07",
+        "bytes": 64676513
+      },
+      "measured_samples": 10,
+      "matched_samples": 10,
+      "matched_prediction": true,
+      "all_expected_ordinals": true,
+      "gpu_uuid_matches_worker": true,
+      "gpu_devices": [
+        {
+          "id": 0,
+          "name": "NVIDIA H800",
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "kernels": 322460
+        }
+      ],
+      "distinct_measured_activities": 790,
+      "actual_counts": {
+        "kernel": 620,
+        "memcpy": 170
+      },
+      "unexplained_activities": 0,
+      "groups_with_mismatched_counts_across_samples": 0,
+      "orphan_correlations": [],
+      "comparison_file": "phase_m_qwen_expert_replicas_20261209_rank1_fake_nvtx_comparison.json"
+    },
+    "on_nvtx": {
+      "sha256": "984e3621e57bb9dcd4fc373b72b73cd7fcac7e6e40b5089f40267db4051ee96f",
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/capture.nsys-rep",
+        "sha256": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+        "bytes": 68461055
+      },
+      "measured_samples": 10,
+      "matched_samples": 10,
+      "matched_prediction": true,
+      "all_expected_ordinals": true,
+      "gpu_uuid_matches_worker": true,
+      "gpu_devices": [
+        {
+          "id": 0,
+          "name": "NVIDIA H800",
+          "uuid": "5b45e613-8406-1c24-82c2-466aa7a46f6e",
+          "kernels": 322460
+        }
+      ],
+      "distinct_measured_activities": 790,
+      "actual_counts": {
+        "kernel": 620,
+        "memcpy": 170
+      },
+      "unexplained_activities": 0,
+      "groups_with_mismatched_counts_across_samples": 0,
+      "orphan_correlations": [],
+      "comparison_file": "phase_m_qwen_expert_replicas_20261209_rank1_fake_on_nvtx_comparison.json"
+    }
+  },
+  "business_evidence": {
+    "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_verified.json": "bd0d813e62cde1d37618de9b10d45e4d37afe4dac41587b4d20da9b32b9bfe60",
+    "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_submission.json": "89edf7f488a2f89d304f5fd1e08dcc946d044f98b0581e5f8dd79bf7ba3564a2",
+    "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_business.json": "174cd4a71a85c25e8b9d4cde4b4c375e73781a38a49a36e485302af03f66f730",
+    "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_observations.jsonl": "1c8493a83c99bf388a55fc31fafe864cb811143d42b50abee72f72632c98f298",
+    "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_validation_summary.json": "13c1e9b32a0901397553d2494ef01ac61914f8d7a7a041d203c715a179d168f3"
+  },
+  "measured_counts_and_gpu_identity_match": true,
+  "formal_accuracy_passed": false,
+  "registered_policy": false
+}

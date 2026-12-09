@@ -1,0 +1,637 @@
+{
+  "format": "phase-m-allocation-measurement-v1",
+  "case": "expert_replicas",
+  "marker": "20261209qfake1",
+  "rank": 1,
+  "unit": "rep0",
+  "residual_policy_missing": true,
+  "missing_residual_policies": [
+    "fake"
+  ],
+  "declared_residual_policies": {
+    "native": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_native_residual_policy_20261120.json",
+    "fake": null
+  },
+  "residual_policy_evaluated": false,
+  "passed": true,
+  "execution_completed": true,
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "plan_sha256": "797189cc0727ccb933a810ed15dc52907d4bf4e317fd7877dab4a8e367c66f2f",
+  "started_at": "2026-12-09T06:13:47.393168+00:00",
+  "owner": {
+    "name": "exp-1209-130207-925968",
+    "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+    "replica": "exp-1209-130207-925968-cfcd2084"
+  },
+  "observations": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_observations.jsonl",
+  "commands": [
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "on",
+      "tag": "repetition0_rank1_on",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+      "profile": null,
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples",
+        "--case",
+        "expert_replicas",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "on",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 120,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {
+          "get_batch": 8,
+          "forward_step": 8,
+          "backward_step": 8,
+          "dp_allreduce": 1,
+          "optimizer_step": 3
+        },
+        "pp_per_measured_step": {
+          "send_forward": 8,
+          "recv_backward": 8
+        },
+        "coarse_records": 280,
+        "pp_records": 160,
+        "raw_records": 440,
+        "profile_required": false
+      },
+      "case": "expert_replicas",
+      "verdict": "PASS",
+      "returncode": 0,
+      "placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "345 MHz",
+        "power_limit": "700.00 W"
+      },
+      "started_at": "2026-12-09T06:13:47.892956+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 280,
+      "pp_records": 160,
+      "raw_records": 440,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "get_batch": 80,
+        "forward_step": 80,
+        "send_forward": 80,
+        "recv_backward": 80,
+        "backward_step": 80,
+        "dp_allreduce": 10
+      },
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/fake.log",
+          "sha256": "f4b6d9fbdede57832de9a3468749812201a0abad27eecbdd20bc17ff7057d47b",
+          "bytes": 6880
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples/business.json",
+          "sha256": "3f852ee6291c8547f3bacc91f1e002350b20ffadf8e4fe9861a4b2d00475abe7",
+          "bytes": 4695896
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+          "sha256": "0458ed28b8c79412fec5dd7cdb1ca4b66d92ece5114784ecdd186066afeefd88",
+          "bytes": 1119144
+        }
+      },
+      "rank_business_sha256": "3f852ee6291c8547f3bacc91f1e002350b20ffadf8e4fe9861a4b2d00475abe7",
+      "profile_bytes": 0,
+      "trace_sha256": "0458ed28b8c79412fec5dd7cdb1ca4b66d92ece5114784ecdd186066afeefd88",
+      "finished_placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "1980 MHz",
+        "power_limit": "700.00 W"
+      },
+      "passed": true,
+      "finished_at": "2026-12-09T06:15:36.743639+00:00"
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "off",
+      "tag": "repetition0_rank1_off",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples/rank1.txt",
+      "profile": null,
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples",
+        "--case",
+        "expert_replicas",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "off",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 120,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {},
+        "pp_per_measured_step": {},
+        "coarse_records": 0,
+        "pp_records": 0,
+        "raw_records": 0,
+        "profile_required": false
+      },
+      "case": "expert_replicas",
+      "verdict": "PASS",
+      "returncode": 0,
+      "placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "1980 MHz",
+        "power_limit": "700.00 W"
+      },
+      "started_at": "2026-12-09T06:15:36.903049+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 0,
+      "pp_records": 0,
+      "raw_records": 0,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {},
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/fake.log",
+          "sha256": "7642ce59f074866776ea28ea5407d5f33cdea7919fa1cd261869c11a005e6f53",
+          "bytes": 6881
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples/business.json",
+          "sha256": "f8ac83bf9e76d32b65e12a5671da7da9a9c9c617fabc4f90a2aacaaa9271a5a8",
+          "bytes": 2534585
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_off/samples/rank1.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        }
+      },
+      "rank_business_sha256": "f8ac83bf9e76d32b65e12a5671da7da9a9c9c617fabc4f90a2aacaaa9271a5a8",
+      "profile_bytes": 0,
+      "trace_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "finished_placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "1980 MHz",
+        "power_limit": "700.00 W"
+      },
+      "passed": true,
+      "finished_at": "2026-12-09T06:17:08.085542+00:00"
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "nvtx",
+      "tag": "repetition0_rank1_nvtx",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples/rank1.txt",
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/capture.nsys-rep",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples",
+        "--case",
+        "expert_replicas",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 120,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {},
+        "pp_per_measured_step": {},
+        "coarse_records": 0,
+        "pp_records": 0,
+        "raw_records": 0,
+        "profile_required": true
+      },
+      "case": "expert_replicas",
+      "verdict": "PASS",
+      "returncode": 0,
+      "placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "1980 MHz",
+        "power_limit": "700.00 W"
+      },
+      "started_at": "2026-12-09T06:17:08.281196+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 0,
+      "pp_records": 0,
+      "raw_records": 0,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {},
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/fake.log",
+          "sha256": "bba3302fbb4fc551175f301e8b5f8cc8981bed71b387da3f170f188ab7dc63d8",
+          "bytes": 11488
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples/business.json",
+          "sha256": "a4818fa43b5ee59f87021cfbabafd1f64932bb0dc39a76faabc1ad8eb98c1de3",
+          "bytes": 2534588
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/samples/rank1.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        },
+        "profile": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_nvtx/capture.nsys-rep",
+          "sha256": "37af83fd210c26cb89b479690baedab5ce9db7b713d1d60e435b2bb0c789eb07",
+          "bytes": 64676513
+        }
+      },
+      "rank_business_sha256": "a4818fa43b5ee59f87021cfbabafd1f64932bb0dc39a76faabc1ad8eb98c1de3",
+      "profile_bytes": 64676513,
+      "trace_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "finished_placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "345 MHz",
+        "power_limit": "700.00 W"
+      },
+      "passed": true,
+      "finished_at": "2026-12-09T06:19:03.998486+00:00"
+    },
+    {
+      "repetition": 0,
+      "rank": 1,
+      "mode": "on_nvtx",
+      "tag": "repetition0_rank1_on_nvtx",
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx",
+      "output_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples",
+      "log": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/fake.log",
+      "rank_business": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples/business.json",
+      "trace": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples/rank1.txt",
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/capture.nsys-rep",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples",
+        "--case",
+        "expert_replicas",
+        "--rank",
+        "1",
+        "--timing-mode",
+        "on_nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "expected": {
+        "recorded_steps": 15,
+        "warmup_steps": 5,
+        "measured_steps": 10,
+        "pipeline_receives": 120,
+        "strict_reductions": 15,
+        "coarse_per_measured_step": {
+          "get_batch": 8,
+          "forward_step": 8,
+          "backward_step": 8,
+          "dp_allreduce": 1,
+          "optimizer_step": 3
+        },
+        "pp_per_measured_step": {
+          "send_forward": 8,
+          "recv_backward": 8
+        },
+        "coarse_records": 280,
+        "pp_records": 160,
+        "raw_records": 440,
+        "profile_required": true
+      },
+      "case": "expert_replicas",
+      "verdict": "PASS",
+      "returncode": 0,
+      "placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "345 MHz",
+        "power_limit": "700.00 W"
+      },
+      "started_at": "2026-12-09T06:19:04.186023+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 280,
+      "pp_records": 160,
+      "raw_records": 440,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "get_batch": 80,
+        "forward_step": 80,
+        "send_forward": 80,
+        "recv_backward": 80,
+        "backward_step": 80,
+        "dp_allreduce": 10
+      },
+      "artifacts": {
+        "log": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/fake.log",
+          "sha256": "1d1fcb3ed5c5dca6f9745b3599da8f323f9b867f31637211119a8cbcbcded9ab",
+          "bytes": 11548
+        },
+        "rank_business": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples/business.json",
+          "sha256": "033575cb260d491e63c1c296b791b7f3f39e41823d868d1527aa6a353123ff71",
+          "bytes": 4695970
+        },
+        "trace": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples/rank1.txt",
+          "sha256": "b3c26ab8480f20198c20aecaece701f191c1113f51c558fa3c647ad74f7d689c",
+          "bytes": 1119156
+        },
+        "profile": {
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0/capture/repetition0_rank1_on_nvtx/capture.nsys-rep",
+          "sha256": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+          "bytes": 68461055
+        }
+      },
+      "rank_business_sha256": "033575cb260d491e63c1c296b791b7f3f39e41823d868d1527aa6a353123ff71",
+      "profile_bytes": 68461055,
+      "trace_sha256": "b3c26ab8480f20198c20aecaece701f191c1113f51c558fa3c647ad74f7d689c",
+      "finished_placement": {
+        "node": "gpu-h800-0235.host.platform.shaipower.com",
+        "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+        "runtime": {
+          "model": "NVIDIA H800",
+          "driver": "570.124.06",
+          "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+          "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+          "python": "3.12.13",
+          "libraries": {
+            "torch": "2.11.0",
+            "transformer-engine": "2.20.2",
+            "triton": "3.6.0",
+            "numpy": "2.2.6"
+          },
+          "cpu": 8,
+          "omp_threads": 8,
+          "mkl_threads": 8
+        },
+        "pci_device_id": "0x232410DE",
+        "memory": "81559 MiB",
+        "sm_clock": "345 MHz",
+        "power_limit": "700.00 W"
+      },
+      "passed": true,
+      "finished_at": "2026-12-09T06:21:04.598599+00:00"
+    }
+  ],
+  "timing_scope": "Monotonic worker spans are observations, not operational upper bounds. Container startup and the tail after journal publication require the terminal container window.",
+  "initial_state": {
+    "rank": 1,
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/expert_replicas/samples/audit/initial/rank1.pt",
+    "bytes": 1398168169,
+    "mtime_ns": 1794926600218423774,
+    "sha256": "6587183a345f7d2ccba504eaa0348a6fec1beec2da49ca2df728ad2481a70096",
+    "model_optimizer_rng_scheduler_exact": true
+  },
+  "native_business": {
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x/business.json",
+    "sha256": "2e729bc7b2e1ac474b688cd174ad18cc5b51f98822f534a44f8ff8e63d384384"
+  },
+  "placement": {
+    "node": "gpu-h800-0235.host.platform.shaipower.com",
+    "uuid": "GPU-5b45e613-8406-1c24-82c2-466aa7a46f6e",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "source_hashes_unchanged": true,
+  "finished_at": "2026-12-09T06:21:05.242555+00:00"
+}

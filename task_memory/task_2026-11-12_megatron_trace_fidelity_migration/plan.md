@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Retired both completed owner watches and kept the all-rank timing dependencies explicit. |
 | 2026-12-09 | Connected one exact Dense owner after fresh admission and checked the original queued Expert. |
 | 2026-12-09 | Rechecked live and retained Dense worker identity and the four-rank CPU consumer. |
 | 2026-12-09 | Verified the proposed Dense worker device evidence and the live SDK admission refusal. |
@@ -902,3 +903,7 @@ Execute the published `20261208host1fitb` proposal with the corrected observer: 
 09: Use only the reviewed draft 20261209densefitlive1 (`deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209`); both earlier budgets are refused. Observe the same Expert UID through scheduling; require fresh locked admission, distinct nodes, and the existing stop/storage caps before registering a new unit. Do not reuse the old Pod lookup.
 
 09: The existing post-placement SDK is now followed by one exact owner, with locked inventory, Expert node exclusion and a new source-bound registration. Only Dense rank 0, attempt 0, `on` and `on_nvtx` are eligible. The original watcher and native clock enforce 45 running minutes, 45 GPU-min, 360 CPU-core-min and 64 MiB on the exclusive directory; wrong placement or lost tracking triggers the existing stop path. The terminal verifier requires both original process exits, independent job/replica and worker identity, time/storage bounds and all seven original files. A successful capture publishes its verification and can trigger one read-only milestone review; no peer or replacement is started. [phase_m_dense_20261209_fit_live_conditional.json](phase_m_dense_20261209_fit_live_conditional.json).
+
+09: Expert rank 1 rep0 `ad94d0d6…` finished: independent release, 14 originals, 10/10 measured ordinals in each profile, 18/18 out-of-command groups throughout. The explicit-command time diagnostic against native rank 1 rep0 has total error 1.98% (`on_nvtx`); backward ordinals 5, 7 and 13 exceed 5%. [Measured samples](phase_m_qwen_expert_replicas_20261209_rank1_fake_command_compute.json). Dense `43cea0d9…` is Stopped after the monitoring read was forbidden. `on` succeeded and its three originals rehashed; only a partial log exists for `on_nvtx`. [Original stop and release refusal](target_dense_preparation_20261209densefitlive1_rank0_stop.json). The one-shot budget is consumed. No replacement, Dense peers, formal repetitions, Ticket 09/10, MG or Phase C release.
+
+Continue with independently qualified inputs for missing fake ranks/stages; require their own current-source strict proof and applicable budget before any GPU unit. Do not poll or reopen these original owners. No result from one rank supplies the eight-rank, three-repetition matrix or the simulated step. Ticket 10 still needs its own matched backward device trace.

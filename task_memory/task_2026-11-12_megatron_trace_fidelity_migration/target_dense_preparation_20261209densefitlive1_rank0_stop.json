@@ -1,0 +1,262 @@
+{
+  "job": "exp-1209-141855-397619",
+  "uid": "43cea0d9-625a-4708-aefc-9289db85b651",
+  "replica": "exp-1209-141855-397619-cfcd2084",
+  "replica_uid": "124bc79a-7998-4728-8fee-f2230b34bf48",
+  "worker": {
+    "job": "exp-1209-141855-397619",
+    "replica": "exp-1209-141855-397619-cfcd2084",
+    "node": "gpu-h800-0401.host.platform.shaipower.com",
+    "nvidia_smi": "NVIDIA H800, GPU-439b078c-69c7-cf64-c375-9378f3894b3e"
+  },
+  "creator": "i-fengyicheng",
+  "node": "gpu-h800-0401.host.platform.shaipower.com",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "excluded_nodes": [
+    "gpu-h800-0235.host.platform.shaipower.com"
+  ],
+  "request_limits": {
+    "gpu_minutes": 45,
+    "cpu_core_minutes": 360,
+    "bytes": 67108864
+  },
+  "observed_watchdog": {
+    "max_elapsed_minutes": 45,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "running_observed_at": "2026-12-09T06:22:24.742574+00:00",
+    "ended_before_cap": true,
+    "terminal_phase": "Stopped",
+    "observed_running_seconds_upper_bound": 1055.492811347358,
+    "gpu_seconds_upper_bound": 1055.492811347358,
+    "cpu_core_seconds_upper_bound": 8443.942490778863,
+    "owner_exit_code": 0
+  },
+  "storage_bytes": 554347,
+  "plan_sha256": "deaf7689d9e0ad3ec3b6ac890a133fd750107df6ed9324a5cdffb3ddcdec8209",
+  "published_plan_file_sha256": "1fff391f1a243d39854ed7d8054d1c747caf4d82897262eb4bc7deb805264234",
+  "approval_sha256": "5ae3e0b956b20dc6e52e77f38ad50a2d7a18ba50991ce8366ca71f414b2a2022",
+  "phase": "Stopped",
+  "replica_phase": "Stopped",
+  "container_exit": null,
+  "restart_count": 0,
+  "original_sdk_wait_exit": 0,
+  "local_exits": {
+    "registration": 0,
+    "registration-archive": 0,
+    "rank0-owner": 1,
+    "rank0-watch": 0,
+    "sequence": 1
+  },
+  "freeze_released": false,
+  "release_error": {
+    "type": "ValueError",
+    "message": "Owner job did not succeed; source freeze remains unreleased"
+  },
+  "business_completed": false,
+  "business_passed": false,
+  "commands": [
+    {
+      "mode": "on",
+      "verdict": "PASS",
+      "returncode": 0,
+      "started_at": "2026-12-09T06:22:23.416638+00:00",
+      "finished_at": "2026-12-09T06:36:08.289666+00:00",
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "raw_records": 240
+    },
+    {
+      "mode": "on_nvtx",
+      "verdict": "RUNNING",
+      "returncode": null,
+      "started_at": "2026-12-09T06:36:08.294327+00:00",
+      "finished_at": null,
+      "recorded_steps": null,
+      "measured_steps": null,
+      "raw_records": null
+    }
+  ],
+  "original_dir": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_dense_preparation_20261209densefitlive1",
+  "files_bytes": {
+    "rank0/repetition0_rank0_on/fake.log": 141747,
+    "rank0/repetition0_rank0_on/samples/business.json": 173359,
+    "rank0/repetition0_rank0_on/samples/rank0.txt": 102289,
+    "rank0/repetition0_rank0_on_nvtx/fake.log": 136952
+  },
+  "sha256_reopened": {
+    "rank0/repetition0_rank0_on/fake.log": "56884a4cf827c7e25cf8ec5b524de4832661ed614497e9b59466fbfc014323df",
+    "rank0/repetition0_rank0_on/samples/business.json": "da8fd7bcd5d17ec897231fc9c0da841f124d5c40497bf914ff4a5e96845f55ad",
+    "rank0/repetition0_rank0_on/samples/rank0.txt": "6d6a7bc75f76ad0b192826ee373a9aad06e4f3bf1354adfc31bf2287e3106345"
+  },
+  "missing": [
+    "rank0/repetition0_rank0_on_nvtx/capture.nsys-rep",
+    "rank0/repetition0_rank0_on_nvtx/samples/business.json",
+    "rank0/repetition0_rank0_on_nvtx/samples/rank0.txt"
+  ],
+  "first_monitor_signal": {
+    "at": "2026-12-09T06:39:41.823157+00:00",
+    "name": "exp-1209-141855-397619",
+    "uid": "43cea0d9-625a-4708-aefc-9289db85b651",
+    "storage": {
+      "marker": "target_dense_preparation_20261209densefitlive1",
+      "file_bytes": {
+        "rank0": 554347,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0,
+        "shared": 0
+      },
+      "total": 554347,
+      "charged": {
+        "rank0": 554347,
+        "rank1": 0,
+        "rank2": 0,
+        "rank3": 0
+      }
+    },
+    "signals": [
+      "platform tracking: ForbiddenException()"
+    ],
+    "stop_exit": 0
+  },
+  "platform_stop_fields": {
+    "annotations": {
+      "kubebrain.brainpp.cn/stopped-by": "i-fengyicheng"
+    },
+    "spec": {
+      "stopTimestamp": "2026-12-09T06:39:51Z"
+    },
+    "finish_utc": "2026-12-09T06:39:57Z",
+    "replica_finish_utc": "2026-12-09T06:39:56Z"
+  },
+  "incident_log": [
+    {
+      "timestamp": "1796798392613762000",
+      "line": "[2026-12-09T14:39:52+08:00] exp-1209-141855-397619-cfcd2084 >> ExitCode= -1",
+      "pod": "exp-1209-141855-397619-cfcd2084",
+      "node": "gpu-h800-0401.host.platform.shaipower.com",
+      "message": "ExitCode= -1"
+    }
+  ],
+  "historical_events": [
+    {
+      "lastTimestamp": "2026-12-09T06:39:53Z",
+      "reason": "Close replica",
+      "message": "Close replica/exp-1209-141855-397619-cfcd2084"
+    },
+    {
+      "lastTimestamp": "2026-12-09T06:39:52Z",
+      "reason": "SuccessfulDelete",
+      "message": "Deleted pod: exp-1209-141855-397619-cfcd2084"
+    },
+    {
+      "lastTimestamp": "2026-12-09T06:19:12Z",
+      "reason": "Pulling",
+      "message": "Pulling image \"hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4\""
+    },
+    {
+      "lastTimestamp": "2026-12-09T06:18:59Z",
+      "reason": "Start replica",
+      "message": "Start replica/exp-1209-141855-397619-cfcd2084"
+    }
+  ],
+  "rca": {
+    "raw_directory": "/data/ycfeng/tmp/phase-m-dense-live-cpu-JSArOzP4/terminal-rca",
+    "incident_window": {
+      "start": "2026-12-09T06:38:45+00:00",
+      "end": "2026-12-09T06:40:30+00:00"
+    },
+    "queries": {
+      "rjob-historical-events": {
+        "ok": true,
+        "count": 4,
+        "pagination_complete": true,
+        "error": null,
+        "raw_sha256": "fbaca6e32b887d4dbcfd4328257099c41ddf51e9e09ebc7b86c4ce03f74b8c36"
+      },
+      "replica-historical-events": {
+        "ok": true,
+        "count": 2,
+        "pagination_complete": true,
+        "error": null,
+        "raw_sha256": "261995eb819d3f4745f5f3af1079344b8d95dd49d0194e94bd012f56bd5019bf"
+      },
+      "rjob-live-events": {
+        "ok": true,
+        "count": 0,
+        "pagination_complete": true,
+        "error": null,
+        "raw_sha256": "6556dc0402c11857207e704ee404226cf857ce6fb673c22428792a1e6bb0f327"
+      },
+      "replica-live-events": {
+        "ok": true,
+        "count": 0,
+        "pagination_complete": true,
+        "error": null,
+        "raw_sha256": "631ceb00f2fc0f28f4fcdfff0d3873bc075973c29fa4e74d9cc8e2c632cc9c44"
+      },
+      "incident-logs": {
+        "ok": true,
+        "count": 1,
+        "pagination_complete": null,
+        "error": null,
+        "raw_sha256": "eb53ca824cd55cc122415ea9f5f73d162f2c2f6ca0d3f7b5c54bb7b8ee5fda9a"
+      },
+      "rjob-audit": {
+        "ok": false,
+        "count": null,
+        "pagination_complete": null,
+        "error": {
+          "type": "ReadTimeout",
+          "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=10.0)"
+        },
+        "raw_sha256": "d014874e2f3adf0f7ce058b51b019316d00b9b6b9d5a3dc2b70e1383db0f55ff"
+      },
+      "replica-audit": {
+        "ok": false,
+        "count": null,
+        "pagination_complete": null,
+        "error": {
+          "type": "ReadTimeout",
+          "message": "HTTPSConnectionPool(host='platform.shaipower.com', port=443): Read timed out. (read timeout=10.0)"
+        },
+        "raw_sha256": "f312577a172e1edeb4ad1bf74e36f4157b7ef9e3a63a970896a9d2301664147e"
+      },
+      "existing-deepscan": {
+        "ok": true,
+        "count": 0,
+        "pagination_complete": true,
+        "error": null,
+        "raw_sha256": "72ea6fa2efed5cc015f62c46ae589614f69619c5798165b8acecb2f3c7199c66"
+      }
+    },
+    "scope": "The original watcher requested the stop on failed platform tracking. The separate SDK batch status request returned HTTP 403. The watcher exception contains no endpoint, and the reason for denial is unknown. The stored container state still reports running; the worker-init log is not an authoritative container exit code. No clock or storage cap triggered."
+  },
+  "downstream_verifier": "AssertionError: Original owner has not released successfully",
+  "source_sha256": {
+    "target_dense_preparation_20261209densefitlive1_rank0_submission.json": "e048788b144f8949cb08a60210df8e93072f11df4bd189f987e60cfde056b79f",
+    "target_dense_preparation_20261209densefitlive1_rank0_business.json": "5b93f7e73c0056978ef993d2711adc104df62b6928143b82f43196c0f0164f09",
+    "rank0-observed.jsonl": "e4a4b1c1ac46686850b593bef625d974cd304dce7a785fa59eb0775e21888f65",
+    "watch.py": "5972977da44d28b124c2d8f0d410d3dbbd855ee06e2ff23676a64fe096b57c80",
+    "rank0-watch.log": "7f4b6af848d8977b16c5c319971e005f87b2c69e1a19aa672b8b57da15827f2d",
+    "rank0-owner.log": "d16dcdab28cd7e0f4869a7a0c97a7129b26dfe8b622eb1e78d764bfd84f32bf4",
+    "post-terminal-files.txt": "9fe40ae682fc3ec795101db2ba86b6e4a5485799d40794604b53b43bef2b6cc0",
+    "dense-verifier.log": "3f2e5a514bbe97039450221490dbd66612a372be3714d5e0c0f4c85f6b839a78"
+  },
+  "seven_originals_released": false,
+  "peer_admission": false,
+  "replacement": false
+}
