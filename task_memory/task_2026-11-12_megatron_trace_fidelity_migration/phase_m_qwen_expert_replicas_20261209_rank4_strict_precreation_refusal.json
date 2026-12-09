@@ -1,0 +1,47 @@
+{
+  "approved_plan": "d9c8cb5621b200c5e8a2dec2d630a3abbb1638a365bf6b1d3ac89bdf5e023599",
+  "approval": "217389e22351bd58e923984cad912849518f9b079a8255452043fc61693667fc",
+  "failed_during": "caller-side check after execute(dry_run=True), before real executor, exclusive plan write, reservation or spawn",
+  "error": "AssertionError comparing prior inventory and latest watcher from the retiring timing owner; specific failing conjunct not logged",
+  "old_owner_exit": 1,
+  "old_watcher_exit": 1,
+  "rank4_platform_job": null,
+  "matching_budget_receipts": 0,
+  "original_paths_absent": true,
+  "exclusive_cloud": {
+    "total": 0,
+    "files": 0,
+    "absent": true
+  },
+  "predecessor_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+  "predecessor_terminal_at": "2026-12-09T13:15:39.892942+00:00",
+  "predecessor_verification_sha256": "528f2d7849aae473fd569c5d424c39c58da63fcbbb24af654b8417d6fe672658",
+  "source_log_sha256": "c35f821b5314fcb8b6da364e7f149540876e7ec88ea59456f7bda16fcbbed23d",
+  "locked_accounting": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 1,
+    "gpu_limit": 8,
+    "blockers": []
+  },
+  "scope": "Eligible only for the original registered rank4/strict attempt zero; no replacement or second registration. Use a separate host-log directory, same frozen executables, inputs, plan and normal locked admission.",
+  "old_runtime": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert_replicas-strict-rank4",
+  "new_runtime": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert_replicas-strict-rank4-after-release",
+  "identical_copies": {
+    "plan.json": "345d3c10eaa936b9142ca671e1a74a7c50c594c13c690c9562f6cde5d5adf7f0",
+    "registered.json": "9916f5267e2dbce42c19c66aee5f1dcc43d12c47042c0684f9bc9cf369013061",
+    "watch.py": "8af1621143c94c688474dadd76fad0cfcb911c42bef508bfd2a8b0709f191a6c",
+    "preflight.py": "ace702a177ae98fb25081bcdf9da0404c53bdd54c54b650d27223f0e6b0e3950",
+    "release-checks.py": "eac5acb61d1d95e71894b08ea9b00848c81bc58683276acb958412c124dcc46f",
+    "tp-release.py": "5148fa7a04503c0101e50445a6c814434a8eeaf57e441971c41ca6eaafaeb04b",
+    "start.bash": "69110392aac1d893bb0bcaeb3ca2617f30498faa9e07ed17d24c729e058513eb",
+    "verify.py": "b0ea0c8f81aa22d7aa373918e46bec8e3743e779cc5d9793227110de2d3289a6",
+    "originals.py": "02995982d8c4d9c58df3ff914d7756003eddb8e31628fa5860c667c0e68046a5",
+    "storage.py": "4f49388fb1730f100a71d79c00db29bccbba9eeba86a24039c37f87810b080e7"
+  },
+  "old_trace": "File \"/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert_replicas-strict-rank4/preflight.py\", line 14, in <module>\n    args=ResourceConfig,RJob,Task,RJobWorkers;dry=strict.execute(p,True,*args,None,client);require_admission(dry['gpu_admission']);runpy.run_path(str(s/'tp-release.py'))['check_one_card'](dry['gpu_admission']);assert not dry['job_created'] and dry['serialized_task']['template']['spec']['containers'][0]['resources']==rd(s/'mount.json')['resources'] and 'run_phase_m_allocation_measurement.py' in dry['command'][-1];os.kill(int((s/'rank4-watch-ready').read_text()),0);print('Submit one current expert_replicas strict rank 4',v['plan'],now(),flush=True)\n  File \"/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert_replicas-strict-rank4/tp-release.py\", line 17, in check_one_card\n    assert name in allowed and j['gpu']==1 and len(j['nodes'])==1 and j['phase']=='Running';peer,owner,path=allowed[name];assert peer['receipt_path'] in j['receipts'] and j['nodes'][0] in audit['excluded_nodes'];observed=path.parent/('rank'+str(peer['rank'])+'-observed.jsonl');unique=[json.loads(i) for i in observed.read_bytes().splitlines()];latest=unique[-1];assert latest['uid']==owner['uid'] and latest['phase']=='Running' and not latest.get('signals') and latest['creator']=='i-fengyicheng' and latest['replicas'][0]['node']==j['nodes'][0]\nAssertionError",
+  "old_watcher_last_line": "Owner exited without a bound receipt; no other attempt",
+  "source_of_non_creation": "submit_target_native_timing.execute returns from dry_run before reserve_staged_budget, plan/receipt writes, and spawn",
+  "prerequisite_reader": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/rank4-inputs/after-timing-release.py",
+  "reader_sha256": "09236bbaf386f97e572962ff1cfb77662489b629f2e0bb9880acfcf21676b817"
+}

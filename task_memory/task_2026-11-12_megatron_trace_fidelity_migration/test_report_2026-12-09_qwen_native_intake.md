@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
 | 2026-12-09 | Verified the original TP rank-one four-mode capture and compared both profiles with the frozen forecast and native times. |
 | 2026-12-09 | Registered the single expert_replicas rank-four strict replay with exclusive node admission. |
 | 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
@@ -229,3 +230,5 @@ The original TP rank 1 rep0 exp-1209-210537-907710 (dc0b5faf-5e6d-4a66-bbaf-215c
 | nvtx | forward | 24.018330 | 24.601867 | 0.583537 | 2.430% | none |
 | nvtx | backward | 25.146617 | 27.290900 | 2.144282 | 8.527% | 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 |
 | nvtx | optimizer | 2.534823 | 2.535939 | 0.001115 | 0.044% | none |
+
+Expert rank 4 strict was refused during the caller’s read-only SDK preview as the TP rank 1 timing owner released. The traceback identifies the peer watcher comparison; its individual failing assertion operand was not logged. The preview returned before the real executor or spawn. The original launcher and watcher both exited 1. A fresh locked scan found zero reservations for this approval, all five local output paths absent, the exclusive cloud directory absent, and 0 active + 1 requested of 8. TP rank 1 had independently released the original UID. This leaves the registered Expert attempt 0 unused at that boundary. The original host files remain intact; the next host invocation uses identical plan, approval, placement checks, watcher and verifier in a new log directory. [Pre-creation evidence](phase_m_qwen_expert_replicas_20261209_rank4_strict_precreation_refusal.json). Command: `bash "$Q/expert-release/env.bash" "$Q/rank4-inputs/after-timing-release.py"`, SDK Python 3.10.6, exit 0; `require_staged_budget` and the registered receipt inventory ran under the repository lock. The retained original traceback is a host refusal; there is no Failed/Stopped rank-four RJob to diagnose at that point.

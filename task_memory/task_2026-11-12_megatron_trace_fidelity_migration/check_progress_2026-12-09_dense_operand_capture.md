@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Preserved the rank-four pre-creation refusal and proved the registered attempt was still unused. |
 | 2026-12-09 | TP rank 1 rep0 四种模式、14 份原件及两份 profile 已核验。 |
 | 2026-12-09 | expert_replicas rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
 | 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
@@ -67,7 +68,7 @@
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 直接用现有分析器重读原 SQLite，未建立新的队列或监控设施。 |
-| D2 细节反复重试 | CLEAR | 原 Dense 停止后只读检查；原预算没有重试，超时的计数评审没有重发。 |
+| D2 细节反复重试 | CLEAR | Expert rank 4 的第一次预检在真实提交前拒绝；已核实旧进程退出、预算零预留、云目录为空，并重新检查 0+1/8。原记录保留，未创建替换作业。 |
 | D3 支线问题修补 | CLEAR | 只核实了阻止 Dense 放行的首个监控信号、停机时间和缺失文件。 |
 | D4 可并行任务停滞 | CLEAR | 同时核对 Expert 计时和 Dense 原作业；10 的旧预算不允许补提。 |
 | D5 超范围镀金 | CLEAR | 计时结果仅保留已有 rank 和重复，未扩展验收标准。 |
