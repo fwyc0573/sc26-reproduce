@@ -1,0 +1,54 @@
+{
+  "job": "exp-1209-203909-501467",
+  "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+  "case": "tensor_parallel",
+  "rank": 1,
+  "unit": "strict",
+  "attempt": 0,
+  "admission": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 1,
+    "aggregate_task_gpu": 1,
+    "blockers": []
+  },
+  "gpu_limit": 8,
+  "approval": "66bf6c93a66ea72f88ae02c03e0fb40e4faf154210a9baa2cd3cbd5a4dec9de0",
+  "canonical_plan": "4e18a1add5faa6ba82fe7bfd24158d524feb409aaaaca28bf352c49fde4c7abc",
+  "published_plan_sha256": "37e5d87d65cbabdae97a138b6790dca7d4f53e41db49dbaa7e9e0f4becdf2d16",
+  "first_observed": {
+    "at": "2026-12-09T12:39:10.607167+00:00",
+    "name": "exp-1209-203909-501467",
+    "uid": "10a1dbec-9f16-4fad-9749-d29c6e0ff324",
+    "phase": "Pending",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      },
+      "requests": {
+        "cpu": "8",
+        "memory": "125Gi",
+        "nvidia.com/gpu": "1"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": true
+    }
+  },
+  "as_of": "2026-12-09T12:39:35.475101+00:00",
+  "phase_as_of": "Running",
+  "node_as_of": [
+    "gpu-h800-0271.host.platform.shaipower.com"
+  ],
+  "original_watcher_pid": 3268778,
+  "business_verified": false,
+  "formal_accuracy": false
+}

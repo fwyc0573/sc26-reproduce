@@ -1,0 +1,91 @@
+{
+  "case": "tensor_parallel",
+  "rank": 1,
+  "unit": "rep0",
+  "modes": [
+    "on",
+    "off",
+    "nvtx",
+    "on_nvtx"
+  ],
+  "canonical_plan": "4fd445ad11103fd60b323da5c27149c19fd0cc9c2a9aa44e1d7714ca73b5def8",
+  "source_count": 1845,
+  "matches_strict_inputs_and_sources": true,
+  "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+  "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+  "forecast_commit": "b66283d",
+  "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+  "groups": 18,
+  "predicted_outside_command_per_measured_step": {
+    "kernel": 62,
+    "memcpy": 17
+  },
+  "per_mode_measured_ordinals": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "historical_owner_uid": "d659f57d-354b-4a01-91dc-fadae46f16c6",
+  "historical_business_sha256": "2a0367c0375c869aa3c0a3279a9f3af8612996fb3ebaee756a9237c2084bf38e",
+  "historical_owner_sha256": "0051992b04218dde0ceec58daf4330206157dd958df9379e03de4a0bdb763c28",
+  "historical_cost": [
+    {
+      "repetition": 0,
+      "modes": [
+        "on",
+        "off",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "wall_seconds": 665.739253,
+      "logical_bytes": 322994650,
+      "profile_bytes": 175473018,
+      "regular_files": 18
+    },
+    {
+      "repetition": 1,
+      "modes": [
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "wall_seconds": 650.609834,
+      "logical_bytes": 322968111,
+      "profile_bytes": 175446590,
+      "regular_files": 18
+    },
+    {
+      "repetition": 2,
+      "modes": [
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "wall_seconds": 647.350805,
+      "logical_bytes": 322936385,
+      "profile_bytes": 175414875,
+      "regular_files": 18
+    }
+  ],
+  "history_limits": "Historical terminal releases on matching logical ranks, input directory, resource shape and four modes. Wall time covers first command start through fourth finish per repetition. Storage is the retained four command directories, not a historical peak or the whole worker directory. Current observer, fake source and qualification identity differ; not a run bound or numerical evidence.",
+  "exclusive_output_vacant": {
+    "total": 0,
+    "files": 0,
+    "absent": true
+  },
+  "staged_budget_refused": "No unique registered staged budget approves this prepared allocation",
+  "requires_new_strict_verification": true,
+  "registered": false,
+  "submitted": false,
+  "formal_accuracy": false,
+  "reader_sha256": "62b74af1e0e8f77f6c1eda8d0de69493fb5c829ff157e1f4ca7bca4fd10476a0"
+}
