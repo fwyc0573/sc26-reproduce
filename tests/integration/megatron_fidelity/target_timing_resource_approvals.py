@@ -1,6 +1,8 @@
 """Lead-registered resource budgets authorized by the recorded user decision."""
 
 STAGED_BUDGET_APPROVALS = {
+    '43f737394ede68889a9481cdd2f87f99bb179094e335aa0f3c3c8e2ba37e5da1': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict.json',
+    '686df68a287c973065940e866af74d3c036578492ba8b0cde9ea8d4eeca779da': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank2_strict.json',
     '3ebf5c473bb64371951d7eb55d28394207f7fc678f145990552bfaa5bfd3fd80': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_strict.json',
     '93d2d9b3147e9933882264bf01dffcd7c491d4de971e5dd2ef8f34196ed5d071': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_strict.json',
     'b32f5c756630828d69ae74f4acf539895d0acff03f8487a4a50a786b51e64041': '/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict.json',
