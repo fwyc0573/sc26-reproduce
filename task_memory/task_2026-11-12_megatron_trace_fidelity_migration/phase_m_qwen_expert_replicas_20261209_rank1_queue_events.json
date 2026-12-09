@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-09T05:08:10.263440+00:00",
+  "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+  "job": "exp-1209-130207-925968",
+  "phase": "Pending",
+  "replicas": [],
+  "events": [
+    {
+      "last_timestamp": "2026-12-09 05:07:22+00:00",
+      "event_time": "",
+      "reason": "QueueWaiting",
+      "message": "Waiting in queue \"codesign-default\". Insufficient GPU quota. Request: task \"default\" 1 GPU/replica x 1 replicas = 1 GPU (H800). Queue remaining: H800=0.",
+      "count": "6",
+      "object_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb"
+    }
+  ]
+}

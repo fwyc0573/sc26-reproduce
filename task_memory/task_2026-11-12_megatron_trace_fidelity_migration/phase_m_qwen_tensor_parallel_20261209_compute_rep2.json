@@ -1,0 +1,3300 @@
+{
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "profile_sha256": "2ff44d31b79265762bc93ec56753c46ad15db6eccf862dc4d6331077d0aacdf4",
+  "candidate_sha256": "df0f1977c6250a6995f8e47c1a461e3b4d6713449e68a18e1ee0ca7cfdac98c9",
+  "repetition": 2,
+  "complete_steps": true,
+  "qualified_compute": true,
+  "orphan_correlations": 0,
+  "ranks": [
+    {
+      "rank": 0,
+      "compute_active_median_ms": 52.229654499999995,
+      "phase_active_medians_ms": {
+        "forward": 24.298854499999997,
+        "backward": 25.3131,
+        "optimizer": 2.542539
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1413.989703,
+          "compute": {
+            "kernel_ms": 56.356258,
+            "memory_ms": 1.032481,
+            "gpu_activity_ms": 57.388739,
+            "active_ms": 54.169399
+          },
+          "communication": {
+            "kernel_ms": 548.752506,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 548.752506,
+            "active_ms": 548.752506
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.152208,
+              "memory_ms": 0.926849,
+              "gpu_activity_ms": 25.079057,
+              "active_ms": 24.708628
+            },
+            "backward": {
+              "kernel_ms": 29.669082,
+              "memory_ms": 0.098591,
+              "gpu_activity_ms": 29.767673,
+              "active_ms": 26.918762
+            },
+            "optimizer": {
+              "kernel_ms": 2.534968,
+              "memory_ms": 0.007041,
+              "gpu_activity_ms": 2.542009,
+              "active_ms": 2.542009
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.376232,
+          "compute": {
+            "kernel_ms": 57.433734,
+            "memory_ms": 1.062744,
+            "gpu_activity_ms": 58.496478,
+            "active_ms": 52.675475
+          },
+          "communication": {
+            "kernel_ms": 877.331424,
+            "memory_ms": 0.01696,
+            "gpu_activity_ms": 877.348384,
+            "active_ms": 877.348384
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.083994,
+              "memory_ms": 0.956472,
+              "gpu_activity_ms": 25.040466,
+              "active_ms": 24.297458
+            },
+            "backward": {
+              "kernel_ms": 30.810324,
+              "memory_ms": 0.099327,
+              "gpu_activity_ms": 30.909651,
+              "active_ms": 25.831656
+            },
+            "optimizer": {
+              "kernel_ms": 2.539416,
+              "memory_ms": 0.006945,
+              "gpu_activity_ms": 2.546361,
+              "active_ms": 2.546361
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.804403,
+          "compute": {
+            "kernel_ms": 58.804284,
+            "memory_ms": 1.061717,
+            "gpu_activity_ms": 59.866001,
+            "active_ms": 52.35241
+          },
+          "communication": {
+            "kernel_ms": 1914.381108,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1914.381108,
+            "active_ms": 1914.381108
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.03458,
+              "memory_ms": 0.954422,
+              "gpu_activity_ms": 24.989002,
+              "active_ms": 24.515338
+            },
+            "backward": {
+              "kernel_ms": 32.230442,
+              "memory_ms": 0.100319,
+              "gpu_activity_ms": 32.330761,
+              "active_ms": 25.290834
+            },
+            "optimizer": {
+              "kernel_ms": 2.539262,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.546238,
+              "active_ms": 2.546238
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.075524,
+          "compute": {
+            "kernel_ms": 57.678151,
+            "memory_ms": 1.068233,
+            "gpu_activity_ms": 58.746384,
+            "active_ms": 51.737882
+          },
+          "communication": {
+            "kernel_ms": 1216.32173,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1216.32173,
+            "active_ms": 1216.32173
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.76879,
+              "memory_ms": 0.956557,
+              "gpu_activity_ms": 24.725347,
+              "active_ms": 24.192199
+            },
+            "backward": {
+              "kernel_ms": 31.373519,
+              "memory_ms": 0.104668,
+              "gpu_activity_ms": 31.478187,
+              "active_ms": 25.002833
+            },
+            "optimizer": {
+              "kernel_ms": 2.535842,
+              "memory_ms": 0.007008,
+              "gpu_activity_ms": 2.54285,
+              "active_ms": 2.54285
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1663.009704,
+          "compute": {
+            "kernel_ms": 57.890658,
+            "memory_ms": 1.064477,
+            "gpu_activity_ms": 58.955135,
+            "active_ms": 51.791572
+          },
+          "communication": {
+            "kernel_ms": 1177.776679,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1177.776679,
+            "active_ms": 1177.776679
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.758625,
+              "memory_ms": 0.955645,
+              "gpu_activity_ms": 24.71427,
+              "active_ms": 24.305986
+            },
+            "backward": {
+              "kernel_ms": 31.586792,
+              "memory_ms": 0.101696,
+              "gpu_activity_ms": 31.688488,
+              "active_ms": 24.933209
+            },
+            "optimizer": {
+              "kernel_ms": 2.545241,
+              "memory_ms": 0.007136,
+              "gpu_activity_ms": 2.552377,
+              "active_ms": 2.552377
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.655627,
+          "compute": {
+            "kernel_ms": 58.870769,
+            "memory_ms": 1.062942,
+            "gpu_activity_ms": 59.933711,
+            "active_ms": 52.106899
+          },
+          "communication": {
+            "kernel_ms": 1285.520305,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1285.520305,
+            "active_ms": 1285.520305
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.16298,
+              "memory_ms": 0.953661,
+              "gpu_activity_ms": 25.116641,
+              "active_ms": 24.300251
+            },
+            "backward": {
+              "kernel_ms": 32.180056,
+              "memory_ms": 0.101986,
+              "gpu_activity_ms": 32.282042,
+              "active_ms": 25.27162
+            },
+            "optimizer": {
+              "kernel_ms": 2.527733,
+              "memory_ms": 0.007295,
+              "gpu_activity_ms": 2.535028,
+              "active_ms": 2.535028
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.122361,
+          "compute": {
+            "kernel_ms": 58.439446,
+            "memory_ms": 1.055665,
+            "gpu_activity_ms": 59.495111,
+            "active_ms": 51.569336
+          },
+          "communication": {
+            "kernel_ms": 1154.642434,
+            "memory_ms": 0.017216,
+            "gpu_activity_ms": 1154.65965,
+            "active_ms": 1154.65965
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.14996,
+              "memory_ms": 0.948022,
+              "gpu_activity_ms": 25.097982,
+              "active_ms": 23.999999
+            },
+            "backward": {
+              "kernel_ms": 31.742967,
+              "memory_ms": 0.100667,
+              "gpu_activity_ms": 31.843634,
+              "active_ms": 25.015842
+            },
+            "optimizer": {
+              "kernel_ms": 2.546519,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.553495,
+              "active_ms": 2.553495
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2180.799486,
+          "compute": {
+            "kernel_ms": 58.348308,
+            "memory_ms": 1.04806,
+            "gpu_activity_ms": 59.396368,
+            "active_ms": 52.009794
+          },
+          "communication": {
+            "kernel_ms": 1354.40016,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1354.40016,
+            "active_ms": 1354.40016
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.367171,
+              "memory_ms": 0.943038,
+              "gpu_activity_ms": 25.310209,
+              "active_ms": 24.139871
+            },
+            "backward": {
+              "kernel_ms": 31.453652,
+              "memory_ms": 0.09795,
+              "gpu_activity_ms": 31.551602,
+              "active_ms": 25.335366
+            },
+            "optimizer": {
+              "kernel_ms": 2.527485,
+              "memory_ms": 0.007072,
+              "gpu_activity_ms": 2.534557,
+              "active_ms": 2.534557
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.523251,
+          "compute": {
+            "kernel_ms": 54.4329,
+            "memory_ms": 1.02953,
+            "gpu_activity_ms": 55.46243,
+            "active_ms": 52.66343
+          },
+          "communication": {
+            "kernel_ms": 809.665564,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 809.665564,
+            "active_ms": 809.665564
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.46373,
+              "memory_ms": 0.925661,
+              "gpu_activity_ms": 24.389391,
+              "active_ms": 24.233329
+            },
+            "backward": {
+              "kernel_ms": 28.439105,
+              "memory_ms": 0.096925,
+              "gpu_activity_ms": 28.53603,
+              "active_ms": 25.893092
+            },
+            "optimizer": {
+              "kernel_ms": 2.530065,
+              "memory_ms": 0.006944,
+              "gpu_activity_ms": 2.537009,
+              "active_ms": 2.537009
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1539.540315,
+          "compute": {
+            "kernel_ms": 54.930781,
+            "memory_ms": 1.021941,
+            "gpu_activity_ms": 55.952722,
+            "active_ms": 53.41088
+          },
+          "communication": {
+            "kernel_ms": 497.487768,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 497.487768,
+            "active_ms": 497.487768
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.671299,
+              "memory_ms": 0.918805,
+              "gpu_activity_ms": 24.590104,
+              "active_ms": 24.554072
+            },
+            "backward": {
+              "kernel_ms": 28.724292,
+              "memory_ms": 0.096098,
+              "gpu_activity_ms": 28.82039,
+              "active_ms": 26.31458
+            },
+            "optimizer": {
+              "kernel_ms": 2.53519,
+              "memory_ms": 0.007038,
+              "gpu_activity_ms": 2.542228,
+              "active_ms": 2.542228
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "compute_active_median_ms": 52.382323,
+      "phase_active_medians_ms": {
+        "forward": 24.124966,
+        "backward": 25.814091,
+        "optimizer": 2.538246
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1414.270847,
+          "compute": {
+            "kernel_ms": 55.068949,
+            "memory_ms": 0.959864,
+            "gpu_activity_ms": 56.028813,
+            "active_ms": 54.599033
+          },
+          "communication": {
+            "kernel_ms": 427.168772,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 427.168772,
+            "active_ms": 427.168772
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.077381,
+              "memory_ms": 0.858524,
+              "gpu_activity_ms": 24.935905,
+              "active_ms": 24.538369
+            },
+            "backward": {
+              "kernel_ms": 28.465198,
+              "memory_ms": 0.094429,
+              "gpu_activity_ms": 28.559627,
+              "active_ms": 27.527383
+            },
+            "optimizer": {
+              "kernel_ms": 2.52637,
+              "memory_ms": 0.006911,
+              "gpu_activity_ms": 2.533281,
+              "active_ms": 2.533281
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.054872,
+          "compute": {
+            "kernel_ms": 57.336881,
+            "memory_ms": 0.971703,
+            "gpu_activity_ms": 58.308584,
+            "active_ms": 52.439782
+          },
+          "communication": {
+            "kernel_ms": 1136.848594,
+            "memory_ms": 0.016352,
+            "gpu_activity_ms": 1136.864946,
+            "active_ms": 1136.864946
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.063497,
+              "memory_ms": 0.863893,
+              "gpu_activity_ms": 24.92739,
+              "active_ms": 24.127975
+            },
+            "backward": {
+              "kernel_ms": 30.7375,
+              "memory_ms": 0.100834,
+              "gpu_activity_ms": 30.838334,
+              "active_ms": 25.768947
+            },
+            "optimizer": {
+              "kernel_ms": 2.535884,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.54286,
+              "active_ms": 2.54286
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.626379,
+          "compute": {
+            "kernel_ms": 58.896397,
+            "memory_ms": 0.965374,
+            "gpu_activity_ms": 59.861771,
+            "active_ms": 52.091424
+          },
+          "communication": {
+            "kernel_ms": 1560.398146,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1560.398146,
+            "active_ms": 1560.398146
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.020231,
+              "memory_ms": 0.859295,
+              "gpu_activity_ms": 24.879526,
+              "active_ms": 24.314578
+            },
+            "backward": {
+              "kernel_ms": 32.349144,
+              "memory_ms": 0.099231,
+              "gpu_activity_ms": 32.448375,
+              "active_ms": 25.242976
+            },
+            "optimizer": {
+              "kernel_ms": 2.527022,
+              "memory_ms": 0.006848,
+              "gpu_activity_ms": 2.53387,
+              "active_ms": 2.53387
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.034153,
+          "compute": {
+            "kernel_ms": 57.513589,
+            "memory_ms": 0.969516,
+            "gpu_activity_ms": 58.483105,
+            "active_ms": 51.624832
+          },
+          "communication": {
+            "kernel_ms": 1122.813675,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1122.813675,
+            "active_ms": 1122.813675
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.574195,
+              "memory_ms": 0.860331,
+              "gpu_activity_ms": 24.434526,
+              "active_ms": 24.121957
+            },
+            "backward": {
+              "kernel_ms": 31.412694,
+              "memory_ms": 0.10224,
+              "gpu_activity_ms": 31.514934,
+              "active_ms": 24.96923
+            },
+            "optimizer": {
+              "kernel_ms": 2.5267,
+              "memory_ms": 0.006945,
+              "gpu_activity_ms": 2.533645,
+              "active_ms": 2.533645
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1662.921456,
+          "compute": {
+            "kernel_ms": 57.620913,
+            "memory_ms": 0.963863,
+            "gpu_activity_ms": 58.584776,
+            "active_ms": 51.720734
+          },
+          "communication": {
+            "kernel_ms": 1028.358127,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1028.358127,
+            "active_ms": 1028.358127
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.547278,
+              "memory_ms": 0.856247,
+              "gpu_activity_ms": 24.403525,
+              "active_ms": 24.293189
+            },
+            "backward": {
+              "kernel_ms": 31.542397,
+              "memory_ms": 0.10064,
+              "gpu_activity_ms": 31.643037,
+              "active_ms": 24.889331
+            },
+            "optimizer": {
+              "kernel_ms": 2.531238,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.538214,
+              "active_ms": 2.538214
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.73968,
+          "compute": {
+            "kernel_ms": 57.471997,
+            "memory_ms": 0.961019,
+            "gpu_activity_ms": 58.433016,
+            "active_ms": 52.702203
+          },
+          "communication": {
+            "kernel_ms": 930.089332,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 930.089332,
+            "active_ms": 930.089332
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.77304,
+              "memory_ms": 0.855355,
+              "gpu_activity_ms": 24.628395,
+              "active_ms": 24.515183
+            },
+            "backward": {
+              "kernel_ms": 31.162248,
+              "memory_ms": 0.098559,
+              "gpu_activity_ms": 31.260807,
+              "active_ms": 25.643206
+            },
+            "optimizer": {
+              "kernel_ms": 2.536709,
+              "memory_ms": 0.007105,
+              "gpu_activity_ms": 2.543814,
+              "active_ms": 2.543814
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1615.848375,
+          "compute": {
+            "kernel_ms": 56.285436,
+            "memory_ms": 0.968534,
+            "gpu_activity_ms": 57.25397,
+            "active_ms": 52.269213
+          },
+          "communication": {
+            "kernel_ms": 919.280338,
+            "memory_ms": 0.01744,
+            "gpu_activity_ms": 919.297778,
+            "active_ms": 919.297778
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.046396,
+              "memory_ms": 0.863866,
+              "gpu_activity_ms": 24.910262,
+              "active_ms": 23.868347
+            },
+            "backward": {
+              "kernel_ms": 29.704385,
+              "memory_ms": 0.097692,
+              "gpu_activity_ms": 29.802077,
+              "active_ms": 25.859235
+            },
+            "optimizer": {
+              "kernel_ms": 2.534655,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.541631,
+              "active_ms": 2.541631
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2180.840751,
+          "compute": {
+            "kernel_ms": 55.085192,
+            "memory_ms": 0.962935,
+            "gpu_activity_ms": 56.048127,
+            "active_ms": 53.192893
+          },
+          "communication": {
+            "kernel_ms": 962.572496,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 962.572496,
+            "active_ms": 962.572496
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.358256,
+              "memory_ms": 0.861725,
+              "gpu_activity_ms": 25.219981,
+              "active_ms": 23.84767
+            },
+            "backward": {
+              "kernel_ms": 28.195794,
+              "memory_ms": 0.094074,
+              "gpu_activity_ms": 28.289868,
+              "active_ms": 26.806945
+            },
+            "optimizer": {
+              "kernel_ms": 2.531142,
+              "memory_ms": 0.007136,
+              "gpu_activity_ms": 2.538278,
+              "active_ms": 2.538278
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.474675,
+          "compute": {
+            "kernel_ms": 53.986014,
+            "memory_ms": 0.968457,
+            "gpu_activity_ms": 54.954471,
+            "active_ms": 52.383759
+          },
+          "communication": {
+            "kernel_ms": 950.307101,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 950.307101,
+            "active_ms": 950.307101
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.561371,
+              "memory_ms": 0.865296,
+              "gpu_activity_ms": 24.426667,
+              "active_ms": 23.788627
+            },
+            "backward": {
+              "kernel_ms": 27.889404,
+              "memory_ms": 0.096314,
+              "gpu_activity_ms": 27.985718,
+              "active_ms": 26.053046
+            },
+            "optimizer": {
+              "kernel_ms": 2.535239,
+              "memory_ms": 0.006847,
+              "gpu_activity_ms": 2.542086,
+              "active_ms": 2.542086
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1539.470348,
+          "compute": {
+            "kernel_ms": 56.270294,
+            "memory_ms": 0.967541,
+            "gpu_activity_ms": 57.237835,
+            "active_ms": 52.380887
+          },
+          "communication": {
+            "kernel_ms": 946.082437,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 946.082437,
+            "active_ms": 946.082437
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.996899,
+              "memory_ms": 0.863383,
+              "gpu_activity_ms": 24.860282,
+              "active_ms": 23.879433
+            },
+            "backward": {
+              "kernel_ms": 29.743656,
+              "memory_ms": 0.09715,
+              "gpu_activity_ms": 29.840806,
+              "active_ms": 25.964707
+            },
+            "optimizer": {
+              "kernel_ms": 2.529739,
+              "memory_ms": 0.007008,
+              "gpu_activity_ms": 2.536747,
+              "active_ms": 2.536747
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "compute_active_median_ms": 58.1609095,
+      "phase_active_medians_ms": {
+        "forward": 27.509822999999997,
+        "backward": 28.02811,
+        "optimizer": 2.592918
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1413.140654,
+          "compute": {
+            "kernel_ms": 65.629207,
+            "memory_ms": 1.090195,
+            "gpu_activity_ms": 66.719402,
+            "active_ms": 59.200481
+          },
+          "communication": {
+            "kernel_ms": 760.977759,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 760.977759,
+            "active_ms": 760.977759
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.333402,
+              "memory_ms": 0.977528,
+              "gpu_activity_ms": 28.31093,
+              "active_ms": 27.94696
+            },
+            "backward": {
+              "kernel_ms": 35.709209,
+              "memory_ms": 0.105756,
+              "gpu_activity_ms": 35.814965,
+              "active_ms": 28.660014
+            },
+            "optimizer": {
+              "kernel_ms": 2.586596,
+              "memory_ms": 0.006911,
+              "gpu_activity_ms": 2.593507,
+              "active_ms": 2.593507
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.049913,
+          "compute": {
+            "kernel_ms": 66.559267,
+            "memory_ms": 1.094107,
+            "gpu_activity_ms": 67.653374,
+            "active_ms": 58.421065
+          },
+          "communication": {
+            "kernel_ms": 978.609165,
+            "memory_ms": 0.01824,
+            "gpu_activity_ms": 978.627405,
+            "active_ms": 978.627405
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.937083,
+              "memory_ms": 0.980477,
+              "gpu_activity_ms": 28.91756,
+              "active_ms": 27.447604
+            },
+            "backward": {
+              "kernel_ms": 36.036927,
+              "memory_ms": 0.106558,
+              "gpu_activity_ms": 36.143485,
+              "active_ms": 28.381132
+            },
+            "optimizer": {
+              "kernel_ms": 2.585257,
+              "memory_ms": 0.007072,
+              "gpu_activity_ms": 2.592329,
+              "active_ms": 2.592329
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.511021,
+          "compute": {
+            "kernel_ms": 65.778344,
+            "memory_ms": 1.101628,
+            "gpu_activity_ms": 66.879972,
+            "active_ms": 58.028516
+          },
+          "communication": {
+            "kernel_ms": 1957.779296,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1957.779296,
+            "active_ms": 1957.779296
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.408596,
+              "memory_ms": 0.987707,
+              "gpu_activity_ms": 28.396303,
+              "active_ms": 27.44275
+            },
+            "backward": {
+              "kernel_ms": 35.778823,
+              "memory_ms": 0.106816,
+              "gpu_activity_ms": 35.885639,
+              "active_ms": 27.987736
+            },
+            "optimizer": {
+              "kernel_ms": 2.590925,
+              "memory_ms": 0.007105,
+              "gpu_activity_ms": 2.59803,
+              "active_ms": 2.59803
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1726.740248,
+          "compute": {
+            "kernel_ms": 64.660232,
+            "memory_ms": 1.105721,
+            "gpu_activity_ms": 65.765953,
+            "active_ms": 58.240943
+          },
+          "communication": {
+            "kernel_ms": 1153.40321,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1153.40321,
+            "active_ms": 1153.40321
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 26.984585,
+              "memory_ms": 0.99084,
+              "gpu_activity_ms": 27.975425,
+              "active_ms": 27.572042
+            },
+            "backward": {
+              "kernel_ms": 35.082654,
+              "memory_ms": 0.107457,
+              "gpu_activity_ms": 35.190111,
+              "active_ms": 28.068484
+            },
+            "optimizer": {
+              "kernel_ms": 2.592993,
+              "memory_ms": 0.007424,
+              "gpu_activity_ms": 2.600417,
+              "active_ms": 2.600417
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1662.970933,
+          "compute": {
+            "kernel_ms": 65.264593,
+            "memory_ms": 1.096725,
+            "gpu_activity_ms": 66.361318,
+            "active_ms": 58.25383
+          },
+          "communication": {
+            "kernel_ms": 1111.509098,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1111.509098,
+            "active_ms": 1111.509098
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 26.972468,
+              "memory_ms": 0.985432,
+              "gpu_activity_ms": 27.9579,
+              "active_ms": 27.712688
+            },
+            "backward": {
+              "kernel_ms": 35.717565,
+              "memory_ms": 0.104157,
+              "gpu_activity_ms": 35.821722,
+              "active_ms": 27.959446
+            },
+            "optimizer": {
+              "kernel_ms": 2.57456,
+              "memory_ms": 0.007136,
+              "gpu_activity_ms": 2.581696,
+              "active_ms": 2.581696
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.506124,
+          "compute": {
+            "kernel_ms": 65.377773,
+            "memory_ms": 1.100186,
+            "gpu_activity_ms": 66.477959,
+            "active_ms": 58.700301
+          },
+          "communication": {
+            "kernel_ms": 1112.8683,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1112.8683,
+            "active_ms": 1112.8683
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.094244,
+              "memory_ms": 0.985728,
+              "gpu_activity_ms": 28.079972,
+              "active_ms": 27.825158
+            },
+            "backward": {
+              "kernel_ms": 35.702178,
+              "memory_ms": 0.107258,
+              "gpu_activity_ms": 35.809436,
+              "active_ms": 28.286592
+            },
+            "optimizer": {
+              "kernel_ms": 2.581351,
+              "memory_ms": 0.0072,
+              "gpu_activity_ms": 2.588551,
+              "active_ms": 2.588551
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.198688,
+          "compute": {
+            "kernel_ms": 65.725186,
+            "memory_ms": 1.091731,
+            "gpu_activity_ms": 66.816917,
+            "active_ms": 57.680044
+          },
+          "communication": {
+            "kernel_ms": 1149.158151,
+            "memory_ms": 0.01776,
+            "gpu_activity_ms": 1149.175911,
+            "active_ms": 1149.175911
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.71035,
+              "memory_ms": 0.97826,
+              "gpu_activity_ms": 28.68861,
+              "active_ms": 27.105396
+            },
+            "backward": {
+              "kernel_ms": 35.431124,
+              "memory_ms": 0.106496,
+              "gpu_activity_ms": 35.53762,
+              "active_ms": 27.983961
+            },
+            "optimizer": {
+              "kernel_ms": 2.583712,
+              "memory_ms": 0.006975,
+              "gpu_activity_ms": 2.590687,
+              "active_ms": 2.590687
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2180.65834,
+          "compute": {
+            "kernel_ms": 63.90559,
+            "memory_ms": 1.090771,
+            "gpu_activity_ms": 64.996361,
+            "active_ms": 57.835999
+          },
+          "communication": {
+            "kernel_ms": 1341.444541,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1341.444541,
+            "active_ms": 1341.444541
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 27.76325,
+              "memory_ms": 0.98079,
+              "gpu_activity_ms": 28.74404,
+              "active_ms": 26.918625
+            },
+            "backward": {
+              "kernel_ms": 33.551777,
+              "memory_ms": 0.102877,
+              "gpu_activity_ms": 33.654654,
+              "active_ms": 28.319707
+            },
+            "optimizer": {
+              "kernel_ms": 2.590563,
+              "memory_ms": 0.007104,
+              "gpu_activity_ms": 2.597667,
+              "active_ms": 2.597667
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.142082,
+          "compute": {
+            "kernel_ms": 63.306689,
+            "memory_ms": 1.08944,
+            "gpu_activity_ms": 64.396129,
+            "active_ms": 57.804691
+          },
+          "communication": {
+            "kernel_ms": 1116.826368,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1116.826368,
+            "active_ms": 1116.826368
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 26.71956,
+              "memory_ms": 0.976414,
+              "gpu_activity_ms": 27.695974,
+              "active_ms": 27.326731
+            },
+            "backward": {
+              "kernel_ms": 34.014643,
+              "memory_ms": 0.105891,
+              "gpu_activity_ms": 34.120534,
+              "active_ms": 27.898339
+            },
+            "optimizer": {
+              "kernel_ms": 2.572486,
+              "memory_ms": 0.007135,
+              "gpu_activity_ms": 2.579621,
+              "active_ms": 2.579621
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1539.982534,
+          "compute": {
+            "kernel_ms": 64.576645,
+            "memory_ms": 1.087033,
+            "gpu_activity_ms": 65.663678,
+            "active_ms": 58.080876
+          },
+          "communication": {
+            "kernel_ms": 956.262861,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 956.262861,
+            "active_ms": 956.262861
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 26.881361,
+              "memory_ms": 0.973338,
+              "gpu_activity_ms": 27.854699,
+              "active_ms": 27.587181
+            },
+            "backward": {
+              "kernel_ms": 35.105611,
+              "memory_ms": 0.106686,
+              "gpu_activity_ms": 35.212297,
+              "active_ms": 27.897013
+            },
+            "optimizer": {
+              "kernel_ms": 2.589673,
+              "memory_ms": 0.007009,
+              "gpu_activity_ms": 2.596682,
+              "active_ms": 2.596682
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "compute_active_median_ms": 52.8242405,
+      "phase_active_medians_ms": {
+        "forward": 23.9031075,
+        "backward": 26.259030000000003,
+        "optimizer": 2.539358
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1413.304727,
+          "compute": {
+            "kernel_ms": 57.3283,
+            "memory_ms": 0.968783,
+            "gpu_activity_ms": 58.297083,
+            "active_ms": 52.201248
+          },
+          "communication": {
+            "kernel_ms": 784.739605,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 784.739605,
+            "active_ms": 784.739605
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.785058,
+              "memory_ms": 0.8644,
+              "gpu_activity_ms": 24.649458,
+              "active_ms": 24.159325
+            },
+            "backward": {
+              "kernel_ms": 31.009154,
+              "memory_ms": 0.097343,
+              "gpu_activity_ms": 31.106497,
+              "active_ms": 25.500795
+            },
+            "optimizer": {
+              "kernel_ms": 2.534088,
+              "memory_ms": 0.00704,
+              "gpu_activity_ms": 2.541128,
+              "active_ms": 2.541128
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1797.886447,
+          "compute": {
+            "kernel_ms": 55.128613,
+            "memory_ms": 0.964922,
+            "gpu_activity_ms": 56.093535,
+            "active_ms": 53.038006
+          },
+          "communication": {
+            "kernel_ms": 734.43451,
+            "memory_ms": 0.017247,
+            "gpu_activity_ms": 734.451757,
+            "active_ms": 734.451757
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.746911,
+              "memory_ms": 0.864799,
+              "gpu_activity_ms": 24.61171,
+              "active_ms": 24.112834
+            },
+            "backward": {
+              "kernel_ms": 28.849045,
+              "memory_ms": 0.093244,
+              "gpu_activity_ms": 28.942289,
+              "active_ms": 26.385636
+            },
+            "optimizer": {
+              "kernel_ms": 2.532657,
+              "memory_ms": 0.006879,
+              "gpu_activity_ms": 2.539536,
+              "active_ms": 2.539536
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.5218,
+          "compute": {
+            "kernel_ms": 53.064676,
+            "memory_ms": 0.961662,
+            "gpu_activity_ms": 54.026338,
+            "active_ms": 53.201187
+          },
+          "communication": {
+            "kernel_ms": 969.2521,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 969.2521,
+            "active_ms": 969.2521
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.518262,
+              "memory_ms": 0.86163,
+              "gpu_activity_ms": 24.379892,
+              "active_ms": 23.933044
+            },
+            "backward": {
+              "kernel_ms": 27.013794,
+              "memory_ms": 0.09312,
+              "gpu_activity_ms": 27.106914,
+              "active_ms": 26.728611
+            },
+            "optimizer": {
+              "kernel_ms": 2.53262,
+              "memory_ms": 0.006912,
+              "gpu_activity_ms": 2.539532,
+              "active_ms": 2.539532
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1726.608337,
+          "compute": {
+            "kernel_ms": 52.705893,
+            "memory_ms": 0.961147,
+            "gpu_activity_ms": 53.66704,
+            "active_ms": 53.006702
+          },
+          "communication": {
+            "kernel_ms": 358.023417,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 358.023417,
+            "active_ms": 358.023417
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.441204,
+              "memory_ms": 0.861564,
+              "gpu_activity_ms": 24.302768,
+              "active_ms": 23.871769
+            },
+            "backward": {
+              "kernel_ms": 26.737166,
+              "memory_ms": 0.092511,
+              "gpu_activity_ms": 26.829677,
+              "active_ms": 26.600338
+            },
+            "optimizer": {
+              "kernel_ms": 2.527523,
+              "memory_ms": 0.007072,
+              "gpu_activity_ms": 2.534595,
+              "active_ms": 2.534595
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1662.75948,
+          "compute": {
+            "kernel_ms": 52.808608,
+            "memory_ms": 0.963089,
+            "gpu_activity_ms": 53.771697,
+            "active_ms": 53.230324
+          },
+          "communication": {
+            "kernel_ms": 317.558404,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 317.558404,
+            "active_ms": 317.558404
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.529287,
+              "memory_ms": 0.864466,
+              "gpu_activity_ms": 24.393753,
+              "active_ms": 23.889852
+            },
+            "backward": {
+              "kernel_ms": 26.750191,
+              "memory_ms": 0.091582,
+              "gpu_activity_ms": 26.841773,
+              "active_ms": 26.804301
+            },
+            "optimizer": {
+              "kernel_ms": 2.52913,
+              "memory_ms": 0.007041,
+              "gpu_activity_ms": 2.536171,
+              "active_ms": 2.536171
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.472079,
+          "compute": {
+            "kernel_ms": 53.865428,
+            "memory_ms": 0.967448,
+            "gpu_activity_ms": 54.832876,
+            "active_ms": 53.118064
+          },
+          "communication": {
+            "kernel_ms": 452.870763,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 452.870763,
+            "active_ms": 452.870763
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.670644,
+              "memory_ms": 0.866584,
+              "gpu_activity_ms": 24.537228,
+              "active_ms": 23.916363
+            },
+            "backward": {
+              "kernel_ms": 27.661392,
+              "memory_ms": 0.093696,
+              "gpu_activity_ms": 27.755088,
+              "active_ms": 26.661141
+            },
+            "optimizer": {
+              "kernel_ms": 2.533392,
+              "memory_ms": 0.007168,
+              "gpu_activity_ms": 2.54056,
+              "active_ms": 2.54056
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.174231,
+          "compute": {
+            "kernel_ms": 53.908395,
+            "memory_ms": 0.963479,
+            "gpu_activity_ms": 54.871874,
+            "active_ms": 52.641779
+          },
+          "communication": {
+            "kernel_ms": 430.324761,
+            "memory_ms": 0.016257,
+            "gpu_activity_ms": 430.341018,
+            "active_ms": 430.341018
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.355589,
+              "memory_ms": 0.861108,
+              "gpu_activity_ms": 24.216697,
+              "active_ms": 23.97158
+            },
+            "backward": {
+              "kernel_ms": 28.022007,
+              "memory_ms": 0.095395,
+              "gpu_activity_ms": 28.117402,
+              "active_ms": 26.132424
+            },
+            "optimizer": {
+              "kernel_ms": 2.530799,
+              "memory_ms": 0.006976,
+              "gpu_activity_ms": 2.537775,
+              "active_ms": 2.537775
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2180.630378,
+          "compute": {
+            "kernel_ms": 57.03594,
+            "memory_ms": 0.967409,
+            "gpu_activity_ms": 58.003349,
+            "active_ms": 50.645519
+          },
+          "communication": {
+            "kernel_ms": 1260.024906,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1260.024906,
+            "active_ms": 1260.024906
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.246297,
+              "memory_ms": 0.860665,
+              "gpu_activity_ms": 24.106962,
+              "active_ms": 23.707344
+            },
+            "backward": {
+              "kernel_ms": 31.257086,
+              "memory_ms": 0.099832,
+              "gpu_activity_ms": 31.356918,
+              "active_ms": 24.398706
+            },
+            "optimizer": {
+              "kernel_ms": 2.532557,
+              "memory_ms": 0.006912,
+              "gpu_activity_ms": 2.539469,
+              "active_ms": 2.539469
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.199739,
+          "compute": {
+            "kernel_ms": 56.535413,
+            "memory_ms": 0.979134,
+            "gpu_activity_ms": 57.514547,
+            "active_ms": 50.366138
+          },
+          "communication": {
+            "kernel_ms": 1285.288977,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1285.288977,
+            "active_ms": 1285.288977
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.211086,
+              "memory_ms": 0.871297,
+              "gpu_activity_ms": 24.082383,
+              "active_ms": 23.556142
+            },
+            "backward": {
+              "kernel_ms": 30.795167,
+              "memory_ms": 0.100862,
+              "gpu_activity_ms": 30.896029,
+              "active_ms": 24.273861
+            },
+            "optimizer": {
+              "kernel_ms": 2.52916,
+              "memory_ms": 0.006975,
+              "gpu_activity_ms": 2.536135,
+              "active_ms": 2.536135
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1539.8906,
+          "compute": {
+            "kernel_ms": 55.561034,
+            "memory_ms": 0.973222,
+            "gpu_activity_ms": 56.534256,
+            "active_ms": 51.540457
+          },
+          "communication": {
+            "kernel_ms": 947.294951,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 947.294951,
+            "active_ms": 947.294951
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.384157,
+              "memory_ms": 0.86989,
+              "gpu_activity_ms": 24.254047,
+              "active_ms": 23.768157
+            },
+            "backward": {
+              "kernel_ms": 29.644574,
+              "memory_ms": 0.096388,
+              "gpu_activity_ms": 29.740962,
+              "active_ms": 25.233053
+            },
+            "optimizer": {
+              "kernel_ms": 2.532303,
+              "memory_ms": 0.006944,
+              "gpu_activity_ms": 2.539247,
+              "active_ms": 2.539247
+            }
+          },
+          "unknown_activity_count": 79,
+          "unknown_kernel_count": 62,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "compute_active_median_ms": 51.451026,
+      "phase_active_medians_ms": {
+        "forward": 24.299563499999998,
+        "backward": 24.493785000000003,
+        "optimizer": 2.547414
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1414.459321,
+          "compute": {
+            "kernel_ms": 54.193037,
+            "memory_ms": 1.110825,
+            "gpu_activity_ms": 55.303862,
+            "active_ms": 52.92776
+          },
+          "communication": {
+            "kernel_ms": 446.774037,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 446.774037,
+            "active_ms": 446.774037
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.038443,
+              "memory_ms": 1.012298,
+              "gpu_activity_ms": 25.050741,
+              "active_ms": 24.929141
+            },
+            "backward": {
+              "kernel_ms": 27.617327,
+              "memory_ms": 0.091103,
+              "gpu_activity_ms": 27.70843,
+              "active_ms": 25.453928
+            },
+            "optimizer": {
+              "kernel_ms": 2.537267,
+              "memory_ms": 0.007424,
+              "gpu_activity_ms": 2.544691,
+              "active_ms": 2.544691
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.799853,
+          "compute": {
+            "kernel_ms": 54.685634,
+            "memory_ms": 1.114727,
+            "gpu_activity_ms": 55.800361,
+            "active_ms": 52.670991
+          },
+          "communication": {
+            "kernel_ms": 864.726032,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 864.726032,
+            "active_ms": 864.726032
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.999127,
+              "memory_ms": 1.012648,
+              "gpu_activity_ms": 25.011775,
+              "active_ms": 24.944128
+            },
+            "backward": {
+              "kernel_ms": 28.152239,
+              "memory_ms": 0.094782,
+              "gpu_activity_ms": 28.247021,
+              "active_ms": 25.185298
+            },
+            "optimizer": {
+              "kernel_ms": 2.534268,
+              "memory_ms": 0.007297,
+              "gpu_activity_ms": 2.541565,
+              "active_ms": 2.541565
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.999828,
+          "compute": {
+            "kernel_ms": 53.555812,
+            "memory_ms": 1.115006,
+            "gpu_activity_ms": 54.670818,
+            "active_ms": 50.898182
+          },
+          "communication": {
+            "kernel_ms": 1447.43069,
+            "memory_ms": 0.016704,
+            "gpu_activity_ms": 1447.447394,
+            "active_ms": 1447.447394
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.516302,
+              "memory_ms": 1.012767,
+              "gpu_activity_ms": 24.529069,
+              "active_ms": 24.244617
+            },
+            "backward": {
+              "kernel_ms": 27.489947,
+              "memory_ms": 0.094623,
+              "gpu_activity_ms": 27.58457,
+              "active_ms": 24.096386
+            },
+            "optimizer": {
+              "kernel_ms": 2.549563,
+              "memory_ms": 0.007616,
+              "gpu_activity_ms": 2.557179,
+              "active_ms": 2.557179
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.514658,
+          "compute": {
+            "kernel_ms": 52.10439,
+            "memory_ms": 1.111037,
+            "gpu_activity_ms": 53.215427,
+            "active_ms": 50.794376
+          },
+          "communication": {
+            "kernel_ms": 803.954112,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 803.954112,
+            "active_ms": 803.954112
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.277929,
+              "memory_ms": 1.011549,
+              "gpu_activity_ms": 24.289478,
+              "active_ms": 24.140738
+            },
+            "backward": {
+              "kernel_ms": 26.288896,
+              "memory_ms": 0.091968,
+              "gpu_activity_ms": 26.380864,
+              "active_ms": 24.108553
+            },
+            "optimizer": {
+              "kernel_ms": 2.537565,
+              "memory_ms": 0.00752,
+              "gpu_activity_ms": 2.545085,
+              "active_ms": 2.545085
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1663.299119,
+          "compute": {
+            "kernel_ms": 52.841184,
+            "memory_ms": 1.112373,
+            "gpu_activity_ms": 53.953557,
+            "active_ms": 51.597533
+          },
+          "communication": {
+            "kernel_ms": 860.924125,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 860.924125,
+            "active_ms": 860.924125
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.837488,
+              "memory_ms": 1.01234,
+              "gpu_activity_ms": 24.849828,
+              "active_ms": 24.232295
+            },
+            "backward": {
+              "kernel_ms": 26.451925,
+              "memory_ms": 0.092322,
+              "gpu_activity_ms": 26.544247,
+              "active_ms": 24.805756
+            },
+            "optimizer": {
+              "kernel_ms": 2.551771,
+              "memory_ms": 0.007711,
+              "gpu_activity_ms": 2.559482,
+              "active_ms": 2.559482
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.996442,
+          "compute": {
+            "kernel_ms": 53.626163,
+            "memory_ms": 1.115833,
+            "gpu_activity_ms": 54.741996,
+            "active_ms": 51.864784
+          },
+          "communication": {
+            "kernel_ms": 1015.045618,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1015.045618,
+            "active_ms": 1015.045618
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.938907,
+              "memory_ms": 1.013782,
+              "gpu_activity_ms": 24.952689,
+              "active_ms": 24.304692
+            },
+            "backward": {
+              "kernel_ms": 27.140454,
+              "memory_ms": 0.094658,
+              "gpu_activity_ms": 27.235112,
+              "active_ms": 25.005897
+            },
+            "optimizer": {
+              "kernel_ms": 2.546802,
+              "memory_ms": 0.007393,
+              "gpu_activity_ms": 2.554195,
+              "active_ms": 2.554195
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.345486,
+          "compute": {
+            "kernel_ms": 53.530963,
+            "memory_ms": 1.112095,
+            "gpu_activity_ms": 54.643058,
+            "active_ms": 51.304519
+          },
+          "communication": {
+            "kernel_ms": 796.420477,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 796.420477,
+            "active_ms": 796.420477
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.525933,
+              "memory_ms": 1.009473,
+              "gpu_activity_ms": 24.535406,
+              "active_ms": 24.4684
+            },
+            "backward": {
+              "kernel_ms": 27.465329,
+              "memory_ms": 0.095262,
+              "gpu_activity_ms": 27.560591,
+              "active_ms": 24.289058
+            },
+            "optimizer": {
+              "kernel_ms": 2.539701,
+              "memory_ms": 0.00736,
+              "gpu_activity_ms": 2.547061,
+              "active_ms": 2.547061
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2181.205496,
+          "compute": {
+            "kernel_ms": 54.257558,
+            "memory_ms": 1.116063,
+            "gpu_activity_ms": 55.373621,
+            "active_ms": 50.751984
+          },
+          "communication": {
+            "kernel_ms": 1545.152465,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1545.152465,
+            "active_ms": 1545.152465
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.5113,
+              "memory_ms": 1.011997,
+              "gpu_activity_ms": 24.523297,
+              "active_ms": 24.294435
+            },
+            "backward": {
+              "kernel_ms": 28.205851,
+              "memory_ms": 0.096706,
+              "gpu_activity_ms": 28.302557,
+              "active_ms": 23.909782
+            },
+            "optimizer": {
+              "kernel_ms": 2.540407,
+              "memory_ms": 0.00736,
+              "gpu_activity_ms": 2.547767,
+              "active_ms": 2.547767
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.865224,
+          "compute": {
+            "kernel_ms": 51.33806,
+            "memory_ms": 1.11005,
+            "gpu_activity_ms": 52.44811,
+            "active_ms": 51.09263
+          },
+          "communication": {
+            "kernel_ms": 408.548409,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 408.548409,
+            "active_ms": 408.548409
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.298959,
+              "memory_ms": 1.009409,
+              "gpu_activity_ms": 24.308368,
+              "active_ms": 24.192557
+            },
+            "backward": {
+              "kernel_ms": 25.508747,
+              "memory_ms": 0.093183,
+              "gpu_activity_ms": 25.60193,
+              "active_ms": 24.362261
+            },
+            "optimizer": {
+              "kernel_ms": 2.530354,
+              "memory_ms": 0.007458,
+              "gpu_activity_ms": 2.537812,
+              "active_ms": 2.537812
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1540.050003,
+          "compute": {
+            "kernel_ms": 53.491691,
+            "memory_ms": 1.116577,
+            "gpu_activity_ms": 54.608268,
+            "active_ms": 51.659062
+          },
+          "communication": {
+            "kernel_ms": 555.181678,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 555.181678,
+            "active_ms": 555.181678
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.665184,
+              "memory_ms": 1.015235,
+              "gpu_activity_ms": 24.680419,
+              "active_ms": 24.483589
+            },
+            "backward": {
+              "kernel_ms": 27.283766,
+              "memory_ms": 0.093919,
+              "gpu_activity_ms": 27.377685,
+              "active_ms": 24.625309
+            },
+            "optimizer": {
+              "kernel_ms": 2.542741,
+              "memory_ms": 0.007423,
+              "gpu_activity_ms": 2.550164,
+              "active_ms": 2.550164
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "compute_active_median_ms": 51.197804000000005,
+      "phase_active_medians_ms": {
+        "forward": 24.021333,
+        "backward": 24.626842500000002,
+        "optimizer": 2.5426325
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1414.622017,
+          "compute": {
+            "kernel_ms": 55.114726,
+            "memory_ms": 1.047264,
+            "gpu_activity_ms": 56.16199,
+            "active_ms": 52.0491
+          },
+          "communication": {
+            "kernel_ms": 817.653846,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 817.653846,
+            "active_ms": 817.653846
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.203814,
+              "memory_ms": 0.947138,
+              "gpu_activity_ms": 25.150952,
+              "active_ms": 24.434048
+            },
+            "backward": {
+              "kernel_ms": 28.371405,
+              "memory_ms": 0.09283,
+              "gpu_activity_ms": 28.464235,
+              "active_ms": 25.068249
+            },
+            "optimizer": {
+              "kernel_ms": 2.539507,
+              "memory_ms": 0.007296,
+              "gpu_activity_ms": 2.546803,
+              "active_ms": 2.546803
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.720445,
+          "compute": {
+            "kernel_ms": 54.85584,
+            "memory_ms": 1.0514,
+            "gpu_activity_ms": 55.90724,
+            "active_ms": 51.879965
+          },
+          "communication": {
+            "kernel_ms": 1219.911133,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1219.911133,
+            "active_ms": 1219.911133
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.394071,
+              "memory_ms": 0.950921,
+              "gpu_activity_ms": 25.344992,
+              "active_ms": 24.174124
+            },
+            "backward": {
+              "kernel_ms": 27.924916,
+              "memory_ms": 0.093023,
+              "gpu_activity_ms": 28.017939,
+              "active_ms": 25.161532
+            },
+            "optimizer": {
+              "kernel_ms": 2.536853,
+              "memory_ms": 0.007456,
+              "gpu_activity_ms": 2.544309,
+              "active_ms": 2.544309
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2489.074491,
+          "compute": {
+            "kernel_ms": 54.071226,
+            "memory_ms": 1.05395,
+            "gpu_activity_ms": 55.125176,
+            "active_ms": 50.24115
+          },
+          "communication": {
+            "kernel_ms": 1744.900345,
+            "memory_ms": 0.016896,
+            "gpu_activity_ms": 1744.917241,
+            "active_ms": 1744.917241
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.570497,
+              "memory_ms": 0.953123,
+              "gpu_activity_ms": 24.52362,
+              "active_ms": 23.821602
+            },
+            "backward": {
+              "kernel_ms": 27.965538,
+              "memory_ms": 0.093275,
+              "gpu_activity_ms": 28.058813,
+              "active_ms": 23.876805
+            },
+            "optimizer": {
+              "kernel_ms": 2.535191,
+              "memory_ms": 0.007552,
+              "gpu_activity_ms": 2.542743,
+              "active_ms": 2.542743
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.352014,
+          "compute": {
+            "kernel_ms": 52.792562,
+            "memory_ms": 1.045377,
+            "gpu_activity_ms": 53.837939,
+            "active_ms": 50.089237
+          },
+          "communication": {
+            "kernel_ms": 1145.182774,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1145.182774,
+            "active_ms": 1145.182774
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.445473,
+              "memory_ms": 0.946693,
+              "gpu_activity_ms": 24.392166,
+              "active_ms": 23.631303
+            },
+            "backward": {
+              "kernel_ms": 26.816918,
+              "memory_ms": 0.091453,
+              "gpu_activity_ms": 26.908371,
+              "active_ms": 23.920532
+            },
+            "optimizer": {
+              "kernel_ms": 2.530171,
+              "memory_ms": 0.007231,
+              "gpu_activity_ms": 2.537402,
+              "active_ms": 2.537402
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1663.411838,
+          "compute": {
+            "kernel_ms": 52.58299,
+            "memory_ms": 1.040901,
+            "gpu_activity_ms": 53.623891,
+            "active_ms": 51.19343
+          },
+          "communication": {
+            "kernel_ms": 860.705092,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 860.705092,
+            "active_ms": 860.705092
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.567584,
+              "memory_ms": 0.942206,
+              "gpu_activity_ms": 24.50979,
+              "active_ms": 24.103673
+            },
+            "backward": {
+              "kernel_ms": 26.481108,
+              "memory_ms": 0.091272,
+              "gpu_activity_ms": 26.57238,
+              "active_ms": 24.548036
+            },
+            "optimizer": {
+              "kernel_ms": 2.534298,
+              "memory_ms": 0.007423,
+              "gpu_activity_ms": 2.541721,
+              "active_ms": 2.541721
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1707.07029,
+          "compute": {
+            "kernel_ms": 53.11853,
+            "memory_ms": 1.045629,
+            "gpu_activity_ms": 54.164159,
+            "active_ms": 51.673511
+          },
+          "communication": {
+            "kernel_ms": 836.936101,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 836.936101,
+            "active_ms": 836.936101
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.614126,
+              "memory_ms": 0.946144,
+              "gpu_activity_ms": 24.56027,
+              "active_ms": 24.365391
+            },
+            "backward": {
+              "kernel_ms": 26.969941,
+              "memory_ms": 0.092093,
+              "gpu_activity_ms": 27.062034,
+              "active_ms": 24.766265
+            },
+            "optimizer": {
+              "kernel_ms": 2.534463,
+              "memory_ms": 0.007392,
+              "gpu_activity_ms": 2.541855,
+              "active_ms": 2.541855
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.3048,
+          "compute": {
+            "kernel_ms": 52.033785,
+            "memory_ms": 1.050271,
+            "gpu_activity_ms": 53.084056,
+            "active_ms": 51.005254
+          },
+          "communication": {
+            "kernel_ms": 731.998851,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 731.998851,
+            "active_ms": 731.998851
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.656466,
+              "memory_ms": 0.949983,
+              "gpu_activity_ms": 24.606449,
+              "active_ms": 23.850707
+            },
+            "backward": {
+              "kernel_ms": 25.838346,
+              "memory_ms": 0.093087,
+              "gpu_activity_ms": 25.931433,
+              "active_ms": 24.608373
+            },
+            "optimizer": {
+              "kernel_ms": 2.538973,
+              "memory_ms": 0.007201,
+              "gpu_activity_ms": 2.546174,
+              "active_ms": 2.546174
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2181.219524,
+          "compute": {
+            "kernel_ms": 51.086635,
+            "memory_ms": 1.041973,
+            "gpu_activity_ms": 52.128608,
+            "active_ms": 51.202178
+          },
+          "communication": {
+            "kernel_ms": 794.347272,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 794.347272,
+            "active_ms": 794.347272
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.531443,
+              "memory_ms": 0.945531,
+              "gpu_activity_ms": 24.476974,
+              "active_ms": 23.938993
+            },
+            "backward": {
+              "kernel_ms": 25.019837,
+              "memory_ms": 0.089275,
+              "gpu_activity_ms": 25.109112,
+              "active_ms": 24.720663
+            },
+            "optimizer": {
+              "kernel_ms": 2.535355,
+              "memory_ms": 0.007167,
+              "gpu_activity_ms": 2.542522,
+              "active_ms": 2.542522
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.949458,
+          "compute": {
+            "kernel_ms": 51.138619,
+            "memory_ms": 1.045532,
+            "gpu_activity_ms": 52.184151,
+            "active_ms": 50.501827
+          },
+          "communication": {
+            "kernel_ms": 808.27638,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 808.27638,
+            "active_ms": 808.27638
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.422336,
+              "memory_ms": 0.948317,
+              "gpu_activity_ms": 24.370653,
+              "active_ms": 23.661702
+            },
+            "backward": {
+              "kernel_ms": 25.181442,
+              "memory_ms": 0.089952,
+              "gpu_activity_ms": 25.271394,
+              "active_ms": 24.298021
+            },
+            "optimizer": {
+              "kernel_ms": 2.534841,
+              "memory_ms": 0.007263,
+              "gpu_activity_ms": 2.542104,
+              "active_ms": 2.542104
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1540.011951,
+          "compute": {
+            "kernel_ms": 53.383215,
+            "memory_ms": 1.047992,
+            "gpu_activity_ms": 54.431207,
+            "active_ms": 51.336718
+          },
+          "communication": {
+            "kernel_ms": 732.781184,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 732.781184,
+            "active_ms": 732.781184
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.704631,
+              "memory_ms": 0.947548,
+              "gpu_activity_ms": 24.652179,
+              "active_ms": 24.148569
+            },
+            "backward": {
+              "kernel_ms": 27.143234,
+              "memory_ms": 0.092957,
+              "gpu_activity_ms": 27.236191,
+              "active_ms": 24.645312
+            },
+            "optimizer": {
+              "kernel_ms": 2.53535,
+              "memory_ms": 0.007487,
+              "gpu_activity_ms": 2.542837,
+              "active_ms": 2.542837
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "compute_active_median_ms": 51.5649095,
+      "phase_active_medians_ms": {
+        "forward": 24.3608595,
+        "backward": 24.668002,
+        "optimizer": 2.5420274999999997
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1414.35796,
+          "compute": {
+            "kernel_ms": 55.337125,
+            "memory_ms": 1.11315,
+            "gpu_activity_ms": 56.450275,
+            "active_ms": 51.74659
+          },
+          "communication": {
+            "kernel_ms": 781.363244,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 781.363244,
+            "active_ms": 781.363244
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.977223,
+              "memory_ms": 1.013694,
+              "gpu_activity_ms": 24.990917,
+              "active_ms": 24.544458
+            },
+            "backward": {
+              "kernel_ms": 28.830702,
+              "memory_ms": 0.09216,
+              "gpu_activity_ms": 28.922862,
+              "active_ms": 24.665636
+            },
+            "optimizer": {
+              "kernel_ms": 2.5292,
+              "memory_ms": 0.007296,
+              "gpu_activity_ms": 2.536496,
+              "active_ms": 2.536496
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.599097,
+          "compute": {
+            "kernel_ms": 54.971531,
+            "memory_ms": 1.122236,
+            "gpu_activity_ms": 56.093767,
+            "active_ms": 50.860777
+          },
+          "communication": {
+            "kernel_ms": 1327.81934,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1327.81934,
+            "active_ms": 1327.81934
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.702215,
+              "memory_ms": 1.021628,
+              "gpu_activity_ms": 24.723843,
+              "active_ms": 24.216868
+            },
+            "backward": {
+              "kernel_ms": 28.735841,
+              "memory_ms": 0.093089,
+              "gpu_activity_ms": 28.82893,
+              "active_ms": 24.102915
+            },
+            "optimizer": {
+              "kernel_ms": 2.533475,
+              "memory_ms": 0.007519,
+              "gpu_activity_ms": 2.540994,
+              "active_ms": 2.540994
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.843077,
+          "compute": {
+            "kernel_ms": 54.605713,
+            "memory_ms": 1.12089,
+            "gpu_activity_ms": 55.726603,
+            "active_ms": 51.457233
+          },
+          "communication": {
+            "kernel_ms": 1687.852607,
+            "memory_ms": 0.01584,
+            "gpu_activity_ms": 1687.868447,
+            "active_ms": 1687.868447
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.033336,
+              "memory_ms": 1.020056,
+              "gpu_activity_ms": 25.053392,
+              "active_ms": 24.247219
+            },
+            "backward": {
+              "kernel_ms": 28.040123,
+              "memory_ms": 0.093442,
+              "gpu_activity_ms": 28.133565,
+              "active_ms": 24.670368
+            },
+            "optimizer": {
+              "kernel_ms": 2.532254,
+              "memory_ms": 0.007392,
+              "gpu_activity_ms": 2.539646,
+              "active_ms": 2.539646
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.287819,
+          "compute": {
+            "kernel_ms": 52.081401,
+            "memory_ms": 1.111705,
+            "gpu_activity_ms": 53.193106,
+            "active_ms": 52.108592
+          },
+          "communication": {
+            "kernel_ms": 841.867755,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 841.867755,
+            "active_ms": 841.867755
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.785005,
+              "memory_ms": 1.014009,
+              "gpu_activity_ms": 24.799014,
+              "active_ms": 24.29233
+            },
+            "backward": {
+              "kernel_ms": 25.753851,
+              "memory_ms": 0.090176,
+              "gpu_activity_ms": 25.844027,
+              "active_ms": 25.266197
+            },
+            "optimizer": {
+              "kernel_ms": 2.542545,
+              "memory_ms": 0.00752,
+              "gpu_activity_ms": 2.550065,
+              "active_ms": 2.550065
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1663.314063,
+          "compute": {
+            "kernel_ms": 53.319835,
+            "memory_ms": 1.116739,
+            "gpu_activity_ms": 54.436574,
+            "active_ms": 52.508449
+          },
+          "communication": {
+            "kernel_ms": 870.652659,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 870.652659,
+            "active_ms": 870.652659
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.064373,
+              "memory_ms": 1.018626,
+              "gpu_activity_ms": 25.082999,
+              "active_ms": 24.496884
+            },
+            "backward": {
+              "kernel_ms": 26.716873,
+              "memory_ms": 0.090817,
+              "gpu_activity_ms": 26.80769,
+              "active_ms": 25.46568
+            },
+            "optimizer": {
+              "kernel_ms": 2.538589,
+              "memory_ms": 0.007296,
+              "gpu_activity_ms": 2.545885,
+              "active_ms": 2.545885
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.804322,
+          "compute": {
+            "kernel_ms": 54.605885,
+            "memory_ms": 1.118656,
+            "gpu_activity_ms": 55.724541,
+            "active_ms": 51.672586
+          },
+          "communication": {
+            "kernel_ms": 1037.927184,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1037.927184,
+            "active_ms": 1037.927184
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.863942,
+              "memory_ms": 1.019426,
+              "gpu_activity_ms": 24.883368,
+              "active_ms": 24.429389
+            },
+            "backward": {
+              "kernel_ms": 28.196899,
+              "memory_ms": 0.091901,
+              "gpu_activity_ms": 28.2888,
+              "active_ms": 24.690824
+            },
+            "optimizer": {
+              "kernel_ms": 2.545044,
+              "memory_ms": 0.007329,
+              "gpu_activity_ms": 2.552373,
+              "active_ms": 2.552373
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.402328,
+          "compute": {
+            "kernel_ms": 54.655126,
+            "memory_ms": 1.113977,
+            "gpu_activity_ms": 55.769103,
+            "active_ms": 51.395236
+          },
+          "communication": {
+            "kernel_ms": 1029.626827,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1029.626827,
+            "active_ms": 1029.626827
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.695621,
+              "memory_ms": 1.015353,
+              "gpu_activity_ms": 24.710974,
+              "active_ms": 24.435268
+            },
+            "backward": {
+              "kernel_ms": 28.423896,
+              "memory_ms": 0.091232,
+              "gpu_activity_ms": 28.515128,
+              "active_ms": 24.416967
+            },
+            "optimizer": {
+              "kernel_ms": 2.535609,
+              "memory_ms": 0.007392,
+              "gpu_activity_ms": 2.543001,
+              "active_ms": 2.543001
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2181.024264,
+          "compute": {
+            "kernel_ms": 53.602213,
+            "memory_ms": 1.117481,
+            "gpu_activity_ms": 54.719694,
+            "active_ms": 50.537618
+          },
+          "communication": {
+            "kernel_ms": 1584.348574,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1584.348574,
+            "active_ms": 1584.348574
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.453069,
+              "memory_ms": 1.015686,
+              "gpu_activity_ms": 24.468755,
+              "active_ms": 24.056884
+            },
+            "backward": {
+              "kernel_ms": 27.615354,
+              "memory_ms": 0.094531,
+              "gpu_activity_ms": 27.709885,
+              "active_ms": 23.93968
+            },
+            "optimizer": {
+              "kernel_ms": 2.53379,
+              "memory_ms": 0.007264,
+              "gpu_activity_ms": 2.541054,
+              "active_ms": 2.541054
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.650856,
+          "compute": {
+            "kernel_ms": 54.449098,
+            "memory_ms": 1.125321,
+            "gpu_activity_ms": 55.574419,
+            "active_ms": 50.702037
+          },
+          "communication": {
+            "kernel_ms": 995.729571,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 995.729571,
+            "active_ms": 995.729571
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.578481,
+              "memory_ms": 1.023591,
+              "gpu_activity_ms": 24.602072,
+              "active_ms": 24.127669
+            },
+            "backward": {
+              "kernel_ms": 28.339614,
+              "memory_ms": 0.09418,
+              "gpu_activity_ms": 28.433794,
+              "active_ms": 24.035815
+            },
+            "optimizer": {
+              "kernel_ms": 2.531003,
+              "memory_ms": 0.00755,
+              "gpu_activity_ms": 2.538553,
+              "active_ms": 2.538553
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1540.229496,
+          "compute": {
+            "kernel_ms": 56.746951,
+            "memory_ms": 1.123323,
+            "gpu_activity_ms": 57.870274,
+            "active_ms": 51.795587
+          },
+          "communication": {
+            "kernel_ms": 1086.621618,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1086.621618,
+            "active_ms": 1086.621618
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.175209,
+              "memory_ms": 1.021371,
+              "gpu_activity_ms": 25.19658,
+              "active_ms": 24.549061
+            },
+            "backward": {
+              "kernel_ms": 30.035459,
+              "memory_ms": 0.09472,
+              "gpu_activity_ms": 30.130179,
+              "active_ms": 24.703011
+            },
+            "optimizer": {
+              "kernel_ms": 2.536283,
+              "memory_ms": 0.007232,
+              "gpu_activity_ms": 2.543515,
+              "active_ms": 2.543515
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "compute_active_median_ms": 52.0256135,
+      "phase_active_medians_ms": {
+        "forward": 24.4300505,
+        "backward": 25.0933085,
+        "optimizer": 2.5435995
+      },
+      "samples": [
+        {
+          "ordinal": 5,
+          "host_ms": 1414.363507,
+          "compute": {
+            "kernel_ms": 53.542709,
+            "memory_ms": 1.070841,
+            "gpu_activity_ms": 54.61355,
+            "active_ms": 52.503865
+          },
+          "communication": {
+            "kernel_ms": 510.464002,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 510.464002,
+            "active_ms": 510.464002
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.932321,
+              "memory_ms": 0.968859,
+              "gpu_activity_ms": 24.90118,
+              "active_ms": 24.554748
+            },
+            "backward": {
+              "kernel_ms": 27.088906,
+              "memory_ms": 0.094398,
+              "gpu_activity_ms": 27.183304,
+              "active_ms": 25.420051
+            },
+            "optimizer": {
+              "kernel_ms": 2.521482,
+              "memory_ms": 0.007584,
+              "gpu_activity_ms": 2.529066,
+              "active_ms": 2.529066
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 6,
+          "host_ms": 1798.600441,
+          "compute": {
+            "kernel_ms": 52.724046,
+            "memory_ms": 1.074782,
+            "gpu_activity_ms": 53.798828,
+            "active_ms": 51.766
+          },
+          "communication": {
+            "kernel_ms": 763.804486,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 763.804486,
+            "active_ms": 763.804486
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.646432,
+              "memory_ms": 0.970044,
+              "gpu_activity_ms": 24.616476,
+              "active_ms": 24.319485
+            },
+            "backward": {
+              "kernel_ms": 26.545756,
+              "memory_ms": 0.09741,
+              "gpu_activity_ms": 26.643166,
+              "active_ms": 24.907329
+            },
+            "optimizer": {
+              "kernel_ms": 2.531858,
+              "memory_ms": 0.007328,
+              "gpu_activity_ms": 2.539186,
+              "active_ms": 2.539186
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 7,
+          "host_ms": 2488.870695,
+          "compute": {
+            "kernel_ms": 52.445418,
+            "memory_ms": 1.068501,
+            "gpu_activity_ms": 53.513919,
+            "active_ms": 52.312264
+          },
+          "communication": {
+            "kernel_ms": 1086.819658,
+            "memory_ms": 0.016671,
+            "gpu_activity_ms": 1086.836329,
+            "active_ms": 1086.836329
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.746619,
+              "memory_ms": 0.965783,
+              "gpu_activity_ms": 24.712402,
+              "active_ms": 24.481942
+            },
+            "backward": {
+              "kernel_ms": 26.155386,
+              "memory_ms": 0.095134,
+              "gpu_activity_ms": 26.25052,
+              "active_ms": 25.279325
+            },
+            "optimizer": {
+              "kernel_ms": 2.543413,
+              "memory_ms": 0.007584,
+              "gpu_activity_ms": 2.550997,
+              "active_ms": 2.550997
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 8,
+          "host_ms": 1727.107072,
+          "compute": {
+            "kernel_ms": 53.935051,
+            "memory_ms": 1.073311,
+            "gpu_activity_ms": 55.008362,
+            "active_ms": 51.6256
+          },
+          "communication": {
+            "kernel_ms": 979.565608,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 979.565608,
+            "active_ms": 979.565608
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.733574,
+              "memory_ms": 0.966399,
+              "gpu_activity_ms": 24.699973,
+              "active_ms": 24.39882
+            },
+            "backward": {
+              "kernel_ms": 27.665846,
+              "memory_ms": 0.099391,
+              "gpu_activity_ms": 27.765237,
+              "active_ms": 24.683628
+            },
+            "optimizer": {
+              "kernel_ms": 2.535631,
+              "memory_ms": 0.007521,
+              "gpu_activity_ms": 2.543152,
+              "active_ms": 2.543152
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 9,
+          "host_ms": 1663.374589,
+          "compute": {
+            "kernel_ms": 52.936696,
+            "memory_ms": 1.070963,
+            "gpu_activity_ms": 54.007659,
+            "active_ms": 52.541583
+          },
+          "communication": {
+            "kernel_ms": 721.669066,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 721.669066,
+            "active_ms": 721.669066
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.874999,
+              "memory_ms": 0.967796,
+              "gpu_activity_ms": 24.842795,
+              "active_ms": 24.537425
+            },
+            "backward": {
+              "kernel_ms": 26.541877,
+              "memory_ms": 0.095455,
+              "gpu_activity_ms": 26.637332,
+              "active_ms": 25.476626
+            },
+            "optimizer": {
+              "kernel_ms": 2.51982,
+              "memory_ms": 0.007712,
+              "gpu_activity_ms": 2.527532,
+              "active_ms": 2.527532
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 10,
+          "host_ms": 1706.851209,
+          "compute": {
+            "kernel_ms": 53.016801,
+            "memory_ms": 1.074915,
+            "gpu_activity_ms": 54.091716,
+            "active_ms": 52.285227
+          },
+          "communication": {
+            "kernel_ms": 810.251918,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 810.251918,
+            "active_ms": 810.251918
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.839905,
+              "memory_ms": 0.971264,
+              "gpu_activity_ms": 24.811169,
+              "active_ms": 24.461281
+            },
+            "backward": {
+              "kernel_ms": 26.639566,
+              "memory_ms": 0.096323,
+              "gpu_activity_ms": 26.735889,
+              "active_ms": 25.279288
+            },
+            "optimizer": {
+              "kernel_ms": 2.53733,
+              "memory_ms": 0.007328,
+              "gpu_activity_ms": 2.544658,
+              "active_ms": 2.544658
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 11,
+          "host_ms": 1616.448336,
+          "compute": {
+            "kernel_ms": 53.748787,
+            "memory_ms": 1.074387,
+            "gpu_activity_ms": 54.823174,
+            "active_ms": 51.633752
+          },
+          "communication": {
+            "kernel_ms": 865.837587,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 865.837587,
+            "active_ms": 865.837587
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.77012,
+              "memory_ms": 0.970038,
+              "gpu_activity_ms": 24.740158,
+              "active_ms": 24.312512
+            },
+            "backward": {
+              "kernel_ms": 27.431731,
+              "memory_ms": 0.096989,
+              "gpu_activity_ms": 27.52872,
+              "active_ms": 24.766944
+            },
+            "optimizer": {
+              "kernel_ms": 2.546936,
+              "memory_ms": 0.00736,
+              "gpu_activity_ms": 2.554296,
+              "active_ms": 2.554296
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 12,
+          "host_ms": 2181.027418,
+          "compute": {
+            "kernel_ms": 53.509618,
+            "memory_ms": 1.079156,
+            "gpu_activity_ms": 54.588774,
+            "active_ms": 50.558321
+          },
+          "communication": {
+            "kernel_ms": 1300.860841,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1300.860841,
+            "active_ms": 1300.860841
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.349308,
+              "memory_ms": 0.971479,
+              "gpu_activity_ms": 24.320787,
+              "active_ms": 24.002228
+            },
+            "backward": {
+              "kernel_ms": 27.620993,
+              "memory_ms": 0.100285,
+              "gpu_activity_ms": 27.721278,
+              "active_ms": 24.009384
+            },
+            "optimizer": {
+              "kernel_ms": 2.539317,
+              "memory_ms": 0.007392,
+              "gpu_activity_ms": 2.546709,
+              "active_ms": 2.546709
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 13,
+          "host_ms": 1755.702397,
+          "compute": {
+            "kernel_ms": 53.955297,
+            "memory_ms": 1.078797,
+            "gpu_activity_ms": 55.034094,
+            "active_ms": 50.844008
+          },
+          "communication": {
+            "kernel_ms": 1072.894435,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 1072.894435,
+            "active_ms": 1072.894435
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 23.503312,
+              "memory_ms": 0.971695,
+              "gpu_activity_ms": 24.475007,
+              "active_ms": 24.188804
+            },
+            "backward": {
+              "kernel_ms": 27.915714,
+              "memory_ms": 0.099326,
+              "gpu_activity_ms": 28.01504,
+              "active_ms": 24.111157
+            },
+            "optimizer": {
+              "kernel_ms": 2.536271,
+              "memory_ms": 0.007776,
+              "gpu_activity_ms": 2.544047,
+              "active_ms": 2.544047
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        },
+        {
+          "ordinal": 14,
+          "host_ms": 1540.23576,
+          "compute": {
+            "kernel_ms": 54.285472,
+            "memory_ms": 1.070811,
+            "gpu_activity_ms": 55.356283,
+            "active_ms": 52.762538
+          },
+          "communication": {
+            "kernel_ms": 631.873358,
+            "memory_ms": 0.0,
+            "gpu_activity_ms": 631.873358,
+            "active_ms": 631.873358
+          },
+          "phases": {
+            "forward": {
+              "kernel_ms": 24.002439,
+              "memory_ms": 0.966301,
+              "gpu_activity_ms": 24.96874,
+              "active_ms": 24.777798
+            },
+            "backward": {
+              "kernel_ms": 27.752897,
+              "memory_ms": 0.097054,
+              "gpu_activity_ms": 27.849951,
+              "active_ms": 25.447148
+            },
+            "optimizer": {
+              "kernel_ms": 2.530136,
+              "memory_ms": 0.007456,
+              "gpu_activity_ms": 2.537592,
+              "active_ms": 2.537592
+            }
+          },
+          "unknown_activity_count": 34,
+          "unknown_kernel_count": 25,
+          "unclassified_compute_count": 0,
+          "qualified": true
+        }
+      ]
+    }
+  ],
+  "formal_accuracy": false
+}

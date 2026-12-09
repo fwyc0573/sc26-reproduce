@@ -1,0 +1,215 @@
+{
+  "case": "tensor_parallel",
+  "uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+  "reference_sha256": "0e42db87cb20682f0725ec721432f93de4ad3aab8d119cc96ce597429910f94e",
+  "candidate_sha256": "df0f1977c6250a6995f8e47c1a461e3b4d6713449e68a18e1ee0ca7cfdac98c9",
+  "repetitions": [
+    {
+      "repetition": 0,
+      "profile_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "compute_report_sha256": "232b564a66b80269ce522147209f5371e38e8ff21ae68585d6fe5e3fff0991c6",
+      "rank_medians_ms": [
+        {
+          "rank": 0,
+          "total": 53.007236500000005,
+          "forward": 24.381004500000003,
+          "backward": 25.982924500000003,
+          "optimizer": 2.5437380000000003
+        },
+        {
+          "rank": 1,
+          "total": 51.670235000000005,
+          "forward": 24.0183295,
+          "backward": 25.146617499999998,
+          "optimizer": 2.5348235
+        },
+        {
+          "rank": 2,
+          "total": 60.346787,
+          "forward": 27.7726815,
+          "backward": 29.9927865,
+          "optimizer": 2.5893685
+        },
+        {
+          "rank": 3,
+          "total": 51.1016885,
+          "forward": 23.5710485,
+          "backward": 25.0362435,
+          "optimizer": 2.534604
+        },
+        {
+          "rank": 4,
+          "total": 51.540489,
+          "forward": 24.333744,
+          "backward": 24.6331215,
+          "optimizer": 2.548217
+        },
+        {
+          "rank": 5,
+          "total": 50.7339085,
+          "forward": 23.9420755,
+          "backward": 24.2091535,
+          "optimizer": 2.542562
+        },
+        {
+          "rank": 6,
+          "total": 52.014736,
+          "forward": 24.419325,
+          "backward": 24.982851,
+          "optimizer": 2.5427289999999996
+        },
+        {
+          "rank": 7,
+          "total": 51.680812,
+          "forward": 24.3933025,
+          "backward": 24.754683,
+          "optimizer": 2.541314
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "profile_sha256": "edaa3d634191a1058d3d95f7064fd94ef8d83d212cebd8b5dd5474cdf55a598b",
+      "compute_report_sha256": "72a0c2412b086de60d3d68bf83cba24349f7f1d9dc56722d58f8f72d31e9c862",
+      "rank_medians_ms": [
+        {
+          "rank": 0,
+          "total": 53.0524725,
+          "forward": 24.3719355,
+          "backward": 26.2290225,
+          "optimizer": 2.5419910000000003
+        },
+        {
+          "rank": 1,
+          "total": 51.501471,
+          "forward": 23.971228,
+          "backward": 24.976128,
+          "optimizer": 2.5367095
+        },
+        {
+          "rank": 2,
+          "total": 59.530642,
+          "forward": 27.6333435,
+          "backward": 29.0478655,
+          "optimizer": 2.595961
+        },
+        {
+          "rank": 3,
+          "total": 51.181779500000005,
+          "forward": 23.8379005,
+          "backward": 24.913717,
+          "optimizer": 2.5432785
+        },
+        {
+          "rank": 4,
+          "total": 51.31398299999999,
+          "forward": 24.194454999999998,
+          "backward": 24.677829000000003,
+          "optimizer": 2.5434695
+        },
+        {
+          "rank": 5,
+          "total": 50.3442535,
+          "forward": 23.912821,
+          "backward": 23.94178,
+          "optimizer": 2.5426515
+        },
+        {
+          "rank": 6,
+          "total": 51.7443155,
+          "forward": 24.3880875,
+          "backward": 24.7446815,
+          "optimizer": 2.540946
+        },
+        {
+          "rank": 7,
+          "total": 51.221546000000004,
+          "forward": 24.089447,
+          "backward": 24.450316,
+          "optimizer": 2.5409794999999997
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "profile_sha256": "2ff44d31b79265762bc93ec56753c46ad15db6eccf862dc4d6331077d0aacdf4",
+      "compute_report_sha256": "51bfbfb9ca2b3a90251eebb409de6943533b4eb36d1f7aa27117f60b76d485ca",
+      "rank_medians_ms": [
+        {
+          "rank": 0,
+          "total": 52.229654499999995,
+          "forward": 24.298854499999997,
+          "backward": 25.3131,
+          "optimizer": 2.542539
+        },
+        {
+          "rank": 1,
+          "total": 52.382323,
+          "forward": 24.124966,
+          "backward": 25.814091,
+          "optimizer": 2.538246
+        },
+        {
+          "rank": 2,
+          "total": 58.1609095,
+          "forward": 27.509822999999997,
+          "backward": 28.02811,
+          "optimizer": 2.592918
+        },
+        {
+          "rank": 3,
+          "total": 52.8242405,
+          "forward": 23.9031075,
+          "backward": 26.259030000000003,
+          "optimizer": 2.539358
+        },
+        {
+          "rank": 4,
+          "total": 51.451026,
+          "forward": 24.299563499999998,
+          "backward": 24.493785000000003,
+          "optimizer": 2.547414
+        },
+        {
+          "rank": 5,
+          "total": 51.197804000000005,
+          "forward": 24.021333,
+          "backward": 24.626842500000002,
+          "optimizer": 2.5426325
+        },
+        {
+          "rank": 6,
+          "total": 51.5649095,
+          "forward": 24.3608595,
+          "backward": 24.668002,
+          "optimizer": 2.5420274999999997
+        },
+        {
+          "rank": 7,
+          "total": 52.0256135,
+          "forward": 24.4300505,
+          "backward": 25.0933085,
+          "optimizer": 2.5435995
+        }
+      ]
+    }
+  ],
+  "complete_profile_ranges": 360,
+  "distinct_measured_rank_samples": 240,
+  "independently_recomputed_medians": 96,
+  "phase_names": [
+    "total",
+    "forward",
+    "backward",
+    "optimizer"
+  ],
+  "out_of_command_activity_totals": {
+    "kernel": 10440,
+    "memcpy": 3120
+  },
+  "unclassified_compute": 0,
+  "orphan_correlations": 0,
+  "actual_native_compute_qualified": true,
+  "fake_qualified": false,
+  "simulator_accuracy_assessed": false
+}

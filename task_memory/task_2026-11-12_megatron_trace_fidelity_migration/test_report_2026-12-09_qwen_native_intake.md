@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all three TP native compute measurements. |
 | 2026-12-09 | Bound the original Expert four-mode owner and reader before profile intake. |
 | 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Recorded the compute milestone review outcome and exact-UID TP placement recheck. |
@@ -100,3 +101,15 @@ Independent review, completed Expert compute milestone: `timeout 300s /home/brai
 **Expert strict rank 1 — PASS.** [Independent original release](phase_m_allocation_measurement_expert_replicas_20261208archstrict_rank1_strict_verified.json) bound UID `cb4140f9-bc13-4d64-b021-0b5f5f877163`, H800 on `gpu-h800-0406`, exit 0, zero restarts. The production verifier checked original log, business and audit, 15 exact state steps, 720 MoE layer/microbatches, 5,040 parallel boundaries and 120 pipeline receives. Container 322 s; worker 321.249 s; four terminal files, 24,163,479 bytes. Exact original command: `bash "$Q/expert-release/env.bash" "$Q/expert-strict-rank1/verify.py"` (already completed, writes an exclusive original). Strict is independent of the four-mode diagnostic and does not measure compute error.
 
 Expert four-mode rank 1/rep0 has one original owner, `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb`. At 05:06:18 UTC the watcher saw Pending, no replica and zero output bytes. The [pre-output check](phase_m_qwen_expert_replicas_20261209_rank1_fake_start.json) binds the previous commit `b66283d` (18 groups, 62 kernels and 17 copies per measured ordinal) and the CPU reader before intake. Only its verified `nvtx` and `on_nvtx` originals may be tested, retaining every discrepancy. Source archive: [phase_m_qwen_expert_replicas_20261209_rank1_fake_start_readers.tar.gz](phase_m_qwen_expert_replicas_20261209_rank1_fake_start_readers.tar.gz). `PYTHONPATH="$C/tests/integration/megatron_fidelity" $PY -B "$Q/expert-fake-rank1/profile-comparison.py" plan` returned the original canonical plan and historical source refusal. The prospective check contains no profile observation.
+
+**TP native compute — original profiles verified.** All three original TP profiles for `00c142c3-2a05-495f-877d-a90fdebfde47` passed the native compute reader. Its 240 distinct rank/step samples and all 96 total/forward/backward/optimizer medians agree with the independent reader. No corresponding fake dataset or simulated step accuracy is established. For each repetition the ranges below are the minimum and maximum across eight independently recomputed rank medians, in milliseconds of GPU activity, over measured ordinals 5–14. They are descriptive rank ranges; no predicted/actual error can be calculated here.
+
+| Repetition | Total | Forward | Backward | Optimizer |
+| --- | --- | --- | --- | --- |
+| 0 | 50.734–60.347 | 23.571–27.773 | 24.209–29.993 | 2.535–2.589 |
+| 1 | 50.344–59.531 | 23.838–27.633 | 23.942–29.048 | 2.537–2.596 |
+| 2 | 51.198–58.161 | 23.903–27.510 | 24.494–28.028 | 2.538–2.593 |
+
+`V=$Q/tp-release/nvtx`, `R` is this task directory. Production command under project Python 3.12.13: `PYTHONPATH="$C/tests/integration/megatron_fidelity" $PY -B "$V/native-compute.py"`; verification: `$PY -B "$V/check-compute-release.py" "$R"`. The original profiles were exported once. The production reader streamed one process at a time with `systemd-run --user --scope -p MemoryMax=30G timeout 60s`. The independent checker bound three original profile digests, all 360 explicit ranges, 240 measured samples, 10,440 kernels and 3,120 memcpy outside command ranges; unclassified compute and orphan correlations were zero. Expected/observed: 240/240 samples, 96/96 medians; PASS for native timing only. [Summary](phase_m_qwen_tensor_parallel_20261209_compute_summary.json), [rep 0](phase_m_qwen_tensor_parallel_20261209_compute_rep0.json), [rep 1](phase_m_qwen_tensor_parallel_20261209_compute_rep1.json), [rep 2](phase_m_qwen_tensor_parallel_20261209_compute_rep2.json), [exact readers](phase_m_qwen_tensor_parallel_20261209_compute_readers.tar.gz).
+
+Expert four-mode owner `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb` was Pending at 05:10:27 UTC. Follow only that owner through its 14 original artifacts and compare the two profiles to the committed 18-group predictions. Dense peers, formal timing and Ticket 10 replacements remain closed. Earlier, at 13:08:10 HKT, the [exact-UID scheduler event](phase_m_qwen_expert_replicas_20261209_rank1_queue_events.json) reported `QueueWaiting`: the codesign queue had zero H800 quota available for this one-GPU request.

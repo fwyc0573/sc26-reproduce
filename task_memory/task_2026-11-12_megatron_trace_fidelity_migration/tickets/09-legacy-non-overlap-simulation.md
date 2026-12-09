@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Verified all three TP native compute measurements. |
 | 2026-12-09 | Delivered the isolated Dense reader patch and source-bound CPU plan. |
 | 2026-12-09 | TP six-window release, Q6 and prospective activity counts |
 | 2026-12-09 | Verified all 240 Expert native compute samples and checked separate fake plan admission. |
@@ -138,3 +139,5 @@ All three Expert NVTX repetitions passed native GPU compute attribution: 240/240
 TP original released: six windows and all 18 prospective profile groups passed. Expert strict rank 1 passed 15 exact steps. Dense rank 0 failed post-child validation after `on` returned 0; `on_nvtx` was not run. Dense peers and formal repetitions remain closed. No simulator comparison follows. See [Qwen intake](../test_report_2026-12-09_qwen_native_intake.md) and [Dense failure](../test_report_2026-12-09_dense_fit_publication.md).
 
 09 Dense: the [CPU verification](../phase_m_dense_20261209_fit_reader_verification.json) checks the original `on` data on `6a8d7c4`; the new plan is only proposed. Its two-mode, single-rank fit has no budget or GPU owner. The original seven-file release and peer admission remain closed.
+
+All three original TP profiles for `00c142c3-2a05-495f-877d-a90fdebfde47` passed the native compute reader. Its 240 distinct rank/step samples and all 96 total/forward/backward/optimizer medians agree with the independent reader. No corresponding fake dataset or simulated step accuracy is established. [Per-rank medians](../phase_m_qwen_tensor_parallel_20261209_compute_summary.json). Expert four-mode owner `exp-1209-130207-925968` / `ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb` was Pending at 05:10:27 UTC. Follow only that owner through its 14 original artifacts and compare the two profiles to the committed 18-group predictions. Dense peers, formal timing and Ticket 10 replacements remain closed.
