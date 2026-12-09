@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 4. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 4. |
 | 2026-12-10 | Verified two FC2 branches inside one CPU backward and one shared trace fixture. |
 | 2026-12-10 | Deferred the EP318 single-target GPU proposal after scope review. |
@@ -11340,3 +11341,5 @@ Ticket 10 — Kept the single-target eight-H800 EP318 proposal unregistered. Two
 CPU checks passed for a shared backward: 318/319 and 321/322, two real Gloo exchanges using the retained native operands, 55 DDP registrations and one reduction. Both TE gradient stores were active together; four immediate/deferred and grouped/split combinations produced 16 correct fixture gradients per layer. Native operand comparisons cover 16 layer-five slots and the two selected layer-four slots. One PID and SQLite window with a common DDP recording counted it once. Removing only the earlier layer’s wait left that layer unknown, while the other stayed observed. Neither result is H800 timing. [Evidence](phase_m_expert_overlap_20261210_dual_window_cpu.json).
 
 Ticket 10 — Rank 4: `exp-1210-072138-555926` / `6e1fe349-c550-4daa-8ca3-a68788acafd5`, `gpu-h800-0235`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank4_strict_admission.json).
+
+Ticket 10 — Rank 4: `exp-1210-072138-555926` / `6e1fe349-c550-4daa-8ca3-a68788acafd5`, `gpu-h800-0235`, 323 s, 4 files / 24,261,369 B. 15/15 steps and all 16 compared fields passed, 720 MoE records, 5,040 parallel boundaries and 120 pipeline receives. [Terminal and fourth original](phase_m_expert_overlap_20261210_rank4_strict_cloud.json).
