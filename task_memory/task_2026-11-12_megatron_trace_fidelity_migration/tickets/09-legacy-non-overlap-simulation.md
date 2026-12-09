@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Checked the first repaired TP native profile across eight ranks; no replay accuracy verdict. |
 | 2026-12-09 | Recorded 24 original TP off reports and four conditional rank-one preparations. |
 | 2026-12-09 | Bound TP native attempt 0 to its running UID and verified the first 8-rank window against the D1 source. |
 | 2026-12-09 | Bound native identity to the executed checkout and retained independent historical qualification pins. |
@@ -242,3 +243,5 @@ Ticket 09: both new six-window native plans pass capture identity on CPU; both r
 TP `exp-1209-230225-064293` / `ee883123-8c0e-4be8-89a5-9fec04a71443`: 0+8/8, `i-fengyicheng`, codesign/H800, `gpu-h800-0320`, container Running at 23:03:07 HKT. The first unprofiled window returned all eight original rank reports, 120 rank-steps / 80 measured, median of the ten distributed step maxima 839.610 ms. All eight report digests and current runtime capture pins match. This is window 1 of 6, not native release. Expert is conditional on successful TP original verification and source-bound reference consumption, then another locked 0+8/8. Both rank-one strict units and both rep0 units remain unregistered. D1 is at 2/2; no spent attempt may be replaced. [First window](../phase_m_qwen_tensor_parallel_20261209_d1prefix_first_native_window.json); [per-command CPU forecast](../phase_m_qwen_20261209_d1prefix_rank1_predictions.json).
 
 D1 status 23:26 HKT: All three TP off windows: 24 original rank reports, 360 total / 240 measured rank-steps; medians of corresponding eight-rank maxima 839.609727, 807.611587 and 887.010043 ms. At 23:26 HKT the original owner remained Running with four closed commands including rep0 NVTX (1,884,156,731 bytes). Both fresh native references and locked admission must precede rank-one strict. Rep0 additionally needs that same case’s verified 15-step strict release. Four SDK preparations refused 8+1/8; zero rank-one registrations or submissions at this checkpoint. Source repair limit remains 2/2; numerical gates remain open. [Off reference inputs](../phase_m_qwen_tensor_parallel_20261209_d1prefix_three_off_windows.json); [four conditional plans](../phase_m_qwen_20261209_d1prefix_rank1_readiness.json).
+
+23:36 HKT, TP D1 native repetition 0: [original profile measurement](../phase_m_qwen_tensor_parallel_20261209_d1prefix_first_profile.json) retained all 8 × 10 measured ordinals and all 32 compute medians. Every measured rank/step matched the 18 groups. Five native windows closed; the running owner has not yet released a reference. Native activity alone does not measure replay error or simulated iteration time. Ticket 09 remains in progress.

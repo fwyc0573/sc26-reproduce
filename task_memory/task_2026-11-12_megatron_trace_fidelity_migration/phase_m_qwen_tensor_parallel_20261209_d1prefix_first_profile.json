@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-09T15:36:53.135219+00:00",
+  "job": "exp-1209-230225-064293",
+  "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+  "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+  "capture_source_sha256": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+  "latest_status": {
+    "at": "2026-12-09T15:36:52.303803+00:00",
+    "phase": "Running",
+    "storage": {
+      "total": 4053630679,
+      "files": 152,
+      "absent": false
+    }
+  },
+  "closed_commands": [
+    {
+      "tag": "repetition0_off",
+      "finished_at": "2026-12-09T15:05:09.428151+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition1_off",
+      "finished_at": "2026-12-09T15:07:07.139760+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition2_off",
+      "finished_at": "2026-12-09T15:09:01.479524+00:00",
+      "profile_bytes": null
+    },
+    {
+      "tag": "repetition0_nvtx",
+      "finished_at": "2026-12-09T15:20:30.679350+00:00",
+      "profile_bytes": 1884156731
+    },
+    {
+      "tag": "repetition1_nvtx",
+      "finished_at": "2026-12-09T15:32:14.833450+00:00",
+      "profile_bytes": 1888713726
+    }
+  ],
+  "export": {
+    "case": "tensor_parallel",
+    "marker": "20261209d1prefix1native",
+    "plan": "5a669b227937579ba4aa6503d19e6324e0e2bf4dd21bce1ec2fcf916e9f0d89a",
+    "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+    "node": "gpu-h800-0320.host.platform.shaipower.com",
+    "tag": "repetition0_nvtx",
+    "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261209d1prefix1native/repetition0_nvtx.nsys-rep",
+    "profile_bytes": 1884156731,
+    "sha256": "5877ba2b29492dcf482e461e31f6bbe6e15e971e7dea644166c6a30488d3563b",
+    "database": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-tp/nvtx/repetition0_nvtx.sqlite",
+    "sqlite_bytes": 5050216448,
+    "exporter": "NVIDIA Nsight Systems version 2025.5.2.266-255236693005v0",
+    "finished_at": "2026-12-09T15:20:30.679350+00:00",
+    "at": "2026-12-09T15:32:26.388333+00:00",
+    "terminal_digest_compared": false
+  },
+  "device_rows": {
+    "CUPTI_ACTIVITY_KIND_KERNEL": 8851730,
+    "CUPTI_ACTIVITY_KIND_MEMCPY": 959790,
+    "CUPTI_ACTIVITY_KIND_MEMSET": 94624
+  },
+  "activity_rows_outside_training_processes": {
+    "CUPTI_ACTIVITY_KIND_KERNEL": {},
+    "CUPTI_ACTIVITY_KIND_MEMCPY": {},
+    "CUPTI_ACTIVITY_KIND_MEMSET": {}
+  },
+  "step_ranges": 120,
+  "measured_rank_samples": 80,
+  "source_policy_sha256": "df0f1977c6250a6995f8e47c1a461e3b4d6713449e68a18e1ee0ca7cfdac98c9",
+  "source_pins": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-replay-prefix/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_utils.py": "d1aff14179353c469d891aa367ca7dc8ff756add1999eb9b5e897a19ca234295",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33"
+  },
+  "unmatched_samples": [],
+  "orphan_correlations": 0,
+  "assigned_outside_command_activities": 4520,
+  "out_of_command_counts": {
+    "kernel": 3480,
+    "memcpy": 1040
+  },
+  "rank_medians_ms": [
+    {
+      "rank": 0,
+      "total": 52.0271435,
+      "forward": 24.2539385,
+      "backward": 25.2218085,
+      "optimizer": 2.536873
+    },
+    {
+      "rank": 1,
+      "total": 53.767885,
+      "forward": 24.425939,
+      "backward": 26.759831499999997,
+      "optimizer": 2.5333005
+    },
+    {
+      "rank": 2,
+      "total": 52.407333,
+      "forward": 24.181948499999997,
+      "backward": 25.5848695,
+      "optimizer": 2.535857
+    },
+    {
+      "rank": 3,
+      "total": 51.4151905,
+      "forward": 23.895277,
+      "backward": 24.932665999999998,
+      "optimizer": 2.537658
+    },
+    {
+      "rank": 4,
+      "total": 51.597334000000004,
+      "forward": 24.374263499999998,
+      "backward": 24.739127,
+      "optimizer": 2.546074
+    },
+    {
+      "rank": 5,
+      "total": 51.364128,
+      "forward": 24.206508499999998,
+      "backward": 24.6616805,
+      "optimizer": 2.5408774999999997
+    },
+    {
+      "rank": 6,
+      "total": 52.435354000000004,
+      "forward": 24.594512,
+      "backward": 25.30398,
+      "optimizer": 2.5409445
+    },
+    {
+      "rank": 7,
+      "total": 51.2945785,
+      "forward": 24.1869255,
+      "backward": 24.603955,
+      "optimizer": 2.5362095
+    }
+  ],
+  "source_archive": "phase_m_qwen_20261209_d1prefix_profile_readers.tar.gz",
+  "source_archive_sha256": "51c6296044c87d00aaa5220770b46a6a1e21d956643f4edde8690dc8a6a27164",
+  "historical_compute_regression": [
+    {
+      "case": "expert_replicas",
+      "stage": "historical",
+      "mode": "nvtx",
+      "old_fake_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "old_native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "reproduced_original_comparisons": 44,
+      "activity_matched_steps": 10,
+      "measured_ordinals": 10,
+      "new_hardware": false
+    },
+    {
+      "case": "expert_replicas",
+      "stage": "historical",
+      "mode": "on_nvtx",
+      "old_fake_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "old_native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+      "reproduced_original_comparisons": 44,
+      "activity_matched_steps": 10,
+      "measured_ordinals": 10,
+      "new_hardware": false
+    },
+    {
+      "case": "tensor_parallel",
+      "stage": "historical",
+      "mode": "nvtx",
+      "old_fake_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "old_native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "reproduced_original_comparisons": 44,
+      "activity_matched_steps": 10,
+      "measured_ordinals": 10,
+      "new_hardware": false
+    },
+    {
+      "case": "tensor_parallel",
+      "stage": "historical",
+      "mode": "on_nvtx",
+      "old_fake_uid": "dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05",
+      "old_native_uid": "00c142c3-2a05-495f-877d-a90fdebfde47",
+      "reproduced_original_comparisons": 44,
+      "activity_matched_steps": 10,
+      "measured_ordinals": 10,
+      "new_hardware": false
+    }
+  ],
+  "full_native_release": false,
+  "current_replay_observed": false,
+  "formal_accuracy": false
+}
