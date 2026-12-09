@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
 | 2026-12-09 | Checked the explicit blocking CUDA API hypothesis on six original Qwen profiles. |
 | 2026-12-09 | Registered the single tensor_parallel rank-four strict replay with exclusive node admission. |
@@ -260,3 +261,11 @@ In Expert rank 1, repetition 0, steps 5, 7 and 13, disjoint intervals containing
 | 5 | 6.192665 | 5.369211 | 86.703% |
 | 7 | 4.574763 | 4.035243 | 88.207% |
 | 13 | 5.680774 | 4.698202 | 82.704% |
+
+Expert rank 1 rep0, steps 5, 7 and 13: all 24 logical backward commands had identical ordered `nvjet_` kernel names, launch dimensions and autograd node labels. All 5,748 eligible adjacent cross-stream pairs were in `_GroupedLinearBackward`. Native and on_nvtx had 3,257 and 0 overlapping pairs, respectively. On each ordinal the mean spacing between consecutive host launch entries was slightly longer on native. The mean time from the first launch entry to that kernel starting on the GPU was 2.149 / 21.189 / 6.044 ms on native, versus 0.0063 / 0.0064 / 0.0061 ms on replay. Thus slower average replay host submission does not explain the difference for this matched population. The reason the native GPU started those kernels later, and whether it was waiting on a peer, remain unverified. [Matched launches and signed time decomposition](phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch.json). Commands: `bash "$Q/expert-overlap-names/read-autograd.bash"`, then `python3 -B "$Q/expert-overlap-names/compare-autograd.py" "$Q/expert-overlap-names"`. Each original reader used Python 3.12.13 under `systemd-run --user --scope -p MemoryMax=30G timeout 60s`. The initial assumption that the parent command and CUDA launches ran on the same host thread failed; NVTX showed the distinct autograd thread. The corrected join requires the same command UID and innermost autograd node on the actual launch thread. PASS: 24/24 sequences and the signed nanosecond identity for every pair. For the means below both quantities are in µs.
+
+| Ordinal | Pairs | GPU overlap native / replay | Native host spacing / launch-to-start | Replay host spacing / launch-to-start |
+| --- | ---: | ---: | ---: | ---: |
+| 5 | 2066 | 1251 / 0 | 20.63 / 2149.34 | 20.43 / 6.32 |
+| 7 | 1886 | 932 / 0 | 21.82 / 21189.43 | 19.43 / 6.40 |
+| 13 | 1796 | 1074 / 0 | 22.41 / 6043.71 | 18.87 / 6.08 |

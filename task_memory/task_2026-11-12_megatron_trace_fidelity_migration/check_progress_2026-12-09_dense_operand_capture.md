@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
 | 2026-12-09 | tensor_parallel rank 4 strict 单次预算锁内通过；仍须核实实际原件。 |
 | 2026-12-09 | Resolved the TP rank-one backward time differences into per-operation activity sums and unions. |
@@ -95,6 +96,6 @@
 
 ## 4. 最值得关注的 3 点
 
-1. Expert 单 rank 的两份 profile 均有 10/10 个步匹配 18 组计数；三个反向超差步均观测到 native 五条 stream 有时间重叠，两种回放也用五条 stream，但没有重叠。逐调用核对表明大多数回放跨流相邻 kernel 的后一个启动调用到达时，前一个已结束；少数调用提前返回后仍无重叠，不能据此确定原因。三个步的 native 重叠中，82.704%–88.207% 只包含名称以 `nvjet_` 开头的 kernel。
+1. Expert 单 rank 的两份 profile 均有 10/10 个步匹配 18 组计数；三个反向超差步均观测到 native 五条 stream 有时间重叠，两种回放也用五条 stream，但没有重叠。逐调用核对表明大多数回放跨流相邻 kernel 的后一个启动调用到达时，前一个已结束；少数调用提前返回后仍无重叠，不能据此确定原因。三个步中，5,748 对可以按逻辑命令和签名顺序配对的跨流 kernel 都在 `_GroupedLinearBackward`。native 有 3,257 对重叠，回放为零；三个步均未发现回放平均提交间隔更长。下一项是核对 native 设备开始之前的实际依赖，不以延迟本身推断 peer wait。
 2. Dense `on` 三份原件与摘要一致；`on_nvtx` 只有日志。原监控器按规则发起停止，平台与 replica 均 Stopped。
 3. 没有正式的 5% 计算、10% 模拟步时、Ticket 09/10、MG 或 Phase C 通过结论。

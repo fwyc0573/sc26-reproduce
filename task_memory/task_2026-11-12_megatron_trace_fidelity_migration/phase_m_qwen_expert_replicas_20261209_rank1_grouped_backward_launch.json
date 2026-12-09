@@ -1,0 +1,325 @@
+{
+  "hypothesis": "For Expert rank 1, repetition 0, ordinals 5, 7 and 13, compare native with on_nvtx. Predict that earlier enqueueing relative to the previous kernel's GPU end can be localized to matching sequences of nvjet_ compute kernels in the same logical backward commands. Do not pair unequal ordered name/grid/block sequences. Select only pairs adjacent in both traces with launches on different CUDA streams in each. Partition the signed native-minus-replay margin (previous GPU end minus next host launch entry) into previous launch-to-GPU-start delay, kernel execution duration and inverse host launch-entry spacing. Preserve signs and require exact integer equality for every pair. No timing repair follows without causal evidence.",
+  "native_uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "replay_uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+  "native_profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+  "replay_profile_sha256": "ecbdccda2b75bae5b8c86ae6c22eb948891f9b31b089cf060227c3c0dc969e9b",
+  "inputs_sha256": {
+    "native": "51bff43cb46b909fff2511d7fcd49c2aa61d98e38f00428e2d89de2bf95105d9",
+    "on_nvtx": "9efda766ef9423fea1cf778dd8adc394c2f95ceb2169ecc71ddf72b4a8c2877b"
+  },
+  "samples": {
+    "13": {
+      "matching_command_sequences": 8,
+      "different_sequences": [],
+      "commands": [
+        {
+          "key": "13|0|cooldown|71",
+          "nvjet_kernel_count": 264,
+          "eligible_pairs": 208
+        },
+        {
+          "key": "13|0|steady|64",
+          "nvjet_kernel_count": 280,
+          "eligible_pairs": 218
+        },
+        {
+          "key": "13|0|steady|65",
+          "nvjet_kernel_count": 274,
+          "eligible_pairs": 220
+        },
+        {
+          "key": "13|0|steady|66",
+          "nvjet_kernel_count": 304,
+          "eligible_pairs": 244
+        },
+        {
+          "key": "13|0|steady|67",
+          "nvjet_kernel_count": 308,
+          "eligible_pairs": 248
+        },
+        {
+          "key": "13|0|steady|68",
+          "nvjet_kernel_count": 248,
+          "eligible_pairs": 188
+        },
+        {
+          "key": "13|0|steady|69",
+          "nvjet_kernel_count": 306,
+          "eligible_pairs": 244
+        },
+        {
+          "key": "13|0|steady|70",
+          "nvjet_kernel_count": 288,
+          "eligible_pairs": 226
+        }
+      ],
+      "pair_count": 1796,
+      "measures": {
+        "previous_launch_to_gpu_start": {
+          "native_sum_ns": 10854499229,
+          "replay_sum_ns": 10922296,
+          "native_mean_ns": 6043707.811247216,
+          "replay_mean_ns": 6081.456570155902,
+          "native_minus_replay_sum_ns": 10843576933,
+          "native_median_ns": 2557742.0,
+          "replay_median_ns": 5669.5
+        },
+        "previous_kernel_duration": {
+          "native_sum_ns": 11460895,
+          "replay_sum_ns": 8526219,
+          "native_mean_ns": 6381.344654788419,
+          "replay_mean_ns": 4747.337973273942,
+          "native_minus_replay_sum_ns": 2934676,
+          "native_median_ns": 5888.0,
+          "replay_median_ns": 4544.0
+        },
+        "host_launch_entry_spacing": {
+          "native_sum_ns": 40249949,
+          "replay_sum_ns": 33894914,
+          "native_mean_ns": 22410.88474387528,
+          "replay_mean_ns": 18872.44654788419,
+          "native_minus_replay_sum_ns": 6355035,
+          "native_median_ns": 14153.5,
+          "replay_median_ns": 11970.5
+        },
+        "previous_gpu_end_minus_next_launch_entry": {
+          "native_sum_ns": 10825710175,
+          "replay_sum_ns": -14446399,
+          "native_mean_ns": 6027678.271158129,
+          "replay_mean_ns": -8043.652004454343,
+          "native_minus_replay_sum_ns": 10840156574,
+          "native_median_ns": 2536196.5,
+          "replay_median_ns": -1700.0
+        }
+      },
+      "positive_margin_pairs": {
+        "native": 1168,
+        "on_nvtx": 198
+      },
+      "actual_gpu_overlap_pairs": {
+        "native": 1074,
+        "on_nvtx": 0
+      }
+    },
+    "5": {
+      "matching_command_sequences": 8,
+      "different_sequences": [],
+      "commands": [
+        {
+          "key": "5|0|cooldown|7",
+          "nvjet_kernel_count": 326,
+          "eligible_pairs": 272
+        },
+        {
+          "key": "5|0|steady|0",
+          "nvjet_kernel_count": 340,
+          "eligible_pairs": 278
+        },
+        {
+          "key": "5|0|steady|1",
+          "nvjet_kernel_count": 326,
+          "eligible_pairs": 268
+        },
+        {
+          "key": "5|0|steady|2",
+          "nvjet_kernel_count": 316,
+          "eligible_pairs": 252
+        },
+        {
+          "key": "5|0|steady|3",
+          "nvjet_kernel_count": 324,
+          "eligible_pairs": 268
+        },
+        {
+          "key": "5|0|steady|4",
+          "nvjet_kernel_count": 258,
+          "eligible_pairs": 202
+        },
+        {
+          "key": "5|0|steady|5",
+          "nvjet_kernel_count": 326,
+          "eligible_pairs": 264
+        },
+        {
+          "key": "5|0|steady|6",
+          "nvjet_kernel_count": 316,
+          "eligible_pairs": 262
+        }
+      ],
+      "pair_count": 2066,
+      "measures": {
+        "previous_launch_to_gpu_start": {
+          "native_sum_ns": 4440546223,
+          "replay_sum_ns": 13048235,
+          "native_mean_ns": 2149344.7352371733,
+          "replay_mean_ns": 6315.699419167473,
+          "native_minus_replay_sum_ns": 4427497988,
+          "native_median_ns": 1007270.5,
+          "replay_median_ns": 5797.0
+        },
+        "previous_kernel_duration": {
+          "native_sum_ns": 13115947,
+          "replay_sum_ns": 9778523,
+          "native_mean_ns": 6348.4738625363025,
+          "replay_mean_ns": 4733.0701839303,
+          "native_minus_replay_sum_ns": 3337424,
+          "native_median_ns": 5920.0,
+          "replay_median_ns": 4512.0
+        },
+        "host_launch_entry_spacing": {
+          "native_sum_ns": 42625912,
+          "replay_sum_ns": 42198776,
+          "native_mean_ns": 20632.096805421104,
+          "replay_mean_ns": 20425.351403678607,
+          "native_minus_replay_sum_ns": 427136,
+          "native_median_ns": 13770.5,
+          "replay_median_ns": 12552.5
+        },
+        "previous_gpu_end_minus_next_launch_entry": {
+          "native_sum_ns": 4411036258,
+          "replay_sum_ns": -19372018,
+          "native_mean_ns": 2135061.1122942884,
+          "replay_mean_ns": -9376.581800580832,
+          "native_minus_replay_sum_ns": 4430408276,
+          "native_median_ns": 999130.5,
+          "replay_median_ns": -1869.0
+        }
+      },
+      "positive_margin_pairs": {
+        "native": 1386,
+        "on_nvtx": 212
+      },
+      "actual_gpu_overlap_pairs": {
+        "native": 1251,
+        "on_nvtx": 0
+      }
+    },
+    "7": {
+      "matching_command_sequences": 8,
+      "different_sequences": [],
+      "commands": [
+        {
+          "key": "7|0|cooldown|23",
+          "nvjet_kernel_count": 274,
+          "eligible_pairs": 208
+        },
+        {
+          "key": "7|0|steady|16",
+          "nvjet_kernel_count": 318,
+          "eligible_pairs": 264
+        },
+        {
+          "key": "7|0|steady|17",
+          "nvjet_kernel_count": 310,
+          "eligible_pairs": 248
+        },
+        {
+          "key": "7|0|steady|18",
+          "nvjet_kernel_count": 312,
+          "eligible_pairs": 256
+        },
+        {
+          "key": "7|0|steady|19",
+          "nvjet_kernel_count": 290,
+          "eligible_pairs": 230
+        },
+        {
+          "key": "7|0|steady|20",
+          "nvjet_kernel_count": 270,
+          "eligible_pairs": 212
+        },
+        {
+          "key": "7|0|steady|21",
+          "nvjet_kernel_count": 284,
+          "eligible_pairs": 222
+        },
+        {
+          "key": "7|0|steady|22",
+          "nvjet_kernel_count": 296,
+          "eligible_pairs": 246
+        }
+      ],
+      "pair_count": 1886,
+      "measures": {
+        "previous_launch_to_gpu_start": {
+          "native_sum_ns": 39963266216,
+          "replay_sum_ns": 12063702,
+          "native_mean_ns": 21189430.65535525,
+          "replay_mean_ns": 6396.448568398728,
+          "native_minus_replay_sum_ns": 39951202514,
+          "native_median_ns": 60561.5,
+          "replay_median_ns": 5813.5
+        },
+        "previous_kernel_duration": {
+          "native_sum_ns": 11425572,
+          "replay_sum_ns": 8909502,
+          "native_mean_ns": 6058.09756097561,
+          "replay_mean_ns": 4724.020148462354,
+          "native_minus_replay_sum_ns": 2516070,
+          "native_median_ns": 5599.5,
+          "replay_median_ns": 4544.0
+        },
+        "host_launch_entry_spacing": {
+          "native_sum_ns": 41158366,
+          "replay_sum_ns": 36646508,
+          "native_mean_ns": 21823.099681866384,
+          "replay_mean_ns": 19430.810180275716,
+          "native_minus_replay_sum_ns": 4511858,
+          "native_median_ns": 14989.5,
+          "replay_median_ns": 12747.0
+        },
+        "previous_gpu_end_minus_next_launch_entry": {
+          "native_sum_ns": 39933533422,
+          "replay_sum_ns": -15673304,
+          "native_mean_ns": 21173665.65323436,
+          "replay_mean_ns": -8310.341463414634,
+          "native_minus_replay_sum_ns": 39949206726,
+          "native_median_ns": 51865.5,
+          "replay_median_ns": -1990.0
+        }
+      },
+      "positive_margin_pairs": {
+        "native": 1038,
+        "on_nvtx": 194
+      },
+      "actual_gpu_overlap_pairs": {
+        "native": 932,
+        "on_nvtx": 0
+      }
+    }
+  },
+  "scope": "Arithmetic of matched adjacent CUDA kernel launches, not a causal estimate or a timing correction.",
+  "verified_nodes": {
+    "13": {
+      "autograd_node": "_GroupedLinearBackward",
+      "pair_count": 1796,
+      "native_overlap": 1074,
+      "replay_overlap": 0
+    },
+    "5": {
+      "autograd_node": "_GroupedLinearBackward",
+      "pair_count": 2066,
+      "native_overlap": 1251,
+      "replay_overlap": 0
+    },
+    "7": {
+      "autograd_node": "_GroupedLinearBackward",
+      "pair_count": 1886,
+      "native_overlap": 932,
+      "replay_overlap": 0
+    }
+  },
+  "readers": {
+    "reader": {
+      "path": "phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_reader.py",
+      "sha256": "611c0bd3d5f179a5e6bdd319e3116c6bf9fab7b19d8843340d58970f9f6a41ee"
+    },
+    "compare": {
+      "path": "phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_compare.py",
+      "sha256": "cf571dc5c51252ca8e53c558e637e1dee0a166be62578ff8873dddbfc8084df5"
+    }
+  },
+  "launches_file": "phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_pairs.json.gz",
+  "launches_sha256": "9e7f489a0c26c430f928bea55e706616c451fe4248d0c061b012e609e97c3965"
+}
