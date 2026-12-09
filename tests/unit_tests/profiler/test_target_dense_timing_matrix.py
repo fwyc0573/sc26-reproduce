@@ -2112,3 +2112,30 @@ def test_overlap_allocation_does_not_qualify_missing_residual_evidence(modules, 
         result = explain_case({"unknown_activities": [], "activities": []}, 0, case, kind)
         assert result["qualified"] is False and result["policy_applied"] is False
         assert result["evidence"] == "No accepted case-specific residual policy."
+
+
+def test_native_manifest_keeps_shared_suite_pins_outside_flat_import_walk(modules, tmp_path, monkeypatch):
+    timing = modules.timing
+    integration = tmp_path / 'tests/integration/megatron_fidelity'
+    suite = tmp_path / 'tests/unit_tests/profiler'
+    target = tmp_path / 'upstream'
+    for directory in (integration, suite, target):
+        directory.mkdir(parents=True)
+    monkeypatch.setattr(timing, 'ROOT', tmp_path)
+    monkeypatch.setattr(timing, '__file__', str(integration / 'target_dense_timing_matrix.py'))
+    monkeypatch.setattr(timing, 'TARGET', target)
+    entry, dependency = integration / 'capture.py', integration / 'rank_steps.py'
+    suite_entry, sibling = suite / 'test_activity.py', suite / 'test_native_cmd_activity.py'
+    upstream = target / 'train.py'
+    entry.write_text('import rank_steps\n')
+    suite_entry.write_text('from test_native_cmd_activity import scalar_capture\n')
+    for path in (upstream, dependency, sibling):
+        path.write_text('scalar_capture = 1\n')
+    pins = {str(p): timing.sha256(p) for p in (entry, dependency, suite_entry, sibling, upstream)}
+    checked, drift = timing.require_current_execution_source_closure(pins)
+    assert checked == {str(upstream): True} and drift == {'refrozen': [], 'unobserved': []}
+    with pytest.raises(ValueError, match='complete refreeze.*rank_steps'):
+        timing.require_current_execution_source_closure({k: v for k, v in pins.items() if k != str(dependency)})
+    sibling.write_text('scalar_capture = 2\n')
+    with pytest.raises(ValueError, match='complete refreeze.*test_native_cmd_activity'):
+        timing.require_current_execution_source_closure(pins)

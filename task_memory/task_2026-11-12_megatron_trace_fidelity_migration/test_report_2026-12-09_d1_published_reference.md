@@ -1,0 +1,15 @@
+# D1 native reference consumption
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-09 | Verified both canonical native plans with a separate reader and frozen producer. |
+
+The independent reader from `7812a9a` checks every source digest in the producer and traverses imports from its flat integration modules. The consumer uses the D1 capture check from `2c5547f`, locates the four native files in the specified publication directory, binds their absolute names, source manifest and command list to the released owner and uses the plan’s original operand qualification. Default callers still read the local task directory. Both frozen checkouts retain their original files. Run the independent reader with the frozen producer first on `PYTHONPATH`, as in the earlier native release.
+
+CPU (Python 3.12.13, `/data/ycfeng/envs/megatron-core020-cu130/bin/python`), integration directory `D=tests/integration/megatron_fidelity`, `F=/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-fake-rank2`; `Y` is the `phase-m-d1-replay-prefix` worktree and `U` this checkout. `PYTHONPATH=$Y/$D:$U/$D $PY -B $F/d1-published-reference.py CASE fixture` with `CASE=tensor_parallel` and `expert_replicas`: both accepted the isolated quartet only against its own paths, all 1,841/1,842 source pins and authentic qualification; no missing or changed execution sources. Each rejected the historical real owner, unavailable canonical quartet, relocated slot, substituted historical CMD, and missing reachable submission dependency. Fixture UIDs do not identify a job, and neither fixture contains measured samples. `tensor_parallel running` separately refused the incomplete live publication. Historical documents were not modified.
+
+From this consumer: `TMPDIR=/data/ycfeng/tmp PYTHONDONTWRITEBYTECODE=1 timeout 60s systemd-run --user --scope --quiet -p MemoryMax=30G $PY -B -m pytest -q --noconftest --disable-warnings --basetemp=$F/d1-intake-tests tests/unit_tests/profiler/{test_target_dense_timing_matrix,test_target_native_reference_identity,test_fit_screen_route,test_fit_screen_inputs}.py -k "native_identity or native_reference or actual_entrypoint_closure or closure_refuses or execution_source_closure or native_manifest_keeps_shared or source_collector or pilot_in_formal"` returned **45 passed, 362 deselected**. The baseline producer rejects its shared pytest imports as flat harness modules. The unchanged historical reader validates 1,653 target entries but does not distinguish the two capture checkouts. Reused its regression test: same command with `--basetemp=$F/d1-real-closure-tests tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k native_manifest_keeps_shared` returned **1 passed, 278 deselected**. No live terminal result or numerical gate is asserted by this report.
+
+AGY milestone review, Gemini 4 Carbon Medium, plan mode, 180 s: exit 124, empty stdout, stderr `error: interrupted`. No independent verdict or resubmission. Verification evidence and the original job lifecycle belong to the canonical integration task directory.
