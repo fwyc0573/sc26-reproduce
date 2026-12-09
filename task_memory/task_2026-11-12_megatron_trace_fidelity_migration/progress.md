@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
 | 2026-12-09 | Checked the explicit blocking CUDA API hypothesis on six original Qwen profiles. |
@@ -11179,3 +11180,5 @@ Across both Qwen cases, native and the two rank-one rep0 replays each provided 8
 In Expert rank 1, repetition 0, steps 5, 7 and 13, disjoint intervals containing only kernels with names starting `nvjet_` accounted for 86.703%, 88.207% and 82.704% of native backward overlap (sum of activity durations minus their union). All overlap was within a single backward command at a time. Both replay profiles had zero overlap at these ordinals. These exact names narrow the records to compare; they do not identify which host or device mechanism caused the timing difference. [Exact-name intervals and accounting](phase_m_qwen_expert_replicas_20261209_rank1_backward_overlap_names.json).
 
 Expert rank 1 rep0, steps 5, 7 and 13: all 24 logical backward commands had identical ordered `nvjet_` kernel names, launch dimensions and autograd node labels. All 5,748 eligible adjacent cross-stream pairs were in `_GroupedLinearBackward`. Native and on_nvtx had 3,257 and 0 overlapping pairs, respectively. On each ordinal the mean spacing between consecutive host launch entries was slightly longer on native. The mean time from the first launch entry to that kernel starting on the GPU was 2.149 / 21.189 / 6.044 ms on native, versus 0.0063 / 0.0064 / 0.0061 ms on replay. Thus slower average replay host submission does not explain the difference for this matched population. The reason the native GPU started those kernels later, and whether it was waiting on a peer, remain unverified. [Matched launches and signed time decomposition](phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch.json).
+
+Expert rank 1 rep0: in native steps 5, 7, 13, the union of intervals from a matched host kernel launch to that kernel starting on the GPU measured 139.72 / 335.56 / 241.33 ms. Local NCCL kernels were the only recorded kernels executing for 88.47% / 94.94% / 91.54% of these unions. Weighting by the number of pending matched launches gives 93.19% / 98.33% / 94.69%. Coverage applies to the same rank process and device; copy, memset, unrecorded work and remote peer readiness are not classified. These are observed intervals, not proof of a peer wait or a numerical exception. [Kernel interval accounting](phase_m_qwen_expert_replicas_20261209_rank1_launch_to_start.json).

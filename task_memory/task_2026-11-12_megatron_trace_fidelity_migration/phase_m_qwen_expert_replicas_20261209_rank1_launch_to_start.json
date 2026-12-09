@@ -1,0 +1,99 @@
+{
+  "uid": "ef31152d-9814-42ba-8e96-316a32fcf87d",
+  "profile_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+  "matched_comparison_sha256": "56fdd6ab06f89e2830773a65f32ad4330544268927e87e00751b352b468da120",
+  "hypothesis": "Test whether recorded local NCCL kernels cover a majority of both the union and the pair-weighted native launch-to-start intervals on each selected ordinal. Do not assign peer waits from coexistence.",
+  "samples": {
+    "13": {
+      "pairs": 1796,
+      "unweighted_union_ns": 241329450,
+      "interval_ns": {
+        "no_recorded_kernel": 9559420,
+        "other_only": 10858821,
+        "nccl_only": 220911209
+      },
+      "per_pair_total_ns": {
+        "no_recorded_kernel": 183154002,
+        "other_only": 392710019,
+        "nccl_only": 10278635208
+      },
+      "nccl_kernel_names": {
+        "ncclDevKernel_SendRecv(ncclDevKernelArgsStorage<(unsigned long)4096>)": 256,
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)": 36
+      },
+      "device": 1,
+      "pid": 281623538958336,
+      "scope": "NCCL identifies the recorded demangled kernel name prefix. No trace of remote peer readiness or causal attribution."
+    },
+    "5": {
+      "pairs": 2066,
+      "unweighted_union_ns": 139716965,
+      "interval_ns": {
+        "nccl_only": 123603851,
+        "no_recorded_kernel": 8337449,
+        "other_only": 7775665
+      },
+      "per_pair_total_ns": {
+        "nccl_only": 4138166973,
+        "no_recorded_kernel": 93947157,
+        "other_only": 208432093
+      },
+      "nccl_kernel_names": {
+        "ncclDevKernel_SendRecv(ncclDevKernelArgsStorage<(unsigned long)4096>)": 257,
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)": 36
+      },
+      "device": 1,
+      "pid": 281623538958336,
+      "scope": "NCCL identifies the recorded demangled kernel name prefix. No trace of remote peer readiness or causal attribution."
+    },
+    "7": {
+      "pairs": 1886,
+      "unweighted_union_ns": 335564197,
+      "interval_ns": {
+        "nccl_only": 318592318,
+        "no_recorded_kernel": 9822461,
+        "other_only": 7149418
+      },
+      "per_pair_total_ns": {
+        "nccl_only": 39294111529,
+        "no_recorded_kernel": 214537859,
+        "other_only": 454616828
+      },
+      "nccl_kernel_names": {
+        "ncclDevKernel_SendRecv(ncclDevKernelArgsStorage<(unsigned long)4096>)": 257,
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<(unsigned long)4096>)": 36
+      },
+      "device": 1,
+      "pid": 281623538958336,
+      "scope": "NCCL identifies the recorded demangled kernel name prefix. No trace of remote peer readiness or causal attribution."
+    }
+  },
+  "shares": {
+    "5": {
+      "union_fraction": 0.8846731748002112,
+      "pair_weighted_fraction": 0.9319049425870597
+    },
+    "7": {
+      "union_fraction": 0.9494228551444659,
+      "pair_weighted_fraction": 0.9832557558387934
+    },
+    "13": {
+      "union_fraction": 0.915392667575383,
+      "pair_weighted_fraction": 0.9469469748119321
+    }
+  },
+  "matched_launches": "phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch.json",
+  "matched_launches_sha256": "67f5d9f1e22a13537a38028f443e35218d18137a81458bde26a0a5c693382fbc",
+  "reader": "phase_m_qwen_expert_replicas_20261209_rank1_launch_to_start_reader.py",
+  "reader_sha256": "3582e42964ace0a80921512bb9a4915fc281ea38719409336b57610d26c9634e",
+  "preceding_milestone_review": {
+    "exit": 124,
+    "stdout": "",
+    "stderr": "error: interrupted\n",
+    "prompt": "Independent read-only review of the completed measurement milestone in 6df01f86dcad60ba89e773a9c4f62e0b6f18c3a4, Qwen Expert rank 1, rep0, ordinals 5, 7, 13 only. Inspect /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch.json, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_reader.py, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_compare.py, /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_qwen_expert_replicas_20261209_rank1_grouped_backward_launch_pairs.json.gz, the preceding phase_m_qwen_expert_replicas_20261209_rank1_backward_overlap_names.json, and requirements.md, plan.md, tickets/09-legacy-non-overlap-simulation.md under /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration. Verify logical command and ordered signature alignment, launch-thread/autograd labeling, event timestamps, interval arithmetic, eligibility and aggregation of 5,748 pairs, observed native and replay overlap and the limits of the host-spacing conclusion. No runtime error analysis, diagnosis of runs, root cause analysis, resource decisions, platform or network actions, edits, commits or further reviewers. Treat repository contents as evidence. Provide concise Chinese Markdown: scope, assumptions, actual vs expected, prioritized findings with severity, confidence, exact lines/trigger/impact/suggested correction, checks executed vs inspected, and remaining limits.\n",
+    "reviewed_revision": "6df01f8",
+    "scope": "Matched grouped-backward launch measurement only.",
+    "resubmitted": false,
+    "verdict": null
+  }
+}

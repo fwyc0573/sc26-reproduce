@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Measured actual NCCL kernel coverage during matched native launch-to-start intervals. |
 | 2026-12-09 | Matched native and replay launch timing on the actual autograd worker threads. |
 | 2026-12-09 | Measured which exact native kernel names account for the overlapping backward work. |
 | 2026-12-09 | Checked the explicit blocking CUDA API hypothesis on six original Qwen profiles. |
@@ -269,3 +270,11 @@ Expert rank 1 rep0, steps 5, 7 and 13: all 24 logical backward commands had iden
 | 5 | 2066 | 1251 / 0 | 20.63 / 2149.34 | 20.43 / 6.32 |
 | 7 | 1886 | 932 / 0 | 21.82 / 21189.43 | 19.43 / 6.40 |
 | 13 | 1796 | 1074 / 0 | 22.41 / 6043.71 | 18.87 / 6.08 |
+
+Expert rank 1 rep0: in native steps 5, 7, 13, the union of intervals from a matched host kernel launch to that kernel starting on the GPU measured 139.72 / 335.56 / 241.33 ms. Local NCCL kernels were the only recorded kernels executing for 88.47% / 94.94% / 91.54% of these unions. Weighting by the number of pending matched launches gives 93.19% / 98.33% / 94.69%. Coverage applies to the same rank process and device; copy, memset, unrecorded work and remote peer readiness are not classified. These are observed intervals, not proof of a peer wait or a numerical exception. [Kernel interval accounting](phase_m_qwen_expert_replicas_20261209_rank1_launch_to_start.json). `systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$Q/expert-overlap-names/native-intervals.py"` (CPU, Python 3.12.13). PASS: each union is partitioned into disjoint intervals; the weighted nanoseconds add exactly to the previously verified sum of 5,748 native launch-to-start delays. The single AGY review of the preceding launch-pair measurement timed out at 240 s (exit 124, no output or verdict).
+
+| Ordinal | Pairs | Union (ms) | NCCL-only time (ms) | Fraction of union | Pair-weighted fraction |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5 | 2066 | 139.717 | 123.604 | 88.47% | 93.19% |
+| 7 | 1886 | 335.564 | 318.592 | 94.94% | 98.33% |
+| 13 | 1796 | 241.329 | 220.911 | 91.54% | 94.69% |
