@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified expert_replicas rank 5 strict and archived the original evidence. |
 | 2026-12-10 | Verified the two single-GPU starts and precomputed their rep0 counts. |
 | 2026-12-10 | Bound current Stage 1 CPU inputs and selected separate Qwen diagnostic ranks. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
@@ -262,3 +263,5 @@ Both native references are complete. Four single-card originals succeeded withou
 Ticket 09: current-source shared CPU evidence passed 110 tests and seven probes. Both rank-5 strict plans and the selected TP rank-6 strict plan rebuilt with the released 15-step inputs. For Stage 1 diagnostics use Expert rank 5 for its rank-1 partner and TP rank 6 for its five low-overlap rep0 ordinals. No strict budget, hardware outcome or numerical promotion at this checkpoint. D1 stays stopped at 2/2. [Evidence](../test_report_2026-12-10_qwen_stage1_readiness.md).
 
 Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 (`943bf2ed-b411-41d4-b3fa-6aecd8873a65`, node 0406) each started on one H800. The worker GPU UUID, platform replica, personal creator and staged reservation agree in [the original placement and individual forecasts](../phase_m_qwen_20261210_stage1_strict_starts.json). The rep0 CPU check for each rank reconstructed three historical four-command repetitions from 12 rehashed rank reports. First quartet: Expert 613.883327 s / 191,488,378 bytes; TP 671.770755 s / 327,712,599 bytes. The prospective 18-group comparison covers ordinals 5–14 in both profiled modes (25 kernels and 9 copies per ordinal). No new measured profile, peer-wait verdict or formal accuracy follows.
+
+expert_replicas rank 5 strict, `exp-1210-031635-587095` / `14a9a077-3a52-4cb9-82bb-345a1ffdf567`: verified all 15 ordinals, owner and watcher exited 0, Succeeded with zero container restarts. Container 840 s; worker 839.893863923 s; final cloud inventory 4 files / 24,229,973 bytes. No timing or peer-wait verdict. This clears only the same rank's prerequisite for a separately admitted four-mode rep0. [Terminal proof](../phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_verified.json).

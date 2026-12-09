@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified expert_replicas rank 5 strict and archived the original evidence. |
 | 2026-12-10 | Verified two worker placements and historical quartet costs. |
 | 2026-12-10 | Reproduced the source refusal, verified the new evidence and selected separate diagnostic candidates using the matched native repetitions. |
 
@@ -47,3 +48,5 @@ D1 remains at the two-repair stop. Expert rank 1 backward remains above 5% (6.18
 Expert rank 5 (`14a9a077-3a52-4cb9-82bb-345a1ffdf567`, node 0271) and TP rank 6 (`943bf2ed-b411-41d4-b3fa-6aecd8873a65`, node 0406) each started on one H800. The worker GPU UUID, platform replica, personal creator and staged reservation agree in [the original placement and individual forecasts](phase_m_qwen_20261210_stage1_strict_starts.json). The rep0 CPU check for each rank reconstructed three historical four-command repetitions from 12 rehashed rank reports. First quartet: Expert 613.883327 s / 191,488,378 bytes; TP 671.770755 s / 327,712,599 bytes. The prospective 18-group comparison covers ordinals 5–14 in both profiled modes (25 kernels and 9 copies per ordinal). No new measured profile, peer-wait verdict or formal accuracy follows.
 
 Reproduction: `$F/sdk-env.bash $F/archive-starts.py` (run with bash); `bash $F/rep0-cpu.bash $F/expert-r5` and `bash $F/rep0-cpu.bash $F/tp-r6` produced the exclusive original forecasts under `/data/ycfeng/tmp/d10clk2-readiness/qwen-stage1`. SDK Python 3.10; worker Python 3.12.13. Placement, ownership, plan and budget hashes, and expected forecast structure: PASS. Strict terminal and timed accuracy not evaluated by this check.
+
+Expected strict to release and replay ordinals 0–14 without replacement. PASS. Original verification command: `bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/sdk-env.bash /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/expert-r5/verify.py` (Python 3.10.6 SDK). Archive verification: `python3 /data/ycfeng/tmp/d10clk2-readiness/qwen-stage1/archive-verified.py expert-r5`; six local files matched the terminal originals byte for byte. expert_replicas rank 5 strict, `exp-1210-031635-587095` / `14a9a077-3a52-4cb9-82bb-345a1ffdf567`: verified all 15 ordinals, owner and watcher exited 0, Succeeded with zero container restarts. Container 840 s; worker 839.893863923 s; final cloud inventory 4 files / 24,229,973 bytes. No timing or peer-wait verdict. [Verification](phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_verified.json).

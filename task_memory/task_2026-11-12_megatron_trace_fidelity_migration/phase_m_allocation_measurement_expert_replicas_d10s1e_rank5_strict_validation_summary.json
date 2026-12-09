@@ -1,0 +1,96 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "66c4583383cdce6f51fed06ced260c85e825ba185f69a92d379679412719077e",
+  "case": "expert_replicas",
+  "rank": 5,
+  "unit": "strict",
+  "marker": "d10s1e",
+  "owner": {
+    "name": "exp-1210-031635-587095",
+    "uid": "14a9a077-3a52-4cb9-82bb-345a1ffdf567",
+    "replica": "exp-1210-031635-587095-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "strict",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-stage1-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_native_work_20261117x",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-qwen-operand-provenance/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_operands_20261208archive1.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict/capture/samples",
+        "--case",
+        "expert_replicas",
+        "--rank",
+        "5",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict/capture/strict.log",
+          "sha256": "f18e4bac67aca6dfbfc4ddfb0b0684ed900dd173cad1461e7242f3ff8f59c178",
+          "bytes": 6994
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict/capture/samples/business.json",
+          "sha256": "34475523f74fe295ea5e925a73a4fb3bfcc86404a99c1ecb96746af4ebff4041",
+          "bytes": 1928592
+        },
+        {
+          "name": "audit",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict/capture/samples/audit/rank5.json",
+          "sha256": "c57c5f9c652f8dea068d144d9f5970c25443efca23925021280f8b30982d04f6",
+          "bytes": 12606537
+        }
+      ],
+      "semantic": {
+        "kind": "strict",
+        "audit_window": {
+          "logical_rank": 5,
+          "execution_completed": true,
+          "steps": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        },
+        "strict_business_sha256": "34475523f74fe295ea5e925a73a4fb3bfcc86404a99c1ecb96746af4ebff4041"
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_business.json",
+    "sha256": "84460b747f324cbbe5890805d5a4b4a05ba9f7b67cb534e18a9b1225b6069a72"
+  },
+  "report_sha256": "84460b747f324cbbe5890805d5a4b4a05ba9f7b67cb534e18a9b1225b6069a72",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_strict_observations.jsonl",
+  "journal_prefix_sha256": "5aa8ebb2d8207bbd1deca82745a1f9fe9396509349d45fae6b3d8786f4f32e20",
+  "summary_sha256": "46a1365436c01e40a0d2b2b4cf431ddff7d2c65db3789e7e5b160fb0a5f2b4e4"
+}
