@@ -1,0 +1,236 @@
+{
+  "decision": {
+    "ranks": [
+      5,
+      1,
+      2,
+      3
+    ],
+    "plans": {
+      "5": "83d62d0b4a3645067212ce78f03ed1185e50f13869fba20ee2f87b758738626c",
+      "1": "a53e9797d70c9a5746f147c59891c440a9e7fd59c93ca5644e3df4971530de5c",
+      "2": "c1745886e7f705d58770b01c3aaf0e7dea1d164dfa949d2927ff9e1783942392",
+      "3": "a5af052129952e32322155f7a10754794d800fc5a7303535a3253cddd8e2d667"
+    },
+    "pilot_uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d",
+    "max_running_minutes": 30,
+    "max_bytes": 67108864,
+    "review_sha256": "9ee9497b1353d0d860cccd74d2208bcc4c83595e9b056f1c2fc8743aa7541796",
+    "selected_budgets": {
+      "5": "93d2d9b3147e9933882264bf01dffcd7c491d4de971e5dd2ef8f34196ed5d071",
+      "1": "3ebf5c473bb64371951d7eb55d28394207f7fc678f145990552bfaa5bfd3fd80",
+      "2": "686df68a287c973065940e866af74d3c036578492ba8b0cde9ea8d4eeca779da",
+      "3": "43f737394ede68889a9481cdd2f87f99bb179094e335aa0f3c3c8e2ba37e5da1"
+    },
+    "deferred": [
+      4,
+      6,
+      7
+    ],
+    "basis": "Ranks 1\u20133 have the measured five-bucket layout of rank 0. Rank 5 supplies the first same-source two-bucket result; the 840 s non-overlap rank 5 is a cost comparator only. Start rank 5 first so its independent verification can inform ranks 4/6/7. Each selected plan needs its own reviewed resources, absent output, active-node exclusions and original UID. No rep0 or native trace. Retain the original scope of all failures.",
+    "rank5_release_condition": "Review the original same-source rank-five terminal, all 15 comparisons, sampled/final storage and running time against both caps before spending the three remaining attempts."
+  },
+  "review_exit": 0,
+  "review_timeout_seconds": 1800,
+  "units": [
+    {
+      "rank": 1,
+      "plan": "a53e9797d70c9a5746f147c59891c440a9e7fd59c93ca5644e3df4971530de5c",
+      "proposal_sha256": "3ebf5c473bb64371951d7eb55d28394207f7fc678f145990552bfaa5bfd3fd80",
+      "selected": true,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 1,
+        "audit_sha256": "d908835d76a3810265e8d63f840326e9f9af3b5404e45a70fcc46fe95362d746",
+        "buckets": 5,
+        "files": {
+          "reduction": 456,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37800619272,
+          "parallel": 24195505568,
+          "initial": 1398168169,
+          "moe": 7229188465,
+          "pipeline": 63103800
+        },
+        "total_bytes": 70686585274
+      }
+    },
+    {
+      "rank": 2,
+      "plan": "c1745886e7f705d58770b01c3aaf0e7dea1d164dfa949d2927ff9e1783942392",
+      "proposal_sha256": "686df68a287c973065940e866af74d3c036578492ba8b0cde9ea8d4eeca779da",
+      "selected": true,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank2_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 2,
+        "audit_sha256": "599d144f2bba7f24c8391d0b241ddcb7eec3530f2548817f6a12a72d26736e19",
+        "buckets": 5,
+        "files": {
+          "reduction": 456,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37800619272,
+          "parallel": 24195506272,
+          "initial": 1398168169,
+          "moe": 8007510385,
+          "pipeline": 63103800
+        },
+        "total_bytes": 71464907898
+      }
+    },
+    {
+      "rank": 3,
+      "plan": "a5af052129952e32322155f7a10754794d800fc5a7303535a3253cddd8e2d667",
+      "proposal_sha256": "43f737394ede68889a9481cdd2f87f99bb179094e335aa0f3c3c8e2ba37e5da1",
+      "selected": true,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 3,
+        "audit_sha256": "1e9191ee0a4fc549ccc8731943740444beebc7352967860a8a61afa99f4b1a0d",
+        "buckets": 5,
+        "files": {
+          "reduction": 456,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37800619272,
+          "parallel": 24195506272,
+          "initial": 1398168169,
+          "moe": 7156115825,
+          "pipeline": 63103800
+        },
+        "total_bytes": 70613513338
+      }
+    },
+    {
+      "rank": 4,
+      "plan": "e3addf0cbdf2ee4db24a29682ecaff6a1776c896c8ed1929c82cc3cdb6d0ee9e",
+      "proposal_sha256": "1ffb10159e9daf2bc707618adb0962be38d9d5d38e01a1a97834ca64b4b87610",
+      "selected": false,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank4_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 4,
+        "audit_sha256": "1894da6e97d13dfdf331b0f5e4e65d0b72044103b78796780ceff2e65bf305eb",
+        "buckets": 2,
+        "files": {
+          "reduction": 786,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37801828962,
+          "parallel": 24195506144,
+          "initial": 1398175139,
+          "moe": 7568370033,
+          "pipeline": 63103800
+        },
+        "total_bytes": 71026984078
+      }
+    },
+    {
+      "rank": 5,
+      "plan": "83d62d0b4a3645067212ce78f03ed1185e50f13869fba20ee2f87b758738626c",
+      "proposal_sha256": "93d2d9b3147e9933882264bf01dffcd7c491d4de971e5dd2ef8f34196ed5d071",
+      "selected": true,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 5,
+        "audit_sha256": "3c592f7b796769916f1e82428774edb017dc82bcff0264f86edac95f9b288759",
+        "buckets": 2,
+        "files": {
+          "reduction": 786,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37801828962,
+          "parallel": 24195506144,
+          "initial": 1398175139,
+          "moe": 7595256177,
+          "pipeline": 63103800
+        },
+        "total_bytes": 71053870222
+      }
+    },
+    {
+      "rank": 6,
+      "plan": "be058b9c59d9c86e8e3b57b6b05559c4fa0d50692d7408f9694b96998164b58f",
+      "proposal_sha256": "e0fe033c5a275d7ff8436fdcf2e83686a10ec5565b90094093bd4466f3099d49",
+      "selected": false,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 6,
+        "audit_sha256": "119a8dd7bd35d924610194ab38ebc70f479e8d7ca3c38f85d6ce1cdeb87f56e7",
+        "buckets": 2,
+        "files": {
+          "reduction": 786,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37801828962,
+          "parallel": 24195505760,
+          "initial": 1398175139,
+          "moe": 7669377393,
+          "pipeline": 63103800
+        },
+        "total_bytes": 71127991054
+      }
+    },
+    {
+      "rank": 7,
+      "plan": "3e45a9457e46cc42914a857435dcf521278314ef51b071ce1049b4ceb30356d9",
+      "proposal_sha256": "b2fbb06b0e0ed878d4d0735c203a0ee576f1b3ecf18a37aaad1bafea1ea336eb",
+      "selected": false,
+      "directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank7_strict",
+      "sdk_created_job": false,
+      "rank_inputs": {
+        "rank": 7,
+        "audit_sha256": "8610d300f103887a077add0a1d7517c8996ea69cdd200fa19809b457236a1cf7",
+        "buckets": 2,
+        "files": {
+          "reduction": 786,
+          "parallel": 10080,
+          "initial": 1,
+          "moe": 15,
+          "pipeline": 120
+        },
+        "bytes": {
+          "reduction": 37801828962,
+          "parallel": 24195505760,
+          "initial": 1398175139,
+          "moe": 7494248817,
+          "pipeline": 63103800
+        },
+        "total_bytes": 70952862478
+      }
+    }
+  ],
+  "receipts": "This record prices and selects; per-rank production submissions and verifications separately establish actual execution.",
+  "evidence_archive": "phase_m_expert_overlap_20261210_remaining_strict_decision.tar.gz",
+  "archive_sha256": "7eb831ba668e4140aa5468c0d8ea21a861aecf5214f18106340113c4bde6eddf"
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
 | 2026-12-10 | Verified the original rank-zero strict state replay and independent cloud originals. |
 | 2026-12-10 | Verified the second FC2 exchange for the same bucket and the remaining ranks’ strict inputs. |
 | 2026-12-10 | Verified current native diagnostic inputs and checked the available device-window evidence. |
@@ -11301,3 +11302,5 @@ Ticket 10 — For Expert overlap rank 0, step 5, microbatch 7, all five inputs t
 Ticket 10 — The selected 55-parameter bucket contains all 16 grouped FC2 weight slots from each of layers 4 and 5. At rank 0 / step 5 / microbatch 7, the two group gradients have different, unique input/output matches among 288 EP exchanges: layer 4 needs ordinal 321 (624 peer rows, 8 slots with nonzero peer values); layer 5 needs ordinal 318 (445 peer rows, 9 slots with nonzero peer values). For each exchange, both endpoints matched the original sender slices byte for byte. A single EP321 edge cannot account for both native FC2 operands. This is a lower bound on **value dependencies**, not two measured waits, a critical path, or the hardware launch order. [Result](test_report_2026-12-10_expert_overlap_preparation.md).
 
 Ticket 10 — Original Expert overlap rank 0 strict `exp-1210-043043-566542` / `a131f0e7-006d-4aac-a3f0-710a93bce45d` passed ordinals 0–14 on H800 node 0271. The required initial fields and all 16 compared fields on every step matched. `pre_dp_grads` is observational and was excluded. Verified 720 MoE layer/microbatch records, 5,040 parallel boundaries (4,320 all-to-all, 720 all-gather) and 120 pipeline receives against the same CPU qualification. Container 332 s / exit 0 / zero restarts; 4 files, 24,315,038 bytes. All 1,881 source pins unchanged, owner freeze released. This proves state at one of eight ranks; no device ordering, step prediction or formal timing follows. [Terminal proof](phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict_verified.json); [independent checks](phase_m_expert_overlap_20261210_rank0_strict_checks.tar.gz).
+
+Ticket 10 — Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one plan, one single-H800 attempt, 8 CPU, 128000 MiB, 30 minutes from first observed Running and 64 MiB. The four spending ceilings sum to 120 GPU-min, 960 CPU-core-min and 256 MiB. Defer ranks 4, 6 and 7 until the first two-bucket overlap replay (rank 5) is independently verified and its time and storage are compared to those ceilings. All seven SDK checks and individual CPU proposals passed. [phase_m_expert_overlap_20261210_remaining_strict_decision](phase_m_expert_overlap_20261210_remaining_strict_decision.json).
