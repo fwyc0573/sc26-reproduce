@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 7. |
 | 2026-12-10 | Reviewed and fixed the source and release bindings for one joint EP318/321 observation. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 6. |
@@ -150,3 +151,5 @@ Verified actual Expert overlap strict admission and node isolation for 6. rank 6
 Ticket 10: commit `f1a52ce` and the CPU outputs support one device observation for two FC2 inputs in the same rank-zero backward. The separate reader closure covers 79 files (20 outside the worker pins), including `late_peer_profile.py`; the worker itself does not import the offline reader. Both original releases, 8 prepared input digests and all 1,731 worker pins were checked under personal SDK reads. The intercepted SDK payload is one node, 8 H800, 64 CPU, 256000 MiB; only rank 0 runs Nsight. Exact CPU `parse_args` passed; an additional unmodified `parse_and_validate_args` reached the CUDA capability query on the CPU host. Full device validation remains open. The decision ceiling is 15 running minutes / 120 GPU-min / 2 GiB, one attempt and no replacement. Wait for strict 4, 6 and 7 admissions, then require new live isolation. No target registration or device measurement is claimed here. [Reviewed decision](../qwen_bucket_profile_20261210ep318321_decision.json); [review and reproducible controls](../qwen_bucket_profile_20261210ep318321_review.tar.gz).
 
 Verified actual Expert overlap strict admission and node isolation for 7. rank 7 [evidence](../phase_m_expert_overlap_20261210_rank7_strict_admission.json).
+
+Verified actual Expert overlap strict terminal release, state and cloud outputs for 6. rank 6 [evidence](../phase_m_expert_overlap_20261210_rank6_strict_cloud.json).

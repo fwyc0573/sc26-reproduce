@@ -1,0 +1,35 @@
+{
+  "original_verified_sha256": "af5bc6ec6ea9d47b0472ac4427a0d9bb297de0ac7ba1c0e154de9bc3f38d9e25",
+  "rank": 6,
+  "uid": "21ef31f3-d45e-43f3-a45f-4df2556b8c70",
+  "name": "exp-1210-072806-591163",
+  "node": "gpu-h800-0271.host.platform.shaipower.com",
+  "gpu_uuid": "GPU-24a0c035-e784-208a-91c5-7c1fbbde07fc",
+  "strict_steps": 15,
+  "compared_field_counts": [
+    16
+  ],
+  "excluded": [
+    "pre_dp_grads"
+  ],
+  "container_seconds": 329.0,
+  "watchdog_running_seconds": 328.7316169263795,
+  "retained": 24238243,
+  "max_sampled": 24238243,
+  "parallel_ready": {
+    "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict/capture/samples/parallel_ready.json",
+    "sha256": "72fcd49f046f9a081d6868521a0b54a0dcdc0690426e414e509e135de79a46c1",
+    "bytes": 9687892,
+    "identical_to_exact_qualification_parallel": true
+  },
+  "verified": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_verified.json",
+  "archive": "phase_m_expert_overlap_20261210_rank6_strict_checks.tar.gz",
+  "six_production_files": {
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_plan.json": "7d95f43990f2f0f69bb90691895ffc83a3112c42790d8081cc64e01b1db328ae",
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_submission.json": "e3fc0585bb772c13b72c8dbd41ada805236e934f602951f1d5492f3e02888866",
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_business.json": "9bbaa25360e3f3ee851e20dd9a8be22cbf3e4bc405a62bb07f3b413fd8163bbc",
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_observations.jsonl": "e27483f53113aabec0327694cf4073a8a593b7049fde1c60fa85f4a30fc0c48e",
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_validation_summary.json": "4e11ecc83497f5d0541e612ff6e2b86363b37d78fb6aa0cf3dcae66061288a2d",
+    "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_verified.json": "af5bc6ec6ea9d47b0472ac4427a0d9bb297de0ac7ba1c0e154de9bc3f38d9e25"
+  }
+}
