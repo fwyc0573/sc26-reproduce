@@ -1,0 +1,217 @@
+{
+  "cases": {
+    "expert_replicas": {
+      "preflight": {
+        "case": "expert_replicas",
+        "rank": 4,
+        "unit": "rep0",
+        "modes": [
+          "on",
+          "off",
+          "nvtx",
+          "on_nvtx"
+        ],
+        "canonical_plan": "76277f12819bd8265a6a2ed9c078a551e4fb6ae6561bf831c2a0fb4cbff900b3",
+        "source_count": 1846,
+        "matches_strict_inputs_and_sources": true,
+        "qualification_uid": "19554c81-0dac-406e-a187-f1c9c394eaac",
+        "qualification_sha256": "fe8c1657a9228e4c7961a16fe8b54e7294cccc92f2b7864dbbc41c00b5fed621",
+        "forecast_commit": "b66283d",
+        "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+        "groups": 18,
+        "predicted_outside_command_per_measured_step": {
+          "kernel": 25,
+          "memcpy": 9
+        },
+        "per_mode_measured_ordinals": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "historical_owner_uid": "71f663d4-0328-4426-abf4-3a16e6f56b6e",
+        "historical_business_sha256": "7c846600ae46a187f0862c6873a2a0b9dd1197baef92606c9ef9253d9c6794e6",
+        "historical_owner_sha256": "dc714a4807df9d0e2fbb2b3689d5b3ba166ab0d8b491298d01dc8aae169c0926",
+        "historical_cost": [
+          {
+            "repetition": 0,
+            "modes": [
+              "on",
+              "off",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 623.964898,
+            "logical_bytes": 191647968,
+            "profile_bytes": 135347158,
+            "regular_files": 18
+          },
+          {
+            "repetition": 1,
+            "modes": [
+              "off",
+              "on",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 595.227659,
+            "logical_bytes": 191718828,
+            "profile_bytes": 135418223,
+            "regular_files": 18
+          },
+          {
+            "repetition": 2,
+            "modes": [
+              "off",
+              "on",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 585.5053,
+            "logical_bytes": 191662018,
+            "profile_bytes": 135361587,
+            "regular_files": 18
+          }
+        ],
+        "history_limits": "Historical terminal releases on matching logical ranks, input directory, resource shape and four modes. Wall time covers first command start through fourth finish per repetition. Storage is the retained four command directories, not a historical peak or the whole worker directory. Current observer, fake source and qualification identity differ; not a run bound or numerical evidence.",
+        "exclusive_output_vacant": {
+          "total": 0,
+          "files": 0,
+          "absent": true
+        },
+        "staged_budget_refused": "No unique registered staged budget approves this prepared allocation",
+        "requires_new_strict_verification": true,
+        "registered": false,
+        "submitted": false,
+        "formal_accuracy": false
+      },
+      "selector": {
+        "rank": 4,
+        "plan": "76277f12819bd8265a6a2ed9c078a551e4fb6ae6561bf831c2a0fb4cbff900b3",
+        "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+        "groups": 18,
+        "per_measured_step": {
+          "kernel": 25,
+          "memcpy": 9
+        },
+        "historical_policy_accepted": false
+      }
+    },
+    "tensor_parallel": {
+      "preflight": {
+        "case": "tensor_parallel",
+        "rank": 4,
+        "unit": "rep0",
+        "modes": [
+          "on",
+          "off",
+          "nvtx",
+          "on_nvtx"
+        ],
+        "canonical_plan": "58f3303a074222f6c2979270fa8fd4125350793471d7fbfe4dc4f70f768378db",
+        "source_count": 1845,
+        "matches_strict_inputs_and_sources": true,
+        "qualification_uid": "3bdc35c2-1500-45de-8394-08069be74fce",
+        "qualification_sha256": "bdcf507c12ce7a7a2f286db41ade2b607c0aa2d644ed7995cb849ed4a51075c1",
+        "forecast_commit": "b66283d",
+        "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+        "groups": 18,
+        "predicted_outside_command_per_measured_step": {
+          "kernel": 25,
+          "memcpy": 9
+        },
+        "per_mode_measured_ordinals": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "historical_owner_uid": "353532c8-0881-46fa-8461-4530c93f8ea6",
+        "historical_business_sha256": "07d851ac7d7674b77aa42669fa44a1ab2ff3077d696a1f295d71f96fcf1f4b53",
+        "historical_owner_sha256": "3df09e85c620901238c74d0ce49ae919fc8e32ca1330ec21bc8c8484e8aba24b",
+        "historical_cost": [
+          {
+            "repetition": 0,
+            "modes": [
+              "on",
+              "off",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 645.990911,
+            "logical_bytes": 327562669,
+            "profile_bytes": 178069887,
+            "regular_files": 18
+          },
+          {
+            "repetition": 1,
+            "modes": [
+              "off",
+              "on",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 628.856014,
+            "logical_bytes": 327591024,
+            "profile_bytes": 178098134,
+            "regular_files": 18
+          },
+          {
+            "repetition": 2,
+            "modes": [
+              "off",
+              "on",
+              "nvtx",
+              "on_nvtx"
+            ],
+            "wall_seconds": 633.616352,
+            "logical_bytes": 327546730,
+            "profile_bytes": 178053977,
+            "regular_files": 18
+          }
+        ],
+        "history_limits": "Historical terminal releases on matching logical ranks, input directory, resource shape and four modes. Wall time covers first command start through fourth finish per repetition. Storage is the retained four command directories, not a historical peak or the whole worker directory. Current observer, fake source and qualification identity differ; not a run bound or numerical evidence.",
+        "exclusive_output_vacant": {
+          "total": 0,
+          "files": 0,
+          "absent": true
+        },
+        "staged_budget_refused": "No unique registered staged budget approves this prepared allocation",
+        "requires_new_strict_verification": true,
+        "registered": false,
+        "submitted": false,
+        "formal_accuracy": false
+      },
+      "selector": {
+        "rank": 4,
+        "plan": "58f3303a074222f6c2979270fa8fd4125350793471d7fbfe4dc4f70f768378db",
+        "forecast_sha256": "35ed270957866ff24eead84b9ded88c3a7b0c34c432266a235866fb166d4fa71",
+        "groups": 18,
+        "per_measured_step": {
+          "kernel": 25,
+          "memcpy": 9
+        },
+        "historical_policy_accepted": false
+      }
+    }
+  },
+  "preparation_reader": "phase_m_qwen_nonoverlap_20261209_rank4_rep0_prepare.py",
+  "preparation_sha256": "5c0a092fde7446d8eaf411a915505dd2181019c7d3e84a13f7f95c77b4d88faf",
+  "profile_reader": "phase_m_qwen_nonoverlap_20261209_rank4_rep0_profile_reader.py",
+  "reader_sha256": "b30c914ba3a9411e40290bda91e2de1b265ad90d5546eab41b3fe11993d047f8",
+  "historical_evidence": "phase_m_qwen_nonoverlap_20261209_historical_fake_cost.json",
+  "historical_sha256": "799b7d6626ede26d6d79cefa644499e36f6bc1e427f442dbf5becda5463f9f8e",
+  "scope": "Pre-observation rank-four repetition-zero inputs, costs and diagnostic count selectors. No profile acquired, budget registered, job submitted or formal timing accepted for these quartets."
+}

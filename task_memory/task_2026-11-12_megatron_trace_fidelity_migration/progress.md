@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
 | 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
 | 2026-12-09 | Bound the sole TP rank-one timing owner to the verified strict and the frozen forecast. |
 | 2026-12-09 | Registered only TP rank 1 rep0, after verified strict state and fresh locked admission. |
@@ -11149,3 +11150,5 @@ TP rank 1 rep0, marker `20261209qfake1`: plan `4fd445ad11103fd60b323da5c27149c19
 Original TP rank 1 rep0 `exp-1209-210537-907710` (`dc0b5faf-5e6d-4a66-bbaf-215cd7dddf05`) is bound to its single reservation. At 2026-12-09T13:05:55.335018+00:00 the watcher observed Pending on H800/codesign configuration, matching personal creator, local NFS, image and one-GPU reservation. The reader is bound to the pre-existing 18-group forecast. No terminal result is inferred from this observation. [Original worker and forecast](phase_m_qwen_tensor_parallel_20261209_rank1_rep0_start.json).
 
 In Expert rank 1 rep0, within individual backward commands, ordinals 5, 7 and 13 had 1,340 / 993 / 1,182 consecutive different-stream kernel pairs that overlapped on native. All of those next launch APIs had already returned before or at the previous kernel end. Both replays had zero overlapping pairs. In `on_nvtx`, the next API entered at or after the previous kernel end for 2,146/2,388, 1,981/2,210 and 1,910/2,152 pairs; in 4, 2 and 2 pairs the API had already returned and the kernels still did not overlap. The comparison describes launch timing; it cannot separate CPU dispatch overhead from GPU execution speed, dependencies, or driver behavior. [Original API/kernel evidence](phase_m_qwen_expert_replicas_20261209_rank1_fake_backward_launch.json).
+
+Both rank-four rep0 plans reproduced the frozen forecast: 18 groups, 25 kernel and 9 memcpy activities per measured ordinal outside explicit commands. The actual source-bound reader refused the historical policy and accepted the isolated diagnostic selectors in plan mode. Re-reading the original rank-specific owners gives historical quartet wall time / retained bytes of 623.964898 s / 191,647,968 B (Expert) and 645.990911 s / 327,562,669 B (TP). These times cover four child commands, not queue or container overhead; retained bytes are not peak storage. Neither rank-four quartet has a budget or a worker. Each still requires its own verified strict result and fresh admission. [Forecast and actual historical costs](phase_m_qwen_nonoverlap_20261209_rank4_rep0_cpu.json).

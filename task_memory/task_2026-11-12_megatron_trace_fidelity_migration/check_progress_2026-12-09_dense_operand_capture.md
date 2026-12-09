@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
 | 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
 | 2026-12-09 | TP rank 1 rep0 的独立预算已在锁内登记，尚须验证原作业。 |
 | 2026-12-09 | 两种 Qwen rank 4 的原始输入通过 CPU 核验；均无本代 GPU 作业。 |
@@ -59,7 +60,7 @@
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从 `66b9931` 单次预算登记，到两项终态归档、Expert 计时到 TP rank 1 strict 验证和两个 rank 4 的输入核验。**当前前沿：** 09 的其余 rank/重复缺本代 fake 数据；10 缺匹配的设备观测。
+**检测窗口：** 从 `66b9931` 单次预算登记，到两项终态归档、Expert 计时到 TP rank 1 strict 验证、两个 rank 4 的输入核验和 rep0 历史成本、预测读取器核验。**当前前沿：** 09 的其余 rank/重复缺本代 fake 数据；10 缺匹配的设备观测。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -84,7 +85,7 @@
 
 **接下去的路线：**
 1. 09：余下 fake 输入按 case、rank、重复逐一核实；未执行的 strict 回放不算成功。正式比较需要所有 rank 和三次重复。
-2. 并行：TP rank 1 strict 已核验；rep0 单次预算已按独立预检和锁内准入登记；验证唯一原作业及其 14 份原件；两个 rank 4 仍需各自当前源码的 strict 作业及单独准入。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
+2. 并行：TP rank 1 strict 已核验；rep0 单次预算已按独立预检和锁内准入登记；验证唯一原作业及其 14 份原件；两个 rank 4 的 strict SDK 均排除了 TP rank 1 的节点。两份 rank 4 rep0 读取器已在观测前验证；每份仍须等待本 case 的 strict 原件和独立预算。10 需要另行具备准入条件的设备侧反向传播证据。Dense 原预算已用，peers 等待的成功条件没有满足。
 
 ## 4. 最值得关注的 3 点
 

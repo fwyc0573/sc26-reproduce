@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-09 | Froze the rank-four repetition-zero profile readers before either timing acquisition. |
 | 2026-12-09 | Compared original host API calls with consecutive cross-stream backward kernel starts. |
 | 2026-12-09 | Bound the sole TP rank-one timing owner to the verified strict and the frozen forecast. |
 | 2026-12-09 | Registered only TP rank 1 rep0, after verified strict state and fresh locked admission. |
@@ -209,3 +210,5 @@ Command (each MODE = native, on_nvtx, nvtx): `PYTHONPATH="$C/tests/integration/m
 | nvtx | 5 | 2388 | 1 | 241 | 2146 | 0 |
 | nvtx | 7 | 2210 | 2 | 179 | 2029 | 0 |
 | nvtx | 13 | 2152 | 2 | 184 | 1966 | 0 |
+
+Both rank-four rep0 plans reproduced the frozen forecast: 18 groups, 25 kernel and 9 memcpy activities per measured ordinal outside explicit commands. The actual source-bound reader refused the historical policy and accepted the isolated diagnostic selectors in plan mode. Re-reading the original rank-specific owners gives historical quartet wall time / retained bytes of 623.964898 s / 191,647,968 B (Expert) and 645.990911 s / 327,562,669 B (TP). These times cover four child commands, not queue or container overhead; retained bytes are not peak storage. Neither rank-four quartet has a budget or a worker. Each still requires its own verified strict result and fresh admission. [Forecast and actual historical costs](phase_m_qwen_nonoverlap_20261209_rank4_rep0_cpu.json). Commands (each CASE = expert_replicas, tensor_parallel): `PYTHONPATH="$C/tests/integration/megatron_fidelity" systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$Q/rank4-inputs/prepare-quartet.py" CASE`; same command with `"$Q/rank4-inputs/quartet-profiles.py" "$Q/CASE-fake-rank4" plan`. Python 3.12.13. All four commands exited 0. Each original owner and business digest, three recorded quartet orders/times, four-mode identity, 18 forecast groups, source identity, vacant output and refusal of the unregistered rank-four timing plan verified. No current worker timing or real profile was validated by plan mode.
