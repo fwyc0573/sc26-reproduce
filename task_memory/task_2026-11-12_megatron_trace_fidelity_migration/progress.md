@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
@@ -11310,3 +11311,5 @@ Ticket 10 — Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one 
 Ticket 10 — For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct the recorded grouped gradient supplied by EP 318. Slot 3 uses 198 peer rows and zero local rows; slot 4 uses 115 local rows and zero peer rows; slot 8 uses 5 local and 193 peer rows. The two-layer probes separately select 318/319 and 321/322. No native device order or elapsed time was measured. [Five inputs for the layer-five observation](phase_m_expert_overlap_20261210_window_inputs/layer5.json); [CPU reproduction evidence](phase_m_expert_overlap_20261210_layer5_window_checks.tar.gz).
 
 Ticket 10 — Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank5_strict_admission.json).
+
+Ticket 10 — Rank 1: `exp-1210-045733-407942` / `7e6889d4-05d0-40b7-838a-29c2d727a3cf`, `gpu-h800-0235`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0157. [Admission](phase_m_expert_overlap_20261210_rank1_strict_admission.json).

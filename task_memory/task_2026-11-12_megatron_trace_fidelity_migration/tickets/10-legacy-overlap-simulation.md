@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
@@ -117,3 +118,5 @@ Selected Expert overlap strict ranks 5, 1, 2 and 3, each with one plan, one sing
 For layer 5, all 16 original BF16 FC2 gradient slices independently reconstruct the recorded grouped gradient supplied by EP 318. Slot 3 uses 198 peer rows and zero local rows; slot 4 uses 115 local rows and zero peer rows; slot 8 uses 5 local and 193 peer rows. The two-layer probes separately select 318/319 and 321/322. No native device order or elapsed time was measured. [Layer-five inputs](../phase_m_expert_overlap_20261210_window_inputs/layer5.json).
 
 Verified actual Expert overlap strict admission and node isolation for 5. rank 5 [evidence](../phase_m_expert_overlap_20261210_rank5_strict_admission.json).
+
+Verified actual Expert overlap strict admission and node isolation for 1. rank 1 [evidence](../phase_m_expert_overlap_20261210_rank1_strict_admission.json).

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 1. |
 | 2026-12-10 | Verified actual Expert overlap strict admission and node isolation for 5. |
 | 2026-12-10 | Verified the layer-five native FC2 slots and two separately selected CPU windows. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
@@ -101,5 +102,11 @@ Commands on the CPU host: `python -B "$Z/layer5-window.py"`, then `probe_qwen_fc
 ## Verified actual Expert overlap strict admission and node isolation for 5
 
 Rank 5: `exp-1210-045145-685971` / `5e325905-5f37-4a91-979a-d3ebb391fa2f`, `gpu-h800-0157`, registration 0+1 GPUs, actual 0+1; excluded at submission: none. [Admission](phase_m_expert_overlap_20261210_rank5_strict_admission.json).
+
+The actual personal SDK owner and independent watcher agree on the UID, H800/codesign, CPU and byte-equivalent memory, both mounts and exclusions. Running is an admission result only.
+
+## Verified actual Expert overlap strict admission and node isolation for 1
+
+Rank 1: `exp-1210-045733-407942` / `7e6889d4-05d0-40b7-838a-29c2d727a3cf`, `gpu-h800-0235`, registration 1+1 GPUs, actual 1+1; excluded at submission: gpu-h800-0157. [Admission](phase_m_expert_overlap_20261210_rank1_strict_admission.json).
 
 The actual personal SDK owner and independent watcher agree on the UID, H800/codesign, CPU and byte-equivalent memory, both mounts and exclusions. Running is an admission result only.
