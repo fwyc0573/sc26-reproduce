@@ -26,3 +26,58 @@ Each of the four independent native references uses the maximum of all eight ran
 **Running on the fresh hardware.** The same owner was assigned to `gpu-h800-0326.host.platform.shaipower.com`. Eight GPU UUIDs in the same rank order under PACK and SPREAD; the 64 logical CPUs form four physical cores per rank in PACK and eight in SPREAD for all eight ranks. At 02:44 HKT, an independent read of the sixteen producer-hashed native `rank*.json` originals reproduced all twenty pre-replay maxima. Pre-PACK 637.400 ms, pre-SPREAD 647.083 ms; no fresh replay timing was used in this check. The post-replay repeats and both complete predictions are still required. See `analysis/native_before.py` and `analysis/native-before.json` in the terminal evidence. The same reporting service also synchronizes the decision into Ticket 10, progress and summary after verifying the terminal report and archive.
 
 **Forward cross-checks frozen before fresh replay inspection.** The two real pre-window aggregates were already available. The primary four placement contrasts do not change. Secondary check 1: compare rank 0 at ordinals 12/13 and rank 7 at ordinals 6/13 against each new capture’s other nine steps at the same microbatch; keep all 320 cells and report direction separately from magnitude. SHA-256 of `positions/freeze.json`: `2f25f8df7256604ea44207f37162d49c91c1a8454cf32e292192c1559b81b4e0`. Secondary check 2: transport each new layout’s forward intervals, by the same slot, into the original Formal4 graph for the fixed 0/7 group, its six-rank complement and all eight. Compare to the historical native, keep both layouts and all ten ordinals; report (a) median individual-step absolute errors and (b) absolute error of medians. Missing segments stay incomparable. SHA-256 of `donors/freeze.sha256`: `96b0695572aa2dc33e58c55c942dbbaa0ac3d2c82a8a30a1f109a3b281c23dcb`. Both cross-checks passed on historical data; no new forward times or complete predictions were seen when selecting either protocol. Both are CPU-only consumers of the existing original readback.
+
+**Verified terminal outcome.** Both placements were exposed on `gpu-h800-0326.host.platform.shaipower.com`. The complete original graph predicted 758.535 ms with PACK and 670.635 ms with SPREAD. 3/4 paired median comparisons favored matching; 2/4 also exceeded the corresponding pre/post native median variation. The prespecified cross-direction test does not establish a general improvement from matching the allowed placement. Do not adopt either layout on the basis of the best cell.
+
+| Native reference | Actual median ms | PACK predicted / signed error ms / signed % | SPREAD predicted / signed error ms / signed % |
+|---|---:|---:|---:|
+| pre-PACK | 637.400 | 758.535 / +121.135 / +19.005% | 670.635 / +33.235 / +5.214% |
+| pre-SPREAD | 647.083 | 758.535 / +111.452 / +17.224% | 670.635 / +23.552 / +3.640% |
+| post-SPREAD | 639.055 | 758.535 / +119.480 / +18.696% | 670.635 / +31.580 / +4.942% |
+| post-PACK | 731.112 | 758.535 / +27.423 / +3.751% | 670.635 / -60.477 / -8.272% |
+| ref2 | 667.745 | 758.535 / +90.790 / +13.596% | 670.635 / +2.890 / +0.433% |
+
+All eight rank walls were used in each native maximum. Matched vs mismatched median absolute error gains (positive favors matching): pre-PACK -87.900 ms, pre-SPREAD +87.900 ms, post-SPREAD +87.900 ms, post-PACK +33.053 ms. Historical ref2 is a separate comparison, never a new score for Formal4.
+
+| Ordinal | PACK prediction ms | SPREAD prediction ms | Native pre-PACK | Native pre-SPREAD | Native post-SPREAD | Native post-PACK |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 795.940 | 699.840 | 658.314 | 648.521 | 647.949 | 765.840 |
+| 6 | 681.080 | 662.940 | 641.477 | 645.645 | 637.362 | 715.086 |
+| 7 | 879.960 | 663.140 | 638.823 | 641.374 | 634.965 | 695.878 |
+| 8 | 794.300 | 676.940 | 648.897 | 649.760 | 643.370 | 736.234 |
+| 9 | 697.090 | 661.740 | 635.029 | 640.310 | 632.195 | 725.989 |
+| 10 | 676.180 | 854.590 | 641.752 | 640.070 | 636.794 | 767.999 |
+| 11 | 676.130 | 692.280 | 632.515 | 633.118 | 764.435 | 761.948 |
+| 12 | 836.340 | 660.540 | 631.455 | 665.135 | 775.866 | 754.575 |
+| 13 | 752.530 | 802.440 | 628.562 | 673.685 | 640.748 | 692.965 |
+| 14 | 764.540 | 664.330 | 635.977 | 668.667 | 628.484 | 696.016 |
+
+**Fresh same-position check (secondary).** These four groups were chosen on historical Formal4. The native pre-window aggregates were available at freeze; the new per-forward timings had not been inspected. Each slot is compared with its own other nine ordinals in the same capture. All 320 new parent command durations are retained. MBs from the same step are not independent.
+
+| Rank / ordinal | Historical median excess ms | PACK positive slots / median excess ms | SPREAD positive slots / median excess ms |
+|---|---:|---:|---:|
+| 0 / 12 | +16.975 | 3/8 / -0.100 | 3/8 / -0.245 |
+| 0 / 13 | +8.730 | 8/8 / +1.670 | 3/8 / -0.235 |
+| 7 / 6 | +18.190 | 3/6 / +0.105 | 3/6 / -0.150 |
+| 7 / 13 | +13.845 | 1/8 / -0.455 | 0/8 / -0.630 |
+
+A group reproduces in direction only if every slot is positive; magnitude is reported separately. Selection on historically slow slots favors regression toward the mean. This is not a new native forward-time or CPU-causality measurement. Reproduction: `python3 -B /data/ycfeng/tmp/t10-rank7-conditional-1211-fresh/same_position.py fresh`.
+
+
+**Independent donor validation on the original Formal4 graph (secondary).** In this test only, the native denominator is the historical 667.745131 ms. For each fresh layout, substitute the same ranks and all matching forward gaps without selecting times. The eight-rank primary scores above instead use their fresh native brackets.
+
+| Forward inputs replaced | PACK: prediction / signed median error / median step absolute error | SPREAD: prediction / signed median error / median step absolute error |
+|---|---:|---:|
+| None | 721.455 ms / +8.043% / 55.748 ms | 721.455 ms / +8.043% / 55.748 ms |
+| Only ranks 0 and 7 | 701.780 ms / +5.097% / 34.868 ms | 682.215 ms / +2.167% / 12.439 ms |
+| Only the six others | 765.305 ms / +14.610% / 101.360 ms | 717.070 ms / +7.387% / 45.247 ms |
+| All eight | 760.270 ms / +13.856% / 96.430 ms | 674.710 ms / +1.043% / 6.783 ms |
+
+Under the frozen secondary recurrence rule (median of the ten individual absolute step errors), ranks 0/7 improve over the original in both layouts: **yes**; over the six others in both: **yes**.
+
+Using absolute error of the ten-step medians: improvement over original in both layouts: **yes**; improvement over replacing the six others in both layouts: **yes**. Per-step absolute errors and their separate aggregation, missing cells and original source evidence are archived. This cross-check does not identify the hardware cause of the formal excess or change any production measurement. Reproduction: `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/t10-rank07-fresh-validation-1211/validate.py fresh` (unused output directory).
+
+
+**Originals and reproducibility.** Cloud `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/d11qov3-placement-ab`. Independent inventory: 133 originals, 260,961,689 bytes. All cloud and local hashes and archive members were checked. [Source, per-step results, original argv and receipts](phase_m_expert_overlap_20261211_eight_rank_cpu_placement.tar.gz): 94 members / 293,535 bytes, SHA-256 `659bfa70bf4e7359d07456bb39bf496cb935d4eb5448c4d69953a33b92d00af8`. Diagnostic only. Original benchmark stays 721.455 vs 667.745131 ms (+8.043468%); original 4/32 compute misses, 8/24 releases, rep1/rep2 and Ticket 12 hold stand.
+
+Reproduction: from `/data/ycfeng/tmp/t10-e2e-placement-1211`, the sealed worker launcher is `admission/launch.sh`, historical CPU verification `e2e/pair8.py` and `e2e/check_grid.py`, and the independently released scoring command `bash e2e/await_receipt.sh` (Python 3.12.13, CPU only). Exact per-command target argv and monitored placement are in `admission/terminal.json`.
