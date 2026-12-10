@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Validate the placement association in a second process and keep the formal gate unchanged. |
@@ -260,3 +261,5 @@ Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 
 10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](../test_report_2026-12-11_rank7_affinity.md).
 
 10 — The original-workload eight-rank packed/spread CPU placement comparison has a new independent owner `exp-1211-021606-506716`. The [allocation, scope and verified outcome as available](../test_report_2026-12-11_eight_rank_cpu_placement.md) are kept separate from the frozen Formal4 score and gate.
+
+**In progress.** Original Formal4 unchanged. A complete ten-step change of only rank 0/7 forward donor inputs lowers the diagnostic prediction from 721.455 to 675.255 ms (+1.125% vs native); the six-rank complement is 692.810 ms (+3.754%). Conditional on fixing rank 7, only changing rank 0 brings both residual slow steps within 10%. Eight-GPU hardware verification is separate; production placement remains unselected. [Measured scope, controls and limitations](../test_report_2026-12-11_forward_residual.md).

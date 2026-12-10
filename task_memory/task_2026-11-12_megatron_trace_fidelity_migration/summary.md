@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Archive the independent rank-7 CPU placement observation and its observer-off limits. |
@@ -353,3 +354,5 @@ Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 
 10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](test_report_2026-12-11_rank7_affinity.md).
 
 10 — The original-workload eight-rank packed/spread CPU placement comparison has a new independent owner `exp-1211-021606-506716`. The [allocation, scope and verified outcome as available](test_report_2026-12-11_eight_rank_cpu_placement.md) are kept separate from the frozen Formal4 score and gate.
+
+Ticket 10 original-input sensitivity: changing only ranks 0/7 forward timings gives 675.255 vs 667.745131 ms native (+1.125%); the complementary six give 692.810 ms (+3.754%). The verified conditional effect at ordinals 12/13 identifies rank 0 as a second forward timing source. Both inputs came from separate boards and times on 0235; historical CPU residency is unknown. No formal improvement claimed. Independent whole-node comparison is running. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).

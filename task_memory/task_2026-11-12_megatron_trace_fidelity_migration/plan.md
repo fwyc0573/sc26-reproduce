@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Test a topology-based placement policy on the complete original eight-rank workload. |
 | 2026-12-11 | Identify the executing thread code in rank-7 slow and paired ordinary forwards. |
 | 2026-12-11 | Prioritize simultaneous physical measurements of the sustained rank-7 forward slowdown. |
@@ -1036,3 +1037,5 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10 — **Same-thread placement lead, selected on S1 only.** With original non-I/O intervals, 35/36 slots predominantly on 168/169 crossed the frozen fence; 0/44 predominantly on 58/59/170 did. Prepare opposing assignment of main-thread core 169 vs 170 for the same 80 original forwards (four per core per ordinal). S2 is an independent held-out check; the new crossover is a separate same-geometry test, no GPU stack or CUPTI observer. Reject non-exposure; do not publish timings selected from the faster CPU.
 
 10 — Controlled 169/170 crossover → geometry verified on the worker and full matched slot analysis. In parallel, prepare an independent whole-node test: packed (four sibling pairs per rank) vs spread (eight distinct cores per rank), with the same 64 logical CPUs, eight GPU UUIDs, both complete distributed native brackets, both all-rank replay inputs, the original graph and all ten ordinals. Freeze layouts from sysfs before measurement; reject non-exposure; no action on timing from an individual favored CPU. [Placement protocol and results](test_report_2026-12-11_rank7_affinity.md).
+
+10 — With the hardware run active, close the historical forward sensitivity using all ten steps and both complementary input groups. Stop further historical rank substitutions here. Consume the predeclared native/replay placement comparison for the independent verification. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).

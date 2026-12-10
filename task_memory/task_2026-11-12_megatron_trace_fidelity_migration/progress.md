@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Start the rank-7 on-CPU attribution against Formal4. |
 | 2026-12-11 | Begin the rank-7 physical RCA on original Formal4 forward timing. |
@@ -11513,3 +11514,5 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](test_report_2026-12-11_rank7_affinity.md).
 
 10 — **Eight-rank placement E2E in progress.** All prior single-rank outputs were independently verified and committed. Actual new owner `exp-1211-021606-506716`, one eight-H800 allocation. Require both valid topology partitions, two native brackets each, sixteen original rank replays, all eight fresh inputs per layout and full ten-step scores. [Protocol and evidence](test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+10 — **Completed CPU RCA.** On the untouched formal graph, changing only ranks 0/7 forward inputs saved 46.200 ms (675.255 vs 667.745131 ms native, +1.125% diagnostic); changing only the six others saved 28.645 ms. Conditional on all170 rank 7, rank 0 alone shortens ordinals 12/13 by 81.020/57.490 ms. 100 new complete eight-rank simulations, all ten original denominators and communication records verified. The two original inputs were measured on the same node but different GPU UUIDs at different times. Independent eight-card owner is running on 0326; both layouts exposed. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).
