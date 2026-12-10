@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Match native overlap buckets to the enclosing backward command. |
 | 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Reviewed the two operational layout samples, verified the committed native source, and kept all GPU admissions closed. |
@@ -186,3 +187,5 @@ Ticket 10 — **hold**. CPU preparation and the conditional sampling review are 
 Ticket 10: one additional independent six-window native reference, `20261210qovref2`, on clean revision `3a8daefc884d65349270b6c5bfa8184117bed83b`; canonical plan `9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79`. One attempt, 8 H800/codesign, 64 CPUs, 256000 MiB, 55 minutes, 440 GPU-min, 3520 CPU-core-min, 8 GiB. Start all six windows anew. Preserve the failed reference and its unreleased receipt; no further replacement. Success requires 48 rank files, 720 rank-steps (480 measured), 2520 actual-domain bucket events, three profiles, successful original UID and both real consumer prerequisites. No rank 1/5 submission or formal replay inferred.
 
 `exp-1210-091924-196267` / `1ea85bef-f681-41c4-a56b-c581c2b82b3d`: worker `gpu-h800-0165.host.platform.shaipower.com`, 8 distinct H800s, personal creator, expected NFS and cloud mounts. Locked accounting: 0 active + 8, excluded []; one reservation, attempt 0. [Admission](../phase_m_expert_overlap_20261210_native_reference_v2_admission.json).
+
+The first closed Expert NVTX profile has exactly one bucket launch marker per event on ranks 1 and 5. Each of 50 rank-1 events in measured ordinals 5–14 matched the original backward parent plus 550 explicitly tagged autograd children sharing the same command UID. The prior reader refused all ten rank-1 timelines. Excluding these children from the parent-command list, as the existing compute reader already does, matched 50/50 rank-1 and 20/20 rank-5 events on the same SQLite. Rank 5's ten timelines and both ranks' explicit-command compute measurements were unchanged. Each end is a host observation at finish_grad_sync return; no device-completion claim. [Checks and paths](../phase_m_expert_overlap_20261210_native_parent_ranges.json). This change belongs to the publication analysis checkout; neither the original producer nor the two frozen replay plans was edited.

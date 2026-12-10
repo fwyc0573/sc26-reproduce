@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Match native overlap buckets to the enclosing backward command. |
 | 2026-12-10 | Recorded the three new trace-off windows. |
 | 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
@@ -11391,3 +11392,5 @@ Ticket 10: one additional independent six-window native reference, `20261210qovr
 `exp-1210-091924-196267` / `1ea85bef-f681-41c4-a56b-c581c2b82b3d`: worker `gpu-h800-0165.host.platform.shaipower.com`, 8 distinct H800s, personal creator, expected NFS and cloud mounts. Locked accounting: 0 active + 8, excluded []; one reservation, attempt 0. [Admission](phase_m_expert_overlap_20261210_native_reference_v2_admission.json).
 
 Three unprofiled windows from the new UID completed: 24 rank reports, 360 rank-steps (240 measured), 1,260 actual bucket events. Each window contains ten maximum-across-ranks measured steps. Their medians were 667.745, 757.920, 691.408 ms. All three passed the corrected producer; the failed UID contributes no samples. Cloud traces and final Q6 consumption remain pending at this checkpoint. (`1ea85bef-f681-41c4-a56b-c581c2b82b3d`; `python3 -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/windows.py`, worker output `target_qwen_expert_replicas_overlap_native_timing_business_20261210qovref2.json`.)
+
+The first closed Expert NVTX profile has exactly one bucket launch marker per event on ranks 1 and 5. Each of 50 rank-1 events in measured ordinals 5–14 matched the original backward parent plus 550 explicitly tagged autograd children sharing the same command UID. The prior reader refused all ten rank-1 timelines. Excluding these children from the parent-command list, as the existing compute reader already does, matched 50/50 rank-1 and 20/20 rank-5 events on the same SQLite. Rank 5's ten timelines and both ranks' explicit-command compute measurements were unchanged. Each end is a host observation at finish_grad_sync return; no device-completion claim. [Checks and paths](phase_m_expert_overlap_20261210_native_parent_ranges.json). This change belongs to the publication analysis checkout; neither the original producer nor the two frozen replay plans was edited.

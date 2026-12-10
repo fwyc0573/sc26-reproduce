@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Match native overlap buckets to the enclosing backward command. |
 | 2026-12-10 | Recorded the three new trace-off windows. |
 | 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
@@ -33,7 +34,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | 新作业 exp-1210-091924-196267 已绑定 8 张 H800，三次 off 已通过，等待三次 NVTX 及终验。 Dense 10/15；8/8 strict。 |
+| 10 overlap | TODO | 新作业 exp-1210-091924-196267 已绑定 8 张 H800，三次 off、前两次 NVTX 已通过；六窗终验仍待完成。 Dense 10/15；8/8 strict。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
@@ -45,7 +46,7 @@
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
 | D1 工具打磨 | CLEAR | 复用已有提交、监控及正式读取入口。 |
-| D2 细节反复重试 | CLEAR | 旧作业一次失败，一次源码修正；420 条原件验证了修正，未作无依据的连续调参。 |
+| D2 细节反复重试 | CLEAR | 采集端旧失败已修复；另一次 CPU 读取器拒绝已由原 profile 定位为 autograd 子区间计入父命令。一次修正后 70/70 匹配，停止此项。 |
 | D3 支线问题修补 | CLEAR | rank 1/5 费用和通信表已封存，本授权后不再复核。 |
 | D4 可并行任务停滞 | CLEAR | 09 与 Dense 均有独立停止条件；两布局诊断依赖本参考。 |
 | D5 超范围镀金 | CLEAR | 新授权只有一次 8 卡六窗口，不扩展正式矩阵。 |

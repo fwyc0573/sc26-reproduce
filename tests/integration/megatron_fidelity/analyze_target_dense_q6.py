@@ -265,7 +265,7 @@ def overlap_profile_ranges(connection):
         if not label or not label.startswith(("cmd_trace|", "ddp_grad_bucket|")):
             continue
         fields = dict(part.split("=", 1) for part in label.split("|")[1:] if "=" in part)
-        if label.startswith("cmd_trace|") and "phase" in fields:
+        if label.startswith("cmd_trace|") and ("phase" in fields or "autograd_node" in fields):
             continue
         result.append({"start_ns": start, "end_ns": end, "tid": tid, "fields": fields,
                        "kind": "bucket" if label.startswith("ddp_grad_bucket|") else "command"})

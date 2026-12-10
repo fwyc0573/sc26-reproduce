@@ -530,6 +530,7 @@ def test_native_profile_alignment_uses_trigger_uid_and_gpu_compute_union(modules
         connection.execute("CREATE TABLE NVTX_EVENTS(start INT,end INT,globalTid INT,text TEXT)")
         connection.executemany("INSERT INTO NVTX_EVENTS VALUES(?,?,?,?)", [
             (0, 20000000, 1, "cmd_trace|rank=0|op=backward_step|cmd_uid=native-trigger-0"),
+            (1900000, 2200000, 1, "cmd_trace|rank=0|op=backward_step|cmd_uid=native-trigger-0|autograd_node=AccumulateGrad"),
             (2000000, 2100000, 1, "ddp_grad_bucket|rank=0|buffer=0|bucket=0")])
         ranges = analysis.overlap_profile_ranges(connection)
     fields = comparison_fixture()[0][0]["communication"][0]["trace_metadata"]
