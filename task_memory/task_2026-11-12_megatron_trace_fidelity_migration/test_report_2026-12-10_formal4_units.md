@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify placement of the eight original timed jobs and the first four released quartets. |
 | 2026-12-10 | Verify strict state agreement for all eight ranks and record measured cost. |
 | 2026-12-10 | Verify the first end-to-end state replay and begin the eight-rank formal run. |
 
@@ -31,3 +32,7 @@
 | 7 | 317 | 316.852 | 24,245,678 | 0–14 passed |
 
 Exact per-rank UIDs, certificate and readback hashes and all eight signed outputs are in the linked archive. Recheck the strict-to-rep0 dependencies with `python -B "$D/rep0_wave.py" check`. The registered `after_strict.py` sequence starts one original timed quartet per rank once that check succeeds. Only those eight timed work products can supply the rep0 comparison.
+
+**First timed wave, all eight original allocations bound.** `formal4-rep0-admissions.json` in the linked archive checks the original job and replica UIDs, matrix and budget digests, and the same-rank strict digest. For every earlier owner it records either a terminal observation or an active UID whose node was excluded. Ranks 0–7 were bound to H800 nodes 0235, 0287, 0271, 0406, 0325, 0271, 0406 and 0235 in that order. Reused nodes had finished their earlier timed work. This uses eight attempt-0 jobs; it does not require eight separate hosts over the full lifetime of the wave.
+
+At the 20:01 HKT checkpoint, ranks 0–3 each had four successful original modes, 18 independently checked files and a production timing certificate: 16 mode runs, 72 files and 752,283,684 bytes. Container seconds by rank: 480, 433, 444, 433. For rank 0 the first independent read detected a listing/byte mismatch; two subsequent same-UID inventories recorded 18 files and 188,845,836 bytes, and the unchanged full reader then passed on the same job. The other three passed the first read. Certificates release the measurements; these four cannot produce the eight-rank elapsed estimate. Command: `python3 -B "$D/capture_rep0_admissions.py"`, followed by `python3 -B "$D/archive_unit_evidence.py"`.
