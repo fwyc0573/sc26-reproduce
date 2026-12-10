@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify all eight timed quartets and actual CPU scoring readiness. |
 | 2026-12-10 | Verify placement of the eight original timed jobs and the first four released quartets. |
 | 2026-12-10 | Verify strict state agreement for all eight ranks and record measured cost. |
 | 2026-12-10 | Verify the first end-to-end state replay and begin the eight-rank formal run. |
@@ -36,3 +37,7 @@ Exact per-rank UIDs, certificate and readback hashes and all eight signed output
 **First timed wave, all eight original allocations bound.** `formal4-rep0-admissions.json` in the linked archive checks the original job and replica UIDs, matrix and budget digests, and the same-rank strict digest. For every earlier owner it records either a terminal observation or an active UID whose node was excluded. Ranks 0–7 were bound to H800 nodes 0235, 0287, 0271, 0406, 0325, 0271, 0406 and 0235 in that order. Reused nodes had finished their earlier timed work. This uses eight attempt-0 jobs; it does not require eight separate hosts over the full lifetime of the wave.
 
 At the 20:01 HKT checkpoint, ranks 0–3 each had four successful original modes, 18 independently checked files and a production timing certificate: 16 mode runs, 72 files and 752,283,684 bytes. Container seconds by rank: 480, 433, 444, 433. For rank 0 the first independent read detected a listing/byte mismatch; two subsequent same-UID inventories recorded 18 files and 188,845,836 bytes, and the unchanged full reader then passed on the same job. The other three passed the first read. Certificates release the measurements; these four cannot produce the eight-rank elapsed estimate. Command: `python3 -B "$D/capture_rep0_admissions.py"`, followed by `python3 -B "$D/archive_unit_evidence.py"`.
+
+**Rep0 original acquisition: 8/8 PASS (numerical scoring separate).** Eight distinct UIDs, eight successful timed owners, 32 original mode invocations, 144 retained files and 1,511,244,403 bytes; all eight production certificates and cloud readbacks matched. Running time per rank was 434.478–501.712 s from first observed Running vs the 1,020 s individual cap. Ranks 0 and 4 were read again on the same UID after exact stable catalogs; all the other timed original reads passed on their first invocation. Rank 6 demonstrates why “18 files” alone is insufficient: at 20:06:30 HKT the terminal catalog totaled 122,631,256 B; at 20:06:44 it still had 18 files but totaled the correct 189,570,850 B. The last three original readers waited for two successive complete catalogs, then all passed unchanged. The archive includes each UID, certificate hash, source readback, byte count and observed time.
+
+`rep0_evaluation.py` returned READY, missing proofs 0 (eight strict and eight timed), with all 32 prescribed commands and original native median 667.745131068 ms. The CPU evaluation started with those exact sources, an empty output directory and no GPUs. Timing releases are now **8/24**; elapsed and compute accuracy are evaluated separately.
