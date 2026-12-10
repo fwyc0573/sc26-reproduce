@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Released the first two missing diagnostic ranks and advanced the last four. |
 | 2026-12-10 | Replayed 30 real historical steps and exercised the actual formal gate. |
 | 2026-12-10 | Check the actual eight-rank simulation and released-matrix input boundary. |
 | 2026-12-10 | Record measured native profile coverage across repetitions. |
@@ -11432,3 +11433,5 @@ The actual simulator input path refused the two authentic `on` rank traces befor
 10 — Completed the repository rule, real CPU formal-input check, 30-step eight-rank historical control and two-rank parser preflight. The current engine reproduced all 30 archived predictions exactly; native median errors were 17.16%, 0.70%, 4.59% with overlap disabled. For the requested overlap case the explicit native input passed and `prepare_matrix` rejected missing per-unit bounds. Six distinct diagnostic plans were reproduced and all six passed the actual SDK serialization check without creating jobs. The first full overlap comparison remains in progress; neither CPU preparation nor a historical result counts as a formal position. [Commands, measurements and evidence](test_report_2026-12-10_e2e_first.md).
 
 10 — Proven bounds and native-vs-model service comparison: [report and reproducible evidence](test_report_2026-12-10_e2e_first.md). All 280 native bucket identities matched. The current analytical lane consumes five stage-zero siblings in completion-record order; on rank 1 this disagrees with host launch order on 10/10 measured steps. A candidate fix is tested separately pending the original full-case baseline. Rep0 rank 0 `exp-1210-145604-777597` and rank 4 `exp-1210-150024-731015` have original platform UIDs; a preliminary historical-Pod-404 registration refusal allocated nothing. No replacement or new native collection.
+
+10 — ranks 0 and 4 rep0 independently verified all four modes; both decoded all ten `event_on` samples. [Evidence and explicit-command GPU comparison](test_report_2026-12-10_e2e_first.md). Rank 2 is running; the remaining four attempts share the same native reference and fixed rank-specific input. Formal 0/24.

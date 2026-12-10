@@ -1,0 +1,87 @@
+{
+  "decision": "approve-registration-and-launch",
+  "manifest_sha256": "49a549d70c2c0a2f1c7ecffe9ae416225466a78bf6a6dc5e805d8315dd3adf61",
+  "decision_reference": "Standing user authorization for comparable budgets and parallel E2E work; both representative originals independently passed; the four remaining rank inputs are necessary for a real first-window E2E measurement.",
+  "units": [
+    {
+      "rank": 2,
+      "plan_sha256": "2c3033159f3a12a4134a2e62d020ae050e656398bd7ac224678e5d73f37f4cc4",
+      "budget_sha256": "347def4bfc6522244a7b59379b32258a21ef90df28fcc3913c29304795afff5c",
+      "strict_uid": "7e24daaf-1212-4b27-a835-16d561f6c319",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 25,
+      "bytes": 536870912
+    },
+    {
+      "rank": 3,
+      "plan_sha256": "b0addb380bf0fecd67746e9588e7e1833c622d40d8fef4b103dd2670f55c1496",
+      "budget_sha256": "7ddba24bce921d0c40896aadc330d612fb2b7ddcaaf0f771e4fd1288f1c31f07",
+      "strict_uid": "82d6c728-3cd5-4292-8232-2bdd4d0d9bcd",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 25,
+      "bytes": 536870912
+    },
+    {
+      "rank": 6,
+      "plan_sha256": "fd10b85791c930c8ac46c9733b49eb8ad60a57b38feca648f3418650d861bc07",
+      "budget_sha256": "9becacdf47f709b41b053f211ad238fdd9b3ce0289ebd65ae498a8bc021539d4",
+      "strict_uid": "21ef31f3-d45e-43f3-a45f-4df2556b8c70",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 40,
+      "bytes": 536870912
+    },
+    {
+      "rank": 7,
+      "plan_sha256": "a474185ea644c873b74c25576e5b44216227220fd46d4f2ac8a1005a49508087",
+      "budget_sha256": "b89d054e0f357764f290b418eec77ac19cb8468d41b10a5e5c4d0977163becad",
+      "strict_uid": "b5c82a49-6ff9-4074-a074-5abb29b27c0a",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 40,
+      "bytes": 536870912
+    }
+  ],
+  "first_wave": [
+    {
+      "rank": 0,
+      "uid": "7c3896a7-c165-4d28-9606-87bbc733b4b1",
+      "node": "gpu-h800-0157.host.platform.shaipower.com",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_rep0_verified.json",
+      "artifacts": 18,
+      "reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d"
+    },
+    {
+      "rank": 4,
+      "uid": "72a0b47b-bdd8-4907-9c01-3891089adc39",
+      "node": "gpu-h800-0040.host.platform.shaipower.com",
+      "verified": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank4_rep0_verified.json",
+      "artifacts": 18,
+      "reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d"
+    }
+  ],
+  "first_even_parser_sha256": "62f51b1d677bcf0fc9179f2c6d4c63b303b34cd861fc7eefe9dbd0e8ab79a0a4",
+  "limits": "Four original attempts; each 1 H800, 8 CPUs, 128000 MiB, 512 MiB. Ranks 2/3: 25 min each; 6/7: 40 min each. No replacement; no formal position. No synthetic rank substitute."
+}
