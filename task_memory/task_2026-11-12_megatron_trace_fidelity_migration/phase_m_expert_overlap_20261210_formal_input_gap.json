@@ -1,0 +1,174 @@
+{
+  "case": "expert_replicas_overlap",
+  "marker": "d10qov3",
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "native_reference_consumed": true,
+  "verified_operational_units": {
+    "0/strict": {
+      "uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict_verified.json",
+      "receipt_sha256": "ee685308dcb5ee6a422aeb23089f9cd2919435321bab09b8f3e2d794c0a413fc",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank0_strict_plan.json",
+      "plan_sha256": "7692f742e64cd86674ceda2f3e269d05dafa1e6bef920d3ce60ab78bbba999f5",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "1/rep0": {
+      "uid": "4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0_verified.json",
+      "receipt_sha256": "42cb3795f463f1fc70b5c8ef166daaab757607acab7d1ae81ccc8fca73804775",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0_plan.json",
+      "plan_sha256": "d284acb9f8c0d39e684f7dab3fc7ffa4525bafc4542c22e75f3361de10237986",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "1/strict": {
+      "uid": "7e6889d4-05d0-40b7-838a-29c2d727a3cf",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_strict_verified.json",
+      "receipt_sha256": "137ac760aadcd5c893127ce3b47e1a691c81aefb672c814ca5168f35715aeff6",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_strict_plan.json",
+      "plan_sha256": "71df268876e029ac1a63b192d52587a0c9d3210879f1caafe55a22e9d8310ccc",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "2/strict": {
+      "uid": "7e24daaf-1212-4b27-a835-16d561f6c319",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank2_strict_verified.json",
+      "receipt_sha256": "ee139ebef00cb6745ee1ac102c92e49c3c1dbf1fe705d02f2cb3b009206a9863",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank2_strict_plan.json",
+      "plan_sha256": "6a3f3343381d095d4c086dca71a505dda40adf62b0acf82400ca9b516ba585de",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "3/strict": {
+      "uid": "82d6c728-3cd5-4292-8232-2bdd4d0d9bcd",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict_verified.json",
+      "receipt_sha256": "7304251571e40c6260de76011ec01023a988d593fab56a4dab17cf01770b7c52",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_strict_plan.json",
+      "plan_sha256": "3473375df3371b98a32d7862f0125b3a12604f41ea922f006f42d4b7e56fcb55",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "4/strict": {
+      "uid": "6e1fe349-c550-4daa-8ca3-a68788acafd5",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank4_strict_verified.json",
+      "receipt_sha256": "64940afbe9b7ba3b8af8920f5bdfdf540bdd199534b68c9adefda435325d04f2",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank4_strict_plan.json",
+      "plan_sha256": "5141ade6e9f76d8edddb8bd7b219e587981fd7c6b980827c7fa7eb54e11acf34",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "5/rep0": {
+      "uid": "16e03843-bedf-4acf-88a8-f2ea158a501b",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0_verified.json",
+      "receipt_sha256": "050fbbd3576050004f55b5146d07042615036adfffa5f842348147ca766143ac",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0_plan.json",
+      "plan_sha256": "bf78bcb227a7d66af8b5fa39eddac64390acbb09d24cc73f6313d9bb8dbbe497",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "5/strict": {
+      "uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_strict_verified.json",
+      "receipt_sha256": "7c37c3c4f001e5f5da56caea65afbe47e965636b8173c6473fecf5e265ca323c",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_strict_plan.json",
+      "plan_sha256": "432a51e3196936c3ac3f8d3a81d4722b68e483b52edb93ae7aad4d37bc18cde9",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "6/strict": {
+      "uid": "21ef31f3-d45e-43f3-a45f-4df2556b8c70",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_verified.json",
+      "receipt_sha256": "af5bc6ec6ea9d47b0472ac4427a0d9bb297de0ac7ba1c0e154de9bc3f38d9e25",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank6_strict_plan.json",
+      "plan_sha256": "7d95f43990f2f0f69bb90691895ffc83a3112c42790d8081cc64e01b1db328ae",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    },
+    "7/strict": {
+      "uid": "b5c82a49-6ff9-4074-a074-5abb29b27c0a",
+      "receipt": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank7_strict_verified.json",
+      "receipt_sha256": "36b0b71e0cba4766f796152de05e1a749a0270c68faee67d0d0e78d93dc8ca43",
+      "plan": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank7_strict_plan.json",
+      "plan_sha256": "ea141165f82ac16dea7f116c2287c07be1eece340622d3788b1ee82df4c0bd28",
+      "purpose": "operational-diagnostic-only",
+      "formal_eligible": false
+    }
+  },
+  "observed_on_trace_inputs": {
+    "1": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+      "sha256": "1b01fbcdf9f4e355c004b9d6e9ebe8de84ce77e5ae41e2fb4c7878184bee39fc",
+      "bytes": 1155129
+    },
+    "5": {
+      "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on/samples/rank5.txt",
+      "sha256": "5d6978a9865afe201e03bcc529fe1c567ca29f6947067fcb180ed6c88ebe1f44",
+      "bytes": 1211725
+    }
+  },
+  "repetition_slots": {
+    "0": {
+      "observed_diagnostic_ranks": [
+        1,
+        5
+      ],
+      "absent_timed_ranks": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "1": {
+      "observed_diagnostic_ranks": [],
+      "absent_timed_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "2": {
+      "observed_diagnostic_ranks": [],
+      "absent_timed_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "production_refusals": {
+    "1/rep0": "Replay requires a released-unit matrix",
+    "5/rep0": "Replay requires a released-unit matrix",
+    "simulation": "Simulation assembly needs exactly every case rank",
+    "allocation_bounds": "expert_replicas_overlap rank0/strict: no registered per-rank/unit elapsed bound; missing allocation elapsed estimate from case-specific operational or measured evidence (startup through worker publication, including cold children and profile flush)"
+  },
+  "residual_policies": {
+    "native": null,
+    "fake": null
+  },
+  "missing_timed_observations": 22,
+  "formal_units": 0,
+  "formal_units_required": 24,
+  "simulated_step_ms": null,
+  "scope": "Real entry refused the two complete authentic measured on traces on the rank identity precondition before reading step contents. No engine ran and no rows were projected. Operational strict or rep0 plans are not released-unit matrix plans.",
+  "archive": "phase_m_expert_overlap_20261210_formal_input_gap_checks.tar.gz",
+  "archive_sha256": "49606e213606ca7ca104c24205775fc30fb4659b7a33a6973fce1eb4d5d37dd4",
+  "checked_sources": {
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "933304975ce83dd2e6ad6587b85f4401bab61d9b30c83d366652da0fa82da792",
+    "tests/integration/megatron_fidelity/target_timing_release.py": "ed74f8e58f460ef372a114e3ccb03917b6b5e5f5a9fa37a59caad8e894b51ed0",
+    "tests/integration/megatron_fidelity/target_dense_timing_matrix.py": "df75807ef37ee577d75e8d77ca38af3b0b349c4364d400ef2575f19ac286e4f7"
+  }
+}

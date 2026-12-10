@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Check the actual eight-rank simulation and released-matrix input boundary. |
 | 2026-12-10 | Record measured native profile coverage across repetitions. |
 | 2026-12-10 | Measure recorded command duration before judging overlap simulation. |
 | 2026-12-10 | Verify replay launch order, trigger ranges and the identities of unassigned GPU activities. |
@@ -333,3 +334,7 @@ Exact Python and Nsight commands, inputs, SHA-256 values, original and corrected
 Rep0: explicit total GPU medians across the eight ranks ranged 58.185–61.048 ms; rank 3 had the highest median. Trace-off host slowest rank count: {'4': 10}. The GPU and host statistics come from distinct executions.
 
 Rep1: explicit total GPU medians across the eight ranks ranged 58.418–61.008 ms; rank 2 had the highest median. Trace-off host slowest rank count: {'5': 2, '6': 6, '7': 2}. The GPU and host statistics come from distinct executions.
+
+The actual simulator input path refused the two authentic `on` rank traces before step assembly: `Simulation assembly needs exactly every case rank`. Both verified rep0 operational plans independently failed the released-matrix reader: `Replay requires a released-unit matrix`. Of 24 rank/repetition positions, two have diagnostic timing only; 22 have no matching timing observations (six ranks in rep0, eight in each later repetition). All eight stricts are separate operational evidence. The native reference is available; the formal allocation contract independently reports a missing registered rank0/strict elapsed bound. No registered formal units, simulated step, new run or budget. The sample-level CPU work on this diagnostic pair stops here. Future formal planning must identify a measured input/release and an elapsed bound for each required unit; it cannot promote operational receipts or copy rank traces. [Released-input inventory and real refusals](phase_m_expert_overlap_20261210_formal_input_gap.json).
+
+`systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B two-layout-timing/formal-input-gap.py` on kun-workspace-vgen2 (Python 3.12.13, consolidation analysis tree). **PASS** for the expected source/identity refusals: 10 verified operational UIDs, two original trace hashes, exact missing ranks, no step output. Formal timing: **not run**.
