@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Test the rank contribution on all ten original steps and compare same-work replay conditions. |
 | 2026-12-10 | Reconcile all ten formal step times and test forward timing and transport independently. |
 | 2026-12-10 | Record the independently reproduced formal rep0 failure and its MG disposition. |
 | 2026-12-10 | Complete independent colocated eight-rank E2E; record the formal matrix and its separate allocation. |
@@ -11491,3 +11492,7 @@ Parallel local disk cleanup, per user request: removed eight original-download m
 Parallel cleanup completed: the closed independent review’s regenerable SQLite export freed a further 216,100,864 bytes; cumulative verified reclaimed blocks are 13,504,892,928 bytes (12.58 GiB). Four unverified downloads and all original captures remain. [Cleanup evidence](test_report_2026-12-10_local_cleanup.md).
 
 10 — **E2E component RCA complete; formal status unchanged.** The exact replay of the original ten reports gave 721.455 ms vs 667.745 ms native. Zero explicit transport on the intact schedule: 718.380 ms. Substitute only the matched forward timing from the independent colocated diagnostic: 668.770 ms. All ten steps shorten without changing the communication inputs. Three original rank 6 / ordinal 14 / microbatch 0 marker intervals contain +51.04 ms in that single command; even eliminating that whole step could correct at most 6.045 ms of the median. Native profile partitions 80/80 windows exactly but its perturbation prevents a physical decomposition of trace-off time. Verified 289 input/source/witness hashes and maintained the 5% compute gate and 10% E2E gate. AGY reviewed the interpretation of the baseline, transport and lower-bound evidence; the later forward swap was independently checked from original inputs. No GPU submissions, simulator changes or additional timing releases. [Commands, original-versus-diagnostic tables and next discriminating check](test_report_2026-12-10_formal4_e2e_components.md).
+
+10 — **Physical RCA:** historical input/clock checks and full eight-rank intervention screen completed. The original 105.39 ms rank-6 command is real, but changing only rank 6 forward timing affects just one of ten ordinals and saves 6.045 ms of the median; changing the other seven saves 49.560 ms. Rank 7 alone saves 18.410 ms. Independent controls, command/stream observations and test commands: [test_report_2026-12-11_rank6_forward_rca.md](test_report_2026-12-11_rank6_forward_rca.md). Formal 8/24 HOLD and Ticket 12 unchanged.
+
+10 — **Independent GPU diagnostic complete.** `exp-1211-001547-710392` ran all four processes on one H800 in 417 s; final readback of 20 files (74,300,815 bytes) verified against the same UID. Neither original-mode control reproduced the spike (ordinal 14: 46.29 / 44.58 ms). Three of four new rank-6 inputs yield a full-graph 715.410 ms; CUPTI materially perturbs timing (859.950 ms) and loses local rows. No repair or new formal score; stop this specific probe.

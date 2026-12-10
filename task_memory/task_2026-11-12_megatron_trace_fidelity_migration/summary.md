@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Archive the rank-specific E2E sensitivity and diagnostic boundary for Formal4 rep0. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
@@ -338,3 +339,5 @@ For the original ranks 2 and 6, even giving all unmarked native GPU time to back
 The T10-PAIR8 allocation `exp-1210-183237-642556` has been created. Its independent full-window result and all formal acceptance criteria remain open. [Evidence](test_report_2026-12-10_colocated_e2e.md).
 
 Ticket 10 delivered independent native/replay residual policies and 32 evidence-based elapsed estimates for Expert overlap. Native 240/240, replay 160/160, differing source roles remained distinguishable on the held-out profiles; compute clocks unchanged. The eight-card placement diagnostic has a fresh ten-step native median of 647.813 ms. Three-repetition formal fidelity, Ticket 10 and MG remain open. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
+
+**Expert overlap rep0 physical RCA (Ticket 10).** Original predictions reproduce across all ten native steps (721.455 vs 667.745 ms, +8.043%). Forward-only substitutions distinguish rank 6 (−6.045 ms), the seven others (−49.560 ms) and all ranks (−52.685 ms). Rank 7 has two distinct clusters of 392 longer matched intervals that do not recur together in the independent profiled run. [Complete measured RCA, diagnostic job and reproduction](test_report_2026-12-11_rank6_forward_rca.md); unprofiled hardware causality and four total/backward compute misses remain open. Keep the historical 8/24 releases, rep1/rep2 held, and Ticket 12 blocked.
