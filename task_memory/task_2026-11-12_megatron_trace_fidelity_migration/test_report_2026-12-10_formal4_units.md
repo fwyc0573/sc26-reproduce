@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify strict state agreement for all eight ranks and record measured cost. |
 | 2026-12-10 | Verify the first end-to-end state replay and begin the eight-rank formal run. |
 
 [Published matrix and spending limits](test_report_2026-12-10_expert_overlap_formal_estimate.md) · [Certified original units, exact per-rank costs and readbacks](phase_m_expert_overlap_20261210_formal4_units.tar.gz). A strict readback proves agreement on initial and per-step state for the one rank; it contributes zero timing repetitions. Only the original attempt for each unit is permitted.
@@ -16,10 +17,17 @@
 
 **Timing criteria.** The released native reference `20261210qovref2` gives a rep0 ten-step median of 667.745131068 ms (max of eight native ranks at each ordinal 5–14). Use eight released `on` rank traces for the E2E simulation; compare the ten-step medians at 10% and report every ordinal without trimming. For each rank separately compare the native and `on_nvtx` profile GPU times for total, forward, backward and optimizer, at 5% per cell; verify all ten bucket matching windows. Later repetitions require the complete rep0 assessment. The independently measured colocated diagnostic is not part of this matrix.
 
-**Latest released stricts.** Each row has its own original job, original cloud readback and production certificate.
+**All eight formal stricts: PASS.** Eight distinct job and replica UIDs; eight production certificates. Independent comparison of the original files verified six initial fields and 17 fields in each of 120 rank-steps. All eight used attempt 0; no replacement. The 32 files total 193,839,928 bytes. The first cloud reads for ranks 1 and 3 saw inconsistent directory counts/bytes. After the listings stabilized, the unchanged reader passed for the same original UIDs. Both failures and the subsequent checks are preserved. There is no elapsed-time score at this step.
 
 | Rank | Container seconds | Seconds from observed Running | Original bytes | State ordinals |
 | ---: | ---: | ---: | ---: | --- |
 | 0 | 319 | 316.579 | 24,315,040 | 0–14 passed |
 | 1 | 278 | 276.770 | 24,180,175 | 0–14 passed |
 | 2 | 347 | 346.095 | 24,173,984 | 0–14 passed |
+| 3 | 317 | 315.601 | 24,179,975 | 0–14 passed |
+| 4 | 346 | 348.331 | 24,261,371 | 0–14 passed |
+| 5 | 331 | 336.163 | 24,245,460 | 0–14 passed |
+| 6 | 331 | 329.928 | 24,238,245 | 0–14 passed |
+| 7 | 317 | 316.852 | 24,245,678 | 0–14 passed |
+
+Exact per-rank UIDs, certificate and readback hashes and all eight signed outputs are in the linked archive. Recheck the strict-to-rep0 dependencies with `python -B "$D/rep0_wave.py" check`. The registered `after_strict.py` sequence starts one original timed quartet per rank once that check succeeds. Only those eight timed work products can supply the rep0 comparison.
