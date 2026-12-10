@@ -92,6 +92,8 @@ def source_files(kind, task, matrix, fake_policy=None, case="dense", native_mark
             files.add(policy)
             policy = read_json(policy)
         if isinstance(policy, dict):
+            if policy.get("scalar_sources"):
+                files.add(scripts / "expert_overlap_scalars.py")
             verify_sources(policy["source_sha256"])
             if capture_kind == "native" or kind != "native":
                 source = (matrix if capture_kind == "fake" else

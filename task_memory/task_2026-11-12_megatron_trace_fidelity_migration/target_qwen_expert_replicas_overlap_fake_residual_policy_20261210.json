@@ -1,0 +1,496 @@
+{
+  "case": "expert_replicas_overlap",
+  "capture_kind": "fake",
+  "evidence": "test_report_2026-12-10_overlap_sources.md (fake original profiles and source-bound row verification)",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py": "b0e063357d96917ef569ee542dae347e81fbd15ac7f28e3adb83cb378e520a8e",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_parallel_replay.py": "9c6699289b4cd65b4b13c342f001b969ae0c1e9f0cbb3abb0ced209b8c1c57bd",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_utils.py": "d1aff14179353c469d891aa367ca7dc8ff756add1999eb9b5e897a19ca234295",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/optimizer/optimizer.py": "e23718ccb3d8cfe89d38e7214beb1b365332796368fef625a717127916cdcb21",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/argument_utils.py": "977593174e884b7ab344335c32d12f8a233290cccbca779fbfde9a205856f79c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/transformer_config.py": "06f848e3abdf537d8c7c414644c6d1ce8d38b056fe847de9141ff8c995726636",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/model_parallel_config.py": "29283531b53ba0be4d3c5ad7ff9500abafdd32abacf035c2bf22d66252a53051",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/initialize.py": "3e453b71ff86bd5b304c98f1543a078b97114fad508cdf016614ed7b8dc680f7",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/config/resilience_config.py": "612835a1a2a8c5ca526b0d07a12d8a4852c94f2484a9d8f346aa3a77178ade01",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/global_vars.py": "360fdd82650b8d0b23fa12812e67e72c5a052860bb60563bae5c965cd87a2e1c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505"
+  },
+  "groups": [
+    {
+      "group": "token_accumulator_alloc_fill",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:2357 zeros([]) allocation fill",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_forward",
+        "required_ranges": [
+          "aten::zeros",
+          "aten::empty",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "token_accumulator_zero",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:2357 zeros([]) zero fill",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_forward",
+        "required_ranges": [
+          "aten::zeros",
+          "aten::zero_",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "accumulate_microbatch_tokens",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:2397,2444 total_num_tokens += num_tokens",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::add_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "pipeline_output_pseudo_deallocation",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:172-202,2402,2463; argument_utils.py:409. Replace each sent output storage with a one-element tensor of its original dtype.",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::empty",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "aux_scale_unit_alloc",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:255-269,358-367; training.py:4826; optimizer.py:488-490; moe_utils.py:353-363. One MoE loss-scale update after each forward. The non-last stage does not wrap calc_loss in loss_func.",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::ones",
+          "aten::empty",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "aux_scale_unit_fill",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:255-269,358-367; training.py:4826; optimizer.py:488-490; moe_utils.py:353-363. One MoE loss-scale update after each forward. The non-last stage does not wrap calc_loss in loss_func.",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::ones",
+          "aten::fill_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "aux_scale_multiplications",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:255-269,358-367; training.py:4826; optimizer.py:488-490; moe_utils.py:353-363. One MoE loss-scale update after each forward. The non-last stage does not wrap calc_loss in loss_func.",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 16
+        },
+        "4": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 16
+        },
+        "2": {
+          "kernel": 16
+        },
+        "3": {
+          "kernel": 16
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::mul"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "aux_scale_microbatch_divisor",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:255-269,358-367; training.py:4826; optimizer.py:488-490; moe_utils.py:353-363. One MoE loss-scale update after each forward. The non-last stage does not wrap calc_loss in loss_func.",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "aux_scale_copy",
+      "source": "target megatron/core/pipeline_parallel/schedules.py:255-269,358-367; training.py:4826; optimizer.py:488-490; moe_utils.py:353-363. One MoE loss-scale update after each forward. The non-last stage does not wrap calc_loss in loss_func.",
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 8
+        },
+        "4": {
+          "memcpy": 0
+        },
+        "1": {
+          "memcpy": 8
+        },
+        "2": {
+          "memcpy": 8
+        },
+        "3": {
+          "memcpy": 8
+        },
+        "5": {
+          "memcpy": 0
+        },
+        "6": {
+          "memcpy": 0
+        },
+        "7": {
+          "memcpy": 0
+        }
+      },
+      "selector": {
+        "activity": "memcpy",
+        "position": "before_optimizer",
+        "required_ranges": [
+          "aten::copy_"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "loss_report_stack",
+      "source": "target megatron/training/training.py:3559-3565,3601-3603",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "after_optimizer",
+        "required_ranges": [
+          "aten::vstack",
+          "aten::cat"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "loss_report_sum",
+      "source": "target megatron/training/training.py:3559-3565,3601-3603",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "after_optimizer",
+        "required_ranges": [
+          "aten::sum"
+        ],
+        "exact_ranges": true
+      }
+    },
+    {
+      "group": "loss_report_ratio",
+      "source": "target megatron/training/training.py:3559-3565,3601-3603",
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      },
+      "selector": {
+        "activity": "kernel",
+        "position": "after_optimizer",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true
+      }
+    }
+  ],
+  "scalar_sources": {
+    "rerun": "megatron/core/rerun_state_machine.py:254–270,326–332; training rerun_requested vote (world SUM).",
+    "sample_count": "megatron/training/training.py:3256–3297,3486; PP sample-count broadcast and read.",
+    "update_ok": "megatron/training/training.py:3531 and megatron/training/utils/common_utils.py:388–404; optimizer update flag (MP MIN).",
+    "grad_norm": "megatron/training/training.py:3534 and megatron/training/utils/common_utils.py:363–385; optimizer grad norm (MP MAX and two reads)."
+  }
+}

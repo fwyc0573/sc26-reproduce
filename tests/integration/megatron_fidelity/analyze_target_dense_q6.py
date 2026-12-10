@@ -202,7 +202,7 @@ def native_steps(inputs, business_path, verified_path, case="dense"):
                      "repetition_medians_ms": medians, "descriptive": spread(medians)}
 
 
-def observed_profile(inputs, profile, database, destination, warmup_steps=5, include_overlap=False):
+def observed_profile(inputs, profile, database, destination, warmup_steps=5, include_overlap=False, residual_policy=None):
     destination.parent.mkdir(parents=True, exist_ok=True)
     scratch_sqlite = None
     try:
@@ -218,7 +218,11 @@ def observed_profile(inputs, profile, database, destination, warmup_steps=5, inc
             with destination.with_suffix(".export.log").open("x") as output:
                 subprocess.run(command, check=True, stdout=output, stderr=subprocess.STDOUT)
         with sqlite3.connect("file:" + str(Path(database).resolve()) + "?mode=ro", uri=True) as connection:
-            result = analyze(connection, "dense_native_sample", warmup_steps=warmup_steps)
+            witness = None
+            if residual_policy and residual_policy.get("scalar_sources"):
+                from expert_overlap_scalars import scalar_witness
+                witness = scalar_witness
+            result = analyze(connection, "dense_native_sample", warmup_steps=warmup_steps, residual_witness=witness)
             if include_overlap:
                 result["overlap_ranges"] = overlap_profile_ranges(connection)
     finally:
@@ -337,7 +341,8 @@ def attribute_native(inputs, directory, output, case="dense", residual_policy=No
         tag = command["tag"]
         analysis = observed_profile(inputs, Path(directory) / (tag + ".nsys-rep"),
                                     Path(directory) / (tag + ".sqlite"), output / (tag + ".sqlite"),
-                                    **({"include_overlap": True} if case.overlap_grad_reduce else {}))
+                                    **({"include_overlap": True} if case.overlap_grad_reduce else {}),
+                                    **({"residual_policy": residual_policy} if residual_policy else {}))
         summary = summarize_steps(analysis, 5, 10, case.world,
                                   residual_kind=None if case.overlap_grad_reduce and residual_policy is None else "native",
                                   residual_policy=residual_policy, case=case.name)
@@ -867,7 +872,8 @@ def predict_empirical(inputs, matrix, output, plan, fake_policy=None):
             profile_row = next(row for row in selected[repetition]['on_nvtx'] if row['rank'] == rank)
             capture_samples(inputs, profile_row['rank_business'], profile_row['trace'], rank, 'on_nvtx', case.name)
             analysis = observed_profile(inputs, profile_row['profile'], None,
-                exports / f'repetition{repetition}_rank{rank}_on_nvtx.sqlite')
+                exports / f'repetition{repetition}_rank{rank}_on_nvtx.sqlite',
+                **({'residual_policy': fake_policy} if fake_policy else {}))
             if any(f'|rank={rank}|' not in step['label'] for step in analysis['steps']):
                 raise ValueError('Fake profile rank differs from the matrix identity')
             summary = summarize_steps(analysis, 5, 10, case.world, residual_kind='fake',
@@ -1042,7 +1048,8 @@ def analyze_formal(inputs, matrix, native, actual_steps, output, fake_policy=Non
                 if mode == "on":
                     continue
                 analysis = observed_profile(inputs, item["profile"], None,
-                    output / "exports" / f"repetition{repetition}_rank{rank}_{mode}.sqlite")
+                    output / "exports" / f"repetition{repetition}_rank{rank}_{mode}.sqlite",
+                    **({"residual_policy": fake_policy} if fake_policy else {}))
                 if any(f"|rank={rank}|" not in step["label"] for step in analysis["steps"]):
                     raise ValueError("Fake profile rank differs from the matrix identity")
                 summary = summarize_steps(analysis, 5, 10, case.world, residual_kind="fake", residual_policy=fake_policy, **case_options)

@@ -1,0 +1,534 @@
+{
+  "case": "expert_replicas_overlap",
+  "capture_kind": "native",
+  "source_sha256": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2/megatron/profiler/core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2/tests/integration/megatron_fidelity/capture_target_native.py": "84606f4882e50ce28eba5d85a41205966b52af4c72476a3ef8a6833d7b4bd8a1",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2/tests/integration/megatron_fidelity/capture_target_native_timing.py": "f971811fba66dfa286bb009127900bb100273013b86ae55810a9d9aa7d92e528",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2/tests/integration/megatron_fidelity/audit_old_dense_work.py": "ddc545e6c8751e87547ba8293f3e1e19ddc529f63918b88047269177b994d61f",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/pretrain_gpt.py": "ead299ef4e42cd444a931fe61d5778b274acae572d9fca3025de5549dd2c02f5",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/schedules.py": "4d1c5904df165b8917029602466ebb0f5409db591b912e6969f4561ecc385171",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/pipeline_parallel/p2p_communication.py": "db47fe2b5eed3fae92536ae456fab5e9925d19645be114c6b45869bf4988fd33",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/rerun_state_machine.py": "628f9550686505275eddfda7f444ebee51c573f0790d6927027444660f51a5ea",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/config/resilience_config.py": "612835a1a2a8c5ca526b0d07a12d8a4852c94f2484a9d8f346aa3a77178ade01",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/argument_utils.py": "977593174e884b7ab344335c32d12f8a233290cccbca779fbfde9a205856f79c",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/training.py": "8b00df47652bb8989b8f176d71c4c51fb63773f788f216c9d1c7a17fc6744de9",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/utils/common_utils.py": "ed07b9be226fa24021cc6f342bd17b72796ffe9d5a9638ec2d01900d9b4f4505",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/initialize.py": "3e453b71ff86bd5b304c98f1543a078b97114fad508cdf016614ed7b8dc680f7",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/training/arguments.py": "6e17772e4c97caf2ad3ede1bbd7c14cbfc5d8f7b5c2e08d4204bdce7172ed486",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/post_training/utils.py": "5d7c9a63d53a6def561941760eccc21b3ab94d2c86ac331987b460848dd68fbb",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/model_parallel_config.py": "29283531b53ba0be4d3c5ad7ff9500abafdd32abacf035c2bf22d66252a53051",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/transformer_config.py": "06f848e3abdf537d8c7c414644c6d1ce8d38b056fe847de9141ff8c995726636",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/optimizer/optimizer.py": "e23718ccb3d8cfe89d38e7214beb1b365332796368fef625a717127916cdcb21",
+    "/data/ycfeng/tmp/megatron-target-685fb8b/megatron/core/transformer/moe/moe_utils.py": "d1aff14179353c469d891aa367ca7dc8ff756add1999eb9b5e897a19ca234295",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2/megatron/profiler/cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1"
+  },
+  "groups": [
+    {
+      "group": "token_empty_fill",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2357",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::empty",
+          "aten::zeros"
+        ],
+        "exact_ranges": true,
+        "position": "before_forward"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      }
+    },
+    {
+      "group": "token_zero_fill",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2357",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::zero_",
+          "aten::zeros"
+        ],
+        "exact_ranges": true,
+        "position": "before_forward"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 1
+        },
+        "1": {
+          "kernel": 1
+        },
+        "2": {
+          "kernel": 1
+        },
+        "3": {
+          "kernel": 1
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      }
+    },
+    {
+      "group": "moe_ones_empty",
+      "source": "megatron/core/pipeline_parallel/schedules.py:255-269,359-361",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::empty",
+          "aten::ones"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "group": "moe_ones_fill",
+      "source": "megatron/core/pipeline_parallel/schedules.py:255-269,359-361",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::ones"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "group": "moe_loss_scale_multiplications",
+      "source": "megatron/core/pipeline_parallel/schedules.py:255-269,359-367; megatron/training/training.py:4826; megatron/core/optimizer/optimizer.py:488-490",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::mul"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 16
+        },
+        "1": {
+          "kernel": 16
+        },
+        "2": {
+          "kernel": 16
+        },
+        "3": {
+          "kernel": 16
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "group": "moe_microbatch_div",
+      "source": "megatron/core/pipeline_parallel/schedules.py:359-367",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 0
+        },
+        "5": {
+          "kernel": 0
+        },
+        "6": {
+          "kernel": 0
+        },
+        "7": {
+          "kernel": 0
+        }
+      }
+    },
+    {
+      "group": "moe_save_scale",
+      "source": "megatron/core/pipeline_parallel/schedules.py:367; megatron/core/transformer/moe/moe_utils.py:353-363",
+      "selector": {
+        "activity": "memcpy",
+        "required_ranges": [
+          "aten::copy_"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "memcpy": 8
+        },
+        "1": {
+          "memcpy": 8
+        },
+        "2": {
+          "memcpy": 8
+        },
+        "3": {
+          "memcpy": 8
+        },
+        "4": {
+          "memcpy": 0
+        },
+        "5": {
+          "memcpy": 0
+        },
+        "6": {
+          "memcpy": 0
+        },
+        "7": {
+          "memcpy": 0
+        }
+      }
+    },
+    {
+      "group": "token_add",
+      "source": "megatron/core/pipeline_parallel/schedules.py:2397,2444",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::add_"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      }
+    },
+    {
+      "group": "pipeline_output_empty",
+      "source": "megatron/core/pipeline_parallel/schedules.py:172-202,2396-2402,2456-2463",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::fill_",
+          "aten::empty"
+        ],
+        "exact_ranges": true,
+        "position": "before_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 8
+        },
+        "1": {
+          "kernel": 8
+        },
+        "2": {
+          "kernel": 8
+        },
+        "3": {
+          "kernel": 8
+        },
+        "4": {
+          "kernel": 8
+        },
+        "5": {
+          "kernel": 8
+        },
+        "6": {
+          "kernel": 8
+        },
+        "7": {
+          "kernel": 8
+        }
+      }
+    },
+    {
+      "group": "loss_stack",
+      "source": "megatron/training/training.py:3558-3601",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::cat",
+          "aten::vstack"
+        ],
+        "exact_ranges": true,
+        "position": "after_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      }
+    },
+    {
+      "group": "loss_sum",
+      "source": "megatron/training/training.py:3558-3601",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::sum"
+        ],
+        "exact_ranges": true,
+        "position": "after_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      }
+    },
+    {
+      "group": "loss_ratio",
+      "source": "megatron/training/training.py:3602-3603",
+      "selector": {
+        "activity": "kernel",
+        "required_ranges": [
+          "aten::div"
+        ],
+        "exact_ranges": true,
+        "position": "after_optimizer"
+      },
+      "counts_by_rank": {
+        "0": {
+          "kernel": 0
+        },
+        "1": {
+          "kernel": 0
+        },
+        "2": {
+          "kernel": 0
+        },
+        "3": {
+          "kernel": 0
+        },
+        "4": {
+          "kernel": 1
+        },
+        "5": {
+          "kernel": 1
+        },
+        "6": {
+          "kernel": 1
+        },
+        "7": {
+          "kernel": 1
+        }
+      }
+    }
+  ],
+  "scalar_sources": {
+    "rerun": "megatron/training/training.py:3338; megatron/core/rerun_state_machine.py:268-270,325-332",
+    "sample_count": "megatron/training/training.py:3258-3297,3486; pretrain_gpt.py:245-265,297",
+    "update_ok": "megatron/training/training.py:3498,3524-3532; megatron/training/utils/common_utils.py:397-404",
+    "grad_norm": "megatron/training/training.py:3533-3538; megatron/training/utils/common_utils.py:375-385"
+  },
+  "evidence": "test_report_2026-12-10_overlap_sources.md (native original profiles and source-bound row verification)",
+  "capture": {
+    "uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+    "receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_submission_20261210qovref2.json",
+    "receipt_sha256": "d97a9ff117fb9e8092085db6191530abd81c7d9d9809261486230522878d80ce",
+    "profiles": {
+      "repetition0_nvtx": {
+        "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2/repetition0_nvtx.nsys-rep",
+        "sha256": "2c7ca51e3f82e07d713be6182a2a5f7ad3e9bc447f58ae07653788a7c0d41197",
+        "database": "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep0-cpu/repetition0_nvtx.sqlite",
+        "sqlite_bytes": 4054593536
+      },
+      "repetition1_nvtx": {
+        "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2/repetition1_nvtx.nsys-rep",
+        "sha256": "2019ba27432fed56c71f6c5049befcfd149eda8d9a900ae512f06bbe73067631",
+        "database": "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep1-cpu/repetition1_nvtx.sqlite",
+        "sqlite_bytes": 4048113664
+      },
+      "repetition2_nvtx": {
+        "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2/repetition2_nvtx.nsys-rep",
+        "sha256": "28df17e0a01dbfeaf28ced30eff9a0c2697cb8b51094e6bae6fc667da882b5c2",
+        "database": "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep2-cpu/repetition2_nvtx.sqlite",
+        "sqlite_bytes": 4039507968
+      }
+    }
+  },
+  "independent_evidence": {
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-all-stages/assessment.json": "f8b3ed63eb03c3059c51d704ada1d59d6d0e5c480550ee4a4cc73335f744216c",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-all-stages/trace_rows.json": "65868e5228751f2272e6939a5ec96575a47f389f7bcb9d5364eeb22dc7b66b2c",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-all-stages/heldout/summary.json": "24fc8a023721e416775f70f35e9ddc3a7782d7b8c358889177ca1d6e0b136afe",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-all-stages/heldout/rep0/trace_rows.json": "44606e188218ea2aea5bf55f718d64b1a7b1b7fed52c509855103d8f1c09aa7f",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-all-stages/heldout/rep1/trace_rows.json": "b0872b5b36389c01e8a8404f7c2f5243e93262211e9deb287d652fde5a09927f",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-sources/production.json": "c1b5e7c07313bf7b56ef971ac1c66c13e772bfc3e868521a0462bdac4c086cc3",
+    "/data/ycfeng/tmp/t10-r4-probe-dec10/native-sources/row_check.json": "0e3c52d937dde3efb7eddc1f8e034083812c82bb0054f28c5c7fb1c585f4d216"
+  }
+}

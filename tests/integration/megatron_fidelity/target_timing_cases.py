@@ -304,7 +304,8 @@ CASES.update({
     "expert_replicas_overlap": TimingCase("expert_replicas_overlap", "qwen", 8, 1, 2, 2, 8, 32,
         "target_qwen_expert_replicas_overlap_native_inputs", "20261210qov3",
         "target_qwen_expert_replicas_overlap_operand", "20261210qov3", "20261121b3formal",
-        DENSE_PHASES, {"native": None, "fake": None}, True, True, 40_000_000,
+        DENSE_PHASES, {"native": TASK / "target_qwen_expert_replicas_overlap_native_residual_policy_20261210.json",
+                       "fake": TASK / "target_qwen_expert_replicas_overlap_fake_residual_policy_20261210.json"}, True, True, 40_000_000,
         _OVERLAP / "expert_replicas_overlap.json", transformer_impl="transformer_engine",
         operand_readiness="target_qwen_expert_replicas_overlap_timing_cpu_20261210qov3.json"),
 })
@@ -608,7 +609,10 @@ REPLAY_POLICIES = {
 PHASE_M_POLICY = "allocation-v1-phase-m"
 REPLAY_POLICIES[PHASE_M_POLICY] = (
     dict(ALLOCATION_POLICY, version=PHASE_M_POLICY, aggregate_gpu_limit=None),
-    REPLAY_POLICIES[ACTIVE_POLICY][1],
+    {**REPLAY_POLICIES[ACTIVE_POLICY][1],
+     "expert_replicas_overlap": SealedAllocationBounds(
+         "expert_replicas_overlap", "d10qov3opestimate1",
+         "8c6d730f7c4dce7d334eba72d4ca37b3db7ca9c930d428f32acd5ac2cd9f67a3")},
 )
 
 def allocation_policy(case):

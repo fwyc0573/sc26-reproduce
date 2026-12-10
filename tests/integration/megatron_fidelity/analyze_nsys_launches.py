@@ -147,7 +147,7 @@ def cmd_identity(command):
     return tuple(command['fields'].get(k) for k in ('rank', 'stage', 'iter', 'op', 'cmd_uid'))
 
 
-def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget=None, screen=None, launch_owner=None):
+def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget=None, screen=None, launch_owner=None, residual_witness=None):
     strict = budget is not None or screen is not None
     if strict:
         from context_budget_analysis import PROTOCOL, attribute_step, launch_ownership
@@ -573,6 +573,15 @@ def analyze(conn, step_prefix, cmd_prefix="cmd_trace", warmup_steps=0, *, budget
             "unknown_kernels": [row for row in unknown if row["activity"] == "kernel"],
             "qualified": bool(activities) and not unknown and (strict or not orphans),
         })
+        if residual_witness is not None and not is_warmup:
+            starts, ends, ordered = range_index.get(step['tid'], ([], [], []))
+            commands = [r for r in ordered[bisect_right(ends, step['start']):bisect_left(starts, step['end'])]
+                        if r['text'].startswith(cmd_prefix + '|') and r['end'] > step['start']]
+            roles = residual_witness(conn, results[-1], commands)
+            for row in unknown:
+                key = row['activity'], row['activity_id']
+                if key in roles:
+                    row['residual_role'] = roles[key]
         if screen is not None:
             results[-1]['process_sync_rows'] = process_sync[step_pid]
             results[-1]['unjoined_sync_rows'] = unjoined[step_pid]

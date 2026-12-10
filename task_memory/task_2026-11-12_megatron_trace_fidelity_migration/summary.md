@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Record the complete original native activity read and the independent E2E milestone decision. |
@@ -335,3 +336,5 @@ Native activity coverage is now 240/240 rank-steps; all 240 still have unexplain
 For the original ranks 2 and 6, even giving all unmarked native GPU time to backward leaves at least 9.44% and 6.86% error. Both replay profiling modes lost overlap on every measured backward. For 24 preselected rank-2 GEMM groups, native spent most of each launch-to-first-kernel interval exclusively in NCCL; replay did not in any. This does not establish a wait dependency. Source-backed partial replay assignment explains 66/79 and 21/34 outside activities per step at ranks 0 and 4; 20/20 remain unqualified. No simulator change. The independent full-node fresh native/replay diagnostic is a separate measurement, not a formal release. [Evidence and limits](test_report_2026-12-10_backward_overlap.md).
 
 The T10-PAIR8 allocation `exp-1210-183237-642556` has been created. Its independent full-window result and all formal acceptance criteria remain open. [Evidence](test_report_2026-12-10_colocated_e2e.md).
+
+Ticket 10 delivered independent native/replay residual policies and 32 evidence-based elapsed estimates for Expert overlap. Native 240/240, replay 160/160, differing source roles remained distinguishable on the held-out profiles; compute clocks unchanged. The eight-card placement diagnostic has a fresh ten-step native median of 647.813 ms. Three-repetition formal fidelity, Ticket 10 and MG remain open. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)

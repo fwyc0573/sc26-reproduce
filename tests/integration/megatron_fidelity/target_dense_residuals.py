@@ -301,10 +301,23 @@ def explain_fake(step, rank, policy=None, capture_kind="fake"):
                for kind, count in expected[group["group"]].items()):
             raise ValueError("Fake policy counts must be exact nonnegative activity counts")
         sources[group["group"]] = group["source"]
+    scalar_sources = policy.get("scalar_sources", {})
+    if scalar_sources:
+        from expert_overlap_scalars import ROLES
+        coordinate = re.fullmatch(r"dense_native_sample\|rank=(\d+)\|sample=(\d+)", step["label"])
+        if (policy.get("case") != "expert_replicas_overlap" or set(scalar_sources) != ROLES.keys()
+                or not all(isinstance(source, str) and source.strip() for source in scalar_sources.values())
+                or expected.keys() & scalar_sources.keys() or not coordinate or int(coordinate[1]) != rank
+                or step.get("rank", rank) != rank or int(coordinate[2]) != step.get("ordinal", int(coordinate[2]))):
+            raise ValueError("Expert overlap scalar evidence requires its four distinct sources and matching rank/step")
+        sources.update(scalar_sources)
+        for role in scalar_sources:
+            expected[role] = {"kernel": 1, "memcpy": 3 if role == "grad_norm" else 2}
     for activity in step["unknown_activities"]:
         names = provenance_names(activity, step)
         non_step_names = names - {step["label"]}
-        candidates = []
+        role = activity.get("residual_role")
+        candidates = [role] if names and role in scalar_sources else []
         for group in policy["groups"]:
             selector = group["selector"]
             position = selector["position"]

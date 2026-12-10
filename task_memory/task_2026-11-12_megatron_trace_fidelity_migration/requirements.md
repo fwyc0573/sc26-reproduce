@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Select two original logical ranks on one separate H800 and a ten-step E2E retest. |
 | 2026-12-10 | Select one independently identified rank-four timing diagnostic under standing approval. |
@@ -1299,3 +1300,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `继续，类似的预算都批准` / `尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复`。 <a id="T10-PAIR8"></a> **T10-PAIR8.** One independent diagnostic, one ordinary 8-H800/codesign pod, 64 CPUs, 256000 MiB, 45 min from Running, 1 GiB output, attempt 0 only. First run fresh distributed native `off`, then each released business rank 0–7 serially in `off`, `on` order: five warmup plus ten measured steps, unchanged training arguments and operands. Match each native and replay rank on its observed physical GPU UUID and eight disjoint PCI-local CPUs. Compare every ordinal to the fresh maximum native rank wall time using the unaltered simulator. Do not substitute inputs or retry on accuracy, failed placement or incomplete output. A shared quota is not a single-card placement, and one comparison cannot establish CPU/wrapper causality. Keep formal 5% compute / 10% E2E criteria and 0/24 unchanged. [Evidence and limits](test_report_2026-12-10_backward_overlap.md).
 
 T10-PAIR8 sealed manifest SHA-256: `e874e00714d08c2fa0eb7acae0cad7ed76a205164fe1c1911bf89ca726f74686`. Includes 1,972 source/input digests, 9 execution/control digests and all 17 business argv. No automatic replacement.
+
+**[Original Request]** `尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复` / `类型决策都采纳无需提问`。 T10: use separate source-bound policies for native and replay only on the Expert overlap case after all three native profiles and both replay profile modes pass. Keep every phase and timing threshold unchanged. Register operational allocation estimates from actual receipts; each release still requires an exact approved matrix and its original rank-specific prerequisites. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
