@@ -1,0 +1,308 @@
+{
+  "format": "phase-m-validation-summary-v1",
+  "plan_sha256": "3e701750a747886c320dfa95890799d2a4f4be5a3988b25aa360f6d5fcef65a4",
+  "case": "expert_replicas_overlap",
+  "rank": 3,
+  "unit": "rep0",
+  "marker": "d10qov3",
+  "owner": {
+    "name": "exp-1210-152210-221295",
+    "uid": "3105dfac-970c-4ea4-ae1d-a4109c286174",
+    "replica": "exp-1210-152210-221295-cfcd2084"
+  },
+  "validation_result": "PASS",
+  "formal_accuracy_passed": false,
+  "formal_eligible": false,
+  "commands": [
+    {
+      "ordinal": 0,
+      "tag": "repetition0_rank3_off",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operands_20261210qov3.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_off/samples",
+        "--case",
+        "expert_replicas_overlap",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "off",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_off/fake.log",
+          "sha256": "b8e595d4a79cf2d23454405f0ac373bf8b1647bfc42d634f7618aaeb80f16778",
+          "bytes": 6889
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_off/samples/business.json",
+          "sha256": "7cfc5565085712c830666b8eb5e5482c20543c0ce8aa50a8d970af358394381a",
+          "bytes": 2814846
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_off/samples/rank3.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "trace_name_counts": {}
+        }
+      }
+    },
+    {
+      "ordinal": 1,
+      "tag": "repetition0_rank3_on",
+      "command": [
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operands_20261210qov3.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on/samples",
+        "--case",
+        "expert_replicas_overlap",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "on",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on/fake.log",
+          "sha256": "6e5b28dac92930848d06acd4ba6e1d47fd4fd69730ae00c27dfa49f2478e2517",
+          "bytes": 6888
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on/samples/business.json",
+          "sha256": "219e9489cbdc77a3e4fbd12eca6bdcf47c1374c6777196d6bfdd83aece0a198d",
+          "bytes": 5029103
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on/samples/rank3.txt",
+          "sha256": "2de4ed01bb1519fb9d038420ad3d6e55122a1cc74a9cdc97454ebdbe4ab38806",
+          "bytes": 1155089
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 280,
+          "pp_records": 160,
+          "raw_records": 490,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "trace_name_counts": {
+            "optimizer_step": 30,
+            "get_batch": 80,
+            "forward_step": 80,
+            "send_forward": 80,
+            "recv_backward": 80,
+            "backward_step": 80,
+            "ddp_grad_comm": 50,
+            "dp_allreduce": 10
+          }
+        }
+      }
+    },
+    {
+      "ordinal": 2,
+      "tag": "repetition0_rank3_nvtx",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operands_20261210qov3.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/samples",
+        "--case",
+        "expert_replicas_overlap",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/fake.log",
+          "sha256": "960320b333959955d50e38279046c4a90f3c999a0a994faa12ba5ea2b51a8c51",
+          "bytes": 11544
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/samples/business.json",
+          "sha256": "113d4c92e14df71cf270ff6eb8e48eb0ddf6246b6565421fb14d1d8e7ba25174",
+          "bytes": 2814852
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/samples/rank3.txt",
+          "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+          "bytes": 1
+        },
+        {
+          "name": "profile",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_nvtx/capture.nsys-rep",
+          "sha256": "4b5c97e5d6bccd4db58823db15bf78c62f3ed3b3ab5e5d3da04538940ab0588d",
+          "bytes": 64684384
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 0,
+          "pp_records": 0,
+          "raw_records": 0,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "trace_name_counts": {}
+        }
+      }
+    },
+    {
+      "ordinal": 3,
+      "tag": "repetition0_rank3_on_nvtx",
+      "command": [
+        "nsys",
+        "profile",
+        "--trace=cuda,nvtx",
+        "--sample=none",
+        "--cpuctxsw=none",
+        "--output=/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/capture",
+        "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+        "-u",
+        "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/target_qwen_fake_work.py",
+        "--target-source",
+        "/data/ycfeng/tmp/megatron-target-685fb8b",
+        "--native-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3",
+        "--qualification-report",
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operands_20261210qov3.json",
+        "--output-directory",
+        "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples",
+        "--case",
+        "expert_replicas_overlap",
+        "--rank",
+        "3",
+        "--timing-mode",
+        "on_nvtx",
+        "--warmup-steps",
+        "5"
+      ],
+      "validation_result": "PASS",
+      "returncode": 0,
+      "artifacts": [
+        {
+          "name": "log",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/fake.log",
+          "sha256": "5f68aa20245f8c74dce824d5fe88f1c9f9e46388cc933aa2ef78b855a4754d3c",
+          "bytes": 11496
+        },
+        {
+          "name": "rank_business",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples/business.json",
+          "sha256": "d37559cfb3daf38e5f6efef512a28299b140f21c722b1baacb237f7935d05be8",
+          "bytes": 5029208
+        },
+        {
+          "name": "trace",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/samples/rank3.txt",
+          "sha256": "2719b3bd37f64fefcc111afbf46f8da286212d5b656ee9aa1bd4b44e86a628df",
+          "bytes": 1155114
+        },
+        {
+          "name": "profile",
+          "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0/capture/repetition0_rank3_on_nvtx/capture.nsys-rep",
+          "sha256": "087f86828b79d134116e98e370f1ed42714500a7cd965a9234a342505d06e9ce",
+          "bytes": 66182325
+        }
+      ],
+      "semantic": {
+        "kind": "capture",
+        "validation": {
+          "recorded_steps": 15,
+          "measured_steps": 10,
+          "coarse_records": 280,
+          "pp_records": 160,
+          "raw_records": 490,
+          "pipeline_receives": 120,
+          "strict_reductions": 15,
+          "trace_name_counts": {
+            "optimizer_step": 30,
+            "get_batch": 80,
+            "forward_step": 80,
+            "send_forward": 80,
+            "recv_backward": 80,
+            "backward_step": 80,
+            "ddp_grad_comm": 50,
+            "dp_allreduce": 10
+          }
+        }
+      }
+    }
+  ],
+  "report": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0_business.json",
+    "sha256": "ce529364fc72d3957f29ee30db4f6b2926924f626c18483129e1a397b447f965"
+  },
+  "report_sha256": "ce529364fc72d3957f29ee30db4f6b2926924f626c18483129e1a397b447f965",
+  "observation_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank3_rep0_observations.jsonl",
+  "journal_prefix_sha256": "3ae78ef4af398878d219cf396ce85cf7a82228e9ecd6a397c67887ef08d7e4f4",
+  "summary_sha256": "4112f6b5a4b11907a26ada6e64511d88fe07f38f483d94f94d78792ec14c0bd8"
+}
