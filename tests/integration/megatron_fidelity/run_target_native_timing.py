@@ -26,7 +26,13 @@ def validate_native_overlap_rank(rank, command, layout, collective_order, trace_
         timing.require(sample.get("ordinal") == ordinal, "Native overlap sample order changed")
         expected = collective_order[str(ordinal)]
         events = sample.get("gradient_bucket_events", [])
-        timing.require([tuple(event.get(key) for key in keys) for event in events]
+        # Capture emits each group at finish_grad_sync; the operand audit records launches.
+        starts = [event.get("launch_timestamp_ms") for event in events]
+        timing.require(all(type(start) in (int, float) and math.isfinite(start) for start in starts)
+                       and len(set(starts)) == len(starts),
+                       "Native bucket launch order needs distinct finite timestamps")
+        launches = sorted(events, key=lambda event: event["launch_timestamp_ms"])
+        timing.require([tuple(event.get(key) for key in keys) for event in launches]
             == [tuple(bucket.get(key) for key in keys) for bucket in expected],
             "Native overlap bucket events changed identity or collective order")
         for event in events:

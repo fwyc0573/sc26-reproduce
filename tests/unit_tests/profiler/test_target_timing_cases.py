@@ -640,21 +640,33 @@ def test_dense_overlap_native_plan_commands_and_actual_bucket_event_admission(mo
     layout = {"bucket_id": 0, "bucket_offset": 0, "bucket_numel": 16,
         "bucket_numel_unpadded": 16, "param_count": 1, "grad_dtype": "torch.float32",
         "group_ranks": [0, 2]}
-    order = {str(step): [layout] for step in range(15)}
-    sample_events = [{**layout, "timing_domain": "actual", "metadata_only": False,
-        "status": "completed", "completion_observed_timestamp_ms": 2.0,
-        "wait_start_timestamp_ms": 1.0, "wait_end_timestamp_ms": 2.0}]
+    peer = {**layout, "group_ranks": [0, 1, 2, 3]}
+    order = {str(step): [layout, peer] for step in range(15)}
+    first = {**layout, "timing_domain": "actual", "metadata_only": False,
+        "status": "completed", "launch_timestamp_ms": 1.0, "completion_observed_timestamp_ms": 3.0,
+        "wait_start_timestamp_ms": 2.0, "wait_end_timestamp_ms": 3.0}
+    # Distinct groups can finish in reverse order and reuse the same local bucket ID.
+    second = {**first, **peer, "launch_timestamp_ms": 1.5, "completion_observed_timestamp_ms": 2.5}
     rank_report = {"rank": 0, "samples": [{"ordinal": step,
-        "gradient_bucket_events": sample_events} for step in range(15)]}
+        "gradient_bucket_events": [second.copy(), first.copy()]} for step in range(15)]}
     trace = tmp_path / "rank0.txt"
-    trace.write_text("\n".join(f"rank:0:ddp_grad_comm(bucket_id=0)" for _ in range(15)))
-    assert modules.worker.validate_native_overlap_rank(rank_report, {"rank": 0},
-        [layout], order, trace) == 15
+    trace.write_text("\n".join("rank:0:ddp_grad_comm(bucket_id=0)" for _ in range(30)))
+    def validate():
+        return modules.worker.validate_native_overlap_rank(rank_report, {"rank": 0},
+            [layout, peer], order, trace)
 
-    rank_report["samples"][0]["gradient_bucket_events"][0]["timing_domain"] = "metadata_only"
+    assert validate() == 30
+    event = rank_report["samples"][0]["gradient_bucket_events"][0]
+    for ambiguous in (None, float("nan"), first["launch_timestamp_ms"]):
+        event["launch_timestamp_ms"] = ambiguous
+        with pytest.raises(ValueError, match="distinct finite timestamps"):
+            validate()
+    event["launch_timestamp_ms"] = 0.5
+    with pytest.raises(ValueError, match="identity or collective order"):
+        validate()
+    event.update(launch_timestamp_ms=1.5, timing_domain="metadata_only")
     with pytest.raises(ValueError, match="actual-domain observation"):
-        modules.worker.validate_native_overlap_rank(rank_report, {"rank": 0},
-            [layout], order, trace)
+        validate()
 
 
 @pytest.mark.parametrize("case", QWEN)

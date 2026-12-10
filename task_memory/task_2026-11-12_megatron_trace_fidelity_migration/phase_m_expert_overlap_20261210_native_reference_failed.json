@@ -1,0 +1,361 @@
+{
+  "job": "exp-1210-081325-497636",
+  "uid": "d9df570e-4738-4073-bcc2-ad4c7a13cfaf",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref1",
+  "creator": "i-fengyicheng",
+  "replica_uid": "a55d481d-3a7f-4f6f-8868-ff1f24e02a32",
+  "node": "gpu-h800-0084.host.platform.shaipower.com",
+  "worker_gpu": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-8d59ed87-f488-00fa-ea40-dabc57bb1241)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-9a5f4ff7-22ab-59a1-c9c1-305a50567e86)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-69ef4865-b198-0400-7053-f3787761b0b2)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-12596cf8-c755-eb6c-45b8-ba3b36260b02)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-303a1770-3ca2-65da-9823-716a56bb72e4)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-9dbc3981-9d7c-f0ab-7bcd-4d6e7663ebf3)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-b5ac2e2b-0782-622c-8107-86b8ae376180)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-5b8430e5-c087-4509-1b16-18b3e90e56de)"
+  ],
+  "container": {
+    "reason": "Error",
+    "exitCode": 1,
+    "startedAt": "2026-12-10T00:13:49Z",
+    "finishedAt": "2026-12-10T00:15:38Z"
+  },
+  "container_seconds": 109.0,
+  "container_gpu_minutes": 14.533333333333333,
+  "restarts": 0,
+  "owner_exit": 1,
+  "freeze_released": false,
+  "no_watchdog_stop": true,
+  "watchdog": {
+    "max_elapsed_minutes": 55,
+    "clock_start": "first observed Running phase",
+    "stop_script": "/data/ycfeng/steptron/playground/users/ycfeng/tools/rjob_stop.sh",
+    "running_observed_at": "2026-12-10T00:13:50.770031+00:00",
+    "ended_before_cap": true,
+    "terminal_phase": "Failed",
+    "observed_running_seconds_upper_bound": 112.61767954565585,
+    "gpu_seconds_upper_bound": 900.9414363652468,
+    "cpu_core_seconds_upper_bound": 7207.531490921974,
+    "owner_exit_code": 1
+  },
+  "source_unchanged": true,
+  "failed_release_error": "Owner process failed; source freeze remains unreleased",
+  "platform_terminal": "Failed",
+  "platform_completion": "2026-12-10T00:15:40Z",
+  "system_annotation": {
+    "rjob.brainpp.cn/system-stop-reason": "Some critical tasks failed."
+  },
+  "coverage": {
+    "rjob-live-events": 4,
+    "replica-live-events": 9,
+    "rjob-historical-events": 4,
+    "replica-historical-events": 3,
+    "existing-deepscan": 0,
+    "replica-audit": 1,
+    "rjob-audit": 11
+  },
+  "log_rows": 45,
+  "incident_error": "[2026-12-10T08:15:38+08:00] exp-1210-081325-497636-cfcd2084 >> ValueError: Native overlap bucket events changed identity or collective order",
+  "audit_operations": {
+    "rjob-audit": {
+      "update": 10,
+      "create": 1
+    },
+    "replica-audit": {
+      "create": 1
+    }
+  },
+  "manual_stop_actor_reason_time": "No initiating manual stop established; system cleanup follows validation failure.",
+  "report_sha256": "e8531c8108eb6dde06a343b716602e5c5096c8a92f66fdd8763a80ca2b881c80",
+  "submission_sha256": "2419b7dd8893774e2f3af6cb8405855ab2103b09690d8cd05b6b1fc732e29fc5",
+  "source_file": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/tests/integration/megatron_fidelity/run_target_native_timing.py",
+  "old_source_sha256": "303e33f7810a686e97fa77aee3a422d56334705962491be74e23eeb2461a8261",
+  "corrected_source_sha256": "d1236294b971f158856d300d6c51fb062e2ed9dbee643f61189c07b6c37fad55",
+  "consumer_refusal": "Capture reader is not terminal and released: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_submission_20261210qovref1.json",
+  "physical_windows_completed": 1,
+  "released_windows": 0,
+  "profiles": 0,
+  "rank_steps": 120,
+  "measured_rank_steps": 80,
+  "native_actual_buckets": 420,
+  "raw_full_fields_match": true,
+  "minimum_adjacent_launch_return_to_next_start_ms": 0.28,
+  "completion_sources": {
+    "finish_grad_sync_return": 420
+  },
+  "example_emission_order_rank0_ordinal5": [
+    {
+      "bucket_id": 0,
+      "group_ranks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "comm_uid": "ddpcomm-013ec26d717c",
+      "launch_timestamp_ms": 10753108087.99,
+      "launch_return_timestamp_ms": 10753108088.03,
+      "wait_end_timestamp_ms": 10753108088.44,
+      "completion_source": "finish_grad_sync_return"
+    },
+    {
+      "bucket_id": 0,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "comm_uid": "ddpcomm-f555904a925d",
+      "launch_timestamp_ms": 10753108063.0,
+      "launch_return_timestamp_ms": 10753108063.04,
+      "wait_end_timestamp_ms": 10753108088.49,
+      "completion_source": "finish_grad_sync_return"
+    },
+    {
+      "bucket_id": 1,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "comm_uid": "ddpcomm-5bce2892440d",
+      "launch_timestamp_ms": 10753108072.26,
+      "launch_return_timestamp_ms": 10753108072.28,
+      "wait_end_timestamp_ms": 10753108088.52,
+      "completion_source": "finish_grad_sync_return"
+    },
+    {
+      "bucket_id": 2,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "comm_uid": "ddpcomm-2720907049fc",
+      "launch_timestamp_ms": 10753108079.02,
+      "launch_return_timestamp_ms": 10753108079.05,
+      "wait_end_timestamp_ms": 10753108088.55,
+      "completion_source": "finish_grad_sync_return"
+    },
+    {
+      "bucket_id": 3,
+      "group_ranks": [
+        0,
+        2
+      ],
+      "comm_uid": "ddpcomm-77fa64718e42",
+      "launch_timestamp_ms": 10753108084.56,
+      "launch_return_timestamp_ms": 10753108084.59,
+      "wait_end_timestamp_ms": 10753108088.57,
+      "completion_source": "finish_grad_sync_return"
+    }
+  ],
+  "ranks": [
+    {
+      "rank": 0,
+      "count": 75,
+      "original_reader": "reject",
+      "changed_emission_order_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 1,
+      "count": 75,
+      "original_reader": "reject",
+      "changed_emission_order_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 2,
+      "count": 75,
+      "original_reader": "reject",
+      "changed_emission_order_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 3,
+      "count": 75,
+      "original_reader": "reject",
+      "changed_emission_order_ordinals": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 4,
+      "count": 30,
+      "original_reader": "pass",
+      "changed_emission_order_ordinals": [],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 5,
+      "count": 30,
+      "original_reader": "pass",
+      "changed_emission_order_ordinals": [],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 6,
+      "count": 30,
+      "original_reader": "pass",
+      "changed_emission_order_ordinals": [],
+      "corrected_reader": "pass"
+    },
+    {
+      "rank": 7,
+      "count": 30,
+      "original_reader": "pass",
+      "changed_emission_order_ordinals": [],
+      "corrected_reader": "pass"
+    }
+  ],
+  "descriptive_only_off_rep0": {
+    "distributed_ms": [
+      669.1143736243248,
+      656.9802202284336,
+      743.1003861129284,
+      778.5699628293514,
+      680.2255660295486,
+      668.7900424003601,
+      658.1024918705225,
+      716.4534870535135,
+      780.9928078204393,
+      721.8470647931099
+    ],
+    "median_ms": 698.3395265415311
+  },
+  "cloud_originals": {
+    "native_controls.json": {
+      "bytes": 5033,
+      "sha256": "e8531c8108eb6dde06a343b716602e5c5096c8a92f66fdd8763a80ca2b881c80"
+    },
+    "repetition0_off.log": {
+      "bytes": 130328,
+      "sha256": "1d1698a5ec9ad2edb1151c551a27980d9052c7cb8019fbdd69659a309a85c9cf"
+    },
+    "repetition0_off_samples/rank0.json": {
+      "bytes": 114065,
+      "sha256": "32c3f2c9e8b6967fc78eda6eac24494681b57b123d9394bb1aa90afa8e77b830"
+    },
+    "repetition0_off_samples/rank0.txt": {
+      "bytes": 65668,
+      "sha256": "ecc3d255ccc77969521e7ddc4ae3e33e8db9cdfe80bdfc025b55366cd5467d0a"
+    },
+    "repetition0_off_samples/rank1.json": {
+      "bytes": 114056,
+      "sha256": "e47cea90071984d873d9e619d18628ba85cf8eda104cb28621b1b843a401bbef"
+    },
+    "repetition0_off_samples/rank1.txt": {
+      "bytes": 65659,
+      "sha256": "9ea07373cfcb9a68aca44ec34cc4ed6c0af3de32d217a1015d1cca92d5a3e834"
+    },
+    "repetition0_off_samples/rank2.json": {
+      "bytes": 114056,
+      "sha256": "7ce08b1f8a760206585415a3c659e34620c9f1a48693419a08848a9ca15f142d"
+    },
+    "repetition0_off_samples/rank2.txt": {
+      "bytes": 65659,
+      "sha256": "009a1313d0963e74baa541e28f50dbef8373ee15b929d4628b31d9dc859db227"
+    },
+    "repetition0_off_samples/rank3.json": {
+      "bytes": 114064,
+      "sha256": "a10fa418d42397809862e1a186829cfae78327de1c28736bdc00931504ec3865"
+    },
+    "repetition0_off_samples/rank3.txt": {
+      "bytes": 65665,
+      "sha256": "a15fab4287ede1de6b6dc81714c892c328fae4ebc69a7354e445ea62930e7a6a"
+    },
+    "repetition0_off_samples/rank4.json": {
+      "bytes": 51918,
+      "sha256": "b93fd5616fea6a2bc745f9c410c6eb2c6a620f242b56a4a476a4ad8fcb5c21a2"
+    },
+    "repetition0_off_samples/rank4.txt": {
+      "bytes": 26198,
+      "sha256": "5054ef4cb4341ff47ea99ae8a23ed259ceaa0c8f65d674e8f1db92de48914e21"
+    },
+    "repetition0_off_samples/rank5.json": {
+      "bytes": 51918,
+      "sha256": "40528934a3dfb273a94a4d9958702db3ca11b1b373771c24196a25dc2bb11d61"
+    },
+    "repetition0_off_samples/rank5.txt": {
+      "bytes": 26198,
+      "sha256": "77e5c0068dcc71424f603dec0f1ee39dd6efdaed2749c0371042ae0cb5426aa0"
+    },
+    "repetition0_off_samples/rank6.json": {
+      "bytes": 51908,
+      "sha256": "a7c1aefcb7addf9163c79372414a4348687550c61f10f8ab8cbaafb183cfbdda"
+    },
+    "repetition0_off_samples/rank6.txt": {
+      "bytes": 26194,
+      "sha256": "18fa3da40d8221b849a8457aa59c538c3340bac57e6488054bf0e4954c5de6a4"
+    },
+    "repetition0_off_samples/rank7.json": {
+      "bytes": 51911,
+      "sha256": "32ac0385dd00eb2d48d50b1caa1344e3c8ec9f6243d37195fb46972abc94e9fd"
+    },
+    "repetition0_off_samples/rank7.txt": {
+      "bytes": 26194,
+      "sha256": "3fba4462e380fbd73cb311c1adfb431453b968ee6044ee1a0545abf3e600ac52"
+    }
+  },
+  "total_bytes": 1166692,
+  "scope": "CPU reproduction and reread of failed attempt only; no six-window reference, replacement, release or formal replay.",
+  "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]"
+}
