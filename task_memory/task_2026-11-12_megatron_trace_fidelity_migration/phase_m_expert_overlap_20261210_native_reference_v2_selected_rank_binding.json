@@ -1,0 +1,16 @@
+{
+  "uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "original_terminal": "phase_m_expert_overlap_20261210_native_reference_v2_terminal.json",
+  "prior": "phase_m_expert_overlap_20261210_native_parent_ranges.json",
+  "profile_sha256": "2c7ca51e3f82e07d713be6182a2a5f7ad3e9bc447f58ae07653788a7c0d41197",
+  "traces": {
+    "1": "643442c0a98a4da097a7ae6120c23444a562825735f596369681fef51ef884e7",
+    "5": "0b233915a916ad623dabd8515e10329140e8bd2e2d39139545a6064cf4191c22"
+  },
+  "matched": {
+    "1": 50,
+    "5": 20
+  },
+  "formal_accuracy": false,
+  "passed": true
+}
