@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify one native stage separately in all three original repetitions. |
 | 2026-12-10 | Compare the two measured backward misses using original native and both replay profile modes. |
 
 **Result.** For the original eight-rank comparison, classifying activities outside CMD cannot explain either backward miss. Disabling CMD event timing in the profiled one-GPU replay did not remove either miss. On all ten ordinals at both ranks, both replay modes have less summed GPU service than native, less overlap between device intervals, and a longer union of active intervals. Each rank used the same card for its two replay modes. These are separate invocations; native used eight GPUs on another allocation. This describes the observed device scheduling, not the upstream cause. It is not an adjustment to the distributed step predictor or permission to change the metric.
@@ -39,3 +40,15 @@ for rank in 2 6; do systemd-run --user --scope --quiet -p MemoryMax=30G timeout 
 ```
 
 **Effect on the work plan.** Do not change a timer or reassign tiny intervals to fit the 5% target. Preserve both physical backward misses and the rank 2 total miss. The next distributed diagnostic should use an independent allocation and all eight logical ranks, with verified GPU and CPU placement. The no-policy verdict, formal timing-unit bounds and need for later replay repetitions remain independent. This diagnostic neither fixes the underlying scheduling difference nor meets formal acceptance.
+
+**Independent native rank 5.** The production native evaluator matched 21/34 outside activities per measured step, in each of 30 steps across three original native profiles (same original UID; 216,528 device activities per ten-step rank window). The resolved 21 comprise 10 token-counter kernels, eight pipeline-output replacement fills and three loss-report kernels. The other four kernels and nine copies belong to repeated ATen stacks: the current selector cannot distinguish which source issued each one. Their sequence between neighboring training commands, kind and ATen ancestry matched the frozen source hypothesis in all 30 steps. Trace row IDs, issuing process and correlations were independently checked against 1,020 native SQLite rows. Copy directions and byte counts also agree: integer rerun flag (4 B), sample count (8 B), success flag (4 B), gradient statistic (4 B, read twice). These observations support a future neighbor-aware source check; every step still failed the active evaluator. This is not a correction to backward timing, a policy registration, or evidence for another rank/stage. [Native per-row evidence and exact scripts](phase_m_expert_overlap_20261210_native_rank5_sources.tar.gz).
+
+On the CPU host, business Python 3.12.13, same original SQLite exports as above:
+
+```sh
+D=/data/ycfeng/tmp/t10-r4-probe-dec10/native-sources
+PY=/data/ycfeng/envs/megatron-core020-cu130/bin/python
+systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$D/project.py"
+systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -IB "$D/evaluate.py" > "$D/production.json"
+systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -IB "$D/verify_rows.py" > "$D/row_check.json"
+```

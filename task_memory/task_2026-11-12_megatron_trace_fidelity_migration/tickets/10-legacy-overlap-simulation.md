@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Record the complete original native activity read and the independent E2E milestone decision. |
 | 2026-12-10 | Kept the old and fresh complete rep0 comparisons distinct from formal acceptance. |
@@ -225,3 +226,5 @@ The same-device rank 2/4 experiment completed. The full eight-rank rep0 median w
 Native activity coverage is now 240/240 rank-steps; all 240 still have unexplained work outside CMD. Do not repeat the native capture. Classify the retained native and replay launches independently by frozen source, thread, ancestry and position. The 5% compute gate and the 24 formal timing publications remain open. The exact reviewed native UID and archived source/rowid verification are in the [report](../test_report_2026-12-10_rank4_host.md).
 
 For the original ranks 2 and 6, even giving all unmarked native GPU time to backward leaves at least 9.44% and 6.86% error. Both replay profiling modes lost overlap on every measured backward. For 24 preselected rank-2 GEMM groups, native spent most of each launch-to-first-kernel interval exclusively in NCCL; replay did not in any. This does not establish a wait dependency. Source-backed partial replay assignment explains 66/79 and 21/34 outside activities per step at ranks 0 and 4; 20/20 remain unqualified. No simulator change. The independent full-node fresh native/replay diagnostic is a separate measurement, not a formal release. [Evidence and limits](../test_report_2026-12-10_backward_overlap.md).
+
+T10-PAIR8 is now running through the ordinary RJob path: `exp-1210-183237-642556`, UID `dcd0b29f-c9d3-42a4-bee5-e2204d93ff38`, phase `Pending` at 2026-12-10T18:33:21+08:00. The verification of one independent repetition is pending; status remains in-progress. [Evidence](../test_report_2026-12-10_colocated_e2e.md).

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Record the complete original native activity read and the independent E2E milestone decision. |
 | 2026-12-10 | Replace the six-command rank-four probe with the matched rank-two/rank-four full-window comparison. |
@@ -1001,3 +1002,5 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks â
 10: Native activity coverage is now 240/240 rank-steps; all 240 still have unexplained work outside CMD. Do not repeat the native capture. Classify the retained native and replay launches independently by frozen source, thread, ancestry and position. The 5% compute gate and the 24 formal timing publications remain open. An independent all-rank placement comparison requires a freshly collected distributed native reference and independently verified physical GPU/CPU binding for each replay rank. It is diagnostic, separate from the formal elapsed and compute criteria.
 
 10: Two backward misses survived both controls (native outside-CMD time; replay event timing off). Stop trying to fit these with marker reclassification. Execute T10-PAIR8 after CPU readiness, then use only its own fresh native and 16 serial replay originals for the ten-step comparison. Independently retain ambiguous outside activity as unqualified. [Evidence and limits](test_report_2026-12-10_backward_overlap.md).
+
+10: T10-PAIR8 `exp-1210-183237-642556` is submitted. Read only this UID through completion; verify placement and all business artifacts before E2E simulation. No retry or formal promotion. [Evidence](test_report_2026-12-10_colocated_e2e.md).
