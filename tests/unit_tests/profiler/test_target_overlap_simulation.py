@@ -789,3 +789,21 @@ def test_simulated_hidden_share_counts_compute_suboperations_and_excludes_wait(m
     result = q6.compare_overlap(native, simulation)
     assert result["ranks"][0]["matched_buckets"][0]["simulated"]["hidden_ms"] == 2
     assert result["ranks"][0]["matched_buckets"][1]["simulated"]["hidden_ms"] == 0
+
+
+def test_analytical_bucket_enqueue_order_uses_host_launch_not_compute_prefix(modules, tmp_path):
+    lines = pp1_hooks()
+    emitted = [(2, 2001., .10), (1, 2001., .03), (0, 2000., .17)]
+    slots = [i for i, row in enumerate(lines[0]) if ':ddp_grad_comm(' in row]
+    for i, (bucket, host, prefix) in zip(slots, emitted, strict=True):
+        lines[0][i] = bucket_line(0, bucket, 5, host, prefix, trigger='backward_step-r0-3',
+            trigger_op='backward_step', trigger_batch_id=23, native=False)
+    engine = pp1_engine(modules, tmp_path, lines)
+    engine.start_running()
+    timeline = engine.timeline_manager.stages_timeline_process_dict[0]
+    buckets = timeline.comm_timeline
+    assert [(op.trace_metadata['bucket_id'], op.trace_metadata['launch_timestamp_ms'],
+             op.trace_metadata['compute_launch_offset_ms']) for op in buckets] == [emitted[2], *emitted[:2]]
+    parent, = [op for op in timeline.comp_timeline if op.cmd_uid == 'backward_step-r0-3']
+    assert buckets[0].join_time == pytest.approx(parent.join_time + .17)
+    assert all(op.resolved_ddp_wait_uid == 'wait-r0' for op in buckets)

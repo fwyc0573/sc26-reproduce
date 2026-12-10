@@ -6029,8 +6029,8 @@ class SimulatorEngine():
                     )
                 schedule_operation.duration = inferred_base_duration_ms
 
-    @staticmethod
     def _collect_ddp_overlap_overlay_operations(
+        self,
         overlay_state,
         matched_trace_operation: Operation,
         schedule_operation=None,
@@ -6043,6 +6043,14 @@ class SimulatorEngine():
             return []
 
         overlay_operations = overlay_state['ddp_comm_by_trigger_cmd'].pop(trigger_cmd_uid, [])
+        communication = getattr(self.simulator_config, 'communication', None)
+        if (len(overlay_operations) > 1 and communication and communication.backend == 'analytical'
+                and not self.simulator_config.slowdown.enabled):
+            # Waits can emit siblings out of launch order. Stable host order determines
+            # enqueue order only; the lane still uses each bucket's compute prefix.
+            starts = (op.trace_metadata.get('launch_timestamp_ms') for op in overlay_operations)
+            if all(type(t) in (int, float) and math.isfinite(t) for t in starts):
+                overlay_operations.sort(key=lambda op: op.trace_metadata['launch_timestamp_ms'])
         if schedule_operation is None:
             return overlay_operations
 
