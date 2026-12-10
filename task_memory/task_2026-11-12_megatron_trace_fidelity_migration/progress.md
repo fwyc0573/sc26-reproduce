@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Begin the rank-7 physical RCA on original Formal4 forward timing. |
 | 2026-12-11 | Test the rank contribution on all ten original steps and compare same-work replay conditions. |
 | 2026-12-10 | Reconcile all ten formal step times and test forward timing and transport independently. |
 | 2026-12-10 | Record the independently reproduced formal rep0 failure and its MG disposition. |
@@ -11496,3 +11497,7 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Physical RCA:** historical input/clock checks and full eight-rank intervention screen completed. The original 105.39 ms rank-6 command is real, but changing only rank 6 forward timing affects just one of ten ordinals and saves 6.045 ms of the median; changing the other seven saves 49.560 ms. Rank 7 alone saves 18.410 ms. Independent controls, command/stream observations and test commands: [test_report_2026-12-11_rank6_forward_rca.md](test_report_2026-12-11_rank6_forward_rca.md). Formal 8/24 HOLD and Ticket 12 unchanged.
 
 10 — **Independent GPU diagnostic complete.** `exp-1211-001547-710392` ran all four processes on one H800 in 417 s; final readback of 20 files (74,300,815 bytes) verified against the same UID. Neither original-mode control reproduced the spike (ordinal 14: 46.29 / 44.58 ms). Three of four new rank-6 inputs yield a full-graph 715.410 ms; CUPTI materially perturbs timing (859.950 ms) and loses local rows. No repair or new formal score; stop this specific probe.
+
+10 — **In progress.** Accepted backward overlap as a known limitation for forward RCA. Rank 7 has the largest historical single-rank forward effect on the complete median (−18.410 ms). Investigate ordinal 6 slots 0–5 and ordinal 13 slots 0–7, using the other measured steps as same-slot controls. Original, host only, host+device, original controls share one allocation; original denominator and seven ranks stay fixed for substitution diagnostics.
+
+10 — **Rank-7 same-occurrence measurement complete.** Four original-workload processes shared the historical card. P1 reproduced the ordinal-6 cluster; P2 measured two shifted slow episodes simultaneously: event +155.935/+114.332 ms, thread CPU +153.753/+112.943 ms, runnable wait +0.069/+0.022 ms, process GPU activity −0.646/−0.190 ms. Neither observer-off control improves the formal graph. Full native control, all ten graph ordinals and final readbacks verified; no production repair or formal promotion. [Evidence](test_report_2026-12-11_rank7_forward_rca.md).

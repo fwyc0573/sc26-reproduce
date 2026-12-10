@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record the user’s accepted backward limitation and the rank-7 forward priority. |
 | 2026-12-11 | Rank individual forward inputs by complete E2E sensitivity and retain physical attribution limits. |
 | 2026-12-10 | Locate the first-repetition wall-time excess in the forward inputs; retain the separate compute hold. |
 | 2026-12-10 | Record the first full formal timed score and hold the remaining repetitions on four compute misses. |
@@ -246,3 +247,7 @@ The formal matrix now has all eight state certificates: 120/120 rank-steps passe
 **In progress; formal Expert rep0 remains HOLD, 8/24.** The +53.710 ms E2E discrepancy is localized at the input level. Replacing only forward elapsed inputs gives 668.770 ms vs 667.745 ms actual; making transport service free gives 718.380 ms. Neither intervention is a formal score or a device-level explanation of trace-off time. The 5% total/backward failures still block admission. [Formal E2E component evidence](../test_report_2026-12-10_formal4_e2e_components.md).
 
 **In progress; Formal4 HOLD remains 8/24.** Isolated rank-7 forward service had the largest single effect on the ten-step median (−18.410 ms); rank-6 service alone only changed ordinal 14. The physical RCA tests replay execution conditions independently. No adjustment to the clean native score or the four failed total/backward compute cells. [Rank comparison and original/same-GPU evidence](../test_report_2026-12-11_rank6_forward_rca.md).
+
+**In progress.** Per the user, the observed backward GPU overlap shortfall does not block investigating the +8.043% E2E discrepancy. Next measure rank 7’s consecutive slow microbatches on a common host/device timeline and test new inputs on the full graph. The four original compute verdicts, 8/24 Formal4 HOLD and Ticket 12 status are unchanged.
+
+**In progress. Rank-7 forward RCA milestone complete.** New uninstrumented rank-7 forward sources yield +10.668% and +8.043% on the full graph. The synchronized observation attributes the shifted slow groups primarily to main-thread execution; scheduler runnable delay and observed GPU union do not grow comparably. No specific source repair or new formal score. Backward shortfall accepted for this investigation, original 8/24 HOLD unchanged. [Measurement and limits](../test_report_2026-12-11_rank7_forward_rca.md).

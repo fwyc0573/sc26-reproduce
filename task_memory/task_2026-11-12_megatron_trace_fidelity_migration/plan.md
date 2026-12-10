@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Prioritize simultaneous physical measurements of the sustained rank-7 forward slowdown. |
 | 2026-12-10 | Set the same-occurrence diagnostic and correction checks for the localized forward intervals. |
 | 2026-12-10 | Separate the formal end-to-end error into observed components and test the source of the command-service excess. |
 | 2026-12-10 | Record the completed formal rep0 decision and the existing MG stop condition. |
@@ -1023,3 +1024,7 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10 — Physical RCA: reproduce the original 105.39-ms forward and three gaps → in parallel inspect retained evidence and prepare one same-GPU A/P1/P2/A rank-6 diagnostic (original, host/stream boundary observer, same plus device activity, original) → test host delivery, host execution and device waits against matched step/command intervals → implement only an evidence-backed fix and re-evaluate the intact eight-rank ten-step model. The probe measures first microbatch across all ten ordinals, with no new per-marker synchronization. Preserve mismatches, non-recurrence, missing kernel causality and perturbation rather than fitting elapsed values. Single diagnostic: one H800/codesign, eight CPUs, 128000 MiB, max 35 running minutes, 1 GiB output, one attempt. Check exact input and source readiness before submission; do not reopen the old matrix.
 
 10 — Rank-6 same-GPU diagnostic and complete ten-step rank-by-rank screen finished. Retire this rank-6 probe: two controls did not recur, and changing that rank only moves the historical median by 6.045 ms. No demonstrated production repair; keep the formal compute hold. [Measured route and next discriminating test](test_report_2026-12-11_rank6_forward_rca.md).
+
+10 — Freeze the original rank-7 forward sequence → {one independent H800 A1/P1/P2/A2 campaign with original rank-specific inputs, in parallel with identity and forward-only/all-command substitution on all ten original graphs} → compare the target sequences with the same microbatch in other steps, check probe overhead, activity coverage, and clocks → fix a demonstrated controllable mechanism only, then retest on the original E2E workload. If the slowdown does not recur, report the quantitative limits and stop this diagnostic. Backward overlap is accepted for this investigation.
+
+10 — Rank-7 quartet, same-occurrence CPU/device accounting and 80 diagnostic eight-rank steps completed. Do not repeat this quartet. The remaining discriminating question is where extra on-CPU time is spent, and whether more instructions or lower execution throughput cause it. Test this before proposing a source repair; validate a justified change on a fresh observer-off original E2E workload. [Results](test_report_2026-12-11_rank7_forward_rca.md).

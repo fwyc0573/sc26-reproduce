@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Accept the current backward-overlap limitation for forward RCA and prioritize rank 7. |
 | 2026-12-10 | Request a physical RCA and evidence-backed repair of the localized forward timing. |
 | 2026-12-10 | Request a component-level explanation of the formal eight-rank E2E discrepancy. |
 | 2026-12-10 | Include parallel cleanup of expired local files while protecting active sources and original results. |
@@ -1314,3 +1315,5 @@ T10-PAIR8 sealed manifest SHA-256: `e874e00714d08c2fa0eb7acae0cad7ed76a205164fe1
 **[Original Request]** `进入深入rca环节，定位这8%的误差来源，从comp、comm、其他等成分分解它们，对比 sim 与 realistic run`。 Analyze the original formal Expert overlap rep0 E2E difference against the measured native run. Separate disjoint elapsed intervals, exposed waits and diagnostic counterfactuals; keep the 5%/10% gates and formal inputs unchanged.
 
 **[Original Request]** `确认，进入rca和修复环节`。 Investigate the three forward marker gaps identified on Formal4 rank 6, ordinal 14, microbatch 0. Preserve the unmodified formal step and compute gates. A repair must target a measured mechanism and be tested on the original workload. Prior comparable-budget authorization covers a separately identified diagnostic; this does not release a new Formal4 timing unit.
+
+**[Original Request]** `允许当前 反向 GPU 活动重叠不足，优先继续压这 8%，最有价值的是在 rank 7 的连续步上，同步测主线程执行、等调度和设备活动。` Accept the known backward GPU overlap shortfall for this investigation. Keep all four observed backward/total misses, the 8/24 release count and existing gates visible. Investigate the rank-7 forward sequences on the original ten-step eight-rank workload; this decision does not release Formal4 rep1/rep2 or Ticket 12.
