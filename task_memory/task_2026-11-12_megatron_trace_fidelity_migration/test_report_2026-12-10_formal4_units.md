@@ -1,0 +1,25 @@
+# Formal Expert overlap: original state and timing jobs
+
+## Modification History
+
+| Date | Change |
+| --- | --- |
+| 2026-12-10 | Verify the first end-to-end state replay and begin the eight-rank formal run. |
+
+[Published matrix and spending limits](test_report_2026-12-10_expert_overlap_formal_estimate.md) · [Certified original units, exact per-rank costs and readbacks](phase_m_expert_overlap_20261210_formal4_units.tar.gz). A strict readback proves agreement on initial and per-step state for the one rank; it contributes zero timing repetitions. Only the original attempt for each unit is permitted.
+
+**First end-to-end release (rank 0): PASS.** Job `exp-1210-191402-801739`, source/matrix unchanged, node `gpu-h800-0406`. Owner, job, replica and container were checked before the production release; container exit 0, zero restarts. The personal cloud originals matched all three worker artifact hashes plus the invocation sidecar. All 15 native and replay iterations matched on the specified state (including optimizer, weights, scheduler, RNG and MoE). `pre_dp_grads` is excluded by the original acceptance policy. Container: 319 s; observed running bound 316.579 s vs 780 s cap. Four files: 24,315,040 B vs 33,554,432 B cap.
+
+**Readback convention:** only an original `Succeeded` UID with zero local owner exit and matching business/replica identities may be signed. On rank 1 the first read refused because two listings of its directory disagreed on file count or summed bytes. After two listings and original byte identities stabilized, the same reader against the same UID passed. No new job, file repair, or relaxed check. The first refusal is retained separately from the pass.
+
+**Commands and environment.** Under `D=/data/ycfeng/tmp/t10-r4-probe-dec10/formal-first`, submission and publication use the local personal StepMind environment (Python 3.10.6); the original worker/replay and independent evaluation use the pinned application interpreter (3.12.13). Original submission `bash "$D/launch_formal.sh" 0 strict`; independent read `python -B "$D/readback/read_unit.py" 0 strict 63e473f3-37f5-4361-a87d-3ea4ecf2481b`; formal release `bash "$D/release_checked.sh" 0 strict 63e473f3-37f5-4361-a87d-3ea4ecf2481b`. The release wrapper matches the independent cloud receipts, then invokes `release_target_dense_timing_matrix.py unit` for the same matrix digest, rank, unit and attempt 0. Remaining stricts: `python -B "$D/strict_wave.py" run`, with each node confirmed before the next request. An exclusive local owner starts each allocation once.
+
+**Timing criteria.** The released native reference `20261210qovref2` gives a rep0 ten-step median of 667.745131068 ms (max of eight native ranks at each ordinal 5–14). Use eight released `on` rank traces for the E2E simulation; compare the ten-step medians at 10% and report every ordinal without trimming. For each rank separately compare the native and `on_nvtx` profile GPU times for total, forward, backward and optimizer, at 5% per cell; verify all ten bucket matching windows. Later repetitions require the complete rep0 assessment. The independently measured colocated diagnostic is not part of this matrix.
+
+**Latest released stricts.** Each row has its own original job, original cloud readback and production certificate.
+
+| Rank | Container seconds | Seconds from observed Running | Original bytes | State ordinals |
+| ---: | ---: | ---: | ---: | --- |
+| 0 | 319 | 316.579 | 24,315,040 | 0–14 passed |
+| 1 | 278 | 276.770 | 24,180,175 | 0–14 passed |
+| 2 | 347 | 346.095 | 24,173,984 | 0–14 passed |
