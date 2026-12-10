@@ -1,0 +1,728 @@
+{
+  "status": "HOLD: no released native six-window reference; no registration, allocation, or replacement.",
+  "scope": "Ticket 10, Expert overlap. Two diagnostic candidates and an offline test of the source change for a possible separately authorized reference.",
+  "layout_candidates": [
+    {
+      "rank": 1,
+      "stage_layout_bucket_count": 5,
+      "canonical": "147136b3e3d2924fb1af398d77f7e7b886b506c22921c6e0c55ac11440cdcb4b",
+      "unit": "rep0",
+      "source_count": 1881,
+      "plan_sha256": "d284acb9f8c0d39e684f7dab3fc7ffa4525bafc4542c22e75f3361de10237986",
+      "strict": {
+        "uid": "7e6889d4-05d0-40b7-838a-29c2d727a3cf",
+        "container_seconds": 327.0,
+        "bytes": 24180173,
+        "verification": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_strict_verified.json",
+        "verification_sha256": "137ac760aadcd5c893127ce3b47e1a691c81aefb672c814ca5168f35715aeff6"
+      },
+      "historical_nonoverlap": [
+        {
+          "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+          "file": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0_verified.json",
+          "sha256": "065cc50d8113a89b0d420370fad1f8721f966adfca638f7af5655e7e866694c5",
+          "case": "expert_replicas",
+          "container_seconds": 437.0,
+          "retained_bytes": 186283770,
+          "profile_bytes": {
+            "nvtx": 64653188,
+            "on_nvtx": 66166029
+          }
+        },
+        {
+          "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+          "file": "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_verified.json",
+          "sha256": "bd0d813e62cde1d37618de9b10d45e4d37afe4dac41587b4d20da9b32b9bfe60",
+          "case": "expert_replicas",
+          "container_seconds": 446.0,
+          "retained_bytes": 188625106,
+          "profile_bytes": {
+            "nvtx": 64676513,
+            "on_nvtx": 68461055
+          }
+        }
+      ],
+      "operands": {
+        "rank_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank1.json",
+        "sha256": "d908835d76a3810265e8d63f840326e9f9af3b5404e45a70fcc46fe95362d746",
+        "initial": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank1.pt",
+        "initial_bytes": 1398168169,
+        "initial_mtime_ns": 1796845724259522643
+      },
+      "parsed_commands": [
+        {
+          "mode": "off",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 0,
+          "pipeline": 0,
+          "ddp_records": 0,
+          "raw_including_buckets": 0,
+          "profile_expected": false,
+          "bucket_domain": null
+        },
+        {
+          "mode": "on",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 280,
+          "pipeline": 160,
+          "ddp_records": 50,
+          "raw_including_buckets": 490,
+          "profile_expected": false,
+          "bucket_domain": "metadata_only"
+        },
+        {
+          "mode": "nvtx",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 0,
+          "pipeline": 0,
+          "ddp_records": 0,
+          "raw_including_buckets": 0,
+          "profile_expected": true,
+          "bucket_domain": null
+        },
+        {
+          "mode": "on_nvtx",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 280,
+          "pipeline": 160,
+          "ddp_records": 50,
+          "raw_including_buckets": 490,
+          "profile_expected": true,
+          "bucket_domain": "metadata_only"
+        }
+      ],
+      "unrounded_seconds": 773.0,
+      "unrounded_bytes": 321762674,
+      "proposed_caps": {
+        "minutes": 15,
+        "gpu_minutes": 15,
+        "cpu_core_minutes": 120,
+        "directory_bytes": 335544320,
+        "gpu": 1,
+        "cpu": 8,
+        "memory_mib": 128000,
+        "attempt": 0
+      },
+      "formal_eligible": false
+    },
+    {
+      "rank": 5,
+      "stage_layout_bucket_count": 2,
+      "canonical": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+      "unit": "rep0",
+      "source_count": 1881,
+      "plan_sha256": "bf78bcb227a7d66af8b5fa39eddac64390acbb09d24cc73f6313d9bb8dbbe497",
+      "strict": {
+        "uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+        "container_seconds": 349.0,
+        "bytes": 24245458,
+        "verification": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_strict_verified.json",
+        "verification_sha256": "7c37c3c4f001e5f5da56caea65afbe47e965636b8173c6473fecf5e265ca323c"
+      },
+      "historical_nonoverlap": [
+        {
+          "uid": "d911d2fb-4e65-429d-87bc-6ffbaa988e8d",
+          "file": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_verified.json",
+          "sha256": "92e06258b92a725580f0a78942d9199ea8616d6eb246917d4ca29e44de7aa9ab",
+          "case": "expert_replicas",
+          "container_seconds": 443.0,
+          "retained_bytes": 188546813,
+          "profile_bytes": {
+            "nvtx": 65368989,
+            "on_nvtx": 66940287
+          }
+        }
+      ],
+      "operands": {
+        "rank_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank5.json",
+        "sha256": "3c592f7b796769916f1e82428774edb017dc82bcff0264f86edac95f9b288759",
+        "initial": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank5.pt",
+        "initial_bytes": 1398175139,
+        "initial_mtime_ns": 1796845724309547747
+      },
+      "parsed_commands": [
+        {
+          "mode": "off",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 0,
+          "pipeline": 0,
+          "ddp_records": 0,
+          "raw_including_buckets": 0,
+          "profile_expected": false,
+          "bucket_domain": null
+        },
+        {
+          "mode": "on",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 360,
+          "pipeline": 160,
+          "ddp_records": 20,
+          "raw_including_buckets": 540,
+          "profile_expected": false,
+          "bucket_domain": "metadata_only"
+        },
+        {
+          "mode": "nvtx",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 0,
+          "pipeline": 0,
+          "ddp_records": 0,
+          "raw_including_buckets": 0,
+          "profile_expected": true,
+          "bucket_domain": null
+        },
+        {
+          "mode": "on_nvtx",
+          "warmup": 5,
+          "measured": 10,
+          "coarse": 360,
+          "pipeline": 160,
+          "ddp_records": 20,
+          "raw_including_buckets": 540,
+          "profile_expected": true,
+          "bucket_domain": "metadata_only"
+        }
+      ],
+      "unrounded_seconds": 792.0,
+      "unrounded_bytes": 320856089,
+      "proposed_caps": {
+        "minutes": 15,
+        "gpu_minutes": 15,
+        "cpu_core_minutes": 120,
+        "directory_bytes": 335544320,
+        "gpu": 1,
+        "cpu": 8,
+        "memory_mib": 128000,
+        "attempt": 0
+      },
+      "formal_eligible": false
+    }
+  ],
+  "configuration_sha256": "703d42426312a4ed55007c7fcd8f3212cbf07033a22f5fcf5dffe75043447534",
+  "qualification_sha256": "bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45",
+  "prospective_operational_caps": [
+    {
+      "rank": 1,
+      "minutes": 25,
+      "directory_bytes": 536870912,
+      "historical_receipts": [
+        {
+          "receipt": "phase_m_allocation_measurement_expert_replicas_20261209d1prefix1_rank1_rep0_submission.json",
+          "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+          "minutes": 25,
+          "directory_bytes": 536870912
+        },
+        {
+          "receipt": "phase_m_allocation_measurement_expert_replicas_20261209qfake1_rank1_rep0_submission.json",
+          "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+          "minutes": 25,
+          "directory_bytes": 536870912
+        }
+      ],
+      "scope": "Prospective operational spending ceiling, same rank and four modes in the non-overlap case. Not a forecast, formal price, registered budget or authority to submit."
+    },
+    {
+      "rank": 5,
+      "minutes": 40,
+      "directory_bytes": 536870912,
+      "historical_receipts": [
+        {
+          "receipt": "phase_m_allocation_measurement_expert_replicas_d10s1e_rank5_rep0_submission.json",
+          "uid": "d911d2fb-4e65-429d-87bc-6ffbaa988e8d",
+          "minutes": 40,
+          "directory_bytes": 536870912
+        }
+      ],
+      "scope": "Prospective operational spending ceiling, same rank and four modes in the non-overlap case. Not a forecast, formal price, registered budget or authority to submit."
+    }
+  ],
+  "first_draft_superseded": "The 15 min / 320 MiB proposal in the archived plans analysis is not adopted. The additive calculation was a spending heuristic, not a time bound; completed directory sizes are not peak sizes.",
+  "review": {
+    "skill": "agy-review",
+    "model": "gemini-4-carbon-medium",
+    "mode": "plan",
+    "timeout_seconds": 1800,
+    "exit": 0,
+    "stderr_bytes": 0,
+    "scope": "Conditional layout sampling, cost and milestone only, not failure diagnosis.",
+    "dispositions": {
+      "1_time": "Use per-mode historical observations including each Nsight flush; do not add another flush or assume a probability of timeout. Use the rank-specific previously granted ceilings, 25 and 40 minutes, only as possible spending limits.",
+      "2_storage": "All 54 final file sizes and 42 recorded artifact identities/sizes were checked against three original directories and verified manifests (file sizes only on this reread). Both current Nsight commands write their output to the cloud directory. There is no measured transient high-water bound. Use the historical 512 MiB ceilings if ever independently admitted.",
+      "3_source": "Pin the producer plus explicit native marker at the task-aware consuming checkout. Never change the original owner or edit its frozen worktree. The clean committed code passes the source comparison; a dirty publication directory would include three unrelated modified source files.",
+      "4_stop_and_placement": "Each prospective unit needs an immutable no-replacement allocation, elapsed and directory monitoring, and placement exclusion. The generic policy is not a budget. Unbound jobs already block the next admission; wait until the first node is known before admitting the second. Do not add arbitrary monitoring retries or modify live controls.",
+      "5_clocks_transport": "CPU lookup was run for all seven selected buckets. Both four-peer dense sizes exceed the largest table measurement; the stage-one size is 328001536 bytes (not 329033728). EP all_to_all selects the allreduce_ring table. Native completion here is host observation, fake offsets are on its compute stream. No all-rank step, transfer error or GPU/remote completion has been measured. Do not synthesize missing offsets or profile-dependent values.",
+      "6_formal": "Retain raw mode-specific diagnostic observations if run. Do not extrapolate two ranks to unobserved ranks, spend formal units, copy a residual policy, or claim a formal price."
+    }
+  },
+  "layout_coverage": [
+    {
+      "rank": 0,
+      "selected": 1,
+      "n_buckets": 5,
+      "peers": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "exact_layout_including_peers": false,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 1,
+      "selected": 1,
+      "n_buckets": 5,
+      "peers": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "exact_layout_including_peers": true,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 2,
+      "selected": 1,
+      "n_buckets": 5,
+      "peers": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "exact_layout_including_peers": false,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 3,
+      "selected": 1,
+      "n_buckets": 5,
+      "peers": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "exact_layout_including_peers": true,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 4,
+      "selected": 5,
+      "n_buckets": 2,
+      "peers": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "exact_layout_including_peers": false,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 5,
+      "selected": 5,
+      "n_buckets": 2,
+      "peers": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "exact_layout_including_peers": true,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 6,
+      "selected": 5,
+      "n_buckets": 2,
+      "peers": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "exact_layout_including_peers": false,
+      "same_order_excluding_peers": 15
+    },
+    {
+      "rank": 7,
+      "selected": 5,
+      "n_buckets": 2,
+      "peers": [
+        [
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "exact_layout_including_peers": true,
+      "same_order_excluding_peers": 15
+    }
+  ],
+  "historical_quartet_components": [
+    {
+      "rank": 1,
+      "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+      "journal_sha256": "3dc9da852fc55e47e64eb1f56795397ca5c80c1763204a0580476209dad9a452",
+      "child_seconds": [
+        104.733587652,
+        89.805652026,
+        112.170752636,
+        118.851050387
+      ],
+      "profile_flush_in_child": true,
+      "worker_complete_seconds": 436.544827856,
+      "container_seconds": 437.0,
+      "running_seconds": 434.00802079215646,
+      "peak_sampled_bytes": 186283770,
+      "final_bytes": 186283770
+    },
+    {
+      "rank": 1,
+      "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "journal_sha256": "1c8493a83c99bf388a55fc31fafe864cb811143d42b50abee72f72632c98f298",
+      "child_seconds": [
+        108.468104963,
+        90.882804694,
+        115.28527022,
+        119.973717416
+      ],
+      "profile_flush_in_child": true,
+      "worker_complete_seconds": 444.836632483,
+      "container_seconds": 446.0,
+      "running_seconds": 444.8553374996409,
+      "peak_sampled_bytes": 120160603,
+      "final_bytes": 188625106
+    },
+    {
+      "rank": 5,
+      "uid": "d911d2fb-4e65-429d-87bc-6ffbaa988e8d",
+      "journal_sha256": "f4e71844e88dfaf74638a3053ce68ceafa780878c0261a16d984cf771f23009a",
+      "child_seconds": [
+        103.111601621,
+        90.560164889,
+        114.719468767,
+        121.848067015
+      ],
+      "profile_flush_in_child": true,
+      "worker_complete_seconds": 442.511275223,
+      "container_seconds": 443.0,
+      "running_seconds": 438.1971551263705,
+      "peak_sampled_bytes": 188546813,
+      "final_bytes": 188546813
+    }
+  ],
+  "historical_cloud_file_counts": [
+    {
+      "uid": "d1dc986c-3266-48f9-95c7-dd9c368d9101",
+      "files": 18,
+      "bytes": 186283770,
+      "sampled": 186283770
+    },
+    {
+      "uid": "ad94d0d6-df7b-4e81-8d00-2fd279cd9ffb",
+      "files": 18,
+      "bytes": 188625106,
+      "sampled": 120160603
+    },
+    {
+      "uid": "d911d2fb-4e65-429d-87bc-6ffbaa988e8d",
+      "files": 18,
+      "bytes": 188546813,
+      "sampled": 188546813
+    }
+  ],
+  "transport": {
+    "module": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current/megatron-sim-engine/src/core/comm_sim/nccl_comm.py",
+    "source_sha256": "3e6574da44780be48f3915fd50f791b00c419ee0669cca8b0356ce4da2f04b36",
+    "rows": [
+      {
+        "rank": 1,
+        "peers": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "trigger": "backward_step",
+        "bytes": 327997440,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 268435456,
+        "lower": 268435456,
+        "upper": null,
+        "lookup_kind": "extrapolation"
+      },
+      {
+        "rank": 1,
+        "peers": [
+          1,
+          3
+        ],
+        "trigger": "backward_step",
+        "bytes": 163577856,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 6881411072,
+        "lower": 134217728,
+        "upper": 268435456,
+        "lookup_kind": "interpolation"
+      },
+      {
+        "rank": 1,
+        "peers": [
+          1,
+          3
+        ],
+        "trigger": "backward_step",
+        "bytes": 161480704,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 6881411072,
+        "lower": 134217728,
+        "upper": 268435456,
+        "lookup_kind": "interpolation"
+      },
+      {
+        "rank": 1,
+        "peers": [
+          1,
+          3
+        ],
+        "trigger": "backward_step",
+        "bytes": 161480704,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 6881411072,
+        "lower": 134217728,
+        "upper": 268435456,
+        "lookup_kind": "interpolation"
+      },
+      {
+        "rank": 1,
+        "peers": [
+          1,
+          3
+        ],
+        "trigger": "backward_step",
+        "bytes": 117440512,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 6881411072,
+        "lower": 67108864,
+        "upper": 134217728,
+        "lookup_kind": "interpolation"
+      },
+      {
+        "rank": 5,
+        "peers": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "trigger": "dp_allreduce",
+        "bytes": 328001536,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 268435456,
+        "lower": 268435456,
+        "upper": null,
+        "lookup_kind": "extrapolation"
+      },
+      {
+        "rank": 5,
+        "peers": [
+          5,
+          7
+        ],
+        "trigger": "dp_allreduce",
+        "bytes": 603979776,
+        "table": "allreduce_ring",
+        "min_bytes": 1024,
+        "max_bytes": 6881411072,
+        "lower": 420478976,
+        "upper": 6509404160,
+        "lookup_kind": "interpolation"
+      }
+    ],
+    "ep_all_to_all_table": "allreduce_ring",
+    "scope": "Lookup coverage, not a simulated or measured step; byte counts come from the retained original and include padding if present."
+  },
+  "failed_reference": {
+    "uid": "d9df570e-4738-4073-bcc2-ad4c7a13cfaf",
+    "profiles": 0,
+    "freeze_released": false,
+    "released_windows": 0,
+    "completed_off_children": 1,
+    "spent_budget": {
+      "mode": "spent",
+      "code_root": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-current",
+      "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+      "failed_uid": "d9df570e-4738-4073-bcc2-ad4c7a13cfaf",
+      "attempt_zero": "Staged allocation attempt is already reserved or consumed",
+      "attempt_one": "Requested stage, unit or attempt is not explicitly approved",
+      "archived_platform_queries": 1,
+      "receipt_unchanged": true
+    },
+    "q6_refusal": "Capture reader is not terminal and released: /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_submission_20261210qovref1.json",
+    "matrix_refusal": "expert_replicas_overlap: missing released native off/NVTX timing reference (verified): /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_verified_20261210qovref1.json"
+  },
+  "future_reference_source": {
+    "committed_comparison": {
+      "revision": "5f78e12faecbbac25201cf9570553c62960b3517",
+      "code_root": "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/two-layout-timing/committed-5f78e12",
+      "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+      "scope": "Offline comparison from a committed code snapshot, no budget, registration, submission, or release.",
+      "source_count": 1942,
+      "logical_paths": 1880,
+      "only_content_change": {
+        "tests/integration/megatron_fidelity/run_target_native_timing.py": {
+          "before": [
+            "303e33f7810a686e97fa77aee3a422d56334705962491be74e23eeb2461a8261"
+          ],
+          "after": [
+            "d1236294b971f158856d300d6c51fb062e2ed9dbee643f61189c07b6c37fad55"
+          ]
+        }
+      },
+      "hash": "5dbb6d668c70c12a96a17a36a48614197dec68144a15ff51b068ac87f0619d11",
+      "runtime_capture": {
+        "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+        "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+        "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+        "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+      },
+      "matching_qualification": true,
+      "unchanged_six_commands_except_code_and_output_paths": true,
+      "validated_failed_window_record_counts": [
+        75,
+        75,
+        75,
+        75,
+        30,
+        30,
+        30,
+        30
+      ],
+      "operational_paths_absent": true
+    },
+    "uncommitted_inputs_avoided": [
+      "tests/integration/megatron_fidelity/attention_elapsed_plan.py",
+      "tests/integration/megatron_fidelity/target_dense_fake_work.py",
+      "tests/integration/megatron_fidelity/target_timing_release.py"
+    ],
+    "proposal": "Only if an explicit exception to no replacement is given: start six new windows from a fixed clean checkout of the corrected commit. Rebind the final absolute paths, rerun production consumer and admission preflights, check vacant output and actual job budget separately. Proposed maximum unchanged: 8 H800, 55 minutes / 440 GPU-min, 8 GiB, one attempt; no original window reused. No approval, registration or on-platform action."
+  },
+  "formal_units": "0/24",
+  "formal_elapsed_bound": null,
+  "simulated_step_ms": null,
+  "native_residual": null,
+  "fake_residual": null,
+  "archive": "phase_m_expert_overlap_20261210_two_layout_timing_checks.tar.gz",
+  "archive_sha256": "d1199847a9f70e2eca917b3683482836687a981f882b15022cbcbda29eac29cb"
+}
