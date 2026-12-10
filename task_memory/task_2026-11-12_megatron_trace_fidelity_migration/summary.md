@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Archive the independent rank-7 CPU placement observation and its observer-off limits. |
 | 2026-12-11 | Archive the rank-7 same-card physical measurement and both full-graph control outcomes. |
@@ -350,3 +351,5 @@ Ticket 10 rank-7 physical RCA: same original H800, four processes, 20 cloud file
 Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 forwards on the two suspect logical CPUs exceeded the frozen residual threshold vs 1/42 on other CPUs. All 32 naturally switched same-input positions were slower on the suspect group. The two new uninstrumented rank-7 forward substitutions yielded +12.220% and +16.104% on the ten-step graph; no gain over the original +8.043%. The controlled crossover is a separate experiment. Retain 4/32 failed compute cells, 8/24 releases, rep1/rep2 and Ticket 12 HOLD. [Measured evidence](test_report_2026-12-11_rank7_oncpu.md).
 
 10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](test_report_2026-12-11_rank7_affinity.md).
+
+10 — The original-workload eight-rank packed/spread CPU placement comparison has a new independent owner `exp-1211-021606-506716`. The [allocation, scope and verified outcome as available](test_report_2026-12-11_eight_rank_cpu_placement.md) are kept separate from the frozen Formal4 score and gate.
