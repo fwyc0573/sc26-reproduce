@@ -1,0 +1,59 @@
+{
+  "uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "allow_ranks": [
+    1,
+    5
+  ],
+  "review_sha256": "c34250f448770c964b2047bd472b0da0b726f49afdc045e8f3d0e8efb72dc750",
+  "model": "gemini-4-carbon-medium",
+  "timeout_seconds": 1800,
+  "review_exit": 0,
+  "scope": "Successful native release and selected rep0 diagnostic decision only",
+  "units": {
+    "1": {
+      "plan": "147136b3e3d2924fb1af398d77f7e7b886b506c22921c6e0c55ac11440cdcb4b",
+      "budget_sha256": "54e7e90c0d567d1e9adfacc375cc2cdbd024ef632a5a4a9ecedc82201eabcee2",
+      "strict_uid": "7e6889d4-05d0-40b7-838a-29c2d727a3cf",
+      "max_cloud_bytes": 536870912,
+      "max_running_minutes": 25
+    },
+    "5": {
+      "plan": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+      "budget_sha256": "12c6329a544c36c444204aed35240e5240bb76f448da43ab15537d01c3f77850",
+      "strict_uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+      "max_cloud_bytes": 536870912,
+      "max_running_minutes": 40
+    }
+  },
+  "attempts": [
+    0
+  ],
+  "prerequisites": "Source-bound strict, six windows, both real consumer prerequisites and 30 Q6 off maxima verified.",
+  "dispositions": {
+    "frozen_reader": "Do not edit frozen execution source. CPU comparison now uses rank1/5.parent.json: explicit compute unchanged and 50+20 matched launch markers. Reconcile the committed reader before a future formal source freeze.",
+    "coverage": "Only two ranks/rep0 have GPU attribution; opposite-parity expert peers and rep1/2 are unmeasured. Rep0 has the lowest off median. Neither selected rank was slowest in rep0.",
+    "residual": "Preserve measured unassigned intervals, without declaring a policy for this or any other case.",
+    "transport": "Native finish-grad-sync host return and replay compute offsets have different clocks. No device completion, extrapolation validation, or all-rank simulated step.",
+    "layout": "Validated ordered identity uses seven fields; the unused layout argument is not full operand validation. Separate strict/input checks stand. No new change needed here.",
+    "review_precision": "The listed row beginning 2.02 and 60.60 ms is not strictly decreasing. Use per-event launch markers rather than finish-emission array order."
+  },
+  "formal_repetitions": 0,
+  "replacement_allowed": false,
+  "accepted_residual_policy": null,
+  "archive": "phase_m_expert_overlap_20261210_native_reference_v2_milestone_review.tar.gz",
+  "archive_sha256": "4b2f8d91c61d0989da0da2dd9ca64a146702289585a676e747ad8c022f1441b9",
+  "native_outside_command_medians": {
+    "1": {
+      "explicit_compute_ms": 59.9481135,
+      "outside_active_ms": 0.09592049999999999,
+      "outside_nonoverlap_with_explicit_compute_ms": 0.09592049999999999,
+      "outside_overlap_with_explicit_compute_ms": 0.0
+    },
+    "5": {
+      "explicit_compute_ms": 58.850457500000005,
+      "outside_active_ms": 0.046142,
+      "outside_nonoverlap_with_explicit_compute_ms": 0.046142,
+      "outside_overlap_with_explicit_compute_ms": 0.0
+    }
+  }
+}

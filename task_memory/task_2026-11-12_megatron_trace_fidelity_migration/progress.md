@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Record the independent native milestone review and limit admission to two diagnostics. |
 | 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
 | 2026-12-10 | Read all thirty measured trace-off distributed steps with the production Q6 reader. |
 | 2026-12-10 | Matched the two selected ranks to the released native repetition-zero GPU profile. |
@@ -11406,3 +11407,5 @@ For native UID `1ea85bef-f681-41c4-a56b-c581c2b82b3d`, the first NVTX profile (`
 Ticket 10 — `analyze_target_dense_q6.native_steps` checked 24 original rank reports from `1ea85bef-f681-41c4-a56b-c581c2b82b3d`, including all rank digests, ordinal membership and work counts. Its 30 maximum-rank step times exactly matched the independent inventory reconstruction. Three off-window medians: [667.7451310679317, 757.9201678745449, 691.4076209068298] ms. [Production Q6 values](phase_m_expert_overlap_20261210_native_reference_v2_q6_steps.json). Commands: `PYTHONPATH=$C/tests/integration/megatron_fidelity /data/ycfeng/tmp/stepmind-env/bin/python -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/q6-steps.py` after both consumer prerequisites accepted. No simulated-step error follows.
 
 The three trace-off windows each contain ten measured steps. In all 30, the five rank-1 bucket launches were triggered by `backward_step`; both rank-5 launches were triggered by `dp_allreduce`. The larger of these two native host times equalled the eight-rank maximum on only 4/30 steps (none in repetition 0); the largest shortfall was 0.395897 ms. This tests sampling coverage; proximity of wall times establishes neither the causal bottleneck nor replay accuracy. Both rank-specific SDK and input/budget checks passed, without registration at the time of preparation. [Per-ordinal original values](phase_m_expert_overlap_20261210_two_layout_native_coverage.json).
+
+AGY accepted the native six-window milestone and the two diagnostic rep0 quartets, after distinguishing receipt acceptance from full profile attribution. The executor checked the release, each same-rank strict and budget, the native parent-reader outputs and the frozen-reader difference. Outside-command GPU interval union medians in the first native profile: rank 1 0.095920 ms; rank 5 0.046142 ms. These are unassigned device intervals, not a residual policy. No change to formal 0/24, the frozen execution source, or the 5%/10% criteria. [Decision and dispositions](phase_m_expert_overlap_20261210_native_reference_v2_milestone.json); [original review and CPU measurement evidence](phase_m_expert_overlap_20261210_native_reference_v2_milestone_review.tar.gz).
