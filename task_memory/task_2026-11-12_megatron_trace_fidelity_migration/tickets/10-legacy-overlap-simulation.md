@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
@@ -263,3 +264,5 @@ Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 
 10 — The original-workload eight-rank packed/spread CPU placement comparison has a new independent owner `exp-1211-021606-506716`. The [allocation, scope and verified outcome as available](../test_report_2026-12-11_eight_rank_cpu_placement.md) are kept separate from the frozen Formal4 score and gate.
 
 **In progress.** Original Formal4 unchanged. A complete ten-step change of only rank 0/7 forward donor inputs lowers the diagnostic prediction from 721.455 to 675.255 ms (+1.125% vs native); the six-rank complement is 692.810 ms (+3.754%). Conditional on fixing rank 7, only changing rank 0 brings both residual slow steps within 10%. Eight-GPU hardware verification is separate; production placement remains unselected. [Measured scope, controls and limitations](../test_report_2026-12-11_forward_residual.md).
+
+10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](../test_report_2026-12-11_eight_rank_cpu_placement.md).
