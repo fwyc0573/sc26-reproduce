@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Include parallel cleanup of expired local files while protecting active sources and original results. |
 | 2026-12-10 | Apply the standing comparable-budget authorization to the exact separately identified formal Expert overlap matrix. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
@@ -1305,3 +1306,5 @@ T10-PAIR8 sealed manifest SHA-256: `e874e00714d08c2fa0eb7acae0cad7ed76a205164fe1
 **[Original Request]** `尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复` / `类型决策都采纳无需提问`。 T10: use separate source-bound policies for native and replay only on the Expert overlap case after all three native profiles and both replay profile modes pass. Keep every phase and timing threshold unchanged. Register operational allocation estimates from actual receipts; each release still requires an exact approved matrix and its original rank-specific prerequisites. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
 
 **[Original Request]** `继续，类似的预算都批准` / `允许你并发推进任务` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`。 <a id="T10-FORMAL4"></a> **T10-FORMAL4.** Formal Expert overlap matrix `20261210qovformal4` (file `4fbbbf2023173491b378cd20bcff7ddb2cd072871be1b14361e9933cb796b671`), released native `20261210qovref2`. Scoped authorization: eight stricts up to 13 min/32 MiB each; three four-mode repetitions on each of eight ranks up to 17 min/256 MiB per quartet. Every allocation is one H800/codesign, 8 CPUs and 128000 MiB, attempt 0 only, at most 8 simultaneous on distinct task nodes. Total 32 submissions, 512 GPU-min, 4096 CPU-core-min, 6.25 GiB. Preserve every attempt; no replacements. Meter each actual attempt and the whole matrix; require storage admission and the stock elapsed watchdog. Submit one first strict as an end-to-end release check, then independently released stricts; timing requires the same rank's formal strict certificate and original cloud readback. Check the complete rep0 before admitting later repetitions. No reuse of diagnostic receipts or relaxation of the 5%/10% gates.
+
+**[Original Request]** `ps：[并行]及时清理无用和过期的文件/目录，释放磁盘空间`。 Run local disk cleanup alongside the formal jobs. Keep qualified inputs, active owners, source pins, original cloud artifacts and unique measurements. Prefer closed local downloads with a byte-identical retained original.

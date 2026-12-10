@@ -1,0 +1,133 @@
+{
+  "measurement": "local filesystem allocated bytes; shared free space can also change from other activity",
+  "available_at_first_check": 3228700672,
+  "available_at_hash_start": 2663153664,
+  "available_after_cleanup": 19064967168,
+  "mirror_allocated_bytes_removed": 13185368064,
+  "pytest_file_allocated_bytes_removed": 103424000,
+  "total_file_allocated_bytes_removed": 13288792064,
+  "retained_after_incomplete_verification": [
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-expert/nvtx/repetition0_nvtx.nsys-rep",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-tp/nvtx/repetition0_nvtx.nsys-rep",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-tp/nvtx/repetition1_nvtx.nsys-rep",
+    "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-tp/nvtx/repetition2_nvtx.nsys-rep"
+  ],
+  "verified_cloud_mirrors": [
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition1_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition1_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition1_nvtx.export.json",
+      "remote_sha256": "edaa3d634191a1058d3d95f7064fd94ef8d83d212cebd8b5dd5474cdf55a598b",
+      "local_sha256": "edaa3d634191a1058d3d95f7064fd94ef8d83d212cebd8b5dd5474cdf55a598b",
+      "bytes": 1887963330,
+      "allocated_bytes": 1887965184
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition0_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition0_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition0_nvtx.export.json",
+      "remote_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "local_sha256": "dba11d18c7b25e505c721bbbcec70e380edbfa4b8b46aa94ba519802c190048b",
+      "bytes": 1889346238,
+      "allocated_bytes": 1889349632
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition2_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_tensor_parallel_native_timing_20261208archive1native/repetition2_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/tp-release/nvtx/repetition2_nvtx.export.json",
+      "remote_sha256": "2ff44d31b79265762bc93ec56753c46ad15db6eccf862dc4d6331077d0aacdf4",
+      "local_sha256": "2ff44d31b79265762bc93ec56753c46ad15db6eccf862dc4d6331077d0aacdf4",
+      "bytes": 1889139473,
+      "allocated_bytes": 1889140736
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition0_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition0_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition0_nvtx.export.json",
+      "remote_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+      "local_sha256": "ec616108a326618319410be8c3e343dcd2be99d9250f55366e79f18c8e3d3143",
+      "bytes": 1505505518,
+      "allocated_bytes": 1505509376
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition1_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition1_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition1_nvtx.export.json",
+      "remote_sha256": "9ce74a2b5bb03d292d375fd07f5828e256173b7883f006625371c070184b1501",
+      "local_sha256": "9ce74a2b5bb03d292d375fd07f5828e256173b7883f006625371c070184b1501",
+      "bytes": 1506243846,
+      "allocated_bytes": 1506246656
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition2_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261208archive1native/repetition2_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/expert-release/nvtx/repetition2_nvtx.export.json",
+      "remote_sha256": "947f7a30ebfe5c2ca2b05b48d28e62ec0aec7a1adce3869ece5bb7dda5c356b2",
+      "local_sha256": "947f7a30ebfe5c2ca2b05b48d28e62ec0aec7a1adce3869ece5bb7dda5c356b2",
+      "bytes": 1501691602,
+      "allocated_bytes": 1501691904
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-expert/nvtx/repetition1_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition1_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-expert/nvtx/repetition1_nvtx.export.json",
+      "remote_sha256": "af1ea59554dc631693fab9049f1ee6ae22e0fd242836a832a34ee6c2a5de5286",
+      "local_sha256": "af1ea59554dc631693fab9049f1ee6ae22e0fd242836a832a34ee6c2a5de5286",
+      "bytes": 1499833687,
+      "allocated_bytes": 1499840512
+    },
+    {
+      "file": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-expert/nvtx/repetition2_nvtx.nsys-rep",
+      "retained": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_native_timing_20261209d1prefix1native/repetition2_nvtx.nsys-rep",
+      "receipt": "/data/ycfeng/tmp/phase-m-host1-4QP64ZqT/qwen-native-budget/d1prefix-native-expert/nvtx/repetition2_nvtx.export.json",
+      "remote_sha256": "2a7645b2be3d9702a3c6505742c219c76665997662338d26449e56a0285e28f3",
+      "local_sha256": "2a7645b2be3d9702a3c6505742c219c76665997662338d26449e56a0285e28f3",
+      "bytes": 1505616971,
+      "allocated_bytes": 1505624064
+    }
+  ],
+  "expired_pytest": [
+    {
+      "path": "/data/ycfeng/tmp/d10clk1-readiness/shared-tests",
+      "bytes": 84006472,
+      "allocated_bytes": 86974464,
+      "retained_result": "/data/ycfeng/tmp/d10clk1-readiness/shared-tests.log",
+      "passed": 164
+    },
+    {
+      "path": "/data/ycfeng/tmp/d10clk1-readiness/tests2",
+      "bytes": 1454863,
+      "allocated_bytes": 1531904,
+      "retained_result": "/data/ycfeng/tmp/d10clk1-readiness/tests2.log",
+      "passed": 3
+    },
+    {
+      "path": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-baseline",
+      "bytes": 2338573,
+      "allocated_bytes": 3461120,
+      "retained_result": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-baseline.log",
+      "passed": 80
+    },
+    {
+      "path": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-identity-only",
+      "bytes": 2379145,
+      "allocated_bytes": 3477504,
+      "retained_result": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-identity-only.log",
+      "passed": 87
+    },
+    {
+      "path": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-fixed",
+      "bytes": 2389496,
+      "allocated_bytes": 3497984,
+      "retained_result": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pytest-fixed.log",
+      "passed": 110
+    },
+    {
+      "path": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pp-pytests",
+      "bytes": 3350492,
+      "allocated_bytes": 4481024,
+      "retained_result": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pp-pytest.log",
+      "passed": 117
+    }
+  ]
+}
