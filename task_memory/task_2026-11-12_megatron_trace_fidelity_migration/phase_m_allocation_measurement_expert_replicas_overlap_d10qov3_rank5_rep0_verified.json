@@ -1,0 +1,336 @@
+{
+  "at": "2026-12-10T02:26:19.103883+00:00",
+  "case": "expert_replicas_overlap",
+  "rank": 5,
+  "unit": "rep0",
+  "marker": "d10qov3",
+  "plan_sha256": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+  "approval_sha256": "12c6329a544c36c444204aed35240e5240bb76f448da43ab15537d01c3f77850",
+  "source_count": 1881,
+  "job": "exp-1210-101714-903962",
+  "uid": "16e03843-bedf-4acf-88a8-f2ea158a501b",
+  "creator": "i-fengyicheng",
+  "resource": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "group": "codesign",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "cloud_directory": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0",
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "placement": {
+    "node": "gpu-h800-0271.host.platform.shaipower.com",
+    "uuid": "GPU-577a8b4f-e859-56e1-c42e-1f6f575605df",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "phase": "Succeeded",
+  "replica_uid": "bc484b84-a277-48dd-8067-3c8a16588473",
+  "container": {
+    "exitCode": 0,
+    "reason": "Completed",
+    "startedAt": "2026-12-10T02:17:34Z",
+    "finishedAt": "2026-12-10T02:25:35Z",
+    "containerID": "containerd://40491501f2c8f555d3a5e9bf7139b22529210cccf79c602f555a060b36c8f1d3"
+  },
+  "restarts": 0,
+  "owner_exit": 0,
+  "freeze_released": true,
+  "artifacts": {
+    "off": {
+      "log": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_off/fake.log",
+        "sha256": "1305b3ab21928fe45a59b34cce921d55fff7d5422d2cecc04debc0f90c537557",
+        "bytes": 6991
+      },
+      "rank_business": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_off/samples/business.json",
+        "sha256": "6ea56ec4f2644820eb0bbb6d469121e8312aea45ac0d2fa0cfba1d0d8f20aab9",
+        "bytes": 2853040
+      },
+      "trace": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_off/samples/rank5.txt",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "bytes": 1
+      }
+    },
+    "on": {
+      "log": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on/fake.log",
+        "sha256": "79ae9a9c79922dd3b371e7ccebc4096b852e754b6311c365242c3b3980fa8a39",
+        "bytes": 6990
+      },
+      "rank_business": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on/samples/business.json",
+        "sha256": "a6939267bc00383125e73ddc65d781c44a6ce9a825169de610d93a905ddcc5b0",
+        "bytes": 5185616
+      },
+      "trace": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on/samples/rank5.txt",
+        "sha256": "5d6978a9865afe201e03bcc529fe1c567ca29f6947067fcb180ed6c88ebe1f44",
+        "bytes": 1211725
+      }
+    },
+    "nvtx": {
+      "log": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_nvtx/fake.log",
+        "sha256": "824fc512b673a0eeee2c5300c5554e94594ddb109329276205aeb1b74e7e4614",
+        "bytes": 11592
+      },
+      "rank_business": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_nvtx/samples/business.json",
+        "sha256": "1a699eb95b020b55884c8d14f7978cbd0e700665189961c1ace71b97f40b3980",
+        "bytes": 2853047
+      },
+      "trace": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_nvtx/samples/rank5.txt",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "bytes": 1
+      },
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_nvtx/capture.nsys-rep",
+        "sha256": "bae91bffea1bf04fd6f5af3c0e2ab28edfb2cff44c506a4cef447bd17b4fd2cc",
+        "bytes": 65409250
+      }
+    },
+    "on_nvtx": {
+      "log": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/fake.log",
+        "sha256": "822a6b485f2b1b973fc356e486705c498ef527e35506ebdd57b1a4e6d973c127",
+        "bytes": 11706
+      },
+      "rank_business": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/samples/business.json",
+        "sha256": "501ed8c7481eb17616fd6fd0921e5dcc0cad538e2e634b9ce3c827f9ebae5cae",
+        "bytes": 5185698
+      },
+      "trace": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/samples/rank5.txt",
+        "sha256": "bd8a1dc8863c3f15111abcd0f27fb0607a13eaecbb8b36e22780a7ce12793df8",
+        "bytes": 1211766
+      },
+      "profile": {
+        "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/capture.nsys-rep",
+        "sha256": "742a6a8c661f7c8b1e63b0c289bcf29c462a000dec5614d9672dc63b8405b29f",
+        "bytes": 66948473
+      }
+    }
+  },
+  "semantic": {
+    "off": {
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 0,
+      "pp_records": 0,
+      "raw_records": 0,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {}
+    },
+    "on": {
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 360,
+      "pp_records": 160,
+      "raw_records": 540,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "recv_forward": 80,
+        "get_batch": 80,
+        "forward_step": 80,
+        "loss_func": 80,
+        "backward_step": 80,
+        "send_backward": 80,
+        "ddp_grad_comm": 20,
+        "dp_allreduce": 10
+      }
+    },
+    "nvtx": {
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 0,
+      "pp_records": 0,
+      "raw_records": 0,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {}
+    },
+    "on_nvtx": {
+      "recorded_steps": 15,
+      "measured_steps": 10,
+      "coarse_records": 360,
+      "pp_records": 160,
+      "raw_records": 540,
+      "pipeline_receives": 120,
+      "strict_reductions": 15,
+      "trace_name_counts": {
+        "optimizer_step": 30,
+        "recv_forward": 80,
+        "get_batch": 80,
+        "forward_step": 80,
+        "loss_func": 80,
+        "backward_step": 80,
+        "send_backward": 80,
+        "ddp_grad_comm": 20,
+        "dp_allreduce": 10
+      }
+    }
+  },
+  "summary_sha256": "d14e2d885e42ed5776e57d3c0f6b15fd66a8be2ac0affc12ddaddd3cec12223d",
+  "journal_sha256": "4b8d9ee3e6b6b36405127426ba9fa29a21d0a9358869923e9e061af8536acd8a",
+  "container_seconds": 481.0,
+  "worker_complete_seconds": 480.39121397,
+  "container_minus_worker_seconds": 0.6087860299999761,
+  "worker_nonoverlapping_events": [
+    {
+      "kind": "worker_entry",
+      "seconds": 0.217105696
+    },
+    {
+      "kind": "plan_and_owner_check",
+      "seconds": 17.919858083
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002915396
+    },
+    {
+      "kind": "worker_preflight",
+      "seconds": 0.286631658
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002774519
+    },
+    {
+      "kind": "child",
+      "seconds": 107.268423159
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.235438691
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002860703
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002979639
+    },
+    {
+      "kind": "child",
+      "seconds": 102.03221521
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.410535545
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002769811
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002824917
+    },
+    {
+      "kind": "child",
+      "seconds": 123.525837777
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.396532372
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.002881027
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.003173297
+    },
+    {
+      "kind": "child",
+      "seconds": 124.855649958
+    },
+    {
+      "kind": "validation",
+      "seconds": 0.454748234
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.003121041
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.013658834
+    },
+    {
+      "kind": "source_recheck",
+      "seconds": 1.121499392
+    },
+    {
+      "kind": "publication",
+      "seconds": 0.003144831
+    }
+  ],
+  "worker_unattributed_seconds": 1.6236341800000105,
+  "watchdog_running_seconds": 479.55188067723066,
+  "container_gpu_minutes": 8.016666666666667,
+  "container_cpu_core_minutes": 64.13333333333334,
+  "maximum_sampled_bytes": 189647464,
+  "final_storage": {
+    "total": 189647464,
+    "files": 18,
+    "absent": false
+  },
+  "gpu_attempts": 1,
+  "formal_elapsed_bound": null,
+  "formal_accuracy_passed": false,
+  "matched_native_step": null,
+  "passed": true,
+  "receipt_evidence": {
+    "plan_file_sha256": "bf78bcb227a7d66af8b5fa39eddac64390acbb09d24cc73f6313d9bb8dbbe497",
+    "plan_canonical_sha256": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+    "business_file_sha256": "de8427f95794111f4545ce71a25549e397b527357bdb5f06182efcd506202f03",
+    "submission_file_sha256": "571ddcb1d3e62b92777bea29803ba2419d5c1b321df03d7ea8af1fcf8c514b02",
+    "summary_file_sha256": "3ee447618a1416ca36ca7251bcd36b17589b193e594f7cb2bb48b0a7f978e219",
+    "summary_canonical_sha256": "d14e2d885e42ed5776e57d3c0f6b15fd66a8be2ac0affc12ddaddd3cec12223d",
+    "pod_scheduled_at": "2026-12-10T02:17:17Z",
+    "scheduled_to_container_start_seconds": 17.0,
+    "scheduled_to_container_finish_seconds": 498.0,
+    "observed_running_seconds": 479.55188067723066,
+    "container_seconds": 481.0,
+    "container_minus_watchdog_seconds": 1.4481193227693439,
+    "note": "Observed clock intervals only. None is a conservative allocation bound or an exact billing interval."
+  }
+}

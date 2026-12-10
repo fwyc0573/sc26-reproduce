@@ -1,0 +1,143 @@
+{
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "case": "expert_replicas_overlap",
+  "units": [
+    {
+      "rank": 1,
+      "job": "exp-1210-100952-036308",
+      "uid": "4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5",
+      "budget": "resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0.json",
+      "registry_sha256": "54e7e90c0d567d1e9adfacc375cc2cdbd024ef632a5a4a9ecedc82201eabcee2",
+      "node": "gpu-h800-0157.host.platform.shaipower.com",
+      "plan_sha256": "147136b3e3d2924fb1af398d77f7e7b886b506c22921c6e0c55ac11440cdcb4b",
+      "registered": {
+        "at": "2026-12-10T02:05:37.717006+00:00",
+        "case": "expert_replicas_overlap",
+        "rank": 1,
+        "plan": "147136b3e3d2924fb1af398d77f7e7b886b506c22921c6e0c55ac11440cdcb4b",
+        "approval": "54e7e90c0d567d1e9adfacc375cc2cdbd024ef632a5a4a9ecedc82201eabcee2",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0.json",
+        "minutes": 25,
+        "storage": 536870912,
+        "attempts": [
+          0
+        ],
+        "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+        "qualification_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+        "gpu_admission": {
+          "known_active_task_gpu": 0,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 1,
+          "gpu_limit": null,
+          "excluded_nodes": [],
+          "blockers": []
+        }
+      },
+      "excluded_nodes": [],
+      "checked_sources": {
+        "rank": 1,
+        "reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+        "strict_uid": "7e6889d4-05d0-40b7-838a-29c2d727a3cf",
+        "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+        "qualification_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+        "canonical": "147136b3e3d2924fb1af398d77f7e7b886b506c22921c6e0c55ac11440cdcb4b",
+        "real_readers": [
+          "q6.native_steps",
+          "publication matrix",
+          "layout reader"
+        ],
+        "inputs": {
+          "rank_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank1.json",
+          "sha256": "d908835d76a3810265e8d63f840326e9f9af3b5404e45a70fcc46fe95362d746",
+          "initial": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank1.pt",
+          "initial_bytes": 1398168169,
+          "initial_mtime_ns": 1796845724259522643
+        },
+        "reference_sha256": "bfa2285d8fb1db49ff4ea94d50d89eb353e5b20835638bc3ac03076a69acde22"
+      },
+      "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "verification": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0_verified.json",
+      "verification_sha256": "42cb3795f463f1fc70b5c8ef166daaab757607acab7d1ae81ccc8fca73804775",
+      "seconds": 441.0,
+      "retained_bytes": 187895956,
+      "commands": [
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "formal_accuracy": false
+    },
+    {
+      "rank": 5,
+      "job": "exp-1210-101714-903962",
+      "uid": "16e03843-bedf-4acf-88a8-f2ea158a501b",
+      "budget": "resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0.json",
+      "registry_sha256": "12c6329a544c36c444204aed35240e5240bb76f448da43ab15537d01c3f77850",
+      "node": "gpu-h800-0271.host.platform.shaipower.com",
+      "plan_sha256": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+      "registered": {
+        "at": "2026-12-10T02:13:01.132593+00:00",
+        "case": "expert_replicas_overlap",
+        "rank": 5,
+        "plan": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+        "approval": "12c6329a544c36c444204aed35240e5240bb76f448da43ab15537d01c3f77850",
+        "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0.json",
+        "minutes": 40,
+        "storage": 536870912,
+        "attempts": [
+          0
+        ],
+        "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+        "qualification_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+        "gpu_admission": {
+          "known_active_task_gpu": 1,
+          "requested_gpu": 1,
+          "aggregate_task_gpu": 2,
+          "gpu_limit": null,
+          "excluded_nodes": [
+            "gpu-h800-0157.host.platform.shaipower.com"
+          ],
+          "blockers": []
+        }
+      },
+      "excluded_nodes": [
+        "gpu-h800-0157.host.platform.shaipower.com"
+      ],
+      "checked_sources": {
+        "rank": 5,
+        "reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+        "strict_uid": "5e325905-5f37-4a91-979a-d3ebb391fa2f",
+        "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+        "qualification_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+        "canonical": "f40f939b271b386d1e95805470e2d64a77c7fbd5acae558b45f5161f583606bc",
+        "real_readers": [
+          "q6.native_steps",
+          "publication matrix",
+          "layout reader"
+        ],
+        "inputs": {
+          "rank_audit": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/rank5.json",
+          "sha256": "3c592f7b796769916f1e82428774edb017dc82bcff0264f86edac95f9b288759",
+          "initial": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_inputs_20261210qov3/samples/audit/initial/rank5.pt",
+          "initial_bytes": 1398175139,
+          "initial_mtime_ns": 1796845724309547747
+        },
+        "reference_sha256": "bfa2285d8fb1db49ff4ea94d50d89eb353e5b20835638bc3ac03076a69acde22"
+      },
+      "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "verification": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0_verified.json",
+      "verification_sha256": "050fbbd3576050004f55b5146d07042615036adfffa5f842348147ca766143ac",
+      "seconds": 481.0,
+      "retained_bytes": 189647464,
+      "commands": [
+        "off",
+        "on",
+        "nvtx",
+        "on_nvtx"
+      ],
+      "formal_accuracy": false
+    }
+  ],
+  "formal_units_completed": 0
+}

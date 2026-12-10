@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
 | 2026-12-10 | Verified the second six-window native reference and its production consumers. |
 | 2026-12-10 | Match native overlap buckets to the enclosing backward command. |
@@ -36,7 +37,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | 新六窗及两个生产入口已验收；正式 0/24。 Dense 10/15；8/8 strict。 |
+| 10 overlap | TODO | 六窗原生参考、8/8 strict、两份 rep0 四模式诊断均已独立验收；正式 0/24，Dense 10/15。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
@@ -64,8 +65,8 @@
 
 **接下去的路线：**
 
-1. 10：里程碑证据支持时，只登记 rank 1、5；第一台实际节点已知后提交第二台，保持隔离。
-2. 并行：各自验收四种模式的 14 个原件，并与原生 rep0 同 rank、同 ordinal 的计算和触发比较。
+1. 10：用这两个 rank 的同轮原件对比显式命令 GPU 计算、未归类活动和实际 bucket 触发。
+2. 连同实测成本复核下一步；其余 rank 与正式矩阵仍未放行。
 3. 09 保持两轮停止；12/MG 和 Phase C 等 09、10 达标。
 
 ## 4. 最值得关注的 3 点

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Record the independent native milestone review and limit admission to two diagnostics. |
 | 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
 | 2026-12-10 | Read all thirty measured trace-off distributed steps with the production Q6 reader. |
@@ -11409,3 +11410,5 @@ Ticket 10 — `analyze_target_dense_q6.native_steps` checked 24 original rank re
 The three trace-off windows each contain ten measured steps. In all 30, the five rank-1 bucket launches were triggered by `backward_step`; both rank-5 launches were triggered by `dp_allreduce`. The larger of these two native host times equalled the eight-rank maximum on only 4/30 steps (none in repetition 0); the largest shortfall was 0.395897 ms. This tests sampling coverage; proximity of wall times establishes neither the causal bottleneck nor replay accuracy. Both rank-specific SDK and input/budget checks passed, without registration at the time of preparation. [Per-ordinal original values](phase_m_expert_overlap_20261210_two_layout_native_coverage.json).
 
 AGY accepted the native six-window milestone and the two diagnostic rep0 quartets, after distinguishing receipt acceptance from full profile attribution. The executor checked the release, each same-rank strict and budget, the native parent-reader outputs and the frozen-reader difference. Outside-command GPU interval union medians in the first native profile: rank 1 0.095920 ms; rank 5 0.046142 ms. These are unassigned device intervals, not a residual policy. No change to formal 0/24, the frozen execution source, or the 5%/10% criteria. [Decision and dispositions](phase_m_expert_overlap_20261210_native_reference_v2_milestone.json); [original review and CPU measurement evidence](phase_m_expert_overlap_20261210_native_reference_v2_milestone_review.tar.gz).
+
+Each selected rank completed one rep0 quartet (off, on, nvtx, on_nvtx), all 15 ordinals, 14 independently verified command artifacts and two nonempty profiles. rank 1: `exp-1210-100952-036308` / `4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5`, 441 s, 187,895,956 bytes, node `gpu-h800-0157.host.platform.shaipower.com`; rank 5: `exp-1210-101714-903962` / `16e03843-bedf-4acf-88a8-f2ea158a501b`, 481 s, 189,647,464 bytes, node `gpu-h800-0271.host.platform.shaipower.com`. Only these two layouts and this repetition were measured. Formal matrix 0/24. [Terminal identities, measured costs, source bindings and evidence](phase_m_expert_overlap_20261210_two_layout_quartets.json); [control and verification commands](phase_m_expert_overlap_20261210_two_layout_quartets_controls.tar.gz).
