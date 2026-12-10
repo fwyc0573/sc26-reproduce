@@ -1,0 +1,440 @@
+{
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "review_exit": 0,
+  "model": "gemini-4-carbon-medium",
+  "timeout_seconds": 1800,
+  "review_sha256": "1f395462b359e5ced6f0c223c34eec0397e294572bd050bff34bb45df661255b",
+  "scope": "Review of two successful single-H800 rep0 quartets and next scientific decision. No execution-error review.",
+  "checked_sources": {
+    "tests/integration/megatron_fidelity/analyze_target_dense_q6.py": "933304975ce83dd2e6ad6587b85f4401bab61d9b30c83d366652da0fa82da792",
+    "tests/integration/megatron_fidelity/simulate_trace_step.py": "1fec58af246d9c5903db46ba5d3b7a1677b44372cd3e932c7378351c899272cd",
+    "tests/integration/megatron_fidelity/build_active_compute_trace.py": "486407677109e0535f560bc55fd200103519997960f389a7f6725ede7a74ed0a",
+    "tests/integration/megatron_fidelity/target_dense_q6.py": "53606b4040754688343378c7cdf1aa55ee4649490a6dadb58f4e0cf8011853b8"
+  },
+  "dispositions": {
+    "P1": "Accepted actual production event_totals on both verified on and on_nvtx business records; compare elapsed command sums to on_nvtx explicit GPU activity. A same-execution on_nvtx comparison confirms that the metrics differ, but neither measures the distributed critical path. Declined a synthesized eight-rank step: prepare_sample requires all actual ranks, and the existing two-replica functional smoke removes sub-operations and rewrites groups. The layout comparison finds opposite-parity expert peers on ranks 0/2/4/6; 3/7 share a layout but do not have timed replay data. A proxy outcome cannot establish closeness to the actual eight-rank off step.",
+    "P2": "Accepted clock separation and verified all 140 prefix bounds. The long parent on rank 5 ordinal 13 contains two measured prefixes; no evidence identifies the 148.53 ms as host stall, storage stall, device wait, profile overhead, or native communication duration. A ratio between separate profiles is descriptive only. The correct comparison JSON field is modes[mode].buckets, not modes[mode].overlap.",
+    "P3": "Confirmed the reviewed analysis reader excludes autograd child ranges; matches publication checkout. Preserve immutable historical execution checkout. Four-peer native buckets of 327997440/328001536 bytes exceed the 268435456-byte last table point; ring substitution for EP is documented, and its step impact is unmeasured. No scale factor or admission.",
+    "P4": "All 16 explicit phase/total median errors are below 5%; backward has isolated larger differences. Recomputed the maximum possible median error from assigning only observed outside intervals, holding explicit attribution fixed: 4.06004% rounded upward. In particular rank 1 ordinal 6 backward remains above 8.94% in both profiled modes even at the most favorable endpoints. No assumed residual assignment fixes this.",
+    "P5": "Accepted equality of device and normalized launch-stack multisets at each matched ordinal. The exact-range grouping conflates device signatures (4/12 selectors on rank 1, 3/10 on rank 5). This supports neither causal ownership nor a formal policy. The reported small percent of total does not apply to each phase separately.",
+    "budgets": "Independently checked consumption against per-job caps. Separate container, sampled and retained storage metrics.",
+    "next": "Prioritize authentic native evidence and the release input gap. No rank cloning, synthetic elapsed values, timing replacements, extra GPU submission or formal promotion."
+  },
+  "event_vs_active_medians": {
+    "1": {
+      "on": {
+        "total": {
+          "active_ms": 61.4218425,
+          "cmd_elapsed_sum_ms": 585.56,
+          "absolute_difference_ms": 524.1381574999999,
+          "relative_difference_percent": 853.3416390105848
+        },
+        "forward": {
+          "active_ms": 24.194922,
+          "cmd_elapsed_sum_ms": 342.0,
+          "absolute_difference_ms": 317.805078,
+          "relative_difference_percent": 1313.519746002901
+        },
+        "backward": {
+          "active_ms": 32.524139500000004,
+          "cmd_elapsed_sum_ms": 233.02999999999997,
+          "absolute_difference_ms": 200.50586049999998,
+          "relative_difference_percent": 616.4832139525166
+        },
+        "optimizer": {
+          "active_ms": 4.7015145,
+          "cmd_elapsed_sum_ms": 8.504999999999999,
+          "absolute_difference_ms": 3.803485499999999,
+          "relative_difference_percent": 80.89915494251903
+        }
+      },
+      "on_nvtx": {
+        "total": {
+          "active_ms": 61.4218425,
+          "cmd_elapsed_sum_ms": 892.3,
+          "absolute_difference_ms": 830.8781574999999,
+          "relative_difference_percent": 1352.7405295599851
+        },
+        "forward": {
+          "active_ms": 24.194922,
+          "cmd_elapsed_sum_ms": 456.70000000000005,
+          "absolute_difference_ms": 432.505078,
+          "relative_difference_percent": 1787.5861637413009
+        },
+        "backward": {
+          "active_ms": 32.524139500000004,
+          "cmd_elapsed_sum_ms": 425.155,
+          "absolute_difference_ms": 392.6308605,
+          "relative_difference_percent": 1207.1983042010995
+        },
+        "optimizer": {
+          "active_ms": 4.7015145,
+          "cmd_elapsed_sum_ms": 9.795000000000002,
+          "absolute_difference_ms": 5.093485500000002,
+          "relative_difference_percent": 108.33712200611104
+        }
+      }
+    },
+    "5": {
+      "on": {
+        "total": {
+          "active_ms": 60.425726499999996,
+          "cmd_elapsed_sum_ms": 612.355,
+          "absolute_difference_ms": 551.9292735,
+          "relative_difference_percent": 913.4011380070045
+        },
+        "forward": {
+          "active_ms": 25.3534665,
+          "cmd_elapsed_sum_ms": 355.995,
+          "absolute_difference_ms": 330.6415335,
+          "relative_difference_percent": 1304.12751842041
+        },
+        "backward": {
+          "active_ms": 30.3856855,
+          "cmd_elapsed_sum_ms": 248.88,
+          "absolute_difference_ms": 218.4943145,
+          "relative_difference_percent": 719.06988736522
+        },
+        "optimizer": {
+          "active_ms": 4.6903315,
+          "cmd_elapsed_sum_ms": 8.615,
+          "absolute_difference_ms": 3.9246685,
+          "relative_difference_percent": 83.67571673771886
+        }
+      },
+      "on_nvtx": {
+        "total": {
+          "active_ms": 60.425726499999996,
+          "cmd_elapsed_sum_ms": 960.685,
+          "absolute_difference_ms": 900.2592735,
+          "relative_difference_percent": 1489.860901382791
+        },
+        "forward": {
+          "active_ms": 25.3534665,
+          "cmd_elapsed_sum_ms": 488.235,
+          "absolute_difference_ms": 462.8815335,
+          "relative_difference_percent": 1825.7129986544444
+        },
+        "backward": {
+          "active_ms": 30.3856855,
+          "cmd_elapsed_sum_ms": 454.6,
+          "absolute_difference_ms": 424.2143145,
+          "relative_difference_percent": 1396.0992076351215
+        },
+        "optimizer": {
+          "active_ms": 4.6903315,
+          "cmd_elapsed_sum_ms": 10.165000000000001,
+          "absolute_difference_ms": 5.474668500000001,
+          "relative_difference_percent": 116.72242143225914
+        }
+      }
+    }
+  },
+  "budget_usage_percent": {
+    "1": {
+      "time_percent_of_minutes_cap": 29.4,
+      "retained_percent_of_byte_cap": 34.998349100351334
+    },
+    "5": {
+      "time_percent_of_minutes_cap": 20.041666666666668,
+      "retained_percent_of_byte_cap": 35.324592888355255
+    }
+  },
+  "formal_units": 0,
+  "actual_step_prediction_ms": null,
+  "accepted_residual_policy": null,
+  "extra_evidence": [
+    "event-vs-active.py",
+    "rank1.event-vs-active.json",
+    "rank5.event-vs-active.json",
+    "rank1.event-vs-active.exit",
+    "rank5.event-vs-active.exit",
+    "transport-source.json",
+    "layout-coverage.json"
+  ],
+  "comparison": "phase_m_expert_overlap_20261210_two_layout_comparison.json",
+  "paired_observations": "phase_m_expert_overlap_20261210_paired_observations.json",
+  "replay_uids": {
+    "1": "4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5",
+    "5": "16e03843-bedf-4acf-88a8-f2ea158a501b"
+  },
+  "sensitivity_scope": "Conditional interval arithmetic, no assignment or residual policy. Holds only for the observed events on these ranks/rep0 and with explicit-command classifications held fixed. For total compute the upper endpoint adds only outside time not overlapping explicit compute; each phase gets a conservative upper bound equal to all outside time. Each ten-step median is bounded by the medians of the ten lower and upper endpoints. Formal qualification and simulated step remain unevaluated.",
+  "sensitivity_medians": [
+    {
+      "rank": "1",
+      "mode": "nvtx",
+      "phase": "total",
+      "native_bounds_ms": [
+        59.9481135,
+        60.0432965
+      ],
+      "replay_bounds_ms": [
+        61.401151,
+        61.498671
+      ],
+      "min_relative_error_percent": 2.2614589457126133,
+      "max_relative_error_percent": 2.586499239880169,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "nvtx",
+      "phase": "forward",
+      "native_bounds_ms": [
+        23.90384,
+        23.9988465
+      ],
+      "replay_bounds_ms": [
+        24.1873645,
+        24.284884500000004
+      ],
+      "min_relative_error_percent": 0.785529421174469,
+      "max_relative_error_percent": 1.5940723331481665,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "nvtx",
+      "phase": "backward",
+      "native_bounds_ms": [
+        31.348313500000003,
+        31.4443445
+      ],
+      "replay_bounds_ms": [
+        32.5151805,
+        32.6127005
+      ],
+      "min_relative_error_percent": 3.4054963365510726,
+      "max_relative_error_percent": 4.033349353865567,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "nvtx",
+      "phase": "optimizer",
+      "native_bounds_ms": [
+        4.6894480000000005,
+        4.785173
+      ],
+      "replay_bounds_ms": [
+        4.6982064999999995,
+        4.7960325
+      ],
+      "min_relative_error_percent": 0,
+      "max_relative_error_percent": 2.2728581274384485,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "on_nvtx",
+      "phase": "total",
+      "native_bounds_ms": [
+        59.9481135,
+        60.0432965
+      ],
+      "replay_bounds_ms": [
+        61.4218425,
+        61.5187685
+      ],
+      "min_relative_error_percent": 2.295919911725708,
+      "max_relative_error_percent": 2.6200240646438333,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "on_nvtx",
+      "phase": "forward",
+      "native_bounds_ms": [
+        23.90384,
+        23.9988465
+      ],
+      "replay_bounds_ms": [
+        24.194922,
+        24.291848
+      ],
+      "min_relative_error_percent": 0.817020518048639,
+      "max_relative_error_percent": 1.6232036359011826,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "on_nvtx",
+      "phase": "backward",
+      "native_bounds_ms": [
+        31.348313500000003,
+        31.4443445
+      ],
+      "replay_bounds_ms": [
+        32.524139500000004,
+        32.6210655
+      ],
+      "min_relative_error_percent": 3.4339879465447476,
+      "max_relative_error_percent": 4.06003340498684,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "1",
+      "mode": "on_nvtx",
+      "phase": "optimizer",
+      "native_bounds_ms": [
+        4.6894480000000005,
+        4.785173
+      ],
+      "replay_bounds_ms": [
+        4.7015145,
+        4.799353
+      ],
+      "min_relative_error_percent": 0,
+      "max_relative_error_percent": 2.3436660348936433,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "nvtx",
+      "phase": "total",
+      "native_bounds_ms": [
+        58.850457500000005,
+        58.8963775
+      ],
+      "replay_bounds_ms": [
+        60.441928,
+        60.488792499999995
+      ],
+      "min_relative_error_percent": 2.624186012119334,
+      "max_relative_error_percent": 2.7838950954629293,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "nvtx",
+      "phase": "forward",
+      "native_bounds_ms": [
+        24.9543555,
+        25.0005155
+      ],
+      "replay_bounds_ms": [
+        25.332871500000003,
+        25.379736
+      ],
+      "min_relative_error_percent": 1.3293965878423686,
+      "max_relative_error_percent": 1.7046342871888776,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "nvtx",
+      "phase": "backward",
+      "native_bounds_ms": [
+        29.2764635,
+        29.3223835
+      ],
+      "replay_bounds_ms": [
+        30.41802,
+        30.4648845
+      ],
+      "min_relative_error_percent": 3.736519236234659,
+      "max_relative_error_percent": 4.059305182130357,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "nvtx",
+      "phase": "optimizer",
+      "native_bounds_ms": [
+        4.687554,
+        4.733472000000001
+      ],
+      "replay_bounds_ms": [
+        4.6910365,
+        4.737901
+      ],
+      "min_relative_error_percent": 0,
+      "max_relative_error_percent": 1.074056960197134,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "on_nvtx",
+      "phase": "total",
+      "native_bounds_ms": [
+        58.850457500000005,
+        58.8963775
+      ],
+      "replay_bounds_ms": [
+        60.425726499999996,
+        60.473343
+      ],
+      "min_relative_error_percent": 2.596677529106084,
+      "max_relative_error_percent": 2.757642963098461,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "on_nvtx",
+      "phase": "forward",
+      "native_bounds_ms": [
+        24.9543555,
+        25.0005155
+      ],
+      "replay_bounds_ms": [
+        25.3534665,
+        25.401083
+      ],
+      "min_relative_error_percent": 1.411774889201789,
+      "max_relative_error_percent": 1.7901784720506964,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "on_nvtx",
+      "phase": "backward",
+      "native_bounds_ms": [
+        29.2764635,
+        29.3223835
+      ],
+      "replay_bounds_ms": [
+        30.3856855,
+        30.433302
+      ],
+      "min_relative_error_percent": 3.626246822670476,
+      "max_relative_error_percent": 3.9514284230402374,
+      "class_at_five_percent": "always_within"
+    },
+    {
+      "rank": "5",
+      "mode": "on_nvtx",
+      "phase": "optimizer",
+      "native_bounds_ms": [
+        4.687554,
+        4.733472000000001
+      ],
+      "replay_bounds_ms": [
+        4.6903315,
+        4.7366985
+      ],
+      "min_relative_error_percent": 0,
+      "max_relative_error_percent": 1.0484039223868091,
+      "class_at_five_percent": "always_within"
+    }
+  ],
+  "archive": "phase_m_expert_overlap_20261210_two_layout_milestone_review.tar.gz",
+  "archive_sha256": "b2f94fa44fc4fd163ecc09c8893090a460b5b8932c6f54365dae1e86c223e4a9",
+  "member_sha256": {
+    "comparison-milestone.prompt": "865de3fba8a4c65c027c43aff70b963b78af77a0ec2ef5790fc7ac28e66408f1",
+    "comparison-milestone.review": "1f395462b359e5ced6f0c223c34eec0397e294572bd050bff34bb45df661255b",
+    "comparison-milestone.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "comparison-milestone.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "comparison-milestone.bash": "48e76e8795d0bf9fec881d634f803b87f26aee43f024d1f6a39c364f6c5a9a8d",
+    "pair-disposition.json": "e70acb6d2e02d0012f3eaef25601d4070e74fde55001c755d7bee2a046ab29da",
+    "observed-error-ranges.json": "816053d4928e41cbb5dc1acd0492b113970ceeb587b10e0e7b67fa532a62439e",
+    "observed-error-ranges.py": "f077555206c380e24db0619056b3f112fd61417764b6e06939d85e8ecff0ba0e",
+    "archive-pair-milestone.py": "9f2158eed03b74f2f947d6b509015ffa028ba10d4da9ebb8d87d1b9477847085",
+    "event-vs-active.py": "a9b4e694fea87c57712c9aa495ae34330e7071c55e4a2b002dbcf91db933bb4f",
+    "rank1.event-vs-active.json": "f9c31d05dfbd31b2f065483344f3ca099d218a464fd641ec81f27ca7a69ee4ab",
+    "rank5.event-vs-active.json": "a5024ef59a19144c557a320c93c34d49d9546a2fdb906e93ff92c8334b0bb262",
+    "rank1.event-vs-active.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rank5.event-vs-active.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "transport-source.json": "17f1bca0954b102caa0429975412c8c6e470cd2ba00700b35e60f588ad3622e3",
+    "layout-coverage.json": "4b1f8060da5fcaf6ae48ba373f1378f0230b9ce0046cbdd53387b1939eb58c12"
+  }
+}
