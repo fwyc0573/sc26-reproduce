@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the second six-window native reference and its production consumers. |
 | 2026-12-10 | Match native overlap buckets to the enclosing backward command. |
 | 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
@@ -189,3 +190,5 @@ Ticket 10: one additional independent six-window native reference, `20261210qovr
 `exp-1210-091924-196267` / `1ea85bef-f681-41c4-a56b-c581c2b82b3d`: worker `gpu-h800-0165.host.platform.shaipower.com`, 8 distinct H800s, personal creator, expected NFS and cloud mounts. Locked accounting: 0 active + 8, excluded []; one reservation, attempt 0. [Admission](../phase_m_expert_overlap_20261210_native_reference_v2_admission.json).
 
 The first closed Expert NVTX profile has exactly one bucket launch marker per event on ranks 1 and 5. Each of 50 rank-1 events in measured ordinals 5–14 matched the original backward parent plus 550 explicitly tagged autograd children sharing the same command UID. The prior reader refused all ten rank-1 timelines. Excluding these children from the parent-command list, as the existing compute reader already does, matched 50/50 rank-1 and 20/20 rank-5 events on the same SQLite. Rank 5's ten timelines and both ranks' explicit-command compute measurements were unchanged. Each end is a host observation at finish_grad_sync return; no device-completion claim. [Checks and paths](../phase_m_expert_overlap_20261210_native_parent_ranges.json). This change belongs to the publication analysis checkout; neither the original producer nor the two frozen replay plans was edited.
+
+`exp-1210-091924-196267` / `1ea85bef-f681-41c4-a56b-c581c2b82b3d` succeeded; worker and launcher exited 0. 48 rank reports, 720 rank-steps (480 measured), [420, 420, 420, 420, 420, 420] actual bucket observations by window; three Nsight profiles. Distributed medians in off then NVTX repetition order: [667.745, 757.92, 691.408, 1216.687, 1281.092, 1223.959] ms. 1985.0 container seconds, 4,511,407,314 retained bytes. Completion sources: {'finish_grad_sync_return': 2520}; compute offsets: 0. Real Q6 native prerequisite, publication matrix prerequisite and the replay checkout reader accepted the original release. [Verification and inventory](../phase_m_expert_overlap_20261210_native_reference_v2_terminal.json). Formal timing remains 0/24; no end-to-end error measured.
