@@ -1742,9 +1742,12 @@ class TimelinesManager:
                     else:
                         if next_operation.name in self.dependency_relationship[timeline.stage_kind]:
                             next_dependency_operation = self._operation_dependency_finished(operation=next_operation, wrank_id=timeline.wrank_id, stage_kind=timeline.stage_kind)
-                            if not next_dependency_operation:
+                            if next_dependency_operation is False:
                                 can_go_on_sign = False
                                 timeline.waiting_queue.appendleft(next_operation)
+                            elif next_operation.name in ('send_forward', 'send_backward'):
+                                dependency_operation, _ = self._get_last_operation_and_finshed_time(
+                                    dependency_operation, next_dependency_operation)
                 except:
                     operation.mg_is_last_iteration = True
                     # TODO：修正p2p_fused为p2p，last_iter的send_backward目前没法在_get_comm_operation_kind_and_parallel_dimension中被正常标记
@@ -1833,6 +1836,8 @@ class TimelinesManager:
                 self.global_finished_operations[current_format_operantion_name] = operation
                 print(f"计算操作：{current_format_operantion_name}的依赖操作已完成, 该operation已经完成属性更新,并加入到数据结构中")
 
+            if (producer_key := getattr(operation, 'pp_producer_key', None)) is not None:
+                self.global_finished_operations[producer_key].pp_compute_tail = operation
             self._record_completed_cmd_operation(operation)
 
         elif operation.op_kind == "comm":
@@ -2770,6 +2775,8 @@ class TimelinesManager:
 
             if target_comb_operation_name in self.global_finished_operations:
                 current_operation = self.global_finished_operations[target_comb_operation_name]
+                if operation.name in ('send_forward', 'send_backward'):
+                    current_operation = getattr(current_operation, 'pp_compute_tail', current_operation)
                 if current_operation.finish_time > latest_finish_time:
                     latest_finish_time = current_operation.finish_time
                     latest_operation = current_operation
@@ -5163,6 +5170,12 @@ def add_sub_ops_according_to_profile_dict(torch_graph_stage_op_dict, operation, 
 
     if operation.op_kind != "comm" or not sub_ops_list_copy:
         part_operations_list.append(operation)
+    if operation.name in ('forward_step', 'backward_step'):
+        # PP consumes the final compute result. DDP still launches from the CMD entry.
+        for child in reversed(sub_ops_list_copy):
+            if child.op_kind == 'comp':
+                child.pp_producer_key = f'{rank_id}_{operation.name}_{operation.batch_id}'
+                break
     part_operations_list.extend(sub_ops_list_copy)
 
     if operation.name == 'dp_allreduce' and sub_ops_list_copy:
