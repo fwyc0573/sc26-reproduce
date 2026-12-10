@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Recorded the original Expert overlap native reference allocation and worker devices. |
 | 2026-12-10 | Verified both grouped FC2 calls and priced one consumable six-window native reference. |
 | 2026-12-10 | 更新八个 rank 的状态终验、双层设备原件和下一步。 |
 | 2026-12-10 | 首批四项原件通过，复核剩余三份预算和物理观测路线。 |
@@ -27,7 +28,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | Expert：8/8 状态通过；仅 rank 0 两层 FC2 各 13 个 kernel 共用一个 DDP 输入事件。六窗口已完成 CPU 预检，待现场准入；正式时间单元 0/24。Dense 停在 10/15。 |
+| 10 overlap | TODO | Expert：8/8 状态通过；仅 rank 0 两层 FC2 各 13 个 kernel 共用一个 DDP 输入事件。六窗口已绑定原八卡 UID；正式时间单元 0/24。Dense 停在 10/15。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
@@ -56,8 +57,8 @@
 
 **接下去的路线：**
 
-1. 10：一次六窗口原生基准；新鲜锁内准入后启动，独立核对原始 48 份 rank 文件、3 份 profile、2,520 条 bucket 记录与正式读取。
-2. 并行 10：对每个 rank 的定时样本单独定价；以实际证据限定 native/fake residual。整步误差仍未测。
+1. 10：跟踪已绑定原 UID；终态后用原生 reader 验证六窗口，整步误差独立验收。
+2. 并行 10：以实际证据准备 residual 和单元价格。
 3. 09：保持 Expert rank 1 backward 失败和 D1 两轮止步；MG 与 Phase C 不放行。
 
 ## 4. 最值得关注的 3 点
