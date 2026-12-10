@@ -1,0 +1,157 @@
+{
+  "revision": "3a8daefc884d65349270b6c5bfa8184117bed83b",
+  "canonical": "9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79",
+  "source_count": 1942,
+  "logical_paths": 1880,
+  "only_changed": "tests/integration/megatron_fidelity/run_target_native_timing.py",
+  "capture": {
+    "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+    "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+    "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+    "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+  },
+  "previous_receipt": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_submission_20261210qovref1.json",
+  "previous_receipt_sha256": "2419b7dd8893774e2f3af6cb8405855ab2103b09690d8cd05b6b1fc732e29fc5",
+  "old_counts": [
+    75,
+    75,
+    75,
+    75,
+    30,
+    30,
+    30,
+    30
+  ],
+  "caps": {
+    "running_minutes": 55,
+    "gpu_minutes": 440,
+    "cpu_core_minutes": 3520,
+    "directory_bytes": 8589934592
+  },
+  "six_commands_equal_except_paths": true,
+  "expected": {
+    "off_windows": 3,
+    "nvtx_windows": 3,
+    "rank_reports": 48,
+    "all_steps": 720,
+    "measured_steps": 480,
+    "rank_bucket_records": 2520,
+    "profiles": 3
+  },
+  "marker": "20261210qovref2",
+  "cloud": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2",
+  "execution_checkout": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-expert-overlap-reference-v2",
+  "controls": {
+    "common.py": "af56ec7f25c0750b001aa36afee6824a8395b73dc21529aec70c10af83242761",
+    "prepare.py": "346f59a1273b4814a939158f744a8e3e52413b8090061b5d925bfd05f69e6b0e",
+    "bindings.py": "9e00529f5e9e7939dafe7b73c8f2216f5fb51c2e17c490f72fa786f6bf4c6c42",
+    "mount.py": "2a464bf16d2d5c54b5f2cf0c080334c687e9ed42bedb471615cb615590e883c9",
+    "env.bash": "27dd7f3c88e17970162461dc23285a0e39854267fd787e126d435a76b9582c11",
+    "register.py": "52835f904793c2f18513bf700c2b692c869cd27631e13ebb34e85210511239ab",
+    "preflight.py": "67d1ad68511621ebe344a91ad6c5344d0662ec4c9e0ef46120a1ee779f689b9a",
+    "watch.py": "cd296c76701a77534802c8925ef99308d5b97263dc0c977c3c8c3cde00fdbdc3",
+    "start.bash": "a9b94d034e752ff229860a4f688b8d197208df37bc2b59731ce5079b3016b5a7",
+    "frozen.py": "28d3c699117883bd2d193d1d271fdace1469d9b2177a5ffa3faae04c82c126c8",
+    "inputs.py": "f13f8bbc5a75f217bbc966f46c1c1d3c7ea9639dc50b03eff41bd0880be92f1e",
+    "storage.py": "4f49388fb1730f100a71d79c00db29bccbba9eeba86a24039c37f87810b080e7",
+    "verify.py": "2836ddb2c63577b6a2afd8bb3e8ca7f85e51dbf82bce41bae3bc2ebf4f7fa708",
+    "originals.py": "8c3aba7cd0c7ece14b9732ce1b54b98dacb0d01a6fb0ffe6430568ceca7c6d45",
+    "consume.py": "ab1c4ac2f8d546e3fb8754bdd215b2c0444bafcb2ee0c0f6a84ebff9b876736a",
+    "consumer-exact.py": "8831bd9f864449cd5af3676613132d80845f85d4073d5a84d7e1189e883e6f8f"
+  },
+  "fresh_attempt": 0,
+  "replacement_authorized": false,
+  "consumer_publication": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "reader": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_dense_timing_matrix.py",
+    "reader_sha256": "df75807ef37ee577d75e8d77ca38af3b0b349c4364d400ef2575f19ac286e4f7",
+    "prerequisites_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "marker": "20261210qovref2",
+    "capture": {
+      "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+    },
+    "fixture_only": true,
+    "changed_business": "Replay retry requires the released native timing reference",
+    "missing_native": "expert_replicas_overlap: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_plan_20261210qovref2.json"
+  },
+  "consumer_layout": {
+    "python": "3.10.6 (main, Nov 14 2022, 16:10:14) [GCC 11.3.0]",
+    "reader": "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-native-consumer/tests/integration/megatron_fidelity/native_timing_reference.py",
+    "reader_sha256": "e12a22162440855195c1f9b2712f0f678b2440db5cd12833e002fd2215d85bcc",
+    "prerequisites_root": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration",
+    "marker": "20261210qovref2",
+    "capture": {
+      "cmd.py": "002237bd759720c90759d3233fadbb50919881359e502b21dd4934f5feb5adf1",
+      "core020_capture.py": "51d862adf3b7d3fb8deaa945aedf0b03dcbf9ea8d8aee151ba429c9681ef13cb",
+      "core020_process_groups.py": "7ac1ed7a99083003d106a0668e80920d9450b360d209382645f6ff1499d17a3b",
+      "cp_primitives.py": "68f6c5aad23f4dd4bcdfcaff6fd15ae9ec656d7a315cfdd413aba9a053eab80b"
+    },
+    "fixture_only": true,
+    "changed_business": "Replay retry requires the released native timing reference",
+    "missing_native": "expert_replicas_overlap: missing released native off/NVTX timing reference (plan): /data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_native_timing_plan_20261210qovref2.json"
+  },
+  "sdk": {
+    "at": "2026-12-10T01:14:16.239843+00:00",
+    "canonical_plan_sha256": "9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "qualified_inputs": {
+    "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+    "qualifier_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+    "canonical": "9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79",
+    "source_count": 1942,
+    "cloud": {
+      "initial_stat": 8,
+      "rank_audit_sha": 8,
+      "qualification_files": {
+        "qualification.json": {
+          "bytes": 12850279,
+          "sha256": "bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45"
+        },
+        "worker.json": {
+          "bytes": 1799,
+          "sha256": "50283c57ad1cf55c55f69cf84cd8d91247e72903b108953db91bd00e7f4071db"
+        },
+        "qualification.log": {
+          "bytes": 83849,
+          "sha256": "54c2689a91affd38ad5c202a3e5fd9eccf225213e4f7bd2323b83e5a8d258309"
+        }
+      }
+    }
+  }
+}

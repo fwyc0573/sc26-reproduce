@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Moved the independent Dense overlap acquisition to the current Phase M frontier. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
 | 2026-12-10 | Verified all three Expert off windows and measured compute during both TP peer intervals. |
@@ -980,3 +981,5 @@ Expert original `9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa`: three unprofiled windows
 Ticket 09, D1 stop and escalation: Both native references are complete. Four single-card originals succeeded without replacement; 560/560 rank-one query forecasts matched. All-ten total/phase medians passed for TP, but Expert backward failed in `on_nvtx` (6.184%) and `nvtx` (6.561%). No simulated step was measured. D1 is at the two-repair stop: escalate these results, keep 09/10, MG, and Phase C open. [test_report_2026-12-10_d1_native_peer_and_expert.md](test_report_2026-12-10_d1_native_peer_and_expert.md)
 
 Ticket 10 Dense overlap now proceeds independently with new four-rank CPU preparation, a new native operand capture, native release and CPU operand qualification, then current-source strict and timed measurements. Ticket 09 numerical completion is not its predecessor. D1 remains at its two-repair stop. Submit independent, source-qualified current-phase work without the old eight-GPU aggregate ceiling; each immutable budget, placement and the 5%/10% acceptance gates remain unchanged.
+
+Ticket 10: one additional independent six-window native reference, `20261210qovref2`, on clean revision `3a8daefc884d65349270b6c5bfa8184117bed83b`; canonical plan `9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79`. One attempt, 8 H800/codesign, 64 CPUs, 256000 MiB, 55 minutes, 440 GPU-min, 3520 CPU-core-min, 8 GiB. Start all six windows anew. Preserve the failed reference and its unreleased receipt; no further replacement. Success requires 48 rank files, 720 rank-steps (480 measured), 2520 actual-domain bucket events, three profiles, successful original UID and both real consumer prerequisites. No rank 1/5 submission or formal replay inferred.
