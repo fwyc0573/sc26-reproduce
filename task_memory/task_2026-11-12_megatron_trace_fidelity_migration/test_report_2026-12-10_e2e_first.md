@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Matched 280 native buckets, proved two-rank lower bounds, and localized the rank-5 forward outlier. |
 | 2026-12-10 | Replayed the historical control; exercised the production admission and the target parser. |
 
 The requested case is `expert_replicas_overlap`, TP1/PP2/EP2/DP4/CP1, 8 H800, BF16, sequence length 256, global batch 32. Compare the median of all ten predicted global step times with the median of the corresponding ten trace-off native rank maxima. Keep every measured ordinal (5–14). Formal limits: compute error ≤5%, step error ≤10%, all three repetitions; no clipping or scaling. The diagnostic and adjacent runs below do not qualify formal positions.
@@ -35,3 +36,9 @@ bash "$P/run.bash"
 for r in 0 2 3 4 6 7; do bash "$Q/env.bash" "$S/sdk/rank$r/fresh-sdk.py"; done
 PYTHONPATH="$PWD/tests/integration/megatron_fidelity" SIMULATOR_HARDWARE_TYPE=H800_SXM CUDA_VISIBLE_DEVICES='' "$PY" -B "$S/run_overlap.py" "$S/overlap" --read-ranks 1 5
 ```
+
+Target RCA before all rank inputs arrive: the two authentic rank traces imply a **lower bound** of 618.050 ms for the first repetition's simulated median with current DDP service, against a native median of 667.745 ms (upper 10% threshold 734.520 ms). There is no finite upper bound from two ranks. Ordinal 11 alone has a lower bound 813.64 ms against 674.422 ms observed, already at least 20.64% high. Rank 5 forward microbatch 5 took 245.10 ms versus 41.60 ms in the other nine ordinals (median). From command start to its first expert all-gather marker: 117.11 vs 4.18 ms; one later interval: 45.61 vs 3.81 ms. Those spans include elapsed time between markers; only the capture that produced them could separate kernels, idle time and host scheduling. None was removed.
+
+Rank 1: the recorded host launch sequence of the five gradient buffers was `0,1,2,3,4` on every measured step; the current engine consumed `4,0,1,2,3`. Rank 5 agreed on all ten. Treat this as a concrete scheduler defect to isolate and retest, separate from the unresolved elapsed spans. Across all eight ranks, 280/280 native trace-off bucket identities matched their NVTX counterparts. Native completion was explicitly recorded at host return (`finish_grad_sync_return`); that span cannot calibrate device-only service. For instance stage-zero expert buckets 1 and 2 each predict 1.01 ms transport, while their two native host launches can be over 25 ms apart and their returns within 0.12 ms. No bandwidth change follows.
+
+[Inputs, per-ordinal bounds, source and commands](phase_m_expert_overlap_20261210_e2e_first_rca.tar.gz): `bash engine-check/run.sh`, run the command in `transport/test_report_2026-12-10_rep0_transport.md`, and `/usr/bin/python3 -B /data/ycfeng/tmp/t10-e2e-pAUSqT/forward-outlier.py`. The route review ran read-only, with a 1,800 s timeout: accepted the formal refusal and the need to check timing semantics; rejected using copies of two ranks as a lower bound. A proof from the original inputs and the scheduler's actual constraints replaces that assumption. No simulator parameters were fitted.
