@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified the full overlap window, repaired three causal/identity errors, and retained the failed accuracy result. |
 | 2026-12-10 | Released the first two missing diagnostic ranks and advanced the last four. |
 | 2026-12-10 | Replayed 30 real historical steps and exercised the actual formal gate. |
 | 2026-12-10 | Check the actual eight-rank simulation and released-matrix input boundary. |
@@ -11435,3 +11436,10 @@ The actual simulator input path refused the two authentic `on` rank traces befor
 10 — Proven bounds and native-vs-model service comparison: [report and reproducible evidence](test_report_2026-12-10_e2e_first.md). All 280 native bucket identities matched. The current analytical lane consumes five stage-zero siblings in completion-record order; on rank 1 this disagrees with host launch order on 10/10 measured steps. A candidate fix is tested separately pending the original full-case baseline. Rep0 rank 0 `exp-1210-145604-777597` and rank 4 `exp-1210-150024-731015` have original platform UIDs; a preliminary historical-Pod-404 registration refusal allocated nothing. No replacement or new native collection.
 
 10 — ranks 0 and 4 rep0 independently verified all four modes; both decoded all ten `event_on` samples. [Evidence and explicit-command GPU comparison](test_report_2026-12-10_e2e_first.md). Rank 2 is running; the remaining four attempts share the same native reference and fixed rank-specific input. Formal 0/24.
+
+### 2026-12-10 — Ticket 10: eight real ranks, three isolated corrections, full-window accuracy FAIL
+
+- **Completed:** original rep0, four modes on every rank. Six new captures used 49.38 container GPU-minutes; no replacement or post-fix GPU allocation. Baseline, identity-only, launch-order and PP variants used the same eight distinct original UIDs and native reference. The physical matcher improved 80→280/280; identity-only left all ten timelines unchanged. Host launch inversions fell 160→0; median stayed at 798.635 ms. Commits `9b57559`, `c59533a`.
+- **Completed:** `c6b472f` keeps the CMD launch anchor for DDP and resolves each pipeline send against the completed expanded producer. Across 640 handoffs, early deliveries 491→0, early consumer starts 316→0. Full retest native 667.745 ms, prediction 850.350 ms, absolute error 182.605 ms (+27.35%, all ten steps outside 10%). Baseline was 798.635 ms (+19.60%). All 100 rank/schedule inputs matched; ten non-overlap control timelines were unchanged. `117 passed` for PP/overlap/slowdown; the strengthened 64-handoff regression passed separately.
+- **In progress:** compute-clock attribution. The corrected model still needs at least 839.784 ms with all transport set to zero in the lower-bound calculation. Rank 4 dominates seven of ten single-rank bounds; profiled rank 4 and rank 2 measurements identify host-launch gaps and lost device overlap in specific calls, not the cause of the entire unprofiled run. No clipping or communication repricing. [Measurements, exact commands and decision](./test_report_2026-12-10_e2e_first.md).
+- **Pending:** a controlled measurement that distinguishes measurement overhead from host launch gaps in the unprofiled timed path; only a proved change may be replayed against all ten steps. Formal 32 allocation keys and native/fake residual policies are absent; the 24 formal timing positions have not passed. D1/Dense stops and MG remain unchanged. [Compact verified evidence](./phase_m_expert_overlap_20261210_real_rep0_e2e.tar.gz).
