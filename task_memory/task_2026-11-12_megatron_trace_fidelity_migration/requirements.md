@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Select two original logical ranks on one separate H800 and a ten-step E2E retest. |
 | 2026-12-10 | Select one independently identified rank-four timing diagnostic under standing approval. |
 | 2026-12-10 | Prioritize a full E2E measurement and same-input retest. |
@@ -1294,3 +1295,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `继续` / `允许你并发推进任务` / `类似的都批准`。 Ticket 10: one separately identified, nonformal rank-four diagnostic on one H800/codesign, eight CPUs, 128000 MiB, 40 minutes from Running and 512 MiB total, attempt 0 only. Run the original 15-step workload in three modes with/without a probe on the same GPU. Highest measured directory-size forecast including one spare largest profile: 423,286,607 bytes. This does not reopen D1, grant an original receipt, or change the 5%/10% gates. Review at key decisions only; both review timeouts remain 1,800 seconds.
 
 **[Original Request]** `继续` / `继续，类似的预算都批准` / `允许你并发推进任务`。 **T10-R24**: use one distinct H800/codesign (8 CPUs, 128000 MiB, 40 running minutes, 512 MiB, attempt 0) for rank 2 off, rank 4 off, rank 4 on, rank 2 on. All four use the frozen workload and each rank’s qualified original operands; exclude gpu-h800-0040 and active nodes. The previous six-command probe stopped before placement and its plan is superseded. Compare the fixed eight-rank rep0 workflow against the same native ten steps, retaining both slow and new results. This is diagnostic and changes no acceptance gate. Sealed manifest `fc88dae17b017522f5e053104a8c381341f5fb5ca332342aa7d815b9a50c5313`.
+
+**[Original Request]** `继续，类似的预算都批准` / `尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复`。 <a id="T10-PAIR8"></a> **T10-PAIR8.** One independent diagnostic, one ordinary 8-H800/codesign pod, 64 CPUs, 256000 MiB, 45 min from Running, 1 GiB output, attempt 0 only. First run fresh distributed native `off`, then each released business rank 0–7 serially in `off`, `on` order: five warmup plus ten measured steps, unchanged training arguments and operands. Match each native and replay rank on its observed physical GPU UUID and eight disjoint PCI-local CPUs. Compare every ordinal to the fresh maximum native rank wall time using the unaltered simulator. Do not substitute inputs or retry on accuracy, failed placement or incomplete output. A shared quota is not a single-card placement, and one comparison cannot establish CPU/wrapper causality. Keep formal 5% compute / 10% E2E criteria and 0/24 unchanged. [Evidence and limits](test_report_2026-12-10_backward_overlap.md).

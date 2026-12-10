@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
 | 2026-12-10 | Record the complete original native activity read and the independent E2E milestone decision. |
 | 2026-12-10 | Kept the old and fresh complete rep0 comparisons distinct from formal acceptance. |
 | 2026-12-10 | Measured the complete first Expert window and verified physical bucket and pipeline dependencies; numerical acceptance remains open. |
@@ -222,3 +223,5 @@ Current status, superseding the earlier two-rank snapshot: **in-progress**. Expe
 The same-device rank 2/4 experiment completed. The full eight-rank rep0 median was **692.005 ms** vs **667.745 ms** native (+24.260 ms, +3.63%), down from **850.350 ms** (+27.35%) with older measurements. Nine of ten steps were within 10%; ordinal 11 stayed at 873.500 vs 674.422 ms (+29.52%), with the unchanged 1↔5 PP pair already imposing an 862.400 ms minimum. The engine and six other ranks did not change. This demonstrates measurement sensitivity, not a processor-specific cause or a formal gate pass. Both sets of measurements are retained; the formal matrix remains 0/24. [Report](../test_report_2026-12-10_rank4_host.md) · [Sources, receipts and exact commands](../phase_m_expert_overlap_20261210_same_device_e2e.tar.gz)
 
 Native activity coverage is now 240/240 rank-steps; all 240 still have unexplained work outside CMD. Do not repeat the native capture. Classify the retained native and replay launches independently by frozen source, thread, ancestry and position. The 5% compute gate and the 24 formal timing publications remain open. The exact reviewed native UID and archived source/rowid verification are in the [report](../test_report_2026-12-10_rank4_host.md).
+
+For the original ranks 2 and 6, even giving all unmarked native GPU time to backward leaves at least 9.44% and 6.86% error. Both replay profiling modes lost overlap on every measured backward. For 24 preselected rank-2 GEMM groups, native spent most of each launch-to-first-kernel interval exclusively in NCCL; replay did not in any. This does not establish a wait dependency. Source-backed partial replay assignment explains 66/79 and 21/34 outside activities per step at ranks 0 and 4; 20/20 remain unqualified. No simulator change. The independent full-node fresh native/replay diagnostic is a separate measurement, not a formal release. [Evidence and limits](../test_report_2026-12-10_backward_overlap.md).
