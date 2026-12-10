@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record the independent forward-input result and limits of native wall-time attribution. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
@@ -359,3 +360,5 @@ Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 
 Ticket 10 original-input sensitivity: changing only ranks 0/7 forward timings gives 675.255 vs 667.745131 ms native (+1.125%); the complementary six give 692.810 ms (+3.754%). The verified conditional effect at ordinals 12/13 identifies rank 0 as a second forward timing source. Both inputs came from separate boards and times on 0235; historical CPU residency is unknown. No formal improvement claimed. Independent whole-node comparison is running. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).
 
 10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+Ticket 10: Independent forward inputs for ranks 0 and 7 reduced the historical graph error from +8.043% to +5.097% (PACK) and +2.167% (SPREAD), both better than the complementary six. Native PACK slowed at all 80 paired rank-steps. At the E2E median, the measured gradient submission/wait union fell 0.035 ms while wall rose 93.712 ms; native-off cannot identify the remaining cause. No production repair was validated. [Evidence and reproduction](test_report_2026-12-11_eight_rank_cpu_placement.md).

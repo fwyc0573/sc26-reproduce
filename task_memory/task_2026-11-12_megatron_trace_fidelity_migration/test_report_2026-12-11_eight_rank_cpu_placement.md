@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Quantify the native pre/post drift on all ranks and on the steps defining the E2E median. |
 | 2026-12-11 | Verify both actual CPU partitions and the two native pre-replay windows on the new node. |
 | 2026-12-11 | Predeclare two topology-based layouts, the two native reference windows per layout, and all matched and mismatched comparisons. |
 
@@ -81,3 +82,61 @@ Using absolute error of the ten-step medians: improvement over original in both 
 **Originals and reproducibility.** Cloud `/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/d11qov3-placement-ab`. Independent inventory: 133 originals, 260,961,689 bytes. All cloud and local hashes and archive members were checked. [Source, per-step results, original argv and receipts](phase_m_expert_overlap_20261211_eight_rank_cpu_placement.tar.gz): 94 members / 293,535 bytes, SHA-256 `659bfa70bf4e7359d07456bb39bf496cb935d4eb5448c4d69953a33b92d00af8`. Diagnostic only. Original benchmark stays 721.455 vs 667.745131 ms (+8.043468%); original 4/32 compute misses, 8/24 releases, rep1/rep2 and Ticket 12 hold stand.
 
 Reproduction: from `/data/ycfeng/tmp/t10-e2e-placement-1211`, the sealed worker launcher is `admission/launch.sh`, historical CPU verification `e2e/pair8.py` and `e2e/check_grid.py`, and the independently released scoring command `bash e2e/await_receipt.sh` (Python 3.12.13, CPU only). Exact per-command target argv and monitored placement are in `admission/terminal.json`.
+
+**Where did the real PACK run lose 93.712 ms?** This post-hoc accounting uses only the four native `off` runs above. All 32 rank reports matched their archived SHA-256; every rank had the same ten measured ordinals. PACK post minus pre was positive for **80/80** matched rank-steps: minimum +53.640, median +88.093, maximum +129.469 ms. The ranks participate in the same distributed steps. This rules out a lone outlier, but one upstream delay can propagate across ranks.
+
+For each rank and ordinal, take the union of the host intervals for `all_reduce` submission (`launch_timestamp_ms` to `launch_return_timestamp_ms`) and `finish_grad_sync` (`wait_start_timestamp_ms` to `wait_end_timestamp_ms`), across all its gradient buckets. The latter includes any callback wait in the wrapper. Subtract the union from that rank's wall. For the E2E columns below, take the **same rank** that sets each step's maximum wall, then average all components on the **same two steps** defining the ten-step wall median. This preserves additivity; it is not a sum over ranks, a median of component medians, or a measure of network transfer duration.
+
+| Layout | Native E2E pre → post (ms) | Change in wall (ms) | Host API union pre → post (ms) | Change inside union (ms) | Change outside union (ms) |
+|---|---:|---:|---:|---:|---:|
+| PACK | 637.400 → 731.112 | +93.712 | 0.225 → 0.190 | −0.035 | +93.747 |
+| SPREAD | 647.083 → 639.055 | −8.028 | 0.195 → 0.200 | +0.005 | −8.033 |
+
+Across all 80 PACK rank-step pairs, the change in the union ranged from −0.060 to +0.140 ms (median 0.000). **Finding:** the measured gradient submission and wait windows did not grow enough to explain the slowdown. Outstanding communication, peer dependencies, computation, CPU scheduling and the final device synchronization may all consume time outside those windows. Every measured native `commands` list is empty and there is no per-forward scheduler/device trace from these runs. Attribution among those causes is **unresolved**; they cannot be estimated by subtracting independent profiled runs. The rank 0/7 forward-input checks above localize sensitivity of the *historical simulation*, not the origin of the *new native drift*. A further causal test would need the host and device timeline of the same real slow occurrence with an observer-off reference. Another CPU-mask comparison alone cannot supply it.
+
+Verification: local Python 3.10.6, CPU only. Read 560 measured bucket records per layout (both windows combined). Expected: reproduce all four published native medians, preserve the wall split on their actual middle steps, report both signs and all pairs. PASS. Reproduce from the inventoried byte copies in `admission/originals` (or restore those relative paths from the cloud directory above) and `admission/terminal.json` in the sealed archive. Run the following from the local run directory `/data/ycfeng/tmp/t10-e2e-placement-1211`:
+
+```sh
+python3 -B - <<'PYDATA'
+from hashlib import sha256
+import json
+from pathlib import Path
+from statistics import median
+
+root = Path('admission')
+receipt = json.loads((root / 'terminal.json').read_bytes())
+for layout in ('PACK', 'SPREAD'):
+    rows = {}; mid = {}; n = 0
+    for phase in ('pre', 'post'):
+        for rank in range(8):
+            name = f'{phase}-{layout}/samples/rank{rank}.json'
+            raw = (root / 'originals' / name).read_bytes()
+            assert sha256(raw).hexdigest() == receipt['inventory'][receipt['cloud_directory']+'/'+name]['sha256']
+            report = json.loads(raw)
+            samples = [s for s in report['samples'] if s['measured']]
+            assert report['rank'] == rank and report['timing_mode'] == 'off'
+            assert [s['ordinal'] for s in samples] == list(range(5, 15))
+            for s in samples:
+                intervals = []
+                assert not s['commands']
+                for b in s['gradient_bucket_events']:
+                    assert b['status'] == 'completed' and b['timing_domain'] == 'actual'
+                    n += 1
+                    for a, z in [('launch_timestamp_ms','launch_return_timestamp_ms'),
+                                 ('wait_start_timestamp_ms','wait_end_timestamp_ms')]:
+                        intervals.append((round(100*b[a]), round(100*b[z])))
+                ticks = end = 0  # producer resolution: 0.01 ms
+                for a, z in sorted(intervals):
+                    assert 0 < a <= z
+                    ticks += max(0, z-max(a,end)); end = max(end,z)
+                wall = s['wall_ms']; api = ticks/100
+                rows[phase,rank,s['ordinal']] = (wall, api, wall-api)
+        winners = [max((rows[phase,r,o] for r in range(8)), key=lambda x:x[0]) for o in range(5,15)]
+        middle = sorted(winners, key=lambda x:x[0])[4:6]
+        mid[phase] = list(map(median,zip(*middle)))
+    print(layout, n, 'pre/post (wall, API, outside):', mid)
+    for i in (0,1,2):
+        d = [rows['post',r,o][i]-rows['pre',r,o][i] for r in range(8) for o in range(5,15)]
+        print('positive pairs, min/median/max change:', sum(x>0 for x in d), min(d), median(d), max(d))
+PYDATA
+```

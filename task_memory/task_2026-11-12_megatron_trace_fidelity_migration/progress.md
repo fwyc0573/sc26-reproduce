@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Separate native step drift from observed gradient launch and wait time. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
@@ -11519,3 +11520,5 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Completed CPU RCA.** On the untouched formal graph, changing only ranks 0/7 forward inputs saved 46.200 ms (675.255 vs 667.745131 ms native, +1.125% diagnostic); changing only the six others saved 28.645 ms. Conditional on all170 rank 7, rank 0 alone shortens ordinals 12/13 by 81.020/57.490 ms. 100 new complete eight-rank simulations, all ten original denominators and communication records verified. The two original inputs were measured on the same node but different GPU UUIDs at different times. Independent eight-card owner is running on 0326; both layouts exposed. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).
 
 10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+10 — **Native drift RCA completed.** On the new node all 80 paired PACK rank-steps slowed (+53.640 to +129.469 ms; median +88.093). At the actual E2E median the wall rose 93.712 ms, while the union of observed gradient submission/wait host calls fell 0.035 ms; the time increase is outside those windows, without evidence to separate compute from other waits. Both independent forward-input substitutions on the original graph favor ranks 0/7 over the original and the six others; +5.097% (PACK), +2.167% (SPREAD). The check-progress decision is to close the placement branch; no policy, new formal score, or repeat job. [Reproduction and attribution limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
