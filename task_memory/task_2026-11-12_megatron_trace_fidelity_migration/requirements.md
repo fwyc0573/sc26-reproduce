@@ -4,6 +4,8 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Select two original logical ranks on one separate H800 and a ten-step E2E retest. |
+| 2026-12-10 | Select one independently identified rank-four timing diagnostic under standing approval. |
 | 2026-12-10 | Prioritize a full E2E measurement and same-input retest. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
@@ -1288,3 +1290,7 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续`。 Applied to the two immutable attempt-0 plans: rank 1, 25 running min; rank 5, 40 running min; one H800/8 CPU/128000 MiB, 512 MiB cloud directory each. No replacement. Each selected rank completed one rep0 quartet (off, on, nvtx, on_nvtx), all 15 ordinals, 14 independently verified command artifacts and two nonempty profiles. rank 1: `exp-1210-100952-036308` / `4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5`, 441 s, 187,895,956 bytes, node `gpu-h800-0157.host.platform.shaipower.com`; rank 5: `exp-1210-101714-903962` / `16e03843-bedf-4acf-88a8-f2ea158a501b`, 481 s, 189,647,464 bytes, node `gpu-h800-0271.host.platform.shaipower.com`. Only these two layouts and this repetition were measured. Formal matrix 0/24. [Terminal identities, measured costs, source bindings and evidence](phase_m_expert_overlap_20261210_two_layout_quartets.json); [control and verification commands](phase_m_expert_overlap_20261210_two_layout_quartets_controls.tar.gz).
 
 **[Original Request]** `确认，继续，尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复。避免在小价值任务上花大量时间。将该规则写入当前repo的agents.md`。 **[Original Request]** `允许你并发推进任务`。 Use the requested workload and its reference first; a diagnostic or adjacent case cannot satisfy formal acceptance. Locate a discrepancy from that workload, change behavior only when its cause is known, and compare the same inputs again. Stop repeated checks that cannot affect the next decision. See the [repository rule](../../AGENTS.md).
+
+**[Original Request]** `继续` / `允许你并发推进任务` / `类似的都批准`。 Ticket 10: one separately identified, nonformal rank-four diagnostic on one H800/codesign, eight CPUs, 128000 MiB, 40 minutes from Running and 512 MiB total, attempt 0 only. Run the original 15-step workload in three modes with/without a probe on the same GPU. Highest measured directory-size forecast including one spare largest profile: 423,286,607 bytes. This does not reopen D1, grant an original receipt, or change the 5%/10% gates. Review at key decisions only; both review timeouts remain 1,800 seconds.
+
+**[Original Request]** `继续` / `继续，类似的预算都批准` / `允许你并发推进任务`。 **T10-R24**: use one distinct H800/codesign (8 CPUs, 128000 MiB, 40 running minutes, 512 MiB, attempt 0) for rank 2 off, rank 4 off, rank 4 on, rank 2 on. All four use the frozen workload and each rank’s qualified original operands; exclude gpu-h800-0040 and active nodes. The previous six-command probe stopped before placement and its plan is superseded. Compare the fixed eight-rank rep0 workflow against the same native ten steps, retaining both slow and new results. This is diagnostic and changes no acceptance gate. Sealed manifest `fc88dae17b017522f5e053104a8c381341f5fb5ca332342aa7d815b9a50c5313`.

@@ -4,6 +4,9 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Record the complete original native activity read and the independent E2E milestone decision. |
+| 2026-12-10 | Replace the six-command rank-four probe with the matched rank-two/rank-four full-window comparison. |
+| 2026-12-10 | Set the stopping rule and scope for the measured host attribution. |
 | 2026-12-10 | Record the real rep0 outcome and the shortest remaining path to numerical qualification. |
 | 2026-12-10 | Define the shortest path to an authentic eight-rank comparison. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
@@ -989,3 +992,9 @@ Ticket 10: one additional independent six-window native reference, `20261210qovr
 10 — Try `prepare_matrix` with `20261210qovref2` -> verify the precise blocker and independently validate its native/operand inputs -> obtain only the six missing `d10qov3` rank captures for repetition 0 -> replay ordinals 5–14 with all eight real ranks -> compare with the corresponding maximum native rank time. Diagnose a material error on those same steps, then retest the same sources. In parallel the historical non-overlap case checks the present engine against 30 archived predictions. Do not substitute the historical run, copied ranks, or diagnostic receipts for formal three-repetition acceptance. A formal matrix still requires evidence for each allocation bound and an independent compute verdict. [Execution and results](test_report_2026-12-10_e2e_first.md).
 
 Ticket 10: [complete diagnostic evidence](test_report_2026-12-10_e2e_first.md). Actual rep0 originals → baseline → bucket identity only → bucket launch order → physical PP handoffs is complete. Corrected median 850.350 vs 667.745 ms (+27.35%). Frontier: identify the excess in timed compute using a clock-aligned capture, demonstrate any correction on the matched workload, then repeat all ten original steps. Formal planning independently requires documented bounds for all 32 units and accepted residual attribution. Keep the 5%/10% thresholds and three original repetitions; do not reprice DDP, rerun other repetitions to estimate limits, or reopen completed tickets.
+
+10: same-input rank-four probe/control on one physical device → check same-parent gap coverage and unprofiled wall/CPU with separate controls → only if a common mechanism is identified, design a reversible intervention. A production timing change requires new affected capture inputs and an independent held-out test before repeating the ten-step E2E; a scheduler change can reuse frozen captures. A rank-four-only correction cannot suffice: the untouched floor is 781.170 ms. [Predeclared discrimination and limits](test_report_2026-12-10_rank4_host.md).
+
+Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks → exclude their previous node → collect off/on on one distinct H800 → compare the same ten native steps with the full eight-rank simulator. Use the same untouched six rank traces, two stage schedules, source and reference. If the difference is material, retain both observations and separate evidence for measurement sensitivity from any node-specific causal claim. No elapsed-price or simulator fix is implied. [Reproducible comparison](test_report_2026-12-10_rank4_host.md).
+
+10: Native activity coverage is now 240/240 rank-steps; all 240 still have unexplained work outside CMD. Do not repeat the native capture. Classify the retained native and replay launches independently by frozen source, thread, ancestry and position. The 5% compute gate and the 24 formal timing publications remain open. An independent all-rank placement comparison requires a freshly collected distributed native reference and independently verified physical GPU/CPU binding for each replay rank. It is diagnostic, separate from the formal elapsed and compute criteria.
