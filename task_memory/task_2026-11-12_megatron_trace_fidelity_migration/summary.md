@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Archive the independent rank-7 CPU placement observation and its observer-off limits. |
 | 2026-12-11 | Archive the rank-7 same-card physical measurement and both full-graph control outcomes. |
 | 2026-12-11 | Archive the rank-specific E2E sensitivity and diagnostic boundary for Formal4 rep0. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
@@ -344,3 +345,5 @@ Ticket 10 delivered independent native/replay residual policies and 32 evidence-
 **Expert overlap rep0 physical RCA (Ticket 10).** Original predictions reproduce across all ten native steps (721.455 vs 667.745 ms, +8.043%). Forward-only substitutions distinguish rank 6 (−6.045 ms), the seven others (−49.560 ms) and all ranks (−52.685 ms). Rank 7 has two distinct clusters of 392 longer matched intervals that do not recur together in the independent profiled run. [Complete measured RCA, diagnostic job and reproduction](test_report_2026-12-11_rank6_forward_rca.md); unprofiled hardware causality and four total/backward compute misses remain open. Keep the historical 8/24 releases, rep1/rep2 held, and Ticket 12 blocked.
 
 Ticket 10 rank-7 physical RCA: same original H800, four processes, 20 cloud files independently checked. Two instrumented slow groups had +155.935/+114.332 ms elapsed and +153.753/+112.943 ms thread CPU without a corresponding increase in scheduler runnable wait or device activity. Native distributed reference did not show the target slowdown. Original formal E2E stays +8.043%, with no validated production correction; retain the accepted backward limitation. [Report](test_report_2026-12-11_rank7_forward_rca.md) and [compact evidence](phase_m_expert_overlap_20261211_rank7_forward_rca.tar.gz).
+
+Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 forwards on the two suspect logical CPUs exceeded the frozen residual threshold vs 1/42 on other CPUs. All 32 naturally switched same-input positions were slower on the suspect group. The two new uninstrumented rank-7 forward substitutions yielded +12.220% and +16.104% on the ten-step graph; no gain over the original +8.043%. The controlled crossover is a separate experiment. Retain 4/32 failed compute cells, 8/24 releases, rep1/rep2 and Ticket 12 HOLD. [Measured evidence](test_report_2026-12-11_rank7_oncpu.md).

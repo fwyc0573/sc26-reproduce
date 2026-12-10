@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Start the rank-7 on-CPU attribution against Formal4. |
 | 2026-12-11 | Begin the rank-7 physical RCA on original Formal4 forward timing. |
 | 2026-12-11 | Test the rank contribution on all ten original steps and compare same-work replay conditions. |
 | 2026-12-10 | Reconcile all ten formal step times and test forward timing and transport independently. |
@@ -11501,3 +11502,9 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **In progress.** Accepted backward overlap as a known limitation for forward RCA. Rank 7 has the largest historical single-rank forward effect on the complete median (−18.410 ms). Investigate ordinal 6 slots 0–5 and ordinal 13 slots 0–7, using the other measured steps as same-slot controls. Original, host only, host+device, original controls share one allocation; original denominator and seven ranks stay fixed for substitution diagnostics.
 
 10 — **Rank-7 same-occurrence measurement complete.** Four original-workload processes shared the historical card. P1 reproduced the ordinal-6 cluster; P2 measured two shifted slow episodes simultaneously: event +155.935/+114.332 ms, thread CPU +153.753/+112.943 ms, runnable wait +0.069/+0.022 ms, process GPU activity −0.646/−0.190 ms. Neither observer-off control improves the formal graph. Full native control, all ten graph ordinals and final readbacks verified; no production repair or formal promotion. [Evidence](test_report_2026-12-11_rank7_forward_rca.md).
+
+10 — **In progress.** Ten formal predictions reproduced: 721.455 vs 667.745131 ms. Frozen 6.47 ms rule: ordinal 6 MB0–5 and ordinal 13 MB0–7. Test replay-only extra work (specific enriched site or additional instructions), driver execution (concentrated native PCs), or slower execution of similar work (diffuse samples and similar retired instructions if available). CPU validation precedes one GPU diagnostic. Report both unmodified controls and all shifted/null episodes.
+
+10 — **Same-thread placement lead, selected on S1 only.** With original non-I/O intervals, 35/36 slots predominantly on 168/169 crossed the frozen fence; 0/44 predominantly on 58/59/170 did. Prepare opposing assignment of main-thread core 169 vs 170 for the same 80 original forwards (four per core per ordinal). S2 is an independent held-out check; the new crossover is a separate same-geometry test, no GPU stack or CUPTI observer. Reject non-exposure; do not publish timings selected from the faster CPU.
+
+10 — **On-CPU capture complete.** Independent S2 reproduced the group split (38/38 vs 1/42). The 32 natural same-slot switches all favored the comparison CPUs. Same board and source, 21 original files verified. Neither uninstrumented control lowered the complete-graph discrepancy. [Report and archived evidence](test_report_2026-12-11_rank7_oncpu.md).

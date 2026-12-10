@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Validate the placement association in a second process and keep the formal gate unchanged. |
 | 2026-12-11 | Record the user’s accepted backward limitation and the rank-7 forward priority. |
 | 2026-12-11 | Rank individual forward inputs by complete E2E sensitivity and retain physical attribution limits. |
 | 2026-12-10 | Locate the first-repetition wall-time excess in the forward inputs; retain the separate compute hold. |
@@ -251,3 +252,5 @@ The formal matrix now has all eight state certificates: 120/120 rank-steps passe
 **In progress.** Per the user, the observed backward GPU overlap shortfall does not block investigating the +8.043% E2E discrepancy. Next measure rank 7’s consecutive slow microbatches on a common host/device timeline and test new inputs on the full graph. The four original compute verdicts, 8/24 Formal4 HOLD and Ticket 12 status are unchanged.
 
 **In progress. Rank-7 forward RCA milestone complete.** New uninstrumented rank-7 forward sources yield +10.668% and +8.043% on the full graph. The synchronized observation attributes the shifted slow groups primarily to main-thread execution; scheduler runnable delay and observed GPU union do not grow comparably. No specific source repair or new formal score. Backward shortfall accepted for this investigation, original 8/24 HOLD unchanged. [Measurement and limits](../test_report_2026-12-11_rank7_forward_rca.md).
+
+Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 forwards on the two suspect logical CPUs exceeded the frozen residual threshold vs 1/42 on other CPUs. All 32 naturally switched same-input positions were slower on the suspect group. The two new uninstrumented rank-7 forward substitutions yielded +12.220% and +16.104% on the ten-step graph; no gain over the original +8.043%. The controlled crossover is a separate experiment. Retain 4/32 failed compute cells, 8/24 releases, rep1/rep2 and Ticket 12 HOLD. [Measured evidence](../test_report_2026-12-11_rank7_oncpu.md).

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Identify the executing thread code in rank-7 slow and paired ordinary forwards. |
 | 2026-12-11 | Prioritize simultaneous physical measurements of the sustained rank-7 forward slowdown. |
 | 2026-12-10 | Set the same-occurrence diagnostic and correction checks for the localized forward intervals. |
 | 2026-12-10 | Separate the formal end-to-end error into observed components and test the source of the command-service excess. |
@@ -1028,3 +1029,7 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10 — Freeze the original rank-7 forward sequence → {one independent H800 A1/P1/P2/A2 campaign with original rank-specific inputs, in parallel with identity and forward-only/all-command substitution on all ten original graphs} → compare the target sequences with the same microbatch in other steps, check probe overhead, activity coverage, and clocks → fix a demonstrated controllable mechanism only, then retest on the original E2E workload. If the slowdown does not recur, report the quantitative limits and stop this diagnostic. Backward overlap is accepted for this investigation.
 
 10 — Rank-7 quartet, same-occurrence CPU/device accounting and 80 diagnostic eight-rank steps completed. Do not repeat this quartet. The remaining discriminating question is where extra on-CPU time is spent, and whether more instructions or lower execution throughput cause it. Test this before proposing a source repair; validate a justified change on a fresh observer-off original E2E workload. [Results](test_report_2026-12-11_rank7_forward_rca.md).
+
+10 — Confirm eight-rank identity and freeze the 80-slot recurrence rule → {two independent on-CPU stack samples bracketed by original event-on controls ‖ test replay-specific work from original source and traces} → compare matched main-thread stacks, net CPU, collections and optional user-mode hardware counts → change one supported controllable factor and verify on fresh observer-off original-workload E2E.
+
+10 — **Same-thread placement lead, selected on S1 only.** With original non-I/O intervals, 35/36 slots predominantly on 168/169 crossed the frozen fence; 0/44 predominantly on 58/59/170 did. Prepare opposing assignment of main-thread core 169 vs 170 for the same 80 original forwards (four per core per ordinal). S2 is an independent held-out check; the new crossover is a separate same-geometry test, no GPU stack or CUPTI observer. Reject non-exposure; do not publish timings selected from the faster CPU.
