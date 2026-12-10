@@ -12,33 +12,39 @@ from late_peer_profile import (EventRecordings, Missing, ProcessDependencies, RE
     check_api_target, columns, contained, context_device, need, one, record_activities, wait_activity)
 
 
-def kernel(conn, pid, scope, deps, operation):
+def kernel_launches(conn, pid, scope, deps):
     proc = (pid >> 24) & 0xffffff
-    kernel_table = 'CUPTI_ACTIVITY_KIND_KERNEL'
     launches = [a for a in calls(conn, scope) if contained(a, scope) and compatible_launch('kernel', a['name'])]
-    selected = []
-    observed_kernels = 0
     for api in launches:
         owner = deps.launch_owner(pid, api['corr'], 'kernel')
-        need(owner and (owner['table'],owner['rowid']) == (api['table'],api['rowid']), 'ambiguous launch owner')
-        for start,end,ctx,dev,stream,name in conn.execute(
-                f'select k.start,k.end,k.contextId,k.deviceId,k.streamId,s.value from {kernel_table} k '
-                'left join StringIds s on s.id=k.shortName where k.globalPid=? and k.correlationId=?', (pid, api['corr'])):
-            need(name and all(concrete_id(v) for v in (ctx,dev,stream)) and context_device(conn,proc,ctx) == dev,
+        need(owner and (owner['table'], owner['rowid']) == (api['table'], api['rowid']), 'ambiguous launch owner')
+        rows = conn.execute('select k.start,k.end,k.contextId,k.deviceId,k.streamId,s.value '
+                            'from CUPTI_ACTIVITY_KIND_KERNEL k left join StringIds s on s.id=k.shortName '
+                            'where k.globalPid=? and k.correlationId=?', (pid, api['corr']))
+        nodes = []
+        for start, end, ctx, dev, stream, name in rows:
+            need(name and all(concrete_id(v) for v in (ctx, dev, stream)) and context_device(conn, proc, ctx) == dev,
                  'kernel has no unambiguous name, context, device or stream')
-            check_api_target(api,ctx,dev,stream,'kernel conflicts with its API target')
+            check_api_target(api, ctx, dev, stream, 'kernel conflicts with its API target')
             need(api['start'] <= start < end, 'kernel has invalid device times')
-            observed_kernels += 1
-            label = name.lower()
-            match = ('nccl' in label and ('sendrecv' in label or 'alltoall' in label) if operation == 'exchange' else
-                     'nccl' in label and 'allreduce' in label if operation == 'reduce' else
-                     'gemm' in label or 'xmma' in label)
-            if match:
-                selected.append(dict(name=name, start=start, end=end, context=ctx, device=dev, stream=stream, api=api))
+            nodes.append(dict(name=name, start=start, end=end, context=ctx, device=dev, stream=stream, api=api))
+        yield api, nodes
+
+
+def kernel(conn, pid, scope, deps, operation):
+    launches = list(kernel_launches(conn, pid, scope, deps))
+    nodes = [node for _, rows in launches for node in rows]
     if operation == 'gemm':
-        need(observed_kernels == 1 and len(launches) == 1 and cuda_operation(launches[0]['name']) != 'GraphLaunch',
+        need(len(nodes) == len(launches) == 1 and cuda_operation(launches[0][0]['name']) != 'GraphLaunch',
              'cannot assign both FC2 slots to one device GEMM')
-    return one(selected, f'expected exactly one recognizable {operation} kernel in its host range')
+    def matches(node):
+        name = node['name'].lower()
+        if operation == 'exchange':
+            return 'nccl' in name and ('sendrecv' in name or 'alltoall' in name)
+        if operation == 'reduce':
+            return 'nccl' in name and 'allreduce' in name
+        return 'gemm' in name or 'xmma' in name
+    return one(filter(matches, nodes), f'expected exactly one recognizable {operation} kernel in its host range')
 
 
 def device_edge(conn, pid, a, b, apis, deps, recordings):
@@ -84,6 +90,77 @@ def device_edge(conn, pid, a, b, apis, deps, recordings):
     if mismatch:
         raise Missing('wait identifies a different event recording instance')
     raise Missing('no matching device event recording instance on the producer and consumer streams')
+
+
+def te_group_order(conn, pid, scopes, deps, recordings, ep, control, reduction, backend):
+    """Prove order for the kernels in a TE group, without assigning slots to launches."""
+    wgrad = scopes['wgrad']
+    def ranges(name, outer):
+        cols = columns(conn, 'NVTX_EVENTS')
+        label = 'coalesce(n.text,s.value)' if 'textId' in cols else 'n.text'
+        join = 'left join StringIds s on s.id=n.textId' if 'textId' in cols else ''
+        return [dict(start=a, end=b, tid=outer['tid']) for a, b in conn.execute(
+            f'select n.start,n.end from NVTX_EVENTS n {join} where {label}=? and n.globalTid=? '
+            'and n.start>=? and n.end<=? and n.end>n.start order by n.start',
+            (name, outer['tid'], outer['start'], outer['end']))]
+    need(backend == 'general_grouped_gemm', 'unidentified grouped FC2 backend')
+    group = one(ranges('nvte_multi_tensor_gemm', wgrad), 'no unique TE grouped GEMM range')
+    children = ranges('nvte_cublas_gemm_v2', group)
+    need(len(children) > 1 and all(a['end'] <= b['start'] for a, b in zip(children, children[1:])),
+         'ambiguous grouped GEMM child ranges')
+    launches = list(kernel_launches(conn, pid, wgrad, deps))
+    need(len(launches) == len(children), 'grouped FC2 has unattributed launches')
+    nodes = []
+    for child in children:
+        api, rows = one(((api, rows) for api, rows in launches if contained(api, child)), 'ambiguous TE child launch')
+        need(cuda_operation(api['name']) != 'GraphLaunch', 'graph launch cannot identify one TE child')
+        nodes.append(one(rows, 'ambiguous TE child device activity'))
+    # A copy or clear with a recorded device activity needs its own ordering proof.
+    # Some exports retain only the API call; report it without assigning device work to a slot.
+    memory_calls = []
+    for api in calls(conn, wgrad):
+        if not contained(api, wgrad):
+            continue
+        for kind in ('memcpy', 'memset'):
+            if compatible_launch(kind, api['name']):
+                table = 'CUPTI_ACTIVITY_KIND_' + kind.upper()
+                need(columns(conn, table), 'missing memory activity table: ' + table)
+                need(not conn.execute(f'select 1 from {table} where globalPid=? and correlationId=? limit 1',
+                                      (pid, api['corr'])).fetchone(), 'group has additional device memory activity')
+                memory_calls.append(dict(api=api['name'], corr=api['corr']))
+    group_apis = [api for api in calls(conn, group) if contained(api, group)]
+    # A real kernel on the submission stream between the group and the DDP dispatch
+    # connects the group joins and the DDP input event. Its numerical result is not inferred.
+    anchors = [node for _, rows in kernel_launches(conn, pid, scopes['bucket'], deps) for node in rows
+               if group['end'] <= node['api']['start'] and node['api']['end'] <= scopes['ddp_dispatch']['start']
+               and node['stream'] == ep['stream']
+               and (node['context'], node['device']) == (ep['context'], ep['device'])]
+    need(anchors, 'missing submission-stream activity before bucket dispatch')
+    anchor = max(anchors, key=lambda node: node['api']['end'])
+    dispatch = [a for a in calls(conn, scopes['ddp_dispatch']) if contained(a, scopes['ddp_dispatch'])]
+    handoff = device_edge(conn, pid, anchor, reduction, dispatch, deps, recordings)
+    need(handoff['kind'] == 'record_wait', 'DDP input event not identified')
+    lanes = {}
+    control_edges = {}
+    for stream in sorted({n['stream'] for n in nodes}):
+        lane = sorted((n for n in nodes if n['stream'] == stream), key=lambda n:n['api']['start'])
+        need(all(n['api']['tid'] == wgrad['tid'] and (n['context'],n['device']) == (ep['context'],ep['device'])
+                 for n in lane) and all(a['end'] <= b['start'] and a['api']['end'] <= b['api']['start']
+                 for a,b in zip(lane,lane[1:])), 'inconsistent grouped GEMM stream order')
+        edges = [device_edge(conn,pid,a,b,group_apis,deps,recordings) for a,b in [(ep,lane[0]),(lane[-1],anchor)]]
+        need(all(e['kind']=='record_wait' for e in edges), 'group stream lacks an entry or return event')
+        try:
+            control_edges[str(stream)] = device_edge(conn, pid, control, lane[0], group_apis, deps, recordings)
+        except Missing as exc:
+            control_edges[str(stream)] = dict(kind='unknown', reason=str(exc))
+        lanes[str(stream)] = dict(kernels=[n['api']['corr'] for n in lane], entry=edges[0], join=edges[1])
+    return dict(status='observed', scope='Order of the recorded kernels in this grouped FC2 call only. '
+                'Individual slot-to-kernel assignments, the last bucket producer and downstream consumers are unknown.',
+                group_streams=lanes, memory_calls_without_device_activity=memory_calls, grouped_kernel_count=len(nodes), submission_stream_anchor=anchor['api']['corr'],
+                kernels={'ep':ep,'control':control,'bucket':reduction}, bucket_input_handoff=handoff,
+                edges={'ep->wgrad':{'kind':'group_stream_events'}, 'wgrad->bucket':{'kind':'group_stream_events'},
+                       'control->wgrad':{'kind':'group_stream_events' if all(e['kind'] != 'unknown'
+                           for e in control_edges.values()) else 'unknown', 'streams':control_edges}})
 
 
 def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
@@ -156,9 +233,14 @@ def inspect(conn, native, evidence, operands, prefix, manifest_bytes):
     need(scopes['all_reduce']['end'] <= scopes['ddp_dispatch']['start'], 'coalesced dispatch predates the Python submission')
     deps = ProcessDependencies(conn,pid); recordings = EventRecordings(conn,pid,dependencies=deps)
     nodes = {k: kernel(conn,pid,scopes[scope],deps,op) for k,scope,op in [('ep','ep_dispatch','exchange'),
-             ('control','control_dispatch','exchange'),('wgrad','wgrad','gemm'),('bucket','ddp_dispatch','reduce')]}
+             ('control','control_dispatch','exchange'),('bucket','ddp_dispatch','reduce')]}
     for k,parent in parents.items():
         need(nodes[parent]['device'] == calls_by_scope[k]['device'], 'backend call on a different CUDA device')
+    if len(list(kernel_launches(conn, pid, scopes['wgrad'], deps))) > 1:
+        result = te_group_order(conn, pid, scopes, deps, recordings, nodes['ep'], nodes['control'], nodes['bucket'],
+                                fc2['gemm_calls'][0].get('backend'))
+        return result | dict(ready_parameter=ready['registering_parameter'])
+    nodes['wgrad'] = kernel(conn,pid,scopes['wgrad'],deps,'gemm')
     tids = {tid for tab in deps.apis for tid, in conn.execute(f'select distinct globalTid from {tab} '
             'where (globalTid & ?)=? and start>=? and end<=?', (~breakdown.GLOBAL_TID_LOCAL_MASK,pid,window['start'],window['end']))}
     apis = [c for tid in tids for c in calls(conn, window | {'tid':tid})]

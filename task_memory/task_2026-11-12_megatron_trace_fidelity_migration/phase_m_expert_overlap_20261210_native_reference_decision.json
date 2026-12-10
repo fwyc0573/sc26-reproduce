@@ -1,0 +1,202 @@
+{
+  "at": "2026-12-10T00:08:25.639490+00:00",
+  "marker": "20261210qovref1",
+  "canonical": "e075a8bcff0c00499e1861ea5dee3f921604f7dd1b1a4fdef07960a4379059a4",
+  "caps": {
+    "running_minutes": 55,
+    "gpu_minutes": 440,
+    "cpu_core_minutes": 3520,
+    "directory_bytes": 8589934592
+  },
+  "price": {
+    "case": "expert_replicas_overlap",
+    "marker": "20261210qovref1",
+    "canonical": "e075a8bcff0c00499e1861ea5dee3f921604f7dd1b1a4fdef07960a4379059a4",
+    "historical_six_windows": [
+      {
+        "mode": "off",
+        "seconds": 125.002951,
+        "bytes": 0
+      },
+      {
+        "mode": "off",
+        "seconds": 102.821121,
+        "bytes": 0
+      },
+      {
+        "mode": "off",
+        "seconds": 102.136681,
+        "bytes": 0
+      },
+      {
+        "mode": "nvtx",
+        "seconds": 564.603455,
+        "bytes": 1498411366
+      },
+      {
+        "mode": "nvtx",
+        "seconds": 554.367232,
+        "bytes": 1499833687
+      },
+      {
+        "mode": "nvtx",
+        "seconds": 554.603132,
+        "bytes": 1505616971
+      }
+    ],
+    "nonoverlap_native": {
+      "container_seconds": 2009.0,
+      "bytes": 4538011285,
+      "uid": "9bea57a1-fdf5-43d6-9c00-a376b2ef5eaa"
+    },
+    "own_overlap_capture": {
+      "container_seconds": 469.0,
+      "bytes": 281124773270,
+      "uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+      "scope": "Full 15-step operand dump includes extensive tensor I/O; used as one additional allowance, not six timing windows."
+    },
+    "own_joint_profile": {
+      "seconds": 59.0,
+      "bytes": 487322,
+      "uid": "1a44b41f-b377-4243-8486-2f282af5f48c",
+      "scope": "Rank zero only; not a whole-window profile-size estimate."
+    },
+    "caps": {
+      "running_minutes": 55,
+      "gpu_minutes": 440,
+      "cpu_core_minutes": 3520,
+      "directory_bytes": 8589934592
+    },
+    "calculation": "Time: prior six-window container + longest profiled window + own fifteen-step operand container, rounded up to five minutes. Bytes: prior timing directory + its largest profile + own joint profile directory, rounded up to GiB. These are stop prices, not guarantees; timing candidate does not dump operand tensors.",
+    "scope": "One eight-H800 codesign node, 64 CPUs, 256000 MiB; only attempt 0. No timed replay unit or additional device probe.",
+    "expected": {
+      "off_windows": 3,
+      "nvtx_windows": 3,
+      "rank_reports": 48,
+      "all_steps": 720,
+      "measured_steps": 480,
+      "rank_bucket_records": 2520,
+      "profiles": 3
+    },
+    "admission": "Require original release, all sources unchanged, separate CPU reader check, actual SDK payload, vacant target, exclusive nodes under lock, verified caps, one submission and no replacement. Record host/future completion source. No remote completion claim.",
+    "initial_caps": {
+      "running_minutes": 55,
+      "gpu_minutes": 440,
+      "cpu_core_minutes": 3520,
+      "directory_bytes": 6442450944
+    },
+    "storage_basis": {
+      "case": "tensor_parallel, same eight H800 and six D1 windows; not a measured overlap size",
+      "uid": "ee883123-8c0e-4be8-89a5-9fec04a71443",
+      "verified_directory": 5941617209,
+      "largest_profile": 1888713726,
+      "method": "Round up the larger measured D1 six-window directory plus one of its largest profiles to whole GiB. The worker writes the active profile locally then copies it. Ceiling, not guarantee. No workaround for exceeding it."
+    }
+  },
+  "source_pins": 1881,
+  "mount": {
+    "at": "2026-12-10T00:01:21.310740+00:00",
+    "canonical_plan_sha256": "e075a8bcff0c00499e1861ea5dee3f921604f7dd1b1a4fdef07960a4379059a4",
+    "accounting": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "blockers": []
+    },
+    "scope": "Real submitter config and StepMind serialization up to the local controller interception. No RJobClient.submit, attached worker or platform write.",
+    "serialized_nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "cloud_mount": true,
+    "group": "codesign",
+    "pull_code": false,
+    "preemptible": false,
+    "task_specs": [
+      "default"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      },
+      "requests": {
+        "cpu": "64",
+        "nvidia.com/gpu": "8",
+        "memory": "256000Mi"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "positive_tags": [
+      "H800"
+    ],
+    "plan_in_worker_command": true,
+    "job_created": false
+  },
+  "prerequisites": {
+    "native_uid": "5c7099d9-2bf6-45b7-8ea3-ae4bdcac7267",
+    "qualifier_uid": "2e91edfc-9574-4878-af14-9b6cf5c9578f",
+    "canonical": "e075a8bcff0c00499e1861ea5dee3f921604f7dd1b1a4fdef07960a4379059a4",
+    "source_count": 1881,
+    "cloud": {
+      "initial_stat": 8,
+      "rank_audit_sha": 8,
+      "qualification_files": {
+        "qualification.json": {
+          "bytes": 12850279,
+          "sha256": "bbc088b27ab635572b31e5d32bad868cae55d87770a746efa23a6b4dd2e53b45"
+        },
+        "worker.json": {
+          "bytes": 1799,
+          "sha256": "50283c57ad1cf55c55f69cf84cd8d91247e72903b108953db91bd00e7f4071db"
+        },
+        "qualification.log": {
+          "bytes": 83849,
+          "sha256": "54c2689a91affd38ad5c202a3e5fd9eccf225213e4f7bd2323b83e5a8d258309"
+        }
+      }
+    }
+  },
+  "host_files": {
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/common.py": "e856712de7e52ecbf1eb9e543f16e4a6f4c1666d329c2c6fc962ef8eb7675624",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/env.bash": "a4cc22bee03a21d524c1549556dc664d07b6714dc5712c0694eb313a294b769c",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/price.py": "0bb9e458c59a20b1ff0508755e08554d1a451d357d173948a953c7044653b499",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/storage-price.py": "2d264d2ce6cc1ed084d47e2c5c6ffdefaa0f70afc19063b2b6845c8dd131e687",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/consumer-exact.py": "8831bd9f864449cd5af3676613132d80845f85d4073d5a84d7e1189e883e6f8f",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/clock.py": "f83ff833f032a742d2e100c37a6d8bf5d9286726b53192100f7dbb18a7090136",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/inputs.py": "f13f8bbc5a75f217bbc966f46c1c1d3c7ea9639dc50b03eff41bd0880be92f1e",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/bindings.py": "03092ca84ecad8649f4afd0ff16169b00f23826b5ff2e20794df53ce3b953dd0",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/frozen.py": "943ea082c47dad840e8337ddcbe0a4da8e015f1886485350866de7363930c83c",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/register.py": "c863f9f5ce12cb72dde30c8675b294201105e73ac11375dc4838b81978c09ee0",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/preflight.py": "67d1ad68511621ebe344a91ad6c5344d0662ec4c9e0ef46120a1ee779f689b9a",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/storage.py": "4f49388fb1730f100a71d79c00db29bccbba9eeba86a24039c37f87810b080e7",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/watch.py": "cd296c76701a77534802c8925ef99308d5b97263dc0c977c3c8c3cde00fdbdc3",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/start.bash": "a9b94d034e752ff229860a4f688b8d197208df37bc2b59731ce5079b3016b5a7",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/mount.py": "2a464bf16d2d5c54b5f2cf0c080334c687e9ed42bedb471615cb615590e883c9",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/originals.py": "9a5ebe1f57b170a2bb59467d268df846f11ba8e35d12761bf14f3211ac542858",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/verify.py": "2836ddb2c63577b6a2afd8bb3e8ca7f85e51dbf82bce41bae3bc2ebf4f7fa708",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/consume-original.py": "74e2f8ca1efb403d97c55fb5ac822626084e0217aeae3cafeb3881bcca7d6cea",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/bound-inputs.json": "32a3c5b83eb991970d6c9a245b4f4991a2ab66720abf5a89679b83e763cfd78c",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/revised-price.json": "5b8038bf85b4ff4be29fa257ff3f8128b0839451011f909c9ee330172b862645",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-candidate.json": "bba29678bd9ce26d78abf52391707399155b59a4910e1b55fa4ccf0c3c9252eb",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference/consumer-released.log": "89fdc7568b398eef26493509f5b497c763de81d00a7e229e4ec5c616d83aec76",
+    "/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-consumption.log": "1aff1d7c9d4291684dd86a548b7f64f9fc55c08ac84aae1d667320e63a64d73d",
+    "/data/ycfeng/sc26-reproduce/.worktrees/phase-m-d1-native-consumer/tests/integration/megatron_fidelity/native_timing_reference.py": "e12a22162440855195c1f9b2712f0f678b2440db5cd12833e002fd2215d85bcc"
+  },
+  "review_sha256": "51face23b2a196403cc5bbd746b5d107c3eb7b9511eee294c159e9725571c9cb",
+  "review_disposition": {
+    "consumer": "Both real native readers, including the publication matrix prerequisite and the Q6 native prerequisite, were exercised with the exact marker and original qualified registry. Four future files only were virtual; no prerequisites were patched. Full replay matrix still correctly refuses missing per-unit prices.",
+    "price": "Adopt 8 GiB on measured larger D1 directory plus one measured profile. Retain 55 minutes / 440 GPU-min; no replacement.",
+    "trace": "Require contained events, anchor after group, same context/device, ordered joins, check adjacent control per lane and detect other observed memory operations. One cudaMemsetAsync per layer has no matching device activity; no slot or unobserved memory ordering assigned.",
+    "scope": "Original worker receipt and frozen reader remain intact. New offline result and repeatable six-negative-control test are separate."
+  },
+  "expected": {
+    "off_windows": 3,
+    "nvtx_windows": 3,
+    "rank_reports": 48,
+    "all_steps": 720,
+    "measured_steps": 480,
+    "rank_bucket_records": 2520,
+    "profiles": 3
+  },
+  "clock": "Native off/NVTX reports contain host launch/wait/completion observations; no per-bucket compute launch offset or gpu/remote completion timestamp required or implied.",
+  "submission": "Requires fresh locked occupancy, exclusion of active nodes, both original releases and empty output. Attempt 0 only."
+}

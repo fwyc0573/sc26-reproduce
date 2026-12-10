@@ -1,0 +1,553 @@
+{
+  "sqlite_sha256": "937a7d04e99cad2cc54b7685b67e3bf821ca02398d8875ca686d781914c9cc08",
+  "uid": "1a44b41f-b377-4243-8486-2f282af5f48c",
+  "original": {
+    "status": "observed",
+    "layers": {
+      "0.decoder.layers.5.mlp": {
+        "status": "observed",
+        "scope": "Order of the recorded kernels in this grouped FC2 call only. Individual slot-to-kernel assignments, the last bucket producer and downstream consumers are unknown.",
+        "group_streams": {
+          "173": {
+            "kernels": [
+              142747,
+              142783,
+              142819,
+              142857
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 10,
+              "record_corr": 142734,
+              "wait_corr": 142735,
+              "producer_stream": 7,
+              "consumer_stream": 173
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 11,
+              "record_corr": 142858,
+              "wait_corr": 142862,
+              "producer_stream": 173,
+              "consumer_stream": 7
+            }
+          },
+          "174": {
+            "kernels": [
+              142756,
+              142792,
+              142830
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 10,
+              "record_corr": 142734,
+              "wait_corr": 142736,
+              "producer_stream": 7,
+              "consumer_stream": 174
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3003,
+              "instance": 12,
+              "record_corr": 142859,
+              "wait_corr": 142863,
+              "producer_stream": 174,
+              "consumer_stream": 7
+            }
+          },
+          "175": {
+            "kernels": [
+              142765,
+              142801,
+              142839
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 10,
+              "record_corr": 142734,
+              "wait_corr": 142737,
+              "producer_stream": 7,
+              "consumer_stream": 175
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3004,
+              "instance": 13,
+              "record_corr": 142860,
+              "wait_corr": 142864,
+              "producer_stream": 175,
+              "consumer_stream": 7
+            }
+          },
+          "176": {
+            "kernels": [
+              142774,
+              142810,
+              142848
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 10,
+              "record_corr": 142734,
+              "wait_corr": 142738,
+              "producer_stream": 7,
+              "consumer_stream": 176
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3005,
+              "instance": 14,
+              "record_corr": 142861,
+              "wait_corr": 142865,
+              "producer_stream": 176,
+              "consumer_stream": 7
+            }
+          }
+        },
+        "memory_calls_without_device_activity": [
+          {
+            "api": "cudaMemsetAsync_v3020",
+            "corr": 142829
+          }
+        ],
+        "grouped_kernel_count": 13,
+        "submission_stream_anchor": 146660,
+        "kernels": {
+          "ep": {
+            "name": "ncclDevKernel_SendRecv",
+            "start": 11732011,
+            "end": 11749515,
+            "context": 1,
+            "device": 0,
+            "stream": 7,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 16,
+              "start": 11717330,
+              "end": 11731815,
+              "tid": 281490059429409,
+              "corr": 142513,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          },
+          "control": {
+            "name": "ncclDevKernel_SendRecv",
+            "start": 15810919,
+            "end": 15816967,
+            "context": 1,
+            "device": 0,
+            "stream": 7,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 251,
+              "start": 15801632,
+              "end": 15808866,
+              "tid": 281490059429409,
+              "corr": 143683,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          },
+          "bucket": {
+            "name": "ncclDevKernel_AllReduce_Sum_f32_RING_LL",
+            "start": 24812248,
+            "end": 25904974,
+            "context": 1,
+            "device": 0,
+            "stream": 51,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 850,
+              "start": 24801680,
+              "end": 24816557,
+              "tid": 281490059429409,
+              "corr": 146689,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          }
+        },
+        "bucket_input_handoff": {
+          "kind": "record_wait",
+          "context": 1,
+          "device": 0,
+          "event": 5217,
+          "instance": 57,
+          "record_corr": 146671,
+          "wait_corr": 146677,
+          "producer_stream": 7,
+          "consumer_stream": 51
+        },
+        "edges": {
+          "ep->wgrad": {
+            "kind": "group_stream_events"
+          },
+          "wgrad->bucket": {
+            "kind": "group_stream_events"
+          },
+          "control->wgrad": {
+            "kind": "unknown",
+            "streams": {
+              "173": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "174": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "175": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "176": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              }
+            }
+          }
+        },
+        "ready_parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight13"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "observed",
+        "scope": "Order of the recorded kernels in this grouped FC2 call only. Individual slot-to-kernel assignments, the last bucket producer and downstream consumers are unknown.",
+        "group_streams": {
+          "173": {
+            "kernels": [
+              145960,
+              145998,
+              146034,
+              146070
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 42,
+              "record_corr": 145947,
+              "wait_corr": 145948,
+              "producer_stream": 7,
+              "consumer_stream": 173
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 43,
+              "record_corr": 146071,
+              "wait_corr": 146075,
+              "producer_stream": 173,
+              "consumer_stream": 7
+            }
+          },
+          "174": {
+            "kernels": [
+              145971,
+              146007,
+              146043
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 42,
+              "record_corr": 145947,
+              "wait_corr": 145949,
+              "producer_stream": 7,
+              "consumer_stream": 174
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3003,
+              "instance": 44,
+              "record_corr": 146072,
+              "wait_corr": 146076,
+              "producer_stream": 174,
+              "consumer_stream": 7
+            }
+          },
+          "175": {
+            "kernels": [
+              145980,
+              146016,
+              146052
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 42,
+              "record_corr": 145947,
+              "wait_corr": 145950,
+              "producer_stream": 7,
+              "consumer_stream": 175
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3004,
+              "instance": 45,
+              "record_corr": 146073,
+              "wait_corr": 146077,
+              "producer_stream": 175,
+              "consumer_stream": 7
+            }
+          },
+          "176": {
+            "kernels": [
+              145989,
+              146025,
+              146061
+            ],
+            "entry": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3002,
+              "instance": 42,
+              "record_corr": 145947,
+              "wait_corr": 145951,
+              "producer_stream": 7,
+              "consumer_stream": 176
+            },
+            "join": {
+              "kind": "record_wait",
+              "context": 1,
+              "device": 0,
+              "event": 3005,
+              "instance": 46,
+              "record_corr": 146074,
+              "wait_corr": 146078,
+              "producer_stream": 176,
+              "consumer_stream": 7
+            }
+          }
+        },
+        "memory_calls_without_device_activity": [
+          {
+            "api": "cudaMemsetAsync_v3020",
+            "corr": 145970
+          }
+        ],
+        "grouped_kernel_count": 13,
+        "submission_stream_anchor": 146660,
+        "kernels": {
+          "ep": {
+            "name": "ncclDevKernel_SendRecv",
+            "start": 20168065,
+            "end": 20184193,
+            "context": 1,
+            "device": 0,
+            "stream": 7,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 573,
+              "start": 20158995,
+              "end": 20166524,
+              "tid": 281490059429409,
+              "corr": 145726,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          },
+          "control": {
+            "name": "ncclDevKernel_SendRecv",
+            "start": 25932206,
+            "end": 25938094,
+            "context": 1,
+            "device": 0,
+            "stream": 7,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 868,
+              "start": 25472714,
+              "end": 25479598,
+              "tid": 281490059429409,
+              "corr": 147020,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          },
+          "bucket": {
+            "name": "ncclDevKernel_AllReduce_Sum_f32_RING_LL",
+            "start": 24812248,
+            "end": 25904974,
+            "context": 1,
+            "device": 0,
+            "stream": 51,
+            "api": {
+              "table": "CUPTI_ACTIVITY_KIND_RUNTIME",
+              "rowid": 850,
+              "start": 24801680,
+              "end": 24816557,
+              "tid": 281490059429409,
+              "corr": 146689,
+              "name": "cuLaunchKernelEx",
+              "result": 0,
+              "context": null,
+              "device": null,
+              "stream": null
+            }
+          }
+        },
+        "bucket_input_handoff": {
+          "kind": "record_wait",
+          "context": 1,
+          "device": 0,
+          "event": 5217,
+          "instance": 57,
+          "record_corr": 146671,
+          "wait_corr": 146677,
+          "producer_stream": 7,
+          "consumer_stream": 51
+        },
+        "edges": {
+          "ep->wgrad": {
+            "kind": "group_stream_events"
+          },
+          "wgrad->bucket": {
+            "kind": "group_stream_events"
+          },
+          "control->wgrad": {
+            "kind": "unknown",
+            "streams": {
+              "173": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "174": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "175": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              },
+              "176": {
+                "kind": "unknown",
+                "reason": "producer and consumer are not ordered"
+              }
+            }
+          }
+        },
+        "ready_parameter": "decoder.layers.4.mlp.experts.linear_fc1.weight13"
+      }
+    },
+    "bucket_handoffs": [
+      {
+        "record_corr": 146671,
+        "wait_corr": 146677,
+        "layers": [
+          "0.decoder.layers.5.mlp",
+          "0.decoder.layers.4.mlp"
+        ]
+      }
+    ],
+    "scope": "One PID, prefix and bucket invocation. A shared record/wait pair counts once. No remote completion, unique last device producer or downstream consumer is inferred."
+  },
+  "original_reader_status": "unknown",
+  "negative_controls": {
+    "missing_join": {
+      "0.decoder.layers.5.mlp": {
+        "status": "unknown",
+        "reason": "no matching device event recording instance on the producer and consumer streams"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "observed"
+      }
+    },
+    "reused_entry": {
+      "0.decoder.layers.5.mlp": {
+        "status": "observed"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "unknown",
+        "reason": "wait identifies a different event recording instance"
+      }
+    },
+    "missing_shared_wait": {
+      "0.decoder.layers.5.mlp": {
+        "status": "unknown",
+        "reason": "no matching device event recording instance on the producer and consumer streams"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "unknown",
+        "reason": "no matching device event recording instance on the producer and consumer streams"
+      }
+    },
+    "missing_child": {
+      "0.decoder.layers.5.mlp": {
+        "status": "unknown",
+        "reason": "grouped FC2 has unattributed launches"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "observed"
+      }
+    },
+    "partial_entry": {
+      "0.decoder.layers.5.mlp": {
+        "status": "unknown",
+        "reason": "no matching device event recording instance on the producer and consumer streams"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "observed"
+      }
+    },
+    "additional_device_clear": {
+      "0.decoder.layers.5.mlp": {
+        "status": "observed"
+      },
+      "0.decoder.layers.4.mlp": {
+        "status": "unknown",
+        "reason": "group has additional device memory activity"
+      }
+    }
+  },
+  "reader_sha256": "e9e153fc8d82a4b36f360d04c5d4dc1538e998a292305ae419dbcc55702a19b5"
+}

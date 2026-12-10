@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verified both grouped FC2 calls and priced one consumable six-window native reference. |
 | 2026-12-10 | Reviewed and fixed the source and release bindings for one joint EP318/321 observation. |
 | 2026-12-10 | Released the three remaining two-bucket strict proposals against the verified rank-five cost. |
 | 2026-12-10 | Selected four independently priced Expert overlap state replays after milestone review. |
@@ -1276,3 +1277,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `继续，类似的预算都批准`。 Rank 5 used 345.859 s from first observed Running (349 s container), with 24,245,458 B both sampled and retained. The limits were 1,800 s and 67,108,864 B. Under the standing comparable-budget decision, select the original rank 4, 6 and 7 plans at those same individual caps, one H800 and one attempt each (90 GPU-min total). All first-batch owners and verifiers exited zero. Serialize the next actual admissions until each node is bound. The reference is a spending comparison, not a bound on completion time. [Exact selection](phase_m_expert_overlap_20261210_two_bucket_release.json).
 
 **[Original Request]** `继续，类似的预算都批准` / `当前阶段没有gpu quota的限额，允许任意规模额度的gpus rjobs提交`. Under the standing authorization select the distinct EP318/321 attempt 0 only for one 8-H800 node, 64 CPUs, 256000 MiB, 15 minutes, 120 GPU-min and 2 GiB, after the three strict admissions and live isolated accounting. No replacement. [Decision](qwen_bucket_profile_20261210ep318321_decision.json).
+
+**[Original Request]** `继续，类似的预算都批准`。Rank 0, step 5, microbatch 7: the reread of the original SQLite shows 13 recorded kernels per marked FC2 group on streams 173–176, both joined before the single DDP stream 7→51 record/wait 146671/146677 (event 5217, instance 57). One cudaMemsetAsync per group had no matching device activity. No slot mapping, whole-bucket last producer, remote completion or formal elapsed inference. The original verifier remains unchanged. [Derived evidence](qwen_bucket_profile_20261210ep318321_grouped_order.json). The six-window reference is selected for one attempt only: 8 H800, 55 min / 440 GPU-min / 3,520 CPU-core-min, 8 GiB. The larger observed D1 directory (5,941,617,209 B) plus its largest profile (1,888,713,726 B) rounds up to 8 GiB. Each window must record 420 actual-domain bucket observations with completion source; neither off nor NVTX supplies compute launch offsets. No allocation in this decision. [Decision](phase_m_expert_overlap_20261210_native_reference_decision.json); [AGY review, source and checks](phase_m_expert_overlap_20261210_native_reference_controls.tar.gz).
