@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Start the rank-7 on-CPU attribution against Formal4. |
 | 2026-12-11 | Begin the rank-7 physical RCA on original Formal4 forward timing. |
 | 2026-12-11 | Test the rank contribution on all ten original steps and compare same-work replay conditions. |
@@ -11508,3 +11509,5 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Same-thread placement lead, selected on S1 only.** With original non-I/O intervals, 35/36 slots predominantly on 168/169 crossed the frozen fence; 0/44 predominantly on 58/59/170 did. Prepare opposing assignment of main-thread core 169 vs 170 for the same 80 original forwards (four per core per ordinal). S2 is an independent held-out check; the new crossover is a separate same-geometry test, no GPU stack or CUPTI observer. Reject non-exposure; do not publish timings selected from the faster CPU.
 
 10 — **On-CPU capture complete.** Independent S2 reproduced the group split (38/38 vs 1/42). The 32 natural same-slot switches all favored the comparison CPUs. Same board and source, 21 original files verified. Neither uninstrumented control lowered the complete-graph discrepancy. [Report and archived evidence](test_report_2026-12-11_rank7_oncpu.md).
+
+10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](test_report_2026-12-11_rank7_affinity.md).

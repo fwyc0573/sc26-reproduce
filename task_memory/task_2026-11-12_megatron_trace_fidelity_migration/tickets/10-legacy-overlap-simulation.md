@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Verify the controlled rank-7 CPU crossover and both complete-graph sensitivities. |
 | 2026-12-11 | Validate the placement association in a second process and keep the formal gate unchanged. |
 | 2026-12-11 | Record the user’s accepted backward limitation and the rank-7 forward priority. |
 | 2026-12-11 | Rank individual forward inputs by complete E2E sensitivity and retain physical attribution limits. |
@@ -254,3 +255,5 @@ The formal matrix now has all eight state certificates: 120/120 rank-steps passe
 **In progress. Rank-7 forward RCA milestone complete.** New uninstrumented rank-7 forward sources yield +10.668% and +8.043% on the full graph. The synchronized observation attributes the shifted slow groups primarily to main-thread execution; scheduler runnable delay and observed GPU union do not grow comparably. No specific source repair or new formal score. Backward shortfall accepted for this investigation, original 8/24 HOLD unchanged. [Measurement and limits](../test_report_2026-12-11_rank7_forward_rca.md).
 
 Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 forwards on the two suspect logical CPUs exceeded the frozen residual threshold vs 1/42 on other CPUs. All 32 naturally switched same-input positions were slower on the suspect group. The two new uninstrumented rank-7 forward substitutions yielded +12.220% and +16.104% on the ten-step graph; no gain over the original +8.043%. The controlled crossover is a separate experiment. Retain 4/32 failed compute cells, 8/24 releases, rep1/rep2 and Ticket 12 HOLD. [Measured evidence](../test_report_2026-12-11_rank7_oncpu.md).
+
+10 — **Controlled placement verified.** All 80 identical forwards were slower on CPU 169 than on 170 (median +15.910 ms; unpinned labels +0.005 ms, 40/80). All169 versus all170 on complete eight-rank graphs: 822.695 vs 709.470 ms; neither is a new formal score. Neither unpinned process lowers the original +8.043% error. The original 4/32 compute failures, 8/24 timed releases and subsequent holds stand. [Full results and original evidence](../test_report_2026-12-11_rank7_affinity.md).
