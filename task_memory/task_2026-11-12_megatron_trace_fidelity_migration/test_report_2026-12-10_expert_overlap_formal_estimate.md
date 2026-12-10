@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Reproduce the formal entry refusal and verify exact published minutes on both real interpreters. |
 | 2026-12-10 | Register one operational case, verify all estimate inputs, and read back the nonpublished formal matrix and its actual gates on CPU. |
 
 **Decision.** The allocation estimate gate passes for 8 strict units and 24 unsplit four-command replay units. The existing production constructor accepts the released native reference `20261210qovref2`. This delivers a CPU plan, not permission to run it. No canonical plan, staged approval for this matrix, formal unit certificate or numerical result was published by this work. Do not reuse the diagnostic approvals. Formal replay coverage is **0/24**.
@@ -81,3 +82,7 @@ H=afae0db32bacb30d11d29b479404487be54cbc95ef29425edc2e95b0240c20b9
 ```
 
 Lead-only CPU publication interface after integration/source selection, not executed: `target_dense_timing_matrix.py --case expert_replicas_overlap --marker <fresh-marker> --native-marker 20261210qovref2` (omit `--output` for active T). That canonical plan receives its own file SHA and canonical budget SHA. The existing strict/rep submit/release CLIs use the **file SHA**; the budget validator uses the **canonical SHA**. Do not copy the old approval or label an offline preview an SDK or live admission.
+
+**Formal release preflight, after `dbe1842`.** The two residual policies are now registered. Before writing a canonical matrix, Python 3.12.13 rejected `rank1/rep0`: `ValueError: Incomplete elapsed bound evidence for expert_replicas_overlap rank1/rep0`. Its builtin float sum gave 16.18028191261666 minutes; the original left-to-right operational calculation recorded 16.180281912616657. Using the published addition order yields identical contracts for all 32 units on submission Python 3.10.6 and worker Python 3.12.13 (canonical unit digest `b2d85a4c036fe216e9f42d769d63baea19cf2361629150fc6242e3c9c686b371`). Both reject a one-ULP increase in the real rank1/rep0 declaration and read all eight legacy CP1 keys. The measured operand-pilot calculation remains `math.fsum`. No threshold, recorded minute, GPU attempt or source receipt changed.
+
+Commands: `/data/ycfeng/tmp/stepmind-env/bin/python -B /data/ycfeng/tmp/t10-r4-probe-dec10/formal-first/verify_minutes.py` and `/data/ycfeng/envs/megatron-core020-cu130/bin/python -B` on the same script. Worker environment: `python -B -m pytest -q tests/unit_tests/profiler/test_target_dense_timing_matrix.py -k 'registered_overlap_minutes or qwen_overlap_matrix_routes or overlap_fake_capture_counts'`: **6 passed**. The permanent test uses the registered original and a one-ULP negative control. The failed matrix command created no plan or job.

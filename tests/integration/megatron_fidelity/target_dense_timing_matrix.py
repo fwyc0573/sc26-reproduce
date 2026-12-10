@@ -8,12 +8,13 @@ import os
 from tempfile import NamedTemporaryFile
 from collections import Counter
 from datetime import datetime, timezone
-from functools import lru_cache
+from functools import lru_cache, reduce
 import importlib.machinery
 import importlib.util
 import hashlib
 import json
 import math
+from operator import add
 from pathlib import Path
 import re
 import stat
@@ -1124,9 +1125,12 @@ def unit_contract(case, version=None):
                         measured_bound(case, rank, bound, slots, checked)
                     else:
                         require(isinstance(bound.get('source'), str) and bound['source'].strip(), 'Missing source')
+                    # Operational receipts used left-to-right addition; Python 3.12 changed sum(float).
+                    # Keep that exact published representation on both submission and worker interpreters.
+                    add_minutes = math.fsum if measured else lambda values: reduce(add, values, 0.0)
                     require(parts and all(
                             isinstance(part.get("evidence"), str) and part['evidence'].strip() and _number(part.get("minutes"))
-                            and part["minutes"] >= 0 for part in parts) and minutes == (math.fsum if measured else sum)(p["minutes"] for p in parts),
+                            and part["minutes"] >= 0 for part in parts) and minutes == add_minutes(p["minutes"] for p in parts),
                             f"Incomplete elapsed bound evidence for {case.name} {key}")
                     evidence = {"elapsed_bound": copy.deepcopy(bound)}
                 else:

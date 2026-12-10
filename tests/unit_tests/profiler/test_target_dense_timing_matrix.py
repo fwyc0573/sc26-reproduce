@@ -7,6 +7,7 @@ from functools import lru_cache
 import importlib
 from itertools import product
 import json
+import math
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 import sys
@@ -293,6 +294,23 @@ def test_qwen_overlap_matrix_routes_all_rows_to_qwen_fake_worker_and_binds_layou
         assert row["expected"]["ddp_bucket_layout"] == business["ranks"][row["rank"]]["bucket_layout"]
         assert row["expected"]["ddp_grad_comm_per_measured_step"] == (
             len(business["ranks"][row["rank"]]["bucket_layout"]) if row["mode"] in ("on", "on_nvtx") else 0)
+
+
+def test_registered_overlap_minutes_match_published_receipts_exactly(modules, monkeypatch):
+    timing = modules.timing
+    case = modules.cases.get_case("expert_replicas_overlap")
+    version = modules.cases.allocation_policy(case)
+    _, bounds = timing.registered_policy(version)
+    records = copy.deepcopy(modules.cases.resolve_allocation_bounds(bounds[case.name]))
+    units = timing.unit_contract(case, version)
+    assert len(units) == 32
+    assert {key: unit["minutes"] for key, unit in units.items()} == {
+        key: row["upper_elapsed_minutes"] for key, row in records.items()}
+    row = records["rank1/rep0"]
+    row["upper_elapsed_minutes"] = math.nextafter(row["upper_elapsed_minutes"], math.inf)
+    monkeypatch.setitem(bounds, case.name, records)
+    with pytest.raises(ValueError, match="Incomplete elapsed bound evidence for expert_replicas_overlap rank1/rep0"):
+        timing.unit_contract(case, version)
 
 
 def overlap_capture(modules, row):

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify the published elapsed estimates on both the submission and worker environments. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
@@ -11465,3 +11466,5 @@ The actual simulator input path refused the two authentic `on` rank traces befor
 10 — T10-PAIR8 `exp-1210-183237-642556` / `dcd0b29f-c9d3-42a4-bee5-e2204d93ff38`: one 8-H800 job created; phase `Pending` at 2026-12-10T18:33:21+08:00. After 17 fixed business commands, verify the same UID and evaluate ten full steps. Native rank 5 separately verified 21/34 outside operations and 13 unresolved per step in all 30 original measurements. [Evidence](test_report_2026-12-10_colocated_e2e.md).
 
 10 — **Completed (CPU):** the registered native/replay policies explained 13,560/13,560 and 9,040/9,040 outside rows on 240 native and 160 replay steps. Both modes and three native repetitions were checked separately. The real full ten-step clock comparison shows no duration change. All 32 operational elapsed estimates now pass the production unit constructor. **In progress:** the original eight-card colocated comparison (new native median 647.813 ms), followed by its own E2E verdict. No formal unit released (0/24). [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
+
+10 — Formal preflight refused the original minutes on Python 3.12 before writing a plan. The fix verifies the original arithmetic exactly in both interpreters, all 32 units, with a one-ULP rejection and six passing regressions. [Test report](test_report_2026-12-10_expert_overlap_formal_estimate.md).
