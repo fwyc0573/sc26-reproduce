@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Record measured native profile coverage across repetitions. |
 | 2026-12-10 | Measure recorded command duration before judging overlap simulation. |
 | 2026-12-10 | Verify replay launch order, trigger ranges and the identities of unassigned GPU activities. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
@@ -67,12 +68,12 @@
 
 **接下去的路线：**
 
-1. 10：完成已导出三轮的原生对照：按实际 rank、步号和时间来源记录可验证覆盖；未取得的项保持未验证。
-2. 独立评审已验收；真实 `on` 命令耗时与 GPU 活动有明显差异，不能用两份单卡填补另外六个 rank。
+1. 10：转回正式模拟输入：以已验证的真实轨迹确定缺失 rank/轮次与准确预算依据，或记录两轮停止门槛；不得以同 stage 轨迹替代，也不因原生侧完成就启动新 GPU 作业。
+2. 已用原生 profile 验证 160/240 个 rank 测量步、840 个标记；两份单卡仍只覆盖 rep0。
 3. 09 保持两轮停止；Dense 10/15，12/MG 和 Phase C 仍等上游验收。
 
 ## 4. 最值得关注的 3 点
 
-1. 独立评审已验收；真实 `on` 命令耗时与 GPU 活动有明显差异，不能用两份单卡填补另外六个 rank。
+1. 已用原生 profile 验证 160/240 个 rank 测量步、840 个标记；两份单卡仍只覆盖 rep0。
 2. 两张卡的 `on` 命令耗时总和中位数分别为 585.560 / 612.355 ms，不能作为八卡整步。
 3. 正式仍为 0/24；没有批准残余策略，也未测得模拟整步的 10% 指标。

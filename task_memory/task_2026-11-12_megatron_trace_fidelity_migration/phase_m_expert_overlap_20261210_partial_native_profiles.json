@@ -1,0 +1,751 @@
+{
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "case": "expert_replicas_overlap",
+  "repetitions": {
+    "0": {
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2/repetition0_nvtx.nsys-rep",
+      "profile_sha256": "2c7ca51e3f82e07d713be6182a2a5f7ad3e9bc447f58ae07653788a7c0d41197",
+      "ranks": {
+        "0": {
+          "explicit_medians_ms": {
+            "total": 60.68428299999999,
+            "forward": 23.912339,
+            "backward": 32.086152999999996,
+            "optimizer": 4.694407
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "1": {
+          "explicit_medians_ms": {
+            "total": 59.9481135,
+            "forward": 23.90384,
+            "backward": 31.348313500000003,
+            "optimizer": 4.6894480000000005
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "2": {
+          "explicit_medians_ms": {
+            "total": 58.4429765,
+            "forward": 23.9382175,
+            "backward": 29.772163499999998,
+            "optimizer": 4.686412
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "3": {
+          "explicit_medians_ms": {
+            "total": 61.0483,
+            "forward": 23.802231499999998,
+            "backward": 32.555131,
+            "optimizer": 4.684153500000001
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "4": {
+          "explicit_medians_ms": {
+            "total": 60.3352455,
+            "forward": 25.2993785,
+            "backward": 30.351638,
+            "optimizer": 4.6805585
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "5": {
+          "explicit_medians_ms": {
+            "total": 58.850457500000005,
+            "forward": 24.9543555,
+            "backward": 29.2764635,
+            "optimizer": 4.687554
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "6": {
+          "explicit_medians_ms": {
+            "total": 58.1847265,
+            "forward": 24.827947,
+            "backward": 28.662395500000002,
+            "optimizer": 4.6901975
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "7": {
+          "explicit_medians_ms": {
+            "total": 60.480815,
+            "forward": 25.336036999999997,
+            "backward": 30.471432999999998,
+            "optimizer": 4.684169
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        }
+      },
+      "off_slowest_rank_counts": {
+        "4": 10
+      },
+      "highest_explicit_median_rank": {
+        "total": 3,
+        "forward": 7,
+        "backward": 3,
+        "optimizer": 0
+      },
+      "stage_native_median_spread": {
+        "1": {
+          "total": {
+            "ref_ms": 59.9481135,
+            "rank_min": 2,
+            "rank_max": 3,
+            "min_ms": 58.4429765,
+            "max_ms": 61.0483,
+            "max_abs_relative_to_other_rank_percent": 2.575394153649922
+          },
+          "forward": {
+            "ref_ms": 23.90384,
+            "rank_min": 3,
+            "rank_max": 2,
+            "min_ms": 23.802231499999998,
+            "max_ms": 23.9382175,
+            "max_abs_relative_to_other_rank_percent": 0.42688644549987304
+          },
+          "backward": {
+            "ref_ms": 31.348313500000003,
+            "rank_min": 2,
+            "rank_max": 3,
+            "min_ms": 29.772163499999998,
+            "max_ms": 32.555131,
+            "max_abs_relative_to_other_rank_percent": 5.294039178577014
+          },
+          "optimizer": {
+            "ref_ms": 4.6894480000000005,
+            "rank_min": 3,
+            "rank_max": 0,
+            "min_ms": 4.684153500000001,
+            "max_ms": 4.694407,
+            "max_abs_relative_to_other_rank_percent": 0.11303002773072567
+          }
+        },
+        "5": {
+          "total": {
+            "ref_ms": 58.850457500000005,
+            "rank_min": 6,
+            "rank_max": 7,
+            "min_ms": 58.1847265,
+            "max_ms": 60.480815,
+            "max_abs_relative_to_other_rank_percent": 2.6956605991503175
+          },
+          "forward": {
+            "ref_ms": 24.9543555,
+            "rank_min": 6,
+            "rank_max": 7,
+            "min_ms": 24.827947,
+            "max_ms": 25.336036999999997,
+            "max_abs_relative_to_other_rank_percent": 1.5064767232539136
+          },
+          "backward": {
+            "ref_ms": 29.2764635,
+            "rank_min": 6,
+            "rank_max": 7,
+            "min_ms": 28.662395500000002,
+            "max_ms": 30.471432999999998,
+            "max_abs_relative_to_other_rank_percent": 3.9216058529311675
+          },
+          "optimizer": {
+            "ref_ms": 4.687554,
+            "rank_min": 4,
+            "rank_max": 6,
+            "min_ms": 4.6805585,
+            "max_ms": 4.6901975,
+            "max_abs_relative_to_other_rank_percent": 0.14945865968773547
+          }
+        }
+      }
+    },
+    "1": {
+      "profile": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_native_timing_20261210qovref2/repetition1_nvtx.nsys-rep",
+      "profile_sha256": "2019ba27432fed56c71f6c5049befcfd149eda8d9a900ae512f06bbe73067631",
+      "ranks": {
+        "0": {
+          "explicit_medians_ms": {
+            "total": 60.553841000000006,
+            "forward": 23.7198365,
+            "backward": 31.876573,
+            "optimizer": 4.696353
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "1": {
+          "explicit_medians_ms": {
+            "total": 59.5584205,
+            "forward": 23.9901305,
+            "backward": 30.891863,
+            "optimizer": 4.6859265
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "2": {
+          "explicit_medians_ms": {
+            "total": 61.008115000000004,
+            "forward": 24.1045355,
+            "backward": 32.328547,
+            "optimizer": 4.685428
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "3": {
+          "explicit_medians_ms": {
+            "total": 58.4181875,
+            "forward": 23.434183,
+            "backward": 30.291867,
+            "optimizer": 4.6867915
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 50,
+          "trace_off_triggers": {
+            "backward_step": 50
+          },
+          "trace_off_wait_relationships": {
+            "different": 50
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 50
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "4": {
+          "explicit_medians_ms": {
+            "total": 60.636533,
+            "forward": 25.302687,
+            "backward": 30.635071500000002,
+            "optimizer": 4.681449
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "5": {
+          "explicit_medians_ms": {
+            "total": 59.136182000000005,
+            "forward": 25.080420500000002,
+            "backward": 29.2609755,
+            "optimizer": 4.6897625000000005
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "6": {
+          "explicit_medians_ms": {
+            "total": 60.3987785,
+            "forward": 25.430299499999997,
+            "backward": 30.3168025,
+            "optimizer": 4.685605
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        },
+        "7": {
+          "explicit_medians_ms": {
+            "total": 58.8846405,
+            "forward": 24.8754655,
+            "backward": 29.358418,
+            "optimizer": 4.683336000000001
+          },
+          "measured_steps": 10,
+          "matched_profile_markers": 20,
+          "trace_off_triggers": {
+            "dp_allreduce": 20
+          },
+          "trace_off_wait_relationships": {
+            "same": 20
+          },
+          "profile_end_sources": {
+            "finish_grad_sync_return": 20
+          },
+          "timeline_refusals": [],
+          "orphan_correlations": 0,
+          "outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "steps_with_outside_work": 10,
+          "qualified_steps": 0
+        }
+      },
+      "off_slowest_rank_counts": {
+        "5": 2,
+        "6": 6,
+        "7": 2
+      },
+      "highest_explicit_median_rank": {
+        "total": 2,
+        "forward": 6,
+        "backward": 2,
+        "optimizer": 0
+      },
+      "stage_native_median_spread": {
+        "1": {
+          "total": {
+            "ref_ms": 59.5584205,
+            "rank_min": 3,
+            "rank_max": 2,
+            "min_ms": 58.4181875,
+            "max_ms": 61.008115000000004,
+            "max_abs_relative_to_other_rank_percent": 2.3762322438580616
+          },
+          "forward": {
+            "ref_ms": 23.9901305,
+            "rank_min": 3,
+            "rank_max": 2,
+            "min_ms": 23.434183,
+            "max_ms": 24.1045355,
+            "max_abs_relative_to_other_rank_percent": 2.3723784183131045
+          },
+          "backward": {
+            "ref_ms": 30.891863,
+            "rank_min": 3,
+            "rank_max": 2,
+            "min_ms": 30.291867,
+            "max_ms": 32.328547,
+            "max_abs_relative_to_other_rank_percent": 4.444010428306597
+          },
+          "optimizer": {
+            "ref_ms": 4.6859265,
+            "rank_min": 2,
+            "rank_max": 0,
+            "min_ms": 4.685428,
+            "max_ms": 4.696353,
+            "max_abs_relative_to_other_rank_percent": 0.22201269793817324
+          }
+        },
+        "5": {
+          "total": {
+            "ref_ms": 59.136182000000005,
+            "rank_min": 7,
+            "rank_max": 4,
+            "min_ms": 58.8846405,
+            "max_ms": 60.636533,
+            "max_abs_relative_to_other_rank_percent": 2.474335067936676
+          },
+          "forward": {
+            "ref_ms": 25.080420500000002,
+            "rank_min": 7,
+            "rank_max": 6,
+            "min_ms": 24.8754655,
+            "max_ms": 25.430299499999997,
+            "max_abs_relative_to_other_rank_percent": 1.3758351528655584
+          },
+          "backward": {
+            "ref_ms": 29.2609755,
+            "rank_min": 5,
+            "rank_max": 4,
+            "min_ms": 29.2609755,
+            "max_ms": 30.635071500000002,
+            "max_abs_relative_to_other_rank_percent": 4.485368999383604
+          },
+          "optimizer": {
+            "ref_ms": 4.6897625000000005,
+            "rank_min": 4,
+            "rank_max": 5,
+            "min_ms": 4.681449,
+            "max_ms": 4.6897625000000005,
+            "max_abs_relative_to_other_rank_percent": 0.17758390617949169
+          }
+        }
+      }
+    },
+    "2": {
+      "profile_sha256": "28df17e0a01dbfeaf28ced30eff9a0c2697cb8b51094e6bae6fc667da882b5c2",
+      "matched_markers": 280,
+      "profile_end_sources": {
+        "finish_grad_sync_return": 280
+      },
+      "activity_status": "unverified: per-rank full GPU activity read exceeded the 60 s CPU inspection cap; no retry selected",
+      "missing_activity_ranks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "totals": {
+    "measured_rank_steps": 160,
+    "matched_markers": 840,
+    "orphan_correlations": 0,
+    "timeline_refusals": 0,
+    "qualified_steps": 0,
+    "steps_with_outside_work": 160,
+    "marker_rank_steps": 240,
+    "missing_activity_rank_steps": 80
+  },
+  "source_sha256": {
+    "rep0-cpu/rank0.parent.json": "2dd6f0ce0077ee8988c04093a0f74935d198b9f3b15c8e0ead3c92e2f76d8adb",
+    "rep0-cpu/rank1.parent.json": "9ff8967e60bdffef0c770d2dc3f5a49ef3594f2ca61865cdf581a7d529af5ed1",
+    "rep0-cpu/rank2.parent.json": "54aefed312407c99f3bab7e5cb8fa29d01dc0334ae579e6264832d89070a482e",
+    "rep0-cpu/rank3.parent.json": "ac2cafbee768abbfc0b6da93c528435d48d542a1dc8cce83d6425d2009f550da",
+    "rep0-cpu/rank4.parent.json": "408190ce220c851d695473e20b18a172f15490338998d730e79340b26366b459",
+    "rep0-cpu/rank5.parent.json": "ff0efa100b72e966b88361f2a6921a0da822ebeb43563822abaa858083f380be",
+    "rep0-cpu/rank6.parent.json": "310a4c08507bcbde467b1320d0164790d9769e8a86f63ea30449615ae7860745",
+    "rep0-cpu/rank7.parent.json": "c92bf94efdea1866d02182039496dda66d5cdd9bbe291fe8079dc191aa316424",
+    "rep1-cpu/process-rows/rank0.parent.json": "799f2967b7e1bf732d7ad24e9bc6e3ead1a75c6637456d2938abee9e75eb7c4d",
+    "rep1-cpu/process-rows/rank1.parent.json": "12ed3a6b7edd5a407cb996ed5e0d2832c12214c969b30fee9fe8d9a4f13f2714",
+    "rep1-cpu/process-rows/rank2.parent.json": "3947b4909710343bb258389fac5aac2a84cd556dcf57aed1c12c7770c5d78759",
+    "rep1-cpu/process-rows/rank3.parent.json": "fb37bda180e51f760bcd8f4d11173911e9e42d541aee26f814ab16c91c44af43",
+    "rep1-cpu/process-rows/rank4.parent.json": "6a0e4dff7404a116b67f2c704b63e67b61588581e899d7b029a6936e85ef7ea2",
+    "rep1-cpu/process-rows/rank5.parent.json": "0ce6685fd0ef82a855eb091859073ebfce04e9855a93152ae5c6ec6553b0d68c",
+    "rep1-cpu/process-rows/rank6.parent.json": "e16132c8b3c78a4e70f57fffc60e5178c8a7f202bb62d12768da4f755801c3b0",
+    "rep1-cpu/process-rows/rank7.parent.json": "ff87cd6345b11459263e95c89e5d44665b7f5e64e25d297062b896d5891c9d10",
+    "rep2-cpu/marker-coverage.json": "8b4d946372ff976198b7686cb43cd5c6ca4f97382b0c9227fe367172599c1d05"
+  },
+  "formal_replay_units": 0,
+  "residual_policy": null,
+  "simulated_step": null,
+  "scope": "Native explicit-command GPU activity, NVTX launch markers and host finish observation. The off slowest rank is selected by host timing in a different execution. Within-stage variation uses only native observations; no missed-rank replay error is inferred.",
+  "archive": "phase_m_expert_overlap_20261210_partial_native_profiles_evidence.tar.gz",
+  "archive_sha256": "ecf228b0e43799ee88e613719719abcf35c7378d41291c062f9dcc92df7aec38",
+  "evidence_sha256": {
+    "rep0-cpu/rank0.parent.json": "2dd6f0ce0077ee8988c04093a0f74935d198b9f3b15c8e0ead3c92e2f76d8adb",
+    "rep0-cpu/rank1.parent.json": "9ff8967e60bdffef0c770d2dc3f5a49ef3594f2ca61865cdf581a7d529af5ed1",
+    "rep0-cpu/rank2.parent.json": "54aefed312407c99f3bab7e5cb8fa29d01dc0334ae579e6264832d89070a482e",
+    "rep0-cpu/rank3.parent.json": "ac2cafbee768abbfc0b6da93c528435d48d542a1dc8cce83d6425d2009f550da",
+    "rep0-cpu/rank4.parent.json": "408190ce220c851d695473e20b18a172f15490338998d730e79340b26366b459",
+    "rep0-cpu/rank5.parent.json": "ff0efa100b72e966b88361f2a6921a0da822ebeb43563822abaa858083f380be",
+    "rep0-cpu/rank6.parent.json": "310a4c08507bcbde467b1320d0164790d9769e8a86f63ea30449615ae7860745",
+    "rep0-cpu/rank7.parent.json": "c92bf94efdea1866d02182039496dda66d5cdd9bbe291fe8079dc191aa316424",
+    "rep1-cpu/process-rows/rank0.parent.json": "799f2967b7e1bf732d7ad24e9bc6e3ead1a75c6637456d2938abee9e75eb7c4d",
+    "rep1-cpu/process-rows/rank1.parent.json": "12ed3a6b7edd5a407cb996ed5e0d2832c12214c969b30fee9fe8d9a4f13f2714",
+    "rep1-cpu/process-rows/rank2.parent.json": "3947b4909710343bb258389fac5aac2a84cd556dcf57aed1c12c7770c5d78759",
+    "rep1-cpu/process-rows/rank3.parent.json": "fb37bda180e51f760bcd8f4d11173911e9e42d541aee26f814ab16c91c44af43",
+    "rep1-cpu/process-rows/rank4.parent.json": "6a0e4dff7404a116b67f2c704b63e67b61588581e899d7b029a6936e85ef7ea2",
+    "rep1-cpu/process-rows/rank5.parent.json": "0ce6685fd0ef82a855eb091859073ebfce04e9855a93152ae5c6ec6553b0d68c",
+    "rep1-cpu/process-rows/rank6.parent.json": "e16132c8b3c78a4e70f57fffc60e5178c8a7f202bb62d12768da4f755801c3b0",
+    "rep1-cpu/process-rows/rank7.parent.json": "ff87cd6345b11459263e95c89e5d44665b7f5e64e25d297062b896d5891c9d10",
+    "rep2-cpu/marker-coverage.json": "8b4d946372ff976198b7686cb43cd5c6ca4f97382b0c9227fe367172599c1d05",
+    "native-coverage-observed.py": "5a82e48f8be4112d054ad40c743db40b665554c319d10bb0034c6873b7ce5463",
+    "native-marker-coverage.py": "116ca8bedc589dbf82b94c52bed2bdf5cdc06d0932006440a81f2e6dc79b1cfd",
+    "read-native-repetitions.bash": "f2eead11000f0e1ecb9cfef08a3dabb9d20e79ae2a450638b35af079c2f0888c",
+    "rep0-cpu/check-parent-reader.py": "2e9dd2760f12187962f70796e7356c5f642f68cf9a84043c6319a0b71050f423",
+    "rep0-cpu/reviewed-parent-reader/analyze_target_dense_q6.py": "933304975ce83dd2e6ad6587b85f4401bab61d9b30c83d366652da0fa82da792",
+    "q6-steps.json": "23c9bb588ef10749f0ac1125a3c297aa72b6ebb2426132c65cda99d260b46e43",
+    "rep0-cpu/native-rank.py": "e334310b35dce59bbf76095390b9fae11fa85ef0f99f6a30b467077f464b80fe",
+    "rep0-cpu/read-profile.py": "6349dcca27756ec471e78030429b6430c2210c2e0bbe00315cd2d227372ad69b",
+    "rep0-cpu/labels.py": "0c81e03206cb47900720baf2962458f1997272125583cf18f5670db542917539",
+    "rep0-cpu/repetition0_nvtx.export.json": "6fc0fb0a79436b6564f1a7c77e1f79e5f920dbcb76a8bdd6375c51d0adebd01d",
+    "rep0-cpu/repetition0_nvtx.labels.json": "77a794053c230a1e209024c7bced8564bed2cca78f3ca6108c9762edca9e610b",
+    "rep0-cpu/rank0.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank1.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank2.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank3.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank4.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank5.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank6.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/rank7.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep0-cpu/process-rows.py": "5b093adadb49603ecbfc4d02f9bab95c819b601fc1dd2179f2d9c25488bba150",
+    "rep1-cpu/native-rank.py": "2ac7735ad9181533620cee793fd8d46b276f452d1e12e006b4cbb0bae3c8eac1",
+    "rep1-cpu/read-profile.py": "4910c8d7f5869bea99e4f2ffe7573539dc0932373bc9a6dceca3cb04a750e84c",
+    "rep1-cpu/labels.py": "0c81e03206cb47900720baf2962458f1997272125583cf18f5670db542917539",
+    "rep1-cpu/repetition1_nvtx.export.json": "a454a04d8341bd1c79c6be1852b6cb5a23e4a8253cb6a6ecf6196c525897fb51",
+    "rep1-cpu/repetition1_nvtx.labels.json": "dc696933d7efe9471494d26f2ab9d8b24d687dc1679b6fb2002f281cb2a1dbea",
+    "rep1-cpu/process-rows/rank0.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank1.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank2.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank3.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank4.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank5.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank6.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows/rank7.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "rep1-cpu/process-rows.py": "67c0c7d5e9f2285a674286806a6c15583b0830a1ec5f5a9fd33e79967c918699",
+    "rep1-cpu/read-native.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "rep1-cpu/rank0.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep1-cpu/rank1.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep1-cpu/rank2.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep1-cpu/rank3.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep2-cpu/native-rank.py": "f9da864a8002fba165a16a918a8f262686655eec631dbcad59a3782edfd776a4",
+    "rep2-cpu/read-profile.py": "5f75cb7691504fcae8d17f5acf4c1e37be7de84bba59b4f7522639e0e9597480",
+    "rep2-cpu/labels.py": "0c81e03206cb47900720baf2962458f1997272125583cf18f5670db542917539",
+    "rep2-cpu/repetition2_nvtx.export.json": "415265120cfeab443e776d287603509139af5c3d64149b98ef8d7d5a0cb19151",
+    "rep2-cpu/repetition2_nvtx.labels.json": "727cc16c77c16677a34ac1214b1db9e8d5f48264d801a3842e670ebc246190fd",
+    "rep2-cpu/ordinal-rows/rank0.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep2-cpu/process-rows.py": "07f83aa116d22c542bacd364f7337c2225f4dc6d7133f83955e125b7657b2595",
+    "rep2-cpu/read-native.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "rep2-cpu/rank0.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep2-cpu/rank1.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep2-cpu/rank2.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "rep2-cpu/rank3.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "read-ordinal-ranks.bash": "5f8a6404e5284c25343202dc645955fe520006ef3e909a761a2b019b2e6e51c5",
+    "rep2-cpu/ordinal-rows.py": "fc7cecaa5101e9d45f5aca34b7dbfa178884104f1e960c3167f6ccbf35ab0dee",
+    "rep0-cpu/ordinal-rows.py": "6d6aa2625df832429be6da4b28c3fa29ac7eecf32d82d13799a13e83f363ae3a",
+    "rep0-cpu/ordinal-rows/rank4.parent.json": "408190ce220c851d695473e20b18a172f15490338998d730e79340b26366b459",
+    "rep2-cpu/process-rows/rank0.parent.exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff",
+    "archive-observed-native.py": "3c753db3a549ef1291b6f8379bf19cc42d6336d0688abb84ebcb991b979023c2",
+    "rep2-cpu/marker-coverage.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "read-materialized-ranks.bash": "f7589ae8d753c5b3924e737da8b8e15ba296c42b3e0f12a2ce302841e511e9d9",
+    "rep0-cpu/process-rows/rank4.parent.json": "408190ce220c851d695473e20b18a172f15490338998d730e79340b26366b459",
+    "rep0-cpu/process-rows/rank4.parent.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "environment": "kun-workspace-vgen2; Python 3.12.13, Nsight Systems 2025.5.2.266-255236693005v0; per-process read-only SQLite views; each rank read under 30 GiB/60 s",
+  "commands": [
+    "bash native-reference-v2/read-native-repetitions.bash REP (1,2): exports/labels passed; initial eight simultaneous full-table scans timed out, exit 124. Preserved initial exits.",
+    "bash native-reference-v2/read-materialized-ranks.bash 1 0 1 2 3 4 5 6 7; bash native-reference-v2/read-ordinal-ranks.bash 2 0 1 2 3 4 5 6 7. The latter selects each ordinal\u2019s actual bucket lines before calling the unchanged native timeline reader. Both methods were checked on rep0 rank4: all fields equal. Failed originals retained.",
+    "systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B rep0-cpu/native-rank.py RANK (0,2,3,4,6,7); reuse verified rank1/5",
+    "Rep2 rank0 full activity read still exceeded 60 s; those GPU totals are unverified. Run native-marker-coverage.py 2 to match all eight ranks against their original bucket traces without reading GPU activities.",
+    "python3 -B native-reference-v2/native-coverage-observed.py"
+  ]
+}
