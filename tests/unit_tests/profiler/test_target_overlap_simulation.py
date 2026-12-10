@@ -451,7 +451,8 @@ def comparison_fixture():
             communication.append({"join_time": start, "finish_time": start + 4,
                 "trace_metadata": {"trace_event_type": "ddp_grad_comm", "comm_uid": f"native-r{rank}-b{bucket}",
                     "trigger_cmd_uid": f"native-trigger-{rank}", "buffer_id": 0, "bucket_id": bucket,
-                    "comm_func": "allreduce", "bucket_numel": 10, "bucket_numel_unpadded": 9,
+                    "comm_func": "allreduce", "bucket_offset": bucket * 10, "param_count": 1,
+                    "bucket_numel": 10, "bucket_numel_unpadded": 9,
                     "grad_dtype": "torch.float32", "group_ranks": [0, 1] if rank < 2 else [2, 3],
                     "launch_timestamp_ms": start + 1000, "completion_observed_timestamp_ms": start + 1004,
                     "timing_domain": "actual", "metadata_only": False}})
@@ -486,6 +487,45 @@ def test_overlap_metrics_keep_rank_asymmetry_union_and_signed_differences(module
     assert bucket["delta"]["hidden_ms"] == -2
     assert result["ranks"][0]["native"]["totals"]["hidden_ms"] == 6
     assert result["ranks"][2]["native"]["totals"]["hidden_ms"] == 3
+
+
+@pytest.mark.parametrize("mutation", [None, "offset", "param_count", "collision", "split", "merge", "stable_id"])
+def test_bucket_group_renumbering_preserves_physical_identity(modules, mutation):
+    _, q6, _ = modules
+    native, simulation = comparison_fixture()
+    n, s = ([op["trace_metadata"] for op in row["communication"]]
+            for row in (native[0], simulation["ranks"][0]))
+    for i, (a, b) in enumerate(zip(n, s)):
+        a.update(buffer_id=(1, 1, 0)[i], launch_source="target_start_grad_sync")
+        b.update(buffer_id=(0, 0, 1)[i], launch_source="target_start_grad_sync")
+    if mutation == "offset":
+        s[0]["bucket_offset"] += 1
+    elif mutation == "param_count":
+        s[0]["param_count"] += 1
+    elif mutation == "collision":
+        # Distinct local groups and UIDs cannot resolve identical physical signatures.
+        for side in (n, s):
+            side[2].update(bucket_id=side[0]["bucket_id"], bucket_offset=side[0]["bucket_offset"])
+    elif mutation == "split":
+        s[1]["buffer_id"] = 2
+    elif mutation == "merge":
+        s[2]["buffer_id"] = 0
+    elif mutation == "stable_id":
+        for item in n + s:
+            item["launch_source"] = "param_hook"
+    simulation["ranks"][0]["communication"].reverse()
+    result = q6.compare_overlap(native, simulation)
+    assert result["exact_bucket_match"] is (mutation is None)
+    row = result["ranks"][0]
+    if mutation is None:
+        assert {(m["native"]["buffer_id"], m["simulated"]["buffer_id"]) for m in row["matched_buckets"]} == {(1, 0), (0, 1)}
+        assert len(row["matched_buckets"]) == 3
+    elif mutation == "collision":
+        assert all(row["duplicate_buckets"].values()) and len(row["matched_buckets"]) == 1
+    elif mutation in ("split", "merge"):
+        assert not row["matched_buffer_ids_bijective"]
+    else:
+        assert row["missing_buckets"] and row["unexpected_buckets"]
 
 
 @pytest.mark.parametrize("mutation", ["missing", "duplicate", "invented", "changed_payload", "duplicate_uid"])

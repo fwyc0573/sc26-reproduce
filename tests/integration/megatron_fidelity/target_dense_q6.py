@@ -129,10 +129,15 @@ def _overlap_intervals(intervals):
     return merged
 
 
+_BUCKET_LAYOUT_FIELDS = ("bucket_id", "bucket_offset", "comm_func", "bucket_numel", "bucket_numel_unpadded",
+                         "param_count", "grad_dtype")
+
+
 def _bucket_identity(metadata):
-    """Capture UUIDs change across runs; layout and participating ranks do not."""
-    keys = ("buffer_id", "bucket_id", "comm_func", "bucket_numel", "bucket_numel_unpadded", "grad_dtype")
-    result = {key: metadata[key] for key in keys}
+    """Match physical layout; target_start_grad_sync numbers groups in first-observed order."""
+    result = {key: metadata[key] for key in _BUCKET_LAYOUT_FIELDS}
+    if metadata.get("launch_source") != "target_start_grad_sync":
+        result["buffer_id"] = metadata["buffer_id"]
     result["group_ranks"] = sorted(metadata["group_ranks"])
     return result
 
@@ -163,7 +168,8 @@ def _rank_overlap(rank, *, native):
         trigger = triggers[0]
         duration = end - start
         hidden = sum(max(0.0, min(end, right) - max(start, left)) for left, right in compute)
-        record = {"identity": _bucket_identity(metadata), "comm_uid": metadata["comm_uid"],
+        record = {"identity": _bucket_identity(metadata), "buffer_id": metadata["buffer_id"],
+            "comm_uid": metadata["comm_uid"],
             "trigger_cmd_uid": trigger_uid, "trigger_name": trigger["name"],
             "trigger_start_ms": trigger["join_time"], "start_ms": start, "finish_ms": end,
             "launch_offset_ms": start - trigger["join_time"], "duration_ms": duration,
@@ -232,8 +238,13 @@ def compare_overlap(native_ranks, simulation, case="dense_overlap"):
                 "delta": {metric: (simulated_bucket[metric] - native_bucket[metric]
                                    if native_bucket[metric] is not None and simulated_bucket[metric] is not None else None)
                           for metric in metrics}})
-        exact = bool(actual["bucket_count"]) and not (missing or unexpected or any(duplicates.values()) or any(duplicate_uids))
+        # Renumbering may neither split a native bucket group nor merge distinct groups.
+        pairs = {(m["native"]["buffer_id"], m["simulated"]["buffer_id"]) for m in matched}
+        bijective = len({n for n, _ in pairs}) == len(pairs) == len({s for _, s in pairs})
+        exact = bool(actual["bucket_count"]) and bijective and not (
+            missing or unexpected or any(duplicates.values()) or any(duplicate_uids))
         result.append({"rank": rank, "native": actual, "simulated": predicted,
+            "matched_buffer_id_pairs": sorted(pairs), "matched_buffer_ids_bijective": bijective,
             "bucket_count_delta": predicted["bucket_count"] - actual["bucket_count"],
             "exact_bucket_match": exact, "missing_buckets": missing, "unexpected_buckets": unexpected,
             "duplicate_buckets": duplicates,
@@ -244,7 +255,8 @@ def compare_overlap(native_ranks, simulation, case="dense_overlap"):
     return {"ranks": result, "exact_bucket_match": all(row["exact_bucket_match"] for row in result),
             "simulated_serialized": all(row["simulated"]["serialized"] for row in result),
             "thresholds": None,
-            "identity_fields": ["rank", "buffer_id", "bucket_id", "comm_func", "bucket_numel", "bucket_numel_unpadded", "grad_dtype", "group_ranks"],
+            "identity_fields": ["rank", *_BUCKET_LAYOUT_FIELDS, "group_ranks"],
+            "buffer_id_rule": "target_start_grad_sync: one-to-one renumbering; otherwise: exact buffer_id",
             "hidden_share_definition": "Intersection with same-rank compute interval union divided by bucket duration; totals sum bucket milliseconds within each rank. Zero-duration share is null.",
             "simulated_compute_basis": "Compute timeline intervals (including compute sub-operations); DP wait envelopes excluded."}
 
