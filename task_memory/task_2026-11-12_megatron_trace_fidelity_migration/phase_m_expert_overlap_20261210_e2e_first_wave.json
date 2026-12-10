@@ -1,0 +1,39 @@
+{
+  "decision": "approve-registration-and-launch",
+  "manifest_sha256": "49a549d70c2c0a2f1c7ecffe9ae416225466a78bf6a6dc5e805d8315dd3adf61",
+  "decision_reference": "Standing user decisions: comparable budgets approved without further questions; unlimited current GPU quota; continue using real E2E tests; parallel progress allowed. Ticket 10: diagnostic repetition zero, original attempt only, representative from each pipeline stage.",
+  "units": [
+    {
+      "rank": 0,
+      "plan_sha256": "073f5321ee56a761d2f3a671e27591a8eb453067affde2ff893517b40dd0472d",
+      "budget_sha256": "61b0ce4914a2ce266e88ff1e5faaafbd67ff7a71c06941b58da230c2fb8c3f69",
+      "strict_uid": "a131f0e7-006d-4aac-a3f0-710a93bce45d",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 25,
+      "bytes": 536870912
+    },
+    {
+      "rank": 4,
+      "plan_sha256": "e2438c9c1ffe018b9518a1ebe470298c05efc6da883966b39b8f4e705dbbc7cb",
+      "budget_sha256": "c8f22ed7d188de6d607316b544baf9d537f299fccd96b749e15965c50df4cf6b",
+      "strict_uid": "6e1fe349-c550-4daa-8ca3-a68788acafd5",
+      "native_reference_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+      "attempts": [
+        0
+      ],
+      "gpu": 1,
+      "tag": "H800",
+      "group": "codesign",
+      "minutes": 40,
+      "bytes": 536870912
+    }
+  ],
+  "purpose": "Collect independently captured real even-EP participants, needed both for the first complete prediction and for direct testing of peer/compute timing. Reuse both existing odd-rank captures. A two-rank clone is not an acceptance measurement and is not a proven lower bound; the new even-rank inputs are needed to distinguish timing from missing peer information. Each cap is a spending cap, not a guaranteed runtime.",
+  "limits": "One H800/8 CPU/128000 MiB per unit. 25 and 40 minutes, 512 MiB each. Independent worker/SDK placement before next launch. No replacement or formal promotion."
+}

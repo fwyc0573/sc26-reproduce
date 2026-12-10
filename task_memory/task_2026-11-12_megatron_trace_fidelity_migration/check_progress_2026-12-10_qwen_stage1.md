@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | 复核完整 E2E 和正式准入，以目标第一轮整步为当前任务。 |
 | 2026-12-10 | Check the actual eight-rank simulation and released-matrix input boundary. |
 | 2026-12-10 | Record measured native profile coverage across repetitions. |
 | 2026-12-10 | Measure recorded command duration before judging overlap simulation. |
@@ -78,3 +79,5 @@
 1. 实际模拟入口拒绝两 rank；正式发布入口拒绝两份诊断计划。已有原生参考不等于已取得正式 replay。
 2. 启动标记 240/240 个原生 rank 步，GPU 计算 160/240；剩余 80 步不继续消耗主线时间。
 3. 24 个位置中，仅 2 个有诊断时间、22 个无对应时间；正式 0/24，整步误差未知。
+
+**E2E 优先检查。** 大项状态未变，02、03、11 已通过。上轮发现的 D2 已止损，本轮未重试 rep2 profile。D1、D3–D7 未发现新增偏离：30 个相邻配置的完整步与正式入口检查并行，均得到能区分原因的新证据。S1–S6 未见新问题。下一步是用目标配置的八份真实回放预测同一轮十个步；不复制 rank、不重开 09 或 Dense。

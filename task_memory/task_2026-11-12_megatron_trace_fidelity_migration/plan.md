@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Define the shortest path to an authentic eight-rank comparison. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Moved the independent Dense overlap acquisition to the current Phase M frontier. |
 | 2026-12-10 | Verified both native references and all four rank-one originals; measured query, host and GPU errors after the second D1 repair. |
@@ -983,3 +984,5 @@ Ticket 09, D1 stop and escalation: Both native references are complete. Four sin
 Ticket 10 Dense overlap now proceeds independently with new four-rank CPU preparation, a new native operand capture, native release and CPU operand qualification, then current-source strict and timed measurements. Ticket 09 numerical completion is not its predecessor. D1 remains at its two-repair stop. Submit independent, source-qualified current-phase work without the old eight-GPU aggregate ceiling; each immutable budget, placement and the 5%/10% acceptance gates remain unchanged.
 
 Ticket 10: one additional independent six-window native reference, `20261210qovref2`, on clean revision `3a8daefc884d65349270b6c5bfa8184117bed83b`; canonical plan `9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79`. One attempt, 8 H800/codesign, 64 CPUs, 256000 MiB, 55 minutes, 440 GPU-min, 3520 CPU-core-min, 8 GiB. Start all six windows anew. Preserve the failed reference and its unreleased receipt; no further replacement. Success requires 48 rank files, 720 rank-steps (480 measured), 2520 actual-domain bucket events, three profiles, successful original UID and both real consumer prerequisites. No rank 1/5 submission or formal replay inferred.
+
+10 — Try `prepare_matrix` with `20261210qovref2` -> verify the precise blocker and independently validate its native/operand inputs -> obtain only the six missing `d10qov3` rank captures for repetition 0 -> replay ordinals 5–14 with all eight real ranks -> compare with the corresponding maximum native rank time. Diagnose a material error on those same steps, then retest the same sources. In parallel the historical non-overlap case checks the present engine against 30 archived predictions. Do not substitute the historical run, copied ranks, or diagnostic receipts for formal three-repetition acceptance. A formal matrix still requires evidence for each allocation bound and an independent compute verdict. [Execution and results](test_report_2026-12-10_e2e_first.md).

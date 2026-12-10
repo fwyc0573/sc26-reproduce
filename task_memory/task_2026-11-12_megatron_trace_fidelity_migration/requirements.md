@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Prioritize a full E2E measurement and same-input retest. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Verified both grouped FC2 calls and priced one consumable six-window native reference. |
@@ -1285,3 +1286,5 @@ Current Phase M has no task-wide GPU count ceiling. This supersedes the former e
 **[Original Request]** `授权，继续；请你检查是否陷入了 小价值问题的反复修复，如果是，则跳出到主线`。 Ticket 10: one additional independent six-window native reference, `20261210qovref2`, on clean revision `3a8daefc884d65349270b6c5bfa8184117bed83b`; canonical plan `9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79`. One attempt, 8 H800/codesign, 64 CPUs, 256000 MiB, 55 minutes, 440 GPU-min, 3520 CPU-core-min, 8 GiB. Start all six windows anew. Preserve the failed reference and its unreleased receipt; no further replacement. Success requires 48 rank files, 720 rank-steps (480 measured), 2520 actual-domain bucket events, three profiles, successful original UID and both real consumer prerequisites. No rank 1/5 submission or formal replay inferred.
 
 **[Original Request]** `继续，类似的预算都批准` / `类型决策都采纳无需提问，继续`。 Applied to the two immutable attempt-0 plans: rank 1, 25 running min; rank 5, 40 running min; one H800/8 CPU/128000 MiB, 512 MiB cloud directory each. No replacement. Each selected rank completed one rep0 quartet (off, on, nvtx, on_nvtx), all 15 ordinals, 14 independently verified command artifacts and two nonempty profiles. rank 1: `exp-1210-100952-036308` / `4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5`, 441 s, 187,895,956 bytes, node `gpu-h800-0157.host.platform.shaipower.com`; rank 5: `exp-1210-101714-903962` / `16e03843-bedf-4acf-88a8-f2ea158a501b`, 481 s, 189,647,464 bytes, node `gpu-h800-0271.host.platform.shaipower.com`. Only these two layouts and this repetition were measured. Formal matrix 0/24. [Terminal identities, measured costs, source bindings and evidence](phase_m_expert_overlap_20261210_two_layout_quartets.json); [control and verification commands](phase_m_expert_overlap_20261210_two_layout_quartets_controls.tar.gz).
+
+**[Original Request]** `确认，继续，尽可能围绕e2e的完整测试推进任务，再rca误差来源并修复。避免在小价值任务上花大量时间。将该规则写入当前repo的agents.md`。 **[Original Request]** `允许你并发推进任务`。 Use the requested workload and its reference first; a diagnostic or adjacent case cannot satisfy formal acceptance. Locate a discrepancy from that workload, change behavior only when its cause is known, and compare the same inputs again. Stop repeated checks that cannot affect the next decision. See the [repository rule](../../AGENTS.md).
