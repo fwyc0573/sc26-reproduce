@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Compare both Expert overlap layouts with the matched native repetition. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Record the independent native milestone review and limit admission to two diagnostics. |
 | 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
@@ -277,3 +278,39 @@ AGY accepted the native six-window milestone and the two diagnostic rep0 quartet
 CPU: `systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s /data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/two-layout-timing/outside-commands.py RANK` (ranks 1 and 5, Python 3.12.13). PASS: all 20 original explicit-compute values and outside activity counts matched the earlier source-bound rank measurements; no new GPU run for this read.
 
 Each selected rank completed one rep0 quartet (off, on, nvtx, on_nvtx), all 15 ordinals, 14 independently verified command artifacts and two nonempty profiles. rank 1: `exp-1210-100952-036308` / `4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5`, 441 s, 187,895,956 bytes, node `gpu-h800-0157.host.platform.shaipower.com`; rank 5: `exp-1210-101714-903962` / `16e03843-bedf-4acf-88a8-f2ea158a501b`, 481 s, 189,647,464 bytes, node `gpu-h800-0271.host.platform.shaipower.com`. Only these two layouts and this repetition were measured. Formal matrix 0/24. [Terminal identities, measured costs, source bindings and evidence](phase_m_expert_overlap_20261210_two_layout_quartets.json); [control and verification commands](phase_m_expert_overlap_20261210_two_layout_quartets_controls.tar.gz). Commands per rank: `bash $Z/env.bash $d/admit.py $d register`, then `bash $d/start.bash $d $rank` (includes `$d/verify.py`, StepMind Python 3.10.6). Expected original UID Succeeded, exit 0/restarts 0, 14 artifacts and the four selected modes per rank: PASS. Cloud locations are in each linked verification.
+
+Both diagnostic quartets were compared with the matching native rank and repetition. For explicit-command GPU phase/total medians, differences above 5%: rank 1: none; rank 5: none. Replay off/on and nvtx/on_nvtx use native off and NVTX controls respectively; single-rank host wall times do not predict the eight-rank step. Residual activities are retained without a compute policy. Formal repetitions 0/24. [Measurements](phase_m_expert_overlap_20261210_two_layout_comparison.json); [per-ordinal observations and reader sources](phase_m_expert_overlap_20261210_two_layout_comparison_measurements.tar.gz).
+
+CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/two-layout-timing/measure.bash RANK` after the corresponding terminal verifier; Python 3.12.13, Nsight Systems 2025.5.2, local exports. `python3 -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/two-layout-timing/summarize-measurements.py`. Each report, profile hash and UID matched its released owner; matched measured ordinals 5–14 for all eight mode/rank combinations (PASS). Numerical thresholds below are diagnostic only.
+
+| Rank | Replay / native mode | Native host ms | Replay host ms | Absolute difference ms | Relative difference |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | off / off | 667.473 | 607.883 | 59.590 | 8.93% |
+| 1 | on / off | 667.473 | 694.797 | 27.324 | 4.09% |
+| 1 | nvtx / nvtx | 1216.062 | 924.406 | 291.656 | 23.98% |
+| 1 | on_nvtx / nvtx | 1216.062 | 1017.987 | 198.074 | 16.29% |
+| 5 | off / off | 667.623 | 637.254 | 30.370 | 4.55% |
+| 5 | on / off | 667.623 | 736.300 | 68.677 | 10.29% |
+| 5 | nvtx / nvtx | 1216.612 | 1005.214 | 211.398 | 17.38% |
+| 5 | on_nvtx / nvtx | 1216.612 | 1099.542 | 117.070 | 9.62% |
+
+| Rank | Replay mode | Explicit compute | Native ms | Replay ms | Absolute difference ms | Relative difference | Paired ordinals within 5% |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | nvtx | total | 59.948 | 61.401 | 1.453 | 2.42% | 9/10 |
+| 1 | nvtx | forward | 23.904 | 24.187 | 0.284 | 1.19% | 10/10 |
+| 1 | nvtx | backward | 31.348 | 32.515 | 1.167 | 3.72% | 7/10 |
+| 1 | nvtx | optimizer | 4.689 | 4.698 | 0.009 | 0.19% | 10/10 |
+| 1 | on_nvtx | total | 59.948 | 61.422 | 1.474 | 2.46% | 9/10 |
+| 1 | on_nvtx | forward | 23.904 | 24.195 | 0.291 | 1.22% | 10/10 |
+| 1 | on_nvtx | backward | 31.348 | 32.524 | 1.176 | 3.75% | 7/10 |
+| 1 | on_nvtx | optimizer | 4.689 | 4.702 | 0.012 | 0.26% | 10/10 |
+| 5 | nvtx | total | 58.850 | 60.442 | 1.591 | 2.70% | 10/10 |
+| 5 | nvtx | forward | 24.954 | 25.333 | 0.379 | 1.52% | 10/10 |
+| 5 | nvtx | backward | 29.276 | 30.418 | 1.142 | 3.90% | 8/10 |
+| 5 | nvtx | optimizer | 4.688 | 4.691 | 0.003 | 0.07% | 10/10 |
+| 5 | on_nvtx | total | 58.850 | 60.426 | 1.575 | 2.68% | 10/10 |
+| 5 | on_nvtx | forward | 24.954 | 25.353 | 0.399 | 1.60% | 10/10 |
+| 5 | on_nvtx | backward | 29.276 | 30.386 | 1.109 | 3.79% | 8/10 |
+| 5 | on_nvtx | optimizer | 4.688 | 4.690 | 0.003 | 0.06% | 10/10 |
+
+Measured trigger pairs: rank 1 on: backward_step → backward_step (50); 50 replay compute offsets, 0 native compute offsets; rank 1 on_nvtx: backward_step → backward_step (50); 50 replay compute offsets, 0 native compute offsets; rank 5 on: dp_allreduce → dp_allreduce (20); 20 replay compute offsets, 0 native compute offsets; rank 5 on_nvtx: dp_allreduce → dp_allreduce (20); 20 replay compute offsets, 0 native compute offsets.

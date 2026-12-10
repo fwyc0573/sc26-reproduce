@@ -1,0 +1,445 @@
+{
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "case": "expert_replicas_overlap",
+  "repetition": 0,
+  "ranks": {
+    "1": {
+      "uid": "4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5",
+      "verified": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0_verified.json",
+      "verified_sha256": "42cb3795f463f1fc70b5c8ef166daaab757607acab7d1ae81ccc8fca73804775",
+      "seconds": 441.0,
+      "cloud_bytes": 187895956,
+      "native_profile": "2c7ca51e3f82e07d713be6182a2a5f7ad3e9bc447f58ae07653788a7c0d41197",
+      "native_outside_commands": {
+        "kernel": 620,
+        "memcpy": 170
+      },
+      "modes": {
+        "off": {
+          "sha256": "467ea7010fb242d80db0290fc2eb60761c12d5f991ae59cdea196adfdd42224a",
+          "native_mode": "off",
+          "host_medians": {
+            "native_ms": 667.4732281826437,
+            "replay_ms": 607.8829211182892,
+            "signed_replay_minus_native_ms": -59.59030706435442,
+            "absolute_difference_ms": 59.59030706435442,
+            "relative_difference_percent": 8.927744896466239
+          }
+        },
+        "on": {
+          "sha256": "3c6ac0c608fffc0f208fc7c2a14df0943d1ea69f77aecbb061980a0af1adfb30",
+          "native_mode": "off",
+          "host_medians": {
+            "native_ms": 667.4732281826437,
+            "replay_ms": 694.7969696484506,
+            "signed_replay_minus_native_ms": 27.32374146580696,
+            "absolute_difference_ms": 27.32374146580696,
+            "relative_difference_percent": 4.093608599134742
+          },
+          "buckets": {
+            "trigger_pairs": [
+              {
+                "native": "backward_step",
+                "replay": "backward_step",
+                "count": 50
+              }
+            ],
+            "native_completion_sources": {
+              "finish_grad_sync_return": 50
+            },
+            "native_compute_offsets": 0,
+            "replay_compute_offsets": 50,
+            "replay_compute_offset_ms_range": [
+              7.51,
+              16.1
+            ]
+          }
+        },
+        "nvtx": {
+          "sha256": "12a5d6b1a4a5245dd8e736a01b7214a17a6b8c799ad359f65c6b2a2d9f2de223",
+          "native_mode": "nvtx",
+          "host_medians": {
+            "native_ms": 1216.0616116598248,
+            "replay_ms": 924.4059948250651,
+            "signed_replay_minus_native_ms": -291.6556168347597,
+            "absolute_difference_ms": 291.6556168347597,
+            "relative_difference_percent": 23.98362172099764
+          },
+          "unassigned_explicit_compute": 0,
+          "profile": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0/capture/repetition0_rank1_nvtx/capture.nsys-rep",
+            "sha256": "b4d7567e321934f7bfc2f8d0c14ba1593f13f8c59fe57a27c8cacf148be7d7d6",
+            "bytes": 64785158
+          },
+          "orphan_correlations": 0,
+          "compute_outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "outside_interval_medians_ms": {
+            "outside_active_ms": 0.09761700000000001,
+            "outside_nonoverlap_with_explicit_compute_ms": 0.09761700000000001
+          },
+          "explicit_command_compute": {
+            "total": {
+              "medians": {
+                "native_ms": 59.9481135,
+                "replay_ms": 61.401151,
+                "signed_replay_minus_native_ms": 1.4530375000000006,
+                "absolute_difference_ms": 1.4530375000000006,
+                "relative_difference_percent": 2.4238252301300536
+              },
+              "max_ordinal_difference_percent": 5.403958437843326,
+              "ordinals_within_five_percent": 9
+            },
+            "forward": {
+              "medians": {
+                "native_ms": 23.90384,
+                "replay_ms": 24.1873645,
+                "signed_replay_minus_native_ms": 0.2835245000000022,
+                "absolute_difference_ms": 0.2835245000000022,
+                "relative_difference_percent": 1.1861044083293821
+              },
+              "max_ordinal_difference_percent": 2.5436674556364736,
+              "ordinals_within_five_percent": 10
+            },
+            "backward": {
+              "medians": {
+                "native_ms": 31.348313500000003,
+                "replay_ms": 32.5151805,
+                "signed_replay_minus_native_ms": 1.1668669999999963,
+                "absolute_difference_ms": 1.1668669999999963,
+                "relative_difference_percent": 3.722264038223288
+              },
+              "max_ordinal_difference_percent": 9.287318456700902,
+              "ordinals_within_five_percent": 7
+            },
+            "optimizer": {
+              "medians": {
+                "native_ms": 4.6894480000000005,
+                "replay_ms": 4.6982064999999995,
+                "signed_replay_minus_native_ms": 0.008758499999999003,
+                "absolute_difference_ms": 0.008758499999999003,
+                "relative_difference_percent": 0.1867703832092605
+              },
+              "max_ordinal_difference_percent": 0.7481240751918402,
+              "ordinals_within_five_percent": 10
+            }
+          }
+        },
+        "on_nvtx": {
+          "sha256": "208c467575cdf300a1d51fefb8d7c424e455f9844886147e85152a6ccbb083c4",
+          "native_mode": "nvtx",
+          "host_medians": {
+            "native_ms": 1216.0616116598248,
+            "replay_ms": 1017.9871791042387,
+            "signed_replay_minus_native_ms": -198.0744325555861,
+            "absolute_difference_ms": 198.0744325555861,
+            "relative_difference_percent": 16.288190553538705
+          },
+          "buckets": {
+            "trigger_pairs": [
+              {
+                "native": "backward_step",
+                "replay": "backward_step",
+                "count": 50
+              }
+            ],
+            "native_completion_sources": {
+              "finish_grad_sync_return": 50
+            },
+            "native_compute_offsets": 0,
+            "replay_compute_offsets": 50,
+            "replay_compute_offset_ms_range": [
+              14.37,
+              38.39
+            ]
+          },
+          "unassigned_explicit_compute": 0,
+          "profile": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0/capture/repetition0_rank1_on_nvtx/capture.nsys-rep",
+            "sha256": "678d5839f9bd8a12d3b3a7cc2112ed5bc9a0ebd43686fd6655e7a293745b29e0",
+            "bytes": 66324281
+          },
+          "orphan_correlations": 0,
+          "compute_outside_commands": {
+            "kernel": 620,
+            "memcpy": 170
+          },
+          "outside_interval_medians_ms": {
+            "outside_active_ms": 0.097103,
+            "outside_nonoverlap_with_explicit_compute_ms": 0.097103
+          },
+          "explicit_command_compute": {
+            "total": {
+              "medians": {
+                "native_ms": 59.9481135,
+                "replay_ms": 61.4218425,
+                "signed_replay_minus_native_ms": 1.4737289999999987,
+                "absolute_difference_ms": 1.4737289999999987,
+                "relative_difference_percent": 2.458340911761967
+              },
+              "max_ordinal_difference_percent": 5.403180053813636,
+              "ordinals_within_five_percent": 9
+            },
+            "forward": {
+              "medians": {
+                "native_ms": 23.90384,
+                "replay_ms": 24.194922,
+                "signed_replay_minus_native_ms": 0.2910819999999994,
+                "absolute_difference_ms": 0.2910819999999994,
+                "relative_difference_percent": 1.2177206674743448
+              },
+              "max_ordinal_difference_percent": 2.4498856751848486,
+              "ordinals_within_five_percent": 10
+            },
+            "backward": {
+              "medians": {
+                "native_ms": 31.348313500000003,
+                "replay_ms": 32.524139500000004,
+                "signed_replay_minus_native_ms": 1.1758260000000007,
+                "absolute_difference_ms": 1.1758260000000007,
+                "relative_difference_percent": 3.750842928121159
+              },
+              "max_ordinal_difference_percent": 9.34738590962769,
+              "ordinals_within_five_percent": 7
+            },
+            "optimizer": {
+              "medians": {
+                "native_ms": 4.6894480000000005,
+                "replay_ms": 4.7015145,
+                "signed_replay_minus_native_ms": 0.012066499999999536,
+                "absolute_difference_ms": 0.012066499999999536,
+                "relative_difference_percent": 0.257311734771332
+              },
+              "max_ordinal_difference_percent": 0.5530818853485747,
+              "ordinals_within_five_percent": 10
+            }
+          }
+        }
+      }
+    },
+    "5": {
+      "uid": "16e03843-bedf-4acf-88a8-f2ea158a501b",
+      "verified": "phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0_verified.json",
+      "verified_sha256": "050fbbd3576050004f55b5146d07042615036adfffa5f842348147ca766143ac",
+      "seconds": 481.0,
+      "cloud_bytes": 189647464,
+      "native_profile": "2c7ca51e3f82e07d713be6182a2a5f7ad3e9bc447f58ae07653788a7c0d41197",
+      "native_outside_commands": {
+        "kernel": 250,
+        "memcpy": 90
+      },
+      "modes": {
+        "off": {
+          "sha256": "1d8ce65e1ec60eb1e4fc7e919b1a829e4f586c4076f1dbb2b411c5d8c87696d6",
+          "native_mode": "off",
+          "host_medians": {
+            "native_ms": 667.6233736798167,
+            "replay_ms": 637.2536770068109,
+            "signed_replay_minus_native_ms": -30.36969667300582,
+            "absolute_difference_ms": 30.36969667300582,
+            "relative_difference_percent": 4.548926516100487
+          }
+        },
+        "on": {
+          "sha256": "3e37287eb360ae8291263eb99b306c20c3795f74f8901f1580919dfc814ba6ff",
+          "native_mode": "off",
+          "host_medians": {
+            "native_ms": 667.6233736798167,
+            "replay_ms": 736.3001038320363,
+            "signed_replay_minus_native_ms": 68.67673015221953,
+            "absolute_difference_ms": 68.67673015221953,
+            "relative_difference_percent": 10.28674741773735
+          },
+          "buckets": {
+            "trigger_pairs": [
+              {
+                "native": "dp_allreduce",
+                "replay": "dp_allreduce",
+                "count": 20
+              }
+            ],
+            "native_completion_sources": {
+              "finish_grad_sync_return": 20
+            },
+            "native_compute_offsets": 0,
+            "replay_compute_offsets": 20,
+            "replay_compute_offset_ms_range": [
+              0.65,
+              1.42
+            ]
+          }
+        },
+        "nvtx": {
+          "sha256": "1441fc1956a0274e256b1eb03eda522891b86c670c63c7bd11ecd8811840cc72",
+          "native_mode": "nvtx",
+          "host_medians": {
+            "native_ms": 1216.6116056032479,
+            "replay_ms": 1005.2137533202767,
+            "signed_replay_minus_native_ms": -211.39785228297114,
+            "absolute_difference_ms": 211.39785228297114,
+            "relative_difference_percent": 17.375952301404446
+          },
+          "unassigned_explicit_compute": 0,
+          "profile": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_nvtx/capture.nsys-rep",
+            "sha256": "bae91bffea1bf04fd6f5af3c0e2ab28edfb2cff44c506a4cef447bd17b4fd2cc",
+            "bytes": 65409250
+          },
+          "orphan_correlations": 0,
+          "compute_outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "outside_interval_medians_ms": {
+            "outside_active_ms": 0.047313,
+            "outside_nonoverlap_with_explicit_compute_ms": 0.047313
+          },
+          "explicit_command_compute": {
+            "total": {
+              "medians": {
+                "native_ms": 58.850457500000005,
+                "replay_ms": 60.441928,
+                "signed_replay_minus_native_ms": 1.5914704999999927,
+                "absolute_difference_ms": 1.5914704999999927,
+                "relative_difference_percent": 2.7042618997481753
+              },
+              "max_ordinal_difference_percent": 4.8454951904909525,
+              "ordinals_within_five_percent": 10
+            },
+            "forward": {
+              "medians": {
+                "native_ms": 24.9543555,
+                "replay_ms": 25.332871500000003,
+                "signed_replay_minus_native_ms": 0.37851600000000474,
+                "absolute_difference_ms": 0.37851600000000474,
+                "relative_difference_percent": 1.516833404092543
+              },
+              "max_ordinal_difference_percent": 2.699104835482916,
+              "ordinals_within_five_percent": 10
+            },
+            "backward": {
+              "medians": {
+                "native_ms": 29.2764635,
+                "replay_ms": 30.41802,
+                "signed_replay_minus_native_ms": 1.1415565,
+                "absolute_difference_ms": 1.1415565,
+                "relative_difference_percent": 3.8992294953931173
+              },
+              "max_ordinal_difference_percent": 7.538236732323515,
+              "ordinals_within_five_percent": 8
+            },
+            "optimizer": {
+              "medians": {
+                "native_ms": 4.687554,
+                "replay_ms": 4.6910365,
+                "signed_replay_minus_native_ms": 0.003482499999999611,
+                "absolute_difference_ms": 0.003482499999999611,
+                "relative_difference_percent": 0.0742924774839844
+              },
+              "max_ordinal_difference_percent": 0.3936005877768889,
+              "ordinals_within_five_percent": 10
+            }
+          }
+        },
+        "on_nvtx": {
+          "sha256": "9e46402b2ef1e716b3cd6b930b1c8cfdca201733d4f10f24fa93f0a07d09d57e",
+          "native_mode": "nvtx",
+          "host_medians": {
+            "native_ms": 1216.6116056032479,
+            "replay_ms": 1099.5419616810977,
+            "signed_replay_minus_native_ms": -117.06964392215014,
+            "absolute_difference_ms": 117.06964392215014,
+            "relative_difference_percent": 9.622597991254738
+          },
+          "buckets": {
+            "trigger_pairs": [
+              {
+                "native": "dp_allreduce",
+                "replay": "dp_allreduce",
+                "count": 20
+              }
+            ],
+            "native_completion_sources": {
+              "finish_grad_sync_return": 20
+            },
+            "native_compute_offsets": 0,
+            "replay_compute_offsets": 20,
+            "replay_compute_offset_ms_range": [
+              0.76,
+              148.53
+            ]
+          },
+          "unassigned_explicit_compute": 0,
+          "profile": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/capture.nsys-rep",
+            "sha256": "742a6a8c661f7c8b1e63b0c289bcf29c462a000dec5614d9672dc63b8405b29f",
+            "bytes": 66948473
+          },
+          "orphan_correlations": 0,
+          "compute_outside_commands": {
+            "kernel": 250,
+            "memcpy": 90
+          },
+          "outside_interval_medians_ms": {
+            "outside_active_ms": 0.0471035,
+            "outside_nonoverlap_with_explicit_compute_ms": 0.0471035
+          },
+          "explicit_command_compute": {
+            "total": {
+              "medians": {
+                "native_ms": 58.850457500000005,
+                "replay_ms": 60.425726499999996,
+                "signed_replay_minus_native_ms": 1.5752689999999916,
+                "absolute_difference_ms": 1.5752689999999916,
+                "relative_difference_percent": 2.676731952338674
+              },
+              "max_ordinal_difference_percent": 4.959397542160504,
+              "ordinals_within_five_percent": 10
+            },
+            "forward": {
+              "medians": {
+                "native_ms": 24.9543555,
+                "replay_ms": 25.3534665,
+                "signed_replay_minus_native_ms": 0.3991110000000013,
+                "absolute_difference_ms": 0.3991110000000013,
+                "relative_difference_percent": 1.5993640869627002
+              },
+              "max_ordinal_difference_percent": 2.7571753705696063,
+              "ordinals_within_five_percent": 10
+            },
+            "backward": {
+              "medians": {
+                "native_ms": 29.2764635,
+                "replay_ms": 30.3856855,
+                "signed_replay_minus_native_ms": 1.1092220000000026,
+                "absolute_difference_ms": 1.1092220000000026,
+                "relative_difference_percent": 3.7887841200492085
+              },
+              "max_ordinal_difference_percent": 7.608530338263294,
+              "ordinals_within_five_percent": 8
+            },
+            "optimizer": {
+              "medians": {
+                "native_ms": 4.687554,
+                "replay_ms": 4.6903315,
+                "signed_replay_minus_native_ms": 0.0027774999999996552,
+                "absolute_difference_ms": 0.0027774999999996552,
+                "relative_difference_percent": 0.05925265074278942
+              },
+              "max_ordinal_difference_percent": 0.44880254773275435,
+              "ordinals_within_five_percent": 10
+            }
+          }
+        }
+      }
+    }
+  },
+  "formal_repetitions": 0,
+  "simulated_step_ms": null,
+  "residual_policy": null,
+  "scope": "Observed single-rank host time and explicit-command GPU activity only, ten measured ordinals per mode. An instrumentation-on replay is compared against a separate native execution; no equality of clock domains or device communication completion is assumed.",
+  "archive": "phase_m_expert_overlap_20261210_two_layout_comparison_measurements.tar.gz",
+  "archive_sha256": "36601176627d37b993d3ad397f296bfc3ba3c6f3a534c68486176638c940fc60"
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Compare both Expert overlap layouts with the matched native repetition. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Record the independent native milestone review and limit admission to two diagnostics. |
 | 2026-12-10 | Verified the second six-window native reference and its production consumers. |
@@ -198,3 +199,5 @@ The first closed Expert NVTX profile has exactly one bucket launch marker per ev
 AGY accepted the native six-window milestone and the two diagnostic rep0 quartets, after distinguishing receipt acceptance from full profile attribution. The executor checked the release, each same-rank strict and budget, the native parent-reader outputs and the frozen-reader difference. Outside-command GPU interval union medians in the first native profile: rank 1 0.095920 ms; rank 5 0.046142 ms. These are unassigned device intervals, not a residual policy. No change to formal 0/24, the frozen execution source, or the 5%/10% criteria. [Decision and dispositions](../phase_m_expert_overlap_20261210_native_reference_v2_milestone.json); [original review and CPU measurement evidence](../phase_m_expert_overlap_20261210_native_reference_v2_milestone_review.tar.gz).
 
 Each selected rank completed one rep0 quartet (off, on, nvtx, on_nvtx), all 15 ordinals, 14 independently verified command artifacts and two nonempty profiles. rank 1: `exp-1210-100952-036308` / `4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5`, 441 s, 187,895,956 bytes, node `gpu-h800-0157.host.platform.shaipower.com`; rank 5: `exp-1210-101714-903962` / `16e03843-bedf-4acf-88a8-f2ea158a501b`, 481 s, 189,647,464 bytes, node `gpu-h800-0271.host.platform.shaipower.com`. Only these two layouts and this repetition were measured. Formal matrix 0/24. [Terminal identities, measured costs, source bindings and evidence](../phase_m_expert_overlap_20261210_two_layout_quartets.json); [control and verification commands](../phase_m_expert_overlap_20261210_two_layout_quartets_controls.tar.gz).
+
+Both diagnostic quartets were compared with the matching native rank and repetition. For explicit-command GPU phase/total medians, differences above 5%: rank 1: none; rank 5: none. Replay off/on and nvtx/on_nvtx use native off and NVTX controls respectively; single-rank host wall times do not predict the eight-rank step. Residual activities are retained without a compute policy. Formal repetitions 0/24. [Measurements](../phase_m_expert_overlap_20261210_two_layout_comparison.json); [per-ordinal observations and reader sources](../phase_m_expert_overlap_20261210_two_layout_comparison_measurements.tar.gz).
