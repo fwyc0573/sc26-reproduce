@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Close the colocated diagnostic and set the formal rank-zero release, all-rank rep0 and later repetition gates. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
@@ -1007,3 +1008,5 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10: T10-PAIR8 `exp-1210-183237-642556` is submitted. Read only this UID through completion; verify placement and all business artifacts before E2E simulation. No retry or formal promotion. [Evidence](test_report_2026-12-10_colocated_e2e.md).
 
 10: source and elapsed prerequisites are ready. Publish a source-stable matrix with the explicit native marker `20261210qovref2`, register the original strict attempts against it, then release only those rank/repetitions with their own successful strict. The independent colocated diagnostic uses its fresh eight native and eight replay ranks; never fill missing formal positions from it. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
+
+10 — Current route, superseding pending diagnostic entries above: independent colocated E2E complete (+1.93%, 10/10). Use the published formal matrix `20261210qovformal4` and released native `20261210qovref2`. Original rank 0 strict → independent cloud originals plus formal release → remaining seven stricts on isolated workers → all eight formal rep0 quartets and their original readbacks → score compute and full-window E2E against rep0 before admitting later repetitions. Preserve the 5%/10% limits, all failures and attempt 0 only. [Formal inputs and actual admission](test_report_2026-12-10_expert_overlap_formal_estimate.md).

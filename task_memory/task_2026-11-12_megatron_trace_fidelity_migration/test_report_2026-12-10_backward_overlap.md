@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Check the named EP collective and first grouped backward GEMM on ranks 2 and 6. |
 | 2026-12-10 | Verify one native stage separately in all three original repetitions. |
 | 2026-12-10 | Compare the two measured backward misses using original native and both replay profile modes. |
 
@@ -52,3 +53,5 @@ systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -B "$D/pro
 systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -IB "$D/evaluate.py" > "$D/production.json"
 systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s "$PY" -IB "$D/verify_rows.py" > "$D/row_check.json"
 ```
+
+**Matched ordinal 5, microbatch 2, ranks 2 and 6.** Native's first EP all-to-all on the parent stream finished after the host submitted all 13/7 grouped GEMM calls. Replay's replacement transfers had finished before the host issued the first GEMM; at first device start, only one launch had entered in either replay. Both native and replay issued the same four-stream fork. On rank 6, 12 of 21 within-group compute pairs overlapped natively and zero in replay. These two concrete positions demonstrate changed queue readiness; they do not identify a removable wait or the price of distributed EP. No empirical delay or simulator fix follows. Exact source, CUPTI correlations and SQLite anchors: `backward-cause/finding.md` in the [colocated evidence archive](phase_m_expert_overlap_20261210_colocated_terminal.tar.gz).

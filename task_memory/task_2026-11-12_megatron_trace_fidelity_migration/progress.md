@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Complete independent colocated eight-rank E2E; record the formal matrix and its separate allocation. |
 | 2026-12-10 | Verify the published elapsed estimates on both the submission and worker environments. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
@@ -11468,3 +11469,5 @@ The actual simulator input path refused the two authentic `on` rank traces befor
 10 — **Completed (CPU):** the registered native/replay policies explained 13,560/13,560 and 9,040/9,040 outside rows on 240 native and 160 replay steps. Both modes and three native repetitions were checked separately. The real full ten-step clock comparison shows no duration change. All 32 operational elapsed estimates now pass the production unit constructor. **In progress:** the original eight-card colocated comparison (new native median 647.813 ms), followed by its own E2E verdict. No formal unit released (0/24). [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
 
 10 — Formal preflight refused the original minutes on Python 3.12 before writing a plan. The fix verifies the original arithmetic exactly in both interpreters, all 32 units, with a one-ULP rejection and six passing regressions. [Test report](test_report_2026-12-10_expert_overlap_formal_estimate.md).
+
+10 — **Verified independently:** the colocated 8×H800 window matched all 48 original input hashes and 80 simulator rank traces. 660.300 vs 647.813 ms, +12.487 ms (+1.93%); all ten ordinals within 10%, largest +4.77%. No simulator changes, no formal repetition inferred. The formal matrix `20261210qovformal4` now exists, 1,945 source hashes checked by both interpreters; eight strict/24 timed spending limits are separately registered. [Colocated results](test_report_2026-12-10_colocated_e2e.md).

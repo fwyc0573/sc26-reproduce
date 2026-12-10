@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify the complete colocated diagnostic and separate formal allocation plan. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
 | 2026-12-10 | Disentangle the two backward compute misses and predeclare the independent full-node comparison. |
@@ -231,3 +232,5 @@ For the original ranks 2 and 6, even giving all unmarked native GPU time to back
 T10-PAIR8 is now running through the ordinary RJob path: `exp-1210-183237-642556`, UID `dcd0b29f-c9d3-42a4-bee5-e2204d93ff38`, phase `Pending` at 2026-12-10T18:33:21+08:00. The verification of one independent repetition is pending; status remains in-progress. [Evidence](../test_report_2026-12-10_colocated_e2e.md).
 
 **In progress.** Expert overlap native/replay source policies now independently explain every outside row on the 240/160 existing profiled steps; 32 case-specific operational estimates are available. Neither resolves the observed backward timing difference. Formal releases 0/24. [test_report_2026-12-10_overlap_sources.md](../test_report_2026-12-10_overlap_sources.md)
+
+The independent full-node comparison passed all ten diagnostic ordinals, prediction 660.300 vs fresh native 647.813 ms (+1.93%), without changing the simulator. Original and partial-remeasurement misses are preserved. The formal matrix exists with 32 estimate-backed units, no formal repetition certified by this diagnostic. Ticket 10 remains **in progress**. [Ten-step evidence](../test_report_2026-12-10_colocated_e2e.md).
