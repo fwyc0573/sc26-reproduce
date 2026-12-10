@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Recorded the three new trace-off windows. |
 | 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Reviewed the two operational layout samples, verified the committed native source, and kept all GPU admissions closed. |
@@ -32,7 +33,7 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | 新作业 exp-1210-091924-196267 已绑定 8 张 H800，等待六窗口终验。 Dense 10/15；8/8 strict。 |
+| 10 overlap | TODO | 新作业 exp-1210-091924-196267 已绑定 8 张 H800，三次 off 已通过，等待三次 NVTX 及终验。 Dense 10/15；8/8 strict。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
@@ -61,7 +62,7 @@
 
 **接下去的路线：**
 
-1. 10：跟踪当前 UID；终态后核对所有原件及两个实际消费入口。
+1. 10：跟踪当前 UID 的三次 NVTX，保留 profile；终态后核对原件及两个实际消费入口。
 2. 10：成功后才能使用真实参考推进诊断；如失败，保留原件、不再提交同类作业。
 3. 09 保持两轮停止，12/MG 和 Phase C 等 09、10 达标。
 
