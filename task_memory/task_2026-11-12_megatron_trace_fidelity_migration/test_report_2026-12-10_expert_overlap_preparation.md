@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Verify replay launch order, trigger ranges and the identities of unassigned GPU activities. |
 | 2026-12-10 | Compare both Expert overlap layouts with the matched native repetition. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Record the independent native milestone review and limit admission to two diagnostics. |
@@ -314,3 +315,7 @@ CPU: `bash /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/two-layout-tim
 | 5 | on_nvtx | optimizer | 4.688 | 4.690 | 0.003 | 0.06% | 10/10 |
 
 Measured trigger pairs: rank 1 on: backward_step → backward_step (50); 50 replay compute offsets, 0 native compute offsets; rank 1 on_nvtx: backward_step → backward_step (50); 50 replay compute offsets, 0 native compute offsets; rank 5 on: dp_allreduce → dp_allreduce (20); 20 replay compute offsets, 0 native compute offsets; rank 5 on_nvtx: dp_allreduce → dp_allreduce (20); 20 replay compute offsets, 0 native compute offsets.
+
+On ranks 1 and 5, the within-run bucket launch order matched native on every measured ordinal in both active modes (40/40 rank-mode steps). The wait was a separate command for every rank-1 event and the trigger itself for every rank-5 event. All 140 replay offsets fell inside their captured parent duration. Rank 5, ordinal 13, had on_nvtx offsets of 112.63 and 148.53 ms within a 148.54 ms parent; unprofiled on recorded 0.68 and 1.41 ms. Do not infer native transport latency or the cause of the long parent. For both profiled replay modes, the complete multiset of outside-command launch-stack and device signatures matched the same native ordinal (rank 1: 790/790; rank 5: 340/340 per mode). This establishes observation identity, not phase ownership. Formal 0/24. [Paired observations](phase_m_expert_overlap_20261210_paired_observations.json); [per-ordinal evidence and commands](phase_m_expert_overlap_20261210_paired_observations_evidence.tar.gz).
+
+Command: `python3 -B two-layout-timing/paired-observations.py`; `systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s python3 -B two-layout-timing/trigger-prefixes.py RANK MODE` with ranks 1/5 and modes on/on_nvtx. Prefix check: Python 3.10.6 on kun-workspace-vgen2, verified trace SHA and pinned parser/engine, four exits 0. **PASS** for the observed order, membership and range checks. All 21 archived sources/outputs were read back and hashed. Formal compute and simulated-step accuracy: **not evaluated**.

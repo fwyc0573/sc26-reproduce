@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Verify replay launch order, trigger ranges and the identities of unassigned GPU activities. |
 | 2026-12-10 | Verified both single-card Expert overlap diagnostic quartets. |
 | 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
 | 2026-12-10 | Verified the second six-window native reference and its production consumers. |
@@ -37,23 +38,23 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | 六窗原生参考、8/8 strict、两份 rep0 四模式诊断均已独立验收；正式 0/24，Dense 10/15。 |
+| 10 overlap | TODO | 六窗原生参考、8/8 strict、两份 rep0 四模式诊断及逐步对照已验收；正式 0/24，Dense 10/15。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
 ## 2. 偏离检测
 
-**结论：** 未偏移，正常推进。**检测窗口：** 从原生参考终验到生产 Q6 读回及两布局提交前预检。**当前前沿：** Ticket 10 两布局诊断；09 与 Dense 均已触及停止条件。
+**结论：** 未偏移，正常推进。**检测窗口：** 六窗口验收到两份单卡的逐步对照。**当前前沿：** Ticket 10；09 和 Dense 已触及停止条件。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
-| D1 工具打磨 | CLEAR | 父命令读取修正已在原件验收，未增加 fixture。 |
-| D2 细节反复重试 | CLEAR | 30 个 Q6 整步耗时复算一致，未重复提交参考。 |
-| D3 支线问题修补 | CLEAR | 两个 rank 的主机最大值覆盖和触发类型直接界定诊断可回答的问题。 |
-| D4 可并行任务停滞 | CLEAR | 两个单卡 SDK 和输入检查并行完成；落位顺序有节点隔离要求。 |
-| D5 超范围镀金 | CLEAR | 仍限两份 rep0；未把相近的主机时间当作覆盖其余 rank。 |
-| D6 分析空转 | CLEAR | 复用已核验的 24 份 off 报告；无需重定价。 |
-| D7 路线违背 | CLEAR | 单卡提交取决于里程碑复核、实时登记和既有设备约束。 |
+| D1 工具打磨 | CLEAR | 只对已完成的执行核对签名、等待命令和启动偏移；未扩展测试框架。 |
+| D2 细节反复重试 | CLEAR | 两个独立作业均一次完成，偏移直接用同一次执行的父命令核实。 |
+| D3 支线问题修补 | CLEAR | 逐步对照限定了 Ticket 10 的计算与调度结论。 |
+| D4 可并行任务停滞 | CLEAR | 两个 rank 的资料独立处理，现有原生 profile 补读与里程碑评审并行。 |
+| D5 超范围镀金 | CLEAR | 无新增四模式 GPU 单元、策略或模拟器接口。 |
+| D6 分析空转 | CLEAR | 已用同一组原件确定两个触发及等待路径；停止重复检查这两组。 |
+| D7 路线违背 | CLEAR | 两个诊断未计入正式矩阵；保留 5%/10% 门槛和 GPU 停止条件。 |
 
 **文档检查：** S1–S6 均未发现新的实质缺陷。**归因：** 无。
 
@@ -65,12 +66,12 @@
 
 **接下去的路线：**
 
-1. 10：用这两个 rank 的同轮原件对比显式命令 GPU 计算、未归类活动和实际 bucket 触发。
-2. 连同实测成本复核下一步；其余 rank 与正式矩阵仍未放行。
+1. 10：用既有三个原生 profile 核对八个 rank 各自的十个测量步，并分别报告实际覆盖、未归类活动及时间来源。
+2. 并行：完成两份单卡里程碑的独立评审和证据核查，再决定下一项科学问题；不追加 GPU。
 3. 09 保持两轮停止；12/MG 和 Phase C 等 09、10 达标。
 
 ## 4. 最值得关注的 3 点
 
-1. 原生六窗口和两个实际入口均已验收；30/30 个 Q6 整步值与独立重建一致。
-2. 两布局分别覆盖 backward 和 dp_allreduce 触发；两者的最大值只在 4/30 步等于全体八个 rank 的最大值。
-3. 正式 replay 为 0/24；尚无设备通信完成或模拟整步误差结论。
+1. 两个 rank 的四项显式计算中位数差均在 5% 内，backward 逐步分别仅有 7/10 和 8/10 落在该范围。
+2. 两种触发和等待关系均得到原件支持；140 个 replay 偏移都在对应父命令内，原生没有该时钟的偏移。
+3. 未归类活动的设备签名可逐步匹配，但没有正式归属策略，也没有八卡整步预测。正式仍为 0/24。

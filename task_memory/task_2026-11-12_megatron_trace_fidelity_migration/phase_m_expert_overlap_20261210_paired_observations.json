@@ -1,0 +1,266 @@
+{
+  "native_uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "ranks": {
+    "1": {
+      "job": "exp-1210-100952-036308",
+      "uid": "4be27567-b78f-4cf7-9c47-8e2ae5e3b9d5",
+      "launch_order": {
+        "on": {
+          "native_control": "off",
+          "equal_order": 10,
+          "different_order": 0,
+          "unobserved_order": 0,
+          "wait_pairs": [
+            {
+              "native_is_trigger": false,
+              "replay_is_trigger": false,
+              "events": 50
+            }
+          ]
+        },
+        "on_nvtx": {
+          "native_control": "nvtx",
+          "equal_order": 10,
+          "different_order": 0,
+          "unobserved_order": 0,
+          "wait_pairs": [
+            {
+              "native_is_trigger": false,
+              "replay_is_trigger": false,
+              "events": 50
+            }
+          ]
+        }
+      },
+      "residual_signatures": {
+        "nvtx": {
+          "matched_events": 790,
+          "native_events": 790,
+          "replay_events": 790,
+          "identical_multiset_steps": 10,
+          "missing_native_stacks": 0,
+          "missing_replay_stacks": 0
+        },
+        "on_nvtx": {
+          "matched_events": 790,
+          "native_events": 790,
+          "replay_events": 790,
+          "identical_multiset_steps": 10,
+          "missing_native_stacks": 0,
+          "missing_replay_stacks": 0
+        }
+      },
+      "unique_native_signatures_first_step": 17,
+      "native_steps_with_same_signature_counts_as_first": 10,
+      "existing_exact_range_selectors": 12,
+      "selectors_covering_multiple_device_signatures": 4,
+      "trigger_prefixes": {
+        "on": {
+          "original": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0/capture/repetition0_rank1_on/samples/rank1.txt",
+            "sha256": "1b01fbcdf9f4e355c004b9d6e9ebe8de84ce77e5ae41e2fb4c7878184bee39fc",
+            "bytes": 1155129
+          },
+          "event_count": 50,
+          "offset_in_inclusive_trigger": 50,
+          "offset_ms_range": [
+            7.51,
+            16.1
+          ],
+          "parent_duration_ms_range": [
+            14.85,
+            16.11
+          ],
+          "largest_offset_event": {
+            "ordinal": 11,
+            "comm_uid": "ddpcomm-792638d89b4e",
+            "trigger_uid": "cmd-7f0e6c0108be",
+            "wait_uid": "cmd-f62f61d5e247",
+            "trigger": "backward_step",
+            "wait": "dp_allreduce",
+            "offset_ms": 16.1,
+            "trigger_duration_ms": 16.11,
+            "within_captured_trigger": true,
+            "tail_ms": 0.01
+          }
+        },
+        "on_nvtx": {
+          "original": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank1_rep0/capture/repetition0_rank1_on_nvtx/samples/rank1.txt",
+            "sha256": "834ccf6ae5f222e52af3b22c23913a52803234e882155790730c5efd57eb7a33",
+            "bytes": 1155040
+          },
+          "event_count": 50,
+          "offset_in_inclusive_trigger": 50,
+          "offset_ms_range": [
+            14.37,
+            38.39
+          ],
+          "parent_duration_ms_range": [
+            33.56,
+            38.4
+          ],
+          "largest_offset_event": {
+            "ordinal": 8,
+            "comm_uid": "ddpcomm-26bb687a5469",
+            "trigger_uid": "cmd-f3cc3f1b3444",
+            "wait_uid": "cmd-0134f8cec26f",
+            "trigger": "backward_step",
+            "wait": "dp_allreduce",
+            "offset_ms": 38.39,
+            "trigger_duration_ms": 38.4,
+            "within_captured_trigger": true,
+            "tail_ms": 0.01
+          }
+        }
+      }
+    },
+    "5": {
+      "job": "exp-1210-101714-903962",
+      "uid": "16e03843-bedf-4acf-88a8-f2ea158a501b",
+      "launch_order": {
+        "on": {
+          "native_control": "off",
+          "equal_order": 10,
+          "different_order": 0,
+          "unobserved_order": 0,
+          "wait_pairs": [
+            {
+              "native_is_trigger": true,
+              "replay_is_trigger": true,
+              "events": 20
+            }
+          ]
+        },
+        "on_nvtx": {
+          "native_control": "nvtx",
+          "equal_order": 10,
+          "different_order": 0,
+          "unobserved_order": 0,
+          "wait_pairs": [
+            {
+              "native_is_trigger": true,
+              "replay_is_trigger": true,
+              "events": 20
+            }
+          ]
+        }
+      },
+      "residual_signatures": {
+        "nvtx": {
+          "matched_events": 340,
+          "native_events": 340,
+          "replay_events": 340,
+          "identical_multiset_steps": 10,
+          "missing_native_stacks": 0,
+          "missing_replay_stacks": 0
+        },
+        "on_nvtx": {
+          "matched_events": 340,
+          "native_events": 340,
+          "replay_events": 340,
+          "identical_multiset_steps": 10,
+          "missing_native_stacks": 0,
+          "missing_replay_stacks": 0
+        }
+      },
+      "unique_native_signatures_first_step": 14,
+      "native_steps_with_same_signature_counts_as_first": 10,
+      "existing_exact_range_selectors": 10,
+      "selectors_covering_multiple_device_signatures": 3,
+      "trigger_prefixes": {
+        "on": {
+          "original": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on/samples/rank5.txt",
+            "sha256": "5d6978a9865afe201e03bcc529fe1c567ca29f6947067fcb180ed6c88ebe1f44",
+            "bytes": 1211725
+          },
+          "event_count": 20,
+          "offset_in_inclusive_trigger": 20,
+          "offset_ms_range": [
+            0.65,
+            1.42
+          ],
+          "parent_duration_ms_range": [
+            1.39,
+            1.43
+          ],
+          "largest_offset_event": {
+            "ordinal": 7,
+            "comm_uid": "ddpcomm-a11739bbc385",
+            "trigger_uid": "cmd-664d8ea9b90c",
+            "wait_uid": "cmd-664d8ea9b90c",
+            "trigger": "dp_allreduce",
+            "wait": "dp_allreduce",
+            "offset_ms": 1.42,
+            "trigger_duration_ms": 1.42,
+            "within_captured_trigger": true,
+            "tail_ms": 0.0
+          }
+        },
+        "on_nvtx": {
+          "original": {
+            "path": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/phase_m_allocation_measurement_expert_replicas_overlap_d10qov3_rank5_rep0/capture/repetition0_rank5_on_nvtx/samples/rank5.txt",
+            "sha256": "bd8a1dc8863c3f15111abcd0f27fb0607a13eaecbb8b36e22780a7ce12793df8",
+            "bytes": 1211766
+          },
+          "event_count": 20,
+          "offset_in_inclusive_trigger": 20,
+          "offset_ms_range": [
+            0.76,
+            148.53
+          ],
+          "parent_duration_ms_range": [
+            1.56,
+            148.54
+          ],
+          "largest_offset_event": {
+            "ordinal": 13,
+            "comm_uid": "ddpcomm-5f8aaea49814",
+            "trigger_uid": "cmd-be708fe735a1",
+            "wait_uid": "cmd-be708fe735a1",
+            "trigger": "dp_allreduce",
+            "wait": "dp_allreduce",
+            "offset_ms": 148.53,
+            "trigger_duration_ms": 148.54,
+            "within_captured_trigger": true,
+            "tail_ms": 0.01
+          }
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "rank1-rep0/launch-order.json": "9ae9e9f6cf027254656163bc2e5af48da1c7e3a422b87deb25351eddf7f40c91",
+    "rank1-rep0/residual-comparison.json": "0dc535f32881f00ab8843633be457eea23558083d29fec7c5067a023c1148a1e",
+    "rank1-rep0/native.residual-observed.json": "4ef16b221f2844065fa686d0e486001a06cea020164e0fcea94fcef74ec8fcfa",
+    "rank1-rep0/nvtx.residual-observed.json": "31d9412afeef767dd2631280812ea1de8f4added38dff9bcf1c930aeda0b625e",
+    "rank1-rep0/on_nvtx.residual-observed.json": "8a721cc62106aa021d4d0c74d7dcddb58b88c6c2499b4620adf60cb4451903d4",
+    "rank5-rep0/launch-order.json": "5f7a71007500bc856c8ba07d272a0ba2d0c2d0b4bb081eec087595cbe0e9c656",
+    "rank5-rep0/residual-comparison.json": "5578930043f9044c2c423759508bd0482dbe7d00b9b5ad55b6984357eb2bf955",
+    "rank5-rep0/native.residual-observed.json": "ce35857cd8bf07c670cccf59b769da5c544c4b4805457934e781fc78ec1e1a0c",
+    "rank5-rep0/nvtx.residual-observed.json": "527d684ba28cbc72b455c2cc8015dc66c357c2084a80ef014798652df3e612bf",
+    "rank5-rep0/on_nvtx.residual-observed.json": "4193894caef09850c48b1d2eae1860e3bf43ae3e02f5b42d0a6da17d0ade1bfb",
+    "two-layout-timing/launch-order.py": "796f3933da208f4fa57eb987120cdb7d94a8ffc55f69d9b41960b7937842e7b8",
+    "two-layout-timing/read-residual.bash": "8f341300170921d935a0d25551fd84931bd910c25fa16a535aa16955c9f027b5",
+    "two-layout-timing/residual-observations.py": "d6ca32b21158b0320e475b7cd47cf766bff68f730a171e74afda3357f5ce3d81",
+    "two-layout-timing/compare-residual.py": "8d85193fde6768877bb042b09b066137abb5fd797344844585ee8eaecd735d77",
+    "two-layout-timing/paired-observations.py": "450e2a51339a4b9397e10f94b9f055c779553c236ea5004eabf2ae71c32e9835",
+    "two-layout-timing/paired-observations.json": "99220c6cac08467bee894dfd9ac7dd6fb4ce2a0c21af3c3335102970b21a6e3f",
+    "two-layout-timing/trigger-prefixes.py": "4880ef8ee3293e25a88646c945f7b64676bf3fd569f17970f45e634d5419fda6",
+    "two-layout-timing/rank1.on.prefixes.json": "da5380b8140401417b1553fdd25fb30022056493007535b5ebffd357524364b1",
+    "two-layout-timing/rank1.on_nvtx.prefixes.json": "17a9c5043ae7904eb55bb0aa08b55d0c8bc78f0db23d015b3aa0bf6d85762660",
+    "two-layout-timing/rank5.on.prefixes.json": "8d8647a1d0e206e2f7b1e346371edba8a62a5a3ca68e41c9daa87d7c9518f21b",
+    "two-layout-timing/rank5.on_nvtx.prefixes.json": "2aaa2659a8da68576b6e37e96b236dc9d55a63451fbf4c294eb1157d2e7f53cf"
+  },
+  "accepted_policy": null,
+  "formal_repetitions": 0,
+  "scope": "Per ordinal multisets of source-profile observations and within-execution bucket order; observations do not assign a residual to a phase or measure device communication completion.",
+  "archive": "phase_m_expert_overlap_20261210_paired_observations_evidence.tar.gz",
+  "archive_sha256": "f01daf5c81f8daae2d9703444d516587d1d5b45f674f3ccb1bc921a73018d604",
+  "commands": [
+    "python3 -B two-layout-timing/paired-observations.py",
+    "systemd-run --user --scope --quiet -p MemoryMax=30G timeout 60s python3 -B two-layout-timing/trigger-prefixes.py RANK MODE"
+  ],
+  "interpretation": "The two rank-5 on_nvtx prefixes 112.63 and 148.53 ms at ordinal 13 belong to the same 148.54 ms replay command. The same ordinal in unprofiled on has 0.68 and 1.41 ms. The elapsed parent is not GPU busy time. No cause of the delay or native launch offset is identified."
+}
