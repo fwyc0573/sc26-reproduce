@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Record the completed formal rep0 decision and the existing MG stop condition. |
 | 2026-12-10 | Close the colocated diagnostic and set the formal rank-zero release, all-rank rep0 and later repetition gates. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
 | 2026-12-10 | Verify historical controls and submit the independent eight-rank comparison. |
@@ -1010,3 +1011,7 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10: source and elapsed prerequisites are ready. Publish a source-stable matrix with the explicit native marker `20261210qovref2`, register the original strict attempts against it, then release only those rank/repetitions with their own successful strict. The independent colocated diagnostic uses its fresh eight native and eight replay ranks; never fill missing formal positions from it. [test_report_2026-12-10_overlap_sources.md](test_report_2026-12-10_overlap_sources.md)
 
 10 — Current route, superseding pending diagnostic entries above: independent colocated E2E complete (+1.93%, 10/10). Use the published formal matrix `20261210qovformal4` and released native `20261210qovref2`. Original rank 0 strict → independent cloud originals plus formal release → remaining seven stricts on isolated workers → all eight formal rep0 quartets and their original readbacks → score compute and full-window E2E against rep0 before admitting later repetitions. Preserve the 5%/10% limits, all failures and attempt 0 only. [Formal inputs and actual admission](test_report_2026-12-10_expert_overlap_formal_estimate.md).
+
+10 — Formal4 rep0 is measured: HOLD on 4/32 compute cells, independent of the passing E2E and structural checks. Do not execute the remaining 16 timed units to average away the misses. Verify any specific proposed mechanism against the recorded native/replay launch and device correlations first; admit a changed workload only through its existing source-bound publication path. The old matrix stays at 8/24. [Formal score and RCA](test_report_2026-12-10_formal4_rep0.md).
+
+12 — The formal Expert overlap rank 6 Stage 1 miss independently prevents MG admission. Keep the source freeze closed under the existing requirement; see [Ticket 12](tickets/12-legacy-gate-and-source-freeze.md).

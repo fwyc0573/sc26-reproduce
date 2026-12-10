@@ -129,5 +129,19 @@
       "retained_result": "/data/ycfeng/tmp/t10-e2e-pAUSqT/pp-pytest.log",
       "passed": 117
     }
-  ]
+  ],
+  "post_review_export": {
+    "path": "/data/ycfeng/tmp/t10-r4-probe-dec10/formal-first/rep0-independent/rank2-on-nvtx.sqlite",
+    "size_bytes": 216100864,
+    "allocated_bytes_removed": 216100864,
+    "local_capture": "/data/ycfeng/tmp/t10-r4-probe-dec10/formal-first/formal4-original-rep0-score/originals/target_qwen_expert_replicas_overlap_timing_20261210qovformal4/rank2/rep0/attempt0/repetition0_rank2_on_nvtx/capture.nsys-rep",
+    "cloud_original": "/mnt/codesign-exp/ycfeng/megatron_trace_fidelity_migration_20261112/target_qwen_expert_replicas_overlap_timing_20261210qovformal4/rank2/rep0/attempt0/repetition0_rank2_on_nvtx/capture.nsys-rep",
+    "sha256_of_original": "4eb5b4463e1c0e84b1da3707a30bd449f1caa535248cf7265199f87c8a28d51a",
+    "results_and_export_command": "phase_m_expert_overlap_20261210_formal4_review.tar.gz",
+    "lsof_matching_rows": 0,
+    "removal_verified": true
+  },
+  "cumulative_allocated_bytes_removed": 13504892928,
+  "retained_four_allocated_bytes": 7159173120,
+  "retained_four_disposition": "Four prior 55-second local digest reads expired (exit 124); no triply matched digests, no deletion."
 }

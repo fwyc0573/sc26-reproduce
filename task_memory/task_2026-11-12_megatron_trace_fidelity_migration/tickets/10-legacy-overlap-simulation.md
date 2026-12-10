@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Record the first full formal timed score and hold the remaining repetitions on four compute misses. |
 | 2026-12-10 | Complete all eight formal strict releases before the first timed repetition. |
 | 2026-12-10 | Verify the complete colocated diagnostic and separate formal allocation plan. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
@@ -237,3 +238,5 @@ T10-PAIR8 is now running through the ordinary RJob path: `exp-1210-183237-642556
 The independent full-node comparison passed all ten diagnostic ordinals, prediction 660.300 vs fresh native 647.813 ms (+1.93%), without changing the simulator. Original and partial-remeasurement misses are preserved. The formal matrix exists with 32 estimate-backed units, no formal repetition certified by this diagnostic. Ticket 10 remains **in progress**. [Ten-step evidence](../test_report_2026-12-10_colocated_e2e.md).
 
 The formal matrix now has all eight state certificates: 120/120 rank-steps passed, with independent readback of all 32 files. The ticket remains **in progress** until the numerical and structural criteria are tested on timed originals. [Per-rank results](../test_report_2026-12-10_formal4_units.md).
+
+**In progress: formal Expert rep0 HOLD.** E2E +8.04% and ten bucket-structure windows passed; four of 32 GPU-active compute comparisons failed on ranks 2 and 6. Both original profile modes and a conservative residual bound retain all four misses. The 48 matched grouped calls demonstrate less queue depth and lost compute overlap at the investigated anchors, but no supported corrective runtime change. This matrix cannot satisfy its all-repetitions criterion. Hold rep1/rep2, retain 8/24 original timed releases and all individual verdicts. [Formal result and RCA](../test_report_2026-12-10_formal4_rep0.md).

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Record the independently reproduced formal rep0 failure and its MG disposition. |
 | 2026-12-10 | Complete independent colocated eight-rank E2E; record the formal matrix and its separate allocation. |
 | 2026-12-10 | Verify the published elapsed estimates on both the submission and worker environments. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
@@ -11481,3 +11482,9 @@ Parallel local disk cleanup, per user request: removed eight original-download m
 10 — All eight original rep0 allocations bound with placement isolation. Ranks 0–3 certified (72 files, 752,283,684 B); rank 0 recovered its same-UID independent read after two matching inventories, without rerunning a GPU. Ranks 4–7 are the remaining measured inputs. A single CPU scorer is gated on eight strict plus eight timed certificates and readbacks. No rep1 or rep2 has been submitted. [Timing-unit report and source receipts](test_report_2026-12-10_formal4_units.md).
 
 10 — **Completed:** all eight original rep0 quartets released, 144 files / 1,511,244,403 bytes. Independent original readbacks matched all eight strict and all eight timed certificates. **In progress:** CPU scorer started on the actual ten-step inputs; native 667.745131068 ms. Timing releases 8/24. [Original-unit and score-readiness results](test_report_2026-12-10_formal4_units.md).
+
+10 — **Formal rep0 numerical result: HOLD.** Full E2E 721.455 vs 667.745 ms (+53.710 ms, +8.043%; 7/10 individual steps within 10%). All ten bucket windows matched and simulated communication was serialized. Compute 28/32: rank 2 total/backward +5.72%/+10.19%, rank 6 +5.75%/+8.15%. Paired original event-off controls, conservative full residual credit and matched kernel/queue evidence ruled out three proposed corrections: event timing, reclassifying outside activities and missing streams. No production fix justified by the measured queue difference; later repetitions held at 8/24. [Scores, bounds, commands and evidence](test_report_2026-12-10_formal4_rep0.md).
+
+10 / 12 — **Completed:** independent raw arithmetic and the AGY milestone review agree on HOLD. The archived profile check accounts for the full rank 2 backward median excess: 8.779301 ms less concurrent coverage minus 5.744983 ms shorter cumulative work = +3.034318 ms. **Blocked:** rank 6 Stage 1 has no D1 allowance; no matching peer-wait proof for rank 2. **Pending:** no fix or new matrix is supported by the current evidence. Rep1/rep2 remain unsubmitted. [Decision, limits and raw reviews](test_report_2026-12-10_formal4_rep0.md).
+
+Parallel cleanup completed: the closed independent review’s regenerable SQLite export freed a further 216,100,864 bytes; cumulative verified reclaimed blocks are 13,504,892,928 bytes (12.58 GiB). Four unverified downloads and all original captures remain. [Cleanup evidence](test_report_2026-12-10_local_cleanup.md).
