@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Verify both actual CPU partitions and the two native pre-replay windows on the new node. |
 | 2026-12-11 | Predeclare two topology-based layouts, the two native reference windows per layout, and all matched and mismatched comparisons. |
 
 **Question.** Does matching the number and arrangement of physical cores available to a logical replay rank and a real distributed training rank reduce the E2E timing error? On the previous single H800, a controlled rank-7 crossover made the same forward 15.910 ms slower on one logical CPU (median of all 80 positions; both assignment orders). That board and its CPU numbers are excluded from the new allocation. The historical native reference has no per-rank CPU affinity evidence. Changing its recorded value or using a fast CPU from the diagnostic would not establish a correction.
@@ -21,3 +22,5 @@ Each of the four independent native references uses the maximum of all eight ran
 **Queue receipt.** December 11, 2026 02:21:21 HKT: the named RJob event was `QueueWaiting`, request 8 H800, remaining 5 H800 in `codesign-default`. No replica or native timing was present. Preserve this unique owner; no worker time runs before scheduling.
 
 **Automatic continuation.** The local personal RJob launcher remains alive for the unique owner. The independent user service `t10-placement-1211-f79bb592-report.service` was confirmed active while queued. It waits for this owner’s verified receipt, runs `e2e/await_receipt.sh`, then `analysis/record.py` to verify and archive the raw-byte receipts, append the result to this report and commit the report and evidence locally. It cannot create an RJob. An invalid topology produces no synthetic score.
+
+**Running on the fresh hardware.** The same owner was assigned to `gpu-h800-0326.host.platform.shaipower.com`. Eight GPU UUIDs in the same rank order under PACK and SPREAD; the 64 logical CPUs form four physical cores per rank in PACK and eight in SPREAD for all eight ranks. At 02:44 HKT, an independent read of the sixteen producer-hashed native `rank*.json` originals reproduced all twenty pre-replay maxima. Pre-PACK 637.400 ms, pre-SPREAD 647.083 ms; no fresh replay timing was used in this check. The post-replay repeats and both complete predictions are still required. See `analysis/native_before.py` and `analysis/native-before.json` in the terminal evidence. The same reporting service also synchronizes the decision into Ticket 10, progress and summary after verifying the terminal report and archive.
