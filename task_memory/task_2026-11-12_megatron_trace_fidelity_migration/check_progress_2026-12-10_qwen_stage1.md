@@ -2,6 +2,7 @@
 
 | Date | Modification History |
 | --- | --- |
+| 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Reviewed the two operational layout samples, verified the committed native source, and kept all GPU admissions closed. |
 | 2026-12-10 | Diagnosed the failed six-window reference and corrected the check of host launch order. |
@@ -31,14 +32,14 @@
 | 07 长 CP2 | BLOCKED | 等 MG 和正式输入。 |
 | 08 长 CP2 预测 | BLOCKED | 等 05b、06、07。 |
 | 09 non-overlap | TODO | Stage 1 两案的 16 项 GPU 中位数在 5% 内；Expert rank 1 backward 仍失败，没有正式整步预测。 |
-| 10 overlap | TODO | Expert 8/8 strict 已通过；两类布局的 CPU 计划已验证。六窗口参考失败，正式 0/24；Dense 10/15。 |
+| 10 overlap | TODO | 新作业 exp-1210-091924-196267 已绑定 8 张 H800，等待六窗口终验。 Dense 10/15；8/8 strict。 |
 | 11 离线模拟器 | PASS | 已验收离线功能。 |
 | 12 MG | BLOCKED | 等 09、10 及已通过的 11。 |
 
 ## 2. 偏离检测
 
 **结论：** 未偏移，正常推进。
-**检测窗口：** 从旧参考失败、两布局评审至新参考准入准备。**当前前沿：** 10 采集；09 已到两轮停止条件。
+**检测窗口：** 从旧参考失败、两布局评审至当前新作业里程碑。**当前前沿：** 10 采集；09 已到两轮停止条件。
 
 | 模式 | 判定 | 依据 |
 | --- | --- | --- |
@@ -60,7 +61,7 @@
 
 **接下去的路线：**
 
-1. 10：独立 marker `20261210qovref2`、attempt 0，通过锁内检查后启动、监控、验收实际六窗和两个生产读取入口。
+1. 10：跟踪当前 UID；终态后核对所有原件及两个实际消费入口。
 2. 10：成功后才能使用真实参考推进诊断；如失败，保留原件、不再提交同类作业。
 3. 09 保持两轮停止，12/MG 和 Phase C 等 09、10 达标。
 

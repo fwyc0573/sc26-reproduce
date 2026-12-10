@@ -1,0 +1,92 @@
+{
+  "name": "exp-1210-091924-196267",
+  "uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+  "node": "gpu-h800-0165.host.platform.shaipower.com",
+  "registered": {
+    "at": "2026-12-10T01:16:20.956735+00:00",
+    "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_target_qwen_expert_replicas_overlap_native_timing_20261210qovref2.json",
+    "approval": "297a1afd53480de7f7620d7affb16bb5a9f2ccac0d669d58fbd233ab9b1f5fb0",
+    "plan": "9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79",
+    "live": {
+      "known_active_task_gpu": 0,
+      "requested_gpu": 8,
+      "aggregate_task_gpu": 8,
+      "excluded_nodes": [],
+      "gpu_limit": null,
+      "blockers": []
+    },
+    "attempts": [
+      0
+    ]
+  },
+  "locked": {
+    "known_active_task_gpu": 0,
+    "requested_gpu": 8,
+    "aggregate_task_gpu": 8,
+    "excluded_nodes": [],
+    "gpu_limit": null,
+    "blockers": []
+  },
+  "worker_h800": [
+    "GPU 0: NVIDIA H800 (UUID: GPU-97feb183-4137-66cb-51a4-60871e45e0d8)",
+    "GPU 1: NVIDIA H800 (UUID: GPU-8a85f041-6060-24c5-9ec0-f6f797b2645d)",
+    "GPU 2: NVIDIA H800 (UUID: GPU-86316979-b53a-9a81-3d24-33414814a6ff)",
+    "GPU 3: NVIDIA H800 (UUID: GPU-70d3da1b-16d9-4ae6-f1dc-c69bd31f92a4)",
+    "GPU 4: NVIDIA H800 (UUID: GPU-ee95623d-e5f4-f1fe-2f2d-f8526ebcc134)",
+    "GPU 5: NVIDIA H800 (UUID: GPU-88741475-1e47-1b42-6e14-a4e868d6fb8b)",
+    "GPU 6: NVIDIA H800 (UUID: GPU-4a2c42b6-f47c-8532-68b9-35cb756df7e6)",
+    "GPU 7: NVIDIA H800 (UUID: GPU-d62297f3-73f5-1d21-a056-4aa8f12f3abb)"
+  ],
+  "first_running": {
+    "at": "2026-12-10T01:20:02.931889+00:00",
+    "name": "exp-1210-091924-196267",
+    "uid": "1ea85bef-f681-41c4-a56b-c581c2b82b3d",
+    "phase": "Running",
+    "creator": "i-fengyicheng",
+    "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+    "resources": {
+      "limits": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      },
+      "requests": {
+        "cpu": "64",
+        "memory": "250Gi",
+        "nvidia.com/gpu": "8"
+      }
+    },
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "group": "codesign",
+    "replicas": [
+      {
+        "name": "exp-1210-091924-196267-cfcd2084",
+        "uid": "3741cca3-8122-4031-939f-c2ba1be5eb60",
+        "node": "gpu-h800-0165.host.platform.shaipower.com",
+        "phase": "Running",
+        "containers": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-10T01:19:53Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://016bd30ec06f5d77c27660b9b418f86d03d933baad36f3f0906c1aedb0980aef",
+            "started": true
+          }
+        ]
+      }
+    ],
+    "storage": {
+      "total": 0,
+      "files": 0,
+      "absent": false
+    }
+  }
+}

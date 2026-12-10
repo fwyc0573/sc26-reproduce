@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Recorded placement of the second native reference and its eight worker GPUs. |
 | 2026-12-10 | Authorized one new six-window Expert reference; stopped downstream repricing. |
 | 2026-12-10 | Reviewed the two operational layout samples, verified the committed native source, and kept all GPU admissions closed. |
 | 2026-12-10 | Diagnosed the failed six-window reference and corrected the check of host launch order. |
@@ -11385,3 +11386,5 @@ Ticket 10 — original `exp-1210-081325-497636` / `d9df570e-4738-4073-bcc2-ad4c7
 Ticket 10 — completed the CPU-only layout selection and source comparison. Rechecked the three historical four-command journals and cloud file sizes; the 54 retained files agree with their receipts. Candidate CLI checks: 8/8; active modes expect 50 and 20 metadata-only records for ranks 1 and 5 respectively. The prospective operational ceilings are 25/40 minutes and 512 MiB each. The authentic spent reservation refuses attempts 0 and 1 under the admission lock. The released Git source keeps the four capture hashes, six commands, and qualified inputs, with only the native launch-order validator changing. The current working directory would instead pin three unrelated changes. No submission, formal price, residual or simulated step. Original receipts and the execution checkout are unchanged. Pending: an explicit new reference decision; both operational units remain unregistered. [Decision](phase_m_expert_overlap_20261210_two_layout_timing_decision.json); [checks and AGY milestone report](phase_m_expert_overlap_20261210_two_layout_timing_checks.tar.gz).
 
 Ticket 10: one additional independent six-window native reference, `20261210qovref2`, on clean revision `3a8daefc884d65349270b6c5bfa8184117bed83b`; canonical plan `9bcebdcda0307ec1b5bb9d7fba0872435eb6e22641a12995c4840b70d5e97f79`. One attempt, 8 H800/codesign, 64 CPUs, 256000 MiB, 55 minutes, 440 GPU-min, 3520 CPU-core-min, 8 GiB. Start all six windows anew. Preserve the failed reference and its unreleased receipt; no further replacement. Success requires 48 rank files, 720 rank-steps (480 measured), 2520 actual-domain bucket events, three profiles, successful original UID and both real consumer prerequisites. No rank 1/5 submission or formal replay inferred. CPU preflight passed. Registration and terminal verification are separate milestones.
+
+`exp-1210-091924-196267` / `1ea85bef-f681-41c4-a56b-c581c2b82b3d`: worker `gpu-h800-0165.host.platform.shaipower.com`, 8 distinct H800s, personal creator, expected NFS and cloud mounts. Locked accounting: 0 active + 8, excluded []; one reservation, attempt 0. [Admission](phase_m_expert_overlap_20261210_native_reference_v2_admission.json).
