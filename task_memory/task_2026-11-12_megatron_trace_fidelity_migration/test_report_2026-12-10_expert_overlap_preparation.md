@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Bound the two sampling layouts to their native trigger and observed rank coverage. |
 | 2026-12-10 | Read all thirty measured trace-off distributed steps with the production Q6 reader. |
 | 2026-12-10 | Matched the two selected ranks to the released native repetition-zero GPU profile. |
 | 2026-12-10 | Verified the second six-window native reference and its production consumers. |
@@ -264,3 +265,7 @@ For native UID `1ea85bef-f681-41c4-a56b-c581c2b82b3d`, the first NVTX profile (`
 Commands on the local CPU: `TMPDIR=/data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep0-cpu systemd-run --user --scope --quiet -p MemoryMax=30G /data/ycfeng/envs/megatron-core020-cu130/bin/python -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep0-cpu/read-profile.py`; `bash /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep0-cpu/read-selected.bash`; `python3 -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/rep0-cpu/attach.py`. The two rank readers use Python 3.12 and a 60-second timeout each. No GPU allocation for this analysis.
 
 Ticket 10 — `analyze_target_dense_q6.native_steps` checked 24 original rank reports from `1ea85bef-f681-41c4-a56b-c581c2b82b3d`, including all rank digests, ordinal membership and work counts. Its 30 maximum-rank step times exactly matched the independent inventory reconstruction. Three off-window medians: [667.7451310679317, 757.9201678745449, 691.4076209068298] ms. [Production Q6 values](phase_m_expert_overlap_20261210_native_reference_v2_q6_steps.json). Commands: `PYTHONPATH=$C/tests/integration/megatron_fidelity /data/ycfeng/tmp/stepmind-env/bin/python -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/q6-steps.py` after both consumer prerequisites accepted. No simulated-step error follows.
+
+The three trace-off windows each contain ten measured steps. In all 30, the five rank-1 bucket launches were triggered by `backward_step`; both rank-5 launches were triggered by `dp_allreduce`. The larger of these two native host times equalled the eight-rank maximum on only 4/30 steps (none in repetition 0); the largest shortfall was 0.395897 ms. This tests sampling coverage; proximity of wall times establishes neither the causal bottleneck nor replay accuracy. Both rank-specific SDK and input/budget checks passed, without registration at the time of preparation. [Per-ordinal original values](phase_m_expert_overlap_20261210_two_layout_native_coverage.json).
+
+CPU command: `python3 -B /data/ycfeng/tmp/d10clk2-readiness/expert-overlap-qov3/native-reference-v2/selected-rank-coverage.py`. For all 24 files, check the release inventory SHA; for each ordinal, require the eight-rank maximum to equal the production Q6 value. Observed 30/30 equality: PASS. Repetition-zero slowest host rank: rank 4 in 10/10 steps. Source: `1ea85bef-f681-41c4-a56b-c581c2b82b3d`.
