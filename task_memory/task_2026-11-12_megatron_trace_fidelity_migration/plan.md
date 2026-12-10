@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Separate the formal end-to-end error into observed components and test the source of the command-service excess. |
 | 2026-12-10 | Record the completed formal rep0 decision and the existing MG stop condition. |
 | 2026-12-10 | Close the colocated diagnostic and set the formal rank-zero release, all-rank rep0 and later repetition gates. |
 | 2026-12-10 | Verify the full Expert overlap source attribution and per-unit operational estimates. |
@@ -1015,3 +1016,5 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10 — Formal4 rep0 is measured: HOLD on 4/32 compute cells, independent of the passing E2E and structural checks. Do not execute the remaining 16 timed units to average away the misses. Verify any specific proposed mechanism against the recorded native/replay launch and device correlations first; admit a changed workload only through its existing source-bound publication path. The old matrix stays at 8/24. [Formal score and RCA](test_report_2026-12-10_formal4_rep0.md).
 
 12 — The formal Expert overlap rank 6 Stage 1 miss independently prevents MG admission. Keep the source freeze closed under the existing requirement; see [Ticket 12](tickets/12-legacy-gate-and-source-freeze.md).
+
+10 — Rep0 component RCA: (native synchronized off walls, original profiled physical intervals) ‖ (simulated elapsed components and service eliminations) ‖ (matched command-service counterfactual and off-mode gradient boundaries) → reconcile both ten-step medians and record the scope of each attribution. Stop when the dominant term and identifiability limits have been tested on the same ten steps. No production parameter change from a diagnostic substitution. **Complete at the input level:** exact ten-step forward substitution and zero-transport check discriminate the dominant term; native trace-off lacks a device breakdown. [Results and limits](test_report_2026-12-10_formal4_e2e_components.md).

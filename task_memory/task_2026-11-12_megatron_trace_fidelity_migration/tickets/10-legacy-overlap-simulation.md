@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Locate the first-repetition wall-time excess in the forward inputs; retain the separate compute hold. |
 | 2026-12-10 | Record the first full formal timed score and hold the remaining repetitions on four compute misses. |
 | 2026-12-10 | Complete all eight formal strict releases before the first timed repetition. |
 | 2026-12-10 | Verify the complete colocated diagnostic and separate formal allocation plan. |
@@ -240,3 +241,5 @@ The independent full-node comparison passed all ten diagnostic ordinals, predict
 The formal matrix now has all eight state certificates: 120/120 rank-steps passed, with independent readback of all 32 files. The ticket remains **in progress** until the numerical and structural criteria are tested on timed originals. [Per-rank results](../test_report_2026-12-10_formal4_units.md).
 
 **In progress: formal Expert rep0 HOLD.** E2E +8.04% and ten bucket-structure windows passed; four of 32 GPU-active compute comparisons failed on ranks 2 and 6. Both original profile modes and a conservative residual bound retain all four misses. The 48 matched grouped calls demonstrate less queue depth and lost compute overlap at the investigated anchors, but no supported corrective runtime change. This matrix cannot satisfy its all-repetitions criterion. Hold rep1/rep2, retain 8/24 original timed releases and all individual verdicts. [Formal result and RCA](../test_report_2026-12-10_formal4_rep0.md).
+
+**In progress; formal Expert rep0 remains HOLD, 8/24.** The +53.710 ms E2E discrepancy is localized at the input level. Replacing only forward elapsed inputs gives 668.770 ms vs 667.745 ms actual; making transport service free gives 718.380 ms. Neither intervention is a formal score or a device-level explanation of trace-off time. The 5% total/backward failures still block admission. [Formal E2E component evidence](../test_report_2026-12-10_formal4_e2e_components.md).

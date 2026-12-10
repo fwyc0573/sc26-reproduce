@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | Reconcile all ten formal step times and test forward timing and transport independently. |
 | 2026-12-10 | Record the independently reproduced formal rep0 failure and its MG disposition. |
 | 2026-12-10 | Complete independent colocated eight-rank E2E; record the formal matrix and its separate allocation. |
 | 2026-12-10 | Verify the published elapsed estimates on both the submission and worker environments. |
@@ -11488,3 +11489,5 @@ Parallel local disk cleanup, per user request: removed eight original-download m
 10 / 12 — **Completed:** independent raw arithmetic and the AGY milestone review agree on HOLD. The archived profile check accounts for the full rank 2 backward median excess: 8.779301 ms less concurrent coverage minus 5.744983 ms shorter cumulative work = +3.034318 ms. **Blocked:** rank 6 Stage 1 has no D1 allowance; no matching peer-wait proof for rank 2. **Pending:** no fix or new matrix is supported by the current evidence. Rep1/rep2 remain unsubmitted. [Decision, limits and raw reviews](test_report_2026-12-10_formal4_rep0.md).
 
 Parallel cleanup completed: the closed independent review’s regenerable SQLite export freed a further 216,100,864 bytes; cumulative verified reclaimed blocks are 13,504,892,928 bytes (12.58 GiB). Four unverified downloads and all original captures remain. [Cleanup evidence](test_report_2026-12-10_local_cleanup.md).
+
+10 — **E2E component RCA complete; formal status unchanged.** The exact replay of the original ten reports gave 721.455 ms vs 667.745 ms native. Zero explicit transport on the intact schedule: 718.380 ms. Substitute only the matched forward timing from the independent colocated diagnostic: 668.770 ms. All ten steps shorten without changing the communication inputs. Three original rank 6 / ordinal 14 / microbatch 0 marker intervals contain +51.04 ms in that single command; even eliminating that whole step could correct at most 6.045 ms of the median. Native profile partitions 80/80 windows exactly but its perturbation prevents a physical decomposition of trace-off time. Verified 289 input/source/witness hashes and maintained the 5% compute gate and 10% E2E gate. AGY reviewed the interpretation of the baseline, transport and lower-bound evidence; the later forward swap was independently checked from original inputs. No GPU submissions, simulator changes or additional timing releases. [Commands, original-versus-diagnostic tables and next discriminating check](test_report_2026-12-10_formal4_e2e_components.md).
