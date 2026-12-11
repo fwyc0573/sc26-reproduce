@@ -3,7 +3,7 @@
 ## Modification History
 
 | Date | Change |
-|---|---|
+| --- | --- |
 | 2026-12-11 | Freeze a single native diagnostic, with uninstrumented controls, after checking the archived trace coverage. |
 
 **Question.** When wall time changes between two real runs, did rank 7 spend that time on the main CPU thread, runnable but waiting for a core, or outside its forward calls? Which device activity actually overlapped those exact intervals? A peer may delay rank 7; timing on one rank cannot by itself identify the originating rank. Historical Formal4 (+8.043468%), all four compute misses, 8/24 timed releases and the subsequent holds remain unchanged.
