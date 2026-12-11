@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record verified terminal native same-step diagnostic and exposure. |
 | 2026-12-11 | Launch a rank-7 native same-occurrence diagnostic after checking all archived controls. |
 | 2026-12-11 | Separate native step drift from observed gradient launch and wait time. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
@@ -11525,3 +11526,6 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Native drift RCA completed.** On the new node all 80 paired PACK rank-steps slowed (+53.640 to +129.469 ms; median +88.093). At the actual E2E median the wall rose 93.712 ms, while the union of observed gradient submission/wait host calls fell 0.035 ms; the time increase is outside those windows, without evidence to separate compute from other waits. Both independent forward-input substitutions on the original graph favor ranks 0/7 over the original and the six others; +5.097% (PACK), +2.167% (SPREAD). The check-progress decision is to close the placement branch; no policy, new formal score, or repeat job. [Reproduction and attribution limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
 
 10 — **In progress:** Three native Nsight profiles and nine off controls cannot recover scheduler residency. Original CPU step/forward boundaries passed 10/80 checks; typed device records survived a cross-step test. The single real eight-rank owner `exp-1211-141158-775728` is queued for four original-workload PACK runs. Freeze E2E drift, same-rank attribution, observer limits, and the no-retry rule before measurements. CC OAuth/VPS did not return a verdict. [Protocol and evidence](test_report_2026-12-11_native_same_step.md).
+
+
+10 — Verified same-step owner `exp-1211-141158-775728` on `gpu-h800-0187.host.platform.shaipower.com`: 71 cloud originals, 23,526,193 bytes. Eight-rank median wall: A1 650.599, P1 693.299, P2 679.469, A2 655.197 ms. P2−P1 -13.830 ms; off A2−A1 +4.599 ms. Matched the prior 93.712 ms magnitude in the observed pair: False; in the off pair: False. Telemetry issues: []. This does not identify the physical cause of the historical 8.043% error. [Scored evidence and limitations](test_report_2026-12-11_native_same_step.md).

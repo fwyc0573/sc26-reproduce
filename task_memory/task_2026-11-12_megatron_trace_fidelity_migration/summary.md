@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record verified terminal native same-step diagnostic and exposure. |
 | 2026-12-11 | Record the independent forward-input result and limits of native wall-time attribution. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
@@ -362,3 +363,6 @@ Ticket 10 original-input sensitivity: changing only ranks 0/7 forward timings gi
 10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
 
 Ticket 10: Independent forward inputs for ranks 0 and 7 reduced the historical graph error from +8.043% to +5.097% (PACK) and +2.167% (SPREAD), both better than the complementary six. Native PACK slowed at all 80 paired rank-steps. At the E2E median, the measured gradient submission/wait union fell 0.035 ms while wall rose 93.712 ms; native-off cannot identify the remaining cause. No production repair was validated. [Evidence and reproduction](test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+
+10 — Verified same-step owner `exp-1211-141158-775728` on `gpu-h800-0187.host.platform.shaipower.com`: 71 cloud originals, 23,526,193 bytes. Eight-rank median wall: A1 650.599, P1 693.299, P2 679.469, A2 655.197 ms. P2−P1 -13.830 ms; off A2−A1 +4.599 ms. Matched the prior 93.712 ms magnitude in the observed pair: False; in the off pair: False. Telemetry issues: []. This does not identify the physical cause of the historical 8.043% error. [Scored evidence and limitations](test_report_2026-12-11_native_same_step.md).
