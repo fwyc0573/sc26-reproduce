@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Launch a rank-7 native same-occurrence diagnostic after checking all archived controls. |
 | 2026-12-11 | Separate native step drift from observed gradient launch and wait time. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
@@ -11522,3 +11523,5 @@ Parallel cleanup completed: the closed independent review’s regenerable SQLite
 10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
 
 10 — **Native drift RCA completed.** On the new node all 80 paired PACK rank-steps slowed (+53.640 to +129.469 ms; median +88.093). At the actual E2E median the wall rose 93.712 ms, while the union of observed gradient submission/wait host calls fell 0.035 ms; the time increase is outside those windows, without evidence to separate compute from other waits. Both independent forward-input substitutions on the original graph favor ranks 0/7 over the original and the six others; +5.097% (PACK), +2.167% (SPREAD). The check-progress decision is to close the placement branch; no policy, new formal score, or repeat job. [Reproduction and attribution limits](test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+10 — **In progress:** Three native Nsight profiles and nine off controls cannot recover scheduler residency. Original CPU step/forward boundaries passed 10/80 checks; typed device records survived a cross-step test. The single real eight-rank owner `exp-1211-141158-775728` is queued for four original-workload PACK runs. Freeze E2E drift, same-rank attribution, observer limits, and the no-retry rule before measurements. CC OAuth/VPS did not return a verdict. [Protocol and evidence](test_report_2026-12-11_native_same_step.md).

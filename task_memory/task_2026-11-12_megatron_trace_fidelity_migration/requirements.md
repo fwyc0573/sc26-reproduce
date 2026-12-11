@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Record the continuing native same-step diagnostic and optional OAuth/VPS milestone review. |
 | 2026-12-11 | Continue comparable physical RCA without interruption. |
 | 2026-12-11 | Accept the current backward-overlap limitation for forward RCA and prioritize rank 7. |
 | 2026-12-10 | Request a physical RCA and evidence-backed repair of the localized forward timing. |
@@ -1320,3 +1321,5 @@ T10-PAIR8 sealed manifest SHA-256: `e874e00714d08c2fa0eb7acae0cad7ed76a205164fe1
 **[Original Request]** `允许当前 反向 GPU 活动重叠不足，优先继续压这 8%，最有价值的是在 rank 7 的连续步上，同步测主线程执行、等调度和设备活动。` Accept the known backward GPU overlap shortfall for this investigation. Keep all four observed backward/total misses, the 8/24 release count and existing gates visible. Investigate the rank-7 forward sequences on the original ten-step eight-rank workload; this decision does not release Formal4 rep1/rep2 or Ticket 12.
 
 **[Original Request]** `确认，类似分析和rca不要中断，继续执行。` Continue comparable analyses through the next discriminating test and, if a controllable cause is demonstrated, a clean original-workload E2E retest.
+
+**[Original Request]** `确认，类似分析和rca不要中断，继续执行。允许调用 cc-review（oauth+vps）`。 Continue the native same-step rank-7 RCA with the real distributed workload. OAuth/VPS CC review is authorized for key decisions, not a formal acceptance gate.
