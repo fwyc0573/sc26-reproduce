@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Close the native diagnostic after independent median, device-overlap and fixed-slot checks. |
 | 2026-12-11 | Record independently verified eight-rank placement outcome. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Start the paired whole-node topology comparison without changing the formal gate. |
@@ -266,3 +267,5 @@ Ticket 10 on-CPU milestone: in the independently held-out rank-7 capture, 38/38 
 **In progress.** Original Formal4 unchanged. A complete ten-step change of only rank 0/7 forward donor inputs lowers the diagnostic prediction from 721.455 to 675.255 ms (+1.125% vs native); the six-rank complement is 692.810 ms (+3.754%). Conditional on fixing rank 7, only changing rank 0 brings both residual slow steps within 10%. Eight-GPU hardware verification is separate; production placement remains unselected. [Measured scope, controls and limitations](../test_report_2026-12-11_forward_residual.md).
 
 10 — **Eight-rank placement outcome (gpu-h800-0326.host.platform.shaipower.com).** Twenty full eight-rank graphs: PACK 758.535, SPREAD 670.635 ms. Native medians in run order (pre-PACK, pre-SPREAD, post-SPREAD, post-PACK): 637.400, 647.083, 639.055, 731.112 ms. 2/4 matched-layout contrasts beat observed repeat drift. The predeclared matching criterion was not met; close this placement-policy branch without promoting a faster cell. Original Formal4 +8.043%, four compute misses, 8/24 releases, rep1/rep2 and Ticket 12 holds remain. [Verified references, per-step values and limits](../test_report_2026-12-11_eight_rank_cpu_placement.md).
+
+10 — **Native rank-7 diagnostic closed; formal HOLD unchanged.** Neither fresh pair reached the historical 93.712 ms variation. Across the two observed runs none of the 28 measurements at the prior 14 slow forward positions exceeded its same-slot fence; neither run had any sustained slow sequence. Eight-rank medians were set by other ranks; kernel run-queue accounting was disabled. No evidence for a production timing correction. [Measured results and decision](../test_report_2026-12-11_native_same_step.md).

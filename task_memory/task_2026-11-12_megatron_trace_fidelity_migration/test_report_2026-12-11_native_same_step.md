@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-11 | Close the native diagnostic after independent median, device-overlap and fixed-slot checks. |
 | 2026-12-11 | Record verified terminal native same-step diagnostic and exposure. |
 | 2026-12-11 | Freeze a single native diagnostic, with uninstrumented controls, after checking the archived trace coverage. |
 
@@ -28,6 +29,23 @@
 
 
 **Verified terminal result.** Verified same-step owner `exp-1211-141158-775728` on `gpu-h800-0187.host.platform.shaipower.com`: 71 cloud originals, 23,526,193 bytes. Eight-rank median wall: A1 650.599, P1 693.299, P2 679.469, A2 655.197 ms. P2−P1 -13.830 ms; off A2−A1 +4.599 ms. Matched the prior 93.712 ms magnitude in the observed pair: False; in the off pair: False. Telemetry issues: []. This does not identify the physical cause of the historical 8.043% error. [Sources, original receipts and all scored occurrences](phase_m_expert_overlap_20261211_native_same_step.tar.gz) (SHA-256 `3126fd81c67d684cc01e03dbe1ec705d249e4083c32da667a878994789ea5311`). Native CPU score: `python3 -B score/score.py launch/originals --out score/results` from the temporary work directory; Python 3.10.6.
+
+**Milestone disposition: the historical slowdown was not reproduced.** The platform's terminal observation was 14:48:34 HKT on December 11 (Succeeded, exit 0, no restarts). The production score still compares 721.455 ms predicted to 667.745131 ms actual (+53.709869 ms, +8.043468%); this experiment changes neither value. It tests a different question: whether the earlier +93.711553 ms native-to-native change recurs on this fixed layout and, if so, what rank 7 was doing. It did not recur. Both probed medians exceed the slower control by more than the 4.599 ms between controls; this design cannot separate observer effects from run order.
+
+A separate CPU read of the 71 hashed originals reconstructed every within-step maximum from the 32 business files and all 960 disjoint device-mask entries (20 steps × 3 windows × 16 masks) from the raw rank-7 activities. The latter used interval unions, intersections and inclusion–exclusion, independently of the scorer sweep; agreement was exact in integer nanoseconds. In the four terms defining P2−P1, the device union changed by −2.760240 ms, including −1.438212 ms in forward and −1.322028 ms outside forward. On the host axis, of the −13.781351 ms in rank-7 wall, −9.250710 ms was main-thread CPU and −4.530641 ms remained unclassified. Both kernels reported scheduler statistics disabled. The maximum rank was 5/4 in P1 and 4/6 in P2; rank 7 did not set a maximum in any of the 40 steps. GPU and CPU intervals overlap; this is not a split of the formal +53.710 ms.
+
+**Do the replay's two original groups of slow forwards appear in the observed native work?** Use the [previously frozen replay positions and 6.47 ms rule](test_report_2026-12-11_rank7_forward_rca.md). This is a secondary descriptive comparison on the native host clock, not an equality between native host wall and replay CUDA-event elapsed. For each native forward, pick the actual middle of the other nine ordinals at the same microbatch in the same process, ordered by host wall. Use that same occurrence for all resource differences in the row. A sequence requires at least three consecutive microbatches above the fence. Values below are signed sums of differences, in ms.
+
+| Native arm | Original ordinal / microbatches | Above fence | Wall | Main-thread CPU | Recorded device union |
+| --- | --- | ---: | ---: | ---: | ---: |
+| P1 | 6 / 0–5 | 0/6 | +0.646 | +0.931 | −0.263 |
+| P1 | 13 / 0–7 | 0/8 | −0.955 | −1.511 | +0.230 |
+| P2 | 6 / 0–5 | 0/6 | −0.387 | −0.421 | +0.275 |
+| P2 | 13 / 0–7 | 0/8 | −5.382 | −5.188 | +0.071 |
+
+Across all positions: one isolated crossing in P1, none in P2; zero sustained sequences in either process. A1/A2 did not collect forward counters. No additional native run, timing adjustment, production fix, or new formal release follows from this negative result. The strongest existing evidence on the [original graph](test_report_2026-12-10_formal4_e2e_components.md) remains its sensitivity to replay forward elapsed inputs; varying transport costs is a separate, much smaller intervention. Reopen a repair only with evidence for a specific controllable cause and verify on the unchanged workload. The formal compute and repetition holds are unchanged.
+
+**Reproduction:** Python 3.10.6, standard library only. From the extracted supplement, with the verified native originals and scored report at `$E=/data/ycfeng/tmp/t10-native-same-step-1211` and `$T` this task directory, run `systemd-run --user --quiet --scope -p MemoryMax=30G timeout 60s python3 -B fixed_slots.py "$E" "$T"`. It checks both timeline hashes against the terminal cloud readback, clips and merges the raw activity intervals, and checks all 160 native forward wall/CPU/union values against the independently scored results. The prior 80 replay slots and fence come from the archived earlier milestone. [Reproduction script, output, progress self-check and disk receipt](phase_m_expert_overlap_20261211_native_fixed_slots.tar.gz), SHA-256 `f7088556271e265a19d3fc6c6b94f6c6a05b0ad05a4b95a7fa6d3135fce04d94`. No additional external reviewer verdict: the AGY quota window is still closed and the authorized CC route returned a provider refusal at design review.
 
 ### Detailed CPU results
 
