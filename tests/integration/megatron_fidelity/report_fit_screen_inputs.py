@@ -22,7 +22,7 @@ def bound_arguments(case, window, readiness, report):
     timing.require(isinstance(child, dict), f'{name}: native_cpu_preparation must be an object')
     timing.require(isinstance(child.get('report'), str) and child['report'].strip(),
                    f'{name}: native_cpu_preparation.report must be a nonempty path string')
-    source = report.get('source_sha256')
+    source = timing.execution_source_hashes(report.get('source_sha256'))
     timing.require(isinstance(source, dict), f'{name}: source_sha256 must be an object')
     # An exclusive publication may have retried its argument producer under a
     # new directory. Follow the aggregate's actual binding in this case's tree.
@@ -56,7 +56,7 @@ def read_shape(name, *, memory_marker=None):
     report = json.loads(readiness.read_bytes())
     window = case.operand_window(FIT_STEPS, memory_marker=memory_marker)
     arguments, checksum = bound_arguments(case, window, readiness, report)
-    source = report.get('source_sha256', {})
+    source = timing.execution_source_hashes(report.get('source_sha256', {}))
     timing.verify_readable((arguments, readiness))
     timing.require(report.get('passed') is True and report.get('execution_completed') is True
                    and report.get('case') == name and report.get('target_source') == str(timing.TARGET)
@@ -105,7 +105,7 @@ def read_shape(name, *, memory_marker=None):
 
 def check_pilot_operands(name, task=None, *, memory_marker=None, recording_marker=None):
     """Check the same local release that strict replay requires, without opening its cloud blocks."""
-    from context_operands import admit, require_release
+    from context_operands import admit, require_owner_release, require_release
     case, _ = fit_case(name)
     window = case.operand_window(FIT_STEPS, memory_marker=memory_marker, recording_marker=recording_marker)
     task = task or timing.TASK
@@ -156,7 +156,7 @@ def check_pilot_operands(name, task=None, *, memory_marker=None, recording_marke
         message = f'{name}: frozen two-step configuration mismatch'
         timing.require(local_config.is_file(), message)
         config_sha = timing.sha256(local_config)
-        pins = native_owner.get('source_sha256')
+        pins = timing.execution_source_hashes(native_owner.get('source_sha256'))
         timing.require(recorded.get('configuration_sha256') == native_owner.get('configuration_sha256') == config_sha
                        and isinstance(pins, dict) and pins.get(config_key) == config_sha, message)
     if window.is_memory_pilot:
@@ -169,7 +169,10 @@ def check_pilot_operands(name, task=None, *, memory_marker=None, recording_marke
     checksums = {k: sha256(data).hexdigest() for k,data in (
         ('native_business', business), ('native_submission', owner_bytes), ('native_verified', verifier_bytes),
         ('qualification', qualification), ('qualification_submission', owner))}
-    require_release(window, released, checksums['qualification'], 'all')
+    if window.context_operands:
+        require_owner_release(window, released, 'all', native_business_sha=digest)
+    else:
+        require_release(window, released, checksums['qualification'], 'all')
     return ({'native_business': recorded, 'native_submission': native_owner, 'native_verified': native_verified,
              'qualification': qualified, 'qualification_submission': released}, checksums)
 

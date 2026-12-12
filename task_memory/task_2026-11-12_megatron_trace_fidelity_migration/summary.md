@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-12 | Record the requested Git checkpoint. |
 | 2026-12-11 | Close the native diagnostic after independent median, device-overlap and fixed-slot checks. |
 | 2026-12-11 | Record verified terminal native same-step diagnostic and exposure. |
 | 2026-12-11 | Record the independent forward-input result and limits of native wall-time attribution. |
@@ -369,3 +370,5 @@ Ticket 10: Independent forward inputs for ranks 0 and 7 reduced the historical g
 10 — Verified same-step owner `exp-1211-141158-775728` on `gpu-h800-0187.host.platform.shaipower.com`: 71 cloud originals, 23,526,193 bytes. Eight-rank median wall: A1 650.599, P1 693.299, P2 679.469, A2 655.197 ms. P2−P1 -13.830 ms; off A2−A1 +4.599 ms. Matched the prior 93.712 ms magnitude in the observed pair: False; in the off pair: False. Telemetry issues: []. This does not identify the physical cause of the historical 8.043% error. [Scored evidence and limitations](test_report_2026-12-11_native_same_step.md).
 
 10 — **Native rank-7 diagnostic closed; formal HOLD unchanged.** Neither fresh pair reached the historical 93.712 ms variation. Across the two observed runs none of the 28 measurements at the prior 14 slow forward positions exceeded its same-slot fence; neither run had any sustained slow sequence. Eight-rank medians were set by other ranks; kernel run-queue accounting was disabled. No evidence for a production timing correction. [Measured results and decision](test_report_2026-12-11_native_same_step.md).
+
+2026-12-12 — Archived Phase M evidence and CP owner release work on trace-fidelity-cp2-consolidation. [CPU results and limitations](test_report_2026-12-12_git_checkpoint.md). Ticket 10 remains in progress with 8/24 released. Ticket 12 remains on hold.

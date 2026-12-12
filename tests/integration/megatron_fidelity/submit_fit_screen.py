@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 from uuid import uuid4
 
-from context_operands import require_release
+from context_operands import require_owner_release, require_release
 from release_target_dense_timing_matrix import verify_release
 from report_fit_screen_inputs import bound_arguments, check_pilot_operands, read_shape
 from run_fit_screen_child import child, slots
@@ -160,7 +160,11 @@ class Workers:
         prior = json.loads(e['native_submission'].read_bytes())
         timing.require(all(timing.sha256(x['path']) == x['sha256'] for x in dependencies.values()),
                        'Released fit dependencies changed')
-        require_release(case, json.loads(e['qualification_submission'].read_bytes()), dependencies['qualification']['sha256'], 'all')
+        owner = json.loads(e['qualification_submission'].read_bytes())
+        if case.context_operands:
+            require_owner_release(case, owner, 'all', native_business_sha=dependencies['native_business']['sha256'])
+        else:
+            require_release(case, owner, dependencies['qualification']['sha256'], 'all')
         paths = timing.task_module_sources([Path(__file__), Path(__file__).with_name('capture_fit_native.py'),
                                             Path(__file__).with_name('target_dense_fake_work.py')], include_memory=True)
         from prepare_target_dense_overlap_timing_cpu import source_manifest

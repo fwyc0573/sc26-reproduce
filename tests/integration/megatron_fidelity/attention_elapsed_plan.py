@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from uuid import uuid4
 
-from context_operands import protocol, seal
+from context_operands import protocol, require_owner_release, seal
 from target_timing_cases import TASK, get_case, training_arguments
 
 PROTOCOL = 'cp-attention-elapsed-v2'
@@ -220,7 +220,7 @@ def launch_groups(raw, path, case, rank, manifest, qualification_sha256, gate, p
 
 def diagnostic_release(case, gate):
     from context_budget_diagnostic import PROTOCOL as DIAGNOSTIC
-    from context_operands import admit, require_release
+    from context_operands import admit
     from context_budget_protocol import measured_window
     from probe_target_model_constructors import check_qualified_attention
     base = get_case(case.name)
@@ -247,7 +247,8 @@ def diagnostic_release(case, gate):
     qualified, native = map(json.loads, (cert, business))
     checksum = sha256(cert).hexdigest()
     manifest, _ = admit(window, native, qualified, sha256(business).hexdigest(), 'all')
-    require_release(window, json.loads(files['qualification_submission'].read_bytes()), checksum, 'all')
+    require_owner_release(window, json.loads(files['qualification_submission'].read_bytes()), 'all',
+                          native_business_sha=sha256(business).hexdigest())
     check_qualified_attention(window, native, qualified)
     require(checksum == release.get('qualification_sha256') and seal(manifest) == release.get('manifest'),
             'Diagnostic operands differ from released qualification')

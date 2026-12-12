@@ -22,7 +22,7 @@ from analyze_nsys_launches import analyze, step_ordinal
 from context_budget_analysis import CausalPairInvocation, interval_clock, lane_verdict, require, role_at
 from context_budget_diagnostic import PROTOCOL, causal_pair, budget_source_paths
 from context_budget_protocol import budget_windows, measured_window, timing_protocol
-from context_operands import protocol, require_release, seal
+from context_operands import protocol, require_owner_release, seal
 from target_dense_timing_matrix import TARGET, PYTHON, sha256 as digest
 
 FORMAT = 'qualified-cp-role-medians-v5'
@@ -82,10 +82,14 @@ def replay_identity(report, case, *, report_only=False):
         files = case.evidence(); cert = files['qualification']; owner = files['qualification_submission']
         require(cert.is_file() and owner.is_file(), 'missing released operand qualification')
         raw = cert.read_bytes(); qualified = json.loads(raw)
+        native_sha = digest(case.evidence()['native_business'])
         require(sha256(raw).hexdigest() == d['qualification_sha256'] and qualified.get('case') == case.name
-                and qualified.get('passed') and qualified.get('execution_completed') and qualified.get('pilot_steps') == case.pilot_steps
+                and qualified.get('passed') is True and qualified.get('execution_completed') is True
+                and qualified.get('pilot_steps') == case.pilot_steps
+                and qualified.get('native_business_sha256') == qualified['context_manifest'].get('native_business_sha256') == native_sha
                 and seal(qualified['context_manifest']) == d['manifest'], 'changed operand qualification or manifest')
-        require_release(case, json.loads(owner.read_bytes()), d['qualification_sha256'], report['rank'])
+        require_owner_release(case, json.loads(owner.read_bytes()), report['rank'],
+                              native_business_sha=native_sha)
     return d
 
 

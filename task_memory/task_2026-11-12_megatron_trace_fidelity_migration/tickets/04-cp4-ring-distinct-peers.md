@@ -5,6 +5,7 @@
 | Date | Change |
 | --- | --- |
 | 2026-12-07 | Placed CP4 after the Phase M gate and long CP2 prediction; preserved its distinct-peer acceptance criteria. |
+| 2026-12-08 | Added CP4-specific post-MG readiness, source, operand and staged-admission gates; 08 remains the comparative-conclusion blocker. |
 
 
 **What to build:** the same dense case at four context-parallel ranks, world eight, which is the first
@@ -25,8 +26,10 @@ allocation on identical captured transport, and hold out at least one shape or r
 choosing. Keep the uniform model if it holds the thresholds and predicts where communication is
 exposed; qualified replay compute must not be replaced by a derived work estimate either way.
 
-**Blocked by:** 08, the long-sequence two-rank numerical outcome and its disposition. Not by 03,
-which is now the short-context record and does not release this ticket.
+**Blocked by:** 08 for the long-sequence comparative and numerical conclusion. Before any formal
+CP4 acquisition, this ticket also requires the MG source freeze, CP4-specific source-bound
+readiness and operand qualification, and the matching 05c staged admission. Not by 03, which
+is now the short-context record and does not release this ticket.
 
 **Status:** blocked
 

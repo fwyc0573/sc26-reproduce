@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 from attention_elapsed_plan import read_plan, require
-from context_operands import admit, protocol, require_release
+from context_operands import admit, protocol, require_owner_release
 from report_attention_landmarks import decoded, read_business, read_sidecar
 from target_timing_cases import CP2_OPERANDS, get_case
 
@@ -98,7 +98,7 @@ def _report_recording(case):
               if Path(p).parts[-2:] == case.configuration.parts[-2:]]
     require(len(pinned) == 1 and pinned[0][1] == sha256(case.configuration),
             f'{case.name}: recorded configuration does not match the registered case')
-    require_release(case, owner, digest(cert_bytes).hexdigest(), 'all')
+    require_owner_release(case, owner, 'all', native_business_sha=digest(native_bytes).hexdigest())
     admit(replace(case, configuration=pinned[0][0]), business, qualified, digest(native_bytes).hexdigest(), 'all')
     for rank in range(case.world):
         for step in business['ranks'][rank]['steps']:

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-12 | Record the requested Git checkpoint. |
 | 2026-12-11 | Freeze the real rank-7 same-step diagnostic and controls. |
 | 2026-12-11 | Locate the joint rank 0/7 forward sensitivity on the original full graph. |
 | 2026-12-11 | Test a topology-based placement policy on the complete original eight-rank workload. |
@@ -1042,3 +1043,5 @@ Ticket 10, T10-R24 (supersedes rank-four-only probe): bind both original ranks �
 10 — With the hardware run active, close the historical forward sensitivity using all ten steps and both complementary input groups. Stop further historical rank substitutions here. Consume the predeclared native/replay placement comparison for the independent verification. [Measured scope, controls and limitations](test_report_2026-12-11_forward_residual.md).
 
 10 — Inspect archived real scheduler coverage → validate the original native boundary on CPU → one A1/P1/P2/A2 distributed native diagnostic → verify all eight walls and rank-7 host/device coverage → assess exposure and observer drift before attributing time. [Frozen metric and protocol](test_report_2026-12-11_native_same_step.md).
+
+2026-12-12 publication — Review delivery history and worktrees → check CPU tests and staged evidence → commit progress → fast-forward origin/trace-fidelity-cp2-consolidation and compare remote and local object IDs. Preserve existing formal decisions.

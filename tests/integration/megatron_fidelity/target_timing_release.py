@@ -197,7 +197,7 @@ class MatrixRelease:
         """Return operand/readiness identity without opening native timing evidence."""
         if not self.case.context_operands:
             return None
-        from context_operands import admit, rank_binding, require_release
+        from context_operands import admit, rank_binding, require_owner_release
         files = self.case.evidence(timing.TASK)
         hashes = self.plan['source_sha256']
 
@@ -211,7 +211,8 @@ class MatrixRelease:
         native_operands = frozen('native_business')
         qualified_operands = frozen('qualification')
         qualification_sha256 = hashes[str(files['qualification'])]
-        require_release(self.case, frozen('qualification_submission'), qualification_sha256, rank)
+        require_owner_release(self.case, frozen('qualification_submission'), rank,
+                              native_business_sha=hashes[str(files['native_business'])])
         admit(self.case, native_operands, qualified_operands,
               hashes[str(files['native_business'])], rank, hashes)
 

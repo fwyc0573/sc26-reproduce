@@ -71,7 +71,7 @@ def check_device(case, rank, memory, devices):
 
 
 def check_strict_replay(case, rank, artifact, audit, read, hashes):
-    from context_operands import require_release
+    from context_operands import require_owner_release, require_release
     from probe_target_model_constructors import check_recorded_attention, check_qualified_attention
     from target_dense_fake_work import compare_work, comparison_fields
     from target_timing_cases import check_operand_identity
@@ -94,7 +94,11 @@ def check_strict_replay(case, rank, artifact, audit, read, hashes):
                    'Foreign or incomplete strict pilot qualification')
     owner = evidence['qualification_submission']
     timing.require(owner.is_file(), 'Missing qualification release owner')
-    require_release(case, read(owner), qualification_sha, rank)
+    if case.context_operands:
+        require_owner_release(case, read(owner), rank,
+                              native_business_sha=hashes[str(evidence['native_business'])])
+    else:
+        require_release(case, read(owner), qualification_sha, rank)
     source, = (row for row in native['ranks'] if row['rank'] == rank)
     path = Path(source['report'])
     path.resolve().relative_to(case.native_directory())
@@ -228,11 +232,15 @@ def validate_child(case, row, code, devices):
             path = Path(source['report'])
             path.resolve().relative_to(case.native_directory())
             reference = read(path)
-            from context_operands import require_release
+            from context_operands import require_owner_release, require_release
             qualification = read(evidence['qualification'])
             qualification_sha = result['sources'][str(evidence['qualification'])]
             owner = read(evidence['qualification_submission'])
-            require_release(case, owner, qualification_sha, rank)
+            if case.context_operands:
+                require_owner_release(case, owner, rank,
+                                      native_business_sha=result['sources'][str(evidence['native_business'])])
+            else:
+                require_release(case, owner, qualification_sha, rank)
             from memory_pilot import check_native_release, check_operand_identity
             check_operand_identity(case, qualification)
             recorder = read(evidence['native_submission'])

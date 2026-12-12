@@ -195,11 +195,11 @@ def qualified_inventory(case, rank, step, sample, expected_digest):
 
 def workload(plan,case,rank, *, samples=None, inventory=None):
     """Validate the released inventory offline; producers and receipt readers also reopen the rank audit."""
-    from context_operands import require_release
+    from context_operands import require_owner_release
     from target_dense_timing_matrix import check_frozen_native_inputs
     validate_window(plan, case)
     q = load(plan['qualification']); b = load(plan['native_operands']); owner = load(plan['qualification_release'])
-    require_release(case, owner, plan['qualification']['sha256'], rank)
+    require_owner_release(case, owner, rank, native_business_sha=plan['native_operands']['sha256'])
     native = load(plan['native_release']); verified = load(plan['native_verified'])
     check_operand_identity(case, q, b, native)
     business = plan['native_operands']['sha256']

@@ -13,7 +13,7 @@ from attention_elapsed_plan import PROTOCOL, read_plan, require, observer_rules,
 from attention_elapsed_plan import rules as rules  # Historical short-case reader interface.
 from context_attention_landmarks import AttentionLandmarks, source_policies
 from context_budget_protocol import measured_window
-from context_operands import protocol, require_release, seal
+from context_operands import protocol, require_owner_release, seal
 from target_timing_cases import get_case
 
 
@@ -66,11 +66,14 @@ def read_business(path, plan, digest, slot):
         and cert['passed']
         and cert['execution_completed']
         and cert['case'] == case.name
-        and cert['pilot_steps'] == case.pilot_steps,
+        and cert['pilot_steps'] == case.pilot_steps
+        and cert.get('native_business_sha256') == manifest.get('native_business_sha256')
+        == sha256(files['native_business'].read_bytes()).hexdigest(),
         'wrong qualified operands',
     )
-    require_release(
-        case, json.loads(files['qualification_submission'].read_bytes()), plan['qualification_sha256'], rank
+    require_owner_release(
+        case, json.loads(files['qualification_submission'].read_bytes()), rank,
+        native_business_sha=cert['native_business_sha256']
     )
     from target_dense_timing_matrix import PYTHON, TARGET, trace_parser
 

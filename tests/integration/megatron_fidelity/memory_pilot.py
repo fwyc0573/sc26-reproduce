@@ -39,7 +39,7 @@ def check_native_release(case, evidence, business, owner, verified, qualificatio
             'Wrong native producer release')
     if qualification_owner is not None:
         require(qualification_owner['marker'] == case.operand_marker and
-                qualification_owner['qualification_report'] == str(evidence['qualification']) and
+                (case.context_operands or qualification_owner['qualification_report'] == str(evidence['qualification'])) and
                 qualification_owner['qualification_submission'] == str(evidence['qualification_submission']) and all(
             qualification_owner[key] == str(evidence[key]) and
             qualification_owner['source_sha256'].get(str(evidence[key])) == sha256(evidence[key])

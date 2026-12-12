@@ -336,14 +336,17 @@ def run_replay(options, case, native, memory_pilot):
             from target_timing_cases import check_operand_identity
             check_operand_identity(case, qualified, business)
         if case.context_operands:
-            from context_operands import admit, require_release
+            from context_operands import admit
             admit(case, business, qualified, business_sha, options.rank)
         if case.context_operands or case.pilot_steps is not None:
-            from context_operands import require_release
+            from context_operands import require_owner_release, require_release
             owner_file = case.evidence()['qualification_submission']
             owner = (load(screen_plan['qualification_release']) if screen_path else
                      json.loads(read(owner_file)) if owner_file.is_file() else {})
-            require_release(case, owner, qualification_sha, options.rank)
+            if case.context_operands:
+                require_owner_release(case, owner, options.rank, native_business_sha=business_sha)
+            else:
+                require_release(case, owner, qualification_sha, options.rank)
         if any(row.get('pilot_steps') != case.pilot_steps for row in (qualified, business)):
             raise ValueError('Operand qualification or business belongs to a different pilot window')
         if not (qualified["passed"] and qualified["execution_completed"]

@@ -18,7 +18,7 @@ from statistics import median
 from late_peer_plan import PURPOSE, witness_environment
 from context_budget import digest, forward_execution
 from context_budget_protocol import budget_windows, timing_protocol
-from context_operands import protocol, rank_binding, require_release, seal, source_paths
+from context_operands import protocol, rank_binding, require_owner_release, seal, source_paths
 from src.core.context_attention import AttentionGraph, ForwardLanes, cell_key, p2p_attention, readiness_roles
 from target_dense_timing_matrix import PYTHON, TARGET
 from target_timing_cases import ACCEPTANCE_CONTRACTS, ROOT, get_case, training_arguments
@@ -35,6 +35,22 @@ EMPIRICAL_FORMAT = 'empirical-cp-readiness-v1'
 EMPIRICAL_INPUT = 'empirical-action-observations-v1'
 EMPIRICAL_LOCAL_RAW = 'empirical-local-cpu-observations-v1'
 EMPIRICAL_TRANSPORT_RAW = 'empirical-transport-cpu-observations-v1'
+EMPIRICAL_LOCAL_H800_RAW = 'empirical-local-h800-observations-v1'
+EMPIRICAL_TRANSPORT_H800_RAW = 'empirical-transport-h800-observations-v1'
+EMPIRICAL_RAW_FORMATS = {
+    'cpu-contract': {
+        'local': EMPIRICAL_LOCAL_RAW,
+        'transport': EMPIRICAL_TRANSPORT_RAW,
+        'transport_primitive': 'cpu-byte-copy',
+        'transport_owner_format': 'cpu-transport-owner-v1',
+    },
+    'H800_SXM': {
+        'local': EMPIRICAL_LOCAL_H800_RAW,
+        'transport': EMPIRICAL_TRANSPORT_H800_RAW,
+        'transport_primitive': 'batch_isend_irecv',
+        'transport_owner_format': 'h800-transport-owner-v1',
+    },
+}
 EMPIRICAL_BASIS = 'separate measured work and host issue intervals; assumed graph composition'
 EMPIRICAL_ASSUMPTIONS = {
     'status': 'ASSUMED',
@@ -97,8 +113,8 @@ def released(case, qualification):
     qsha, q = raw_json(files['qualification'])
     need(qsha == qualification, 'foreign operand qualification')
     owner_sha, owner = raw_json(files['qualification_submission'])
-    require_release(case, owner, qsha, 'all')
     nsha, n = raw_json(files['native_business'])
+    require_owner_release(case, owner, 'all', native_business_sha=nsha)
     m = q['context_manifest']
     need(
         nsha == q['native_business_sha256'] == m['native_business_sha256']
@@ -789,7 +805,10 @@ def _instrument(value):
 
 
 def _local_from_raw(case, raw, method, method_sha, source):
-    need(raw.get('format') == EMPIRICAL_LOCAL_RAW, 'wrong empirical local observation format')
+    domain = method.get('domain')
+    need(domain in EMPIRICAL_RAW_FORMATS, 'unknown empirical observation domain')
+    need(raw.get('format') == EMPIRICAL_RAW_FORMATS[domain]['local'],
+         'wrong empirical local observation format for ' + domain)
     required = {'format', 'owner', 'identity', 'domain', 'environment', 'clocks', 'run', 'repetition',
                 'rank', 'strict_sha256', 'input_sha256', 'instrument', 'method_sha256', 'steps'}
     need(set(raw) == required, 'unknown or missing empirical local source fields')
@@ -803,8 +822,8 @@ def _local_from_raw(case, raw, method, method_sha, source):
     need(raw['identity'] == method['identity'] and raw['domain'] == method['domain']
          and raw['environment'] == method['environment'] and raw['clocks'] == method['clocks'],
          'wrong empirical local identity, environment or clock domains')
-    need(raw['domain'] == 'cpu-contract' and raw['clocks'] == EMPIRICAL_CLOCKS['cpu-contract'],
-         'CPU observation clocks must remain separate')
+    need(raw['domain'] == domain and raw['clocks'] == EMPIRICAL_CLOCKS[domain],
+         'empirical observation clocks do not match the declared domain')
     need(integer(raw['rank']) and raw['rank'] in range(case.world)
          and integer(raw['repetition']) and raw['repetition'] in range(timing_protocol()['repetitions'])
          and isinstance(raw['run'], str) and raw['run'], 'invalid empirical local owner coordinates')
@@ -833,19 +852,24 @@ def _local_from_raw(case, raw, method, method_sha, source):
 
 
 def _transport_from_raw(case, raw, method, method_sha, source):
-    need(raw.get('format') == EMPIRICAL_TRANSPORT_RAW, 'wrong empirical transport acquisition format')
+    domain = method.get('domain')
+    need(domain in EMPIRICAL_RAW_FORMATS, 'unknown empirical observation domain')
+    transport = EMPIRICAL_RAW_FORMATS[domain]
+    need(raw.get('format') == transport['transport'],
+         'wrong empirical transport acquisition format for ' + domain)
     required = {'format', 'case', 'identity', 'domain', 'environment', 'clocks', 'run', 'method_sha256',
                 'instrument', 'owner', 'accounting', 'operand_use', 'complete', 'trials'}
     need(set(raw) == required, 'unknown or missing empirical transport acquisition fields')
-    expected_owner = dict(format='cpu-transport-owner-v1', case=case.name, run=raw['run'],
+    primitive = transport['transport_primitive']
+    expected_owner = dict(format=transport['transport_owner_format'], case=case.name, run=raw['run'],
                           method_sha256=method_sha, rank_inventory=list(range(case.world)),
-                          primitive='cpu-byte-copy', accounting=DIRECTED)
+                          primitive=primitive, accounting=DIRECTED)
     need(raw['owner'] == expected_owner and raw['method_sha256'] == method_sha,
          'wrong empirical transport acquisition owner or method')
     need(raw['case'] == case.name and raw['identity'] == method['identity']
-         and raw['domain'] == method['domain'] == 'cpu-contract'
+         and raw['domain'] == method['domain'] == domain
          and raw['environment'] == method['environment'] and raw['clocks'] == method['clocks']
-         and raw['clocks'] == EMPIRICAL_CLOCKS['cpu-contract'],
+         and raw['clocks'] == EMPIRICAL_CLOCKS[domain],
          'wrong empirical transport identity, environment or clock domains')
     need(raw['accounting'] == DIRECTED and raw['operand_use'] == 'not-consumed-independent-transport',
          'grouped or operand-derived transport cannot price directed service')
@@ -888,8 +912,8 @@ def _transport_from_raw(case, raw, method, method_sha, source):
         wait = pair(row['host_wait_ns'], 'transport host wait')
         need(service[0] < service[1] and issue[0] < issue[1] <= service[0] < service[1] <= wait[0] < wait[1],
              'duplicate or unordered transport wait charge')
-        need(row['completed'] is True and row['instrument_primitive'] == 'cpu-byte-copy',
-             'unqualified CPU transport action')
+        need(row['completed'] is True and row['instrument_primitive'] == primitive,
+             'unqualified ' + domain + ' transport action')
         seen.add(slot)
         trials.append({field: row[field] for field in trial_fields})
     need(len(seen) == len(expected_keys) * len(reps) * len(steps) * len(strata),
@@ -906,7 +930,7 @@ def _transport_from_raw(case, raw, method, method_sha, source):
 def export_empirical_local(case, raw_path, method_path, output_path):
     method_sha, method = raw_json(method_path)
     source = _source_ref(raw_path)
-    raw = _read_source(source, EMPIRICAL_LOCAL_RAW)
+    raw = _read_source(source, EMPIRICAL_RAW_FORMATS[method['domain']]['local'])
     result = _local_from_raw(case, raw, method, method_sha, source)
     with Path(output_path).open('x') as stream:
         json.dump(result, stream, separators=(',', ':'), allow_nan=False)
@@ -916,7 +940,7 @@ def export_empirical_local(case, raw_path, method_path, output_path):
 def export_empirical_transport(case, raw_path, method_path, output_path):
     method_sha, method = raw_json(method_path)
     source = _source_ref(raw_path)
-    raw = _read_source(source, EMPIRICAL_TRANSPORT_RAW)
+    raw = _read_source(source, EMPIRICAL_RAW_FORMATS[method['domain']]['transport'])
     result = _transport_from_raw(case, raw, method, method_sha, source)
     with Path(output_path).open('x') as stream:
         json.dump(result, stream, separators=(',', ':'), allow_nan=False)
@@ -925,8 +949,10 @@ def export_empirical_transport(case, raw_path, method_path, output_path):
 
 def _verify_empirical_export(case, row, method, method_sha, purpose):
     source = row.get('source')
-    expected_format = (EMPIRICAL_LOCAL_RAW if purpose == 'empirical-local-replay'
-                       else EMPIRICAL_TRANSPORT_RAW)
+    domain = method.get('domain')
+    need(domain in EMPIRICAL_RAW_FORMATS, 'unknown empirical observation domain')
+    expected_format = (EMPIRICAL_RAW_FORMATS[domain]['local'] if purpose == 'empirical-local-replay'
+                       else EMPIRICAL_RAW_FORMATS[domain]['transport'])
     raw = _read_source(source, expected_format)
     if purpose == 'empirical-local-replay':
         reproduced = _local_from_raw(case, raw, method, method_sha, source)

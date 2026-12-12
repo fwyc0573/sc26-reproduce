@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-12 | Record the requested Git checkpoint. |
 | 2026-12-11 | Record the continuing native same-step diagnostic and optional OAuth/VPS milestone review. |
 | 2026-12-11 | Continue comparable physical RCA without interruption. |
 | 2026-12-11 | Accept the current backward-overlap limitation for forward RCA and prioritize rank 7. |
@@ -1323,3 +1324,5 @@ T10-PAIR8 sealed manifest SHA-256: `e874e00714d08c2fa0eb7acae0cad7ed76a205164fe1
 **[Original Request]** `确认，类似分析和rca不要中断，继续执行。` Continue comparable analyses through the next discriminating test and, if a controllable cause is demonstrated, a clean original-workload E2E retest.
 
 **[Original Request]** `确认，类似分析和rca不要中断，继续执行。允许调用 cc-review（oauth+vps）`。 Continue the native same-step rank-7 RCA with the real distributed workload. OAuth/VPS CC review is authorized for key decisions, not a formal acceptance gate.
+
+**[Original Request]** 回顾已有任务，将已有进度进行commit提交，并push到remote repo

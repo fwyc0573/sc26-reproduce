@@ -683,9 +683,11 @@ def empirical_contract(tmp_path_factory, request):
                                     attention_setting=setting, steps=[dict(reductions=1) for _ in native_values]))
     write(files['native_business'], native)
     manifest = dict(case=case.name, pilot_steps=None, native_business_sha256=cr.digest(files['native_business']),
+                    protocol=case.context_operands,
                     sources={str(p): cr.digest(p) for p, kind in cr.source_paths(
                         case, cr.TARGET, Path(cr.PYTHON).parents[1] / 'lib/python3.12/site-packages').items() if kind == 'gating'},
-                    ranks=[dict(rank=r, audit_sha256=native['ranks'][r]['report_sha256'],
+                    ranks=[dict(rank=r, group=list(case.stage_ranks(r // case.cp)),
+                                audit_sha256=native['ranks'][r]['report_sha256'],
                                 steps=[cr.seal([r, i, v]) for i, v in enumerate(states[r])]) for r in range(case.world)])
     reductions = []
     for ordinal in range(case.steps):
@@ -698,13 +700,25 @@ def empirical_contract(tmp_path_factory, request):
                                    original_inputs_exact=inputs == [states[r][ordinal] for r in members],
                                    completed_outputs_exact=observed == reconstructed))
     qualified = dict(case=case.name, pilot_steps=None, passed=True, execution_completed=True,
+                     scope='Synthetic CPU scalar qualification only; no formal timing or RJob evidence',
+                     native_directory=str(case.native_directory()), ranks=case.world, steps=case.steps,
+                     total_rank_steps=case.world * case.steps, source_sha256={__file__: cr.digest(__file__)},
                      cpu_contract_fixture=True, native_business_sha256=cr.digest(files['native_business']),
                      context_manifest=manifest, reductions=reductions, attention_settings=[setting] * case.world,
                      initial_states=[dict(rank=r, model_optimizer_rng_scheduler_exact=True) for r in range(case.world)])
     write(files['qualification'], qualified)
     qsha = cr.digest(files['qualification'])
+    # Synthetic release evidence describes this CPU fixture, never a real platform owner.
+    sources = manifest['sources'] | qualified['source_sha256'] | {
+        str(files['native_business']): cr.digest(files['native_business'])}
     write(files['qualification_submission'], dict(case=case.name, pilot_steps=None, freeze_released=True,
-        owner_exit_code=0, terminal=dict(phase='Succeeded'), qualification_sha256=qsha))
+        owner_exit_code=0, terminal=dict(phase='Succeeded'), qualification_sha256=qsha,
+        qualification_report=str(files['qualification']), native_directory=str(case.native_directory()),
+        native_business=str(files['native_business']), native_business_sha256=cr.digest(files['native_business']),
+        name='empirical-cpu-fixture', source_sha256=sources,
+        source_hashes_unchanged=all(cr.digest(path) == checksum for path, checksum in sources.items()),
+        source_release_evidence=dict(name='empirical-cpu-fixture', live_phase='Succeeded', owner_exit_code=0,
+                                    source_count=len(sources), source_mount_verified=True, image_verified=True)))
     identity, _, _, roots = cr.released(case, qsha)
     identity = cr.empirical_identity(identity)
     environment = dict(device='cpu-contract', topology='CPU byte-copy, four logical PP stage pairs', torch='CPU fixture',

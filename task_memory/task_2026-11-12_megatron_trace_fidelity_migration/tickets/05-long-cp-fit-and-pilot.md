@@ -6,6 +6,7 @@
 | --- | --- |
 | 2026-12-07 | Converted parent05 to a historical index; separate05a/05b/05c own active criteria without duplicate checklists. |
 | 2026-12-07 | Split the active work into 05a fit/readiness and CPU admission, 05b one bounded H800 transport measurement, and 05c static staged budget admission; 05b is a direct dependency of Ticket08 only. |
+| 2026-12-08 | Clarified that this superseded parent index creates no active `05 -> 06/07` edge; active blockers belong to 05a/05b/05c. |
 | 2026-12-06 | Repaired the relocated-checkout `TRACE_PARSER` fixture and passed the focused CPU source/approval/budget checks; this does not add H800 transport, runtime/storage or spending evidence. |
 | 2026-12-06 | Recorded the read-only remote native-input visibility audit and confirmed that retained `op1128a` pilot stores do not provide current formal inputs or Criterion6 evidence. |
 | 2026-12-06 | Recorded current-source Criterion6 plan parity and guarded cleanup of three validation outputs; the transport/runtime/storage evidence gap and Criterion9 TODO remain open. |
@@ -55,7 +56,8 @@ Those files own the active criteria and blockers. The unchecked boxes below reco
 nine-criterion contract and must not create a second active checklist. Criteria1/2/3/4/5/7/8
 map to05a; criterion9 prospective admission maps to05c; criterion6 and criterion9 measured
 outcome map to05b. The previous7/9 count is scoped historical evidence, not a current-source
-hardware completion claim.
+hardware completion claim. The parent ticket does not create an active `05 -> 06/07` dependency;
+its old sequencing language is retained as history only.
 
 **Blocked by:** None (historical index; not an active dependency).
 
