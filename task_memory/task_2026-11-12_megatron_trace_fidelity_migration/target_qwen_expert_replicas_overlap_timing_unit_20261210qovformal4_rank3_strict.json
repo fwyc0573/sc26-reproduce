@@ -1,0 +1,72 @@
+{
+  "case": "expert_replicas_overlap",
+  "marker": "20261210qovformal4",
+  "matrix_sha256": "4fbbbf2023173491b378cd20bcff7ddb2cd072871be1b14361e9933cb796b671",
+  "rank": 3,
+  "unit": "strict",
+  "attempt": 0,
+  "sealed_at": "2026-12-10T11:37:53.859251+00:00",
+  "submission": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_timing_submission_20261210qovformal4_rank3_strict_a0.json",
+    "sha256": "1b175152d92c7a5296c6008a7ea69a3d0b3ca0d3143a9c1372eaad76d85a6fcd"
+  },
+  "business": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_timing_business_20261210qovformal4_rank3_strict_a0.json",
+    "sha256": "762a98cbff9f53de624f7164b336053b5dd0beb36c2c8f1c6243e305e3b25df4"
+  },
+  "loss": null,
+  "terminal": {
+    "name": "exp-1210-192422-417117",
+    "uid": "7750f0f3-4ca0-4868-a006-38069dba5170",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1945,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ],
+    "replica": "exp-1210-192422-417117-cfcd2084",
+    "replica_uid": "76a2a78e-cf6b-4708-8a49-a622e7374184",
+    "node": "gpu-h800-0287.host.platform.shaipower.com",
+    "start": "2026-12-10T11:28:50Z",
+    "finish": "2026-12-10T11:34:07Z",
+    "isolation_verified": true,
+    "reconciled": {
+      "exp-1210-192150-964332": "aff0d439-798b-4fd0-9ea6-60cd49b75709",
+      "exp-1210-192301-734055": "8c18bc87-e953-4728-891b-39f265aa32f2",
+      "exp-1210-192958-073096": "5989dc54-e156-43dc-b4e1-156a137dcde6",
+      "exp-1210-193135-940248": "678f89d0-cb8b-4712-bf87-a9de6858d505",
+      "exp-1210-193339-980324": "62129c8b-f47b-481c-b60f-090de390084e"
+    }
+  },
+  "initial_sha256": "d2417eb541f9888377d5d0c68b1518f33496347a6536fcbdf6554b9d3454d12d",
+  "placement": {
+    "node": "gpu-h800-0287.host.platform.shaipower.com",
+    "uuid": "GPU-2bd621be-f20b-7cc2-a46c-9b021dbb65db",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "dependency": null
+}

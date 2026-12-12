@@ -1,0 +1,18 @@
+{
+  "marker": "20261207m2qov2",
+  "status": "REFUSED_BEFORE_RJOB",
+  "error": "Diagnostic plan, commands, protocol, input or source identity changed",
+  "actual_difference": {
+    "path": "configuration_matching.harness_source_drift.readiness.unobserved",
+    "before": [],
+    "after": [
+      "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py"
+    ]
+  },
+  "source_hashes_unchanged": true,
+  "job_created": false,
+  "attempt_consumed": false,
+  "cause": "New approved budget entries changed the registry after preparation. The old CPU readiness did not observe this registry; the regenerated plan discloses that unchanged fact.",
+  "remediation": "Generate a fresh marker after the drift is present; preserve the old plan/budget and validators. Recheck after new registration.",
+  "next_marker": "20261207m2qov3"
+}

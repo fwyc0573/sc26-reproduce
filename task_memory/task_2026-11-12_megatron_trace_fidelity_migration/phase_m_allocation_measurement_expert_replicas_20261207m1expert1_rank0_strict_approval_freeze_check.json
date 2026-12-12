@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-07T07:46:39.729545+00:00",
+  "status": "BLOCKED_APPROVAL_MODULE_INCLUDED_IN_BOTH_ORIGINAL_CPU_MAPS",
+  "requested_condition": "Register only if target_timing_resource_approvals.py is absent from both TP refresh and overlap1858 source_sha256.",
+  "condition_met": false,
+  "approval_module": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+    "sha256": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b"
+  },
+  "plans": [
+    {
+      "case": "tensor_parallel",
+      "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_plan.json",
+      "plan_sha256": "5c4d08569b087b47ea35917d85e274d79ac5817f172715caa1f4c0f8c7d029b7",
+      "source_count": 1723,
+      "approval_module_entries": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py": "f71e5278efd03fa81109d91c32d560fbed19c7fdda1e6692598c90ba4e9a5bde"
+      },
+      "approval_module_excluded": false,
+      "current_hash_matches_pin": false,
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_tensor_parallel_qualification_20261207m1qualification1_refresh_submission.json",
+      "receipt_sha256": "c7dadeedc16be365a1799baf44325a61a220a14f2701c014625fb6be423e9577",
+      "receipt_observation": {
+        "name": "exp-1207-133011-221429",
+        "freeze_released": true,
+        "source_hashes_unchanged": false,
+        "terminal_phase": "Failed",
+        "owner_exit_code": null
+      }
+    },
+    {
+      "case": "expert_replicas_overlap",
+      "plan_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_qualification_plan_20261121b3inputsb.json",
+      "plan_sha256": "c82ebe737fe14a5743a1d2adf317e63059d56f1654e4bb389a5fa2adcef6f079",
+      "source_count": 1858,
+      "approval_module_entries": {
+        "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b"
+      },
+      "approval_module_excluded": false,
+      "current_hash_matches_pin": true,
+      "receipt_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_operand_qualification_submission_20261121b3inputsb.json",
+      "receipt_sha256": "746599f91adcaf3986fa02d8cdfcb5b0374445ac296bc56c6f8f768476ed3209",
+      "receipt_observation": {
+        "name": "exp-1207-153626-203347",
+        "freeze_released": false,
+        "source_hashes_unchanged": null,
+        "terminal_phase": null,
+        "owner_exit_code": null
+      }
+    }
+  ],
+  "interpretation": "The diagnostic adapter discards this module only from its own newly prepared source map. That exclusion does not remove the module from either already frozen original CPU plan. Registering the new budget now would change the exact hash observed by the unreleased overlap owner.",
+  "action_taken": "No approval entry added; no production/map/plan/budget edits; no executor, platform or cloud operation.",
+  "unchanged_prepared_plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_prepared.json",
+  "unchanged_budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert1_rank0_strict.json",
+  "resume_dependency": "Wait for Lead disposition of the original CPU owners/source freeze. Do not rewrite historical maps or assume the new adapter exclusion applies retroactively. The exact staged registration and unchanged aggregate<=8 admission remain required afterwards.",
+  "concurrency": "The proposed expert1 plus separately owned Dense4 is5 GPUs, within the8-GPU task ceiling; no current live admission or capacity claim was made.",
+  "job_created": false,
+  "submission_attempt_consumed": false,
+  "outstanding_processes": []
+}

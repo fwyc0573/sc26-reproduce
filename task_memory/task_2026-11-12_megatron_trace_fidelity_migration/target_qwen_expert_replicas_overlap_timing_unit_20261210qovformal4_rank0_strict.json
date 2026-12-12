@@ -1,0 +1,66 @@
+{
+  "case": "expert_replicas_overlap",
+  "marker": "20261210qovformal4",
+  "matrix_sha256": "4fbbbf2023173491b378cd20bcff7ddb2cd072871be1b14361e9933cb796b671",
+  "rank": 0,
+  "unit": "strict",
+  "attempt": 0,
+  "sealed_at": "2026-12-10T11:20:39.438341+00:00",
+  "submission": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_timing_submission_20261210qovformal4_rank0_strict_a0.json",
+    "sha256": "4ef7effb0ffc50f1898b029022149d122fcc77cbc246ea3c9b487b8d420d1bbb"
+  },
+  "business": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/target_qwen_expert_replicas_overlap_timing_business_20261210qovformal4_rank0_strict_a0.json",
+    "sha256": "8800af7a9dadb97e61aefe292fe6e084368708881198f8913ddfedf49e181113"
+  },
+  "loss": null,
+  "terminal": {
+    "name": "exp-1210-191402-801739",
+    "uid": "63e473f3-37f5-4361-a87d-3ea4ecf2481b",
+    "live_phase": "Succeeded",
+    "owner_exit_code": 0,
+    "source_count": 1945,
+    "source_mount_verified": true,
+    "image_verified": true,
+    "replica_exit_codes": [
+      0
+    ],
+    "restart_counts": [
+      0
+    ],
+    "replica": "exp-1210-191402-801739-cfcd2084",
+    "replica_uid": "054c06e9-823c-4203-a8f1-3942801cb6c9",
+    "node": "gpu-h800-0406.host.platform.shaipower.com",
+    "start": "2026-12-10T11:14:11Z",
+    "finish": "2026-12-10T11:19:30Z",
+    "isolation_verified": true,
+    "reconciled": {}
+  },
+  "initial_sha256": "de8cf226c3a59a6c58dfcc669f0206c65fab47ca3cb962383550abe9dc7b00f9",
+  "placement": {
+    "node": "gpu-h800-0406.host.platform.shaipower.com",
+    "uuid": "GPU-bd0493a1-ee43-09b6-64c3-27dc54d07b45",
+    "runtime": {
+      "model": "NVIDIA H800",
+      "driver": "570.124.06",
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "interpreter": "/data/ycfeng/envs/megatron-core020-cu130/bin/python",
+      "python": "3.12.13",
+      "libraries": {
+        "torch": "2.11.0",
+        "transformer-engine": "2.20.2",
+        "triton": "3.6.0",
+        "numpy": "2.2.6"
+      },
+      "cpu": 8,
+      "omp_threads": 8,
+      "mkl_threads": 8
+    },
+    "pci_device_id": "0x232410DE",
+    "memory": "81559 MiB",
+    "sm_clock": "345 MHz",
+    "power_limit": "700.00 W"
+  },
+  "dependency": null
+}

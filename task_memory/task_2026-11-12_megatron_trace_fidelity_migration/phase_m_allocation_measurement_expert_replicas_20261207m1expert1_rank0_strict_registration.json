@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-07T08:00:06.579848+00:00",
+  "status": "EXACT_BUDGET_REGISTERED",
+  "module": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/target_timing_resource_approvals.py",
+  "module_before_sha256": "8a01462c772ffbf9a880ba3b0cedd029a553e74943ad74445956e841b77bd77b",
+  "module_after_sha256": "a8a5c6bc663ab89adde8f133fc3645fdac92931b1b762e0a0f8ff1d836d9ef33",
+  "added_entry": {
+    "ec7bb94a00df40da3e7a3dfc659a7c316b16081d5aa1167f489e6117ee401127": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert1_rank0_strict.json"
+  },
+  "prior_entries_preserved": true,
+  "diagnostic_plan_source_count": 1730,
+  "approval_module_excluded_from_diagnostic": true,
+  "check_plan_passed": true,
+  "overlap_original_release_verified": true,
+  "staged_authorization": {
+    "approval_sha256": "ec7bb94a00df40da3e7a3dfc659a7c316b16081d5aa1167f489e6117ee401127",
+    "approval_path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert1_rank0_strict.json",
+    "plan_sha256": "36d703d454a3b46227b8f81112f391221ad9266cdc4b8d6ac76c8b810b513875",
+    "stage": "operand_diagnostic",
+    "case": "expert_replicas",
+    "marker": "20261207m1expert1",
+    "allocation_id": "rank0/strict",
+    "attempt": 0,
+    "gpu": 1,
+    "resources": {
+      "cpu": 8,
+      "gpu": 1,
+      "memory_gb": 128,
+      "replicas": 1,
+      "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+      "mounts": [
+        "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+      ],
+      "positive_tags": [
+        "H800"
+      ]
+    },
+    "gpu_minutes": 105,
+    "cpu_minutes": 840,
+    "storage_bytes": 17179869184,
+    "max_elapsed_minutes": 105,
+    "max_submission_count": 1,
+    "max_gpu_minutes": 105,
+    "max_cpu_minutes": 840,
+    "max_storage_bytes": 17179869184,
+    "max_concurrent_gpu": 1
+  },
+  "submitted": false
+}

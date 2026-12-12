@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "case": "tensor_parallel",
+  "marker": "20261207m1tp1",
+  "prepared": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_tensor_parallel_20261207m1tp1_rank0_strict_prepared.json",
+  "plan_sha256": "216c57da801cbc6c812d2af7171782e8e9d9d3cc1fdecc9810a99262e28254db",
+  "canonical_sha256": "956b005ea9bc36250a38eddf6ca0ddc7599f470e17d6a2c83aa2f42995cadd10",
+  "budget": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1tp1_rank0_strict.json",
+  "budget_sha256": "2b80cbf04971e487c2224abc53707f9c2622f067208a52f0315c47904db60f85",
+  "source_count": 1730,
+  "checks": [
+    {
+      "task": "default",
+      "mount_annotation": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+      "resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "missing_tenant_rejected": true
+    }
+  ],
+  "job_created": false,
+  "platform_calls": false,
+  "formal_eligible": false
+}

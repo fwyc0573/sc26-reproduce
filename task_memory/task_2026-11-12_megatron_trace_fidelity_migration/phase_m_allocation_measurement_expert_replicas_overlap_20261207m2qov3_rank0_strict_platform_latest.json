@@ -1,0 +1,86 @@
+{
+  "checked_at": "2026-12-07T08:21:10.982023+00:00",
+  "case": "expert_replicas_overlap",
+  "marker": "20261207m2qov3",
+  "name": "exp-1207-162022-977525",
+  "uid": "15ce9ba0-ff85-4e00-9339-f6e1f9ef81b8",
+  "phase": "Running",
+  "creator": "i-fengyicheng",
+  "nfs": "100.96.128.195:/data/ycfeng:/data/ycfeng",
+  "mounts": "s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant;s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+  "resources": {
+    "limits": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    },
+    "requests": {
+      "cpu": "8",
+      "memory": "125Gi",
+      "nvidia.com/gpu": "1"
+    }
+  },
+  "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+  "replicas": [
+    {
+      "name": "exp-1207-162022-977525-cfcd2084",
+      "uid": "f8f85b50-241a-445e-a33d-ebfe27ae13ca",
+      "status": {
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:20:25Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:20:29Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:20:29Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastProbeTime": null,
+            "lastTransitionTime": "2026-12-07T08:20:24Z"
+          }
+        ],
+        "hostIP": "10.191.5.46",
+        "podIP": "10.191.5.46",
+        "podIPs": [
+          {
+            "ip": "10.191.5.46"
+          }
+        ],
+        "startTime": "2026-12-07T08:20:25Z",
+        "containerStatuses": [
+          {
+            "name": "default",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-07T08:20:28Z"
+              }
+            },
+            "lastState": {},
+            "ready": true,
+            "restartCount": 0,
+            "image": "sha256:ef0f22612db690c3f57f0b9561bebc33b7c239e86c37b5c06098d050362a6ebf",
+            "imageID": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+            "containerID": "containerd://4acc50d85455c06c6690f6d4e485c3da50daf83c003abfa6ccf111632770c327",
+            "started": true
+          }
+        ],
+        "qosClass": "Guaranteed",
+        "phase": "Running",
+        "nodeName": "gpu-h800-0099.host.platform.shaipower.com"
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Added the bounded four-line tenant-mount delta review against the actual SDK preflight; no code or platform action. |
 | 2026-12-07 | Reviewed the diagnostic preparation/worker/test slice; reproduced two Dense admission defects and notified the lead for Planck. Recorded both author fixes, the independent 11-check verification, final source hashes, and the unchanged 48 B.4 pins. |
 
 Reviewer: independent Codex reviewer. Worktree: `/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation`. Review base: `d723a8353fc41ca7152bceeac7803fb67bbacdb8`. This report is the reviewer's only repository write. Planck owns implementation and its tests; the lead owns platform operations.
@@ -132,3 +133,39 @@ The reviewed files were untracked during inspection. No commit identity is claim
 ## Verification limits
 
 The probes use synthetic local records shaped after the actual qualifier output, with the real admission code; the actual Dense/Qwen qualifier branches were checked statically. No full cloud/native payload scan or GPU child was executed. No real H800 elapsed values, cold-start observations, Nsight profile validity, platform release, operational upper bounds, simulator comparison or fidelity acceptance are established by these CPU checks. Fake placement/profile callbacks in tests are explicitly synthetic. The author suite and historical 479-test suite were not rerun. Source changes after the final recorded hashes require review of the affected diff.
+
+
+## SDK mandatory tenant mount — bounded delta review (2026-12-07)
+
+**P1/P2: none.** Only the four-line delta in `prepare_phase_m_allocation_measurement.py` was reviewed: it defines diagnostic `MOUNTS` as the existing `CLOUD_MOUNTS` plus `juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant`, then uses that list in the prepared plan. `target_timing_cases.py` and all qualifiers remain unchanged. Final reviewed producer SHA256: `039daa20c0d3f502569db9d5abbd3e4d68571718a65c5b01e8835ee95aa3e911`.
+
+The existing SDK mechanism matches the fix: `/data/ycfeng/steptron/steptron/exp/base_exp.py:4383–4388,4453–4461` adds `PUBLIC_MOUNT` before yielding only when absent. BrainPP `/data/ycfeng/tmp/stepmind-env/lib/python3.10/site-packages/brainpp/rjob/struct.py:874–902` serializes both mounts, removing `juicefs+` and joining them in `mount.brainpp.cn/juicefs`. The retained expert1 mismatch evidence records this as the sole resource difference before spawn; its pre-job failure is preserved, with no job creation claimed.
+
+The supplied actual-SDK expert2 preflight (Python3.10.6, `2026-12-07T08:09:42.410558+00:00`) records `check_plan_passed=true`, expanded/serialized config and serialized resources PASS, and refusal when the tenant mount is removed. Independent read-only JSON/hash checks confirmed the exact prepared-plan and budget bytes, canonical plan hash, complete plan/budget source-map equality, and equality of plan/preflight/budget/allocation resource identities: CPU8/GPU1/memory128GB/one replica/H800/pinned image and the same two mounts. No validator was relaxed: `check_plan` still regenerates and compares the whole plan; staged authorization binds the canonical plan and exact resources, and the native executor still rechecks the yielded SDK configuration before any reservation/spawn. Old single-mount plans/budgets must remain old evidence; this approval binds the newly generated expert2 pair below.
+
+| Evidence under the current task directory | Independently confirmed SHA256 |
+| --- | --- |
+| `phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_sdk_preflight.json` | `9d81e49ec0f5440df79ec69ae750e04cbf6db04f73f2fff86f27153520a2f979` |
+| `phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_prepared.json` | `ea8236bc1bd339fd5e9aec21076303d584280df20b8508ff1041e6a855324373` |
+| `resource_budget_phase_m_measurement_20261207m1expert2_rank0_strict.json` | `f64160cee257fb74383224084a3bdda86f688479d2022bd52aa5db046013c21f` |
+
+Canonical plan SHA256 is `5dd02f91c914d6f05124f96ccbfe23e79d757c5b290ac2068e95379a7c6602f3`. The supplied preflight identifies the producer as the only source difference from the old plan. Independently confirmed fresh expert qualification SHA256 remains `03ed45751dc2736fb25dc50c6889e2bbf62d0c94ee0d06ae915caf90bad07979`, frozen identically in the plan and prerequisite evidence; all four published qualifier pins match current bytes. `target_timing_cases.py` remains `60ed5723d34960d770790148da07a93094e19033b220948e72bba94dbb8917f9`; Dense/Qwen qualifiers remain `59a31151494844988a4ddde6390b705c39a2281eb95dce6ed8b51ddb724c444e` / `b319d1495a858c0ed467593e0f7b0c7b01c85c2a13ce8c551d80db0eeff93dfb`. `fresh_qualification_release_asserted=false` and `formal_eligible=false` are preserved.
+
+Limits: the actual SDK preflight was supplied evidence, not rerun by this reviewer. This closes the inspected mount mismatch for the recorded expert2 plan; it does not claim live job/strict success or independently validate other case plans. No tests, SDK execution, platform/cloud query, AGY/CC, code edit, progress/checkpoint write or commit. Check-progress self-check found no expansion beyond this delta and its resource/qualification identity contracts. This section and its Modification History row are the only writes in this follow-up.
+
+
+### Final supplied SDK proofs — 2026-12-07
+
+**Final P1/P2: none; this bounded review is complete and imposes no remaining review blocker on the Lead's already approved diagnostic GPU route.** The producer remains exactly the reviewed four-line delta (3 additions/1 deletion), SHA256 `039daa20c0d3f502569db9d5abbd3e4d68571718a65c5b01e8835ee95aa3e911`.
+
+Read the newly supplied existing logs only: expert `/data/ycfeng/tmp/ticket09-expert-operational-strict-20261207/sdk_mount_corrected_preflight.log` (SHA256 `677ab9c9838920dd2d2b7dc7d66935d26dba1637f861daf36c70e2d918bd3882`) agrees with the previously reviewed task-local expert2 SDK preflight JSON (`9d81e49ec0f5440df79ec69ae750e04cbf6db04f73f2fff86f27153520a2f979`); it confirms actual SDK expanded/serialized resource equality, check_plan/source-pin PASS and missing-tenant refusal. Overlap's own `/data/ycfeng/tmp/ticket10-overlap-operational-strict-20261207/prepare_corrected.log` (SHA256 `8cc0277481131f6a0cbb9adf450c01531c39c865be498dcee10d98a9c61400d3`) independently records actual-SDK PASS for its two-mount plan and missing-tenant refusal, with prepared-plan SHA256 `5ca3fb05a7363c9abd8eb67ad25ba68694f03a95700a4508b933c0171ffbb850`, canonical plan SHA256 `3d6505b7e542d607fc86f59a871a384d7cd923dcd7859a57df080b291020e78f`, and budget SHA256 `48f10204db8c4c89043d4e2f5457e0a8e28eefeb50f17dc0815e27caca823744`.
+
+Qualification/source preservation and freshrelease=false remain as established above. Budget registration and the release of all 1,858 old CPU owners are Lead-provided operational facts, not new platform verification by this reviewer. No duplicate tests, SDK execution, further source analysis, other report edits, platform operations or code/progress/checkpoint/commit changes were performed. This proof confirmation does not claim a live GPU or strict result.
+
+## Final verification addendum — 2026-12-07
+
+The first focused rerun exposed a fixture traversal-permission issue (`Worker source has a non-traversable parent`). The test fixture was corrected to grant execute permission to pytest temporary-path parents; the production safety check was unchanged.
+
+The next rerun exposed a real implementation regression: worker artifact references omitted byte counts, so valid child results could not produce a validation summary. The worker now seals `bytes` beside each artifact digest. A subsequent release assertion exposed that capture evidence has 15 recorded steps and 10 measured steps; the release contract now checks that exact protocol.
+
+Final focused result: `test_phase_m_allocation_measurement.py` — **61 passed**. Targeted source-closure result: **3 passed**. Full timing-matrix result: **274 passed / 40 failed**, with the 40 failures reproducing the known staged-mount fixture and historical CP1 source-pin baseline issues. Formal timing/numerical acceptance remains unclaimed.

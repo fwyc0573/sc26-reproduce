@@ -1,0 +1,110 @@
+{
+  "checked_at": "2026-12-07T08:03:33.361375+00:00",
+  "status": "REPRODUCED_BEFORE_SPAWN",
+  "python": "/data/ycfeng/tmp/stepmind-env/bin/python",
+  "version": "3.10.6",
+  "expected_resources": {
+    "cpu": 8,
+    "gpu": 1,
+    "memory_gb": 128,
+    "replicas": 1,
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "mounts": [
+      "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+    ],
+    "positive_tags": [
+      "H800"
+    ]
+  },
+  "base_config_validation_passed": true,
+  "records": [
+    {
+      "name": "default",
+      "before_iterator": {
+        "cpu": 8,
+        "gpu": 1,
+        "replicas": 1,
+        "memory_gb": 128,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "positive_tags": [
+          "H800"
+        ],
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+        ]
+      },
+      "at_iterator_yield": {
+        "cpu": 8,
+        "gpu": 1,
+        "replicas": 1,
+        "memory_gb": 128,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "positive_tags": [
+          "H800"
+        ],
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ]
+      },
+      "after_serialize": {
+        "cpu": 8,
+        "gpu": 1,
+        "replicas": 1,
+        "memory_gb": 128,
+        "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+        "positive_tags": [
+          "H800"
+        ],
+        "mounts": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ]
+      },
+      "differing_fields": {
+        "mounts": {
+          "expected": [
+            "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+          ],
+          "observed": [
+            "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+            "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+          ]
+        }
+      },
+      "verdicts": {
+        "expanded_config": {
+          "passed": false,
+          "type": "ValueError",
+          "error": "RJob configuration differs from staged budget"
+        },
+        "serialized_resources": {
+          "passed": false,
+          "type": "ValueError",
+          "error": "Serialized cloud mount differs from staged allocation"
+        }
+      },
+      "serialized_mount_annotations": {
+        "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+      },
+      "serialized_resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      }
+    }
+  ],
+  "cause": "ResourceConfig.__iter__ appends the mandatory tenant PUBLIC_MOUNT before yielding the default task. The prepared diagnostic plan and exact budget contain only the personal codesign cloud mount. All other checked resource fields match.",
+  "source_location": "/data/ycfeng/steptron/steptron/exp/base_exp.py:4383; PUBLIC_MOUNT append at4459; executor recheck at submit_target_native_timing.py:182",
+  "job_created": false,
+  "platform_calls": false,
+  "executor_retried": false,
+  "production_edited": false
+}

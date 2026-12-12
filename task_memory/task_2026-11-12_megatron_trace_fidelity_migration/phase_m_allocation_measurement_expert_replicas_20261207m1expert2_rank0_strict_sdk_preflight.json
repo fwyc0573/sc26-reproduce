@@ -1,0 +1,72 @@
+{
+  "checked_at": "2026-12-07T08:09:42.410558+00:00",
+  "passed": true,
+  "python": "/data/ycfeng/tmp/stepmind-env/bin/python",
+  "python_version": "3.10.6",
+  "plan": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert2_rank0_strict_prepared.json",
+    "sha256": "ea8236bc1bd339fd5e9aec21076303d584280df20b8508ff1041e6a855324373"
+  },
+  "budget": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/resource_budget_phase_m_measurement_20261207m1expert2_rank0_strict.json",
+    "sha256": "f64160cee257fb74383224084a3bdda86f688479d2022bd52aa5db046013c21f"
+  },
+  "canonical_plan_sha256": "5dd02f91c914d6f05124f96ccbfe23e79d757c5b290ac2068e95379a7c6602f3",
+  "source_count": 1730,
+  "resources": {
+    "cpu": 8,
+    "gpu": 1,
+    "memory_gb": 128,
+    "replicas": 1,
+    "image": "hub.i.basemind.com/mg-echo/megatron-h800@sha256:b7072775e8a4dd7bd21ef5efe73b398875923968274ef001fa807985d9e101e4",
+    "mounts": [
+      "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+      "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+    ],
+    "positive_tags": [
+      "H800"
+    ]
+  },
+  "checks": [
+    {
+      "task": "default",
+      "expanded_config_passed": true,
+      "serialized_config_passed": true,
+      "serialized_resources_passed": true,
+      "resolved_mounts": [
+        "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+        "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+      ],
+      "serialized_mount_annotations": {
+        "mount.brainpp.cn/juicefs": "s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp;s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+      },
+      "serialized_resources": {
+        "limits": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        },
+        "requests": {
+          "cpu": "8",
+          "nvidia.com/gpu": "1",
+          "memory": "128000Mi"
+        }
+      },
+      "missing_tenant_rejected": "Serialized cloud mount differs from staged allocation"
+    }
+  ],
+  "check_plan_passed": true,
+  "source_pins_passed": true,
+  "old_artifacts_and_qualifier_sources_unchanged": true,
+  "source_differences_from_old_plan": {
+    "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/tests/integration/megatron_fidelity/prepare_phase_m_allocation_measurement.py": {
+      "old": "1a5f042bb792729d3a975e8b93fe2bc2f8ee2cd0e96b28daa15cc94da7b30561",
+      "current": "039daa20c0d3f502569db9d5abbd3e4d68571718a65c5b01e8835ee95aa3e911"
+    }
+  },
+  "approval_module_excluded": true,
+  "platform_calls": false,
+  "job_created": false,
+  "fresh_qualification_release_asserted": false,
+  "formal_eligible": false
+}

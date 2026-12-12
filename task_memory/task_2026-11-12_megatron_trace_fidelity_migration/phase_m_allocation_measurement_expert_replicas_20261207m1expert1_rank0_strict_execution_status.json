@@ -1,0 +1,75 @@
+{
+  "updated_at": "2026-12-07T08:04:55.449768+00:00",
+  "status": "FAILED_BEFORE_SPAWN_SDK_MANDATORY_TENANT_MOUNT_UNDECLARED",
+  "launcher_session": 63773,
+  "launcher_pid": 3806769,
+  "launcher_log": {
+    "path": "/data/ycfeng/tmp/ticket09-expert-operational-strict-20261207/launcher.log",
+    "sha256": "e9240485ac14299e0143e76bbb09eeda49bcf1b18f305d60adda9db1d2464412"
+  },
+  "prepared_plan": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_prepared.json",
+  "registration": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_registration.json",
+  "approval_sha256": "ec7bb94a00df40da3e7a3dfc659a7c316b16081d5aa1167f489e6117ee401127",
+  "source_count": 1730,
+  "approval_module_excluded_from_job_sources": true,
+  "job_name": null,
+  "uid": null,
+  "formal_eligible": false,
+  "note": "Existing executor performs live aggregate admission before exclusive publication/spawn. No duplicate caller or new controller.",
+  "launcher_exit_code": 1,
+  "launcher_alive": false,
+  "job_created": false,
+  "worker": null,
+  "terminal": null,
+  "submission_attempt_consumed": false,
+  "source_hashes_unchanged": true,
+  "verified_source_count": 1730,
+  "platform_calls": "Existing executor performed read-only GPU accounting before its SDK recheck; no spawn was reached.",
+  "staged_budget_registered": true,
+  "sdk_reproduction": {
+    "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_sdk_mount_mismatch.json",
+    "sha256": "f5d583c2ad36b07123729aa37752aa526f75c87cd9bf0fdfd5b4dafbd1f788ed"
+  },
+  "failure": {
+    "type": "ValueError",
+    "error": "RJob configuration differs from staged budget",
+    "location": "submit_target_native_timing.py:182 -> target_timing_admission.py:274",
+    "differing_fields": {
+      "mounts": {
+        "expected": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp"
+        ],
+        "observed": [
+          "juicefs+s3://oss.i.shaipower.com/codesign-exp:/mnt/codesign-exp",
+          "juicefs+s3://oss.i.shaipower.com/tenant:/mnt/shared-storage/tenant"
+        ]
+      }
+    },
+    "serialized_validator": {
+      "passed": false,
+      "type": "ValueError",
+      "error": "Serialized cloud mount differs from staged allocation"
+    }
+  },
+  "outputs": {
+    "plan_path": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_plan.json",
+      "exists": false
+    },
+    "receipt_path": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_submission.json",
+      "exists": false
+    },
+    "local_report": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_business.json",
+      "exists": false
+    },
+    "observation_path": {
+      "path": "/data/ycfeng/sc26-reproduce/.worktrees/trace-fidelity-cp2-consolidation/task_memory/task_2026-11-12_megatron_trace_fidelity_migration/phase_m_allocation_measurement_expert_replicas_20261207m1expert1_rank0_strict_observations.jsonl",
+      "exists": false
+    }
+  },
+  "production_edits": "Only the previously authorized exact approval registry entry was added. No prepare/worker/validator/source-map edits.",
+  "remaining_dependency": "The actual prepare mechanism must explicitly declare the mandatory SDK tenant mount, followed by a fresh reviewed exact plan/budget identity and real SDK/staged validation. Mutating only this plan or budget would conflict with check_plan. No fix/reseal/retry is authorized or attempted here.",
+  "outstanding_processes": []
+}
